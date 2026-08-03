@@ -73,7 +73,8 @@ the paper; it is an independent evaluation, not a restatement.
 
 **Runtime.** About 25 minutes end-to-end on an NVIDIA RTX 5090 (CUDA 12.8).
 It runs on CPU as well, considerably more slowly. High-precision adjudication
-of the leading candidates uses `mpmath` at 100–900 significant digits.
+of the leading candidates uses `mpmath` at 102–258 significant digits, the
+working precision at each candidate being set from the local conditioning.
 
 A committed log of a full run is in [`results/`](results/), with hardware and
 wall-clock time recorded. A referee should not need to run a 25-minute job to
@@ -81,16 +82,31 @@ check the paper.
 
 ### What the script checks
 
-- **(A)** `n = 2, 3`: is `max_M R_s ≤ 0` for all `s` in `[0.1, 60]`, including
-  small `s` and up to the alcove wall?
-- **(B)** `n = 4, 5, 6`: locate an explicit point of `M` with `R_s > 0` — a
-  minimal geodesic along which the heat kernel increases.
-- **(C)** the multiplicity of the lowest non-trivial Laplace eigenvalue, the
+Each part prints its own label, matching the log in [`results/`](results/):
+
+- **(0)** validation of the machinery itself: Weyl dimensions are exact
+  integers, the Casimir table is exact, the analytic radial derivative agrees
+  with a finite difference, and the `s → ∞` limit matches `−2n·Σ xⱼ sin xⱼ`.
+- **(H)** cross-check of `n = 2` against Poisson summation on the round `S³`,
+  to which `SU(2)` is isometric; the two independent routes agree to a
+  relative error of at most `1.1e−14` over twenty test points. `SU(2)` is
+  **not** a new example — as `S³` it
+  is already covered by Burchard–Martínez, Cheeger–Yau and Alonso-Orán et al.
+- **(A)** the `SU(4)` counterexample, verified directly on the heat kernel,
+  with the Weyl-wall degeneracy resolved by a `δ → 0` limit.
+- **(E)** the large-time limit reduced to the sign of `S(x) = Σ xⱼ sin xⱼ`,
+  scanned over `M` for `n = 2…6`.
+- **(F)** the closed-form counterexample family along an alcove edge, its
+  padding to every `n ≥ 4`, and the integer coincidence `2(n−2) = n−1`.
+- **(B1), (B2)** `n = 2, 3`: is `max_M R_s ≤ 0` for every `s` in `[0.1, 60]`,
+  including small `s` and up to the alcove wall?
+- **(C4), (C5), (C6)** `n = 4, 5, 6`: locate an explicit point of `M` with
+  `R_s > 0` — a minimal geodesic along which the heat kernel increases.
+- **(E4)** bisection for the critical scale `s*(SU(4))`.
+- **(D)** the multiplicity of the lowest non-trivial Laplace eigenvalue, the
   quantity in which the Burchard–Martínez obstructions are stated.
-- **(H)** a cross-check of `n = 2` against Poisson summation on the round `S³`,
-  to which `SU(2)` is isometric. The two independent routes agree to `1e−16`.
-  Note that `SU(2)` is **not** a new example — as `S³` it is already covered by
-  Burchard–Martínez, Cheeger–Yau and Alonso-Orán et al.
+- **(G)** that the Burchard–Martínez necessary condition is *vacuous* on
+  `SU(n)`, so their machinery cannot produce the `n ≥ 4` failure.
 
 ## Paper
 
