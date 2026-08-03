@@ -52,7 +52,7 @@ only at `n = 3`.
 | Statement | Status |
 | --- | --- |
 | Theorem A | Proved |
-| Theorem B | Proved; verifiable by hand |
+| Theorem B | Proved; verifiable by hand; **machine-checked in Lean 4** |
 | Theorem C | Proved |
 | Conjecture D (`SU(3)` at all finite `t`) | **Numerical only** — not proved |
 | `SU(4)` critical scale `s* ≈ 0.736` | **Numerical only** |
@@ -60,6 +60,20 @@ only at `n = 3`.
 Nothing in `verify/` is required for Theorems A, B or C. The code exists to
 support Conjecture D and the critical-scale estimate, and to provide an
 independent check of the proved statements.
+
+## Machine-checked fragment
+
+Theorem B — the `n ≥ 4` counterexample — is formalized in Lean 4 against
+mathlib in [`lean/`](lean/), with no `sorry` and no numerical evaluation:
+every sign is derived from `3 < π < 4`. The development also proves that the
+minimality condition is not vacuous and that `S` is not everywhere negative,
+so the result has content.
+
+**Theorem A is not formalized**, nor are Theorem C or Conjecture D. mathlib
+has neither the Weyl character formula nor heat kernels on compact Lie
+groups. So the paper is **not** a formally verified document; what is
+machine-checked is the counterexample. See [`lean/README.md`](lean/README.md)
+for the exact scope and for the axiom audit.
 
 ## Reproducing
 

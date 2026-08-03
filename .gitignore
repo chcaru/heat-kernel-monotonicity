@@ -8,3 +8,8 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Lean / lake build artefacts (mathlib oleans are multi-GB)
+.lake/
+lean/.lake/
+lakefile.olean

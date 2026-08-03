@@ -494,6 +494,34 @@ $S(\tilde x)=S(x^{*})<0$.
 The conclusion now follows from Theorem \ref{thm:A}.
 \end{proof}
 
+\begin{remark}[Machine verification]\label{rem:lean}
+Steps 1--4 above have been formalized and machine-checked in Lean~4 against
+\texttt{mathlib}: that $x^{*}\in V$, that $x^{*}\in\mathcal M$, that
+$S(x^{*})=2(6-2\pi)\cos2\,\sin4<0$, and the padding to every $n\ge4$. The
+development uses no numerical evaluation of any transcendental function;
+every sign is derived from $3<\pi<4$. It also proves that the minimality
+condition \eqref{eq:minimality} is not vacuous and that $S$ is not
+everywhere negative, so the three assertions have content.
+
+The formalization in fact establishes $x^{*}\in\mathcal M$ without the
+cutoff of Lemma \ref{lem:cutoff}, by the observation that if every
+coordinate of $x$ lies within $\pi$ of a common centre $c$ then
+\eqref{eq:minimality} holds for \emph{every} $w\in\Wgroup$ and
+\emph{every} $\nu\in Q$: since $\sum_j\nu_j=0$ one may recentre at $c$, and
+then $\langle x,\nu\rangle\le\pi\sum_j|\nu_j|\le\pi|\nu|^2$ because
+$|m|\le m^2$ for $m\in\Z$. For $x^{*}$ the centre is $c=2-\pi$, the
+displacements being $\pi,\pi,3\pi-8,-\pi$, and $|3\pi-8|\le\pi$ is again
+$3<\pi<4$. Step 4 is then immediate, since $|0-(2-\pi)|=\pi-2\le\pi$.
+
+Theorem \ref{thm:A} is \emph{not} formalized --- it would require the Weyl
+character formula and heat kernels on compact Lie groups, neither of which
+is presently available in \texttt{mathlib} --- and neither are Theorem
+\ref{thm:C} or Conjecture \ref{conj:D}. This paper is therefore not a
+formally verified document; what is machine-checked is the counterexample
+of this section. The Lean sources are in the \texttt{lean/} directory of
+the repository cited in \S\ref{sec:numerics}.
+\end{remark}
+
 \begin{remark}[A strictly minimal witness]
 Because $\mathcal M$ is star-shaped about $0$, the vector $\theta x^{*}$
 lies in the interior of $\mathcal M$ for every $\theta\in(0,1)$, and
@@ -799,7 +827,8 @@ Symbolic and high-precision numerical exploration, and an independent
 re-derivation of the results reported here, were carried out with the
 assistance of large language model tooling; all statements presented as
 proved were verified by the author. Verification scripts are available at
-\url{https://github.com/chcaru/heat-kernel-monotonicity}.
+\url{https://github.com/chcaru/heat-kernel-monotonicity}, together with the
+Lean~4 development of Remark \ref{rem:lean}.
 
 % =====================================================================
 \begin{thebibliography}{99}
