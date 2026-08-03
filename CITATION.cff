@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying results, please cite the paper."
+title: "Geodesic monotonicity of heat kernels on SU(n) — verification code"
+abstract: >-
+  Verification code for the paper "Geodesic monotonicity of heat kernels on
+  SU(n)". Evaluates the heat kernel of SU(n) and its radial derivative over the
+  polytope of minimal geodesic directions, from the Weyl character formula, in
+  arbitrary precision.
+authors:
+  - family-names: Caruso
+    given-names: Chris
+    email: math@chriscaruso.dev
+    city: Seattle
+    region: Washington
+    country: US
+license: MIT
+repository-code: "https://github.com/chcaru/heat-kernel-monotonicity"
+keywords:
+  - heat kernel
+  - geodesic monotonicity
+  - compact Lie group
+  - special unitary group
+  - alcove
+  - trigonometric inequality

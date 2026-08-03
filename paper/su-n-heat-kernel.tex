@@ -1,0 +1,850 @@
+% =====================================================================
+%  Geodesic monotonicity of heat kernels on SU(n)
+%  Chris Caruso
+%
+%  Compile: pdflatex su-n-heat-kernel.tex   (amsart; no exotic packages)
+%           run twice to resolve cross-references
+% =====================================================================
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\DeclareMathOperator{\Wgroup}{W}
+
+\begin{document}
+
+\title[Geodesic monotonicity of heat kernels on $\SU(n)$]
+      {Geodesic monotonicity of heat kernels on $\SU(n)$}
+
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+
+\subjclass[2020]{Primary 58J35; Secondary 22E30, 35K08, 43A90}
+\keywords{heat kernel, geodesic monotonicity, compact Lie group,
+  special unitary group, alcove, trigonometric inequality}
+
+\begin{abstract}
+We ask which special unitary groups, with the bi-invariant metric, have
+geodesically decreasing heat kernels in the sense of Burchard and
+Mart\'inez. We show that minimality of a geodesic through the identity is
+a \emph{linear} condition on its initial direction, so that the set of
+minimal directions is a convex polytope and, in the large-time limit, the
+property reduces to the non-negativity of
+$S(x)=\sum_j x_j\sin x_j$ on that polytope. We prove that $S\ge 0$ on the
+$A_2$ alcove, so that $\SU(3)$ has the property for all large times, and
+that $S$ takes negative values for every $n\ge 4$, exhibiting a
+closed-form family of counterexamples along an alcove edge. A single
+four-dimensional witness, whose negativity follows from $3<\pi<4$ alone,
+refutes every $n\ge4$ at once. The dichotomy is forced by the integer
+identity $2(n-2)=n-1$, which holds only at $n=3$. Numerically the failure
+for $\SU(4)$ sets in at a critical time $s^{*}\approx0.736$, and $\SU(3)$
+appears to have the property at every time, which we conjecture. To our
+knowledge $\SU(3)$ is the first example that is neither flat, rotationally
+symmetric, nor a product. We note that the necessary conditions of
+Burchard--Mart\'inez hold identically on any compact homogeneous space, by
+the addition formula for eigenfunctions of the Laplacian, so the mechanism
+behind the failure at $n\ge4$ lies elsewhere; in particular their stated
+multiplicity heuristic predicts monotonicity for every $\SU(n)$. Nor does
+the failure follow from their genericity theorem: the bi-invariant metric
+is unique up to scale, hence maximally non-generic, and within this one
+rigid family the large-time obstruction vanishes identically for $n\le3$
+while it does not for $n\ge4$.
+\end{abstract}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+Let $(M,g)$ be a closed Riemannian manifold with heat kernel $K_t(p,q)$.
+Following Burchard and Mart\'inez \cite{BM}, we say that $M$ is
+\emph{geodesically monotone} (or that its heat kernel is
+\emph{geodesically decreasing}) if for every $p\in M$, every $t>0$ and
+every unit-speed minimizing geodesic $\gamma$ with $\gamma(0)=p$, the
+function
+\[
+   s\;\longmapsto\;K_t\bigl(p,\gamma(s)\bigr)
+\]
+is non-increasing on the interval where $\gamma$ minimizes.
+
+\begin{remark}
+This is unrelated to the \emph{monotonicity formulas} of Li--Yau,
+Hamilton and Perelman, which concern the behaviour of integral or
+differential quantities along a geometric flow. The property studied here
+is spatial: the heat kernel decreases as one moves away from its pole
+along a minimizing geodesic. The two senses share a name and nothing
+else.
+\end{remark}
+
+The question of which manifolds have this property was raised by
+Alonso-Or\'an, Chamizo, Mart\'inez and Mas \cite{AOCMM}, who observed that
+``an inspection of the standard sphere and torus seems to suggest that,
+for every point, the monotonicity should hold up to its cut locus'' --
+adding, with commendable caution, that this ``might be a by-product of
+some wishful thinking''. Burchard and Mart\'inez \cite{BM} settled the
+question in the negative in general. Their inventory of positive examples
+is: $\R^n$, $S^n$ and $H^n$; manifolds rotationally symmetric about a
+point, hence in particular $\R P^n$, this case being due to \cite{AOCMM};
+products of such; rectangular flat
+$2$-tori; and the hexagonal (honeycomb) flat $2$-torus. Their Theorem 2.1
+shows that among rank-two flat tori there is nothing else. Every entry on
+that list is rotationally symmetric, a product, or a flat surface. They
+ask \cite[\S1]{BM}:
+
+\begin{quote}
+``It is an open question what other examples may exist on surfaces of
+higher genus and in higher dimensions.''
+\end{quote}
+
+This note takes up that question for the simplest family of compact
+manifolds that is none of the above: the special unitary groups
+$\SU(n)$, $n\ge2$, with their bi-invariant metric. These are homogeneous,
+so it suffices to base at the identity; they are not rotationally
+symmetric, not products, and not flat; and for $n\ge3$ they have rank
+$\ge2$, which places them outside the two-point homogeneous setting in
+which the question is trivial.
+
+\subsection*{Relation to the genericity theorem of \cite{BM}}
+Burchard and Mart\'inez also prove that \emph{for a generic metric on any
+smooth manifold the monotonicity property fails at large times}. Theorem
+\ref{thm:B} below is not a corollary of that result, for two reasons.
+
+First, genericity is a statement about a residual subset of the space of
+metrics, and it is vacuous for any prescribed metric. The bi-invariant
+metric here is as far from generic as a metric can be: on a compact simple
+Lie group the $\Ad$-invariant inner products on the Lie algebra form a
+one-dimensional family, because the adjoint representation is irreducible
+and Schur's lemma applies. The bi-invariant metric on $\SU(n)$ is
+therefore \emph{unique up to scale}, and since rescaling $g$ merely
+reparametrises $t$ and preserves the set of minimizing geodesics, the
+monotonicity property is a property of the group alone, with no choice
+left to be generic in. A residual set can miss it entirely.
+
+Second, and decisively, the conclusion of Theorem \ref{thm:B} is not the
+one genericity would predict. Within this single rigid family the property
+\emph{holds} for $n=2$ and, we prove in Theorem \ref{thm:C}, in the
+large-time regime for $n=3$, while it \emph{fails} for every $n\ge4$. A
+genericity theorem cannot produce a threshold: it would have to give
+failure for all $n$ at once. What is at issue here is exactly the
+non-generic, maximally symmetric case that such theorems set aside, and
+the answer there turns out to depend on $n$.
+
+\subsection*{Results}
+Write $V=\{x\in\R^n:\sum_j x_j=0\}$ for the Cartan subalgebra of
+$\su(n)$, realised as in \S\ref{sec:polytope}, and set
+\begin{equation}\label{eq:S}
+   S(x)\;:=\;\sum_{j=1}^{n} x_j\sin x_j ,\qquad x\in V .
+\end{equation}
+Let $\mathcal M\subset V$ denote the set of $x$ for which
+$t\mapsto\exp(tx)$, $t\in[0,1]$, is a minimizing geodesic from the
+identity.
+
+\begin{theorem}[Large-time reduction]\label{thm:A}
+$\mathcal{M}$ is a convex polytope containing the origin. Moreover, with
+$C_{\min}>0$ the smallest non-zero eigenvalue of the Laplacian on
+$\SU(n)$ and
+$R_s(x):=\frac{d}{dt}\big|_{t=1}K_s(\exp tx)$ the radial derivative of the
+heat kernel,
+\[
+   \lim_{s\to\infty} e^{sC_{\min}}\,R_s(x)\;=\;-c_n\,S(x),
+   \qquad c_n=2n \ (n\ge3),\quad c_2=2,
+\]
+uniformly on $\mathcal M$. Consequently $\SU(n)$ is geodesically monotone for all
+sufficiently large times if and only if $S\ge0$ on $\mathcal M$.
+\end{theorem}
+
+\begin{theorem}[Failure for $n\ge4$]\label{thm:B}
+For every $n\ge4$ the function $S$ takes negative values on $\mathcal M$.
+Explicitly, for $n=4$ the vector
+\[
+   x^{*} \;=\; \bigl(\,2,\;2,\;2\pi-6,\;2-2\pi\,\bigr)
+\]
+lies in $\mathcal M$ and satisfies
+\[
+   S(x^{*}) \;=\; 2\,(6-2\pi)\,\cos 2\,\sin 4 \;<\;0 ,
+\]
+each factor being negative as a consequence of $3<\pi<4$ alone. Padding
+$x^{*}$ with zeros gives such a vector in every $\SU(n)$, $n\ge4$.
+Hence $\SU(n)$ is not geodesically monotone for $n\ge4$: for every
+sufficiently large $t$ the heat kernel \emph{increases} along a minimizing
+geodesic.
+\end{theorem}
+
+\begin{theorem}[$\SU(3)$ at large times]\label{thm:C}
+$S\ge0$ on $\mathcal M$ for $n=3$, with equality exactly on the
+$\Wgroup\times\{\pm1\}$-orbits of $0$, of $(\pi,0,-\pi)$ and of
+$\tfrac{2\pi}{3}(2,-1,-1)$ --- thirteen points in all. Consequently
+$\SU(3)$ is geodesically monotone for all sufficiently large times.
+\end{theorem}
+
+The dichotomy between Theorems \ref{thm:B} and \ref{thm:C} is not an
+artefact of small rank. In \S\ref{sec:coincidence} we show that along the
+relevant family of alcove edges $S$ factors, and that the two outer
+factors share a zero precisely when $2(n-2)=n-1$, that is, only when
+$n=3$.
+
+For $\SU(3)$ we can say more only numerically.
+
+\begin{conjecture}\label{conj:D}
+$\SU(3)$ is geodesically monotone at every time $t>0$.
+\end{conjecture}
+
+\noindent
+Numerical evidence is described in \S\ref{sec:numerics}: over roughly
+$7\times10^5$ candidate points per scale, at $100$--$900$ significant
+digits, the maximum of $R_s/|x|^2$ over $\mathcal M$ is negative at every
+$s$ tested in $[0.1,60]$, with largest value $-1.6\times10^{-26}$. For
+$\SU(4)$, by contrast, the failure has a threshold: it is monotone for
+small times and fails for large ones, with critical scale
+$s^{*}\in[0.725,0.747]$.
+
+\subsection*{Relation to the hexagonal torus}
+A referee will immediately ask whether Theorem \ref{thm:C} is a restatement
+of Burchard--Mart\'inez's honeycomb example, and it is worth answering at
+once. Their Proposition 3.1 concerns the flat $2$-torus $\R^2/\Lambda$ for
+$\Lambda$ the regular triangular lattice, which is exactly the $A_2$ root
+lattice; that torus is therefore isometric to the maximal torus of
+$\SU(3)$, and the hexagonal alcove geometry which drives our
+\S\ref{sec:su3} is the same geometry that drives theirs. The statement
+that the hexagonal flat torus is geodesically monotone is
+\emph{theirs}, and we claim no part of it.
+
+Theorem \ref{thm:C} does not follow from it. The maximal torus
+$T\subset\SU(3)$ is totally geodesic, but the heat kernel of $\SU(3)$
+restricted to $T$ is not the heat kernel of $T$: the two differ by the Weyl
+denominator, and the spectral expansions are over different index sets.
+$\SU(3)$ is an $8$-dimensional non-flat manifold and Theorem \ref{thm:C}
+concerns all of its minimizing geodesics, not only those tangent to $T$.
+What is fair to say is that \cite{BM} makes $\SU(3)$ the obvious next
+object to examine, and that is how we came to it.
+
+\subsection*{Two further points of contact}
+Regev and Stephens-Davidowitz \cite{RSD} prove ``monotonicity properties
+of the heat kernel on flat tori'', but their monotonicity is in the
+Gaussian width parameter and under passage to sublattices, never spatial
+monotonicity along geodesics; the results are disjoint from ours.
+Baernstein's minimum problem for heat kernels of flat tori \cite{Baer} is
+likewise a question about which \emph{lattice} extremizes a heat-kernel
+quantity, not about the spatial profile on a fixed manifold. The
+classical literature on positive trigonometric sums (Fej\'er--Jackson,
+Vietoris, Askey--Steinig) concerns $\sum_k a_k\sin kx$ -- fixed
+coefficients against integer multiples of one variable -- whereas in
+\eqref{eq:S} the coefficients \emph{are} the variables and the domain is a
+polytope. We have been unable to locate the inequality of Theorem
+\ref{thm:C} in the literature, but we do not claim it is new.
+
+% =====================================================================
+\section{Minimal directions form a convex polytope}\label{sec:polytope}
+% =====================================================================
+
+Equip $\su(n)$ with the bi-invariant metric induced by
+$\langle X,Y\rangle=-\tr(XY)$, and identify
+\[
+   V=\Bigl\{x\in\R^n:\textstyle\sum_j x_j=0\Bigr\}
+   \;\longrightarrow\;\mathfrak t\subset\su(n),
+   \qquad x\longmapsto i\,\mathrm{diag}(x_1,\dots,x_n),
+\]
+so that $|x|^2=\sum_j x_j^2$ and
+$\exp(x)=\mathrm{diag}(e^{ix_1},\dots,e^{ix_n})$. The kernel of $\exp$ on
+$\mathfrak t$ is $2\pi Q$, where
+\[
+   Q=\Bigl\{ \nu\in\Z^n:\textstyle\sum_j \nu_j=0\Bigr\}
+\]
+is the coroot lattice. The Weyl group $\Wgroup=S_n$ acts by permuting
+coordinates. Every element of $\su(n)$ is $\Ad$-conjugate into
+$\mathfrak t$ and conjugation is an isometry, so no generality is lost by
+restricting attention to $V$.
+
+\begin{lemma}\label{lem:linear}
+For $x\in V$,
+\[
+   d\bigl(e,\exp x\bigr)^2=\min_{w\in \Wgroup,\ \nu\in Q}|wx-2\pi\nu|^2 ,
+\]
+and consequently $x\in\mathcal M$ if and only if
+\begin{equation}\label{eq:minimality}
+   \langle wx,\nu\rangle \;\le\; \pi|\nu|^2
+   \qquad\text{for all } w\in \Wgroup,\ \nu\in Q .
+\end{equation}
+In particular $\mathcal M$ is an intersection of closed half-spaces, each
+containing the origin in its interior; it is a convex polytope with
+$0$ in its interior, and in particular star-shaped about $0$.
+\end{lemma}
+
+\begin{proof}
+$\SU(n)$ is compact and the metric bi-invariant, so every geodesic through
+$e$ is a one-parameter subgroup and
+$d(e,g)^2=\min\{|y|^2: y\in\su(n),\ \exp y=g\}$. Conjugating into
+$\mathfrak t$ and using $\exp^{-1}(\exp x)\cap\mathfrak t=\Wgroup x+2\pi Q$
+gives the displayed formula. Now $t\mapsto\exp(tx)$ minimizes on $[0,1]$
+exactly when $|x|^2\le|wx-2\pi\nu|^2$ for all $w,\nu$. Since $|wx|=|x|$,
+expanding the right-hand side cancels the quadratic terms and leaves
+$0\le-4\pi\langle wx,\nu\rangle+4\pi^2|\nu|^2$, which is
+\eqref{eq:minimality}. Each such constraint is a closed half-space in $x$,
+and each contains $0$ in its interior because $0<\pi|\nu|^2$ for
+$\nu\neq0$. The intersection is bounded: taking $\nu=e_i-e_j$ gives
+$x_i-x_j\le2\pi$ for all $i,j$, hence
+$\max_j x_j-\min_j x_j\le2\pi$, and on $V$ this defines a bounded set.
+\end{proof}
+
+The description of the minimizing geodesics of $\SU(n)$ in the
+bi-invariant metric is not new; see Pertici and Dolcetti \cite{DP} for a
+recent study of the Riemannian geometry of $\SU(n)$ in this metric. What
+we use is
+not the description but its \emph{shape} -- that \eqref{eq:minimality} is
+linear, so that the question of monotonicity at large times becomes the
+sign of a fixed trigonometric polynomial on a convex body.
+
+Although $Q$ is infinite, only finitely many of the constraints
+\eqref{eq:minimality} can ever be active, and for the specific vectors we
+need the count is very small.
+
+\begin{lemma}\label{lem:cutoff}
+Let $x\in V$. If $|\nu|\ge|x|/\pi$ then \eqref{eq:minimality} holds for
+$\nu$ and every $w$. Hence $x\in\mathcal M$ if and only if
+\eqref{eq:minimality} holds for the finitely many $\nu\in Q$ with
+$|\nu|<|x|/\pi$.
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz, $\langle wx,\nu\rangle\le|wx|\,|\nu|=|x|\,|\nu|$. If
+$|\nu|\ge|x|/\pi$ then $|x|\,|\nu|\le\pi|\nu|^2$.
+\end{proof}
+
+The shortest non-zero vectors of $Q$ are the roots $e_i-e_j$, with
+$|\nu|^2=2$; the next shell has $|\nu|^2=4$ for $n\ge4$ (vectors
+$e_i+e_j-e_k-e_l$) and $|\nu|^2=6$ for $n=3$ (vectors $2e_i-e_j-e_k$).
+
+% =====================================================================
+\section{The large-time limit}\label{sec:largetime}
+% =====================================================================
+
+Let $\widehat{G}$ denote the set of isomorphism classes of irreducible
+unitary representations of $G=\SU(n)$, $d_\lambda$ the dimension and
+$\chi_\lambda$ the character of $\lambda$, and $C_\lambda\ge0$ the value
+of the Casimir, so that $-\Delta$ acts on the $\lambda$-isotypic component
+of $L^2(G)$ by $C_\lambda$. With $\vol(G)$ normalised to $1$, the heat
+kernel based at $e$ is the class function
+\begin{equation}\label{eq:PW}
+   K_s(g)\;=\;\sum_{\lambda\in\widehat G} d_\lambda\,\chi_\lambda(g)\,
+             e^{-sC_\lambda},
+\end{equation}
+convergent in $C^\infty$ for every $s>0$.
+
+\begin{lemma}\label{lem:casimir}
+For $G=\SU(n)$ the minimum of $C_\lambda$ over non-trivial $\lambda$ is
+attained exactly at the defining representation $\omega_1$ and its dual
+$\omega_{n-1}$ (which coincide when $n=2$).
+\end{lemma}
+
+\begin{proof}
+With $C_\lambda=\langle\lambda,\lambda+2\rho\rangle$ one computes
+$C_{\omega_k}=k(n-k)(n+1)/n$ for the fundamental weights, and
+$k\mapsto k(n-k)$ is minimised over $1\le k\le n-1$ exactly at $k=1$ and
+$k=n-1$. For a general dominant weight $\lambda=\sum_k a_k\omega_k$ write
+$C_\lambda=|\lambda+\rho|^2-|\rho|^2$ with
+$\lambda+\rho=\sum_k(a_k+1)\omega_k$. In type $A_{n-1}$ every inner
+product of fundamental weights,
+$\langle\omega_j,\omega_k\rangle=\min(j,k)\bigl(n-\max(j,k)\bigr)/n$, is
+strictly positive, so $|\lambda+\rho|^2$ is strictly increasing in each
+$a_k$. The minimum of $C_\lambda$ over non-zero dominant $\lambda$ is
+therefore attained when exactly one $a_k$ equals $1$ and the rest vanish,
+that is, at a fundamental weight.
+\end{proof}
+
+Thus $C_{\min}=C_{\omega_1}=(n^2-1)/n$, with Laplace multiplicity
+$2n^2$ for $n\ge3$ and $4$ for $n=2$.
+
+\begin{proof}[Proof of Theorem \ref{thm:A}]
+The first assertion is Lemma \ref{lem:linear}. For the limit, differentiate
+\eqref{eq:PW} along the ray $t\mapsto tx$ and evaluate at $t=1$; the term
+$\lambda=0$ is constant and contributes nothing, so
+\[
+   e^{sC_{\min}}R_s(x)
+   =\sum_{\lambda\neq0} d_\lambda\,e^{-s(C_\lambda-C_{\min})}\,
+     \frac{d}{dt}\Big|_{t=1}\chi_\lambda(\exp tx).
+\]
+By Lemma \ref{lem:casimir} the exponential equals $1$ exactly for
+$\lambda\in\{\omega_1,\omega_{n-1}\}$ and tends to $0$ for every other
+$\lambda$. The tail may be passed to the limit termwise: writing
+$\chi_\lambda(\exp tx)=\sum_\mu m_\mu e^{it\langle\mu,x\rangle}$ over the
+weights of $\lambda$ with multiplicities $m_\mu$ summing to $d_\lambda$,
+\[
+   \Bigl|\tfrac{d}{dt}\chi_\lambda(\exp tx)\Bigr|
+   \;\le\;\sum_\mu m_\mu\,|\langle\mu,x\rangle|
+   \;\le\;d_\lambda\,|x|\,|\lambda+\rho| ,
+\]
+so the tail is bounded by
+$|x|\sum_\lambda d_\lambda^2|\lambda+\rho|\,e^{-s(C_\lambda-C_{\min})}$,
+in which $d_\lambda$ and $|\lambda+\rho|$ grow polynomially in
+$|\lambda|$ while $C_\lambda=|\lambda+\rho|^2-|\rho|^2$ grows
+quadratically; the series therefore converges for every $s>0$ and tends to
+$0$ as $s\to\infty$, uniformly for $x$ in the compact set $\mathcal M$.
+Now for $n\ge3$,
+\[
+   \chi_{\omega_1}(\exp tx)=\sum_j e^{itx_j},
+   \qquad
+   \chi_{\omega_{n-1}}(\exp tx)=\overline{\chi_{\omega_1}(\exp tx)},
+\]
+so that
+$\chi_{\omega_1}+\chi_{\omega_{n-1}}=2\sum_j\cos(tx_j)$ and
+\[
+   \frac{d}{dt}\Big|_{t=1}\bigl(\chi_{\omega_1}+\chi_{\omega_{n-1}}\bigr)
+   (\exp tx) = -2\sum_j x_j\sin x_j=-2S(x).
+\]
+Both representations have dimension $n$, whence the limit is $-2n\,S(x)$.
+For $n=2$ the defining representation is self-dual and is counted once,
+giving $-2S(x)$.
+
+For the final assertion: $\SU(n)$ is homogeneous, so it is geodesically
+monotone at time $s$ if and only if $R_s\le0$ on $\mathcal M$, the
+derivative along a minimizing geodesic at its endpoint being $R_s$ up to a
+positive factor. Since $\mathcal M$ is compact and the convergence is
+uniform, $S\ge0$ on $\mathcal M$ gives $R_s\le0$ on $\mathcal M$ for all
+large $s$, and $S(x)<0$ for some $x\in\mathcal M$ gives $R_s(x)>0$ for all
+large $s$.
+\end{proof}
+
+\begin{remark}
+Theorem \ref{thm:A} removes the analysis from the problem entirely. What
+remains is the sign of one explicit trigonometric polynomial on one
+explicit convex polytope.
+\end{remark}
+
+% =====================================================================
+\section{Failure for $n\ge4$}\label{sec:counterexample}
+% =====================================================================
+
+\begin{proof}[Proof of Theorem \ref{thm:B}]
+Take $x^{*}=(2,\,2,\,2\pi-6,\,2-2\pi)\in\R^4$.
+
+\emph{Step 1: $x^{*}\in V$.} The coordinates sum to
+$2+2+(2\pi-6)+(2-2\pi)=0$.
+
+\emph{Step 2: $x^{*}\in\mathcal M$.} We have
+\[
+   |x^{*}|^2=4+4+(2\pi-6)^2+(2-2\pi)^2=26.4258\ldots,
+   \qquad \frac{|x^{*}|^2}{\pi^2}=2.6775\ldots<4 .
+\]
+By Lemma \ref{lem:cutoff} only $\nu\in Q$ with $|\nu|^2<2.68$ need be
+tested, and the only such vectors are the roots $e_i-e_j$, with
+$|\nu|^2=2$. For those, \eqref{eq:minimality} reads
+$\max_j x^{*}_j-\min_j x^{*}_j\le2\pi$. Since $3<\pi<4$ we have
+$0<2\pi-6<2$, so the largest coordinate is $2$ and the smallest is
+$2-2\pi$, and
+\[
+   \max_j x^{*}_j-\min_j x^{*}_j = 2-(2-2\pi)=2\pi .
+\]
+The constraint holds with equality: $x^{*}$ lies on the boundary of
+$\mathcal M$, so the geodesic is minimizing, though tied with a
+competitor.
+
+\emph{Step 3: $S(x^{*})<0$.} Using
+$\sin(2\pi-6)=-\sin6$ and $\sin(2-2\pi)=\sin2$,
+\begin{align*}
+   S(x^{*}) &= 2\cdot 2\sin2+(2\pi-6)(-\sin 6)+(2-2\pi)\sin2\\
+            &= (6-2\pi)\sin 2+(6-2\pi)\sin 6\\
+            &= (6-2\pi)\bigl(\sin2+\sin6\bigr)
+             \;=\;2\,(6-2\pi)\,\cos 2\,\sin 4 ,
+\end{align*}
+by the identity $\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}{2}
+\cos\frac{\alpha-\beta}{2}$. Each factor is negative:
+\[
+  \begin{array}{lll}
+    6-2\pi<0 & \text{because} & \pi>3;\\
+    \cos 2<0 & \text{because} & \tfrac\pi2<2<\pi,\ \text{i.e.}\ \pi<4;\\
+    \sin 4<0 & \text{because} & \pi<4<2\pi .
+  \end{array}
+\]
+Hence $S(x^{*})=2\,(6-2\pi)\cos2\,\sin4<0$. (Its value is
+$-0.1783733074\ldots$, but no numerical evaluation is required.)
+
+\emph{Step 4: all $n\ge4$.} Let $\tilde x=(x^{*},0,\dots,0)\in\R^n$. Then
+$\sum_j\tilde x_j=0$, $|\tilde x|=|x^{*}|$, so Lemma \ref{lem:cutoff}
+again leaves only the roots, and $\max_j\tilde x_j-\min_j\tilde x_j=2\pi$
+still, because $0$ lies between $2-2\pi$ and $2$. Thus
+$\tilde x\in\mathcal M$. Finally $0\cdot\sin0=0$, so
+$S(\tilde x)=S(x^{*})<0$.
+
+The conclusion now follows from Theorem \ref{thm:A}.
+\end{proof}
+
+\begin{remark}[A strictly minimal witness]
+Because $\mathcal M$ is star-shaped about $0$, the vector $\theta x^{*}$
+lies in the interior of $\mathcal M$ for every $\theta\in(0,1)$, and
+$S(\theta x^{*})<0$ persists for every $\theta$ down to
+$\theta_0=0.98425\ldots$. For instance $\theta=0.999$ gives a strictly
+minimizing geodesic with $S\approx-0.1673$. The boundary position of
+$x^{*}$ is therefore a convenience, not a feature of the counterexample.
+\end{remark}
+
+% =====================================================================
+\section{Why $n=3$: an integer coincidence}\label{sec:coincidence}
+% =====================================================================
+
+The witness of Theorem \ref{thm:B} is not isolated; it belongs to a
+one-parameter family along an edge of the alcove, on which $S$ factors
+completely.
+
+\begin{proposition}\label{prop:edge}
+Fix $n\ge3$ and let
+\[
+   x(a)=\bigl(\underbrace{a,\dots,a}_{n-2},\;
+              2\pi-(n-1)a,\;a-2\pi\bigr),
+   \qquad a\in\R .
+\]
+Then $\sum_j x_j(a)=0$ and
+\begin{equation}\label{eq:edgefactor}
+   S\bigl(x(a)\bigr)
+   \;=\;2\bigl((n-1)a-2\pi\bigr)\,
+        \cos\!\Bigl(\tfrac{(n-2)a}{2}\Bigr)\,
+        \sin\!\Bigl(\tfrac{na}{2}\Bigr).
+\end{equation}
+The outer factors vanish at $a=2\pi/(n-1)$ and at $a=\pi/(n-2)$
+respectively, and these two values coincide if and only if
+$2(n-2)=n-1$, that is, if and only if $n=3$.
+\end{proposition}
+
+\begin{proof}
+The sum of the coordinates is
+$(n-2)a+2\pi-(n-1)a+a-2\pi=0$. Write $m=(n-1)a-2\pi$, so the last two
+coordinates are $-m$ and $a-2\pi$. Using
+$\sin(-m)=-\sin m$ and $\sin(a-2\pi)=\sin a$,
+\[
+   S(x(a))=(n-2)a\sin a+m\sin m+(a-2\pi)\sin a
+          =m\sin a+m\sin m
+          =m(\sin a+\sin m),
+\]
+since $(n-2)a+a-2\pi=(n-1)a-2\pi=m$. Now
+$\sin a+\sin m=2\sin\frac{a+m}{2}\cos\frac{a-m}{2}$ with
+\[
+   \frac{a+m}{2}=\frac{na}{2}-\pi,
+   \qquad
+   \frac{a-m}{2}=\pi-\frac{(n-2)a}{2},
+\]
+so that $\sin\frac{a+m}{2}=-\sin\frac{na}{2}$ and
+$\cos\frac{a-m}{2}=-\cos\frac{(n-2)a}{2}$. The two sign changes cancel,
+giving \eqref{eq:edgefactor}. The stated zeros are immediate, and
+$2\pi/(n-1)=\pi/(n-2)$ rearranges to $2(n-2)=n-1$, i.e.\ $n=3$.
+\end{proof}
+
+For $n=3$, \eqref{eq:edgefactor} reads
+$S=4(a-\pi)\cos(a/2)\sin(3a/2)$, and the first two factors vanish at the
+\emph{same} point $a=\pi$; their product is therefore $\le0$ throughout,
+while $\sin(3a/2)\le0$ on the relevant range $a\in[2\pi/3,4\pi/3]$, so
+$S\ge0$. For $n=4$ the zeros are $a=2\pi/3$ and $a=\pi/2$, which are
+distinct, and on the gap $(\pi/2,2\pi/3)$ all three factors are negative,
+so $S<0$; taking $a=2$ recovers Theorem \ref{thm:B}. For every $n\ge4$ the
+same holds on the non-empty interval
+\[
+   \Bigl(\max\bigl\{\tfrac{\pi}{n-2},\ \tfrac{2\pi}{n}\bigr\},\
+         \tfrac{2\pi}{n-1}\Bigr),
+\]
+on which $(n-1)a-2\pi<0$, $\tfrac{(n-2)a}{2}\in(\tfrac\pi2,\pi)$ and
+$\tfrac{na}{2}\in(\pi,2\pi)$, so all three factors of
+\eqref{eq:edgefactor} are negative and $S<0$. The single padded witness of
+Theorem \ref{thm:B} already suffices, but this shows the failure is not
+isolated: it occupies an interval of the edge for every $n\ge4$.
+
+% =====================================================================
+\section{$\SU(3)$ at large times}\label{sec:su3}
+% =====================================================================
+
+We now prove Theorem \ref{thm:C}. Throughout $n=3$.
+
+\begin{lemma}\label{lem:hexagon}
+For $n=3$,
+$\mathcal M=\bigl\{x\in V:\max_j x_j-\min_j x_j\le2\pi\bigr\}$,
+a regular hexagon.
+\end{lemma}
+
+\begin{proof}
+The inclusion $\subseteq$ is the case $\nu=e_i-e_j$ of
+\eqref{eq:minimality}. Conversely, that hexagon has as its six vertices
+the orbit of $\frac{2\pi}{3}(2,-1,-1)$ under $\Wgroup\times\{\pm1\}$, each
+of norm-squared $\frac{8\pi^2}{3}$, so
+$|x|^2/\pi^2\le\frac83$ throughout. By Lemma \ref{lem:cutoff} only $\nu$
+with $|\nu|^2<\frac83$ need be checked; the shortest non-zero vectors of
+$Q$ are the six roots, with $|\nu|^2=2$, and for $n=3$ the next shell has
+$|\nu|^2=6$. Only the roots qualify, and their constraints define the
+hexagon.
+\end{proof}
+
+\begin{lemma}\label{lem:onebig}
+If $x\in\mathcal M$ and $n=3$, then at most one coordinate of $x$ satisfies
+$|x_j|>\pi$.
+\end{lemma}
+
+\begin{proof}
+If two coordinates were $>\pi$, the third would be $<-2\pi$ by
+$\sum_jx_j=0$, and the spread would exceed $3\pi>2\pi$. If two were
+$<-\pi$, apply the same argument to $-x$. If one were $>\pi$ and another
+$<-\pi$, their difference would exceed $2\pi$. Each case contradicts
+Lemma \ref{lem:hexagon}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:C}]
+Since $S(-x)=S(x)$ and $S$ is symmetric in the coordinates, we may argue
+up to the action of $\Wgroup\times\{\pm1\}$.
+
+\emph{Case 1: $|x_j|\le\pi$ for all $j$.} Then $x_j$ and $\sin x_j$ have
+the same sign for each $j$, so every term of \eqref{eq:S} is $\ge0$ and
+$S(x)\ge0$. Equality forces every $x_j\in\{0,\pm\pi\}$, which under
+$\sum_jx_j=0$ leaves the orbits of $0$ and of $(\pi,0,-\pi)$.
+
+\emph{Case 2: exactly one coordinate has modulus $>\pi$.} By Lemma
+\ref{lem:onebig} this is the only remaining case; after a permutation and
+a sign flip, say $x=(u,v,w)$ with $u>\pi$. From Lemma \ref{lem:hexagon},
+$u-w\le2\pi$ and $u-v\le2\pi$; adding these and using $v+w=-u$ gives
+$3u\le4\pi$, so $u\in(\pi,4\pi/3]$. Write
+\[
+   p=\tfrac{u}{2}\in\bigl(\tfrac\pi2,\tfrac{2\pi}{3}\bigr],
+   \qquad v=-p+r,\quad w=-p-r ,
+\]
+which is consistent with $v+w=-u$. The constraints $u-v\le2\pi$ and
+$u-w\le2\pi$ become $|r|\le R:=2\pi-3p$, and $R\ge0$ exactly on the stated
+range of $p$. Since $t\mapsto t\sin t$ is even,
+\begin{align*}
+   v\sin v+w\sin w
+   &=(p-r)\sin(p-r)+(p+r)\sin(p+r)\\
+   &=p\bigl[\sin(p-r)+\sin(p+r)\bigr]+r\bigl[\sin(p+r)-\sin(p-r)\bigr]\\
+   &=2p\sin p\cos r+2r\cos p\sin r ,
+\end{align*}
+so that, writing $\Phi(p,r):=S(u,v,w)$,
+\begin{equation}\label{eq:Phi}
+   \Phi(p,r)=2p\sin2p+2p\sin p\cos r+2r\cos p\sin r .
+\end{equation}
+We claim $\Phi(p,\cdot)$ is strictly concave on $[-R,R]$. Differentiating
+\eqref{eq:Phi} twice,
+\[
+   \partial_r^2\Phi=-2p\sin p\cos r+2\cos p\,\bigl(2\cos r-r\sin r\bigr).
+\]
+Put $p=\frac\pi2+\varepsilon$ with $\varepsilon\in(0,\pi/6]$, so that
+$\cos p=-\sin\varepsilon$ and $R=\frac\pi2-3\varepsilon$; in particular
+$|r|\le R<\pi/2$, so $\cos r>0$. On $[\pi/2,2\pi/3]$ the function
+$p\mapsto p\sin p$ attains its minimum $\pi/2$ at $p=\pi/2$, and
+$\cos r\ge\cos R=\sin3\varepsilon$; hence the first term is at most
+$-\pi\sin3\varepsilon$. For the second, $2\cos r-r\sin r$ has derivative
+$-3\sin r-r\cos r<0$ on $(0,\pi/2)$, so it decreases from $2$ to $-\pi/2$
+and $|2\cos r-r\sin r|\le2$ there; hence the second term is at most
+$4\sin\varepsilon$. Therefore
+\[
+   \partial_r^2\Phi\;\le\;-\pi\sin3\varepsilon+4\sin\varepsilon
+   \;=\;-\sin\varepsilon\bigl[\pi(3-4\sin^2\varepsilon)-4\bigr]\;<\;0,
+\]
+using $\sin3\varepsilon=\sin\varepsilon\,(3-4\sin^2\varepsilon)$ and,
+for the final inequality, $\sin\varepsilon\le\sin\frac\pi6=\frac12$, which
+gives $\pi(3-4\sin^2\varepsilon)\ge2\pi>4$.
+
+A strictly concave function on an interval attains its minimum at an
+endpoint, so it suffices to bound $\Phi(p,\pm R)$. At $r=\pm R$ the triple
+$(u,v,w)$ is, up to order, $(u,\,2\pi-2u,\,u-2\pi)$, which is the family
+$x(a)$ of Proposition \ref{prop:edge} with $n=3$ and $a=u$. By
+\eqref{eq:edgefactor},
+\[
+   \Phi(p,\pm R)=4(u-\pi)\cos\tfrac{u}{2}\sin\tfrac{3u}{2}.
+\]
+For $u\in(\pi,4\pi/3]$ we have $u-\pi>0$, $\cos\frac u2<0$ (as
+$\frac u2\in(\frac\pi2,\frac{2\pi}{3}]$) and $\sin\frac{3u}{2}\le0$ (as
+$\frac{3u}{2}\in(\frac{3\pi}{2},2\pi]$), so $\Phi(p,\pm R)\ge0$, with
+equality only at $u=4\pi/3$, i.e.\ at
+$x=\frac{2\pi}{3}(2,-1,-1)$. Hence $S\ge0$ throughout Case 2, and the
+equality set is as claimed. Theorem \ref{thm:A} completes the proof.
+\end{proof}
+
+% =====================================================================
+\section{Numerical evidence, and the critical scale}\label{sec:numerics}
+% =====================================================================
+
+Theorems \ref{thm:B} and \ref{thm:C} concern the limit $s\to\infty$. The
+behaviour at finite time was explored numerically by evaluating
+\eqref{eq:PW} and its radial derivative directly, in arbitrary precision,
+over $\mathcal M$; the code is available at
+\url{https://github.com/chcaru/heat-kernel-monotonicity} and the
+computations reported here were carried out at $100$--$900$ significant
+digits, with the leading candidates at each scale re-adjudicated at higher
+precision.
+
+For $\SU(3)$, sampling roughly $7\times10^5$ candidate points per scale
+(interior samples at three concentrations, radial projections onto
+$\partial\mathcal M$, projections onto the Weyl walls, and two families of
+gradient ascent), the maximum of $R_s(x)/|x|^2$ over $\mathcal M$ is
+negative at every $s$ tested in $[0.1,60]$, the largest value being
+$-1.6\times10^{-26}$ at $s=0.1$. This is the evidence for Conjecture
+\ref{conj:D}. As $s$ grows the maximiser converges to the points where
+the large-time limit vanishes exactly, namely the orbits identified in
+Theorem \ref{thm:C}: $\SU(3)$ satisfies the property but saturates it.
+
+For $\SU(4)$ the failure has a threshold. Scanning $\mathcal M$:
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cccccc}
+ s & 0.20 & 0.60 & 1.00 & 2.40 & 6.00 & 60.0\\\hline
+ \max_{\mathcal M} R_s/|x|^2
+   & \text{\small$-1.7e{-}13$} & \text{\small$-1.2e{-}7$}
+   & \text{\small$+5.6e{-}3$} & \text{\small$+5.2e{-}2$}
+   & \text{\small$+6.7e{-}2$} & \text{\small$+6.75e{-}2$}
+\end{array}
+\]
+Bisecting on the sign of $\max_{\mathcal M}R_s$ brackets the critical
+scale as $s^{*}\in[0.725,0.747]$, i.e.\ $s^{*}\approx0.736$. That the
+failure has a threshold is sharper than a bare counterexample, and it is
+the natural quantitative form of the question: the positive results of
+\cite{BM} hold for all $t$, whereas their counterexamples, like ours, are
+large-$t$ phenomena.
+
+As a check on the machinery, the case $n=2$ was computed both by
+\eqref{eq:PW} and, independently, by Poisson summation on the round
+$S^3$ --- to which $\SU(2)$ with the bi-invariant metric is isometric ---
+the two routes agreeing to $10^{-16}$ at twenty test points. We stress
+that $\SU(2)$ is \emph{not} a new example: as the round $S^3$ it is
+covered by \cite[Thm.~1.1]{BM} and, before that, by Cheeger--Yau
+\cite{CY} and \cite{AOCMM}; sharp two-sided estimates for the sphere's
+heat kernel are in \cite{NSS}.
+
+% =====================================================================
+\section{Remarks and questions}\label{sec:remarks}
+% =====================================================================
+
+\subsection{The multiplicity heuristic}
+Burchard and Mart\'inez observe \cite[\S2]{BM} that ``in known cases where
+monotonicity holds, all non-trivial eigenvalues have large multiplicity'',
+and suggest that this may be connected to their necessary conditions. On
+$\SU(n)$ every non-trivial Laplace eigenvalue has large multiplicity for
+every $n$ --- the smallest is $4,18,32,50,\dots$ at $n=2,3,4,5$ --- so the
+heuristic predicts monotonicity throughout the family. By Theorem
+\ref{thm:B} it fails from $n=4$ onwards. Large multiplicity is therefore
+not, on its own, the right mechanism.
+
+\subsection{The necessary conditions are automatic here}
+The load-bearing necessary condition of \cite{BM} is their equation
+(2.3): if the heat kernel is geodesically decreasing along a sequence of
+times not converging to zero, then for every eigenspace of a positive
+eigenvalue, with $\{\phi_i\}_{i\le m}$ an orthonormal basis,
+\[
+   \phi_1(x)^2+\cdots+\phi_m(x)^2=\frac{m}{\vol(M)}
+   \qquad\text{for all }x\in M
+\]
+\cite[Thm.~2.4]{BM}. On any compact homogeneous space this holds
+identically: the left-hand side is the diagonal of the reproducing kernel
+of an isometry-invariant subspace, hence constant, and integrating fixes
+the constant at $m/\vol(M)$. For a compact group,
+Peter--Weyl gives it in one line, since
+$\sum_{ij}|\pi^\lambda_{ij}(x)|^2=\tr(\pi(x)\pi(x)^{*})=d_\lambda$. This
+is the addition formula for eigenfunctions of the Laplacian, due to
+Gin\'e \cite{Gine}, and classical on spheres as Uns\"old's theorem; we
+claim no part of it. It follows that \cite[Thm.~2.4]{BM} cannot detect the
+failure at $n\ge4$. We note, however, that the
+same is true of the flat tori in \cite{BM} --- every flat torus is
+homogeneous --- including the non-rectangular ones which they prove are
+not monotone. The phenomenon is thus already visible in \cite{BM}, and we
+record it only to explain why a different mechanism is needed.
+
+\subsection{Questions}
+\begin{question}
+Is $\SU(3)$ geodesically monotone at every $t>0$ (Conjecture
+\ref{conj:D})? The methods here reduce this to a statement about the
+character sum \eqref{eq:PW} at finite $s$, where the factorisation of
+\S\ref{sec:coincidence} is unavailable. Sums-of-squares certificates for
+$\Wgroup$-invariant trigonometric optimisation over an alcove
+\cite{HMMR} appear to be the most promising route.
+\end{question}
+
+\begin{question}
+Which compact simple Lie groups are geodesically monotone? The reduction
+of \S\ref{sec:polytope}--\ref{sec:largetime} is uniform in the root
+system: only the alcove and the analogue of \eqref{eq:S} change. The
+cases $\mathrm{Sp}(n)$, $\mathrm{Spin}(n)$ and $G_2$ are open.
+\end{question}
+
+\begin{question}
+Burchard and Mart\'inez classify the geodesically monotone flat tori of
+rank two. The coroot tori of the simple Lie algebras are natural
+higher-rank candidates --- the $A_2$ case being their honeycomb torus.
+Which of them are monotone?
+\end{question}
+
+% =====================================================================
+\section*{Disclosure}
+% =====================================================================
+
+Symbolic and high-precision numerical exploration, and an independent
+re-derivation of the results reported here, were carried out with the
+assistance of large language model tooling; all statements presented as
+proved were verified by the author. Verification scripts are available at
+\url{https://github.com/chcaru/heat-kernel-monotonicity}.
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AOCMM}
+D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and A.~Mas,
+\emph{Pointwise monotonicity of heat kernels},
+Rev. Mat. Complut. \textbf{36} (2023), no.~1, 207--220.
+
+\bibitem{Baer}
+A.~Baernstein II,
+\emph{A minimum problem for heat kernels of flat tori},
+Contemp. Math. \textbf{201} (1997), 227--243.
+
+\bibitem{BM}
+A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+Trans. Amer. Math. Soc. \textbf{378} (2025), no.~9, 6203--6225.
+
+\bibitem{CY}
+J.~Cheeger and S.-T.~Yau,
+\emph{A lower bound for the heat kernel},
+Comm. Pure Appl. Math. \textbf{34} (1981), no.~4, 465--480.
+
+\bibitem{DP}
+D.~Pertici and A.~Dolcetti,
+\emph{Some Riemannian properties of $\mathrm{SU}_n$ endowed with a
+bi-invariant metric},
+Ann. Mat. Pura Appl. (4) \textbf{204} (2025), 1003--1017.
+
+\bibitem{Gine}
+E.~Gin\'e M.,
+\emph{The addition formula for the eigenfunctions of the Laplacian},
+Adv. Math. \textbf{18} (1975), 102--107.
+
+\bibitem{HMMR}
+E.~Hubert, T.~Metzlaff, P.~Moustrou and C.~Riener,
+\emph{Optimization of trigonometric polynomials with crystallographic
+symmetry and spectral bounds for set avoiding graphs},
+Math. Program. \textbf{213} (2025), 517--573.
+
+\bibitem{NSS}
+A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
+\emph{Sharp estimates of the spherical heat kernel},
+J. Math. Pures Appl. (9) \textbf{129} (2019), 23--33.
+
+\bibitem{RSD}
+O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 749--757.
+
+\end{thebibliography}
+
+\end{document}
