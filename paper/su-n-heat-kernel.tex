@@ -214,9 +214,11 @@ $\SU(3)$ is geodesically monotone at every time $t>0$.
 \end{conjecture}
 
 \noindent
-Numerical evidence is described in \S\ref{sec:numerics}: over roughly
-$7\times10^5$ candidate points per scale, at $100$--$900$ significant
-digits, the maximum of $R_s/|x|^2$ over $\mathcal M$ is negative at every
+Numerical evidence is described in \S\ref{sec:numerics}: over a pool of
+$1.2\times10^{5}$ sampled points of $\mathcal M$, enlarged at each scale
+by gradient ascent and by boundary and Weyl-wall projections, and
+adjudicated at $102$--$258$ significant digits, the maximum of
+$R_s/|x|^2$ over $\mathcal M$ is negative at every
 $s$ tested in $[0.1,60]$, with largest value $-1.6\times10^{-26}$. For
 $\SU(4)$, by contrast, the failure has a threshold: it is monotone for
 small times and fails for large ones, with critical scale
@@ -684,14 +686,15 @@ behaviour at finite time was explored numerically by evaluating
 \eqref{eq:PW} and its radial derivative directly, in arbitrary precision,
 over $\mathcal M$; the code is available at
 \url{https://github.com/chcaru/heat-kernel-monotonicity} and the
-computations reported here were carried out at $100$--$900$ significant
-digits, with the leading candidates at each scale re-adjudicated at higher
-precision.
+computations reported here were carried out at $102$--$258$ significant
+digits, the working precision at each candidate being set from the local
+conditioning of the Weyl denominator and the cancellation in the
+character sum.
 
-For $\SU(3)$, sampling roughly $7\times10^5$ candidate points per scale
-(interior samples at three concentrations, radial projections onto
-$\partial\mathcal M$, projections onto the Weyl walls, and two families of
-gradient ascent), the maximum of $R_s(x)/|x|^2$ over $\mathcal M$ is
+For $\SU(3)$, from a pool of $1.2\times10^{5}$ points sampled from the
+closed alcove at three concentrations, enlarged at each scale by two
+families of gradient ascent and by the radial and Weyl-wall projections
+of the leading candidates, the maximum of $R_s(x)/|x|^2$ over $\mathcal M$ is
 negative at every $s$ tested in $[0.1,60]$, the largest value being
 $-1.6\times10^{-26}$ at $s=0.1$. This is the evidence for Conjecture
 \ref{conj:D}. As $s$ grows the maximiser converges to the points where
@@ -719,7 +722,8 @@ large-$t$ phenomena.
 As a check on the machinery, the case $n=2$ was computed both by
 \eqref{eq:PW} and, independently, by Poisson summation on the round
 $S^3$ --- to which $\SU(2)$ with the bi-invariant metric is isometric ---
-the two routes agreeing to $10^{-16}$ at twenty test points. We stress
+the two routes agreeing to a relative error of at most
+$1.1\times10^{-14}$ at twenty test points. We stress
 that $\SU(2)$ is \emph{not} a new example: as the round $S^3$ it is
 covered by \cite[Thm.~1.1]{BM} and, before that, by Cheeger--Yau
 \cite{CY} and \cite{AOCMM}; sharp two-sided estimates for the sphere's

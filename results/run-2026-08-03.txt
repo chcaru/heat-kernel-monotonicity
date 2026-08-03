@@ -1,0 +1,331 @@
+device = cuda  (NVIDIA GeForce RTX 5090)
+
+==============================================================================
+(0) validation of the character / heat-kernel machinery
+==============================================================================
+   [ok]   N=2: all 8 Weyl dimensions are positive integers (max defect 0.0e+00)
+   [ok]   N=2: lowest dimensions [2, 3, 4, 5] == [2, 3, 4, 5]
+   [ok]   N=2: K_s > 0 on all 96 sampled points
+   [ok]   N=2: analytic radial derivative == finite difference (max rel 5.57e-09)
+   [ok]   N=2: s->infinity limit is -2N*sum(x sin x) (max rel 1.73e-14)
+   [ok]   N=2: trivial rep contributes 0 to R_s
+   [ok]   N=3: all 31 Weyl dimensions are positive integers (max defect 0.0e+00)
+   [ok]   N=3: lowest dimensions [3, 3, 6, 6, 8] == [3, 3, 6, 6, 8]
+   [ok]   N=3: K_s > 0 on all 96 sampled points
+   [ok]   N=3: analytic radial derivative == finite difference (max rel 3.54e-08)
+   [ok]   N=3: s->infinity limit is -2N*sum(x sin x) (max rel 4.92e-11)
+   [ok]   N=3: trivial rep contributes 0 to R_s
+   [ok]   N=4: all 64 Weyl dimensions are positive integers (max defect 0.0e+00)
+   [ok]   N=4: lowest dimensions [4, 4, 6, 10, 15] == [4, 4, 6, 10, 15]
+   [ok]   N=4: K_s > 0 on all 96 sampled points
+   [ok]   N=4: analytic radial derivative == finite difference (max rel 2.56e-09)
+   [ok]   N=4: s->infinity limit is -2N*sum(x sin x) (max rel 1.49e-12)
+   [ok]   N=4: trivial rep contributes 0 to R_s
+   [ok]   N=5: all 85 Weyl dimensions are positive integers (max defect 0.0e+00)
+   [ok]   N=5: lowest dimensions [5, 5, 10, 10, 24] == [5, 5, 10, 10, 24]
+   [ok]   N=5: K_s > 0 on all 96 sampled points
+   [ok]   N=5: analytic radial derivative == finite difference (max rel 6.97e-09)
+   [ok]   N=5: s->infinity limit is -2N*sum(x sin x) (max rel 4.53e-12)
+   [ok]   N=5: trivial rep contributes 0 to R_s
+   [ok]   Weyl dimensions are exact integers (not a float64 division)
+   [ok]   Casimir table is exact integers N*C (float64 C is inexact for N != 2^k)
+   [ok]   arbiter is invariant under a constant shift of x (rel 7.14e-15) -- the Cartan constraint sum(x) = 0 is enforced at working precision
+   [ok]   and that point is monotone (R = -4.892e-20), K_s > 0 certified
+
+==============================================================================
+(H) SU(2) is the round S^3: character sum vs. the classical theta form
+==============================================================================
+        s    theta     R/K (characters)       R/K (theta fn)        rel
+     0.50    0.400    -0.26608896801571    -0.26608896801571   6.26e-16
+     0.50    0.900    -1.33419603309352    -1.33419603309352   3.33e-16
+     0.50    1.400    -3.16146743395457    -3.16146743395457   2.81e-16
+     0.50    2.000    -6.08471471834292    -6.08471471834292   0.00e+00
+     0.50    2.600    -8.24681699698329    -8.24681699698320   1.10e-14
+     1.00    0.400    -0.10608968258473    -0.10608968258473   3.92e-16
+     1.00    0.900    -0.52421654840895    -0.52421654840895   4.24e-16
+     1.00    1.400    -1.20193070565238    -1.20193070565238   5.54e-16
+     1.00    2.000    -2.10295022157665    -2.10295022157665   0.00e+00
+     1.00    2.600    -2.16194196862730    -2.16194196862730   4.11e-16
+     2.00    0.400    -0.02713606311376    -0.02713606311376   2.56e-16
+     2.00    0.900    -0.12801381843361    -0.12801381843361   4.34e-16
+     2.00    1.400    -0.26780686985431    -0.26780686985431   0.00e+00
+     2.00    2.000    -0.38838418021626    -0.38838418021626   1.43e-16
+     2.00    2.600    -0.30999038106590    -0.30999038106590   5.37e-16
+     5.00    0.400    -0.00034391621253    -0.00034391621253   1.58e-16
+     5.00    0.900    -0.00155756482626    -0.00155756482626   4.18e-16
+     5.00    1.400    -0.00305107066063    -0.00305107066063   1.42e-16
+     5.00    2.000    -0.00402701562824    -0.00402701562824   0.00e+00
+     5.00    2.600    -0.00297077875309    -0.00297077875309   1.46e-16
+   [ok]   SU(2) radial log-derivative matches the classical S^3 theta-function heat kernel at t = s/2 -- SU(2) IS the round S^3, so its monotonicity is the known sphere case and must not be claimed as new
+
+==============================================================================
+(A) the SU(4) counterexample, verified directly on the heat kernel
+==============================================================================
+   The published witness (4.37, -0.56, -1.905, -1.905) lies ON a Weyl
+   wall (x_3 = x_4), where A_rho = 0 and chi = 0/0.  We split the pair
+   by +-delta and check the answer is stable as delta -> 0.
+
+      delta   min margin    sum x sin x    R_s (s=20)    |A_rho|  f64 noise
+      3e-03    +0.065160    -0.21970279     +1.757622   6.76e-07   5.81e-04
+      1e-03    +0.090293    -0.21968314     +1.757465   2.57e-07   1.35e-03
+      3e-04    +0.099090    -0.21968091     +1.757447   7.80e-08   4.37e-03
+      1e-04    +0.101603    -0.21968071     +1.757446   2.60e-08   1.31e-02
+   [ok]   witness lies in M (geodesic strictly minimal)
+   [ok]   sum x_j sin x_j < 0 -- the (B-inf) violation
+   [ok]   R_s > 0 in exact arithmetic: K_s INCREASES along this minimal geodesic
+   [ok]   and matches the analytic large-s limit -2N*sum(x sin x) = +1.757446
+
+         s        R_s (f64)     R_s (mpmath)      noise   sign
+      0.25       0.00002074      -0.00008902   1.44e-01   falls
+      0.50      -0.10627001      -0.10626348   7.38e-03   falls
+      1.00      -0.16174442      -0.16177231   1.98e-03   falls
+      1.50       0.51014530       0.51011573   1.58e-03   RISES
+      2.00       1.05466519       1.05463213   1.46e-03   RISES
+      4.00       1.69881951       1.69879367   1.36e-03   RISES
+      8.00       1.75709543       1.75706978   1.35e-03   RISES
+     20.00       1.75749077       1.75746513   1.35e-03   RISES
+     40.00       1.75749077       1.75746513   1.35e-03   RISES
+   [ok]   the increase is present at every s >= 2 tested
+   [ok]   but ABSENT at small s: this witness only rises above a critical scale -- SU(4) monotonicity is a large-time failure, not a short-time one
+
+==============================================================================
+(E) the large-time limit is elementary: sign of S(x) = sum x_j sin x_j
+==============================================================================
+   closed forms on the principal edge (verified against the raw sum):
+      max |S - closed form| over 6 values of a = 1.33e-15
+      [OK] N=3: 2(a-pi) sin(a)(1+2cos a);  N=4: 2(3a-2pi) sin(2a) cos(a)
+
+   N=3 edge, a in [2pi/3, 4pi/3]: the three factors and their product
+              a      a-pi     sin a   1+2cos a             S
+        2.09440   -1.0472   +0.8660    +0.0000 -8.054887e-16
+        2.51327   -0.6283   +0.5878    -0.6180 +4.565001e-01
+        2.93215   -0.2094   +0.2079    -0.9563 +8.328360e-02
+        3.35103   +0.2094   -0.2079    -0.9563 +8.328360e-02
+        3.76991   +0.6283   -0.5878    -0.6180 +4.565001e-01
+        4.18879   +1.0472   -0.8660    -0.0000 +1.610977e-15
+      [OK] min S over the edge = -8.055e-16 >= 0
+
+   max of -c_N S(x)/|x|^2 over M (samples + radial boundary + Weyl walls)
+        N    #points            max    verdict   argmax
+        2     235184  -7.796344e-17         ok   [3.1416, -3.1416]  [OK]
+        3     719046  -1.103750e-09         ok   [4.1888, -2.0944, -2.0944]  [OK]
+        4     959898  +6.912576e-02   VIOLATED   [1.913, 1.9129, 0.5443, -4.3702]  [OK]
+        5     300000  +2.099386e-01   VIOLATED   [4.3608, -0.8123, -0.8123, -0.8137, -1.9224]  [OK]
+        6     359988  +4.508160e-01   VIOLATED   [4.4465, -0.6459, -0.6459, -0.6577, -0.6603, -1.8367]  [OK]
+
+   => the (B-inf) property holds for N = 2, 3 and fails for every N >= 4.
+      For N = 3 the bound is SATURATED (max = 0, at central elements and
+      at (pi, 0, -pi)), so SU(3) is the marginal case.
+   [ok]   large-time limit: -sum x_j sin x_j <= 0 on M for N = 2,3 (saturated) and > 0 for N = 4,5,6 -- elementary, no heat kernel
+
+==============================================================================
+(F) the counterexample in closed form: an explicit one-parameter family
+==============================================================================
+   [ok]   S = m(sin a - sin c) = 2m cos((a+c)/2) sin((a-c)/2)  over 6 N x k x a  (max err 2.13e-14)
+   [ok]   N=3: S = 4(a-pi)cos(a/2)sin(3a/2)   N=4: S = 2(3a-2pi)cos(a)sin(2a)  (err 2.9e-15, 2.9e-15)
+   [ok]   N=3 edge: S >= 0, min = -2.56e-16   -- (a-pi) and cos(a/2) vanish together at a = pi
+   [ok]   N=4 edge: S < 0 exactly on a in (1.57099, 2.09426) = (pi/2, 2pi/3) = (1.57080, 2.09440)
+
+   the SU(4) counterexample, explicitly:
+      x(a) = (a, a, 2pi - 3a, a - 2pi),   a in (pi/2, 2pi/3)
+      strongest at a = 1.911070:  x = [1.91107, 1.91107, 0.549975, -4.372115]
+      sum x_j sin x_j = -0.23098808 < 0,  -c_N S/|x|^2 = +0.06915231 > 0
+   [ok]   and it lies in M (minimality margin +0.000e+00)
+   [ok]   heat kernel RISES along it: R_(s=20) = +1.847899
+
+   strictly interior witnesses (M is star-shaped about 0, so t*x is in M):
+           t       margin         S(t x)        verdict
+       0.999     0.078957    -0.22217334    strict, S<0
+       0.995     0.394784    -0.18643675    strict, S<0
+       0.990     0.789568    -0.14071624    strict, S<0
+       0.980     1.579137    -0.04593522    strict, S<0
+       0.950     3.947842    +0.26202511            S>0
+       0.900     7.895684    +0.83252033            S>0
+   [ok]   strictly interior counterexamples exist
+
+   why SU(3) and nothing else -- an integer coincidence:
+   [ok]   S = 2((N-1)a - 2pi) sin(Na/2) cos((N-2)a/2)  on the top-(N-2) edge (err 5.1e-15)
+        N   2pi/(N-1)    pi/(N-2)   outer zeros
+        3    3.141593    3.141593   COINCIDE -- sign protected
+        4    2.094395    1.570796   distinct -- sign changes on the gap
+        5    1.570796    1.047198   distinct -- sign changes on the gap
+        6    1.256637    0.785398   distinct -- sign changes on the gap
+        7    1.047198    0.628319   distinct -- sign changes on the gap
+   [ok]   2(N-2) = N-1 has the unique solution N = 3
+
+   the strictly interior SU(4) witness padded with zeros:
+      x = [1.909159, 1.909159, 0.549425, -4.367743]
+        N              S       margin                verdict
+        4    -0.22217334     0.078957 strictly in M -> fails
+        5    -0.22217334     0.078957 strictly in M -> fails
+        6    -0.22217334     0.078957 strictly in M -> fails
+        7    -0.22217334     0.078957 strictly in M -> fails
+        8    -0.22217334     0.078957 strictly in M -> fails
+        9    -0.22217334     0.078957 strictly in M -> fails
+   [ok]   one SU(4) witness gives failure for every N >= 4
+   [ok]   closed-form counterexample family: SU(4) fails on the explicit edge x = (a,a,2pi-3a,a-2pi), a in (pi/2, 2pi/3); it pads to every N >= 4; and SU(3) is protected by the unique integer solution of 2(N-2) = N-1
+
+==============================================================================
+(B1) SU(2): max of the radial derivative over M, all scales
+==============================================================================
+   60000 sampled points of M, plus 512 gradient ascents per scale;
+   the top 24 candidates at each scale are decided in mpmath.
+         s  #irrep   f64 upper bd      TRUE max R   dps    verdict
+      0.10      45      1.005e+00   -4.153949e-32   184   monotone
+      0.20      28      8.234e-01   -1.094886e-22   103   monotone
+      0.35      19      5.346e-01   -4.235465e-19   103   monotone
+      0.60      14      3.405e-01   -1.863106e-17   103   monotone
+      1.00      10      2.299e-01   -8.436084e-17   103   monotone
+      1.40       8      1.934e-01   -1.249840e-16   103   monotone
+      1.80       7      1.803e-01   -1.417532e-16   103   monotone
+      2.40       6      1.744e-01   -1.495539e-16   102   monotone
+      3.00       6      1.731e-01   -1.513063e-16   102   monotone
+      6.00       6      1.727e-01   -1.518098e-16   102   monotone
+     12.00       6     -2.119e-07   -1.518100e-16   102   monotone
+     25.00       6     -2.119e-07   -1.518100e-16   102   monotone
+     60.00       6     -2.119e-07   -1.518100e-16   102   monotone
+   [ok]   SU(2): radial derivative <= 0 everywhere on M, every s (max -4.154e-32)
+
+==============================================================================
+(B2) SU(3): max of the radial derivative over M, all scales
+==============================================================================
+   120000 sampled points of M, plus 2048 gradient ascents per scale;
+   the top 40 candidates at each scale are decided in mpmath.
+         s  #irrep   f64 upper bd      TRUE max R   dps    verdict
+      0.10    1170      6.383e-02   -1.624535e-26   129   monotone
+      0.20     414      1.091e-01   -1.727881e-14   129   monotone
+      0.35     193      2.022e-01   -4.305806e-10   128   monotone
+      0.60      98      3.008e-01   -3.280284e-08   128   monotone
+      1.00      52      3.894e-01   -1.519873e-07   127   monotone
+      1.40      33      2.795e-01   -2.119167e-07   127   monotone
+      1.80      25      9.209e-01   -2.310586e-07   127   monotone
+      2.40      21      2.938e-01   -2.376127e-07   127   monotone
+      3.00      21      1.019e+00   -2.385735e-07   127   monotone
+      6.00      21      7.725e-01   -2.387323e-07   127   monotone
+     12.00      21      6.285e-01   -2.387323e-07   127   monotone
+     25.00      21      4.238e-01   -2.387323e-07   127   monotone
+     60.00      21      2.031e-01   -2.387323e-07   127   monotone
+
+   SU(3) maximum over all scales: -1.624535e-26 at s = 0.1
+   attained near x = [4.18879, -2.0944, -2.0944]
+   [ok]   SU(3): radial derivative <= 0 everywhere on M at ALL s (max -1.625e-26) -- monotone for all t, not just at large t
+
+==============================================================================
+(C4) SU(4): max of the radial derivative over M, all scales
+==============================================================================
+   60000 sampled points of M, plus 512 gradient ascents per scale;
+   the top 16 candidates at each scale are decided in mpmath.
+         s  #irrep   f64 upper bd      TRUE max R   dps    verdict
+      0.20    3929      9.131e-01   -1.700925e-13   166   monotone
+      0.35    1165      4.704e-02   -3.152749e-09   165   monotone
+      0.60     392      9.241e-04   -1.157487e-07   164   monotone
+      1.00     154      1.320e-02    5.580362e-03   164      RISES
+      1.40      82      2.639e-02    2.062666e-02   164      RISES
+      1.80      53      4.533e-02    3.639127e-02   164      RISES
+      2.40      40      5.851e-02    5.223778e-02   164      RISES
+      3.00      40      6.658e-02    6.023353e-02   164      RISES
+      6.00      40      7.139e-02    6.728066e-02   164      RISES
+     12.00      40      7.155e-02    6.745045e-02   164      RISES
+     25.00      40      7.155e-02    6.745054e-02   164      RISES
+     60.00      40      7.155e-02    6.745054e-02   164      RISES
+
+   SU(4) maximum 6.745054e-02 at s = 60.0
+   attained near x = [1.92119, 1.91867, 0.51968, -4.35953]
+   [ok]   SU(4): monotonicity FAILS (max radial derivative 6.745e-02 > 0)
+
+==============================================================================
+(C5) SU(5): max of the radial derivative over M, all scales
+==============================================================================
+   60000 sampled points of M, plus 512 gradient ascents per scale;
+   the top 16 candidates at each scale are decided in mpmath.
+         s  #irrep   f64 upper bd      TRUE max R   dps    verdict
+      1.40     127      1.724e-01    1.247775e-01   208      RISES
+      1.80      72      1.708e-01    1.599352e-01   208      RISES
+      2.40      48      2.033e-01    1.944152e-01   208      RISES
+      3.00      48      2.138e-01    2.049113e-01   208      RISES
+      6.00      48      2.170e-01    2.081982e-01   208      RISES
+     12.00      48      2.170e-01    2.083446e-01   208      RISES
+     25.00      48      2.170e-01    2.082979e-01   208      RISES
+     60.00      48      2.170e-01    2.082463e-01   208      RISES
+
+   SU(5) maximum 2.083446e-01 at s = 12.0
+   attained near x = [4.3518, -0.77035, -0.80734, -0.84566, -1.92846]
+   [ok]   SU(5): monotonicity FAILS (max radial derivative 2.083e-01 > 0)
+
+==============================================================================
+(C6) SU(6): max of the radial derivative over M, all scales
+==============================================================================
+   60000 sampled points of M, plus 160 gradient ascents per scale;
+   the top 8 candidates at each scale are decided in mpmath.
+         s  #irrep   f64 upper bd      TRUE max R   dps    verdict
+      2.40      46      5.584e-01    4.358282e-01   258      RISES
+      3.00      46      5.595e-01    4.355192e-01   258      RISES
+      6.00      46      5.597e-01    4.349870e-01   258      RISES
+     12.00      46      5.597e-01    4.326045e-01   258      RISES
+     25.00      46      5.597e-01    4.354811e-01   258      RISES
+     60.00      46      5.597e-01    4.365893e-01   258      RISES
+
+   SU(6) maximum 4.365893e-01 at s = 60.0
+   attained near x = [4.48351, -0.58407, -0.64817, -0.70777, -0.78198, -1.76152]
+   [ok]   SU(6): monotonicity FAILS (max radial derivative 4.366e-01 > 0)
+
+==============================================================================
+(E4) critical scale for SU(4): bisection on sign(max_M R_s)
+==============================================================================
+           s     max R over M   verdict
+     1.60000     2.862984e-02   RISES
+     0.90000     2.996647e-03   RISES
+     0.55000    -3.624190e-08   monotone
+     0.72500    -1.958594e-07   monotone
+     0.81250     1.253647e-03   RISES
+     0.76875     5.522862e-04   RISES
+     0.74688     2.517889e-04   RISES
+   => s*(SU(4)) in [0.72500, 0.74688]
+
+   critical scale:  s*(SU(4)) ~ 0.736
+
+==============================================================================
+(D) multiplicity of the lowest nontrivial Laplace eigenvalue on SU(N)
+==============================================================================
+     N      C_min   #irreps at C_min  real multiplicity
+     2     1.5000                  1                  4
+   [ok]   N=2: lambda_1 has real multiplicity 4 >= 4 (so BM's 'simple lambda_1' obstruction cannot apply)
+     3     2.6667                  2                 18
+   [ok]   N=3: lambda_1 has real multiplicity 18 >= 4 (so BM's 'simple lambda_1' obstruction cannot apply)
+     4     3.7500                  2                 32
+   [ok]   N=4: lambda_1 has real multiplicity 32 >= 4 (so BM's 'simple lambda_1' obstruction cannot apply)
+     5     4.8000                  2                 50
+   [ok]   N=5: lambda_1 has real multiplicity 50 >= 4 (so BM's 'simple lambda_1' obstruction cannot apply)
+
+==============================================================================
+(G) Burchard-Martinez's necessary condition is VACUOUS on SU(N)
+==============================================================================
+   sum_i phi_i^2 = m/vol is forced by unitarity of the irreps, so it
+   holds for EVERY eigenvalue and cannot obstruct anything.
+     N        irrep     d   sum_ij |pi_ij|^2  d (exact)    max dev
+   [ok]   N=2: sampled matrices are in SU(N) (unitarity 8.9e-16, det 4.5e-16)
+     2  fundamental     2     2.000000000000          2   8.88e-16
+   [ok]   N=2: su(N) basis is orthonormal for tr(X^* Y) (dev 2.2e-16)
+     2      adjoint     3     3.000000000000          3   3.55e-15
+   [ok]   N=2: adjoint matrix is real (max |Im| 1.7e-16)
+   [ok]   N=3: sampled matrices are in SU(N) (unitarity 8.9e-16, det 9.0e-16)
+     3  fundamental     3     3.000000000000          3   1.78e-15
+   [ok]   N=3: su(N) basis is orthonormal for tr(X^* Y) (dev 2.2e-16)
+     3      adjoint     8     8.000000000000          8   1.24e-14
+   [ok]   N=3: adjoint matrix is real (max |Im| 1.7e-16)
+   [ok]   N=4: sampled matrices are in SU(N) (unitarity 1.1e-15, det 1.3e-15)
+     4  fundamental     4     4.000000000000          4   1.78e-15
+   [ok]   N=4: su(N) basis is orthonormal for tr(X^* Y) (dev 4.4e-16)
+     4      adjoint    15    15.000000000000         15   1.42e-14
+   [ok]   N=4: adjoint matrix is real (max |Im| 1.7e-16)
+   [ok]   N=5: sampled matrices are in SU(N) (unitarity 1.0e-15, det 1.2e-15)
+     5  fundamental     5     5.000000000000          5   2.66e-15
+   [ok]   N=5: su(N) basis is orthonormal for tr(X^* Y) (dev 4.4e-16)
+     5      adjoint    24    24.000000000000         24   2.49e-14
+   [ok]   N=5: adjoint matrix is real (max |Im| 1.1e-16)
+   [ok]   sum_{ij} |pi_ij(g)|^2 = d for every g and both irreps, so sum_i phi_i^2 = m/vol holds identically on SU(N): BM's Thm 2.4 (and hence Thm 2.2) is vacuous here and cannot see the N >= 4 failure
+
+==============================================================================
+ALL CHECKS PASSED
+elapsed 1479.1 s
+==============================================================================
