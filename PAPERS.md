@@ -100,8 +100,11 @@ Keep as a separate analysis paper. Lead with simplicity, strictly
 negative velocity and interlacing of the zeros for the whole Jacobi
 parameter range. Theorem 4.1 locates the nth zero, including the first
 correction, by counting the windings of a limiting theta function.
-Compare the finite polynomial calculation with
-[Liggett and Vandenberg-Rodes, Section 4](https://arxiv.org/abs/1009.4899).
+The finite root equation coincides with
+[Voit, Equation (5.1)](https://arxiv.org/pdf/2312.02685#page=24).
+Theorem 4.2 gives interlacing across degrees and a fixed-index
+approximation with a fifth-order remainder. Compare the polynomial
+calculation with [Liggett and Vandenberg-Rodes, Section 4](https://arxiv.org/abs/1009.4899).
 The infinite-kernel limit and the angular application each need review.
 The latter uses concavity of the spherical slope in the rank-one paper.
 

@@ -27,7 +27,9 @@ The Jacobi heat kernel from the right endpoint, in the coordinate
 $0\le x\le1$, extends to an entire function with infinitely many
 simple negative zeros. Every zero has strictly negative velocity at every
 positive time. We determine the asymptotics of their positions
-and logarithmic speeds. The product gives strict alternating signs and
+and logarithmic speeds. At fixed index we prove interlacing across
+finite degrees and quantify the error of the particle approximation.
+The product gives strict alternating signs and
 strict time comparisons for logarithmic derivatives of every order
 for all Jacobi parameters greater than $-1$. We apply the moving
 factors to a sum of two products of spherical kernels. On the
@@ -95,12 +97,18 @@ instead uses the motion of zeros of a one-variable kernel and a
 concavity estimate for its logarithmic slope. Section~6 gives a
 version for products of two equal spheres of any dimension.
 
-The finite polynomial calculation below is related to preservation
+The finite root equation is known. Under $X_i=1+2s_i$,
+\eqref{flow} is exactly Voit's noncompact Jacobi system
+\cite[Equation (5.1)]{V} with his parameters
+$(p_{\rm V},q_{\rm V})=(q+N-1,p+N-1)$.
+Indeed $X_iX_j-1=X_i^2-1-X_i(X_i-X_j)$.
+For empirical limits on local scales see \cite{AVW}.
+The finite polynomial argument is also related to preservation
 of real zeros for quadratic death chains \cite[Section 4]{LV}.
-On $x^k$ the lowering rate is $k(k+p-1)$ and there is an additional
-loss $qk$. We give the argument so as to track individual roots and
-their speeds through the heat-kernel limit. For classical Jacobi,
-Laguerre and theta identities see \cite{D}.
+Here we track individual particles at fixed positive time in the
+limit from coincident initial data, obtaining the endpoint kernel
+and the finite-degree correction in Theorem~\ref{fixed}.
+For classical Jacobi, Laguerre and theta identities see \cite{D}.
 
 \section{Finite polynomials}
 
@@ -316,7 +324,7 @@ derivative by \eqref{hierarchy} at $x=1$. Increasing either parameter
 strictly decreases every coefficient. The expansion follows from
 \eqref{prod} and converges even at $z=1$ since $s_1>0$.
 
-\section{Asymptotics of the distant zeros}
+\section{Distant zeros and the finite-degree approximation}
 
 The coefficient in the leading exponential can be pinned down without
 using a zero count from the differential equation.
@@ -397,6 +405,79 @@ Cauchy's estimate gives the same error for its derivative on a
 smaller neighborhood. A finite covering handles compact time
 intervals. Expanding $1/D_n$ proves both assertions.
 \end{proof}
+
+\subsection*{Letting the degree grow with the index fixed}
+
+There is a different approximation problem for the finite particle
+system \eqref{flow}. The degree now varies while the particle index
+stays fixed. The relevant time shift depends only on the spectrum.
+Write $B_N=f_N/\int x^N\,d\mu_{p,q}$ and set
+\[
+ S_N=\sum_{k>N}\lambda_k^{-1},\qquad
+ V_N=\sum_{k>N}\lambda_k^{-2},\qquad T=t+S_N,
+ \qquad\lambda_k=k(k+p+q-1).
+\]
+
+\begin{theorem}\label{fixed}
+At every positive time,
+\[
+ s_{i,N+1}<s_{i,N}<s_{i+1,N+1}\qquad(1\le i\le N).
+\]
+For each fixed $i$, locally uniformly in positive time,
+\begin{align*}
+ s_{i,N}(t)
+ &=s_i(T)-\frac{V_N}{2}\,
+       \frac{(\partial_t^2 H)_T(-s_i(T))}
+            {(\partial_x H)_T(-s_i(T))}+O_i(N^{-5}),\\
+ N(s_{i,N}(t)-s_i(t))&\longrightarrow \dot s_i(t)>0.
+\end{align*}
+In particular the finite positions decrease to their limits.
+\end{theorem}
+\begin{proof}
+The triangular action on the initial powers and their beta moments give
+\[
+ B_{N-1}=B_N+\lambda_N^{-1}\partial_t B_N.
+\]
+Consequently $B_{N-1}/B_N$ has simple poles at $-s_{i,N}$ with
+positive residues $\dot s_{i,N}/\lambda_N$. It tends to zero at
+infinity by degree. Its partial fraction expansion is strictly
+decreasing between consecutive poles and gives one zero in each gap.
+This proves interlacing.
+
+By the same identity the multiplier of the $n$-th mode of $H_t$ in
+$B_N$ is
+\[
+ m_{n,N}=\prod_{k>N}(1-\lambda_n/\lambda_k).
+\]
+Indeed iterate downwards from a larger degree and use convergence
+of each spectral coefficient to that of $H_t$. The product is zero
+for $n>N$ and belongs to $[0,1]$ otherwise. For $n\le N^{1/4}$,
+Taylor expansion of the logarithm gives
+\[
+ m_{n,N}=e^{-\lambda_n S_N}
+ \left(1-\tfrac12\lambda_n^2 V_N+
+ O\big(\lambda_n^3 N^{-5}+\lambda_n^4 N^{-6}\big)\right).
+\]
+Here $\sum_{k>N}\lambda_k^{-3}=O(N^{-5})$, $V_N\sim 1/(3N^3)$
+and $\lambda_n^2V_N$ is uniformly small over the indicated range.
+For the remaining modes the Gaussian time factor dominates any
+power of $N$ on compact sets of $x$ and $\Re t>0$, by the bounds
+of Section~3. Summing gives
+\[
+ B_N(t,x)=H_T(x)-\tfrac12 V_N(\partial_t^2 H)_T(x)+O(N^{-5})
+\]
+locally uniformly, also with derivatives by Cauchy's formula.
+
+The simple zero at $-s_i(T)$ thus moves by $O_i(N^{-3})$ under this
+perturbation. Expanding there gives the first formula, since products
+of two errors of order $N^{-3}$ are $O(N^{-6})$. Finally
+$S_N\sim 1/N$, giving the limit and its strict sign.
+\end{proof}
+
+For example, for large $N$ the polynomial
+$B_N(t-S_N,x)+\tfrac12 V_N(\partial_t^2 B_N)(t-S_N,x)$
+approximates $H_t(x)$ to order $O(N^{-5})$ on the same compact sets.
+The uncorrected position error is of order $N^{-1}$.
 
 \section{Two spherical inputs}
 
@@ -623,5 +704,11 @@ Sections 18.2, 18.3, 18.5, 18.9 and 20.5.
 \bibitem{LV}T.~M. Liggett and A.~Vandenberg-Rodes,
 \emph{Stability on $\{0,1,2,\ldots\}^S$: birth-death chains and particle systems},
 \href{https://arxiv.org/abs/1009.4899}{arXiv:1009.4899}.
+\bibitem{V}M.~Voit,
+\emph{On the differential equations of frozen Calogero--Moser--Sutherland particle models},
+\href{https://arxiv.org/abs/2312.02685}{arXiv:2312.02685}.
+\bibitem{AVW}M.~Auer, M.~Voit and J.~H.~C.~Woerner,
+\emph{Wigner- and Marchenko--Pastur-type limits for Jacobi processes},
+\href{https://arxiv.org/abs/2203.07797}{arXiv:2203.07797}.
 \end{thebibliography}
 \end{document}

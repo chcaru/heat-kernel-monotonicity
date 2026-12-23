@@ -127,6 +127,12 @@ gives the first correction to the position of the nth zero and the
 asymptotic speed of its logarithm. The ratio of consecutive zero
 magnitudes tends to exp(2t).
 
+For a fixed zero index the degree-N approximations approach from
+above in magnitude. Theorem 4.2 identifies the leading error as the
+speed divided by N. A spectral time shift and one further correction
+give a remainder of order N⁻⁵. The finite root dynamics agree with
+[Voit's noncompact Jacobi system](https://arxiv.org/pdf/2312.02685#page=24).
+
 The moving factors give a strict time comparison on Gr₂(ℝ⁴) for every
 pair of distinct coordinatewise ordered principal angles. The earlier
 result from the pole is a special case. The comparison on other real
@@ -231,9 +237,13 @@ python verify/check_exceptional.py
 The moving zeros paper is analytic. Its optional spectral diagnostic
 uses mpmath to check 60 zero speeds and shift identities, 18 distant
 zeros, 1,944 signs of logarithmic derivatives and 1,080 angle derivatives.
+The second diagnostic solves the finite monomial equations directly up
+to degree 385 and compares three approximation orders. Small degrees
+can show substantial cancellation in the observed errors.
 
 ```
 python verify/check_moving_zeros.py
+python verify/check_finite_zeros.py
 ```
 
 The entropy proof is analytic. A standard-library check of the entropy
