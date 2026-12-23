@@ -108,8 +108,8 @@ The latter uses concavity of the spherical slope in the rank-one paper.
 This resolves the comparison for **all ordered principal angles** on
 Gr₂(ℝ⁴) left open in the heat profiles and antipodal drafts. The
 negative result about general transition densities in the heat profiles
-paper still holds. Update the open-question paragraphs of both earlier
-papers to cite this result when preparing the submission versions.
+paper still holds. Both earlier manuscripts now cite the later proof
+and identify which cases remain open.
 
 ### Heat kernel order in the G₂ and F₄ alcoves and a family of flat tori
 
