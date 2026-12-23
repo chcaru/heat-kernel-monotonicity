@@ -1,8 +1,28 @@
-# Geodesic monotonicity of heat kernels on compact classical groups
+# Heat kernels on compact groups and symmetric spaces
 
-[Main paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
+[Paper guide](PAPERS.md) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [SU addendum](paper/higher-su.pdf) · [Heat profiles](paper/heat-profiles.pdf)
 
-[Heat profiles on groups and Grassmannians](paper/heat-profiles.pdf) · [LaTeX](paper/heat-profiles.tex) · [Paper guide](PAPERS.md)
+## A sharp heat inequality in compact rank one
+
+[Paper](paper/rank-one.pdf) · [LaTeX](paper/rank-one.tex)
+
+On spheres and real, complex, quaternionic and Cayley projective spaces,
+the third derivative of the log heat kernel in geodesic distance is
+strictly positive between the pole and the cut locus. The proof also
+covers the endpoint Jacobi heat kernel with parameters α, β ≥ −1/2.
+
+It gives an affirmative answer in compact rank one to the four-factor
+question of [Price, Section 5](https://arxiv.org/pdf/1612.07306#page=7).
+For every positive heat solution, the geometric mean of the values at
+two points reflected across b is bounded below by the value at b
+times the heat kernel from b normalized by its diagonal value.
+The bound is attained by the heat kernel based at b. In dimension m,
+the optimal lower bound for the Hessian of log u is the metric times
+the time derivative of log heat trace divided by m.
+
+## Geodesic monotonicity on compact classical groups
+
+[Main text](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
@@ -20,7 +40,7 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
 positive time. No exceptional time is known for n ≥ 8.
 
-## How the proofs work
+### How the group proofs work
 
 - **Positive cases.** Section 3 uses the Weyl integration density to
   control the positive parts of angular derivatives. On SU(3) there are
@@ -51,7 +71,7 @@ t = 2/5. Neither proof samples a time grid.
 
 ## Heat profiles and angular order
 
-The [second paper](paper/heat-profiles.pdf) proves strict geodesic
+The [heat profiles paper](paper/heat-profiles.pdf) ([LaTeX](paper/heat-profiles.tex)) proves strict geodesic
 decrease on compact real (unoriented), complex and quaternionic
 Grassmannians. On these spaces and the positive groups in the table,
 the heat kernel has the same critical manifolds and normal Hessian signs
@@ -69,6 +89,14 @@ pole on those spaces is still open here.
 
 ## Reproduction
 
+The rank-one proof is analytic. An optional mpmath diagnostic compares
+two spectral cutoffs, tests the radial equation, the pole evolution and
+the predicted signs, and checks the circle against its wrapped Gaussian.
+
+```
+python verify/check_rank_one.py
+```
+
 For the addendum, run these from the repository root with Python 3.10
 or later. The first two programs use only the standard library.
 
@@ -84,7 +112,7 @@ polynomial inequalities. They share code for the final comparisons.
 The optional last program uses mpmath to compare truncated expansions
 at the join. It provides a diagnostic for the scale and sign.
 
-These optional numerical checks of the second paper use mpmath.
+These optional numerical checks of the heat profiles paper use mpmath.
 The first compares spectral projections at two truncation levels.
 The second checks the predicted sign and short-time coefficient of a
 reversed minor on the real Grassmannian of two-planes in four-space
@@ -116,7 +144,9 @@ spectral tail. See [the derivation](results/checks-2026-12-23.md).
 
 [Lean 4](lean/README.md) verifies the arithmetic and lattice inequalities
 of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
-selected bounds in Appendix A. The full theorems are not formalized.
+selected bounds in Appendix A of the group paper. It also checks the
+slope, cotangent and concave-cost inequalities of the rank-one paper.
+The full theorems are not formalized.
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation
 that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
@@ -125,6 +155,7 @@ that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
 pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
+pdflatex -halt-on-error rank-one.tex
 ```
 
 ## Exploratory numerical work and correction

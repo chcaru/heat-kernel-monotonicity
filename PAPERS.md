@@ -6,6 +6,20 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### A sharp matrix heat inequality and a question of Price in compact rank one
+
+[Paper](paper/rank-one.pdf) · [Source](paper/rank-one.tex)
+
+First choice for independent review. The statement is short, the proof is
+self-contained apart from the classical radial geometry and Jacobi theory,
+and the connection with an explicit question in
+[Price, Section 5](https://arxiv.org/pdf/1612.07306#page=7) is direct.
+The paper proves the four-factor inequality in compact rank one,
+including the equality cases and the optimal matrix bound. The
+third-derivative calculation applies to continuous Jacobi parameters.
+Keep this paper independent of both the Lie group work and the
+computational certificates. The proof uses no experimental input.
+
 ### Geodesic monotonicity of heat kernels on compact classical groups
 
 [Main text](paper/su-n-heat-kernel.pdf) · [Computational supplement](paper/higher-su.pdf)
@@ -41,9 +55,10 @@ Gaussian factors. The finite grids in the repository are diagnostics.
 - Does the two-time comparison still hold from the pole on real
   Grassmannians of rank at least two? Theorem 6.1 rules out a general
   transition-kernel proof using the stated minor inequality.
-- How much of the four-factor heat inequality in
-  [Price, Section 5](https://arxiv.org/pdf/1612.07306#page=7) follows
-  from the shape of a single heat profile?
+- Does the four-factor inequality extend to irreducible compact
+  symmetric spaces of higher rank? The orbit-averaged inequality of
+  the heat profiles paper and the pointwise four-factor inequality
+  are distinct. Products follow from rank one.
 
 ## Before submission
 

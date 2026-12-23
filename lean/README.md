@@ -30,6 +30,16 @@ The separate [Bounds.lean](Bounds.lean) checks selected real inequalities.
 | `shortest_lower`, `small_tail_constants` | The nearest-shell quadratic exceeds 9 and the numerical tail constants satisfy the stated inequalities. |
 | `spectral_bounds` | The inequalities for the first two layers, the bound on the third, and the geometric ratio for 0 ≤ q ≤ 39/50. |
 
+For the [rank-one paper](../paper/rank-one.pdf), [RankOne.lean](RankOne.lean)
+checks four further statements under the hypotheses in that file.
+
+| Lean declaration in HeatKernel.RankOne | Statement |
+| --- | --- |
+| `slope` | A bound on the second derivative controls the difference between a tangent slope and the secant from zero. |
+| `trig` | Both inequalities involving the cotangent in the maximum calculation of Proposition 2.1. |
+| `reaction` | After multiplication by sin² r the combined singular terms for a cotangent drift are nonpositive at a positive maximum, given the slope bound. |
+| `four_distances` | A nondecreasing concave cost vanishing at zero satisfies the four-distance estimate, given the squared-distance bound. |
+
 The geometric, parabolic and representation-theoretic arguments remain
 outside these files. In particular the formalization does not derive
 the starting polynomial expressions from the heat kernel.
@@ -44,10 +54,11 @@ lake exe cache get
 lake build HeatKernel
 lake env lean Audit.lean
 lake env lean Bounds.lean
+lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-The audit and Bounds.lean print the dependencies of 13 and 8 declarations,
+The audit, Bounds.lean and RankOne.lean print the dependencies of 13, 8 and 4 declarations,
 respectively. Each should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
 must contain neither `sorryAx` nor `Lean.trustCompiler`.

@@ -1,0 +1,356 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\raggedbottom
+\hypersetup{pdftitle={A sharp matrix heat inequality and a question of Price in compact rank one},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C35, 33C45}
+\keywords{Heat kernel, Jacobi diffusion, matrix Harnack inequality, symmetric space}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Heat inequalities in compact rank one]{A sharp matrix heat inequality and a question\\
+of Price in compact rank one}
+\begin{document}
+\begin{abstract}
+On spheres and real, complex, quaternionic and Cayley projective
+spaces, the logarithm of the heat kernel has strictly positive third
+radial derivative between the pole and the cut locus. The same sign
+holds for the Jacobi heat kernel based at an endpoint when both
+parameters are at least $-1/2$. We use the resulting concavity in
+squared distance to prove the four-factor heat inequality proposed
+by Price in compact rank one, with its equality cases. It gives an
+optimal midpoint estimate for every positive heat solution. Its
+infinitesimal form is a sharp matrix Harnack inequality whose
+coefficient is the logarithmic derivative of the heat trace divided
+by the dimension, with a minus sign.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $M$ be a compact rank-one symmetric space of real dimension $m$,
+with its standard metric $g$ up to scale. We include the circle.
+Write $D$ for the diameter, $s_b$ for the geodesic symmetry at $b$,
+and $K_t(a,b)=k_t(d(a,b))$ for the heat kernel, with
+$\partial_t=\Delta$ and Riemannian volume as reference measure.
+Set
+\[
+ Z(t)=\Tr e^{t\Delta}=\operatorname{vol}(M)k_t(0),\qquad
+ \lambda(t)=-\frac1m\frac{d}{dt}\log Z(t).
+\]
+
+Price \cite[Section 5]{P} asks on which symmetric spaces a four-factor
+inequality holds for the heat kernel, and suggests the compact case.
+His argument shows that it implies monotonicity of the heat kernel
+divided by its diagonal value. Here is the rank-one result.
+
+\begin{theorem}\label{price}
+For $a,b,c\in M$ and $t>0$,
+\begin{equation}\label{four}
+ K_t(a,b)^2 K_t(b,c)^2
+ \le K_t(a,c)K_t(a,s_b c)K_t(a,a)^2.
+\end{equation}
+Equality holds precisely if $a=b$ or $b=c$.
+\end{theorem}
+
+In particular \eqref{four} holds on every Riemannian product of
+such spaces by multiplication. In a product the equality condition
+is imposed separately in each factor. This does not settle the
+question on irreducible compact spaces of higher rank.
+
+\begin{theorem}\label{matrix}
+Let $u$ be a positive solution of the heat equation on $M$ for $t>0$.
+At every fixed $t>0$ and for $b,c\in M$,
+\begin{align}
+ \sqrt{u(t,c)u(t,s_b c)}
+ &\ge u(t,b)\frac{k_t(d(b,c))}{k_t(0)},\label{midpoint}\\
+ \Hess_b\log u(t,\cdot)&\ge -\lambda(t)g_b . \label{sharp}
+\end{align}
+Both bounds are sharp. For $c\ne b$ equality in \eqref{midpoint},
+or equality on any nonzero vector in \eqref{sharp}, holds precisely
+for positive multiples of the heat kernel based at $b$.
+Moreover $0<\lambda(t)<1/(2t)$.
+\end{theorem}
+
+Hamilton's matrix estimate \cite{H} gives the coefficient $1/(2t)$
+on manifolds with parallel Ricci tensor and nonnegative sectional
+curvature. The coefficient in \eqref{sharp} is optimal at each time on
+the given space. In particular it tends to zero exponentially at large
+time by the spectral expansion.
+
+The analytic ingredient is stronger than radial decrease, studied
+for instance in \cite{A,N}. We prove
+\begin{equation}\label{sign}
+ (\log k_t)'''(r)>0\qquad(0<r<D).
+\end{equation}
+Equivalently, the magnitude of the radial logarithmic derivative is
+strictly concave, with negative second derivative throughout the open
+interval. Section~2 proves this for a continuous range of Jacobi
+parameters. Section~3 converts it to a finite-distance comparison by
+using the exponential map at $b$. Section~4 gives the sharp matrix
+bound, including its equality cases.
+
+\section{A third derivative for the Jacobi heat equation}
+
+Choose the scale $D=\pi/2$. On $[0,D]$ let
+\[
+ J(r)=\sin^A r\cos^B r,\qquad
+ L=\partial_r^2+b(r)\partial_r,\qquad
+ b(r)=A\cot r-B\tan r,\qquad A,B\ge0 .
+\]
+Use the Jacobi heat semigroup, with smooth even extension at either
+end for positive times. In $z=\cos(2r)$ its generator is four times
+the Jacobi operator with parameters $\alpha=(A-1)/2$ and
+$\beta=(B-1)/2$. Write $k_t$ also for its kernel from $r=0$ relative
+to $J(r)\,dr$. Normalizing the measure by a constant makes no
+difference to logarithmic derivatives.
+
+For a compact rank-one space the radial generator has this form with
+$A=m-1$ and $B=q-1$, where $q$ is the real codimension of the
+antipodal manifold. For spheres $q=m$, and for the real, complex,
+quaternionic and Cayley projective spaces it is respectively
+$1,2,4,8$. See \cite[Section 4]{N}, with distances there divided by
+two for our diameter convention. Thus \eqref{sign} follows from the
+next statement by scaling.
+
+\begin{proposition}\label{shape}
+For every $A,B\ge0$, and all $t>0$, the Jacobi kernel from zero satisfies
+\[
+ w(t,r)=-\partial_r\log k_t(r)>0,\qquad
+ \partial_r^2 w(t,r)<0\qquad(0<r<\pi/2).
+\]
+The analogous assertion from the other endpoint holds with distance
+measured from that endpoint.
+\end{proposition}
+
+\begin{proof}
+First take the solution $f$ with initial data proportional to
+$\exp(\kappa\cos(2r))$, $\kappa>0$. It is positive, smooth and even
+at the endpoints, including at time zero. For clarity, these
+regularity facts can also be seen directly from the Jacobi expansion.
+On $[-1,1]$ the $n$-th eigenpolynomial has eigenvalue
+$-4n(n+\alpha+\beta+1)$. A polynomial of degree $n$ normalized in
+the weighted $L^2$ norm has at most polynomial growth in $n$ in
+each fixed $C^j$ norm. Indeed Markov's polynomial inequality gives
+a subinterval of length comparable to $n^{-2}$ on which its modulus
+is at least half its maximum. The Jacobi weight gives this interval
+mass bounded below by a negative power of $n$. Iterate Markov's
+inequality for the derivatives. Smooth data in $z$ have coefficients
+decaying faster than any power by integration by parts with the
+Jacobi operator. The boundary term vanishes since
+$(1-z)^{\alpha+1}(1+z)^{\beta+1}$ vanishes at the ends. Positivity
+for strictly positive data follows by the minimum principle in $z$,
+where the drift points into the interval at either end.
+
+Put $w=-\partial_r\log f$ and $v=w''$, with primes denoting spatial
+derivatives. Both are zero at the endpoints. Initially
+$w=2\kappa\sin(2r)$ and $v=-4w$. Differentiation gives
+\begin{align}
+ w_t&=w''+(b-2w)w'+b'w,\label{w}\\
+ v_t&=v''+(b-2w)v'+(3b'-6w')v+3b''w'+b'''w.\label{v}
+\end{align}
+Since $b'\le0$ the minimum principle in \eqref{w} gives $w\ge0$.
+Any negative minimum after a strictly decreasing exponential time
+weight would have to be interior, where the coefficients are smooth.
+
+We control the singular terms of \eqref{v} together. Suppose at a
+fixed time $v$ has positive maximum $M$ attained at $r$. Then
+\[
+ w'(r)-\frac{w(r)}r
+ =\frac1r\int_0^r s v(s)\,ds\le \frac{rM}{2}.
+\]
+For $b_0(r)=\cot r$ this gives
+\begin{align*}
+ 3b_0'M+3b_0''w'+b_0'''w
+ &=\csc^2 r\big[-3M+6\cot r\,w'-2(1+3\cot^2 r)w\big]\\
+ &\le \csc^2 r\left[3(r\cot r-1)M
+       +2\left(\frac{3\cot r}{r}-1-3\cot^2 r\right)w\right]\le0.
+\end{align*}
+Indeed $r\cot r\le1$, and
+$r(1+2\cos^2 r)-3\sin r\cos r$ vanishes at zero and has derivative
+$4\sin r(\sin r-r\cos r)\ge0$.
+For $-\tan r=-\cot(D-r)$ use the same calculation with
+$w(D-s)$ in the coordinate $s=D-r$. The sign from the second
+derivative of the drift is canceled by the one from $w'$.
+Taking the nonnegative linear combination with weights $A,B$
+shows that $3b'M+3b''w'+b'''w\le0$ at this maximum.
+
+On any finite time interval take $C>6\sup |w'|$.
+A positive space-time maximum of $e^{-Ct}v$ occurs at a positive
+time and in the spatial interior. There the spatial derivatives
+give $v'=0$, $v''\le0$, whereas \eqref{v} and the preceding bound give
+$Cv\le v_t\le -6w'v<Cv$. Thus $v\le0$.
+
+Normalize the initial functions to have mass one and let
+$\kappa\to\infty$. These measures tend to the unit mass at zero.
+The eigenpolynomial estimates above give smooth convergence of
+the solutions at each positive time, including the endpoints.
+The limiting kernel is nonconstant since its first nonconstant
+Jacobi coefficient is nonzero. It is positive in the interior by
+the strong minimum principle, and at both endpoints by the semigroup
+law, applying the interior assertion also to the kernel from the
+other end. Thus the logarithmic derivatives converge as well.
+
+It follows that the limiting $w$ is concave and nonnegative, vanishes
+at both ends and is nonzero, so it is positive in the interior.
+For this $w$, use $w'\le w/r$ and the reflected inequality in the
+same trigonometric calculation. We get $3b''w'+b'''w\le0$
+everywhere in the interior. By \eqref{v} and the strong maximum
+principle on interior subintervals, an interior zero of $v$ would
+force $v$ to vanish throughout the interior at earlier positive
+times. Then $w$ would be affine with zero endpoint values. This is
+impossible, and reflection interchanges $A$ and $B$.
+\end{proof}
+
+\section{The four-factor and midpoint inequalities}
+
+Fix $t>0$, return to arbitrary scale, and define the cost
+\[
+ F(z)=\log\frac{k_t(0)}{k_t(\sqrt z)}\qquad(0\le z\le D^2).
+\]
+Extend it constantly for $z\ge D^2$. On the original interval $F$
+is strictly increasing and strictly concave. In fact for $r>0$,
+$F'(r^2)=w(t,r)/(2r)$, strictly decreasing to zero by
+Proposition~\ref{shape} and $w(t,0)=w(t,D)=0$. The extension is
+concave and nondecreasing. Since $F(0)=0$, for $0<X,Y\le D^2$ we have
+\begin{equation}\label{sub}
+ F(X+Y)<F(X)+F(Y).
+\end{equation}
+For example, integrate $F'(s)-F'(X+s)$ from zero to $Y$.
+
+Take shortest tangent vectors $\xi,\eta$ at $b$ to $a,c$ respectively,
+and put $X=|\xi|^2$, $Y=|\eta|^2$. The exponential map at $b$ is
+distance nonincreasing from the tangent space. Indeed the curvature
+operator along each geodesic is parallel and nonnegative on a compact
+symmetric space of compact type. In a parallel eigenframe the Jacobi
+equation gives factors $\sin\sqrt{\nu}/\sqrt{\nu}$ in the differential
+of the exponential, with the value one for $\nu=0$. Here $\nu$ is
+an eigenvalue of $R(\cdot,\xi)\xi$ at the vector of evaluation.
+Integrate the differential bound along straight segments. This also
+covers the flat circle. Since $s_b c=\exp_b(-\eta)$, the parallelogram
+identity gives
+\[
+ \tfrac12\big(d(a,c)^2+d(a,s_b c)^2\big)\le X+Y .
+\]
+It follows that
+\begin{equation}\label{comparison}
+ \tfrac12\big(F(d(a,c)^2)+F(d(a,s_b c)^2)\big)
+ \le F(X+Y)\le F(X)+F(Y).
+\end{equation}
+Exponentiating proves \eqref{four}. The last step is strict by
+\eqref{sub} unless $X=0$ or $Y=0$, when equality holds throughout.
+This proves Theorem~\ref{price}. The logarithm of the right side of
+\eqref{four} divided by the left is at least
+$2(F(X)+F(Y)-F(X+Y))$.
+
+Every positive heat solution on $M$ is of the form
+$u(t,x)=\int K_t(a,x)\,d\mu(a)$ for a finite positive measure $\mu$.
+Indeed the mass is constant, so one can take a weak limit of the
+measures at times tending to zero and pass to the limit in the
+semigroup law. By Cauchy--Schwarz and \eqref{four},
+\[
+ \sqrt{u(t,c)u(t,s_b c)}
+ \ge\int\sqrt{K_t(a,c)K_t(a,s_b c)}\,d\mu(a)
+ \ge \frac{k_t(d(b,c))}{k_t(0)}\,u(t,b).
+\]
+For $c\ne b$ the second inequality is strict unless $\mu$ is supported
+at $b$, which also suffices for equality. Thus \eqref{midpoint} is
+optimal at every distance.
+
+\section{The matrix inequality}
+
+In \eqref{midpoint} take $c=\exp_b(\epsilon V)$ with $|V|=1$.
+Taking logarithms, subtracting $\log u(t,b)$ and dividing by
+$\epsilon^2/2$ gives in the limit
+\[
+ \Hess_b\log u(t,\cdot)(V,V)\ge(\log k_t)''(0)
+ =\frac1m\partial_t\log k_t(0)=-\lambda(t).
+\]
+The middle equality is the heat equation at the pole, where the
+gradient vanishes and the radial Hessian is scalar.
+
+To see strictness off the pole, use the first inequality of
+\eqref{comparison} for a fixed $a$. For $X=d(a,b)^2$ this gives
+\[
+ \Hess_b\log K_t(a,\cdot)(V,V)\ge -2F'(X).
+\]
+Indeed the centered log difference is bounded below by
+$F(X)-F(X+\epsilon^2)$ when written as an average. This argument
+includes $X=D^2$ and needs no derivative of distance at the cut locus.
+For $a\ne b$ the bound is strictly greater than
+$-2F'(0)=-\lambda(t)$. For a general solution, the log Hessian is
+the average of the kernel log Hessians plus the covariance of their
+log gradients, with probability measure $K_t(a,b)d\mu(a)/u(t,b)$.
+This follows by differentiating twice under the integral and proves
+the equality characterization in \eqref{sharp}.
+
+Finally $\lambda(t)>0$ by the spectral expansion. For the strict
+upper bound return to $D=\pi/2$. Then $\lambda=w'(t,0)$.
+Expand \eqref{w} at zero using oddness of $w$ and
+$b=A/r-(A/3+B)r+O(r^3)$. We get
+\[
+ \lambda'=(1+A/3)w'''(t,0)-2\lambda^2-2(A/3+B)\lambda .
+\]
+Since $w''(t,0)=0$ and $w''<0$ in the interior, $w'''(t,0)\le0$.
+For $A+B>0$ this gives $(1/\lambda)'>2$. Integrating first from
+$\epsilon$ to $t/2$ and then from $t/2$ to $t$, and using positivity
+as $\epsilon\downarrow0$, yields $1/\lambda(t)>2t$.
+On a circle of circumference $l$, periodizing the line kernel gives
+\[
+ k_t(0)=(4\pi t)^{-1/2}\sum_{j\in\mathbb Z}e^{-j^2 l^2/(4t)}.
+\]
+The sum has positive derivative, giving the strict bound there too.
+This completes Theorem~\ref{matrix}.
+
+\begin{corollary}
+If $a\ne b$ then
+\[
+ \partial_t\log\frac{K_t(a,b)}{K_t(a,a)}
+ >|\nabla_b\log K_t(a,b)|^2 .
+\]
+For every positive heat solution, $0<s<t$ and $x,y\in M$,
+\[
+ \frac{u(s,x)}{k_s(0)}
+ \le \frac{u(t,y)}{k_t(0)}
+       \exp\!\left(\frac{d(x,y)^2}{4(t-s)}\right).
+\]
+The time factor is optimal at $x=y$.
+\end{corollary}
+\begin{proof}
+Trace \eqref{sharp} and apply the heat equation to obtain
+$\partial_t\log(u/k_t(0))\ge|\nabla\log u|^2$, strictly for the
+off-pole kernel. Along a constant-speed minimizing geodesic from $x$
+to $y$ in time $t-s$, the total derivative of this logarithm is at
+least minus one quarter of the squared speed, by completing the square.
+Integration proves the second inequality. The heat kernel based at
+$x=y$ attains equality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A}D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and A.~Mas,
+\href{https://doi.org/10.1007/s13163-021-00417-8}{\emph{Pointwise monotonicity of heat kernels}},
+Rev. Mat. Complut. \textbf{36} (2023), 207--220.
+\bibitem{H}R.~S. Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix Harnack estimate for the heat equation}},
+Comm. Anal. Geom. \textbf{1} (1993), 113--126.
+\bibitem{N}A.~Nowak, P.~Sj\"ogren and T.~Z. Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one symmetric
+spaces, for Jacobi expansions, on a ball and on a simplex},
+\href{https://arxiv.org/abs/1905.10581}{arXiv:1905.10581}.
+\bibitem{P}T.~M. Price, \emph{An inequality for the heat kernel on an Abelian
+Cayley graph}, \href{https://arxiv.org/abs/1612.07306}{arXiv:1612.07306},
+Section~5, equation~(2) and Appendix~B.
+\end{thebibliography}
+\end{document}
