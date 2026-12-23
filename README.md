@@ -94,6 +94,19 @@ Theorem 6.1 proves a local failure of the underlying transition-density
 inequality for higher-rank real Grassmannians. The ratio from a fixed
 pole on those spaces is still open here.
 
+## Antipodal quotients
+
+[Paper](paper/antipodal.pdf) · [LaTeX](paper/antipodal.tex)
+
+For a product of round spheres modulo any subgroup of coordinate
+antipodal flips, the heat kernel divided by its diagonal value has
+strictly positive time derivative off the diagonal. For a single
+simultaneous flip, the logarithm of the ratio multiplied by time
+also increases. This covers Gr₂(ℝ⁴) with one point fixed at the pole.
+On the quotient of three or more equal-radius spheres of unequal
+dimensions by simultaneous antipodes, one fixed minimizing geodesic
+has an interval of heat increase at every positive time.
+
 ## Reproduction
 
 The rank-one proof is analytic. An optional mpmath diagnostic compares
@@ -102,7 +115,11 @@ the predicted signs, and checks the circle against its wrapped Gaussian.
 
 ```
 python verify/check_rank_one.py
+python verify/check_antipodal.py
 ```
+
+The second command checks the finite coset inequality with integer
+weights and tests examples of the quotient results by spectral sums.
 
 For the addendum, run these from the repository root with Python 3.10
 or later. The first two programs use only the standard library.
@@ -163,6 +180,7 @@ pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
 pdflatex -halt-on-error rank-one.tex
+pdflatex -halt-on-error antipodal.tex
 ```
 
 ## Exploratory numerical work and correction

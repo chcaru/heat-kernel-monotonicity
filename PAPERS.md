@@ -50,13 +50,28 @@ counterexample for the ratio based at the pole. Keep the local proof
 with the positive results, including the explicit cancellation of the
 Gaussian factors. The finite grids in the repository are diagnostics.
 
+### Normalized diffusion on antipodal quotients of products of spheres
+
+[Paper](paper/antipodal.pdf) · [Source](paper/antipodal.tex)
+
+Keep as a companion to the rank-one results while the general
+scaled-time problem is open. It establishes strict normalized
+diffusion for all subgroups of antipodal flips and gives a family
+where one fixed geodesic witnesses a rise at every heat time.
+The two statements together justify a separate note. If submitted
+on its own, include the two precise inputs from Section 5 of the
+rank-one paper and a stable reference to its proof.
+
 ## Questions to pursue
 
 - Does any exceptional time exist on SU(n) for n ≥ 8? A single argument
   uniform in the degree would supersede most of the supplement.
 - Does the two-time comparison still hold from the pole on real
   Grassmannians of rank at least two? Theorem 6.1 rules out a general
-  transition-kernel proof using the stated minor inequality.
+  transition-kernel proof using the stated minor inequality. The
+  antipodal note proves the comparison with the pole on Gr₂(ℝ⁴).
+- Does the scaled log ratio in the antipodal note increase for an
+  arbitrary subgroup? The last paragraph gives a sufficient condition.
 - Does the four-factor inequality extend to irreducible compact
   symmetric spaces of higher rank? The orbit-averaged inequality of
   the heat profiles paper and the pointwise four-factor inequality
