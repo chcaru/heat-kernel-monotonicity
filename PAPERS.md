@@ -17,6 +17,8 @@ and the connection with an explicit question in
 The paper proves the four-factor inequality in compact rank one,
 including the equality cases and the optimal matrix bound. The
 third-derivative calculation applies to continuous Jacobi parameters.
+The comparison in Section 5 also gives a family of metrics converging
+monotonically to the Riemannian distance.
 Keep this paper independent of both the Lie group work and the
 computational certificates. The proof uses no experimental input.
 

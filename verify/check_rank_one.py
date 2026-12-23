@@ -59,6 +59,10 @@ def prepare(A,B,N,times):
                 dt = -mp.fdot(w,[x*y for x,y in zip(eig,columns[0])])/f
                 dr = second+k1*k1+(A*mp.cot(r)-B*mp.tan(r))*k1
                 check(abs(dt-dr)<mp.mpf("1e-59"), "radial heat equation")
+                drdt = -mp.fdot(w,[x*y for x,y in zip(eig,columns[1])])*c[1]/f
+                check(k1+t*(drdt-k1*dt)>0, "scaled logarithmic slope")
+                cost = mp.log(mp.fsum(w)/f)
+                check(2*cost*second+k1**2>0, "strict metric concavity")
             yield f,k1,second,third
     return at
 
@@ -94,8 +98,22 @@ def sample(A,B,N):
     return thirds,gaps
 
 
+def parameters():
+    times = list(map(mp.mpf,["0.04","0.13","0.3"]))
+    cases = [(0,0),(1,0),(1,1),(3,1),(7,3),(15,7)]
+    kernels = [prepare(mp.mpf(a),mp.mpf(b),48,times) for a,b in cases]
+    for j in range(1,20):
+        r = mp.pi*j/40
+        data = [list(at(r)) for at in kernels]
+        for a,b in zip(data,data[1:]):
+            for u,v in zip(a,b):
+                check(u[1]<v[1], "Jacobi parameter order")
+    print("Parameter comparisons passed.")
+
+
 if __name__=="__main__":
     with mp.workdps(90):
+        parameters()
         for name,A,B in [("circle",0,0),("S2",1,1),("RP2",1,0),("CP2",3,1),
                          ("HP2",7,3),("Cayley",15,7),("Jacobi","0.3","2.7")]:
             a,b = sample(A,B,38)

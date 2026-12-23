@@ -34,7 +34,9 @@ by Price in compact rank one, with its equality cases. It gives an
 optimal midpoint estimate for every positive heat solution. Its
 infinitesimal form is a sharp matrix Harnack inequality whose
 coefficient is the logarithmic derivative of the heat trace divided
-by the dimension, with a minus sign.
+by the dimension, with a minus sign. We also obtain metrics from the
+normalized heat kernel which increase strictly to geodesic distance
+as time decreases to zero.
 \end{abstract}
 \maketitle
 
@@ -100,7 +102,8 @@ strictly concave, with negative second derivative throughout the open
 interval. Section~2 proves this for a continuous range of Jacobi
 parameters. Section~3 converts it to a finite-distance comparison by
 using the exponential map at $b$. Section~4 gives the sharp matrix
-bound, including its equality cases.
+bound, including its equality cases. Section~5 compares times and
+multiplicities and proves the metric assertion.
 
 \section{A third derivative for the Jacobi heat equation}
 
@@ -336,6 +339,113 @@ to $y$ in time $t-s$, the total derivative of this logarithm is at
 least minus one quarter of the squared speed, by completing the square.
 Integration proves the second inequality. The heat kernel based at
 $x=y$ attains equality.
+\end{proof}
+
+\section{Time, multiplicities and a family of metrics}
+
+We return to the Jacobi setting of Section~2. Denote the kernel and its
+negative logarithmic slope by $k_t^{A,B}$ and $w_{A,B}$.
+
+\begin{theorem}\label{scaled}
+For every $A,B\ge0$ and $0<r<D$,
+\[
+ \partial_t(t w_{A,B}(t,r))<0 .
+\]
+Consequently, for $0\le x<y\le D$ the function
+\[
+ 4t\log\frac{k_t^{A,B}(x)}{k_t^{A,B}(y)}
+\]
+has strictly negative derivative. Its limits at zero and infinity are
+$y^2-x^2$ and zero, respectively. At fixed positive time the slope
+$w_{A,B}$ decreases strictly in the interior if either multiplicity
+increases and the other does not decrease.
+\end{theorem}
+
+\begin{proof}
+Write $Q(t,r)=t w(t,r)$. We first have
+$\partial_r Q(t,r)\le t w'(t,0)<1/2$. Indeed the argument for
+the upper bound on $\lambda$ in Section~4 used only $w'(t,0)>0$
+and \eqref{w} when $A+B>0$. Positivity follows from strict concavity
+and the endpoint values. For $A=B=0$ the reflecting interval kernel
+from zero is twice the circle kernel of circumference $2D$ restricted
+to this interval, so the same bound holds.
+
+For each fixed $r$ we have
+\begin{equation}\label{short}
+ t\log\frac{k_t(0)}{k_t(r)}\longrightarrow r^2/4
+ \qquad(t\downarrow0).
+\end{equation}
+Indeed \cite[Theorem 3.1]{N} gives the Gaussian factor
+$\exp(-r^2/(4t))$ up to factors bounded above and below by powers
+of time times constants, with their Jacobi time $4t$ and angle $2r$.
+The functions on the left are concave in $r^2$ by Section~3.
+Taking secant slopes on either side of a fixed interior point and
+then letting their spacing tend to zero gives $Q(t,r)\to r/2$
+there. Large-time convergence of the scaled logarithm to zero follows
+from exponential convergence of the Jacobi expansion.
+
+Equation \eqref{w} gives
+\begin{equation}\label{Q}
+ Q_t=Q''+bQ'+b'Q+\frac{Q(1-2Q')}{t}.
+\end{equation}
+For any $h>0$, $Q(t+h,r)$ is a strict subsolution of \eqref{Q}
+in the interior since $1-2Q'>0$. We check carefully the initial
+comparison, since the limit $r/2$ is incompatible with the boundary
+value at $D$. There exist $c<1/2$ and $C>0$ such that
+\[
+ Q(t+h,r)\le\min\{cr,C(D-r)\}\quad(0\le t\le1).
+\]
+This follows from the strict derivative bound at zero, concavity and
+smoothness on the shifted interval. Choose $r_0<D$ close enough to
+$D$ that $r_0/2>C(D-r_0)$. For all sufficiently small $t>0$,
+$Q(t,r_0)>\max\{cr_0,C(D-r_0)\}$. The two chords to the endpoints
+now give $Q(t,r)\ge Q(t+h,r)$ on the whole interval.
+
+The comparison continues to hold by the maximum principle. In fact,
+with $U=Q(t+h,\cdot)$ and $V=Q(t,\cdot)$, the difference of the
+nonlinear numerators is
+$(1-2V')(U-V)-2U(U-V)'$. The resulting zero-order coefficient is
+bounded above away from initial time since $b'\le0$, and the difference
+vanishes at the two ends. Hence $Q_t\le0$. At an interior zero of
+$Q_t$ the differentiated equation \eqref{Q} has the strictly negative
+source $-Q(1-2Q')/t^2$, impossible at a space-time maximum of $Q_t$.
+Integrating the strict sign from $x$ to $y$ proves the time claim.
+
+For the parameter comparison start both flows at the same
+$\exp(\kappa\cos(2r))$, allowing independent normalizations. Increasing
+the cotangent coefficient adds to \eqref{w} a positive multiple of
+\[
+ (\cot r\,w)'=\cot r\,w'-\csc^2 r\,w\le0 ,
+\]
+since $w'\le w/r$ and $\sin r\cos r<r$ in the interior. Reflection
+gives the same sign for increasing the coefficient of $-\tan r$.
+The solutions for the larger coefficients are thus subsolutions for
+the smaller ones. Subtract \eqref{w} and use the maximum principle
+as above, now with equal initial slopes. Passing to the pole limit
+gives the weak comparison. The displayed source is strictly negative
+for the pole kernel, so an interior equality is impossible.
+\end{proof}
+
+\begin{corollary}\label{metric}
+On any compact rank-one symmetric space, for every $t>0$,
+\[
+ d_t(a,b)=\left(4t\log\frac{K_t(a,a)}{K_t(a,b)}\right)^{1/2}
+\]
+is a metric. For distinct points it decreases strictly with $t$ from
+$d(a,b)$ to zero. For a product of such spaces the same conclusions
+hold. The convergence to geodesic distance is uniform as $t\downarrow0$.
+\end{corollary}
+\begin{proof}
+For a single factor write $U(r)=\log(k_t(0)/k_t(r))$. The second
+derivative of $\sqrt{U}$ in the interior has the sign of
+$2U w'-w^2$. This expression is zero at zero and its derivative
+$2U w''$ is strictly negative in the interior. Thus $d_t$ is an
+increasing strictly concave function of distance, vanishing at zero.
+Its constant extension past the diameter is subadditive, proving
+the triangle inequality. Theorem~\ref{scaled} gives the limits and
+strict time dependence. Products use the Euclidean norm of the
+component distances, and uniformity follows from compactness and
+monotone convergence to a continuous function.
 \end{proof}
 
 \begin{thebibliography}{9}

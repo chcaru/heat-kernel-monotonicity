@@ -20,6 +20,13 @@ The bound is attained by the heat kernel based at b. In dimension m,
 the optimal lower bound for the Hessian of log u is the metric times
 the time derivative of log heat trace divided by m.
 
+Section 5 proves a strict comparison in both time and the Jacobi
+parameters. In particular the distance
+`sqrt(4t log(K_t(x,x)/K_t(x,y)))` is a metric at every positive time.
+It increases to the geodesic distance as time decreases to zero,
+uniformly on pairs of points. This also holds on Riemannian products
+of the rank-one spaces considered here.
+
 ## Geodesic monotonicity on compact classical groups
 
 [Main text](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
