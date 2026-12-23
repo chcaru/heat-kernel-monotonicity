@@ -28,14 +28,15 @@ The results have not undergone independent peer review.}
 Let a subgroup of the coordinate antipodal maps act on a product of
 round spheres of arbitrary dimensions and radii. On every such quotient
 the heat kernel divided by its diagonal value has strictly positive
-time derivative off the diagonal. For a single simultaneous flip the
-same holds for the logarithm of this ratio multiplied by time. This
-includes the real Grassmannian of two-planes in four dimensions.
-In contrast, on the simultaneous antipodal quotient of three or more
-equal-radius spheres whose dimensions are not all equal, there is one
-minimizing geodesic with a rise before its cut point at every positive
-heat time. The proof combines a comparison of Jacobi logarithmic slopes
-with a finite inequality for sums over binary vectors.
+time derivative off the diagonal. Its logarithm multiplied by time
+also has strictly positive derivative, for every subgroup. The proof
+uses a comparison of Jacobi logarithmic slopes and an entropy
+inequality on binary subspaces. Geodesic decrease can fail at all
+heat times on these same spaces. We construct fixed minimizing
+geodesics witnessing the failure and give a two-sphere product
+where the sign at a common cut point reverses with time.
+A computer-assisted argument gives a unique reversal time and
+proves geodesic failure even at that time.
 \end{abstract}
 \maketitle
 
@@ -54,12 +55,13 @@ For all $p\ne q$ in $M$ and $t>0$,
 \begin{equation}\label{time}
  \frac d{dt}\log\frac{K_t(p,q)}{K_t(p,p)}>0 .
 \end{equation}
-If $|H|\le2$, then also
+Moreover
 \begin{equation}\label{strong}
  \frac d{dt}\left(t\log\frac{K_t(p,q)}{K_t(p,p)}\right)>0 .
 \end{equation}
-The stronger conclusion holds as well for products of these latter
-quotients.
+In particular $-4t\log(K_t(p,q)/K_t(p,p))$ decreases strictly
+from $d(p,q)^2$ to zero as $t$ increases from zero to infinity.
+The convergence at zero is uniform in the pair.
 \end{theorem}
 
 In the terminology of Price \cite{P}, \eqref{time} gives strict
@@ -83,7 +85,9 @@ For example, $(S^2\times S^2\times S^3)/\{\pm1\}$ with simultaneous
 antipodes and unit radii satisfies \eqref{strong} and fails geodesic
 decrease at every heat time. Its double cover has strict geodesic
 decrease since each factor does. Section~4 gives further examples in
-which all dimensions are equal.
+which all dimensions are equal. Section~5 treats two factors of
+unequal radii. Section~6 resolves one of the two-factor examples
+at every heat time.
 
 \section{A finite comparison}
 
@@ -94,54 +98,39 @@ For $0<z_i\le1$ and $v\in\F_2^n$, put
 \]
 We identify the entries of a binary vector with zero and one in
 exponents. All vector additions in subscripts are modulo two.
-The weak comparison below is a special case of the convolution
-inequalities of \cite[Corollary 2.6 and Theorem 3.8]{P}. Indeed, on
-$\F_2^n/H$ the pushforward of $w_z$ for $z_i<1$ is proportional to a
-convolution exponential of jumps in the coordinate directions, with
-parameters $\operatorname{arctanh} z_i$. We give a direct proof
-including the strict derivative needed here.
+We use the following consequences of the finite comparisons
+in \cite[Lemma 2.2, Proposition 2.1 and (2)]{E}. The weak
+partition comparisons are also related to \cite[Corollary 2.6
+and Theorem 3.8]{P}.
 
 \begin{lemma}\label{binary}
-$0<T_v\le1$ and each $\partial_{z_i}T_v\ge0$ for $z_i<1$.
-If all $z_i<1$ and $v\notin H$, at least one of these partial
-derivatives is positive. Coordinates with $z_i=1$ can be deleted by
-projecting $H$ and $v$ to the remaining coordinates.
+$0<T_v\le1$ and $T_v$ is nondecreasing in each $z_i$.
+Suppose $z_i=\exp(-\ell_i(t)/t)$ where $\ell_i$ are differentiable,
+nonnegative and nonincreasing. Then
+\[
+ \frac{d}{dt}(t\log T_v)\ge0 .
+\]
+The derivative is strictly positive if $v\notin H$ and every
+$\ell_i$ is positive with strictly negative derivative.
 \end{lemma}
+
 \begin{proof}
-For any product of nonnegative functions on the bits with value at
-zero at least the value at one, its sum on $H$ dominates its sum on
-any translate. Indeed each factor is $c_i+d_i(-1)^{a_i}$ with
-$c_i\ge d_i\ge0$. Expand and sum. Only characters
-$(-1)^{\omega\cdot a}$ trivial on $H$ survive, with a possible minus
-sign on other translates. This proves $T_v\le1$.
-
-For any $u,v$ we have
+With probabilities $P_v(a)=w_z(a)/Z_v$ on $H+v$, the partition
+comparisons give $Z_0\ge Z_v$ and
 \[
- Z_0 Z_{v+u}-Z_v Z_u\ge0 .
+ z_i\partial_{z_i}\log T_v=P_v\{a_i=1\}-P_0\{a_i=1\}\ge0 .
 \]
-Group ordered pairs of summands by their binary sum $s\in H+v+u$.
-The contribution at fixed $s$ is the difference of sums over $H$
-and $H+v$ of
+At least one difference is positive if all $z_i<1$ and $v\notin H$.
+Writing $S_v$ for Shannon entropy, differentiation gives
 \[
- w_z(a)w_z(a+s)=\prod_{s_j=1}z_j\prod_{s_j=0}z_j^{2a_j},
+ \frac{d}{dt}(t\log T_v)
+ =S_v-S_0-\sum_i\ell_i'(t)\big(P_v\{a_i=1\}-P_0\{a_i=1\}\big).
 \]
-which is nonnegative by the preceding argument. Taking $u=e_i$,
-direct expansion in $z_i$ gives
-\[
- (1-z_i^2)Z_0^2\partial_{z_i}T_v
-       = Z_0 Z_{v+e_i}-Z_v Z_{e_i}.
-\]
-
-Assume now all $z_i<1$ and choose $v$ of minimum support in its
-nonzero coset. For $i\in\supp v$ set $s=v+e_i$. The coordinate vector
-$e_i$ is not in the sum of $H$ and the span of the $e_j$ with
-$j\in\supp s$, for otherwise we could reduce the support of $v$.
-By linear algebra there is a character trivial on this sum and taking
-value $-1$ on $e_i$, hence also on $v$. Its coefficient for this $s$
-is strictly positive because $z_j<1$ on every coordinate outside
-$\supp s$. Thus the difference is strict. Finally projection away
-from neutral coordinates multiplies both projected sums by the same
-fiber size.
+Here $S_v\ge S_0$ is the entropy comparison of \cite{E}. Its proof
+varies the cost of one bit. The entropy difference is concave in
+the translated probability of that bit being one, and both endpoint
+comparisons reduce to one fewer bit. This proves both assertions,
+including when some of the other costs vanish in the weak comparison.
 \end{proof}
 
 \section{Proof of Theorem~\ref{norm}}
@@ -215,36 +204,27 @@ is less than one. This is a comparison for pairs of lifts beyond
 the diagonal normalization.
 
 \subsection*{An arbitrary lift}
-By Lemma~\ref{binary} the remaining factor $T_v(z)$ is nondecreasing
-in time. If $r\ne0$, apply \eqref{acute} with $x=0$, $y=r$.
-If $r=0$ and $p\ne q$, then $v\notin H$ and all $z_i$ are strictly
-increasing and below one. The strict part of the lemma applies.
-This proves \eqref{time}.
+Apply Lemma~\ref{binary} with $\ell_i=-t\log z_i$. These costs
+are nonincreasing by \eqref{z}, including zero cost at the equator.
+If $r\ne0$, use the strict comparison \eqref{acute} with $x=0$ and
+$y=r$ and the weak inequality for $t\log T_v$. If $r=0$ and
+$p\ne q$, then $v\notin H$ and the strict part of the lemma applies.
+This proves \eqref{strong} for every subgroup.
 
-It remains to prove \eqref{strong} for a single simultaneous flip.
-Unaffected factors split off, so assume $H=\{0,\mathbf1\}$.
-Set $\ell_i=-t\log z_i\ge0$ and for $a\in\F_2^n$ let
-$L_a=\sum_i a_i\ell_i$. On $\{v,v+\mathbf1\}$ use probabilities
-$P_v(a)=e^{-L_a/t}/Z_v$. Their entropy
-$\mathcal H_v=-\sum_a P_v(a)\log P_v(a)$ satisfies
-\[
- \frac d{dt}\big(t\log Z_v\big)
- =\mathcal H_v-\sum_i \ell_i' P_v\{a_i=1\}.
-\]
-The absolute gap between the two costs is
-$|\sum_i(-1)^{v_i}\ell_i|\le\sum_i\ell_i$.
-Binary entropy decreases with the absolute gap at fixed $t$, as seen
-by differentiation, hence $\mathcal H_v\ge\mathcal H_0$.
-Also
-\[
- P_v\{a_i=1\}-P_0\{a_i=1\}
-   =z_i\partial_{z_i}\log T_v\ge0
-\]
-for $z_i<1$, and $\ell_i'=0$ at the equator. Since $\ell_i'<0$
-elsewhere, subtraction gives $(t\log T_v)'\ge0$, strictly when $r=0$
-and $v\notin H$ by Lemma~\ref{binary}. Combining with \eqref{acute}
-proves the result. The case of the trivial subgroup follows directly
-from \eqref{acute} and \eqref{z}. Logarithms add for products.
+The ratio is strictly less than one off the diagonal. Indeed $U_t$
+is strictly decreasing in each acute coordinate and $T_v\le1$.
+For $r=0$ and $v\notin H$, strict inequality follows from the
+strict partial derivative in the proof of Lemma~\ref{binary}, since
+every $z_i<1$ there. Thus \eqref{strong} implies \eqref{time}.
+
+For the small-time limit use the spherical estimates of
+\cite[Theorem 4.1]{N}. Each product term in the fiber sum has
+logarithm equal to minus the squared distance to that lift divided
+by $4t$, up to $O(1+|\log t|)$ uniformly in the pair. The shortest
+distance to a lift gives the quotient distance. The log of a sum
+of $|H|$ terms differs from the largest log by at most $\log|H|$.
+At large time exponential convergence to the constant kernel gives
+the second limit. This completes the proof of Theorem~\ref{norm}.
 \qed
 
 \subsection*{A real Grassmannian}
@@ -323,12 +303,307 @@ Here we used the time scaling of the round metric. Now use
 every dimension.
 \end{proof}
 
-The stronger time statement \eqref{strong} for general subgroups would
-follow by the same argument if the entropy on each coset were at least
-that on the subgroup for these product weights. We have used this
-comparison only for a two-element subgroup. The spatial obstruction
-requires a balance such as \eqref{balance} and gives no classification
-of all products.
+\section{Two spheres of unequal radii}
+
+Rescale the larger radius to one. Consider simultaneous antipodes
+on $S^m(\sqrt u)\times S^d(1)$ with $0<u<1$, $m\ge2$ and $d\ge1$.
+Write $p_j(s,z)$ for the unit $j$-sphere kernel at angle $z$ and put
+\[
+ r=\frac{\pi(1-u)}2,\qquad
+ A(t)=\frac{p_m(t/u,\pi)}{p_m(t/u,0)},\qquad
+ B(t)=\frac{p_{d+2}(t,\pi-r)}{p_{d+2}(t,r)} .
+\]
+
+\begin{theorem}\label{two}
+Two minimizing geodesics with a common endpoint have terminal
+derivatives of opposite signs whenever $A\ne B$. The following
+statements hold.
+\begin{enumerate}
+\item $A>B$ at every time if $u\le(m-1)/(d+1)$. Thus one fixed
+geodesic witnesses failure of geodesic decrease at every time.
+\item For all $0<u<1$ the equality $A=B$ occurs at most finitely
+often. If $u>m/(d+2)$ the sign of $A-B$ reverses between small and
+large times. In particular a reversal occurs for $m=d=2$, $u=3/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the two lifts $(\pi,r)$ and $(0,\pi-r)$ in angular coordinates.
+Both realize the quotient distance since
+$u\pi^2+r^2=(\pi-r)^2$. The spherical dimension shift gives
+\[
+ \frac{-p_d'(t,\pi-r)}{-p_d'(t,r)}=B(t),
+\]
+where primes differentiate angle. Indeed $-p_d'(t,z)/\sin z$ is a
+positive multiple, depending only on time, of $p_{d+2}(t,z)$.
+To see this, differentiate the spherical equation in $y=\cos z$,
+whose generator is $(1-y^2)\partial_y^2-dy\partial_y$.
+Multiplying the derivative by $e^{dt}$ gives the heat equation in
+dimension $d+2$. Its initial measure is a positive multiple of the
+pole mass. In fact, integration by parts against a smooth function
+$\phi(y)$ with density $(1-y^2)^{d/2}$ reduces to testing $p_d$
+against $d\cdot y\phi-(1-y^2)\phi'$ with density $(1-y^2)^{d/2-1}$.
+The limit is proportional to $d\phi(1)$.
+
+Up to the common positive factor $u^{-m/2}p_m(t/u,0)(-p_d'(t,r))$,
+the two terminal derivatives on $[0,1]$ are
+\[
+ r(B-A),\qquad (\pi-r)(A-B).
+\]
+Here the first factor contributes no angular derivative at either
+of its poles. Both paths go to a cut point because they are distinct
+and minimizing.
+
+\subsection*{A joint comparison in time and dimension}
+Set $Q_j(s,z)=-s\,\partial_z\log p_j(s,z)$. For $a\ge1$ and
+$a(m-1)\ge j-1$ we claim
+\begin{equation}\label{joint}
+ Q_m(at,z)\le Q_j(t,z)\qquad(0<z<\pi).
+\end{equation}
+The equations for $V=Q_m(at,\cdot)$ and $U=Q_j(t,\cdot)$ are
+\[
+ V_t=aV''+a(m-1)(\cot z\,V)'+V(1-2V')/t
+\]
+and the same equation with $a=1$ and $m=j$ for $U$. By
+\cite[Proposition 2.1 and the proof of Theorem 5.1]{R} in unit
+sphere scale, $V''<0$, $V>0$ and $V'<1/2$ inside.
+Also $(\cot z\,V)'<0$. For $z\le\pi/2$ use $V'\le V/z$ and
+$\sin z\cos z<z$, and for the other half reflect about $\pi/2$.
+Thus $V(t+h,\cdot)$ is a subsolution of the equation for $U$ for
+each $h>0$.
+
+For completeness, both functions vanish at the endpoints.
+For $0\le t\le1$ the translate is bounded by
+$\min\{cz,C(\pi-z)\}$ with $c<1/2$ and $C$ finite, by concavity
+and the strict slope bound at zero in \cite[Section 4]{R}.
+Choose $z_0$ so near $\pi$ that $z_0/2>C(\pi-z_0)$.
+Since $U(t,z_0)\to z_0/2$ at zero by \cite[Section 5]{R}, chords
+to both endpoints put $U$ above the translate at small positive times.
+The comparison persists by the maximum principle as in that proof.
+The zero-order coefficient for the difference is
+$-(j-1)\csc^2z+(1-2U')/t$, bounded above on compact positive
+time intervals. Let $h\downarrow0$ to get \eqref{joint}.
+
+Take $a=1/u$ and $j=d+2$. Under the first hypothesis of the theorem,
+\[
+ -t\log A=u\int_0^\pi Q_m(t/u,z)\,dz
+ \le u\int_0^\pi Q_{d+2}(t,z)\,dz
+ <\int_r^{\pi-r}Q_{d+2}(t,z)\,dz=-t\log B.
+\]
+Indeed the centered interval has length $u\pi$ and strict concavity
+makes its average strictly larger than the average on the full
+interval. This proves the all-time assertion.
+
+\subsection*{Small and large times}
+By \cite[Theorem 4.1]{N}, as $t\downarrow0$,
+\[
+ A(t)\asymp t^{-(m-1)/2}e^{-u\pi^2/(4t)},\qquad
+ B(t)\asymp e^{-u\pi^2/(4t)}.
+\]
+The two angles for $B$ are interior and
+$(\pi-r)^2-r^2=u\pi^2$. Thus $A>B$ for small times.
+At infinity the first nonconstant spherical modes give
+\[
+ 1-A\sim 2(m+1)e^{-mt/u},\qquad
+ 1-B\sim 2(d+3)\sin(\pi u/2)e^{-(d+2)t}.
+\]
+Indeed in probability normalization the degree-one projection
+kernel is $(j+1)\cos z$ with eigenvalue $-j$ on the unit $j$-sphere,
+by the coordinate functions. This gives the asserted reversal if
+$u>m/(d+2)$ and a strict positive difference $A-B$ at large times
+if $u<m/(d+2)$.
+
+At matched exponents $u=m/(d+2)$ the second coefficient is larger.
+For $0<u<1$ one has $\sin(\pi u/2)>u(3-u)/2$. The difference
+vanishes at both ends, its derivative starts positive and ends
+negative, and its second derivative decreases strictly. Hence
+\[
+ (d+3)\sin(\pi u/2)>(m+u)(3-u)/2>m+1
+\]
+since $m\ge2$. In all cases $A-B$ is real analytic for $t>0$
+and nonzero near both ends. This proves finiteness.
+\end{proof}
+
+At a time of equality the two terminal derivatives vanish. The
+test gives no conclusion about global geodesic decrease at that
+time. In particular a change in the sign of this difference only
+exchanges the roles of the two paths.
+
+\section{A unique reversal with failure at every time}
+
+For the example in Theorem~\ref{two}, a second test decides what
+happens when the first one vanishes. Only this section uses a finite
+computation. The accompanying program \texttt{verify/check\_reversal.py}
+uses integer and rational arithmetic.
+
+\begin{theorem}\label{reversal}
+For $m=d=2$ and $u=3/4$, the two terminal derivatives of
+Theorem~\ref{two} vanish together at exactly one positive time.
+It is a simple zero in the interval
+\[
+ I=[L,R]=[0.072302358,\,0.072302359].
+\]
+At every positive time some minimizing geodesic has a rise strictly
+before the cut point, including at this zero.
+\end{theorem}
+
+Use spherical kernels in probability normalization throughout this
+section. This changes each by a fixed factor and leaves all ratios
+unchanged. Here $r=\pi/8$. We first bound $A-B$ outside a compact
+time interval.
+
+\subsection*{Small times}
+Let $t\le1/256$, $s=t/u\le1/192$ and $G=\exp(-u\pi^2/(4t))$.
+On the two-sphere Poisson summation gives
+\begin{align*}
+ p_2(s,\pi)&=\sum_{n\ge0}(-1)^n(2n+1)e^{-sn(n+1)}\\
+ &=e^{s/4}\frac{\pi^{3/2}}{s^{3/2}}
+   \sum_{l\ge0}(-1)^l(2l+1)e^{-\pi^2(2l+1)^2/(4s)}.
+\end{align*}
+Indeed differentiate the Poisson identity for
+$\sum_{k\in\mathbb Z+1/2}e^{-sk^2}\cos(kz)$ at $z=\pi$.
+The dual sum is $\sqrt{\pi/s}\sum_{l\in\mathbb Z}
+(-1)^l e^{-(z-2\pi l)^2/(4s)}$. The alternating series retains
+at least $0.99$ of its first term. At the other end
+\[
+ e^{-s/4}p_2(s,0)\le 1/s+2\sqrt{2/(es)}<1.15/s .
+\]
+For the first inequality bound the midpoint sum of $2x e^{-sx^2}$
+on the positive half-line by its integral plus its total variation.
+Thus $A>60G$.
+
+By the strict dimension comparison in \cite[Theorem 5.1]{R},
+$B$ is bounded above by the corresponding ratio in dimension five.
+Apply the dimension shift of Section~5 twice to the periodized
+circle. Up to a common positive multiple, the five-sphere kernel is
+\[
+ \frac1{\sin^2 z}\sum_{k\in\mathbb Z}
+ \big(v^2+2t(v\cot z-1)\big)e^{-v^2/(4t)},\qquad v=z+2\pi k .
+\]
+At $z=r,\pi-r$ the sums over $k\ne0$ have modulus below
+$0.001 z^2 e^{-z^2/(4t)}$. Indeed $|\cot z|<3$,
+$v^2-z^2\ge\pi^2 k^2/2$ and the polynomial factor is bounded
+by $200 k^2$, so the needed sum after division by the main
+exponential is at most $400\sum_{k\ge1} k^2 e^{-288k^2}$.
+At $r$ the main polynomial factor is at least $(1-t)r^2$ since
+$r\cot r\ge 1-r^2/2$. At $\pi-r$ it is at most $(\pi-r)^2$.
+Hence $B\le49G(1.001)/(1-t-0.001)<50G$.
+
+\subsection*{Large times}
+The degree $n$ spherical projection kernels on dimensions two
+and four are
+\[
+ C_{2,n}(z)=(2n+1)P_n(\cos z),\qquad
+ C_{4,n}(z)=\frac{2n+3}3 P'_{n+1}(\cos z),
+\]
+where $P_n$ is the Legendre polynomial. The second formula also
+follows by the dimension shift and normalization of the constant
+term. Each is bounded by its diagonal value by Cauchy--Schwarz,
+hence by $(n+1)^3$. For either dimension $j=2,4$ and $s\ge2$,
+the sum from $n=2$ on has modulus at most
+$54e^{-2(j+1)s}$ by a geometric comparison with ratio below
+$1/2$. Thus
+\[
+ p_j(s,z)=1+(j+1)e^{-js}\cos z+\rho,\qquad
+ |\rho|\le 0.1 e^{-js}.
+\]
+For $t\ge2$ this implies $1-A>5e^{-2t/u}$ and
+$1-B<11e^{-4t}$ by subtraction and division, hence $A<B$.
+
+\subsection*{The second test}
+Let $f(x)=p_2(t/u,x)$, $g(y)=p_2(t,y)$. The lifted kernel is
+proportional to $k(x,y)=f(x)g(y)+f(\pi-x)g(\pi-y)$.
+The two lifts are equally near on $ux+y=(1+u)\pi/2$, so the
+terminal derivative along the first path is proportional to
+$T=xk_x+yk_y$. At $x=y=\pi/2$ both partials vanish. Differentiating
+along the line there gives
+\[
+ (\partial_x-u\partial_y)T=\pi F,\qquad
+ F=f''g+(1-u)f'g'-ufg'',
+\]
+with all factors evaluated at $\pi/2$. If $F<0$, then $T>0$
+at points of this line with $x$ slightly below $\pi/2$.
+Their two angular coordinates are interior, so the paths to the
+corresponding lifts minimize. Thus $F<0$ suffices even if $A=B$.
+
+\subsection*{Finite verification}
+Put
+\[
+ D(t)=p_2(t/u,\pi)p_4(t,r)-p_2(t/u,0)p_4(t,\pi-r).
+\]
+Its sign is that of $A-B$. The program verifies the following strict
+inequalities, with decimals denoting rationals.
+\[
+\begin{array}{lll}
+ [1/256,L]& A>B & 2131\text{ intervals}\\
+ {[R,2]}& A<B & 1653\text{ intervals}\\
+ {[L,R]}& D'<-10^{-7},\quad F<-10^{-4}.&
+\end{array}
+\]
+Here are details of the verification.
+
+\begin{enumerate}
+\item Both $A$ and $B$ increase strictly, since integration of
+\eqref{one} for the spherical kernel gives a strictly increasing
+ratio at any two ordered distinct angles. On $[a,b]$ compare the
+lower bound on $A(a)$ to the upper bound on $B(b)$ for the first
+line, reversing $A,B$ for the second. Bisect only when the bounds
+overlap or fail to separate in the required order. The greatest
+depths are $32,42$ respectively. Every successful comparison
+covers a closed interval.
+
+\item For endpoint calculations truncate the series
+$\sum_{n\ge0} C_{j,n}(z)e^{-sn(n+j-1)}$ before $n=N$.
+Here $s=t/u$ or $t$. At the four-sphere angles use
+$\cos r=\sqrt{2+\sqrt2}/2$ and $P'_{n+1}(y)=C_n^{3/2}(y)$.
+Starting with $b_{-1}=0,b_0=1$, the latter Gegenbauer polynomials
+satisfy $(n+1)b_{n+1}=(2n+3)yb_n-(n+2)b_{n-1}$.
+Reflection multiplies each term by $(-1)^n$.
+At the equator use the Legendre recurrence and the angular
+derivatives $-nP_{n-1}(0)$ and $-n(n+1)P_n(0)$ for
+$P_n(\cos z)$, taking the first derivative as zero for $n=0$.
+For these sums a common absolute tail bound is
+\[
+ 4(N+1)^4 2^{-\lfloor tN^2\rfloor}.
+\]
+Indeed the coefficients are bounded by $2(n+1)^4$ and the
+majorants with $e^{-tn^2}$ decrease with ratio below $1/2$ since
+$N\ge64$ and $tN\ge1$.
+
+\item The pairs $(N,\text{bits})$ for the five successive ranges
+starting at $1/256,1/128,1/64,1/32,1/16$ are
+\[
+ (512,1000),\ (288,580),\ (160,340),\ (100,230),\ (72,186).
+\]
+All interval operations round out to multiples of $2^{-\text{bits}}$,
+or use exact fractions. Square roots use integer square roots.
+For $e^{-s}$ first use the alternating Taylor series at $s/4\le1$.
+When the last included term is at most two units in modulus,
+add a two-unit error and square twice. Successive spectral weights
+have ratio $e^{-s(2n+j)}$. For an interval of times use the two
+endpoint exponentials to enclose the base throughout.
+
+\item For $F$ enclose the sums directly on $I$ with $(72,186)$.
+For $D'$ let $c$ and $h$ be the midpoint and half-width of $I$.
+Bound $D'$ above by
+\[
+ D'(c)+h|D''(c)|+\tfrac12 h^2\sup_I|D'''|.
+\]
+Use $(96,186)$, multiplying each term by the appropriate power
+of $-n(n+j-1)$ times the time scale inside that power. For each
+individual sum through three derivatives a common tail bound is
+$32(N+1)^{10}2^{-\lfloor tN^2\rfloor}$ by the same ratio estimate,
+since the scaled eigenvalue is at most $2(n+1)^2$. In both
+tail estimates use the left endpoint for an interval of times.
+\end{enumerate}
+
+These strict signs give a unique simple zero, and the second
+test gives a rise throughout the enclosing interval. This proves
+Theorem~\ref{reversal}. A separate check in
+\texttt{verify/audit\_reversal.py} uses Arb ball arithmetic, subdivision
+in reciprocal time and the sphere dimension shift for both equatorial
+derivatives. The two programs share the analytic reductions.
+\qed
 
 \begin{thebibliography}{9}
 \bibitem{BM}A.~Burchard and \'A.~D.~Mart\'inez,
@@ -340,6 +615,13 @@ revision \texttt{0ac7b33} (2026).
 \bibitem{R}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
 revision \texttt{7ef6707} (2026).
+\bibitem{E}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/e10739dd64039a37fc9a292e461c443625559d2b/paper/entropy.pdf}{\emph{An entropy comparison for finite Ising systems with arbitrary interaction signs}},
+revision \texttt{e10739d} (2026).
+\bibitem{N}A.~Nowak, P.~Sj\"ogren and T.~Z. Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one symmetric
+spaces, for Jacobi expansions, on a ball and on a simplex},
+\href{https://arxiv.org/abs/1905.10581}{arXiv:1905.10581}.
 \bibitem{P}T.~M. Price, \emph{An inequality for the heat kernel on an Abelian
 Cayley graph}, \href{https://arxiv.org/abs/1612.07306}{arXiv:1612.07306}.
 \end{thebibliography}

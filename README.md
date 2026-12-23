@@ -137,12 +137,20 @@ positive-weight path joins the vertices.
 
 For a product of round spheres modulo any subgroup of coordinate
 antipodal flips, the heat kernel divided by its diagonal value has
-strictly positive time derivative off the diagonal. For a single
-simultaneous flip, the logarithm of the ratio multiplied by time
-also increases. This covers Gr₂(ℝ⁴) with one point fixed at the pole.
+strictly positive time derivative off the diagonal. The logarithm
+of the ratio multiplied by time also increases strictly for every
+subgroup. The proof uses the [entropy comparison](paper/entropy.pdf).
+This covers Gr₂(ℝ⁴) with one point fixed at the pole.
 On the quotient of three or more equal-radius spheres of unequal
 dimensions by simultaneous antipodes, one fixed minimizing geodesic
 has an interval of heat increase at every positive time.
+For simultaneous flips of two spheres of unequal radii, Section 5
+gives an all-time family and a regime where two minimizing paths
+exchange the signs of their endpoint derivatives as time varies.
+For two round two-spheres of squared radii 3/4 and 1, Section 6
+proves a **unique reversal** at a time in (0.072302358, 0.072302359).
+A second cut point detects failure there too. At every positive time
+a minimizing geodesic has a rise on this quotient.
 
 ## Reproduction
 
@@ -176,6 +184,20 @@ python verify/check_antipodal.py
 
 The second command checks the finite coset inequality with integer
 weights and tests examples of the quotient results by spectral sums.
+Sections 1 through 5 of the antipodal paper are analytic.
+
+For Section 6 run the first command below with standard Python 3.10
+or later. It proves the required signs with outward rounding on
+3,784 closed intervals and a separate calculation across the reversal.
+The optional second command requires python-flint 0.9.0. It uses Arb
+balls, 3,744 intervals obtained by subdividing in reciprocal time,
+and the dimension shift for equatorial derivatives. The analytic
+reductions and monotonicity inputs are shared.
+
+```
+python verify/check_reversal.py
+python verify/audit_reversal.py
+```
 
 For Appendix B of the classical groups paper, run the following with
 Python 3.10 or later. Each takes an optional list of degrees, e.g.

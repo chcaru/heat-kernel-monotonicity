@@ -81,13 +81,16 @@ Gaussian factors. The finite grids in the repository are diagnostics.
 
 [Paper](paper/antipodal.pdf) · [Source](paper/antipodal.tex)
 
-Keep as a companion to the rank-one results while the general
-scaled-time problem is open. It establishes strict normalized
-diffusion for all subgroups of antipodal flips and gives a family
-where one fixed geodesic witnesses a rise at every heat time.
-The two statements together justify a separate note. If submitted
-on its own, include the two precise inputs from Section 5 of the
-rank-one paper and a stable reference to its proof.
+Submit after the rank-one and entropy papers. Together they settle
+the scaled-time comparison for every subgroup, including several
+overlapping flips. This paper also exhibits one fixed geodesic
+witnessing a rise at every heat time on a family of quotients.
+For two unequal radii Section 5 shows how the roles of two
+minimizing paths can reverse with heat time. Section 6 proves a
+unique reversal for two round two-spheres of squared radii 3/4 and 1,
+with failure of geodesic decrease even at the reversal time. The
+manuscript cites the exact revisions of both companion proofs. Archive
+both verification programs with any submission of Section 6.
 
 ## Questions to pursue
 
@@ -98,8 +101,9 @@ rank-one paper and a stable reference to its proof.
   Theorem 6.1 rules out a general transition-kernel proof using the
   stated minor inequality. The antipodal note handles Gr₂(ℝ⁴) when
   the nearer point is the pole.
-- Does the scaled log ratio in the antipodal note increase for an
-  arbitrary subgroup? The last paragraph gives a sufficient condition.
+- Beyond the example of Theorem 6.1 in the antipodal paper, does
+  the whole sign-reversal regime in Theorem 5.1 have exactly one
+  zero? Can geodesic decrease ever hold at that isolated time?
 - Does the four-factor inequality extend to irreducible compact
   symmetric spaces of higher rank? The orbit-averaged inequality of
   the heat profiles paper and the pointwise four-factor inequality

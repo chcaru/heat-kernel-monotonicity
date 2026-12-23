@@ -72,6 +72,37 @@ def example(dims,u,angles):
     print(dims,u,"smallest endpoint log derivative",mp.nstr(min(rises),8))
 
 
+def pair_of_spheres(m, d, u, expected):
+    """Check the dimension shift and both slopes by separate methods."""
+    u = mp.mpf(u)
+    r = mp.pi*(1-u)/2
+    eps = mp.mpf("1e-28")
+    signs = []
+    for t in map(mp.mpf, ("0.06", "0.08", "0.2", "0.35", "0.6", "1", "2")):
+        left = radial(m, u, t)
+        right = radial(d, 1, t)
+        higher = radial(d+2, 1, t)
+        a = next(left(mp.pi/2))[0]/next(left(0))[0]
+        b = next(higher((mp.pi-r)/2))[0]/next(higher(r/2))[0]
+        k, w, *_ = next(right(r/2))
+        f, g, *_ = next(right((mp.pi-r)/2))
+        check(abs(f*g/(k*w*b)-1) < mp.mpf("1e-52"), "dimension shift")
+        signs.append(int(mp.sign(a-b)))
+
+        def kernel(x, y):
+            return (next(left(x/2))[0]*next(right(y/2))[0] +
+                    next(left((mp.pi-x)/2))[0]*next(right((mp.pi-y)/2))[0])
+
+        for x, y, sign in ((mp.pi, r, -1), (0, mp.pi-r, 1)):
+            ratio = (kernel(x, y)-kernel((1-eps)*x, (1-eps)*y))/eps
+            pred = next(left(0))[0]*(-k*w/2)*y*sign*(a-b)
+            check(abs(ratio/pred-1) < mp.mpf("1e-17"), "terminal slope")
+    check((signs[0], signs[-1]) == expected, ("early and late signs", signs))
+    if u*(d+1) <= m-1:
+        check(min(signs) == 1, "all-time example")
+    print("two factors", m, d, mp.nstr(u, 6), "signs", signs)
+
+
 if __name__=="__main__":
     for n in range(1,5):
         exact(n)
@@ -85,4 +116,13 @@ if __name__=="__main__":
                 quotient([2,3,2],[1,2,1],[0,0,0],t,H)
                 for t in map(mp.mpf,["0.24","0.45","0.8","1.1"])]
         check(all(0<a<b<1 for a,b in zip(vals,vals[1:])), "overlapping flips")
+        times = list(map(mp.mpf,["0.24","0.45","0.8","1.1"]))
+        scaled = [t*mp.log(v) for t,v in zip(times,vals)]
+        check(all(a<b<0 for a,b in zip(scaled,scaled[1:])), "scaled overlapping flips")
         print("overlapping flips: normalized ratios", [mp.nstr(v,6) for v in vals])
+    # The metric concavity check built into prepare() cancels to fourth
+    # order at a pole, so the tiny finite-difference angles need extra digits.
+    with mp.workdps(180):
+        pair_of_spheres(2, 2, "0.25", (1, 1))
+        pair_of_spheres(2, 2, "0.5", (1, 1))
+        pair_of_spheres(2, 2, "0.75", (1, -1))
