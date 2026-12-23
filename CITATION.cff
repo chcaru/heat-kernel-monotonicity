@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software or the accompanying results, please cite the paper."
-title: "Heat kernels on compact groups and symmetric spaces — verification code"
+title: "Heat kernel monotonicity — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
   integer certificate for SU(4), exact checks for SU(5) through SU(7),
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact
-  rank one, and character sums on SU(n).
+  rank one, antipodal quotients, flat surfaces and character sums on SU(n).
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -28,4 +28,6 @@ keywords:
   - total positivity
   - Jacobi heat kernel
   - matrix Harnack inequality
+  - flat torus
+  - Klein bottle
   - trigonometric inequality

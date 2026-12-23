@@ -1,0 +1,481 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\raggedbottom
+\hypersetup{pdftitle={Geodesic monotonicity at a single heat time on closed flat surfaces},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C20, 11F27}
+\keywords{Heat kernel, flat torus, Klein bottle, geodesic monotonicity, Jacobi theta function}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\grad}{\nabla}
+\newcommand{\Vol}{\operatorname{vol}}
+\title[Geodesic monotonicity on flat surfaces]{Geodesic monotonicity at a single heat time\\
+on closed flat surfaces}
+\begin{document}
+\begin{abstract}
+A connected closed flat surface has a geodesically decreasing heat
+kernel at some positive time if and only if it is a rectangular or
+regular triangular flat torus. In either case the decrease is strict
+at every positive time. This answers two single-time questions of
+Burchard and Mart\'inez. In the oblique case we determine the sign
+of a horizontal derivative at a vertex of the Voronoi cell. In the
+remaining rhombic case a vertical derivative is controlled by a
+comparison on the round three-sphere. In any dimension a closed flat
+manifold has constant heat diagonal at some positive time if and
+only if it is a flat torus.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Use $\partial_t=\Delta$ and Riemannian volume. At a fixed $t>0$ the
+heat kernel $K_t$ is \emph{geodesically decreasing} if for each pole $p$
+and every minimizing geodesic $\gamma$ from $p$, $K_t(p,\gamma(s))$
+is nonincreasing along the entire minimizing segment. Strict decrease
+is understood on nonconstant segments.
+
+Burchard and Mart\'inez \cite[Theorem 2.1]{BM} prove strict decrease
+on the regular triangular torus at every positive time. They show
+that a flat two-torus having geodesic decrease for an unbounded
+sequence of times must be rectangular or regular triangular. After
+their Proposition 4.4 they ask whether a single positive time can
+work on any other two-torus or on a flat Klein bottle
+\cite[p.~18 of the preprint]{BM}.
+
+\begin{theorem}\label{surface}
+For a connected closed flat surface the following are equivalent.
+\begin{enumerate}
+\item The heat kernel is geodesically decreasing at some $t>0$.
+\item The surface is a flat torus defined by a rectangular or regular
+triangular lattice.
+\item The heat kernel is strictly geodesically decreasing at every $t>0$.
+\end{enumerate}
+\end{theorem}
+
+For the positive direction use the triangular result just cited and
+the product of two circle kernels for rectangles. We prove the exclusion
+at each individual time. In fact the same classification holds for
+finite positive mixtures of heat kernels by Section~7. The relevant critical point on a two-torus
+is prescribed by the geometry of the cut locus. A count of critical
+points alone would not decide whether it is stationary. For results on
+critical points on rectangular, hexagonal and rhombic tori see
+Long, Wei and Zou \cite{LWZ}.
+
+The first step applies in arbitrary dimension.
+
+\begin{theorem}\label{flat}
+Let $M$ be a connected closed flat manifold. If $p\mapsto K_t(p,p)$
+is constant for some $t>0$, then $M$ is a flat torus. Conversely every
+flat torus has constant heat diagonal for all $t>0$.
+\end{theorem}
+
+A symmetric differentiable kernel decreasing geodesically has constant
+diagonal \cite[Lemma 5.1]{BM}. Indeed both partial differentials vanish
+there by maximality in each variable. Thus Theorem~\ref{flat} excludes
+every nontorus, including every flat Klein bottle.
+
+\section{The flat diagonal}
+
+\begin{proof}[Proof of Theorem~\ref{flat}]
+Use the first Bieberbach theorem to write $M$ as a finite quotient of
+$T=\R^d/\Lambda$ by the group $G$ of remaining deck transformations,
+using the full translation lattice $\Lambda$. Each acts by
+$x\mapsto A_gx+b_g$ with $A_g$ orthogonal and preserving $\Lambda$.
+Write $\Lambda^*$ for the dual lattice and $B_g=A_g^T-I$.
+Summing the torus heat kernel over the fiber gives the following
+Fourier series for the lifted diagonal, multiplied by $\Vol(T)$:
+\begin{equation}\label{diag}
+ \sum_{g\in G}\sum_{\xi\in\Lambda^*}
+ e^{-4\pi^2 t|\xi|^2} e^{2\pi i\langle \xi,b_g\rangle}
+ e^{2\pi i\langle B_g\xi,x\rangle}.
+\end{equation}
+All series here are absolutely convergent.
+
+Suppose some $B_g\ne0$ and choose a nonzero
+$p\in B_g\Lambda^*$. Let $S$ be the nonempty set of $g$ for which
+$p$ belongs to the real image of $B_g$. For each $g\in S$ there
+is a rational solution of $B_g\xi=p$ in lattice coordinates since
+the matrix is integral. Its projection perpendicular to $\ker B_g$
+is still rational in these coordinates. Indeed the projection onto
+$\ker B_g$ is the average of the powers of the finite-order
+orthogonal operator $A_g^T$. Clearing denominators simultaneously
+gives $N\ge1$ and
+$\xi_g\in\Lambda^*\cap(\ker B_g)^\perp$ with $B_g\xi_g=Np$.
+
+For any integer $k>0$ the coefficient at $kNp$ in \eqref{diag} is
+\[
+ \sum_{g\in S} e^{-4\pi^2t k^2|\xi_g|^2}
+ e^{2\pi i k\langle\xi_g,b_g\rangle}
+ \sum_{\eta\in\Lambda^*\cap\ker B_g}
+      e^{-4\pi^2t|\eta|^2} e^{2\pi i\langle\eta,b_g\rangle}.
+\]
+The inner sum is strictly positive. In positive dimension it is a
+positive multiple of a flat torus heat kernel on the fixed space,
+using the dual of the displayed lattice. In dimension zero it is one.
+Choose $k$ so every phase in the outer sum has positive real part.
+For instance, place successive multiples of the vector
+$(\langle\xi_g,b_g\rangle)_{g\in S}$ modulo one into boxes of side
+$1/5$ and take the difference of two indices in the same box. The
+coefficient cannot vanish. The same $kNp$ works for every $t>0$.
+Thus constancy requires trivial linear holonomy, and the converse
+follows by translation invariance.
+\end{proof}
+
+In the Klein bottle case this has a direct two-term version.
+Take a rectangular torus with side lengths $1,2b$ and the free
+involution $(x,y)\mapsto(-x,y+b)$. If $h_L$ denotes the period-$L$
+circle heat kernel at the fixed time, the quotient diagonal is
+\[
+ h_1(0)h_{2b}(0)+h_1(2x)h_{2b}(b).
+\]
+Its second term varies with $x$ for every positive time.
+
+\section{The point forced by minimality}
+
+Choose a shortest nonzero lattice vector, scale its length to one,
+complete it to a basis and reduce the second vector modulo the first.
+After reflection the basis has the form
+\[
+ u=(1,0),\qquad v=(a,b),\qquad 0\le a\le1/2,\quad
+ b>0,\quad a^2+b^2\ge1 .
+\]
+Hereafter $a>0$. The circumcenter of $0,u,v$ is
+\begin{equation}\label{p}
+ P=(1/2,y),\qquad y=b\delta,\qquad
+ \delta=\tfrac12-\frac{a(1-a)}{2b^2}\in[1/3,1/2).
+\end{equation}
+These three lattice points are nearest to $P$. In the bottom row
+the two closest points are $0,u$, and in the row at height $b$ the
+closest is $v$. All other rows have vertical separation at least $b$,
+while $|P|^2\le(1+b^2)/4<b^2$. The three angles of the triangle are
+acute, since $a,1-a,a^2+b^2-a$ are positive. Thus $P$ is strictly
+inside the triangle.
+
+Write $K(x,y)$ for the lifted heat kernel from zero, suppressing time.
+Geodesic decrease would imply that $\grad K(P)$ has nonpositive
+inner product with $P,P-u,P-v$. These vectors span the plane and
+have a positive linear dependence, so
+\begin{equation}\label{zero}
+ \grad K(P)=0.
+\end{equation}
+A nonzero gradient gives a positive derivative on at least one of the
+three radii at its endpoint, and therefore on an interval before the
+cut point.
+
+\section{An oblique lattice}
+
+We prove $K_x(P)<0$ if $0<a<1/2$. Put
+\[
+ \theta=2\pi a,\qquad C=b^2/(4t),\qquad \tau=4\pi^2t,\qquad
+ C\tau=\pi^2 b^2\ge 3\pi^2/4 .
+\]
+By summing first along the horizontal rows of the periodized Gaussian,
+$K_x(P)$ is a positive multiple of
+\begin{equation}\label{row}
+ \sum_{n\ge1}D_n h_1'(1/2-na),\qquad
+ D_n=e^{-C(n-\delta)^2}-e^{-C(n+\delta)^2}.
+\end{equation}
+Here $h_1(x)=\sum_{j\in\Z}e^{-\tau j^2}e^{2\pi ijx}$.
+Pairing opposite rows gives \eqref{row}, and
+\begin{equation}\label{D}
+ 0<D_n/D_1\le n e^{-Cn(n-1)} .
+\end{equation}
+Indeed $(n-\delta)^2-(1-\delta)^2\ge n(n-1)$ and
+$(1-e^{-4Cn\delta})/(1-e^{-4C\delta})\le n$.
+
+We use Jacobi's triple product \cite[20.5.9]{DLMF} in both estimates,
+in the form
+\[
+ \sum_{j\in\Z} q^{j^2} z^j
+ =\prod_{l\ge1}(1-q^{2l})(1+q^{2l-1}z)(1+q^{2l-1}z^{-1})
+ \qquad(0<q<1,\ z\ne0).
+\]
+
+\subsection*{When $C\ge3$}
+Write $h_1(x)=f(\cos(2\pi x))$. By the product, $f$ is a positive
+constant times a product of factors $1+2s_l z+s_l^2$ in its argument
+$z$, with $s_l=e^{-(2l-1)\tau}$. Thus $f'>0$, $f'$ is increasing,
+and $f'/f$ is decreasing on $[-1,1]$. These assertions also give strict
+circle decrease as used in Section~1. We have
+\begin{align*}
+ \log\frac{f'(1)}{f'(-1)}
+ &\le\log\frac{f(1)}{f(-1)}
+ =4\sum_{j\ge1,\ j\ {\rm odd}}\frac{1}{j}
+      \frac{e^{-j\tau}}{1-e^{-2j\tau}}\\
+ &\le\frac{2}{\tau}\sum_{j\ge1,\ j\ {\rm odd}}j^{-2}
+ =\frac{\pi^2}{4\tau}\le C/3 .
+\end{align*}
+The first term in \eqref{row} is negative. By
+$|\sin(n\theta)|\le n\sin\theta$ and \eqref{D}, the other terms
+in absolute value divided by the magnitude of the first sum to at most
+\[
+ e^{C/3}\sum_{n\ge2}n^2 e^{-Cn(n-1)}
+ \le 5 e^{-5C/3}<1 .
+\]
+For the series bound, successive terms from $n=2$ have ratio at most
+$(9/4)e^{-4C}<1/5$.
+
+\subsection*{When $0<C\le3$}
+Expand the horizontal derivative into harmonics. Expression
+\eqref{row} equals
+\[
+ 4\pi\sum_{j\ge1}(-1)^j j e^{-\tau j^2} S(j\theta),\qquad
+ S(\phi)=\sum_{n\ge1}D_n\sin(n\phi).
+\]
+We need a lower bound for $S(\theta)$ uniform even near $\theta=\pi$.
+It is the imaginary part of
+\begin{equation}\label{product}
+ e^{-C\delta^2}\prod_{l\ge1}(1-e^{-2Cl})
+ (1+p_l e^{i\theta})(1+q_l e^{-i\theta}),\qquad
+ p_l=e^{-C(2l-1-2\delta)},\quad q_l=e^{-C(2l-1+2\delta)} .
+\end{equation}
+For $0\le s\le1$ let $\alpha(s)=\arg(1+s e^{i\theta})$.
+It increases from zero to $\theta/2$, as is seen by differentiation.
+Since $p_l\ge q_l\ge p_{l+1}$, the sum of the pair arguments
+$\alpha(p_l)-\alpha(q_l)$ lies between the first pair argument
+and $\alpha(p_1)\le\theta/2<\pi/2$. Thus its sine is at least
+the sine of the first pair argument.
+
+The imaginary part of the first pair is $(p_1-q_1)\sin\theta$.
+For $l\ge2$ the modulus of each of the two complex factors is at
+least $1-e^{-2C(l-1)}$. Consequently
+\begin{align}
+ S(\theta)&\ge D_1\sin\theta\prod_{l\ge1}(1-e^{-2Cl})^3
+ \ge D_1\sin\theta\,e^{-\pi^2/(4C)} .\label{slow}
+\end{align}
+For the second inequality expand the negative logarithm of the
+product as $3\sum_{k\ge1}1/(k(e^{2Ck}-1))\le\pi^2/(4C)$.
+
+By \eqref{D} and the sine bound,
+\[
+ |S(j\theta)|\le jD_1\sin\theta
+ \sum_{n\ge1}n^2 e^{-Cn(n-1)}
+ \le 2 j D_1\sin\theta\,(1+1/C)^3 .
+\]
+Indeed replace $n(n-1)$ by $n-1$ and sum the geometric moment,
+using $(1-e^{-C})^{-1}\le1+1/C$. Now $\tau\ge\pi^2/4$ and
+$\sum_{j\ge2}j^2 e^{-\tau(j^2-1)}\le5e^{-3\tau}$, again by a ratio
+at most $(9/4)e^{-5\tau}<1/5$. Relative to the magnitude of the
+negative first harmonic, the remaining absolute sum is at most
+\[
+ 10(1+1/C)^3 e^{\pi^2/(4C)-3\tau}
+ \le 10(1+1/C)^3 e^{-2\pi^2/C}
+ \le 10 e^{-(2\pi^2-3)/C}<1 .
+\]
+This proves $K_x(P)<0$ for the full range of times. In fact the
+proof only uses $0<\delta\le1/2$, so $K_x(1/2,y)<0$ for
+$0<y\le b/2$. The same bounds give $K_x(0,y)>0$ there. In
+\eqref{row} replace $h_1'(1/2-na)$ by $h_1'(-na)$, and in the
+harmonic series replace $(-1)^j$ by one. Both dominant terms are
+then positive.
+
+\section{The centered rectangular presentation}
+
+It remains to consider $a=1/2$, $b\ge\sqrt3/2$. Here $K_x(P)=0$
+by reflection. We prove that $K_y(P)<0$ for $b>\sqrt3/2$.
+The lattice is the union of two translates of the rectangle of
+periods $1,2b$, so
+\begin{equation}\label{rh}
+ K(1/2,y)=h_1(1/2)h_{2b}(y)+h_1(0)h_{2b}(b-y).
+\end{equation}
+To differentiate it we use the following spherical comparison, a
+special case of \cite{R}. A proof is included below.
+
+\begin{lemma}\label{sphere}
+Let $k(s,r)$ be the round unit three-sphere heat kernel in distance
+$r$ at time $s>0$. Then
+\[
+ Q(s,r)=-s\,\partial_r\log k(s,r)
+\]
+is positive and strictly concave in $r\in(0,\pi)$, and nonincreasing
+in $s$ there. If $h(s,r)$ denotes the circle heat kernel of period
+$2\pi$ at time $s$, then $-h_r(s,r)=2\pi e^{-s}\sin r\,k(s,r)$.
+\end{lemma}
+
+Put $\alpha=1/(4b^2)$ and $r=\pi y/b=\pi(1-\alpha)/2$ at $P$.
+The rescaled circle time for $h_{2b}$ is $s=\alpha\tau$,
+where $\tau=4\pi^2 t$ as before. Lemma~\ref{sphere} gives
+\begin{align*}
+ \log\frac{-h'_{2b}(y)}{-h'_{2b}(b-y)}
+ &=\log\frac{k(\alpha\tau,r)}{k(\alpha\tau,\pi-r)}
+ =\frac{\pi}{\tau}
+ \frac1{\pi\alpha}\int_{\pi(1-\alpha)/2}^{\pi(1+\alpha)/2}
+      Q(\alpha\tau,z)\,dz .
+\end{align*}
+At fixed $\tau$ this is strictly decreasing in $\alpha$. Indeed the average
+of a strictly concave function over a centered interval decreases
+strictly as its length increases, and the integrand also decreases
+weakly in time. For the averaging assertion, pair values at equal
+distances on either side of the center and use concavity.
+
+At $\alpha=1/3$ the triangle is equilateral. Rotation by $120$ degrees
+about $P$ permutes the three vertices and preserves the lattice.
+Therefore $\grad K(P)=0$ there at every time. By differentiating
+\eqref{rh} the last log ratio at $\alpha=1/3$ is exactly
+$\log(h_1(0)/h_1(1/2))$. This benchmark is independent of $b$.
+For $0<\alpha<1/3$ the log ratio is strictly larger, so
+$K_y(P)<0$ by \eqref{rh}. This contradicts \eqref{zero}, and completes
+the classification in Theorem~\ref{surface} subject to the lemma.
+
+\section{Proof of the spherical comparison}
+
+Differentiating the circle heat equation shows that
+$-e^s h_r(s,r)/(2\pi\sin r)$ solves the radial heat equation
+on the unit three-sphere, with drift $2\cot r$. It is smooth and
+even at both ends. Its mass is one since
+$2e^s\int_0^\pi h(s,r)\cos r\,dr=1$ by the circle Fourier series
+and the radial volume is $4\pi\sin^2 r\,dr$. Integration by parts
+against a smooth radial test function gives its value at zero in
+the limit $s\downarrow0$. This proves the circle identity.
+
+For concavity, first solve the spherical heat equation from the
+smooth positive data proportional to $\exp(\kappa\cos r)$, $\kappa>0$.
+For a solution $f$, put $w=-\partial_r\log f$, $v=w''$ and
+$B=2\cot r$. Direct differentiation gives
+\begin{align*}
+ w_s&=w''+(B-2w)w'+B'w,\\
+ v_s&=v''+(B-2w)v'+(3B'-6w')v+3B''w'+B'''w .
+\end{align*}
+Both vanish at the two endpoints. Initially $w=\kappa\sin r$ and
+$v=-w$. The minimum principle gives $w\ge0$ since $B'\le0$.
+At a positive spatial maximum $M$ of $v$, suppose first $r\le\pi/2$.
+Since $w(0)=0$,
+\[
+ w'-w/r=r^{-1}\int_0^r z v(z)\,dz\le rM/2 .
+\]
+It follows that
+\begin{align*}
+ \frac{\sin^2 r}{2}(3B'M+3B''w'+B'''w)
+ &=-3M+6\cot r\,w'-2(1+3\cot^2r)w\\
+ &\le3(r\cot r-1)M+
+ 2(3\cot r/r-1-3\cot^2r)w\le0 .
+\end{align*}
+Indeed $r\cot r\le1$ and the function
+$r(1+2\cos^2 r)-3\sin r\cos r$ starts at zero and has derivative
+$4\sin r(\sin r-r\cos r)\ge0$. For $r>\pi/2$ apply the same estimate
+to $w(\pi-z)$ at $z=\pi-r$. Both $B''$ and the first derivative of
+$w$ change sign in the reflection. On a finite time interval a positive
+maximum of $e^{-cs}v$ with $c>6\sup |w'|$ is therefore impossible.
+Such a maximum must occur in the interior in space at positive time,
+where the equation would give $cv\le v_s\le-6w'v<cv$. Thus $v\le0$.
+
+Normalize the initial data to mass one and let $\kappa\to\infty$.
+Smooth convergence at positive times gives the same signs for the
+pole kernel. Now $w$ is positive inside by concavity, the endpoint
+values and nonconstancy. Using $w'\le w/r$ and its reflection in the
+preceding calculation gives $3B''w'+B'''w\le0$ everywhere inside.
+The strong maximum principle on interior subintervals implies $v<0$,
+since otherwise $w$ would be affine and identically zero at earlier
+positive times.
+
+For the time comparison put $\lambda(s)=w'(s,0)>0$. Expansion at
+zero in the equation for $w$ yields
+\[
+ \lambda'=\tfrac53 w'''(s,0)-2\lambda^2-\tfrac43\lambda .
+\]
+Here $w'''(s,0)\le0$ since $w''(s,0)=0$ and $w''<0$ inside.
+Hence $(1/\lambda)'>2$ and $s\lambda(s)<1/2$ by integration using
+positivity down to arbitrarily small times. Consequently
+$Q'=sw'\le s\lambda(s)<1/2$. The equation for $Q$ reads
+\[
+ Q_s=Q''+BQ'+B'Q+\frac{Q(1-2Q')}{s}.
+\]
+Fix $\epsilon>0$. The time translate $Q(s+\epsilon,\cdot)$ is a
+subsolution since the last numerator is positive inside.
+
+For fixed $0<r<\pi$ we have $Q(s,r)\to r/2$ as $s\downarrow0$.
+Indeed in the periodized Gaussian for $h$ the nearest term dominates
+with its first two derivatives at each such $r$, and the circle
+identity gives the limit. For $0\le s\le1$ the translate is bounded
+above by $\min\{c_0r,C_0(\pi-r)\}$ for some $c_0<1/2$ and finite
+$C_0$, by the derivative bound at zero, concavity and smoothness.
+Choose $r_0$ near enough to $\pi$ that $r_0/2>C_0(\pi-r_0)$. For all
+sufficiently small $s>0$, $Q(s,r_0)$ exceeds both linear bounds at
+$r_0$. Its chords to the two endpoints then give
+$Q(s,r)\ge Q(s+\epsilon,r)$ throughout.
+
+Finally apply the maximum principle from such a time onwards.
+For the difference of the translate and $Q$ the zero-order coefficient
+is $B'+(1-2Q')/s$, bounded above on every compact positive time
+interval, and boundary values are zero. The comparison persists,
+proving Lemma~\ref{sphere}.
+\qed
+
+\section{Farthest points and positive mixtures}
+
+\begin{corollary}\label{farthest}
+On a flat two-torus outside the rectangular and regular triangular
+cases, no point farthest from the pole is critical for the heat kernel
+at any positive time. At each such point a single directional
+derivative has strict sign for all times. In particular no such point
+can minimize any positive finite sum of heat kernels with the same pole.
+\end{corollary}
+\begin{proof}
+Tile the plane by translates of the triangle of Section~3 and its
+image under $x\mapsto u+v-x$. In the first triangle write
+$x=\sum_i c_i A_i$ in barycentric coordinates with vertices $A_i$.
+Then
+\[
+ \min_i|x-A_i|^2\le \sum_i c_i|x-A_i|^2
+ =|P|^2-|x-P|^2 .
+\]
+By Section~3 the distance to the lattice at $P$ is $|P|$. Thus the
+farthest points modulo the lattice are $P,-P$. The derivative signs
+of Sections 4 and 5 at $P$ are independent of time. Inversion gives
+the opposite signs at $-P$.
+\end{proof}
+
+In the terminology of \cite[Section 1.3]{B}, no deep hole of such
+a planar lattice is a Gaussian cold spot, even at a single parameter.
+The proof also applies to a positive integral over heat times whenever
+differentiation at the indicated point is justified. For instance the
+Green kernel of $-\Delta$ with its constant mode removed,
+\[
+ \int_0^\infty \big(K_t(p,q)-1/\Vol(M)\big)\,dt ,
+\]
+has nonzero gradient at each farthest point on these tori. Indeed on
+a neighborhood disjoint from the pole the periodized Gaussian and
+its first derivatives decay exponentially in $1/t$ at zero, and the
+mean-zero integrand and its derivatives decay exponentially at infinity.
+
+For any nonzero positive finite sum of heat kernels on a closed flat
+surface, geodesic decrease is again equivalent to being a rectangular
+or regular triangular torus. The positive cases follow by addition.
+The other tori are excluded by Corollary~\ref{farthest} and the
+three-radius test of Section~3. For nontori the chosen Fourier
+coefficient of the diagonal in Section~2 has positive real part at
+all times, so it also survives positive summation.
+
+\begin{thebibliography}{9}
+\bibitem{B}C. Bachoc, P. Moustrou, F. Vallentin and M.~C. Zimmermann,
+\href{https://doi.org/10.1017/fms.2026.10169}{\emph{Polarization of lattices:
+stable cold spots and spherical designs}},
+Forum Math. Sigma \textbf{14} (2026), e25.
+\bibitem{BM}A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{R}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
+revision \texttt{7ef6707} (2026), Sections 2 and 5.
+\bibitem{LWZ}C.-G. Long, J. Wei and W. Zou,
+\href{https://journals.sns.it/index.php/annaliscienze/article/download/6900/2358}{\emph{The classification of critical points of heat kernel on tori
+and application to elliptic equation and Mueller--Ho conjecture}},
+Theorems 1.1, 1.2 and 1.4.
+\bibitem{DLMF}NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5.E9}{\emph{Jacobi's triple product}, Eq.~20.5.9}.
+\end{thebibliography}
+\end{document}

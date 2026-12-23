@@ -1,6 +1,23 @@
-# Heat kernels on compact groups and symmetric spaces
+# Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [SU addendum](paper/higher-su.pdf) · [Heat profiles](paper/heat-profiles.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [SU addendum](paper/higher-su.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf)
+
+## Geodesic decrease at a single heat time on closed flat surfaces
+
+[Paper](paper/flat-surfaces.pdf) · [LaTeX](paper/flat-surfaces.tex)
+
+The heat kernel on a connected closed flat surface decreases along every
+minimizing geodesic from every pole at **some positive time** precisely
+for rectangular and regular triangular flat tori. Both have strict
+decrease at every time. This addresses the two questions in the
+[remark after Proposition 4.4 of Burchard and Martínez](https://arxiv.org/pdf/2502.08212#page=18).
+
+In all dimensions, a connected closed flat manifold has a constant
+heat diagonal at some positive time precisely when it is a torus.
+On every excluded two-torus the heat kernel has nonzero gradient at
+every point farthest from the pole for every time. The proof of the
+three-sphere comparison used in this paper also appears in a more
+general form in the rank-one paper below.
 
 ## A sharp heat inequality in compact rank one
 
@@ -109,6 +126,14 @@ has an interval of heat increase at every positive time.
 
 ## Reproduction
 
+The flat surface paper is analytic. This mpmath check compares the
+Gaussian images and Fourier harmonics at the prescribed points, including
+the rectangular and triangular limits.
+
+```
+python verify/check_flat_surfaces.py
+```
+
 The rank-one proof is analytic. An optional mpmath diagnostic compares
 two spectral cutoffs, tests the radial equation, the pole evolution and
 the predicted signs, and checks the circle against its wrapped Gaussian.
@@ -181,6 +206,7 @@ pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
 pdflatex -halt-on-error rank-one.tex
 pdflatex -halt-on-error antipodal.tex
+pdflatex -halt-on-error flat-surfaces.tex
 ```
 
 ## Exploratory numerical work and correction

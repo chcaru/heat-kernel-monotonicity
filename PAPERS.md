@@ -6,11 +6,28 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Geodesic monotonicity at a single heat time on closed flat surfaces
+
+[Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex)
+
+First priority for independent review. This is a stand-alone answer to
+the two questions after Proposition 4.4 of
+[Burchard and Martínez, page 18](https://arxiv.org/pdf/2502.08212#page=18).
+The conclusion in dimension two has a single-time quantifier. The
+diagonal argument for nontori works in any dimension. The last section
+also locates a nonzero derivative at every farthest point of every
+excluded two-torus. In evaluating novelty, compare with work on
+Gaussian cold spots and the location of torus critical points.
+
+Sections 5 and 6 use the three-sphere case of the rank-one argument.
+The proof is included for independent reading. Disclose the overlap,
+link the companion and coordinate the two versions before submission.
+
 ### A sharp matrix heat inequality and a question of Price in compact rank one
 
 [Paper](paper/rank-one.pdf) · [Source](paper/rank-one.tex)
 
-First choice for independent review. The statement is short, the proof is
+Second priority for independent review. The statement is short, the proof is
 self-contained apart from the classical radial geometry and Jacobi theory,
 and the connection with an explicit question in
 [Price, Section 5](https://arxiv.org/pdf/1612.07306#page=7) is direct.
