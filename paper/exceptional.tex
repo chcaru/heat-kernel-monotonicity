@@ -1,0 +1,696 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\partial}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Heat kernel order in the G2 and F4 alcoves and a family of flat tori},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 22E30, 60J60}
+\keywords{Heat kernel, geodesic monotonicity, flat torus, symmetric space, Weyl alcove}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\title[Heat kernel order in two exceptional alcoves]{Heat kernel order in the $G_2$ and $F_4$ alcoves\\
+and a family of flat tori}
+\begin{document}
+\begin{abstract}
+We prove strict geodesic decrease of the heat kernel at every positive
+time on the simply connected compact symmetric spaces with restricted
+root system $G_2$ or $F_4$, including the two compact groups.
+In orthogonal coordinates the heat kernel decreases in each variable.
+For the groups the heat ratio between any two ordered orbits has
+strictly positive time derivative. We identify the critical manifolds
+and their normal indices. The same spatial argument applies to the flat
+tori of the two coroot lattices. In the family of quotients of $n$
+equal circles by simultaneous antipodes, geodesic decrease at even a
+single positive time holds exactly for $n=1,2,4$. The four-dimensional
+case supplies the identity used to exclude all the other dimensions.
+\end{abstract}
+\maketitle
+
+\section{Two uses of a reflection}
+
+Let $K_t$ denote the heat kernel from a fixed pole $o$, relative to
+probability volume and with generator $\Delta$. Geodesic decrease at
+time $t$ means that $K_t$ is nonincreasing along every minimizing
+geodesic from $o$. All our spaces are homogeneous. For flat tori
+Burchard and Mart\'inez \cite{BM} proved the positive result for the
+regular triangular lattice and a classification in dimension two.
+Consider the following family in all dimensions,
+\[
+ T_n=\R^n/\Lambda_n,\qquad
+ \Lambda_n=2\pi\Z^n+\pi\Z(1,\ldots,1).
+\]
+These are products of unit circles modulo the simultaneous antipodal
+map. For $n\ge3$, $\Lambda_n/(2\pi)$ is the dual of the even coordinate
+sum lattice $D_n$.
+
+\begin{theorem}\label{flat}
+The heat kernel on $T_n$ decreases geodesically at some positive time
+if and only if $n=1,2,4$. In these dimensions it decreases strictly
+on each nonconstant minimizing segment at every positive time.
+In each excluded dimension a single minimizing segment has positive
+endpoint derivative for every positive time.
+\end{theorem}
+
+In four dimensions reflection in the plane $\sum x_i=2\pi$ preserves
+the lifted kernel. This gives a stationary point at a particular
+intersection of walls. Section~\ref{cuts} shows why that one equality
+forces strict inequalities in every excluded dimension. The proof of
+decrease in dimension four uses the entire reflection group. It is
+part of a more general result for two exceptional root systems.
+
+\begin{theorem}\label{spatial}
+Let $M$ be a simply connected irreducible compact symmetric space
+with restricted root system $G_2$ or $F_4$, or the flat torus of the
+corresponding coroot lattice up to scale. Then $K_t$ decreases strictly
+along each nonconstant minimizing geodesic at every $t>0$.
+
+In the orthonormal coordinates of Section~\ref{geometry}, the kernel
+has strictly negative partial derivatives inside the alcove.
+On the relative interior of each face it has strictly negative
+derivative in every nonzero coordinatewise nonnegative tangent
+direction. Its critical manifolds are precisely the orbits over
+the vertices. They are Morse--Bott with indices given in
+Section~\ref{indices}.
+\end{theorem}
+
+\begin{theorem}\label{ratio}
+On the compact groups $G_2,F_4$ with bi-invariant metric,
+if $x\ne y$ in the closed alcove satisfy $x_i\le y_i$ in the
+orthonormal coordinates, then
+\[
+ \frac{d}{dt}\log\frac{K_t(y)}{K_t(x)}>0\qquad(t>0).
+\]
+The spatial derivative, critical manifold and index assertions of
+Theorem~\ref{spatial} also hold for
+$A_t=-\dd_t\log K_t$ and $\log K_s-\log K_t$ when $0<s<t$.
+\end{theorem}
+
+The proofs use an order argument from \cite{H}. We include it to
+make the boundary conditions explicit. The key calculation here is the
+sign of the mixed derivatives for \emph{each} of the two root lengths.
+For the groups a Dirichlet heat kernel on a simplex gives a second
+order comparison, this time between transition probabilities.
+That comparison fails for all five nongroup symmetric spaces in
+Theorem~\ref{spatial}. Section~\ref{obstruction} explains the distinction.
+
+\section{Coordinates and radial operators}\label{geometry}
+
+We recall the standard polar description of a compact simply connected
+symmetric space \cite{B,Hel,PT}. The isotropy orbits meet a maximal flat
+orthogonally. On the cover of the flat, a closed alcove parametrizes
+these orbits. The geodesic segments from the pole that minimize are
+represented by straight segments from zero to points of the alcove,
+up to isotropy. Indeed the first cut in a positive chamber occurs on
+the highest-root wall. For a group the orbits are conjugacy classes.
+On the coroot torus use the finite Weyl group for the orbits.
+Translations by $2\pi$ times the coroot lattice and the Weyl group
+generate the affine reflections. The closest representative in a
+positive chamber lies in the alcove, since otherwise reflection in the
+outer wall shortens its distance to zero.
+
+Normalize lengths so the positive restricted roots are written
+$\alpha/2$ with $\alpha$ in the lists below. Thus the highest wall has
+$\theta\cdot x=2\pi$. In the group case the $\alpha$ are ordinary
+roots. A common change of scale only rescales time. In the interior
+the density and generator, up to a constant in the density, are
+\begin{equation}\label{rad}
+ J=\prod_{\alpha>0}\sin(\alpha\cdot x/2)^{m_\alpha},\qquad
+ L=J^{-1}\operatorname{div}(J\nabla).
+\end{equation}
+The sine factors are the radial Jacobi-field factors. The divergence
+formula follows by restricting the energy to invariant functions.
+Use multiplicity zero on the tori. In the order (short, long) the
+multiplicities in the other cases are as follows
+\cite[Section 6]{J}.
+\[
+\begin{array}{c|ccc}
+ G_2&\text{group }(2,2)&\mathrm{GI}\ (1,1)&\\
+ F_4&\text{group }(2,2)&\mathrm{FI}\ (1,1)&\mathrm{EII}\ (2,1)\\
+    &&\mathrm{EVI}\ (4,1)&\mathrm{EIX}\ (8,1)
+\end{array}
+\]
+The Cartan labels denote the simply connected compact forms.
+
+\subsection*{Rank two}
+Take $x=(a,b)$ and the positive roots
+\[
+ \text{long}\quad (2,0),(1,\pm\sqrt3),\qquad
+ \text{short}\quad (0,2/\sqrt3),(1,\pm1/\sqrt3).
+\]
+The alcove is $\pi\ge a\ge\sqrt3 b\ge0$. The coroot lattice
+is triangular, generated by $(1,0)$ and $(1/2,\sqrt3/2)$.
+Here the ordered coordinates are $y=x$.
+
+\subsection*{Rank four}
+Take $x=(a,b,c,d)$ and
+\[
+ \text{long}\quad 2e_i,\ (1,\pm1,\pm1,\pm1),\qquad
+ \text{short}\quad e_i\pm e_j\quad(i<j).
+\]
+A simple system in order is $(1,-1,-1,-1),2e_4,e_3-e_4,e_2-e_3$.
+The highest root is $2e_1$. The coroots $2\alpha/|\alpha|^2$
+generate $\Z^4+\Z(1,1,1,1)/2$, so the torus is $T_4$.
+The alcove and the orthogonal change of coordinates are
+\begin{align*}
+ &\pi\ge a\ge b+c+d,\qquad b\ge c\ge d\ge0,\\
+ &y=\left(a,\frac{b+c+d}{\sqrt3},\frac{b+c-2d}{\sqrt6},
+                                  \frac{b-c}{\sqrt2}\right).
+\end{align*}
+
+In both ranks $r$ the closed alcove has the form
+\begin{equation}\label{alcove}
+ \A=\{1\ge y_1/l_1\ge\cdots\ge y_r/l_r\ge0\},\qquad
+ l=\pi(1,1/\sqrt3)\ \text{or}\
+ \pi(1,1/\sqrt3,1/\sqrt6,1/\sqrt2).
+\end{equation}
+In particular its interior is closed under coordinatewise minimum
+and maximum. Every wall has a normal supported on one coordinate
+or on two neighboring coordinates with opposite signs. Smooth
+invariant functions restrict to smooth functions even across each
+wall in the normal direction. Conversely smooth Weyl-invariant
+functions on the flat extend to smooth invariant functions by
+\cite[Theorem 5.6.25]{PT}.
+
+\section{The sign calculation}
+
+\begin{lemma}\label{mix}
+In the interior, the Hessian of $\log J$ in $y$ coordinates is
+negative semidefinite with nonnegative off-diagonal entries.
+The assertion holds with arbitrary nonnegative constant multiplicities
+on the two root lengths.
+\end{lemma}
+\begin{proof}
+Each log sine of a linear form is concave in this region.
+For the mixed terms put $g(u)=\csc^2(u/2)$ on $(0,2\pi)$.
+It is strictly convex and symmetric about $\pi$, decreasing on
+$(0,\pi]$. For $|u|<a<\pi$ put
+\[
+ S(u)=g(a-u)+g(a+u),\qquad D(u)=g(a-u)-g(a+u).
+\]
+The function $S$ is even and increasing for $u\ge0$. The function
+$D$ is odd and increasing. Indeed $g'$ is increasing and
+$g'(a-u)\le g'(2\pi-a-u)=-g'(a+u)$. For $0\le v\le u<a$,
+\begin{equation}\label{bound}
+ 0\le S(u)-S(v)\le2\{g(a-u)-g(a-v)\}.
+\end{equation}
+The upper bound follows from monotonicity of $D$. In rank two
+each pair of roots $(1,\pm h)$ contributes $hD(hb)/4$ to the mixed
+derivative for unit multiplicity. The axial roots contribute zero.
+
+In rank four use the unnormalized mutually orthogonal directions
+\[
+ d_1=e_1,\quad d_2=(0,1,1,1),\quad
+ d_3=(0,1,1,-2),\quad d_4=(0,1,-1,0).
+\]
+For each length separately write
+\[
+ M_{ij}=-\sum_\alpha (\alpha\cdot d_i)(\alpha\cdot d_j)
+                              g(\alpha\cdot x).
+\]
+These are four times the mixed derivatives in the indicated
+directions at unit multiplicity. Put $s=b+c+d$, $t_i=s-2i$ for
+$i\in\{b,c,d\}$. Then $|t_b|\le t_c\le t_d\le s<a$.
+Expanding the two root lists gives
+\[
+\begin{array}{c|ll}
+ &\text{short}&\text{long}\\ \midrule
+ M_{12}&D(b)+D(c)+D(d)&3D(s)+D(t_b)+D(t_c)+D(t_d)\\
+ M_{13}&D(b)+D(c)-2D(d)&2(2D(t_d)-D(t_c)-D(t_b))\\
+ M_{14}&D(b)-D(c)&2(D(t_c)-D(t_b)).
+\end{array}
+\]
+These are nonnegative, including when $t_b<0$.
+
+For $i,j,k$ a permutation of $b,c,d$, define
+\[
+ U_i=-S(i)-2g(i+j)-2g(i+k),\qquad
+ V_i=-4g(2i)+2S(t_i).
+\]
+The entries $M_{23},M_{24}$ are respectively
+$U_b+U_c-2U_d,\ U_b-U_c$ for short roots and the same expressions
+with $V$ for long roots. These follow by summing the last three
+rows of the Hessian in the original frame. To check the signs take
+$i>j$. Since $a-i\ge j+k$, convexity and \eqref{bound} give
+\[
+ S(i)-S(j)\le2\{g(j+k)-g(i+k)\}.
+\]
+Thus $U_i\ge U_j$. For $V$ note that
+\[
+ a-t_j\ge 2j,\qquad
+ t_j-|t_i|=2\min(i-j,k)\le2\min(i-j,\pi-i-j).
+\]
+The latter upper bound is the length from $2j$ to
+$\min(2i,2\pi-2i)\le\pi$. The drop of $g$ on a shorter interval
+starting farther right in $(0,\pi]$ is no larger. Applying
+\eqref{bound} at $t_j,|t_i|$ therefore gives
+\[
+ S(t_j)-S(t_i)\le2\{g(2j)-g(2i)\},
+\]
+so $V_i\ge V_j$.
+
+Finally the two $M_{34}$ entries are
+\begin{align*}
+ &3\{g(c-d)-g(b-d)\}-\{g(c+d)-g(b+d)\}-\{S(b)-S(c)\},\\
+ &4\{g(2c)-g(2b)\}+4\{S(t_c)-S(t_b)\}.
+\end{align*}
+For the first use the bound for $S(b)-S(c)$ just obtained and
+convexity after translating by $2d$. For the second use
+$b+c<\pi$ and $t_c\ge|t_b|$. Both signs are nonnegative.
+\end{proof}
+
+\section{From interior signs to all faces}\label{faces}
+
+Let $\C$ be the cone of smooth invariant functions with nonpositive
+$y$ derivatives in the interior. Write $P_t$ for heat evolution.
+
+\begin{lemma}\label{preserve}
+The semigroup preserves $\C$, and $K_t$ has strictly negative
+partial derivatives in the interior at every positive time.
+\end{lemma}
+\begin{proof}
+Write $u=P_t u_0$, $v=\nabla u$, $H=\nabla^2\log J$. In the
+interior $\dd_t v=Lv+Hv$. Multiply componentwise by
+$v_i^+=\max(v_i,0)$ and integrate with weight $J$. By
+Lemma~\ref{mix},
+\[
+ \tfrac12\frac{d}{dt}\int_\A |v^+|^2 J
+ =-\int_\A |\nabla v^+|^2 J+\int_\A (v^+)^\top H v\,J\le0 .
+\]
+Indeed the second integrand is at most $(v^+)^\top H v^+J$.
+For positive multiplicities $J$ vanishes at the walls. The possible
+singular reaction terms are integrable since a root normal derivative
+vanishes to first order on its reflecting hyperplane and the
+corresponding factor of $J$ vanishes at least linearly.
+One may first integrate on parallel inner faces and pass to the limit.
+On the flat torus $J=1$. At a face with unit normal $\nu$,
+$v$ is tangent and $\dd_\nu v$ is normal by reflection.
+The positive part $v^+$ is still tangent by the wall description
+after \eqref{alcove}. Thus the boundary term again vanishes.
+
+Smooth nonnegative radially decreasing bumps near the pole,
+normalized to mass one, give $K_t\in\C$ by passage to the limit.
+Its Hessian at the pole is a negative scalar matrix on the section.
+Indeed reflection invariance gives a scalar by irreducibility, and
+on the full space the isotropy moves every tangent vector into the
+section. The trace is $\dd_t K_t(o)<0$ by the heat trace expansion
+and homogeneity. On the flat torus the section already has full
+dimension. The scalar strong maximum principle applied to each
+component of $v\le0$ now gives strict negativity inside. The other
+components enter with nonpositive sign, and vanishing at an interior
+point would force vanishing at previous times throughout the interior,
+contrary to the pole Hessian.
+\end{proof}
+
+We record the strictness argument of \cite[Section 3]{H} in a form
+that also works for the comparison in time. Suppose $T$ preserves
+$\C$ and is a positive-time heat operator between multiplications
+by smooth positive invariant functions. If $f$ has strictly negative
+partial derivatives inside, then for every nonzero continuous linear
+functional $\ell$ on smooth invariant functions nonnegative on $\C$,
+\begin{equation}\label{strict}
+                       \ell(Tf)>0.
+\end{equation}
+Otherwise for each smooth test $\varphi$ supported compactly in the
+open alcove, $f\pm\epsilon\varphi\in\C$ for small $\epsilon>0$.
+It follows that $\ell(T\varphi)=0$. Extend the functional to the
+manifold by averaging over the acting compact group. Its image under
+the adjoint of $T$ is smooth, invariant and zero on the regular set
+by these tests, hence zero everywhere. Heat evolution is injective on
+distributions by spectral expansion, and both multipliers are
+invertible. This contradicts $\ell\ne0$.
+
+Apply \eqref{strict} to $f=K_{t/2}$ and $T=P_{t/2}$. Use the
+functionals $f(x)-f(y)$ at distinct ordered points, and $-D_v f$
+for a nonzero nonnegative vector tangent to the face through a
+relative interior point. Their weak signs follow from continuity and
+the order in the interior. They are nonzero on invariant functions.
+For the derivative, the stabilizer in the affine reflection group
+is generated by the incident wall reflections and fixes the tangent
+vector. A linear function with that gradient, localized by a radial
+bump and extended by the reflections, gives a test by smooth
+restriction and extension as in Section~\ref{geometry}. Values can
+likewise be separated. In particular every nontrivial minimizing
+ray has strict decrease, including rays in the walls.
+
+\section{Critical manifolds and indices}\label{indices}
+
+Let $v_j=(l_1,\ldots,l_j,0,\ldots,0)$, $0\le j\le r$.
+Each positive-dimensional face has a nonzero nonnegative tangent
+direction, obtained by moving a free block of equal ratios in
+\eqref{alcove}. At a vertex the incident wall reflections force the
+gradient to vanish. They force the section Hessian to be scalar on
+the first $j$ coordinates and scalar on the remaining ones, with no
+cross terms. In fact each wall normal is an eigenvector, and within
+each block consecutive normals are nonorthogonal. The first scalar
+is positive, the second negative, omitting empty blocks. To see this
+use \eqref{strict} for $D_{e_j}^2$ if $j>0$ and $-D_{e_{j+1}}^2$
+if $j<r$. The weak signs follow by moving inwards along $-e_j$ or
+$e_{j+1}$ from the vertex and using the vanishing gradient.
+A localized squared distance to the vertex gives a nonzero test.
+
+For completeness the following table gives the normal indices.
+Let $m_L,m_S$ denote long and short multiplicities. The numbers of
+positive and negative normal eigenvalues are respectively
+\[
+ j+m_L p_L+m_S p_S,\qquad r-j+m_L n_L+m_S n_S .
+\]
+\[
+\begin{array}{cc|rrrr@{\qquad}cc|rrrr}
+ r&j&p_L&p_S&n_L&n_S&r&j&p_L&p_S&n_L&n_S\\ \midrule
+ 2&0&0&0&3&3&4&0&0&0&12&12\\
+ 2&1&1&0&0&1&4&1&1&0&3&6\\
+ 2&2&3&0&0&0&4&2&3&0&0&3\\
+ &&&&&&4&3&6&0&0&1\\
+ &&&&&&4&4&12&4&0&0
+\end{array}
+\]
+Indeed the slice representation at the orbit is polar with the same
+tangent section \cite[Theorem 5.6.21]{PT}. Every normal vector can
+be moved into it. This proves criticality and rules out a normal
+kernel. Every normal eigenvalue must occur on the section, since
+the stabilizer preserves the Hessian. The tangent space of the orbit
+lies in the kernel by invariance.
+
+To count multiplicities, retain the positive roots with
+$\alpha\cdot v_j\in2\pi\Z$, evaluating in the common orthonormal
+frame. The table counts them according to length and support in the
+first or second block. Direct substitution in the lists shows that
+none straddles the two blocks. For example at $r=4,j=2$ the point
+in the original frame is $(\pi,\pi/3,\pi/3,\pi/3)$ and the active
+roots are $2e_1,(1,1,1,1),(1,-1,-1,-1)$ and $e_i-e_k$ for
+$2\le i<k\le4$. For a check of the index formula, write the two
+section scalars as $a_+,a_-$. In \eqref{rad} approach the vertex on
+a generic interior ray. Each retained root contributes $m_\alpha$
+times its block scalar to the drift term, since
+$\tfrac12\cot(u/2)\sim1/u$ at zero. The other roots contribute zero.
+Thus the ambient trace has the claimed coefficients of $a_+,a_-$.
+The normal dimension is $r$ plus the sum of the retained multiplicities
+by the orbit Jacobi fields. Since the scalars have opposite signs,
+dimension and trace determine their counts. In a single block the
+dimension suffices. This completes Theorem~\ref{spatial}.
+\qed
+
+\begin{corollary}\label{count}
+At every positive time $K_t$ on $T_4$ is Morse with exactly
+$72$ critical points. In order of strictly decreasing critical value
+their orbit sizes are $1,12,32,24,3$ and their indices are
+$4,3,2,1,0$. On the triangular torus the corresponding lists are
+$1,3,2$ and $2,1,0$.
+\end{corollary}
+\begin{proof}
+The vertices are strictly ordered. Their stabilizers modulo periods
+are the finite reflection groups of the incident walls. For $F_4$
+the successive types are $F_4,A_1\times C_3,A_2\times A_2,
+A_3\times A_1,B_4$. Divide $1152$ by their orders
+$1152,96,36,48,384$. In rank two divide $12$ by $12,4,6$.
+The indices follow from the table with zero multiplicities.
+\end{proof}
+
+For the minimum alone, compare the all-scale dual checkerboard
+result of \cite[Section 1]{CD}. The counts above include the
+intermediate critical levels and the Hessian signatures.
+
+\section{The comparison in time on the two groups}\label{times}
+
+Let $p_t(x,y)$ denote the transition density on the orbit space with
+respect to the probability density proportional to $J$. It extends
+smoothly in section variables to the boundary by averaging the group
+kernel over conjugations. In particular $p_t(0,y)=K_t(y)$.
+For the two compact groups $J=h^2$, where
+$h=\prod_{\alpha>0}\sin(\alpha\cdot y/2)$ in the orthonormal frame.
+The Weyl denominator formula gives $\Delta h=-|\rho|^2h$ with
+$\rho$ the half-sum of the positive roots. Thus $h L f=
+(\Delta+|\rho|^2)(hf)$, and $hf$ vanishes on every wall.
+By Dirichlet uniqueness the killed Euclidean heat kernel on the
+interior of $\A$ equals
+\[
+ q_t(x,y)=c\, e^{-|\rho|^2t}h(x)h(y)p_t(x,y)
+\]
+for a positive constant $c$. This is the usual alcove description
+of the radial Brownian motion, cf.\ \cite{D}.
+
+\begin{lemma}\label{minor}
+For all $t>0$ and $x\le x'$, $y\le y'$ in the closed alcove,
+\begin{equation}\label{cross}
+ p_t(x,y)p_t(x',y')\ \ge\ p_t(x,y')p_t(x',y).
+\end{equation}
+In addition $\dd_i\dd_j\log(h K_t)\ge0$ inside for $i\ne j$.
+\end{lemma}
+\begin{proof}
+A nonnegative function $F$ satisfies the lattice inequality if
+$F(z\wedge z')F(z\vee z')\ge F(z)F(z')$, using coordinatewise
+minimum and maximum. On a dyadic time partition multiply the free
+heat kernels of successive steps and require every point to be in
+the open alcove. Each one-coordinate Gaussian transition satisfies
+the inequality in its two arguments by expanding the squares.
+Each indicator satisfies it by \eqref{alcove}. The inequality is
+preserved by multiplication and by integration of the intermediate
+variables \cite{KR}. For fixed interior endpoints the resulting
+density is the free kernel times the probability that a Brownian
+bridge stays inside at the sampled times. As the partitions refine,
+these densities decrease to $q_t$.
+Indeed a bridge meeting a wall before its terminal time crosses
+that wall immediately almost surely, by local absolute continuity
+with respect to Brownian motion and the strong Markov property.
+Thus $q_t$ satisfies the lattice inequality jointly in its two points.
+
+Use the pairs $(x,y'),(x',y)$ and cancel the positive one-point factors.
+Continuity of $p_t$ gives \eqref{cross} up to the boundary. With the
+first point fixed, $h(y)p_t(x,y)$ satisfies the lattice inequality
+in $y$. Let $x$ approach zero, then take the logarithm on a small
+coordinate rectangle and divide the difference by its area.
+\end{proof}
+
+For small $z$ in the alcove, averaging the Taylor expansion at the
+identity over conjugations gives
+\[
+ p_t(z,y)=K_t(y)+\frac{|z|^2}{2\dim M}\,\dd_t K_t(y)+O(|z|^3).
+\]
+Indeed there is no invariant linear form on the simple Lie algebra.
+The averaged Hessian is scalar and its trace is the Laplacian in the
+starting variable, equal to the time derivative. In \eqref{cross}
+take $x=0,x'=z$ and compare coefficients. We obtain $A_t\in\C$.
+
+It remains to prove strictness. Write $J_v=J K_v^2$ and for $0<u<v$
+put
+\[
+ T_{u,v}b=K_v^{-1}P_{v-u}(K_u b).
+\]
+Then $T_{u,v}A_u=A_v$, and the product rule gives
+\[
+ \dd_v T_{u,v} b=J_v^{-1}\operatorname{div}(J_v\nabla T_{u,v} b).
+\]
+The Hessian of $\log J_v$ has nonnegative off-diagonal entries
+by Lemma~\ref{minor}. It is bounded above as a quadratic form on
+compact positive time intervals by Lemma~\ref{mix} and smoothness
+of $\log K_v$. In the energy estimate of Lemma~\ref{preserve}
+this permits a constant times the energy on the right.
+Differentiating the weight gives another such term since
+$\dd_v\log J_v$ is bounded. Hence $T_{u,v}$ preserves $\C$ by
+Gronwall's inequality.
+
+The pole Hessian of $A_v$ is negative definite by isotropy and
+\[
+ (\Delta A_v)(o)=-\dd_v^2\log K_v(o)<0 .
+\]
+Here the pole gradient vanishes, and the second derivative on the
+right before negation is the variance of eigenvalues of $-\Delta$
+with weights proportional to their multiplicities times
+$e^{-v\lambda}$. The interior strong maximum principle as in
+Lemma~\ref{preserve} gives strictly negative partial derivatives
+for $A_v$. Apply \eqref{strict} with $T_{v/2,v}$ and $A_{v/2}$.
+This proves every strict test of Sections~\ref{faces} and
+\ref{indices}. Integrating $A_v$ from $s$ to $t$ proves the same
+claims for the log ratio and completes Theorem~\ref{ratio}.
+\qed
+
+\section{An obstruction for multiplicity one}\label{obstruction}
+
+\begin{proposition}
+In each of $\mathrm{GI,FI,EII,EVI,EIX}$ there are four fixed interior
+orbits in the order of \eqref{cross} for which its inequality reverses
+strictly at all sufficiently small positive times.
+\end{proposition}
+\begin{proof}
+At a generic point of the oblique long wall $y_1/l_1=y_2/l_2$,
+write $\delta$ for inward distance and $\nu$ for the inward unit
+normal. The multiplicity is one, so $b=\sqrt J=\delta^{1/2}B$ with
+$B$ smooth, positive and even across the wall locally. Thus
+\[
+ U=\Delta b/b=-\frac{1}{4\delta^2}+\text{a smooth function},
+ \qquad
+ \dd_1\dd_2 U=-\frac{3\nu_1\nu_2}{2\delta^4}+O(1)>0
+\]
+near the wall. The signs use $\nu_1\nu_2<0$.
+Take a small interior ball in this region. After conjugation by $b$
+the operator is $\Delta-U$. On a sufficiently small concentric ball
+the interior expansion of \cite[Section 6]{H} gives, with $G_t$
+the free kernel and a constant $c>0$,
+\[
+ c b(x)b(y)p_t(x,y)=G_t(x-y)
+ \left(1-t\int_0^1 U((1-s)x+sy)\,ds+O(t^2)\right).
+\]
+The localization there uses just smoothness on the larger ball,
+positivity and conserved mass of the original kernel. In brief,
+extend $U$ smoothly with compact support. The bridge formula for
+the extension gives this expansion by Taylor's formula and centering.
+A cutoff supported in the larger ball introduces terms supported
+away from the smaller ball. In Duhamel's formula move the derivative
+of the unknown kernel onto the extended kernel and cutoff by parts.
+The kernel and its first derivative there have exponentially small
+Gaussian bounds by the same bridge formula, and the unknown kernel
+has bounded mass on that compact set. Shrinking the test ball makes
+the error exponentially small even relative to $G_t(x-y)$.
+
+Choose $x=y$ in the test ball and $x'=x+\epsilon e_1$,
+$y'=y+\epsilon e_2$ for fixed small $\epsilon>0$.
+In the logarithm of the ratio of the two sides of \eqref{cross}
+the Gaussian terms cancel by orthogonality. The mixed finite
+difference of the integral is strictly positive, since its mixed
+derivative integrates $s(1-s)\dd_1\dd_2 U$. The coefficient $-t$
+gives the strict reversal.
+\end{proof}
+
+This concerns arbitrary starting orbits. The pole comparison for
+these five spaces remains open here.
+
+\section{How four dimensions determine the other tori}\label{cuts}
+
+For a unit $m$-sphere let $k_m(r)$ be its heat kernel at angle $r$
+with time $t>0$ fixed. Write $w_m(r)=-\dd_r\log k_m(r)$.
+We use two slope facts from \cite[Proposition 2.1 and Theorem 5.1]{R}.
+The function $w_m$ is strictly concave on $[0,\pi]$, vanishes at
+the endpoints and satisfies $w_m>w_{m+2}$ in the interior. Define
+\[
+ z_m(u)=\log\frac{k_m(\pi(1-u)/2)}{k_m(\pi(1+u)/2)},\qquad
+ Z_m=z_m(1),\quad 0\le u\le1 .
+\]
+Then $z_m(0)=0$ and $z_m$ is strictly concave. Indeed its derivative
+is $\pi/2$ times the sum of $w_m$ at the two displayed angles and
+decreases strictly as they separate. Also $z_m-z_{m+2}$ is strictly
+increasing. Consequently
+\begin{equation}\label{test}
+ F_m(u)=Z_m-\frac{z_m(u)}{u}+z_m(u)-z_{m+2}(u)
+ \quad\text{is strictly increasing for }0<u\le1.
+\end{equation}
+
+Consider $n=1+2j+L$ identical spheres, $j\ge0,L\ge2$, modulo
+simultaneous antipodes. On the covering product take the angles
+\begin{equation}\label{cutangles}
+ \underbrace{\pi,\ldots,\pi}_{j+1},\
+ \underbrace{0,\ldots,0}_{j},\
+ \underbrace{r,\ldots,r}_{L},\qquad r=\pi(1-1/L)/2.
+\end{equation}
+Their sum is $n\pi/2$, so the complementary angles give the same
+squared distance. The two product segments to the lifts are both
+minimizing after projection by path lifting.
+
+\begin{lemma}\label{cuttest}
+For the segment to \eqref{cutangles} the sign of the endpoint
+derivative of the quotient heat kernel is the sign of $F_m(1/L)$.
+For the segment to the other lift the sign is reversed.
+\end{lemma}
+\begin{proof}
+The lifted kernel is proportional to the sum of two products, with
+the angles and their complements. Their ratio, first over second,
+is $\exp(Lz_m(1/L)-Z_m)$. Derivatives at the zero and $\pi$ angles
+vanish. In a single active coordinate the derivative is the second
+product times a positive constant times
+\[
+ w_m(\pi-r)-\exp(Lz_m(1/L)-Z_m)w_m(r).
+\]
+The spherical dimension shift
+$-\dd_r k_m(r)=(m+1)e^{-mt}\sin r\, k_{m+2}(r)$ for probability
+volume gives
+$\log(w_m(\pi-r)/w_m(r))=z_m(1/L)-z_{m+2}(1/L)$.
+The shift follows by differentiating the zonal series, or from
+\cite[Equation (4)]{Z}. The segment multiplies the common angular
+derivative by $Lr$. Interchanging lifts negates that derivative and
+changes the multiplier to $L(\pi-r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{flat}]
+The cases $n=1,2$ are a circle and a square torus. For the latter
+use the orthogonal lattice basis $\pi(1,1),\pi(1,-1)$.
+Strict decrease follows by the circle kernel and products.
+Theorem~\ref{spatial} applies to $T_4$.
+At $(\pi,\pi/3,\pi/3,\pi/3)$ the gradient vanishes. Indeed reflection
+in $x_1=\pi$ kills its first component, reflection in
+$\sum x_i=2\pi$ kills its sum, and permutation symmetry equates the
+other three components. The second reflection is the linear root
+reflection in the normal $(1,1,1,1)$ followed by translation by
+$\pi(1,1,1,1)$. This is also the vertex $v_2$ of Section~\ref{indices}.
+
+Lemma~\ref{cuttest} now gives $F_1(1/3)=0$ at every positive time.
+For $n=3$ take $j=0,L=2$, obtaining a strictly positive derivative
+by \eqref{test}. For $n\ge5$ take $j=0,L=n-1$ and the complementary
+lift, again obtaining a strictly positive derivative. These choices
+are independent of time. By smoothness there is an interval of
+increase strictly before each endpoint.
+\end{proof}
+
+\begin{corollary}
+For $n\ge5$ identical round spheres of any common dimension, modulo
+simultaneous antipodes, geodesic decrease fails at every positive
+time. Two fixed minimizing segments suffice to witness all times.
+\end{corollary}
+\begin{proof}
+Use the complementary lift with $j=0$ and the displayed lift with
+$j=1$ in \eqref{cutangles}. Their derivative signs are those of
+$-F_m(1/(n-1))$ and $F_m(1/(n-3))$, respectively.
+At least one is positive by \eqref{test}.
+\end{proof}
+
+Together with the unequal-dimension result of \cite[Theorem 1.2]{Q},
+this excludes every simultaneous quotient of at least five round
+spheres of equal radius. For three or four identical spheres of
+dimension greater than one the test gives a necessary equality.
+It does not decide what happens at a time of equality.
+
+\begin{thebibliography}{99}
+\bibitem{B}J.~Beyrer, \emph{A complete description of the antipodal set of most symmetric spaces of compact type},
+\href{https://doi.org/10.18910/70088}{Osaka J. Math. \textbf{55} (2018), 567--586}.
+\bibitem{BM}A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{H}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0ac7b335af87572e96a12478b5d5fe89268f6be9/paper/heat-profiles.pdf}{\emph{Heat profiles, critical manifolds and angular order on classical groups and Grassmannians}},
+revision \texttt{0ac7b33} (2026).
+\bibitem{R}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
+revision \texttt{7ef6707} (2026).
+\bibitem{Q}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/c03843c272f49d17c7c3d4d5ce856ee8071de4de/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{c03843c} (2026).
+\bibitem{Z}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f2bbe38a04e68eb6657247bc3b6f341ad13dd115/paper/moving-zeros.pdf}{\emph{Moving zeros of Jacobi heat kernels and a comparison on the real Grassmannian of two-planes in four-space}},
+revision \texttt{f2bbe38} (2026).
+\bibitem{CD}C.~Davis and OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/}{\emph{B\'etermin's FCC/BCC cold-spot conjecture}},
+\href{https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/proof/}{online proof} (2026).
+\bibitem{D}M.~Defosseux, \emph{Fusion coefficients and random walks in alcoves},
+\href{https://arxiv.org/abs/1307.3830}{arXiv:1307.3830}.
+\bibitem{Hel}S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+\bibitem{J}T.~Jentsch, \emph{Killing tensors and moment-image normalization for classical and exceptional symmetric spaces},
+\href{https://arxiv.org/abs/2612.11397}{arXiv:2612.11397}.
+\bibitem{KR}S.~Karlin and Y.~Rinott,
+\emph{Classes of orderings of measures and related correlation inequalities. I. Multivariate totally positive distributions},
+\href{https://doi.org/10.1016/0047-259X(80)90065-2}{J. Multivariate Anal. \textbf{10} (1980), 467--498}.
+\bibitem{PT}R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry},
+Lecture Notes in Mathematics 1353, Springer, 1988.
+\end{thebibliography}
+\end{document}

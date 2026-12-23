@@ -111,7 +111,28 @@ negative result about general transition densities in the heat profiles
 paper still holds. Update the open-question paragraphs of both earlier
 papers to cite this result when preparing the submission versions.
 
+### Heat kernel order in the G₂ and F₄ alcoves and a family of flat tori
+
+[Paper](paper/exceptional.pdf) · [Source](paper/exceptional.tex)
+
+High priority for a separate geometry preprint. The four-dimensional
+case explains the classification of dual checkerboard tori. The same
+coordinates give comparisons on two exceptional groups and spatial
+decrease on five other symmetric spaces. Have a specialist check the
+root normalizations, Lemma 3.1 for each root length and the use of
+the polar slice at a vertex. The last section uses the rank-one paper.
+
+The location of the minima for these tori has a
+[prior all-scale proof](https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/proof/).
+Distinguish that result from geodesic decrease and the full list of
+critical points. Disclose the shared order argument with Heat profiles.
+
 ## Questions to pursue
+
+- Does the ordered comparison in time hold on the five nongroup spaces
+  in the exceptional paper despite the obstruction in Proposition 7.1?
+- What happens for three or four identical spheres of dimension greater
+  than one at a time when the cut test of Section 8 vanishes?
 
 - Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
   uniform in the degree would supersede most of Appendix B.

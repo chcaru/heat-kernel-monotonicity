@@ -7,7 +7,8 @@ abstract: >-
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact
   rank one, antipodal quotients, flat surfaces, entropy comparisons in
-  finite Ising systems, moving zeros of Jacobi kernels and character sums on SU(n).
+  finite Ising systems, moving zeros of Jacobi kernels, exceptional symmetric
+  spaces, dual checkerboard lattices and character sums on SU(n).
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -31,6 +32,7 @@ keywords:
   - zeros of entire functions
   - matrix Harnack inequality
   - flat torus
+  - exceptional symmetric spaces
   - Klein bottle
   - Ising model
   - entropy

@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf)
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -171,7 +171,32 @@ proves a **unique reversal** at a time in (0.072302358, 0.072302359).
 A second cut point detects failure there too. At every positive time
 a minimizing geodesic has a rise on this quotient.
 
+## Exceptional symmetric spaces and the dual checkerboard tori
+
+[Paper](paper/exceptional.pdf) · [LaTeX](paper/exceptional.tex) · [Checks](verify/check_exceptional.py)
+
+The pole heat kernel decreases strictly along minimizing geodesics
+at every positive time on the simply connected compact symmetric
+spaces with restricted roots G₂ or F₄. On the two compact groups we
+also obtain a strict time comparison between ordered orbits. For
+the five nongroup spaces a transition-density inequality fails
+near a wall. The comparison from the pole remains open there.
+
+For **n equal circles modulo simultaneous antipodes**, geodesic
+decrease holds at some positive time exactly when **n = 1, 2, 4**.
+The four-torus has 72 nondegenerate critical points at every time.
+On simultaneous quotients of at least five spheres of equal radius,
+geodesic decrease fails at every time in all dimensions.
+
 ## Reproduction
+
+The exceptional spaces proof is analytic. Its optional check uses
+fractions for roots, walls and vertex counts, then mpmath for
+2,610 mixed Hessian signs, 840 four-torus derivatives and 220 cut tests.
+
+```
+python verify/check_exceptional.py
+```
 
 The moving zeros paper is analytic. Its optional spectral diagnostic
 uses mpmath to check 60 zero speeds and shift identities, 18 distant
@@ -306,6 +331,7 @@ pdflatex -halt-on-error antipodal.tex
 pdflatex -halt-on-error flat-surfaces.tex
 pdflatex -halt-on-error entropy.tex
 pdflatex -halt-on-error moving-zeros.tex
+pdflatex -halt-on-error exceptional.tex
 ```
 
 ## Exploratory numerical work and correction
