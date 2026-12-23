@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -188,7 +188,37 @@ The four-torus has 72 nondegenerate critical points at every time.
 On simultaneous quotients of at least five spheres of equal radius,
 geodesic decrease fails at every time in all dimensions.
 
+## Critical manifolds and cold spots on simultaneous antipodal quotients
+
+[Paper](paper/cold-spots.pdf) · [LaTeX](paper/cold-spots.tex) · [Certificate](verify/check_cold_spots.py) · [Second check](verify/audit_cold_spots.py)
+
+For any product of round spheres modulo simultaneous antipodes there
+is at most one critical orbit per face of the cosine cube. A scalar
+equation and explicit Hessian signs give all of them. Global minima
+can be found by testing only edges and corners. For identical spheres
+the heat kernel is Morse–Bott and every local minimum is a farthest
+point, at every time. Section 4 distinguishes fixed and moving saddles.
+
+For two round two-spheres of squared radii 1 and 3/4 the coldest set
+shrinks from a circle to a point at a unique time in
+**(0.268738483723, 0.268738483724)**. This is later than the geodesic
+derivative reversal in the antipodal paper. At the collapse the
+minimum has a positive fourth-order term in two directions.
+
 ## Reproduction
+
+The interval proof of Theorem 5.2 of the cold spots paper uses the
+standard library and the integer arithmetic primitives in
+`verify/check_reversal.py`. The second verification uses python-flint
+0.9 and a Taylor expansion of the determinant. The mpmath diagnostic
+checks the Hessian on 210 orbits, six quartic growth examples and
+the torus Euler characteristic in dimensions 1 through 50.
+
+```
+python verify/check_cold_spots.py
+python verify/audit_cold_spots.py
+python verify/check_orbits.py
+```
 
 The exceptional spaces proof is analytic. Its optional check uses
 fractions for roots, walls and vertex counts, then mpmath for
@@ -332,6 +362,7 @@ pdflatex -halt-on-error flat-surfaces.tex
 pdflatex -halt-on-error entropy.tex
 pdflatex -halt-on-error moving-zeros.tex
 pdflatex -halt-on-error exceptional.tex
+pdflatex -halt-on-error cold-spots.tex
 ```
 
 ## Exploratory numerical work and correction

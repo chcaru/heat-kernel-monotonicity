@@ -8,7 +8,8 @@ abstract: >-
   transition densities on Grassmannians, the Jacobi expansion in compact
   rank one, antipodal quotients, flat surfaces, entropy comparisons in
   finite Ising systems, moving zeros of Jacobi kernels, exceptional symmetric
-  spaces, dual checkerboard lattices and character sums on SU(n).
+  spaces, dual checkerboard lattices, critical manifolds, cold spots and
+  character sums on SU(n).
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -32,6 +33,7 @@ keywords:
   - zeros of entire functions
   - matrix Harnack inequality
   - flat torus
+  - cold spots
   - exceptional symmetric spaces
   - Klein bottle
   - Ising model

@@ -127,13 +127,32 @@ The location of the minima for these tori has a
 Distinguish that result from geodesic decrease and the full list of
 critical points. Disclose the shared order argument with Heat profiles.
 
+### Critical manifolds and cold spots on simultaneous antipodal quotients
+
+[Paper](paper/cold-spots.pdf) · [Source](paper/cold-spots.tex)
+
+An independent paper on critical points. Lead with the one-equation
+test per face for unequal factors and the complete list of indices for
+equal factors. The explanation of which orbits move belongs here.
+Explicitly credit the earlier [dual checkerboard minimum result](https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/proof/)
+and compare the [two-dimensional critical point classification](https://arxiv.org/abs/2611.19067).
+The analytic sections use the Jacobi factorization. The flat four-torus
+count can also be obtained by the exceptional alcove argument.
+
+Keep the sign certificate in Section 5 with this manuscript. The unique collapse
+of the circle of minima occurs around 0.26874. The earlier 0.07230
+reversal is a separate event on the same space. Archive both checks
+and the interval primitives they import.
+
 ## Questions to pursue
+
+- What bounds the number of changes in the minimum set on a product
+  of two spheres of arbitrary dimensions and radii?
 
 - Does the ordered comparison in time hold on the five nongroup spaces
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - What happens for three or four identical spheres of dimension greater
   than one at a time when the cut test of Section 8 vanishes?
-
 - Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
   uniform in the degree would supersede most of Appendix B.
 - Is the heat ratio at two distinct ordered sets of principal angles

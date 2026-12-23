@@ -1,0 +1,470 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\partial}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Critical manifolds and cold spots on simultaneous antipodal quotients},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 58E05. Secondary 35K08, 53C35}
+\keywords{Heat kernel, critical manifolds, antipodal quotient, flat torus, cold spot}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\title[Critical manifolds and cold spots]{Critical manifolds and cold spots\\
+on simultaneous antipodal quotients}
+\begin{document}
+\begin{abstract}
+For products of round spheres modulo simultaneous antipodes, we
+reduce the full critical set of the pole heat kernel to at most one
+scalar root per face of a cube. We compute the normal indices and
+the fourth-order terms at degenerate orbits. For identical spheres the
+kernel is Morse--Bott at every positive time. Its local minima are
+exactly the points farthest from the pole. We classify which critical
+manifolds stay fixed in time. On a quotient of two unequal two-spheres
+we certify a unique time when a circle of minima collapses to a
+point. This time differs from the reversal of a geodesic derivative
+on the same space.
+\end{abstract}
+\maketitle
+
+\section{The equal-factor result}
+
+Consider
+\[
+ M=\left(\prod_{i=1}^n S^{m_i}(R_i)\right)/\{1,\iota\},\qquad
+ \iota(x_1,\ldots,x_n)=(-x_1,\ldots,-x_n),
+\]
+where $n,m_i\ge1$ and $R_i>0$. Use probability volume and generator
+$\Delta$. Fix a pole and a lift of it. Write $z_i=\cos r_i$ for the
+cosines of the central angles from this lift to a lift of the variable
+point. The other lift changes all signs. The cube $[-1,1]^n$ describes
+orbits under the individual orthogonal groups fixing the lifted pole.
+A face below always means its relative interior. Let $a$ coordinates
+be fixed at $+1$, $b$ at $-1$, and $L=n-a-b$ be free. A free
+coordinate at prescribed cosine represents a latitude $S^{m_i-1}$,
+including the two points of $S^0$.
+
+\begin{theorem}\label{equal}
+For $n$ identical spheres of dimension $m$ the heat kernel $K_t$
+is Morse--Bott at each positive time. The following list on the cover
+gives all its critical manifolds. Pass to the simultaneous antipodal
+quotient to obtain the list on $M$. The index counts negative normal
+eigenvalues.
+\begin{enumerate}
+\item Every corner is critical. Its index is zero if $a=b$ and
+$m\max(a,b)$ otherwise.
+\item A face with $L>0$ contains a critical orbit exactly when
+$|a-b|<L$. There is then one such orbit. All free cosines agree,
+and the index is $L-1$.
+\item The local minima are precisely the global minima and precisely
+the points at maximal distance from the pole. For even $n$ these
+are balanced corners. For odd $n$ there is one equatorial factor
+and equal numbers of the two signs on the others.
+\end{enumerate}
+The corner and balanced orbits are fixed in time. Among the others,
+the only stationary family has $m=1$, $L=3$, $|a-b|=1$.
+\end{theorem}
+
+For circles and $n\ge3$ the period lattice is a multiple of the
+dual checkerboard lattice $D_n^*$. The all-scale minimizers in
+this case were already identified in \cite[Section 1]{D}.
+The four-dimensional critical count also follows by reflection
+geometry \cite[Corollary 5.1]{E}. For two-dimensional tori see
+\cite{LWZ,CLZ}. Our calculation gives all the critical orbits
+including saddles, their normal signs and their dependence on time
+for arbitrary sphere dimensions. A different question asks whether
+heat decreases along every minimizing geodesic. Even with the
+minimum at maximal distance, the answer can be negative at all
+positive times \cite[Section 8]{E}.
+
+Sections~\ref{reduction} and \ref{ties} treat arbitrary factors.
+Section~\ref{motion} proves Theorem~\ref{equal}. The last section
+uses interval arithmetic only for a specific transition time.
+
+\section{One equation per face}\label{reduction}
+
+At a fixed positive time write $f_i(z)$ for the zonal probability
+heat kernel on the unit $m_i$-sphere at time $\tau_i=t/R_i^2$,
+in cosine coordinates. Up to a positive constant the quotient kernel is
+\[
+ K(z)=\prod_i f_i(z_i)+\prod_i f_i(-z_i).
+\]
+Define the following odd functions on $[-1,1]$,
+\begin{align*}
+ h_i(z)&=\log\frac{f_i(z)}{f_i(-z)},&
+ g_i(z)&=\log\frac{f_i'(z)}{f_i'(-z)},&
+ d_i(z)&=h_i(z)-g_i(z),\\
+ H_i&=h_i(1),&G_i&=g_i(1),&D_i&=d_i(1).
+\end{align*}
+All three derivatives are strictly positive on the closed interval.
+Indeed $f_i$ has the product
+\[
+ f_i(z)=f_i(0)\prod_{j\ge1}(1+c_{ij}z),\quad
+ 0<c_{ij}<1,\quad \sum_j c_{ij}<\infty
+\]
+by \cite[Theorem 1.1 and Equation (5)]{Z}.
+Thus $f_i,f_i',f_i''>0$, and $W_i=f_i'/f_i$ is positive with
+$W_i'<0$. In particular $d_i(z)=\log(W_i(-z)/W_i(z))$ is strictly
+increasing with positive derivative. Also $g_i$ equals the function
+$h$ for dimension $m_i+2$ at the same time, by the spherical
+dimension shift $f_i'=(m_i+1)e^{-m_i\tau_i}f_{m_i+2,\tau_i}$.
+We have $0<D_i<H_i$ and $0<G_i<H_i$.
+
+Let $I$ be the free set and $\sigma_j$ the fixed sign for $j\notin I$.
+Put $C=\sum_{j\notin I}\sigma_j H_j$.
+\begin{theorem}\label{faces}
+Every corner is critical. For a nonempty free set put
+$D_*=\min_{i\in I}D_i$ and define
+\[
+ P(u)=\sum_{i\in I} h_i(d_i^{-1}(u))-u,\qquad |u|\le D_*.
+\]
+The face contains a critical orbit exactly when $|C|<P(D_*)$.
+In this case $P(u)=-C$ has a unique solution in the open interval,
+and $z_i=d_i^{-1}(u)$ for $i\in I$. At a corner set $u=C$.
+
+In the normal Hessian each fixed coordinate contributes $m_j$
+eigenvalues of sign $\operatorname{sgn}(D_j-\sigma_j u)$.
+For $L=|I|>0$ the free angles contribute one positive and $L-1$
+negative eigenvalues. The remaining directions are tangent to the
+latitude product.
+\end{theorem}
+\begin{proof}
+Let $U=\sum_i h_i(z_i)$. Direct differentiation gives
+\begin{equation}\label{grad}
+ \dd_i\log K=
+ \frac{W_i(z_i)}{1+e^{-U}}\left(1-e^{d_i(z_i)-U}\right).
+\end{equation}
+At a fixed coordinate the angular derivative vanishes automatically.
+At each free coordinate stationarity amounts to $d_i(z_i)=U$.
+Putting $u=U$ gives the equation in the statement. The function
+$P$ is odd with strictly positive derivative since $h_i'>d_i'>0$.
+This proves the existence test and uniqueness.
+
+At a fixed sign use angular normal coordinates $v_j$ so that
+$z_j=\sigma_j(1-|v_j|^2/2+O(|v_j|^4))$. The sign of the quadratic
+term follows from \eqref{grad} and there are no mixed second
+derivatives involving this block. At a free coordinate put
+$r_i^*=h_i'(z_i)$ and $\omega=e^u/(1+e^u)^2$. The prefactor in
+\eqref{grad} at stationarity is $\omega r_i^*$. Thus the free
+Hessian of $\log K$ in cosine coordinates is
+\begin{equation}\label{matrix}
+ \omega\left(r^*(r^*)^\top-\operatorname{diag}(r_i^*d_i'(z_i))\right).
+\end{equation}
+After a positive diagonal congruence and removal of $\omega$ this
+is $vv^\top-\mathrm{Id}$ with
+$|v|^2=\sum_{i\in I}r_i^*/d_i'(z_i)>1$. Changing to angular
+coordinates is nonsingular here. Tangent directions to the
+latitudes are in the Hessian kernel by invariance. At a critical
+point the Hessian of $K$ is a positive multiple of that of $\log K$.
+\end{proof}
+
+\section{Degeneracies and minima}\label{ties}
+
+Call a fixed coordinate tied if $D_j=\sigma_j u$. All tied signs
+are the same since each $D_j>0$. The Hessian vanishes on these
+normal directions. The next term has a definite sign after solving
+the free stationarity equations.
+
+\begin{proposition}\label{fourth}
+Keep untied fixed coordinates at their poles. Allow the tied blocks
+to vary and solve for the free critical angles locally. On this
+graph the leading change of $\log K$ in the tied angular variables
+is a definite quartic, positive at a corner and negative if
+$L>0$. Consequently a corner is a local minimum exactly when
+$D_j\ge\sigma_j u$ for every $j$. A noncorner orbit is a local
+minimum exactly when $L=1$ and all the fixed inequalities are strict.
+\end{proposition}
+\begin{proof}
+Let $J$ be the nonempty set of ties and write $r_j^*=h_j'(\sigma_j)$
+for $j\in J$. Put $B=\sum_{i\in I}h_i'(z_i)/d_i'(z_i)$ at the
+critical point. Thus $B=0$ or $B>1$. Solving the free equations
+$d_i(z_i)=U$ is analytic by \eqref{matrix}, and differentiating
+their sum gives
+\[
+ \frac{\dd U}{\dd z_j}=\frac{r_j^*}{1-B}\quad(j\in J).
+\]
+At a corner this is just direct differentiation. The reduced
+gradient in a tied cosine is still \eqref{grad} since the free
+derivatives vanish. Its prefactor at the base point is again
+$\omega r_j^*$. Taylor expansion after substituting the angular
+coordinates gives the leading term
+\begin{equation}\label{quartic}
+ \frac{\omega}{8}\left\{
+ \frac{(\sum_{j\in J}r_j^* |v_j|^2)^2}{1-B}
+ -\sum_{j\in J}r_j^*d_j'(\sigma_j)|v_j|^4\right\}.
+\end{equation}
+The remainder is $O(|v|^6)$. At a corner all diagonal coefficients
+are positive since $h_j'>d_j'$, and the cross terms are positive.
+For $B>1$ both terms are nonpositive and the sum is strictly negative
+away from zero. At a corner with positive untied Hessian the untied
+variables have a local minimum at their poles for all sufficiently
+small tied displacements, by continuity and automatic stationarity.
+The signs now give the stated tests, including the cases without ties
+by Theorem~\ref{faces}.
+\end{proof}
+
+In particular the global minimum for arbitrary dimensions and radii
+can be found by testing only corners and edges and comparing the
+surviving values. Each edge needs at most one scalar solve.
+
+\section{Which critical manifolds move?}\label{motion}
+
+\begin{proof}[Proof of the classification in Theorem~\ref{equal}]
+Take unit radius by scaling. Suppress the factor indices on
+$h,g,d,H,G,D$. At a corner $u=(a-b)H$ and $0<D<H$,
+giving the claimed index with no ties. If $I\ne\varnothing$ the free
+cosines all agree, say at $z$, and their equation reduces to
+\begin{equation}\label{eq}
+                  (L-1)h(z)+g(z)=(b-a)H .
+\end{equation}
+Its left side ranges strictly between $\pm((L-1)H+G)$,
+so the integer criterion is $|a-b|<L$. Here $|u|=|d(z)|<D$.
+All fixed blocks are positive, and the free Hessian gives exactly
+$L-1$ negative directions. The finite union of latitude products
+is therefore Morse--Bott. The covering map is a local isometry.
+
+The index-zero orbits are exactly those in part 3, and all for a given
+$n$ are equivalent by permutations and rotations or reflections.
+Compactness gives global minimality. To maximize distance choose
+the lift with $\sum r_i\le n\pi/2$, so squared distance is
+$\sum r_i^2$. This sum is maximal only at equality in the constraint
+and with at most one angle strictly between $0$ and $\pi$.
+Indeed transferring a small amount from a smaller interior coordinate
+to a larger one strictly increases the sum of squares, also when
+they start equal. This gives the very same list.
+\end{proof}
+
+For example on the torus of $n$ circles, the faces with given
+$(a,b,L)$ satisfying the criterion, $L>0$, contribute
+\[
+ \frac12\frac{n!}{a!\,b!\,L!}\,2^L
+\]
+to the count after summing over all ordered triples and dividing
+by simultaneous inversion as indicated by the factor $1/2$.
+The corners contribute $2^{n-1}$ in total. For $n=4$ this gives
+$72$ points with counts $3,24,32,12,1$ in increasing order of
+index. This agrees with the independent alcove count of \cite{E}.
+
+For $b>a$ write $k=b-a$ and $z=\sin(\pi v/2)$ with $0<v<1$.
+Set $v_0=k/L$. The opposite signs are recovered by reflection.
+Balanced data give $z=0$ at all times.
+
+\begin{proposition}\label{moves}
+For $1\le k<L$, $v(t)$ is real analytic. As $t\downarrow0$,
+\begin{align*}
+ m>1:\quad v(t)&=v_0+\frac{2k(m-1)}{L\pi^2}\,t\log t+O(t),\\
+ m=1:\quad v(t)&=v_0+\frac{4t}{L\pi^2}
+ \left(\log\frac{L+k}{L-k}-k\log2\right)+O(t^2).
+\end{align*}
+For every $m$,
+\[
+              \lim_{t\to\infty}v(t)
+              =\frac2\pi\arcsin\frac{k}{L-1}.
+\]
+In particular for $m>1$, $k=L-1$, the free latitude parameter
+has an interior minimum and takes its initial limiting value again
+at a positive time.
+\end{proposition}
+\begin{proof}
+Analyticity follows from the spectral expansion and the strictly
+positive derivative in \eqref{eq}. Write $r=\pi(1-v)/2$.
+The spherical estimates of \cite{N} give, locally uniformly for
+$0<v<1$,
+\[
+ H=\frac{\pi^2}{4t}+\frac{m-1}{2}\log t+O(1),\qquad
+ h(z)=\frac{\pi^2 v}{4t}+O(1),\qquad
+ g(z)=\frac{\pi^2 v}{4t}+O(1).
+\]
+Indeed at the antipode the heat kernel relative to its diagonal
+has the extra factor $t^{-(m-1)/2}$ up to bounded positive factors.
+At $r,\pi-r$ the two Gaussian exponents differ by $\pi^2 v/(4t)$.
+For $g$ use the same argument in dimension $m+2$.
+Testing \eqref{eq} just below and above $v_0$ first gives convergence
+to $v_0$, so the uniform estimates apply. Substitution proves the
+first formula.
+
+For the circle the periodic Gaussian series gives the constant term
+$-\log2$ in $H$, from two shortest images at $\pi$.
+In $h$ the error is exponentially small. In $g$ the constant term
+is $\log(r/(\pi-r))$, by differentiating the two nearest Gaussians
+at the respective points and canceling the equal sine factors.
+All remainders are exponentially small on compact interior intervals
+in $v$. Equation~\eqref{eq} gives $v-v_0=O(t)$, then the second
+formula by replacing $v$ by $v_0$ in that logarithm.
+
+At large time the first nonconstant zonal mode gives
+$h(z)=2(m+1)e^{-mt}z+o(e^{-mt})$ uniformly on $[-1,1]$.
+The corresponding $g$ is $O(e^{-(m+2)t})$. Divide \eqref{eq} by
+$H$ to obtain the limit. For $m>1$ and $k=L-1$, the small-time
+correction is negative whereas the large-time limit is one.
+Continuity gives the final assertion.
+\end{proof}
+
+To finish Theorem~\ref{equal}, the only possibility for a fixed
+unbalanced orbit is $m=1$ and $(L+k)/(L-k)=2^k$, hence
+$L=k+2k/(2^k-1)$. The only integral solution is $k=1,L=3$.
+For $k=2$ the fraction is $4/3$, and for $k\ge3$ it lies strictly
+between zero and one. At $k=1,L=3$ equation~\eqref{eq} holds
+identically at $z=1/2$. Indeed on the four-circle quotient the point
+with angles $(\pi,\pi/3,\pi/3,\pi/3)$ is critical by reflection
+in $x_1=\pi$ and $\sum x_i=2\pi$, and permutation of the last three
+coordinates \cite[Section 8]{E}. Additional balanced pairs of fixed
+signs leave \eqref{eq} unchanged.
+\qed
+
+\section{Two spheres and a change of minimum}\label{example}
+
+\begin{corollary}\label{two}
+For two factors, if $H_2<G_1$ the minimum has $z_2=-1$ and
+$g_1(z_1)=H_2$, up to simultaneous inversion. Interchange the
+indices if $H_1<G_2$. In all other cases the minimum is the
+opposed corner $(1,-1)$ modulo inversion. It has a quartic
+degeneracy precisely at equality in either test.
+\end{corollary}
+\begin{proof}
+The two strict tests are mutually exclusive since $G_i<H_i$.
+On the first edge the equation is $g_1(z_1)=H_2$, and
+$u=d_1(z_1)>0$ gives a positive second block. At the opposed corner
+the block signs are those of $H_2-G_1$ and $H_1-G_2$.
+The claims follow from Proposition~\ref{fourth}.
+\end{proof}
+
+For equal radii and $m_1\le m_2$ the transition criterion is just a
+dimension test. The opposed corner is nondegenerate for $m_2-m_1<2$,
+quartically degenerate for $m_2-m_1=2$, and ceases to minimize for a
+larger gap. Indeed $G_1$ is the endpoint log ratio in dimension
+$m_1+2$ and the ratio decreases strictly with dimension
+\cite[Theorem 5.1]{R}. Thus quartic degeneracy can persist at all
+heat times.
+
+\begin{theorem}\label{num}
+On the simultaneous quotient of
+$S^2(1)\times S^2(\sqrt3/2)$ the minimum changes at exactly
+one positive time $t_*$, with
+\[
+             0.268738483723<t_*<0.268738483724.
+\]
+Below $t_*$ the minimum set is a circle on the first factor with
+the second at its antipode, in the lift of Corollary~\ref{two}.
+At $t_*$ it collapses to the opposed corner, with a positive
+quartic term in the two first-factor directions. Above $t_*$
+that point is a nondegenerate minimum. As $t\uparrow t_*$
+the angular radius of the circle is asymptotic to a positive
+constant times $\sqrt{t_*-t}$.
+\end{theorem}
+
+The reversal of a geodesic derivative on the same space occurs
+between $0.072302358$ and $0.072302359$ \cite[Theorem 6.1]{Q}.
+The two tests involve different points of the four-sphere kernel.
+
+\begin{proof}
+Write $k_j(s,\pm)$ for the unit $j$-sphere probability kernel at
+cosine $\pm1$. Put
+\[
+ P_\pm=k_2(4t/3,\pm),\quad Q_\pm=k_4(t,\pm),\qquad
+ A=P_-/P_+,\quad C=Q_-/Q_+,\quad
+ \mathcal D=P_-Q_+-P_+Q_- .
+\]
+We have $H_1>H_2>G_2$ by time monotonicity, and $H_2<G_1$
+is equivalent to $A>C$. Both $A,C$ increase strictly
+\cite[Theorem 5.1]{R}.
+
+For $t\le1/16$, the scaled log comparison in the same theorem gives
+\[
+ t H_2<3\pi^2/16,\qquad t G_1\ge -\tfrac1{16}\log C(1/16)>30/16.
+\]
+For the last inequality the check below gives $C(1/16)<10^{-14}$,
+and $e^{30}<(11/4)^{30}<10^{14}$. Thus $A>C$.
+
+For $t\ge2$ we have $P_+<2$, since in its series the first term
+after one is $3e^{-8t/3}$ and subsequent terms decrease at least
+geometrically with ratio below $1/2$. Therefore
+$1-A>3e^{-8t/3}$. In $Q_+$ the first term after one is $5e^{-4t}$.
+Successive terms from that one on have ratio at most $3e^{-6t}<1/11$
+by the coefficients below. Since $Q_+\ge1$, it follows that
+$1-C<11e^{-4t}<3e^{-8t/3}$ and hence $A<C$.
+
+\subsection*{Finite sign certificate}
+Let $l,h$ be the displayed decimal bounds on $t_*$. The program
+\texttt{verify/check\_cold\_spots.py} verifies
+\[
+\begin{array}{c|c|r}
+ {[1/16,l]}& A>C&235\text{ subintervals}\\
+ {[l,h]}&\mathcal D'<-1/10&1\text{ interval}\\
+ {[h,2]}& A<C&232\text{ subintervals}.
+\end{array}
+\]
+For the outer rows bisect until the lower bound for the larger
+ratio at the left endpoint exceeds the upper bound for the smaller
+ratio at the right. Monotonicity covers each closed interval.
+For the middle row differentiate the determinant by the product rule
+on the whole interval. The following are the series used,
+\[
+ P_\pm=\sum_{n\ge0}(\pm1)^n(2n+1)e^{-4n(n+1)t/3},\qquad
+ Q_\pm=\sum_{n\ge0}(\pm1)^n
+ \frac{(2n+3)(n+1)(n+2)}6 e^{-n(n+3)t}.
+\]
+They are the spherical harmonic multiplicities and antipodal parity.
+For values and first derivatives the tail from $N=72$ is bounded
+by $16(N+1)^5 2^{-\lfloor N^2/16\rfloor}$, since
+$8(n+1)^5 e^{-n^2/16}$ majorizes the terms with successive ratio
+less than $1/2$ there. The shared routines in
+\texttt{verify/check\_reversal.py} use integers in units of $2^{-192}$
+here. They enclose the base exponential by the alternating Taylor
+series at one fourth the argument, then square twice. All interval
+operations round outwards. Successive spectral terms use the
+successive differences of the quadratic exponents.
+
+A second program \texttt{verify/audit\_cold\_spots.py} collects
+$1{,}678$ frequencies of the determinant with $n,k<64$. It verifies
+the two outer signs on $28$ and $36$ intervals by Taylor expansion
+of the exponential sum, without monotonicity, and checks the middle
+derivative by ball arithmetic. For $c e^{-\beta t}$ on $[a,b]$ the
+degree $39$ Taylor remainder at the midpoint is at most
+$|c|((b-a)/(2a))^{40}$ since $x^{40}e^{-x}\le40!$.
+For both determinant and derivative the two omitted strips are
+bounded by summing
+$32(n+1)^5(k+1)^5 e^{-(n^2+k^2)/16}$ there.
+
+Thus the zero is unique and simple. At this time
+$G_1-H_2=\log(A/C)$ has strictly negative derivative. The edge
+equation and $g_1'(1)>0$ give
+$1-z_1\sim c(t_*-t)$ for some $c>0$. Now
+$1-\cos r_1\sim r_1^2/2$. Corollary~\ref{two} and
+\eqref{quartic} finish the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{R}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
+revision \texttt{7ef6707} (2026).
+\bibitem{Q}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/c03843c272f49d17c7c3d4d5ce856ee8071de4de/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{c03843c} (2026).
+\bibitem{Z}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f2bbe38a04e68eb6657247bc3b6f341ad13dd115/paper/moving-zeros.pdf}{\emph{Moving zeros of Jacobi heat kernels and a comparison on the real Grassmannian of two-planes in four-space}},
+revision \texttt{f2bbe38} (2026).
+\bibitem{D}C.~Davis and OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/}{\emph{B\'etermin's FCC/BCC cold-spot conjecture}},
+\href{https://itsdavis.com/solved-conjectures/results/betermin-fcc-bcc-cold-spots/proof/}{online proof} (2026).
+\bibitem{E}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/87cf14ec93e6663f3a4519f36df98424f34e25c3/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
+revision \texttt{87cf14e} (2026).
+\bibitem{CLZ}Z.~Chen, C.-G.~Long and S.~Zhang,
+\emph{Classification of critical points of heat kernels on flat tori and Riemann theta functions},
+\href{https://arxiv.org/abs/2611.19067}{arXiv:2611.19067}.
+\bibitem{LWZ}C.-G.~Long, J.~Wei and W.~Zou,
+\href{https://journals.sns.it/index.php/annaliscienze/article/download/6900/2358}{\emph{The classification of critical points of heat kernel on tori and application to elliptic equation and Mueller-Ho conjecture}}.
+\bibitem{N}A.~Nowak, P.~Sj\"ogren and T.~Z. Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one symmetric spaces, for Jacobi expansions, on a ball and on a simplex},
+\href{https://arxiv.org/abs/1905.10581}{arXiv:1905.10581}.
+\end{thebibliography}
+\end{document}
