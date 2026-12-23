@@ -1,11 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or the accompanying results, please cite the paper."
-title: "Geodesic monotonicity of heat kernels on SU(n) — verification code"
+title: "Geodesic monotonicity of heat kernels on compact classical groups — verification code"
 abstract: >-
-  Verification code for the paper "Geodesic monotonicity of heat kernels on
-  SU(n)". Evaluates the heat kernel of SU(n) and its radial derivative over the
-  polytope of minimal geodesic directions, from the Weyl character formula, in
-  arbitrary precision.
+  Checks of the short-time expansion and spectral bounds, an alternative
+  integer certificate for SU(4), Lean 4 proofs of selected inequalities,
+  and exploratory character sums on SU(n).
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -20,5 +19,7 @@ keywords:
   - geodesic monotonicity
   - compact Lie group
   - special unitary group
+  - special orthogonal group
+  - compact symplectic group
   - alcove
   - trigonometric inequality

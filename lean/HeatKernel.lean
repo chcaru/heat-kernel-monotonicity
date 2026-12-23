@@ -1,7 +1,7 @@
 /-
-Machine-checked verification of the `n ≥ 4` counterexample from
+The arithmetic of the fixed large-time witness (Proposition 4.1) in
 
-    "Geodesic monotonicity of heat kernels on SU(n)"
+    "Geodesic monotonicity of heat kernels on compact classical groups"
 
 --------------------------------------------------------------------------
 WHAT IS VERIFIED HERE
@@ -24,14 +24,10 @@ numerically.
 WHAT IS *NOT* VERIFIED HERE
 --------------------------------------------------------------------------
 
-The large-time reduction (Theorem A of the paper), which is what identifies
-`sign S` as the obstruction to geodesic monotonicity of the heat kernel, is
-NOT formalised.  It needs the Weyl character formula and heat kernels on
-compact Lie groups, neither of which is currently in mathlib.
-
-So this file certifies the *arithmetic core* that Theorem A consumes.  It is
-not a formalisation of the paper.  Please do not describe the paper as
-"formally verified".
+The Lie group geometry, heat equation, character expansion, edge argument
+and estimates in the appendix are outside this file.
+The sign of S at this vector implies a rise via the analytic limit in
+Section 4 of the paper.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -54,7 +50,7 @@ its spread `max - min` is exactly `2π`, so it sits on the boundary of `M`. -/
 def xstar : Fin 4 → ℝ := ![2, 2, 2 * Real.pi - 6, 2 - 2 * Real.pi]
 
 /-- A direction `x` is *minimal* when the geodesic `t ↦ exp(tx)` minimises
-length on `[0,1]`.  By Lemma 4.1 of the paper this is the linear condition
+length on `[0,1]`.  For zero-sum x, Lemma 2.1 gives the linear condition
 `⟨wx, ν⟩ ≤ π|ν|²` for every Weyl element `w` and every coroot `ν ∈ Q`.
 
 Here `W = S_n` acts by permuting coordinates and `Q = {ν ∈ ℤⁿ : ∑ νⱼ = 0}`.

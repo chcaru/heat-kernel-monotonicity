@@ -1,9 +1,9 @@
-r"""GPU check: is the SU(N) heat kernel monotone along every minimal geodesic from 1?
+r"""Exploratory SU(N) heat-kernel calculations.
 
-Independent verification code for the paper "Geodesic monotonicity of heat
-kernels on SU(n)".  It is written from the Weyl character formula and depends
-on nothing but mpmath, torch and the standard library, so that it constitutes a
-genuinely independent check of the results rather than a restatement of them.
+This script samples points and uses truncated series. A negative sample
+maximum cannot establish monotonicity. At repeated angles the routine
+evaluates a perturbed point, which can change the sign. The paper estimates
+the derivative on the edge analytically. See check_bounds.py for checks.
 
 ------------------------------------------------------------------------------
 THE REFORMULATION THIS SCRIPT RESTS ON
@@ -33,7 +33,7 @@ Therefore
       <=>  d/dt K_s(exp(i t x)) <= 0 for every x in M and every t in (0,1]
       <=>  <grad K_s(exp(i . )), x> <= 0 for every x in M,           (RAD)
 
-because {t x : x in M, t in (0,1]} = M \ {0}.  So the whole question is the sign
+because {t x : x in M, t in (0,1]} = M.  So the whole question is the sign
 of a single scalar field on a convex polytope -- no t-grid, and (crucially) the
 trivial representation drops out of the derivative, which removes the
 catastrophic "K_s -> 1" cancellation that plagues a direct evaluation of K_s.
@@ -61,22 +61,19 @@ affected.  Everything is multiplied through by e^{+s C_min} so that the answer
 is O(1) at large s instead of underflowing.
 
 ------------------------------------------------------------------------------
-WHAT IS BEING TESTED
+RUNNING THE EXPLORATION
 ------------------------------------------------------------------------------
-(A) N = 2, 3: is max_M R_s <= 0 for ALL s, including small s and right up to
-    the wall of the alcove?  (Theorems A and C of the paper settle only the
-    large-s limit; the finite-s statement is Conjecture D.)
-(B) N = 4, 5, 6: locate a point of M with R_s > 0, i.e. an explicit minimal
-    geodesic along which the heat kernel increases.
-(C) the multiplicity of the lowest nontrivial Laplace eigenvalue on SU(N),
-    which is the quantity the Burchard-Martinez obstructions are stated in
-    terms of.
+python verify/monotone.py --quick   # focused checks, including t=0.2
+python verify/monotone.py           # also run the longer GPU/CPU searches
 
-Usage:  python verify/monotone.py
+The numerical R values include exp(s*C_min). The search objective further
+divides them by |x|^2. Compare the signs, not the magnitudes, with unscaled
+values. The earlier bisection was invalid and has been removed.
 """
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import math
 import sys
@@ -187,7 +184,7 @@ def irreps(N: int, cmax: float, lmax: int = 200):
 
 
 def _lmax_for(N: int, cmax: float) -> int:
-    """Smallest l_1 bound that provably captures every irrep with C <= cmax.
+    """An l_1 bound capturing every irrep with C <= cmax.
 
     Minimising |l - (sum l / N) 1|^2 subject to l_1 = L and l_N = 0 is a
     least-norm problem with the single constraint <l_perp, e_1 - e_N> = L,
@@ -199,9 +196,8 @@ def _lmax_for(N: int, cmax: float) -> int:
 
 
 def _cmax_for(N: int, s: float) -> float:
-    """Casimir cutoff.  The tail beyond cmax is ~e^{-s cmax} while the answer
-    itself is ~e^{-D^2/4s} with D = pi sqrt(N) the diameter of the alcove, so
-    the cutoff must grow like 1/s^2 -- NOT like 1/s."""
+    """Heuristic cutoff for small s. The distance from the pole is at
+    most pi sqrt(N), so the small Gaussian scale suggests a 1/s^2 term."""
     return max(30.0, 55.0 / s, math.pi**2 * N / (4.0 * s * s) + 60.0 / s)
 
 
@@ -311,30 +307,11 @@ class Kernel:
 # ----------------------------------------------------------------------------
 
 
-def coroot_shifts(N: int, rad: int = 2):
-    ns = []
-    for v in itertools.product(range(-rad, rad + 1), repeat=N):
-        if sum(v) == 0 and any(v):
-            ns.append(v)
-    return torch.tensor(ns, dtype=RD, device=DEV)
-
-
-def minimal_margin(x, N, rad: int = 2, chunk: int = 20000):
-    """min over (w,n != 0) of |w x - 2 pi n|^2 - |x|^2.  >= 0 iff x is in M."""
-    ns = coroot_shifts(N, rad)  # (Ln,N)
-    n2 = 4 * math.pi**2 * (ns**2).sum(1)  # (Ln,)
-    perms = [p for p, _ in perms_with_sign(N)]
-    out = []
-    for i in range(0, x.shape[0], chunk):
-        xc = x[i : i + chunk]
-        best = torch.full((xc.shape[0],), float("inf"), dtype=RD, device=DEV)
-        for p in perms:
-            wx = xc[:, list(p)]  # (chunk,N)
-            # |wx - 2 pi n|^2 - |x|^2 = -4 pi <wx,n> + 4 pi^2 |n|^2
-            d = n2[None, :] - 4 * math.pi * (wx @ ns.T)  # (chunk,Ln)
-            best = torch.minimum(best, d.min(1).values)
-        out.append(best)
-    return torch.cat(out)
+def minimal_margin(x, N):
+    """Slack in the sharp spread bound, scaled to the shortest root gap."""
+    if x.shape[1] != N:
+        raise ValueError("unexpected number of angles")
+    return 4 * math.pi * (2 * math.pi - (x.amax(1) - x.amin(1)))
 
 
 def alcove_vertices(N: int):
@@ -419,41 +396,19 @@ def _mp_tables(N, s, cmax):
     return lam, cnum, dim, min(cnum)
 
 
-def _margin_scale(xv, N, rad: int = 2):
-    """Largest t <= 1 with t*x in M.
-
-    M = {x : <w x, n> <= pi |n|^2 for all w in S_N, n in Q} is an intersection
-    of half-spaces through 0, so the constraint on t is linear and the exact
-    scale is available in closed form -- no bisection.
-    """
-    best = 1.0
-    for n in itertools.product(range(-rad, rad + 1), repeat=N):
-        if sum(n) or not any(n):
-            continue
-        rhs = math.pi * sum(v * v for v in n)
-        for p in itertools.permutations(range(N)):
-            num = sum(xv[p[j]] * n[j] for j in range(N))
-            if num > 1e-14:
-                best = min(best, rhs / num)
-    return best
+def _margin_scale(xv, N):
+    """Largest t <= 1 with t*x in M, by the spread criterion."""
+    if len(xv) != N:
+        raise ValueError("unexpected number of angles")
+    return 2 * math.pi / max(2 * math.pi, max(xv) - min(xv))
 
 
 def _split_degenerate(xv, N, tol=1e-9, eps=1e-6):
     """Nudge coincident coordinates apart, then put the point back inside M.
 
-    A_rho vanishes identically when x_j = x_k, so the Weyl character formula
-    is 0/0 there and mpmath raises ZeroDivisionError.  R_s is nevertheless a
-    smooth function on the group across such a point, so evaluating at a
-    nearby split point is legitimate; this is the automatic version of the
-    delta-splitting done by hand for the published SU(4) witness.
-
-    Splitting a degenerate pair necessarily widens the spread x_max - x_min,
-    which can push a boundary point OUT of M -- and the claim being tested is
-    only about M.  Concretely, the alcove vertex 2 pi (1/3, 1/3, -2/3) of
-    SU(3) is the central element omega I, where the gradient of any class
-    function vanishes identically, so R = 0 there; splitting it moves it just
-    outside M and reports a spurious positive R.  Since M is star-shaped
-    about 0, rescaling radially restores membership exactly.
+    The Weyl quotient is 0/0 at equal coordinates. Moving the input makes
+    the quotient evaluable but does not compute a confluent limit. This
+    matters near exact zeros, including the central elements in SU(3).
     """
     x = [float(v) for v in xv]
     n = len(x)
@@ -464,12 +419,13 @@ def _split_degenerate(xv, N, tol=1e-9, eps=1e-6):
         if x[i] - x[p] < tol:
             x[i] = x[p] + eps
             changed = True
-    if not changed:
+    # Keep the evaluated log inside the cut even after decimal conversion.
+    if not changed and max(x) - min(x) < 2 * math.pi - 1e-12:
         return x
     m = sum(x) / n
     x = [v - m for v in x]
     t = _margin_scale(x, N)
-    if t < 1.0:
+    if max(x) - min(x) >= 2 * math.pi - 1e-12:
         x = [v * t * (1 - 1e-12) for v in x]
     return x
 
@@ -494,12 +450,8 @@ def mp_radial_many(pts, N: int, s: float, cmax: float | None = None, rtol=1e-6):
           of ~1e-16 * (largest term) under the answer -- which no amount of
           working precision can lift.  See _irrep_data.
 
-    The working precision covers (1) and (2), the tables are exact integers
-    for (3), and then the whole computation is repeated at higher precision
-    and the two must agree -- so the routine certifies its own answer rather
-    than trusting an error model.  As an independent check, K_s itself is
-    accumulated and must come out strictly positive; a non-positive "heat
-    kernel" is proof that the evaluation has failed.
+    Agreement at two working precisions checks numerical stability only.
+    The truncation and any perturbation of the input remain sources of error.
     """
     import mpmath as mp
 
@@ -529,17 +481,14 @@ def mp_radial_many(pts, N: int, s: float, cmax: float | None = None, rtol=1e-6):
         prev = None
         for dps in (base, base + 40, base + 120, base + 300):
             v, kv = _mp_eval(xv, N, s, lam, cnum, dim, cmin_num, P, min(dps, 900))
-            ok = kv > 0.0
+            ok = kv > 0.0 and math.isfinite(kv) and math.isfinite(v)
             if (prev is not None and ok
                     and (abs(v - prev) <= rtol * max(abs(v), abs(prev))
                          or (v == 0.0 and prev == 0.0))):
                 break
             prev = v
-        if not (kv > 0.0):
-            raise RuntimeError(
-                f"arbiter failed at N={N} s={s} x={xv}: K_s = {kv!r} <= 0 "
-                f"(dps={dps}, cmax={cmax}); the evaluation is not trustworthy"
-            )
+        else:
+            raise RuntimeError(f"no precision agreement at N={N} s={s} x={xv}")
         out.append((v, float(ad), dps))
     return out
 
@@ -590,7 +539,7 @@ def _mp_eval(xv, N, s, lam, cnum, dim, cmin_num, P, dps):
                 dnum += sg * mp.mpc(0, ph) * e
             tot += w * (dnum / den - (num / den) * G).real
             val += w * (num / den).real
-        # K_s = 1 + e^{-s C_min} * (rescaled value); an independent certificate
+        # Reconstruct K_s as a consistency check.
         ks = 1 + val * mp.exp(-sv * mp.mpf(cmin_num) / nn)
         return float(tot), float(ks)
 
@@ -652,7 +601,7 @@ def part_setup():
         rb, _, _ = big.radial(x)
         lim = -(2 if N > 2 else 1) * N * (x * torch.sin(x)).sum(1)
         rel = float(((rb - lim).abs() / (1e-9 + lim.abs())).max())
-        check(rel < 1e-6, f"N={N}: s->infinity limit is -2N*sum(x sin x) (max rel {rel:.2e})")
+        check(rel < 1e-6, f"N={N}: leading term agrees with the character sum (max rel {rel:.2e})")
         # (vi) the trivial representation is invisible to the radial derivative
         k0 = Kernel(N, 1.0, cmax=0.5)
         r0, _, _ = k0.radial(x)
@@ -682,14 +631,14 @@ def part_setup():
         f"arbiter is invariant under a constant shift of x (rel {rel:.2e}) -- "
         "the Cartan constraint sum(x) = 0 is enforced at working precision",
     )
-    check(ra < 0, f"and that point is monotone (R = {ra:.3e}), K_s > 0 certified")
+    check(ra < 0, f"negative sampled derivative (scaled R = {ra:.3e})")
 
 
 def part_su4_witness():
     print("\n" + "=" * 78)
-    print("(A) the SU(4) counterexample, verified directly on the heat kernel")
+    print("(A) SU(4) test points evaluated via the character sum")
     print("=" * 78)
-    print("   The published witness (4.37, -0.56, -1.905, -1.905) lies ON a Weyl")
+    print("   An earlier numerical test point (4.37, -0.56, -1.905, -1.905) lies ON a Weyl")
     print("   wall (x_3 = x_4), where A_rho = 0 and chi = 0/0.  We split the pair")
     print("   by +-delta and check the answer is stable as delta -> 0.")
     base = [4.37, -0.56, -1.905, -1.905]
@@ -712,7 +661,7 @@ def part_su4_witness():
     check(all(f < 0 for _, _, f, _, _, _ in rows), "sum x_j sin x_j < 0 -- the (B-inf) violation")
     check(
         all(r > 0 for _, _, _, r, _, _ in rows),
-        "R_s > 0 in exact arithmetic: K_s INCREASES along this minimal geodesic",
+        "positive mpmath estimates at these perturbed points",
     )
     lim = -8 * rows[-1][2]
     check(
@@ -738,36 +687,35 @@ def part_su4_witness():
     )
     check(
         vals[0.25] < 0 and vals[1.0] < 0,
-        "but ABSENT at small s: this witness only rises above a critical scale "
-        "-- SU(4) monotonicity is a large-time failure, not a short-time one",
+        "the older test point has negative derivative at 0.25 and 1.0",
     )
 
 
-def to_boundary(x, N, rad: int = 2, chunk: int = 20000):
-    """Scale each row radially onto the boundary of M.
+def near_edge_point(N):
+    """Regular interior point near u0 on the edge of Lemma 4.2 (N = 4..6)."""
+    m = N - 1
+    a = 2 * math.pi * (1/m - 0.0007)
+    eps = 1e-6
+    group = [a + (m - 2 - 2*j) * eps for j in range(m-1)]
+    return group + [a - 2*math.pi + m*eps, 2*math.pi - m*a - m*eps]
 
-    x lies in M iff <w x, n> <= pi |n|^2 for every Weyl w and every coroot
-    vector n, so the admissible scalings form an interval [0, t_max] with
-    t_max = min over (w, n) with <w x, n> > 0 of pi |n|^2 / <w x, n>.  This is
-    exact and closed-form -- a consequence of M being an intersection of
-    half-spaces through the origin, which is the same fact that makes the
-    whole reformulation (monotone along all minimal geodesics <=> R_s <= 0 on
-    M) work.
-    """
-    ns = coroot_shifts(N, rad)  # (Ln,N)
-    rhs = math.pi * (ns**2).sum(1)  # (Ln,)
-    perms = [p for p, _ in perms_with_sign(N)]
-    out = []
-    for i in range(0, x.shape[0], chunk):
-        xc = x[i : i + chunk]
-        best = torch.full((xc.shape[0],), float("inf"), dtype=RD, device=DEV)
-        inf = torch.tensor(float("inf"), dtype=RD, device=DEV)
-        for p in perms:
-            num = xc[:, list(p)] @ ns.T  # (chunk,Ln)
-            t = torch.where(num > 1e-14, rhs[None, :] / num, inf)
-            best = torch.minimum(best, t.min(1).values)
-        out.append(xc * best.clamp(max=1.0)[:, None])
-    return torch.cat(out)
+
+def part_short_time():
+    print("\n(A2) SU(4) strictly interior point near the edge")
+    x = near_edge_point(4)
+    check(abs(sum(x)) < 1e-13 and max(x)-min(x) < 2*math.pi,
+          f"zero sum within rounding, interior slack {2*math.pi-max(x)+min(x):.2e}")
+    for s in (0.2, 0.6, 0.725):
+        v, _, dps = mp_radial_many([x], 4, s)[0]
+        check(v > 0, f"s={s}: scaled R = {v:.10e} at {dps} working digits")
+
+
+def to_boundary(x, N):
+    """Radially project nonzero rows to spread 2*pi. Leave zero rows zero."""
+    if x.shape[1] != N:
+        raise ValueError("unexpected number of angles")
+    spread = x.amax(1) - x.amin(1)
+    return x * torch.where(spread > 0, 2 * math.pi / spread, 1.0)[:, None]
 
 
 def drop_tiny(x, tol=1e-8):
@@ -779,12 +727,7 @@ def drop_tiny(x, tol=1e-8):
 def wall_points(x):
     """Project onto the Weyl walls by averaging adjacent sorted coordinates.
 
-    The violations of monotonicity are not interior: the published SU(4)
-    witness has x_3 = x_4 exactly, i.e. it sits ON a Weyl wall, where a
-    random sample never lands and where the roundoff-aware ascent objective
-    actively repels the iterates.  Averaging *adjacent* coordinates of the
-    sorted vector keeps the point in the closed alcove and can only shrink
-    x_max - x_min, so it stays in M.
+    Averaging adjacent coordinates in sorted order cannot increase spread.
     """
     y, _ = torch.sort(x, dim=1, descending=True)
     out = []
@@ -809,10 +752,7 @@ def _rank_keys(r, ns, n2):
 
 
 def _f64_bound(r, ns, n2):
-    """Diagnostic float64 upper bound on max R/|x|^2, over the candidates that
-    float64 can actually resolve.  Wall points have noise ~ 1/|A_rho|^2, which
-    is astronomically larger than the signal, so including them makes the
-    bound vacuous; they are adjudicated in mpmath instead."""
+    """Roundoff diagnostic for a subset of samples. No rigorous bound."""
     q, nq = r / n2, ns / n2
     ok = torch.isfinite(q) & torch.isfinite(nq) & (nq < 1.0)
     return float((q + nq)[ok].max()) if bool(ok.any()) else float("inf")
@@ -831,11 +771,8 @@ def scan_max(N: int, ker: Kernel, X, starts: int, steps: int, gen, topk: int):
     everywhere, and so tests exactly the same statement without the
     degeneracy.
 
-    Candidates are nominated under THREE rankings so that neither a genuine
-    well-conditioned maximum nor one hidden by roundoff can be missed:
-      q        -- the float64 value itself,
-      q + ns   -- optimistic bound (nothing true can exceed this),
-      q - ns   -- pessimistic bound (well-conditioned points only).
+    Three rankings trade off estimated noise and signal. They can miss
+    even genuine positive values. The near-edge test point is added explicitly.
     """
     def norm(x):
         return (x * x).sum(1).clamp_min(1e-300)
@@ -865,47 +802,23 @@ def scan_max(N: int, ker: Kernel, X, starts: int, steps: int, gen, topk: int):
     ub = _f64_bound(r, ns, norm(xs))
     keep = torch.cat([torch.topk(k, min(topk, k.shape[0])).indices
                       for k in keys]).unique()
-    xs = xs[keep]
+    candidates = xs[keep].tolist()
+    if 4 <= N <= 6:
+        candidates.append(near_edge_point(N))
+    # Report the actual perturbed points used in the evaluation.
+    candidates = [_split_degenerate(x, N) for x in candidates]
+    xs = torch.tensor(candidates, dtype=RD, device=DEV)
     n2 = norm(xs)
-    res = mp_radial_many(xs.tolist(), N, ker.s, ker.cmax)
+    res = mp_radial_many(candidates, N, ker.s, ker.cmax)
     qq = [res[i][0] / float(n2[i]) for i in range(len(res))]
     j = max(range(len(qq)), key=lambda i: qq[i])
     return qq[j], xs[j], max(t[2] for t in res), ub
 
 
 def part_largetime():
-    r"""The large-time limit, exactly -- and elementarily.
+    """Sample the leading coefficient in the large-time expansion.
 
-    From the bridge lemma verified in part (B),
-
-        lim_{s -> inf} e^{s C_min} R_s(x) = -c_N * S(x),   S(x) = sum_j x_j sin x_j
-
-    with c_N = 2N for N >= 3 and c_N = N for N = 2.  So the *sign* of the
-    radial derivative at large time is governed by an elementary trigonometric
-    polynomial -- no heat kernel, no characters, no cancellation, no precision
-    issues at all.  The whole SU(3)-versus-SU(4) dichotomy lives here:
-
-        max_{x in M} (-S(x)) = 0   for N = 2, 3   (attained)
-        max_{x in M} (-S(x)) > 0   for N >= 4
-
-    On the "principal edge" of the alcove -- the segment of the affine face
-    x_1 - x_N = 2 pi on which the top N-2 coordinates coincide -- S factors:
-
-        N = 3:  x = (a, 2pi - 2a, a - 2pi),      S = 2(a - pi) sin(a) (1 + 2 cos a)
-        N = 4:  x = (a, a, 2pi - 3a, a - 2pi),   S = 2(3a - 2pi) sin(2a) cos(a)
-
-    For N = 3 the admissible range is a in [2pi/3, 4pi/3], and there
-    (1 + 2 cos a) <= 0 throughout while (a - pi) and sin(a) change sign
-    together at a = pi.  Hence S >= 0 on the whole edge, with equality exactly
-    at a = 2pi/3, pi, 4pi/3 -- the two central elements (where the gradient of
-    any class function vanishes identically) and the point (pi, 0, -pi).  That
-    is a complete, hand-checkable proof of the SU(3) large-time statement on
-    the edge where the maximum is attained.
-
-    For N = 4 the third factor is cos(a) rather than (1 + 2 cos a), and cos(a)
-    changes sign at a = pi/2 -- inside the admissible range and at a different
-    place from the other two factors.  The cancellation that protects SU(3)
-    fails, S goes negative, and monotonicity is violated.
+    A zero coefficient alone gives no sign information at finite times.
     """
     print("\n" + "=" * 78)
     print("(E) the large-time limit is elementary: sign of S(x) = sum x_j sin x_j")
@@ -943,7 +856,7 @@ def part_largetime():
     okall &= ok
     print(f"      [{'OK' if ok else 'FAIL'}] min S over the edge = {lo:+.3e} >= 0")
 
-    print("\n   max of -c_N S(x)/|x|^2 over M (samples + radial boundary + Weyl walls)")
+    print("\n   largest sampled -c_N S(x)/|x|^2 (samples + radial boundary + Weyl walls)")
     print(f"      {'N':>3} {'#points':>10} {'max':>14} {'verdict':>10}   argmax")
     gen = torch.Generator(device=DEV).manual_seed(20260803)
     exp = {2: False, 3: False, 4: True, 5: True, 6: True}
@@ -963,7 +876,7 @@ def part_largetime():
         print(f"      {N:3d} {X.shape[0]:10d} {mx:+14.6e} "
               f"{'VIOLATED' if bad else 'ok':>10}   "
               f"{[round(t, 4) for t in X[i].tolist()]}  [{'OK' if ok else 'FAIL'}]")
-    print("\n   => the (B-inf) property holds for N = 2, 3 and fails for every N >= 4.")
+    print("\n   Expected leading signs: nonpositive for N=2,3 and rises for N>=4.")
     print("      For N = 3 the bound is SATURATED (max = 0, at central elements and")
     print("      at (pi, 0, -pi)), so SU(3) is the marginal case.")
     return okall
@@ -972,7 +885,7 @@ def part_largetime():
 def part_closed_form():
     r"""The counterexample family in closed form -- no numerics required.
 
-    All the maximizers found by the scans lie on the one-parameter *edges* of
+    A useful family of test points is found on one-parameter edges of
     the alcove: the top k coordinates coincide, the next N-1-k coincide, and
     the last is x_1 - 2 pi (so the point is on the affine face x_1 - x_N = 2pi
     of M).  Write
@@ -984,7 +897,7 @@ def part_closed_form():
 
         S(x) = m (sin a - sin c) = 2 m cos((a+c)/2) sin((a-c)/2).
 
-    Two specialisations carry the whole classification:
+    Two specialisations illustrate the large-time sign change:
 
         N = 3, k = 1:  S = 4 (a - pi) cos(a/2) sin(3a/2),  a in [2pi/3, 4pi/3]
         N = 4, k = 2:  S = 2 (3a - 2pi) cos(a) sin(2a),    a in [pi/2, pi]
@@ -1049,8 +962,8 @@ def part_closed_form():
     lo, hi = min(v[0] for v in neg), max(v[0] for v in neg)
     ok = abs(lo - pi / 2) < 1e-3 and abs(hi - 2 * pi / 3) < 1e-3
     okall &= ok
-    print(f"   [{'ok' if ok else 'FAIL'}]   N=4 edge: S < 0 exactly on a in "
-          f"({lo:.5f}, {hi:.5f}) = (pi/2, 2pi/3) = ({pi/2:.5f}, {2*pi/3:.5f})")
+    print(f"   [{'ok' if ok else 'FAIL'}]   N=4 edge: sampled S < 0 from "
+          f"{lo:.5f} to {hi:.5f}, inside (pi/2, 2pi/3)")
 
     best = max(g4, key=lambda v: -8 * v[1]
                / (2 * v[0] ** 2 + (2 * pi - 3 * v[0]) ** 2 + (v[0] - 2 * pi) ** 2))
@@ -1059,7 +972,7 @@ def part_closed_form():
     val = -8 * best[1] / sum(t * t for t in x)
     print(f"\n   the SU(4) counterexample, explicitly:")
     print(f"      x(a) = (a, a, 2pi - 3a, a - 2pi),   a in (pi/2, 2pi/3)")
-    print(f"      strongest at a = {a:.6f}:  x = {[round(t, 6) for t in x]}")
+    print(f"      best on the grid at a = {a:.6f}:  x = {[round(t, 6) for t in x]}")
     print(f"      sum x_j sin x_j = {best[1]:+.8f} < 0,  -c_N S/|x|^2 = {val:+.8f} > 0")
     xt = torch.tensor([x], dtype=RD, device=DEV)
     mm = float(minimal_margin(xt, 4)[0])
@@ -1069,7 +982,7 @@ def part_closed_form():
     r = mp_radial_many([x], 4, 20.0)[0][0]
     ok = r > 0
     okall &= ok
-    print(f"   [{'ok' if ok else 'FAIL'}]   heat kernel RISES along it: R_(s=20) = {r:+.6f}")
+    print(f"   [{'ok' if ok else 'FAIL'}]   nearby perturbed point: scaled R_(s=20) = {r:+.6f}")
 
     # The family sits exactly on the face x_1 - x_N = 2 pi, so its minimality
     # margin is 0: the geodesic is minimal but tied.  Shrinking radially makes
@@ -1142,14 +1055,14 @@ def part_closed_form():
 
 def part_scan(N: int, s_list, P: int, starts: int, steps: int, label: str, topk: int = 32):
     print("\n" + "=" * 78)
-    print(f"({label}) SU({N}): max of the radial derivative over M, all scales")
+    print(f"({label}) SU({N}): largest sampled exp(s C_min) R_s / |x|^2")
     print("=" * 78)
     gen = torch.Generator(device=DEV).manual_seed(20260802 + N)
     X = torch.cat([sample_alcove(N, P, gen, c) for c in (1.0, 0.35, 0.12)], 0)
     X = X[minimal_margin(X, N) > -1e-12]
-    print(f"   {X.shape[0]} sampled points of M, plus {starts} gradient ascents per scale;")
-    print(f"   the top {topk} candidates at each scale are decided in mpmath.")
-    print(f"   {'s':>7} {'#irrep':>7} {'f64 upper bd':>14} {'TRUE max R':>15} {'dps':>5} {'verdict':>10}")
+    print(f"   {X.shape[0]} sampled points of M, plus {starts} starts per objective per scale")
+    print(f"   up to {topk} points per ranking, plus a near-edge point for N=4,5,6.")
+    print(f"   {'s':>7} {'#irrep':>7} {'f64 estimate':>14} {'sample best':>15} {'dps':>5} {'verdict':>10}")
     worst, worst_s, worst_x = -float("inf"), None, None
     for s in s_list:
         ker = Kernel(N, s)
@@ -1157,7 +1070,7 @@ def part_scan(N: int, s_list, P: int, starts: int, steps: int, label: str, topk:
         if v > worst:
             worst, worst_s, worst_x = v, s, x
         print(f"   {s:7.2f} {ker.R:7d} {ub:14.3e} {v:15.6e} {dps:5d} "
-              f"{'RISES' if v > 0 else 'monotone':>10}")
+              f"{'RISES' if v > 0 else 'no rise':>10}")
     return worst, worst_s, worst_x
 
 
@@ -1187,12 +1100,8 @@ def part_bm_condition():
 
         sum_i phi_i(x)^2  =  m / vol(M)        (constant on M)
 
-    for phi_1..phi_m an orthonormal basis of any eigenspace of -Laplace.  It is
-    what powers all of their counterexamples: it rules out simple eigenvalues
-    (their Thm 2.2), and a generic metric has simple eigenvalues by Uhlenbeck.
-
-    On SU(N) it is VACUOUS, and that is the whole novelty argument for the
-    N >= 4 counterexample: their machinery provably cannot produce it.
+    for a real orthonormal basis of each Laplace eigenspace. This condition
+    is automatic on a homogeneous space and by itself cannot detect failure.
 
     The left-hand side is the diagonal of the spectral projection kernel, which
     is basis-independent.  By Peter-Weyl the eigenspace for a given Casimir
@@ -1345,107 +1254,48 @@ def part_su2_is_s3():
     return okall
 
 
-def part_critical(N: int, s_lo: float, s_hi: float, P: int, starts: int,
-                  steps: int, iters: int = 7):
-    """Bisect the critical scale s*(N): the smallest s at which monotonicity
-    along minimal geodesics first fails."""
-    print("\n" + "=" * 78)
-    print(f"(E{N}) critical scale for SU({N}): bisection on sign(max_M R_s)")
-    print("=" * 78)
-    gen = torch.Generator(device=DEV).manual_seed(31337 + N)
-    X = torch.cat([sample_alcove(N, P, gen, c) for c in (1.0, 0.35, 0.12)], 0)
-    X = X[minimal_margin(X, N) > -1e-12]
-    print(f"   {'s':>9} {'max R over M':>16}   verdict")
-    for _ in range(iters):
-        s = 0.5 * (s_lo + s_hi)
-        ker = Kernel(N, s)
-        v, _, _, _ = scan_max(N, ker, X, starts, steps, gen, 12)
-        print(f"   {s:9.5f} {v:16.6e}   {'RISES' if v > 0 else 'monotone'}")
-        if v > 0:
-            s_hi = s
-        else:
-            s_lo = s
-    print(f"   => s*(SU({N})) in [{s_lo:.5f}, {s_hi:.5f}]")
-    return 0.5 * (s_lo + s_hi)
-
-
-# ----------------------------------------------------------------------------
-
 def main():
+    parser = argparse.ArgumentParser(description="SU(N) numerical spot checks")
+    parser.add_argument("--quick", action="store_true", help="omit the slow exploratory scans")
+    args = parser.parse_args()
     t0 = time.time()
+    print("Exploratory truncated character sums. R includes exp(s*C_min).")
+    print("A negative sample maximum cannot establish geodesic decrease.")
     print(f"device = {DEV}  ({torch.cuda.get_device_name(0) if DEV.type=='cuda' else 'cpu'})")
 
     part_setup()
     part_su2_is_s3()
     part_su4_witness()
-    check(part_largetime(),
-          "large-time limit: -sum x_j sin x_j <= 0 on M for N = 2,3 (saturated) "
-          "and > 0 for N = 4,5,6 -- elementary, no heat kernel")
-    check(part_closed_form(),
-          "closed-form counterexample family: SU(4) fails on the explicit edge "
-          "x = (a,a,2pi-3a,a-2pi), a in (pi/2, 2pi/3); it pads to every N >= 4; "
-          "and SU(3) is protected by the unique integer solution of 2(N-2) = N-1")
-
-    S_ALL = (0.10, 0.20, 0.35, 0.60, 1.0, 1.4, 1.8, 2.4, 3.0, 6.0, 12.0, 25.0, 60.0)
-    # The Casimir cutoff grows like 1/s^2 (see _cmax_for), so the smallest
-    # affordable scale depends on N.  Small s is also the *easy* regime: for a
-    # strictly minimal x the short-time asymptotics give R_s ~ -(|x|^2/2s) K_s,
-    # which is strictly negative, and every failure found below sets in only
-    # above a critical scale of order 1.
-    #
-    # SU(2), SU(3) and SU(4) are scanned over the full range, because those
-    # are the load-bearing cases: the two positive results and the smallest
-    # failure.  SU(5) and SU(6) are confirmatory only -- the N >= 4 statement
-    # already follows from the closed-form family of part (F) together with the
-    # zero-padding argument, both elementary -- so they are scanned only at the
-    # large scales where the failure lives, which is also where the mpmath
-    # arbiter is affordable (hundreds of irreps rather than tens of thousands).
-    S_MIN = {2: 0.0, 3: 0.0, 4: 0.20, 5: 1.4, 6: 2.4}
-    sched = {N: tuple(s for s in S_ALL if s >= S_MIN[N]) for N in (2, 3, 4, 5, 6)}
-
-    w2 = part_scan(2, sched[2], 20000, 512, 200, "B1", topk=24)
-    check(w2[0] <= 0.0, f"SU(2): radial derivative <= 0 everywhere on M, every s (max {w2[0]:.3e})")
-
-    w3 = part_scan(3, sched[3], 40000, 2048, 240, "B2", topk=40)
-    print(f"\n   SU(3) maximum over all scales: {w3[0]:.6e} at s = {w3[1]}")
-    if w3[2] is not None:
-        print(f"   attained near x = {[round(v, 5) for v in w3[2].tolist()]}")
-    check(
-        w3[0] <= 0.0,
-        f"SU(3): radial derivative <= 0 everywhere on M at ALL s (max {w3[0]:.3e}) "
-        "-- monotone for all t, not just at large t",
-    )
-
-    firsts = {}
-    for N in (4, 5, 6):
-        wN = part_scan(N, sched[N], 20000, 512 if N < 6 else 160,
-                       200 if N < 6 else 110, f"C{N}", topk=16 if N < 6 else 8)
-        print(f"\n   SU({N}) maximum {wN[0]:.6e} at s = {wN[1]}")
-        if wN[2] is not None:
-            print(f"   attained near x = {[round(v, 5) for v in wN[2].tolist()]}")
-        check(wN[0] > 0.0, f"SU({N}): monotonicity FAILS (max radial derivative {wN[0]:.3e} > 0)")
-        firsts[N] = wN
-
-    # Only SU(4) is bisected.  The bisection needs many mpmath evaluations at
-    # scales near s*, and for N >= 5 those scales sit where the irrep count is
-    # in the thousands -- hours of arbiter time for a number that the closed
-    # form of part (F) already explains.
-    crit = {4: part_critical(4, S_MIN[4], 3.0, 12000, 256, 160)}
-    print("\n   critical scale:  " + "   ".join(f"s*(SU({N})) ~ {v:.3f}" for N, v in crit.items()))
-
+    part_short_time()
+    check(part_largetime(), "sampled leading signs agree with the large-time predictions")
+    check(part_closed_form(), "edge identities and signs for the leading term")
+    if not args.quick:
+        run_scans()
     part_multiplicity()
     part_bm_condition()
 
     print("\n" + "=" * 78)
-    if FAIL:
-        print(f"{len(FAIL)} CHECK(S) FAILED")
-        for m in FAIL:
-            print("  - " + m)
-    else:
-        print("ALL CHECKS PASSED")
+    print(f"{len(FAIL)} NUMERICAL CHECK(S) FAILED" if FAIL else "NUMERICAL CHECKS PASSED")
+    for message in FAIL:
+        print("  - " + message)
     print(f"elapsed {time.time() - t0:.1f} s")
-    print("=" * 78)
     return 1 if FAIL else 0
+
+
+def run_scans():
+    S_ALL = (0.10, 0.20, 0.35, 0.60, 1.0, 1.4, 1.8, 2.4, 3.0, 6.0, 12.0, 25.0, 60.0)
+    # The Casimir cutoff grows like 1/s^2. Limit small times at higher rank.
+    S_MIN = {2: 0.0, 3: 0.0, 4: 0.20, 5: 1.4, 6: 2.4}
+    sched = {N: tuple(s for s in S_ALL if s >= S_MIN[N]) for N in (2, 3, 4, 5, 6)}
+
+    w2 = part_scan(2, sched[2], 20000, 512, 200, "B1", topk=24)
+    check(w2[0] <= 0.0, f"SU(2) largest sampled value {w2[0]:.3e} <= 0")
+    w3 = part_scan(3, sched[3], 40000, 2048, 240, "B2", topk=40)
+    check(w3[0] <= 0.0, f"SU(3) largest sampled value {w3[0]:.3e} <= 0")
+    for N in (4, 5, 6):
+        wN = part_scan(N, sched[N], 20000, 512 if N < 6 else 160,
+                       200 if N < 6 else 110, f"C{N}", topk=16 if N < 6 else 8)
+        check(wN[0] > 0.0, f"SU({N}) largest sampled value {wN[0]:.3e} > 0")
 
 
 if __name__ == "__main__":

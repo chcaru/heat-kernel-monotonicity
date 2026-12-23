@@ -1,94 +1,53 @@
-# Lean 4 formalization
+# Lean 4 scope and reproduction
 
-A machine-checked proof of the `n ≥ 4` counterexample (Theorem B) from the
-paper, in Lean 4 against mathlib.
+The file [HeatKernel.lean](HeatKernel.lean) checks the **arithmetic of the fixed large-time witness**
+in Proposition 4.1 of the [paper](../paper/su-n-heat-kernel.pdf).
 
-## Scope — read this before citing
+| Lean declaration | Statement |
+| --- | --- |
+| `xstar_sum` | The four angles sum to zero. |
+| `xstar_minimal` | The witness satisfies all the lattice inequalities of Lemma 2.1. |
+| `S_xstar_closed_form` | S(x*) = 2(6−2π) cos(2) sin(4). |
+| `S_xstar_neg` | S(x*) < 0. |
+| `counterexample` | The zero sum, inequalities and sign hold jointly. |
+| `counterexample_pad` | These statements hold after padding to 4 + m coordinates. |
 
-**What is machine-checked here.** Writing `S x = ∑ⱼ xⱼ sin xⱼ` and `M` for
-the set of minimal directions:
+The witness lies within π of the common center 2−π. The proof uses
+the zero sum of the integer shifts and |k| ≤ k² for an integer k.
+All trigonometric signs follow from 3 < π < 4.
 
-| Theorem | Statement | Paper |
-|---|---|---|
-| `xstar_sum` | `∑ⱼ x*ⱼ = 0` | Thm B, Step 1 |
-| `xstar_minimal` | `x* ∈ M` | Thm B, Step 2 |
-| `S_xstar_closed_form` | `S(x*) = 2(6−2π) cos 2 sin 4` | Thm B, Step 3 |
-| `S_xstar_neg` | `S(x*) < 0` | Thm B, Step 3 |
-| `counterexample` | the three conjoined | Thm B, `n = 4` |
-| `counterexample_pad` | the same for every `n = 4 + m` | Thm B, Step 4 |
+The predicate `IsMinimalDirection` encodes the inequalities. Zero sum is
+a separate conjunct. Theorems `not_isMinimalDirection_four` and
+`S_pos_somewhere` check that neither part of the construction is vacuous.
 
-**What is *not* machine-checked.** Theorem A — the large-time reduction that
-identifies `sign S` as the obstruction to geodesic monotonicity of the heat
-kernel — is **not** formalized. It requires the Weyl character formula and
-heat kernels on compact Lie groups, and mathlib currently has neither.
-Theorems C and D are likewise not formalized.
+The separate [Bounds.lean](Bounds.lean) checks selected real inequalities.
 
-So this directory certifies the *arithmetic core* that Theorem A consumes.
-It is **not** a formalization of the paper.
+| Lean declaration in HeatKernel.Bounds | Statement |
+| --- | --- |
+| `amplitude_sign` | The final trigonometric inequality of Proposition 5.1 for m = 3 or m ≥ 4. |
+| `constants`, `exp_lower`, `q_upper` | Bounds on π², 4π√3, exp(13/2) and exp(−t/4) at t ≥ 1. |
+| `gaussian_bound` | The bound on the weighted exponentials for integer powers from 0 through 4. |
+| `shortest_lower`, `small_tail_constants` | The nearest-shell quadratic exceeds 9 and the numerical tail constants satisfy the stated inequalities. |
+| `spectral_bounds` | The inequalities for the first two layers, the bound on the third, and the geometric ratio for 0 ≤ q ≤ 39/50. |
 
-> Please do not describe the paper as "formally verified."
-> The accurate statement is: *the `n ≥ 4` counterexample is machine-checked
-> in Lean 4.*
+The geometric, parabolic and representation-theoretic arguments remain
+outside these files. In particular the formalization does not derive
+the starting polynomial expressions from the heat kernel.
 
-## Why it is worth having
+## Build and audit
 
-The counterexample is the paper's one unconditional, self-contained claim,
-and it is exactly the kind of claim a referee must check by hand: a specific
-vector, a membership in a polytope cut out by infinitely many inequalities,
-and a sign. Lean checks all three with no numerical evaluation whatsoever —
-every sign is derived from `3 < π < 4` alone, via mathlib's
-`Real.pi_gt_three` and `Real.pi_lt_four`.
-
-The formalization is in one respect *stronger* than the paper. The paper
-establishes `x* ∈ M` by invoking the cutoff lemma (`|ν|² < 2.68` leaves only
-the roots) and then checking the spread. The Lean proof does not use the
-cutoff lemma at all: `isMinimalDirection_of_centered` shows that if every
-coordinate of `x` lies within `π` of a common centre, then *every* one of the
-infinitely many constraints holds, because `∑ νⱼ = 0` permits recentring and
-`|m| ≤ m²` for integers. For `x*` the centre is `c = 2 − π`. So `xstar_minimal`
-does not depend on the cutoff lemma being correctly stated, and the padding
-argument becomes immediate.
-
-## Non-vacuity
-
-A formalization is worthless if the predicate it verifies is trivially true.
-Two theorems rule that out:
-
-- `not_isMinimalDirection_four` — `(4,−4,0,0) ∉ M`, so `IsMinimalDirection`
-  is a real constraint, not a tautology.
-- `S_pos_somewhere` — `S(1,−1,0,0) = 2 sin 1 > 0`, so `S` is not everywhere
-  negative and `S_xstar_neg` says something about `x*`.
-
-## Build
+The Lean toolchain and mathlib are pinned at v4.32.2. With
+[elan](https://github.com/leanprover/elan) installed, run in this directory.
 
 ```
-lake exe cache get     # download mathlib binaries (~2 GB)
-lake build
-```
-
-Requires [elan](https://github.com/leanprover/elan). The toolchain
-(`leanprover/lean4:v4.32.2`) and the mathlib revision (tag `v4.32.2`) are
-pinned in `lean-toolchain` and `lake-manifest.json`, so the build is
-reproducible.
-
-## Audit
-
-The proofs contain no `sorry`, no `native_decide`, and no appeal to
-floating-point arithmetic. To confirm this yourself:
-
-```
+lake exe cache get
+lake build HeatKernel
 lake env lean Audit.lean
+lake env lean Bounds.lean
 ```
 
-Every theorem must report exactly
-
-```
-depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-— the three standard axioms of Lean's type theory. Any occurrence of
-`sorryAx` would mean a proof is incomplete; any occurrence of
-`Lean.trustCompiler` would mean a result was obtained by compiled
-evaluation rather than by proof. Neither appears.
-
-Verified output at the time of writing: 13 theorems, all three-axiom clean.
+The first command fetches mathlib binaries on a fresh checkout.
+The audit and Bounds.lean print the dependencies of 13 and 8 declarations,
+respectively. Each should report
+only `[propext, Classical.choice, Quot.sound]`. In particular the list
+must contain neither `sorryAx` nor `Lean.trustCompiler`.

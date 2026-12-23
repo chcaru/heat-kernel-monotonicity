@@ -1,885 +1,971 @@
-% =====================================================================
-%  Geodesic monotonicity of heat kernels on SU(n)
-%  Chris Caruso
-%
-%  Compile: pdflatex su-n-heat-kernel.tex   (amsart; no exotic packages)
-%           run twice to resolve cross-references
-% =====================================================================
+% Compile twice with pdflatex. All estimates are given in the text.
 \documentclass[11pt,reqno]{amsart}
-
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1.15in]{geometry}
+\usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
 \usepackage[hidelinks]{hyperref}
-
-\theoremstyle{plain}
+\hypersetup{pdftitle={Geodesic monotonicity of heat kernels on compact classical groups},
+  pdfauthor={Chris Caruso}}
+\definecolor{ink}{RGB}{22,65,88}
+\definecolor{accent}{RGB}{165,65,23}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{conjecture}[theorem]{Conjecture}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{question}[theorem]{Question}
-
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\Z}{\mathbb{Z}}
+\theoremstyle{remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
 \newcommand{\SU}{\mathrm{SU}}
-\newcommand{\su}{\mathfrak{su}}
-\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\vol}{\operatorname{vol}}
-\DeclareMathOperator{\Wgroup}{W}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
 
 \begin{document}
-
-\title[Geodesic monotonicity of heat kernels on $\SU(n)$]
-      {Geodesic monotonicity of heat kernels on $\SU(n)$}
-
+\title[Geodesic monotonicity on compact classical groups]
+{Geodesic monotonicity of heat kernels\\ on compact classical groups}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
-
-\subjclass[2020]{Primary 58J35; Secondary 22E30, 35K08, 43A90}
-\keywords{heat kernel, geodesic monotonicity, compact Lie group,
-  special unitary group, alcove, trigonometric inequality}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 43A90}
+\keywords{Heat kernel, minimizing geodesic, compact Lie group, Weyl integration
+formula, maximum principle, cut locus}
 
 \begin{abstract}
-We ask which special unitary groups, with the bi-invariant metric, have
-geodesically decreasing heat kernels in the sense of Burchard and
-Mart\'inez. We show that minimality of a geodesic through the identity is
-a \emph{linear} condition on its initial direction, so that the set of
-minimal directions is a convex polytope and, in the large-time limit, the
-property reduces to the non-negativity of
-$S(x)=\sum_j x_j\sin x_j$ on that polytope. We prove that $S\ge 0$ on the
-$A_2$ alcove, so that $\SU(3)$ has the property for all large times, and
-that $S$ takes negative values for every $n\ge 4$, exhibiting a
-closed-form family of counterexamples along an alcove edge. A single
-four-dimensional witness, whose negativity follows from $3<\pi<4$ alone,
-refutes every $n\ge4$ at once. The dichotomy is forced by the integer
-identity $2(n-2)=n-1$, which holds only at $n=3$. Numerically the failure
-for $\SU(4)$ sets in at a critical time $s^{*}\approx0.736$, and $\SU(3)$
-appears to have the property at every time, which we conjecture.
-
-To our knowledge $\SU(3)$ is the first example that is neither flat,
-rotationally symmetric, nor a product. It is not accounted for by the
-existing obstructions. The necessary conditions of Burchard--Mart\'inez
-hold identically on any compact homogeneous space, by the addition formula
-for eigenfunctions of the Laplacian, so the mechanism behind the failure
-at $n\ge4$ lies elsewhere; in particular their stated multiplicity
-heuristic predicts monotonicity for every $\SU(n)$. Nor does the failure
-follow from their genericity theorem: the bi-invariant metric is unique up
-to scale, hence maximally non-generic, and within this one rigid family the
-large-time obstruction vanishes identically for $n\le3$ while it does not
-for $n\ge4$.
+At every positive time the heat kernel of $\SO(6)$ decreases strictly
+along every nonconstant minimizing geodesic from its pole. On its
+Riemannian double cover $\SU(4)$, at each such time some minimizing
+geodesic contains an interval of increase. More generally, for the
+standard bi-invariant metrics we prove strict decrease at all positive
+times on $\SO(N)$, $\Sp(r)$, $\SU(2)$ and $\SU(3)$. On each $\SU(n)$
+with $n\ge5$ we prove failure outside a possibly empty finite set of
+times. A weighted energy estimate controls the angular derivatives in
+the positive cases, where we also determine the critical points.
+In the negative cases the radial derivative factors on an edge of
+the cut locus. Estimates for the wrapped Gaussian and character
+expansions exclude exceptional times on $\SU(4)$.
 \end{abstract}
-
 \maketitle
 
-% =====================================================================
 \section{Introduction}
-% =====================================================================
 
-Let $(M,g)$ be a closed Riemannian manifold with heat kernel $K_t(p,q)$.
-Following Burchard and Mart\'inez \cite{BM}, we say that $M$ is
-\emph{geodesically monotone} (or that its heat kernel is
-\emph{geodesically decreasing}) if for every $p\in M$, every $t>0$ and
-every unit-speed minimizing geodesic $\gamma$ with $\gamma(0)=p$, the
-function
-\[
-   s\;\longmapsto\;K_t\bigl(p,\gamma(s)\bigr)
-\]
-is non-increasing on the interval where $\gamma$ minimizes.
+Let $K_t(p,q)$ be the heat kernel of a closed Riemannian manifold, with
+$\partial_t K_t=\Delta K_t$. At a fixed time $t>0$ it is
+\emph{geodesically decreasing} if, for every pole $p$ and every minimizing
+geodesic $\gamma$ starting at $p$, the function
+$s\mapsto K_t(p,\gamma(s))$ is nonincreasing up to the end of the
+minimizing segment. We use \emph{strictly} to mean strict decrease on
+every nonconstant such segment. A derivative can vanish at the cut point.
 
-\begin{remark}
-This is unrelated to the \emph{monotonicity formulas} of Li--Yau,
-Hamilton and Perelman, which concern the behaviour of integral or
-differential quantities along a geometric flow. The property studied here
-is spatial: the heat kernel decreases as one moves away from its pole
-along a minimizing geodesic. The two senses share a name and nothing
-else.
-\end{remark}
+Alonso-Or\'an, Chamizo, Mart\'inez and Mas \cite{AOCMM} studied radial
+decrease and asked about decrease along individual geodesics. Burchard
+and Mart\'inez \cite{BM} proved strict decrease on the flat honeycomb
+torus, classified the flat two-tori with this property and asked for
+higher-dimensional examples. Their subsequent work \cite{BM2} proves a
+rigidity theorem on the two-sphere. We consider compact groups, where
+conjugation reduces the problem to several angular variables. The
+constant-diagonal condition on spectral projections in \cite[Theorem~2.4]{BM}
+holds on every homogeneous space by isometry invariance. It leaves open
+how the kernel varies away from the diagonal.
 
-The question of which manifolds have this property was raised by
-Alonso-Or\'an, Chamizo, Mart\'inez and Mas \cite{AOCMM}, who observed that
-``an inspection of the standard sphere and torus seems to suggest that,
-for every point, the monotonicity should hold up to its cut locus'' --
-adding, with commendable caution, that this ``might be a by-product of
-some wishful thinking''. Burchard and Mart\'inez \cite{BM} settled the
-question in the negative in general. Their inventory of positive examples
-is: $\R^n$, $S^n$ and $H^n$; manifolds rotationally symmetric about a
-point, hence in particular $\R P^n$, this case being due to \cite{AOCMM};
-products of such; rectangular flat
-$2$-tori; and the hexagonal (honeycomb) flat $2$-torus. Their Theorem 2.1
-shows that among rank-two flat tori there is nothing else. Every entry on
-that list is rotationally symmetric, a product, or a flat surface. They
-ask \cite[\S1]{BM}:
+We use $-\tr(XY)$ on $\SU(n)$ and $-\frac12\tr(XY)$ on $\SO(N)$ and
+the compact group $\Sp(r)\subset\mathrm U(2r)$ in their defining matrix
+representations. The heat kernel is a density for Haar probability
+measure. A constant rescaling of the metric only changes the time scale.
 
-\begin{quote}
-``It is an open question what other examples may exist on surfaces of
-higher genus and in higher dimensions.''
-\end{quote}
-
-This note takes up that question for the simplest family of compact
-manifolds that is none of the above: the special unitary groups
-$\SU(n)$, $n\ge2$, with their bi-invariant metric. These are homogeneous,
-so it suffices to base at the identity; they are not rotationally
-symmetric, not products, and not flat; and for $n\ge3$ they have rank
-$\ge2$, which places them outside the two-point homogeneous setting in
-which the question is trivial.
-
-\subsection*{Relation to the genericity theorem}
-Burchard and Mart\'inez also prove that \emph{for a generic metric on any
-smooth manifold the monotonicity property fails at large times}. Theorem
-\ref{thm:B} below is not a corollary of that result, for two reasons.
-
-First, genericity is a statement about a residual subset of the space of
-metrics, and it is vacuous for any prescribed metric. The bi-invariant
-metric here is as far from generic as a metric can be: on a compact simple
-Lie group the $\Ad$-invariant inner products on the Lie algebra form a
-one-dimensional family, because the adjoint representation is irreducible
-and Schur's lemma applies. The bi-invariant metric on $\SU(n)$ is
-therefore \emph{unique up to scale}, and since rescaling $g$ merely
-reparametrises $t$ and preserves the set of minimizing geodesics, the
-monotonicity property is a property of the group alone, with no choice
-left to be generic in. A residual set can miss it entirely.
-
-Second, and decisively, the conclusion of Theorem \ref{thm:B} is not the
-one genericity would predict. Within this single rigid family the property
-\emph{holds} for $n=2$ and, we prove in Theorem \ref{thm:C}, in the
-large-time regime for $n=3$, while it \emph{fails} for every $n\ge4$. A
-genericity theorem cannot produce a threshold: it would have to give
-failure for all $n$ at once. What is at issue here is exactly the
-non-generic, maximally symmetric case that such theorems set aside, and
-the answer there turns out to depend on $n$.
-
-\subsection*{Results}
-Write $V=\{x\in\R^n:\sum_j x_j=0\}$ for the Cartan subalgebra of
-$\su(n)$, realised as in \S\ref{sec:polytope}, and set
-\begin{equation}\label{eq:S}
-   S(x)\;:=\;\sum_{j=1}^{n} x_j\sin x_j ,\qquad x\in V .
-\end{equation}
-Let $\mathcal M\subset V$ denote the set of $x$ for which
-$t\mapsto\exp(tx)$, $t\in[0,1]$, is a minimizing geodesic from the
-identity.
-
-\begin{theorem}[Large-time reduction]\label{thm:A}
-$\mathcal{M}$ is a convex polytope containing the origin. Moreover, with
-$C_{\min}>0$ the smallest non-zero eigenvalue of the Laplacian on
-$\SU(n)$ and
-$R_s(x):=\frac{d}{dt}\big|_{t=1}K_s(\exp tx)$ the radial derivative of the
-heat kernel,
-\[
-   \lim_{s\to\infty} e^{sC_{\min}}\,R_s(x)\;=\;-c_n\,S(x),
-   \qquad c_n=2n \ (n\ge3),\quad c_2=2,
-\]
-uniformly on $\mathcal M$. Consequently $\SU(n)$ is geodesically monotone for all
-sufficiently large times if and only if $S\ge0$ on $\mathcal M$.
+\begin{theorem}\label{thm:main}
+For these metrics the following statements hold.
+\begin{enumerate}
+\item On $\SO(N)$ for $N\ge2$, $\Sp(r)$ for $r\ge1$, $\SU(2)$ and
+$\SU(3)$ the heat kernel is strictly geodesically decreasing for every
+$t>0$.
+\item On $\SU(4)$, for each $t>0$ there is a minimizing geodesic along
+which the heat kernel increases on an open subinterval before the cut point.
+\item For each $n\ge5$ the same failure occurs for all $t>0$ outside a
+finite set $E_n$. In particular it occurs for all sufficiently small and
+all sufficiently large positive times.
+\end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Failure for $n\ge4$]\label{thm:B}
-For every $n\ge4$ the function $S$ takes negative values on $\mathcal M$.
-Explicitly, for $n=4$ the vector
-\[
-   x^{*} \;=\; \bigl(\,2,\;2,\;2\pi-6,\;2-2\pi\,\bigr)
-\]
-lies in $\mathcal M$ and satisfies
-\[
-   S(x^{*}) \;=\; 2\,(6-2\pi)\,\cos 2\,\sin 4 \;<\;0 ,
-\]
-each factor being negative as a consequence of $3<\pi<4$ alone. Padding
-$x^{*}$ with zeros gives such a vector in every $\SU(n)$, $n\ge4$.
-Hence $\SU(n)$ is not geodesically monotone for $n\ge4$: for every
-sufficiently large $t$ the heat kernel \emph{increases} along a minimizing
-geodesic.
-\end{theorem}
+Thus among the special unitary groups with $n\ge2$, precisely $\SU(2)$
+and $\SU(3)$ have the property at every positive time. The argument
+for this classification uses only Sections~\ref{sec:positive}
+and~\ref{sec:negative} after the preliminaries. The stronger assertion
+that \emph{no single time} works for $\SU(4)$ uses the explicit bounds
+in Appendix~\ref{app:four}. We do not know whether any exceptional time
+exists for $n\ge5$. On the positive side, the critical set at each time
+is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
+For $\SU(3)$ it consists of the center and a single conjugacy class of
+saddles, as shown in Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}.
 
-\begin{theorem}[$\SU(3)$ at large times]\label{thm:C}
-$S\ge0$ on $\mathcal M$ for $n=3$, with equality exactly on the
-$\Wgroup\times\{\pm1\}$-orbits of $0$, of $(\pi,0,-\pi)$ and of
-$\tfrac{2\pi}{3}(2,-1,-1)$ --- thirteen points in all. Consequently
-$\SU(3)$ is geodesically monotone for all sufficiently large times.
-\end{theorem}
-
-The dichotomy between Theorems \ref{thm:B} and \ref{thm:C} is not an
-artefact of small rank. In \S\ref{sec:coincidence} we show that along the
-relevant family of alcove edges $S$ factors, and that the two outer
-factors share a zero precisely when $2(n-2)=n-1$, that is, only when
-$n=3$.
-
-For $\SU(3)$ we can say more only numerically.
-
-\begin{conjecture}\label{conj:D}
-$\SU(3)$ is geodesically monotone at every time $t>0$.
-\end{conjecture}
-
-\noindent
-Numerical evidence is described in \S\ref{sec:numerics}: over a pool of
-$1.2\times10^{5}$ sampled points of $\mathcal M$, enlarged at each scale
-by gradient ascent and by boundary and Weyl-wall projections, and
-adjudicated at $102$--$258$ significant digits, the maximum of
-$R_s/|x|^2$ over $\mathcal M$ is negative at every
-$s$ tested in $[0.1,60]$, with largest value $-1.6\times10^{-26}$. For
-$\SU(4)$, by contrast, the failure has a threshold: it is monotone for
-small times and fails for large ones, with critical scale
-$s^{*}\in[0.725,0.747]$.
-
-\subsection*{Relation to the hexagonal torus}
-A referee will immediately ask whether Theorem \ref{thm:C} is a restatement
-of Burchard--Mart\'inez's honeycomb example, and it is worth answering at
-once. Their Proposition 3.1 concerns the flat $2$-torus $\R^2/\Lambda$ for
-$\Lambda$ the regular triangular lattice, which is exactly the $A_2$ root
-lattice; that torus is therefore isometric to the maximal torus of
-$\SU(3)$, and the hexagonal alcove geometry which drives our
-\S\ref{sec:su3} is the same geometry that drives theirs. The statement
-that the hexagonal flat torus is geodesically monotone is
-\emph{theirs}, and we claim no part of it.
-
-Theorem \ref{thm:C} does not follow from it. The maximal torus
-$T\subset\SU(3)$ is totally geodesic, but the heat kernel of $\SU(3)$
-restricted to $T$ is not the heat kernel of $T$: the two differ by the Weyl
-denominator, and the spectral expansions are over different index sets.
-$\SU(3)$ is an $8$-dimensional non-flat manifold and Theorem \ref{thm:C}
-concerns all of its minimizing geodesics, not only those tangent to $T$.
-What is fair to say is that \cite{BM} makes $\SU(3)$ the obvious next
-object to examine, and that is how we came to it.
-
-\subsection*{Two further points of contact}
-Regev and Stephens-Davidowitz \cite{RSD} prove ``monotonicity properties
-of the heat kernel on flat tori'', but their monotonicity is in the
-Gaussian width parameter and under passage to sublattices, never spatial
-monotonicity along geodesics; the results are disjoint from ours.
-Baernstein's minimum problem for heat kernels of flat tori \cite{Baer} is
-likewise a question about which \emph{lattice} extremizes a heat-kernel
-quantity, not about the spatial profile on a fixed manifold. The
-classical literature on positive trigonometric sums (Fej\'er--Jackson,
-Vietoris, Askey--Steinig) concerns $\sum_k a_k\sin kx$ -- fixed
-coefficients against integer multiples of one variable -- whereas in
-\eqref{eq:S} the coefficients \emph{are} the variables and the domain is a
-polytope. We have been unable to locate the inequality of Theorem
-\ref{thm:C} in the literature, but we do not claim it is new.
-
-% =====================================================================
-\section{Minimal directions form a convex polytope}\label{sec:polytope}
-% =====================================================================
-
-Equip $\su(n)$ with the bi-invariant metric induced by
-$\langle X,Y\rangle=-\tr(XY)$, and identify
-\[
-   V=\Bigl\{x\in\R^n:\textstyle\sum_j x_j=0\Bigr\}
-   \;\longrightarrow\;\mathfrak t\subset\su(n),
-   \qquad x\longmapsto i\,\mathrm{diag}(x_1,\dots,x_n),
-\]
-so that $|x|^2=\sum_j x_j^2$ and
-$\exp(x)=\mathrm{diag}(e^{ix_1},\dots,e^{ix_n})$. The kernel of $\exp$ on
-$\mathfrak t$ is $2\pi Q$, where
-\[
-   Q=\Bigl\{ \nu\in\Z^n:\textstyle\sum_j \nu_j=0\Bigr\}
-\]
-is the coroot lattice. The Weyl group $\Wgroup=S_n$ acts by permuting
-coordinates. Every element of $\su(n)$ is $\Ad$-conjugate into
-$\mathfrak t$ and conjugation is an isometry, so no generality is lost by
-restricting attention to $V$.
-
-\begin{lemma}\label{lem:linear}
-For $x\in V$,
-\[
-   d\bigl(e,\exp x\bigr)^2=\min_{w\in \Wgroup,\ \nu\in Q}|wx-2\pi\nu|^2 ,
-\]
-and consequently $x\in\mathcal M$ if and only if
-\begin{equation}\label{eq:minimality}
-   \langle wx,\nu\rangle \;\le\; \pi|\nu|^2
-   \qquad\text{for all } w\in \Wgroup,\ \nu\in Q .
-\end{equation}
-In particular $\mathcal M$ is an intersection of closed half-spaces, each
-containing the origin in its interior; it is a convex polytope with
-$0$ in its interior, and in particular star-shaped about $0$.
-\end{lemma}
-
+\begin{corollary}\label{cor:cover}
+At every positive time geodesic decrease holds on $\SO(6)$ and fails on
+its Riemannian universal cover.
+\end{corollary}
 \begin{proof}
-$\SU(n)$ is compact and the metric bi-invariant, so every geodesic through
-$e$ is a one-parameter subgroup and
-$d(e,g)^2=\min\{|y|^2: y\in\su(n),\ \exp y=g\}$. Conjugating into
-$\mathfrak t$ and using $\exp^{-1}(\exp x)\cap\mathfrak t=\Wgroup x+2\pi Q$
-gives the displayed formula. Now $t\mapsto\exp(tx)$ minimizes on $[0,1]$
-exactly when $|x|^2\le|wx-2\pi\nu|^2$ for all $w,\nu$. Since $|wx|=|x|$,
-expanding the right-hand side cancels the quadratic terms and leaves
-$0\le-4\pi\langle wx,\nu\rangle+4\pi^2|\nu|^2$, which is
-\eqref{eq:minimality}. Each such constraint is a closed half-space in $x$,
-and each contains $0$ in its interior because $0<\pi|\nu|^2$ for
-$\nu\neq0$. The intersection is bounded: taking $\nu=e_i-e_j$ gives
-$x_i-x_j\le2\pi$ for all $i,j$, hence
-$\max_j x_j-\min_j x_j\le2\pi$, and on $V$ this defines a bounded set.
+The action of $\SU(4)$ on $\bigwedge^2\mathbb C^4$ preserves the real
+six-dimensional fixed space of the conjugate-linear Hodge star. Its
+kernel is $\{\pm I\}$, as is seen from the pairwise eigenvalue products.
+The image is all of $\SO(6)$ by dimension. On a diagonal generator
+with angles $x_j$ summing to zero, the squared norm downstairs is
+$\frac12\sum_{i<j}(x_i+x_j)^2=\sum_j x_j^2$. Thus the cover is a local
+isometry with the given normalizations. Apply Theorem~\ref{thm:main}.
 \end{proof}
 
-The description of the minimizing geodesics of $\SU(n)$ in the
-bi-invariant metric is not new; see Pertici and Dolcetti \cite{DP} for a
-recent study of the Riemannian geometry of $\SU(n)$ in this metric. What
-we use is
-not the description but its \emph{shape} -- that \eqref{eq:minimality} is
-linear, so that the question of monotonicity at large times becomes the
-sign of a fixed trigonometric polynomial on a convex body.
+Our approach to the positive cases starts from the angular derivatives,
+as in the honeycomb argument of \cite[Proposition~3.1]{BM}.
+The maximal torus of $\SU(3)$ has that same flat geometry up to scale,
+but the group heat equation on class functions has a singular drift.
+The logarithm of its Weyl density is concave and, in suitable orthogonal
+coordinates, its mixed second derivatives are nonnegative. A weighted
+energy estimate then preserves the signs of all first derivatives.
+For the negative cases we use a different feature of the geometry.
+A minimizing logarithm can have several coordinates that agree modulo
+$2\pi$ but do not agree in $\R$. Averaging over those coordinates gives
+a one-variable obstruction at the cut locus. It detects a rise even
+when a search over regular points misses it.
 
-Although $Q$ is infinite, only finitely many of the constraints
-\eqref{eq:minimality} can ever be active, and for the specific vectors we
-need the count is very small.
+\section{Minimizing logarithms and the radial heat equation}
+\label{sec:geometry}
 
-\begin{lemma}\label{lem:cutoff}
-Let $x\in V$. If $|\nu|\ge|x|/\pi$ then \eqref{eq:minimality} holds for
-$\nu$ and every $w$. Hence $x\in\mathcal M$ if and only if
-\eqref{eq:minimality} holds for the finitely many $\nu\in Q$ with
-$|\nu|<|x|/\pi$.
+Write $K_t(g)=K_t(e,g)$. By bi-invariance this is a class function,
+invariant also under inversion, and it suffices to work from $e$.
+Geodesics through $e$ are one-parameter subgroups. Every generator can
+be conjugated into a fixed maximal torus algebra, and the minimizing
+ones on $[0,1]$ are the shortest logarithms of their endpoints.
+
+For $\SU(n)$ write
+\[
+ V_n=\{x\in\R^n:\textstyle\sum_j x_j=0\},\qquad
+ g(x)=\diag(e^{ix_1},\ldots,e^{ix_n}),\qquad
+ Q_n=V_n\cap\Z^n .
+\]
+Let $\M_n$ be the set of $x\in V_n$ for which $s\mapsto g(sx)$
+minimizes on $[0,1]$. For the distance geometry see also \cite{DP}.
+
+\begin{lemma}\label{lem:spread}
+One has $\M_n=\{x\in V_n:\max_j x_j-\min_j x_j\le2\pi\}$.
 \end{lemma}
-
 \begin{proof}
-By Cauchy--Schwarz, $\langle wx,\nu\rangle\le|wx|\,|\nu|=|x|\,|\nu|$. If
-$|\nu|\ge|x|/\pi$ then $|x|\,|\nu|\le\pi|\nu|^2$.
+A trace-zero skew-Hermitian logarithm of $g(x)$ commutes with $g(x)$
+and may be diagonalized within each eigenspace. Its angles, matched to the
+diagonal entries, are $x-2\pi\nu$ with $\nu\in Q_n$. Conversely each
+such vector gives a logarithm. Hence minimality is equivalent to
+\[
+ \langle x,\nu\rangle\le\pi|\nu|^2\qquad(\nu\in Q_n).
+\]
+Taking $\nu=e_i-e_j$ gives the spread bound. For its converse let $c$
+be the midpoint of the extreme coordinates. Then
+\[
+ \langle x,\nu\rangle=\sum_j(x_j-c)\nu_j
+ \le\pi\sum_j|\nu_j|\le\pi\sum_j\nu_j^2 .
+\]
+The last inequality uses integrality. All nontrivial inequalities are
+strict if the spread is strictly less than $2\pi$.
 \end{proof}
 
-The shortest non-zero vectors of $Q$ are the roots $e_i-e_j$, with
-$|\nu|^2=2$; the next shell has $|\nu|^2=4$ for $n\ge4$ (vectors
-$e_i+e_j-e_k-e_l$) and $|\nu|^2=6$ for $n=3$ (vectors $2e_i-e_j-e_k$).
+In all the groups let $u(t,x)$ denote the torus restriction of the
+kernel, using angles appropriate to the group, and set
+\begin{equation}\label{eq:radial}
+ R_t(x)=\left.\frac{d}{ds}u(t,sx)\right|_{s=1}=x\cdot\nabla_x u(t,x).
+\end{equation}
+Geodesic decrease at $t$ is equivalent to $R_t\le0$ on the minimizing
+set. Indeed, at $s>0$ the derivative along the ray is $R_t(sx)/s$.
+A positive value at a minimizing boundary point persists just inside
+by continuity.
 
-% =====================================================================
-\section{The large-time limit}\label{sec:largetime}
-% =====================================================================
+\subsection*{The heat equation on the torus}
+In orthogonal linear coordinates $y_i$ on a torus algebra let the metric
+be $\sum_i d_i^{-1}dy_i^2$, with $d_i>0$. Let $J$ denote the Weyl
+integration density, up to a positive constant. On regular points the
+restriction of a smooth central heat solution satisfies
+\begin{equation}\label{eq:radial-heat}
+ \partial_t u=Lu,\qquad
+ L=\frac1J\sum_i d_i\partial_i(J\partial_i).
+\end{equation}
+Indeed the gradients of class functions at regular torus elements are
+tangent to the torus, since the conjugacy orbit is normal to it.
+Applying Weyl integration to the Dirichlet form of two class functions
+and integrating by parts gives \eqref{eq:radial-heat}. Tests supported
+in a regular chamber may be extended by Weyl symmetry.
 
-Let $\widehat{G}$ denote the set of isomorphism classes of irreducible
-unitary representations of $G=\SU(n)$, $d_\lambda$ the dimension and
-$\chi_\lambda$ the character of $\lambda$, and $C_\lambda\ge0$ the value
-of the Casimir, so that $-\Delta$ acts on the $\lambda$-isotypic component
-of $L^2(G)$ by $C_\lambda$. With $\vol(G)$ normalised to $1$, the heat
-kernel based at $e$ is the class function
+We also use the character expansion
 \begin{equation}\label{eq:PW}
-   K_s(g)\;=\;\sum_{\lambda\in\widehat G} d_\lambda\,\chi_\lambda(g)\,
-             e^{-sC_\lambda},
+ K_t(g)=\sum_\lambda D_\lambda e^{-t C_\lambda}\chi_\lambda(g),
+ \qquad C_\lambda=|\lambda+\rho|^2-|\rho|^2 ,
 \end{equation}
-convergent in $C^\infty$ for every $s>0$.
+where $\lambda$ runs over the irreducible highest weights of the group,
+$D_\lambda$ is the dimension and $\rho$ is the half-sum of the positive
+roots. This is the Peter--Weyl expansion with the metric dual norm
+in the Casimir formula (compare \cite[Proposition~2]{Maher}, with time
+$2t$). To check the scale, let $\delta$ be the Weyl denominator and
+$\Delta_T$ the flat Laplacian on the torus algebra. Locally on the
+regular set $J$ is proportional to $\delta^2$ and
+$\Delta_T\delta=-|\rho|^2\delta$. Thus
+$\delta Lf=(\Delta_T+|\rho|^2)(\delta f)$.
+By the Weyl character formula, $\delta\chi_\lambda$ is an alternant of
+frequencies of norm $|\lambda+\rho|$, giving the stated eigenvalue.
+For a circle this is the ordinary Fourier series.
 
-\begin{lemma}\label{lem:casimir}
-For $G=\SU(n)$ the minimum of $C_\lambda$ over non-trivial $\lambda$ is
-attained exactly at the defining representation $\omega_1$ and its dual
-$\omega_{n-1}$ (which coincide when $n=2$).
+In particular the torus restriction is real analytic
+in the angles and in $t>0$. Indeed the weights have norm at most
+$|\lambda|$, the dimensions grow at most polynomially, and the
+Gaussian decay dominates every fixed exponential in $|\lambda|$
+locally for $\Re t>0$. This also justifies subsequent differentiation.
+Finally $K_t(e)>K_t(g)$ for $g\ne e$ by taking real parts in
+\eqref{eq:PW}. Each $\Re\chi_\lambda(g)\le D_\lambda$, and the
+representations separate points.
+
+\section{Preserving the signs of angular derivatives}
+\label{sec:positive}
+
+The following estimate allows the drift in \eqref{eq:radial-heat} to
+be singular at a chamber wall.
+
+\begin{lemma}\label{lem:energy}
+Let $\Omega$ be the interior of a bounded polytope in the positive
+orthant. Suppose $J>0$ in $\Omega$, $J$ is smooth on its closure,
+and $J\partial_i\partial_j\log J$ are bounded. Assume
+\begin{equation}\label{eq:H}
+ H=\nabla^2\log J\ \text{is negative semidefinite},\qquad
+ H_{ij}\ge0\quad(i\ne j)
+\end{equation}
+in $\Omega$. Let $u$ solve \eqref{eq:radial-heat} smoothly up to the
+walls and initial time. On each face assume either $J=0$ or that the
+face lies in a plane $y_k=c$ across which $u$ is even by reflection.
+If all $\partial_i u$ are initially nonpositive, they remain so.
 \end{lemma}
 
 \begin{proof}
-With $C_\lambda=\langle\lambda,\lambda+2\rho\rangle$ one computes
-$C_{\omega_k}=k(n-k)(n+1)/n$ for the fundamental weights, and
-$k\mapsto k(n-k)$ is minimised over $1\le k\le n-1$ exactly at $k=1$ and
-$k=n-1$. For a general dominant weight $\lambda=\sum_k a_k\omega_k$ write
-$C_\lambda=|\lambda+\rho|^2-|\rho|^2$ with
-$\lambda+\rho=\sum_k(a_k+1)\omega_k$. In type $A_{n-1}$ every inner
-product of fundamental weights,
-$\langle\omega_j,\omega_k\rangle=\min(j,k)\bigl(n-\max(j,k)\bigr)/n$, is
-strictly positive, so $|\lambda+\rho|^2$ is strictly increasing in each
-$a_k$. The minimum of $C_\lambda$ over non-zero dominant $\lambda$ is
-therefore attained when exactly one $a_k$ equals $1$ and the rest vanish,
-that is, at a fundamental weight.
-\end{proof}
-
-Thus $C_{\min}=C_{\omega_1}=(n^2-1)/n$, with Laplace multiplicity
-$2n^2$ for $n\ge3$ and $4$ for $n=2$.
-
-\begin{proof}[Proof of Theorem \ref{thm:A}]
-The first assertion is Lemma \ref{lem:linear}. For the limit, differentiate
-\eqref{eq:PW} along the ray $t\mapsto tx$ and evaluate at $t=1$; the term
-$\lambda=0$ is constant and contributes nothing, so
+Write $w_i=\partial_i u$ and $v_i=\max(w_i,0)$. Differentiating in
+the interior gives
 \[
-   e^{sC_{\min}}R_s(x)
-   =\sum_{\lambda\neq0} d_\lambda\,e^{-s(C_\lambda-C_{\min})}\,
-     \frac{d}{dt}\Big|_{t=1}\chi_\lambda(\exp tx).
+ (\partial_t-L)w_i=\sum_j H_{ij}d_j w_j .
 \]
-By Lemma \ref{lem:casimir} the exponential equals $1$ exactly for
-$\lambda\in\{\omega_1,\omega_{n-1}\}$ and tends to $0$ for every other
-$\lambda$. The tail may be passed to the limit termwise: writing
-$\chi_\lambda(\exp tx)=\sum_\mu m_\mu e^{it\langle\mu,x\rangle}$ over the
-weights of $\lambda$ with multiplicities $m_\mu$ summing to $d_\lambda$,
-\[
-   \Bigl|\tfrac{d}{dt}\chi_\lambda(\exp tx)\Bigr|
-   \;\le\;\sum_\mu m_\mu\,|\langle\mu,x\rangle|
-   \;\le\;d_\lambda\,|x|\,|\lambda+\rho| ,
-\]
-so the tail is bounded by
-$|x|\sum_\lambda d_\lambda^2|\lambda+\rho|\,e^{-s(C_\lambda-C_{\min})}$,
-in which $d_\lambda$ and $|\lambda+\rho|$ grow polynomially in
-$|\lambda|$ while $C_\lambda=|\lambda+\rho|^2-|\rho|^2$ grows
-quadratically; the series therefore converges for every $s>0$ and tends to
-$0$ as $s\to\infty$, uniformly for $x$ in the compact set $\mathcal M$.
-Now for $n\ge3$,
-\[
-   \chi_{\omega_1}(\exp tx)=\sum_j e^{itx_j},
-   \qquad
-   \chi_{\omega_{n-1}}(\exp tx)=\overline{\chi_{\omega_1}(\exp tx)},
-\]
-so that
-$\chi_{\omega_1}+\chi_{\omega_{n-1}}=2\sum_j\cos(tx_j)$ and
-\[
-   \frac{d}{dt}\Big|_{t=1}\bigl(\chi_{\omega_1}+\chi_{\omega_{n-1}}\bigr)
-   (\exp tx) = -2\sum_j x_j\sin x_j=-2S(x).
-\]
-Both representations have dimension $n$, whence the limit is $-2n\,S(x)$.
-For $n=2$ the defining representation is self-dual and is counted once,
-giving $-2S(x)$.
-
-For the final assertion: $\SU(n)$ is homogeneous, so it is geodesically
-monotone at time $s$ if and only if $R_s\le0$ on $\mathcal M$, the
-derivative along a minimizing geodesic at its endpoint being $R_s$ up to a
-positive factor. Since $\mathcal M$ is compact and the convergence is
-uniform, $S\ge0$ on $\mathcal M$ gives $R_s\le0$ on $\mathcal M$ for all
-large $s$, and $S(x)<0$ for some $x\in\mathcal M$ gives $R_s(x)>0$ for all
-large $s$.
-\end{proof}
-
-\begin{remark}
-Theorem \ref{thm:A} removes the analysis from the problem entirely. What
-remains is the sign of one explicit trigonometric polynomial on one
-explicit convex polytope.
-\end{remark}
-
-% =====================================================================
-\section{\texorpdfstring{Failure for $n\ge4$}{Failure for n >= 4}}\label{sec:counterexample}
-% =====================================================================
-
-\begin{proof}[Proof of Theorem \ref{thm:B}]
-Take $x^{*}=(2,\,2,\,2\pi-6,\,2-2\pi)\in\R^4$.
-
-\emph{Step 1: $x^{*}\in V$.} The coordinates sum to
-$2+2+(2\pi-6)+(2-2\pi)=0$.
-
-\emph{Step 2: $x^{*}\in\mathcal M$.} We have
-\[
-   |x^{*}|^2=4+4+(2\pi-6)^2+(2-2\pi)^2=26.4258\ldots,
-   \qquad \frac{|x^{*}|^2}{\pi^2}=2.6775\ldots<4 .
-\]
-By Lemma \ref{lem:cutoff} only $\nu\in Q$ with $|\nu|^2<2.68$ need be
-tested, and the only such vectors are the roots $e_i-e_j$, with
-$|\nu|^2=2$. For those, \eqref{eq:minimality} reads
-$\max_j x^{*}_j-\min_j x^{*}_j\le2\pi$. Since $3<\pi<4$ we have
-$0<2\pi-6<2$, so the largest coordinate is $2$ and the smallest is
-$2-2\pi$, and
-\[
-   \max_j x^{*}_j-\min_j x^{*}_j = 2-(2-2\pi)=2\pi .
-\]
-The constraint holds with equality: $x^{*}$ lies on the boundary of
-$\mathcal M$, so the geodesic is minimizing, though tied with a
-competitor.
-
-\emph{Step 3: $S(x^{*})<0$.} Using
-$\sin(2\pi-6)=-\sin6$ and $\sin(2-2\pi)=\sin2$,
+Multiply by $Jd_i v_i$, integrate, and sum to obtain
 \begin{align*}
-   S(x^{*}) &= 2\cdot 2\sin2+(2\pi-6)(-\sin 6)+(2-2\pi)\sin2\\
-            &= (6-2\pi)\sin 2+(6-2\pi)\sin 6\\
-            &= (6-2\pi)\bigl(\sin2+\sin6\bigr)
-             \;=\;2\,(6-2\pi)\,\cos 2\,\sin 4 ,
+ \frac12\frac d{dt}\int_\Omega J\sum_i d_i v_i^2
+ &=-\int_\Omega J\sum_{i,j}d_i d_j|\partial_j v_i|^2
+    +\int_\Omega J\sum_{i,j} d_i v_i H_{ij}d_j w_j\\
+ &\le \int_\Omega J\sum_{i,j} d_i v_i H_{ij}d_j v_j\le0 .
 \end{align*}
-by the identity $\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}{2}
-\cos\frac{\alpha-\beta}{2}$. Each factor is negative:
-\[
-  \begin{array}{lll}
-    6-2\pi<0 & \text{because} & \pi>3;\\
-    \cos 2<0 & \text{because} & \tfrac\pi2<2<\pi,\ \text{i.e.}\ \pi<4;\\
-    \sin 4<0 & \text{because} & \pi<4<2\pi .
-  \end{array}
-\]
-Hence $S(x^{*})=2\,(6-2\pi)\cos2\,\sin4<0$. (Its value is
-$-0.1783733074\ldots$, but no numerical evaluation is required.)
-
-\emph{Step 4: all $n\ge4$.} Let $\tilde x=(x^{*},0,\dots,0)\in\R^n$. Then
-$\sum_j\tilde x_j=0$, $|\tilde x|=|x^{*}|$, so Lemma \ref{lem:cutoff}
-again leaves only the roots, and $\max_j\tilde x_j-\min_j\tilde x_j=2\pi$
-still, because $0$ lies between $2-2\pi$ and $2$. Thus
-$\tilde x\in\mathcal M$. Finally $0\cdot\sin0=0$, so
-$S(\tilde x)=S(x^{*})<0$.
-
-The conclusion now follows from Theorem \ref{thm:A}.
+On a face where $J$ vanishes the flux vanishes. On a reflection face
+$y_k=c$ the normal component $w_k$ vanishes and each tangential component has
+zero normal derivative. Thus there is no boundary term. The positive
+part is a valid Lipschitz test function by the chain rule, and the
+boundedness assumption makes the differentiated equation integrable
+after multiplication by $J$. In the first inequality the diagonal
+terms are unchanged since $v_iw_i=v_i^2$ and the off-diagonal terms
+can only increase. The initial energy is zero.
 \end{proof}
 
-\begin{remark}[Machine verification]\label{rem:lean}
-Steps 1--4 above have been formalized and machine-checked in Lean~4 against
-\texttt{mathlib}: that $x^{*}\in V$, that $x^{*}\in\mathcal M$, that
-$S(x^{*})=2(6-2\pi)\cos2\,\sin4<0$, and the padding to every $n\ge4$. The
-development uses no numerical evaluation of any transcendental function;
-every sign is derived from $3<\pi<4$. It also proves that the minimality
-condition \eqref{eq:minimality} is not vacuous and that $S$ is not
-everywhere negative, so the three assertions have content.
+In each application below the closed polytope represents minimizing
+logarithms modulo isometries fixing the pole. Apply Lemma~\ref{lem:energy}
+first to the heat evolution of a nonnegative smooth bump of mass one,
+a nonincreasing function of squared distance supported inside a normal
+ball at $e$. Its initial restriction is a nonincreasing function of
+$\sum_i d_i^{-1}y_i^2$. All indicated symmetries persist by uniqueness.
+Shrinking the support to the pole gives $K_t$ in $C^1$ at every fixed
+$t>0$ by smoothness of the heat kernel. Thus $u_i\le0$ throughout the
+closed polytope. The radial derivative is nonpositive, and decrease along
+each nonconstant minimizing ray is strict. A plateau would extend along
+the ray by analyticity and contradict the strict maximum at $e$.
 
-The formalization in fact establishes $x^{*}\in\mathcal M$ without the
-cutoff of Lemma \ref{lem:cutoff}, by the observation that if every
-coordinate of $x$ lies within $\pi$ of a common centre $c$ then
-\eqref{eq:minimality} holds for \emph{every} $w\in\Wgroup$ and
-\emph{every} $\nu\in Q$: since $\sum_j\nu_j=0$ one may recentre at $c$, and
-then $\langle x,\nu\rangle\le\pi\sum_j|\nu_j|\le\pi|\nu|^2$ because
-$|m|\le m^2$ for $m\in\Z$. For $x^{*}$ the centre is $c=2-\pi$, the
-displacements being $\pi,\pi,3\pi-8,-\pi$, and $|3\pi-8|\le\pi$ is again
-$3<\pi<4$. Step 4 is then immediate, since $|0-(2-\pi)|=\pi-2\le\pi$.
+\subsection{Orthogonal and symplectic groups}\label{sec:BC}
+For $\SO(N)$ put $r=\lfloor N/2\rfloor$ and use rotation angles
+$\theta_1,\ldots,\theta_r$ in mutually orthogonal planes. For $\Sp(r)$
+use the eigenvalue pairs $e^{\pm i\theta_j}$. In each case the metric on
+the torus is $\sum_j d\theta_j^2$. The shortest logarithms have
+$|\theta_j|\le\pi$. Indeed every logarithm has angles congruent to the
+given ones up to permutations and signs, and each angle can be reduced
+modulo $2\pi$ independently. The kernel is invariant under permutations
+and all sign changes. In even orthogonal dimension a single sign change
+is realized by conjugation in $\mathrm O(N)$, which is an isometry fixing
+the identity. It suffices to work on
+$0\le\theta_r\le\cdots\le\theta_1\le\pi$.
 
-Theorem \ref{thm:A} is \emph{not} formalized --- it would require the Weyl
-character formula and heat kernels on compact Lie groups, neither of which
-is presently available in \texttt{mathlib} --- and neither are Theorem
-\ref{thm:C} or Conjecture \ref{conj:D}. This paper is therefore not a
-formally verified document; what is machine-checked is the counterexample
-of this section. The Lean sources are in the \texttt{lean/} directory of
-the repository cited in \S\ref{sec:numerics}.
-\end{remark}
-
-\begin{remark}[A strictly minimal witness]
-Because $\mathcal M$ is star-shaped about $0$, the vector $\theta x^{*}$
-lies in the interior of $\mathcal M$ for every $\theta\in(0,1)$, and
-$S(\theta x^{*})<0$ persists for every $\theta$ down to
-$\theta_0=0.98425\ldots$. For instance $\theta=0.999$ gives a strictly
-minimizing geodesic with $S\approx-0.1673$. The boundary position of
-$x^{*}$ is therefore a convenience, not a feature of the counterexample.
-\end{remark}
-
-% =====================================================================
-\section{\texorpdfstring{Why $n=3$: an integer coincidence}{Why n = 3: an integer coincidence}}\label{sec:coincidence}
-% =====================================================================
-
-The witness of Theorem \ref{thm:B} is not isolated; it belongs to a
-one-parameter family along an edge of the alcove, on which $S$ factors
-completely.
-
-\begin{proposition}\label{prop:edge}
-Fix $n\ge3$ and let
+The classical Weyl densities \cite[pp.~3--4]{GT} are
 \[
-   x(a)=\bigl(\underbrace{a,\dots,a}_{n-2},\;
-              2\pi-(n-1)a,\;a-2\pi\bigr),
-   \qquad a\in\R .
+ J=\prod_{i<j}(\cos\theta_i-\cos\theta_j)^2
+       \prod_{j=1}^r h(\theta_j),\qquad
+ h(\theta)=
+ \begin{cases}
+ 1 &\SO(2r),\\
+ \sin^2(\theta/2)&\SO(2r+1),\\
+ \sin^2\theta&\Sp(r).
+ \end{cases}
 \]
-Then $\sum_j x_j(a)=0$ and
-\begin{equation}\label{eq:edgefactor}
-   S\bigl(x(a)\bigr)
-   \;=\;2\bigl((n-1)a-2\pi\bigr)\,
-        \cos\!\Bigl(\tfrac{(n-2)a}{2}\Bigr)\,
-        \sin\!\Bigl(\tfrac{na}{2}\Bigr).
+Each pair factor is a constant times the product of the squared sines
+of the half-sum and half-difference. Thus $\log J$ is concave, being
+a sum of concave log-sines of affine functions on this chamber, and
+$JH$ is bounded since each sine occurs squared. For $i\ne j$,
+\[
+ H_{ij}=\frac{2\sin\theta_i\sin\theta_j}
+                  {(\cos\theta_i-\cos\theta_j)^2}\ge0.
+\]
+Collision faces have $J=0$. At $0$ and $\pi$ evenness follows from
+sign symmetry and periodicity. Lemma~\ref{lem:energy} proves the
+assertion, including $\SU(2)\simeq\Sp(1)$ up to scale.
+
+\subsection{The special unitary group of degree three}\label{sec:three}
+Order the coordinates $x_1\ge x_2\ge x_3$ and put
+\begin{equation}\label{eq:triangle}
+ x=(a+b,-2b,b-a),\qquad 0\le3b\le a\le\pi .
 \end{equation}
-The outer factors vanish at $a=2\pi/(n-1)$ and at $a=\pi/(n-2)$
-respectively, and these two values coincide if and only if
-$2(n-2)=n-1$, that is, if and only if $n=3$.
+Indeed the ordering gives $3|b|\le a$, the spread bound gives
+$a\le\pi$, and inversion followed by reversal changes $b$ to $-b$.
+Here $|x|^2=2a^2+6b^2$. The Weyl density and its mixed derivative are
+\begin{align}
+ J&=\sin^2 a\ \sin^2\!\left(\frac{a+3b}2\right)
+                  \sin^2\!\left(\frac{a-3b}2\right),\label{eq:J3}\\
+ H_{ab}&=\frac32\left(\csc^2\!\left(\frac{a-3b}2\right)
+                       -\csc^2\!\left(\frac{a+3b}2\right)\right)\ge0 .
+ \label{eq:cross}
+\end{align}
+The sign follows since the difference of the squared sines, in the
+opposite order, is $\sin a\sin(3b)\ge0$. Again $\log J$ is concave and
+$JH$ is bounded. Since $J=0$ on $a=3b$ and $a=\pi$, and $b=0$ is a
+reflection side, Lemma~\ref{lem:energy} gives for every $t>0$
+\[
+ u_a\le0,\qquad u_b\le0,\qquad R_t=a u_a+b u_b\le0 .
+\]
+This proves Theorem~\ref{thm:main}(1).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.08, line join=round, font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.9,0);
+  \coordinate (Q) at (3.9,2.25167);
+  \fill[ink!7] (O)--(P)--(Q)--cycle;
+  \draw[thick,ink] (O)--(P)--(Q)--cycle;
+  \draw[->,accent,thick] (O)--(3.9,1.06);
+  \draw[->,ink] (1.9,0.516)--(2.76,0.516);
+  \draw[->,ink] (1.9,0.516)--(1.9,0.97);
+  \node[below] at (1.95,0) {$b=0$};
+  \node[right] at (3.9,1.15) {$a=\pi$};
+  \node[above,rotate=30] at (2,1.155) {$a=3b$};
+  \foreach \p in {O,P,Q} {\fill[ink] (\p) circle (1.65pt);}
+  \node[left] at (O) {$O$};
+  \node[below] at (P) {$P$};
+  \node[above] at (Q) {$Q$};
+\end{tikzpicture}
+\caption{A twelfth of the minimizing hexagon for $\SU(3)$ in
+$(a,\sqrt3\,b)$ coordinates. Along the marked ray both coordinates
+increase. The pole is $O$. The vertices $P$ and $Q$ correspond to $(\pi,0,-\pi)$
+and $\frac{2\pi}3(2,-1,-1)$.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{proposition}\label{prop:zeros}
+For each $t>0$, $R_t$ on $\M_3$ vanishes at precisely thirteen points,
+the permutations and negatives of the three vertices in
+Figure~\ref{fig:triangle}. The two nonidentity central elements of
+$\SU(3)$ are exactly the global minima of $K_t$. Its full critical set
+is the center together with the conjugacy class of $\diag(-1,1,-1)$,
+a family of saddles diffeomorphic to $\mathbb{CP}^2$.
+\end{proposition}
+\begin{proof}
+Put $p=u_a$, $q=u_b$. In the interior, each of $p,q$ satisfies
+$(\partial_t-L)w\le -Cw$ locally for a sufficiently large $C>0$,
+by the differentiated equation, \eqref{eq:cross} and $p,q\le0$.
+The strong maximum principle applied to $e^{Ct}w$ gives strict
+negativity. Otherwise $w$ would vanish on an open set at an earlier
+positive time, hence everywhere by analyticity, contradicting the
+strict maximum at the pole along that coordinate line.
+
+On the open sides $b=0$, $a=\pi$, $a=3b$ take respectively the
+tangential derivatives $w=p,q,3p+q$. Each is nonpositive and satisfies
+the same local inequality in the adjacent interior with $C$ bounded
+up to the side. For $p$ at $b=0$ and $q$ at $a=\pi$ the relevant
+diagonal entry of $H$ stays bounded. At $a=3b$ the derivative
+$3\partial_a+\partial_b$ kills the singular term
+$2\log\sin((a-3b)/2)$ in $\log J$. Thus the right hand side of the
+equation for $3p+q$ is a bounded linear combination of $p,q$ and is at
+most $C(-3p-q)$.
+
+To apply the principle at the side itself, work locally on the group.
+The angle velocities for these three derivatives are respectively
+$(1,0,-1)$, $(1,-2,1)$ and $(4,-2,-2)$. At each point of its open
+side the velocity is constant on every cluster of equal eigenvalues.
+For nearby matrices $g$, let $P_j(g)$ be the smooth spectral projections
+onto the separated clusters, and $v_j$ their assigned velocities.
+Then
+\[
+ W(t,g)=\left.\frac{d}{ds}K_t\left(g\exp\left(is\sum_j v_jP_j(g)\right)\right)
+         \right|_{s=0}
+\]
+is a smooth local class function. It restricts to $w$ on the chosen
+side and its adjacent chamber. Reflection across the side fixes the
+tangent direction, so the same sign and differential inequality hold
+on the reflected chamber. Here the reflections are respectively
+inversion with reversal, exchange of the extreme angles with a
+$2\pi$ shift, and exchange of the last two angles. By
+\eqref{eq:radial-heat} and continuity, $(\partial_t-\Delta)W\le-CW$
+on a group neighborhood, including the side. A zero there contradicts
+strict negativity in the interior by the strong maximum principle.
+
+On $b=0$ and $a=3b$ the radial vector is tangent. On $a=\pi$ one has
+$p=0$ by reflection and $bq<0$ away from the vertices. At a vertex two
+independent reflection normals force both first derivatives to vanish.
+The orbits have sizes $1,6,6$. Finally one can increase $a$ to $\pi$
+and then $b$ to $\pi/3$, strictly decreasing the value on any nontrivial
+part of this path by the derivative signs just proved. The orbit of $Q$
+exponentiates to the two stated central elements.
+
+At a torus point the left-translated gradient of a class function lies
+in the torus algebra, since it is fixed by the adjoint action of the
+torus. Thus the vertices give critical points even on the singular
+orbits, and $R_t<0$ excludes all others.
+The conjugacy class of $\diag(-1,1,-1)$ consists of
+involutions with a one-dimensional $+1$ eigenspace, which identifies
+the orbit with $\mathbb{CP}^2$. Along $OP$ the value falls to $P$ and
+along $PQ$ it falls further. Hence every point of that orbit is a saddle.
+\end{proof}
+
+\begin{proposition}\label{prop:othercrit}
+On $\SO(N)$ and $\Sp(r)$, at each $t>0$ the critical set of $K_t$
+is exactly $\{g:g^2=I\}$. Its minima are the elements with every
+rotation angle equal to $\pi$. Thus the minimum is attained only at
+$-I$ in even orthogonal dimension and on $\Sp(r)$, and on the conjugacy
+class of $\diag(-I_{2r},1)$ on $\SO(2r+1)$.
+\end{proposition}
+\begin{proof}
+In the open chamber each $p_i=\partial_{\theta_i}u$ is strictly negative
+by the same interior maximum principle as above. At a boundary point
+with some angle $\theta\in(0,\pi)$ let $B$ be all indices having that
+angle. In the adjacent interior put $w=\sum_{i\in B}p_i$. Then
+\[
+ (\partial_t-L)w=\sum_j\Big(\sum_{i\in B}H_{ij}\Big)p_j\le -Cw
+\]
+locally for some $C>0$. Indeed the coefficients outside $B$ are
+nonnegative. For $j\in B$ the inner sum stays bounded, since the
+derivative $\sum_{i\in B}\partial_{\theta_i}$ annihilates the singular
+log-sines of differences within $B$, and all other factors involving
+$B$ stay away from zero.
+
+For the local lift, let $P_\pm$ be the spectral projections onto the
+clusters near $e^{\pm i\theta}$. The velocity $i(P_+-P_-)$ lies in the
+Lie algebra since the real or quaternionic structure interchanges the
+clusters and conjugates $i$ to $-i$. It rotates all the indicated planes
+at unit speed. The corresponding derivative of $K_t$ is smooth and
+equals $w$ in the ordered chamber. The sum is unchanged by reordering
+within the cluster or changing signs of the other angles. Thus its
+inequality extends by symmetry and continuity to a group neighborhood.
+The strong maximum principle gives $w<0$. In fact each $p_i$ in the
+cluster equals $w/|B|$ there by permutation symmetry. Thus $R_t<0$
+since $\theta>0$ and all other terms are nonpositive.
+
+If all angles belong to $\{0,\pi\}$, evenness and periodicity give
+zero gradient. These are precisely the elements squaring to $I$.
+Increasing an angle below $\pi$ strictly decreases the kernel, since
+the derivative is negative between collisions and there are only finitely
+many collisions with the fixed angles. This proves the assertion about
+minima.
+\end{proof}
+
+\section{An obstruction on the special unitary groups}
+\label{sec:negative}
+
+\subsection{A fixed witness at large times}
+There is a short way to see the change from $n=3$ to $n=4$. Define
+\[
+ S(x)=\sum_j x_j\sin x_j,\qquad x\in V_n .
+\]
+For $n\ge3$ the first nonconstant term of \eqref{eq:PW} is
+$2n e^{-t C_*}\sum_j\cos x_j$, where $C_*=(n^2-1)/n$.
+Indeed the fundamental weights satisfy
+\[
+ \langle\omega_i,\omega_j\rangle=
+ \frac{\min(i,j)(n-\max(i,j))}{n},\qquad
+ C_{\omega_j}=\frac{j(n-j)(n+1)}n .
+\]
+All the inner products are positive, so the Casimir increases strictly
+in each Dynkin label. Its least nonzero value is attained only by the
+defining representation and its dual. The convergence bounds for
+\eqref{eq:PW} therefore give
+\begin{equation}\label{eq:limit}
+ e^{tC_*}R_t(x)\longrightarrow -2n S(x)
+ \quad\text{uniformly on }\M_n .
+\end{equation}
+
+\begin{proposition}\label{prop:witness}
+For $n\ge4$ let $x^*$ be the following vector padded with $n-4$ zeros.
+\[
+ x^*=(2,2,2\pi-6,2-2\pi).
+\]
+Then $x^*\in\M_n$ and $R_t(x^*)>0$ for all sufficiently large $t$.
+\end{proposition}
+\begin{proof}
+The sum is zero and the spread is $2\pi$ since $0<2\pi-6<2$.
+Lemma~\ref{lem:spread} applies. Periodicity and the sum-to-product
+identity give
+\[
+ S(x^*)=(6-2\pi)(\sin 2+\sin 6)
+       =2(6-2\pi)\cos 2\sin 4<0.
+\]
+The three factors after $2$ are negative by $3<\pi<4$. Now use
+\eqref{eq:limit}. One can also fix a strictly interior witness by
+multiplying $x^*$ by a constant sufficiently close to $1$ from below.
+\end{proof}
+
+For comparison, in the coordinates \eqref{eq:triangle} the real part
+of the defining character is $2\cos a\cos b+\cos(2b)$. Hence
+\[
+ S(x)=2a\sin a\cos b+2b\sin b\,(\cos a+2\cos b)\ge0
+\]
+on $\M_3$, with equality only at the indicated vertex orbits since
+$0\le b\le\pi/3$. Uniform convergence in \eqref{eq:limit} alone does
+not control the sign near these zeros. The heat equation argument in
+Section~\ref{sec:positive} supplies that control.
+
+\subsection{The edge identity at a fixed time}
+Let $m=n-1\ge3$. We now measure angles in turns, retaining $x$ in
+radians. For $1/n\le u\le2/n$ set
+\begin{align}
+ x(u)&=2\pi(\underbrace{u,\ldots,u}_{m-1},u-1,1-mu),
+       &u_0&=1/m, \label{eq:edge}\\
+ F_t(u)&=K_t\big(\diag(e^{2\pi i u}I_m,e^{-2\pi i m u})\big).
+ \nonumber
+\end{align}
+The last coordinate in turns lies between $u-1$ and $u$, so
+$x(u)\in\M_n$ and $u_0$ is interior to the parameter interval.
+
+\begin{lemma}\label{lem:edge}
+At every $t>0$,
+\begin{equation}\label{eq:factor}
+ R_t(x(u))=(u-u_0)F_t'(u).
+\end{equation}
+Consequently geodesic decrease at time $t$ requires $F_t'(u_0)=0$.
+\end{lemma}
+\begin{proof}
+At $g(x(u))$ the first $m$ eigenvalues coincide. The differential
+on diagonal velocities is invariant under permutations of their
+first $m$ entries, so we may average the radial velocity over these
+permutations. Its average is
+\[
+ 2\pi(u-1/m,\ldots,u-1/m,1-mu)=(u-u_0)x'(u).
+\]
+This gives \eqref{eq:factor}. If $F_t'(u_0)\ne0$, the right side is
+positive on one side of $u_0$ near it.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.22, font=\small, line join=round]
+ \coordinate (O) at (0,0);
+ \coordinate (L) at (-0.84853,2.4);
+ \coordinate (M) at (0,2.4);
+ \coordinate (R) at (1.69706,2.4);
+ \coordinate (X) at (-0.55,2.4);
+ \fill[ink!6] (L)--(O)--(R)--cycle;
+ \draw[ink] (L)--(O)--(R);
+ \draw[thick,ink] (L)--(R);
+ \draw[dashed,ink] (O)--(M);
+ \draw[ink] (0,2.24)--(0.16,2.24)--(0.16,2.4);
+ \draw[->,thick,accent] (O)--(X);
+ \draw[->,very thick,accent] (M)--(X);
+ \foreach \p in {O,L,M,R} {\fill[ink] (\p) circle (1.6pt);}
+ \node[below] at (O) {$0$};
+ \node[left] at (L) {$x(1/n)$};
+ \node[right] at (R) {$x(2/n)$};
+ \node[above,xshift=4pt] at (M) {$x(u_0)$};
+ \node[above,accent,xshift=-4pt] at (X) {$x(u)$};
+\end{tikzpicture}
+\caption{The plane of the edge and the pole, drawn for $n=4$.
+Averaging the radial velocity projects it onto the edge. The projected
+velocity reverses at the perpendicular foot $x(u_0)$.}
+\label{fig:edge}
+\end{figure}
+
+The character expansion makes $t\mapsto F_t'(u_0)$ real analytic.
+The leading characters contribute $2n(m\cos(2\pi u)+\cos(2\pi mu))$
+after rescaling, so
+\begin{equation}\label{eq:long}
+ \lim_{t\to\infty} e^{tC_*}F_t'(u_0)
+     =-4\pi nm\sin(2\pi/m)<0 .
+\end{equation}
+Its zeros are therefore isolated. In particular there can be no interval
+of positive times on which the property holds. To exclude accumulation
+at zero we compute the leading edge derivative at small times.
+
+\section{Heat flow near the cut locus at small times}\label{sec:short}
+
+Write $T=\pi^2/t$, $D=nu-1$ and
+\[
+ E(u)=(m-1)u^2+(u-1)^2+(1-mu)^2,\qquad
+ B_m(D)=\frac{D^{m-1}(1-D)}{\sin^m(\pi D)} .
+\]
+Notice that $E'(u_0)=0$ and $D(u_0)=1/m$.
+
+\begin{proposition}\label{prop:short}
+On a fixed neighborhood of $u_0$ one has, with $c(t)>0$ independent
+of $u$,
+\begin{equation}\label{eq:short}
+ F_t(u)=c(t)e^{-TE(u)} T^{m-1}
+      \big(B_m(D)+O(T^{-1})\big) \qquad(T\to\infty),
+\end{equation}
+where the error inside the parentheses is $O(T^{-1})$ also after one
+$u$ derivative. In particular $F_t'(u_0)<0$ for all sufficiently small $t$.
 \end{proposition}
 
 \begin{proof}
-The sum of the coordinates is
-$(n-2)a+2\pi-(n-1)a+a-2\pi=0$. Write $m=(n-1)a-2\pi$, so the last two
-coordinates are $-m$ and $a-2\pi$. Using
-$\sin(-m)=-\sin m$ and $\sin(a-2\pi)=\sin a$,
-\[
-   S(x(a))=(n-2)a\sin a+m\sin m+(a-2\pi)\sin a
-          =m\sin a+m\sin m
-          =m(\sin a+\sin m),
-\]
-since $(n-2)a+a-2\pi=(n-1)a-2\pi=m$. Now
-$\sin a+\sin m=2\sin\frac{a+m}{2}\cos\frac{a-m}{2}$ with
-\[
-   \frac{a+m}{2}=\frac{na}{2}-\pi,
-   \qquad
-   \frac{a-m}{2}=\pi-\frac{(n-2)a}{2},
-\]
-so that $\sin\frac{a+m}{2}=-\sin\frac{na}{2}$ and
-$\cos\frac{a-m}{2}=-\cos\frac{(n-2)a}{2}$. The two sign changes cancel,
-giving \eqref{eq:edgefactor}. The stated zeros are immediate, and
-$2\pi/(n-1)=\pi/(n-2)$ rearranges to $2(n-2)=n-1$, i.e.\ $n=3$.
-\end{proof}
-
-For $n=3$, \eqref{eq:edgefactor} reads
-$S=4(a-\pi)\cos(a/2)\sin(3a/2)$, and the first two factors vanish at the
-\emph{same} point $a=\pi$; their product is therefore $\le0$ throughout,
-while $\sin(3a/2)\le0$ on the relevant range $a\in[2\pi/3,4\pi/3]$, so
-$S\ge0$. For $n=4$ the zeros are $a=2\pi/3$ and $a=\pi/2$, which are
-distinct, and on the gap $(\pi/2,2\pi/3)$ all three factors are negative,
-so $S<0$; taking $a=2$ recovers Theorem \ref{thm:B}. For every $n\ge4$ the
-same holds on the non-empty interval
-\[
-   \Bigl(\max\bigl\{\tfrac{\pi}{n-2},\ \tfrac{2\pi}{n}\bigr\},\
-         \tfrac{2\pi}{n-1}\Bigr),
-\]
-on which $(n-1)a-2\pi<0$, $\tfrac{(n-2)a}{2}\in(\tfrac\pi2,\pi)$ and
-$\tfrac{na}{2}\in(\pi,2\pi)$, so all three factors of
-\eqref{eq:edgefactor} are negative and $S<0$. The single padded witness of
-Theorem \ref{thm:B} already suffices, but this shows the failure is not
-isolated: it occupies an interval of the edge for every $n\ge4$.
-
-% =====================================================================
-\section{\texorpdfstring{$\SU(3)$ at large times}{SU(3) at large times}}\label{sec:su3}
-% =====================================================================
-
-We now prove Theorem \ref{thm:C}. Throughout $n=3$.
-
-\begin{lemma}\label{lem:hexagon}
-For $n=3$,
-$\mathcal M=\bigl\{x\in V:\max_j x_j-\min_j x_j\le2\pi\bigr\}$,
-a regular hexagon.
-\end{lemma}
-
-\begin{proof}
-The inclusion $\subseteq$ is the case $\nu=e_i-e_j$ of
-\eqref{eq:minimality}. Conversely, that hexagon has as its six vertices
-the orbit of $\frac{2\pi}{3}(2,-1,-1)$ under $\Wgroup\times\{\pm1\}$, each
-of norm-squared $\frac{8\pi^2}{3}$, so
-$|x|^2/\pi^2\le\frac83$ throughout. By Lemma \ref{lem:cutoff} only $\nu$
-with $|\nu|^2<\frac83$ need be checked; the shortest non-zero vectors of
-$Q$ are the six roots, with $|\nu|^2=2$, and for $n=3$ the next shell has
-$|\nu|^2=6$. Only the roots qualify, and their constraints define the
-hexagon.
-\end{proof}
-
-\begin{lemma}\label{lem:onebig}
-If $x\in\mathcal M$ and $n=3$, then at most one coordinate of $x$ satisfies
-$|x_j|>\pi$.
-\end{lemma}
-
-\begin{proof}
-If two coordinates were $>\pi$, the third would be $<-2\pi$ by
-$\sum_jx_j=0$, and the spread would exceed $3\pi>2\pi$. If two were
-$<-\pi$, apply the same argument to $-x$. If one were $>\pi$ and another
-$<-\pi$, their difference would exceed $2\pi$. Each case contradicts
-Lemma \ref{lem:hexagon}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem \ref{thm:C}]
-Since $S(-x)=S(x)$ and $S$ is symmetric in the coordinates, we may argue
-up to the action of $\Wgroup\times\{\pm1\}$.
-
-\emph{Case 1: $|x_j|\le\pi$ for all $j$.} Then $x_j$ and $\sin x_j$ have
-the same sign for each $j$, so every term of \eqref{eq:S} is $\ge0$ and
-$S(x)\ge0$. Equality forces every $x_j\in\{0,\pm\pi\}$, which under
-$\sum_jx_j=0$ leaves the orbits of $0$ and of $(\pi,0,-\pi)$.
-
-\emph{Case 2: exactly one coordinate has modulus $>\pi$.} By Lemma
-\ref{lem:onebig} this is the only remaining case; after a permutation and
-a sign flip, say $x=(u,v,w)$ with $u>\pi$. From Lemma \ref{lem:hexagon},
-$u-w\le2\pi$ and $u-v\le2\pi$; adding these and using $v+w=-u$ gives
-$3u\le4\pi$, so $u\in(\pi,4\pi/3]$. Write
-\[
-   p=\tfrac{u}{2}\in\bigl(\tfrac\pi2,\tfrac{2\pi}{3}\bigr],
-   \qquad v=-p+r,\quad w=-p-r ,
-\]
-which is consistent with $v+w=-u$. The constraints $u-v\le2\pi$ and
-$u-w\le2\pi$ become $|r|\le R:=2\pi-3p$, and $R\ge0$ exactly on the stated
-range of $p$. Since $t\mapsto t\sin t$ is even,
-\begin{align*}
-   v\sin v+w\sin w
-   &=(p-r)\sin(p-r)+(p+r)\sin(p+r)\\
-   &=p\bigl[\sin(p-r)+\sin(p+r)\bigr]+r\bigl[\sin(p+r)-\sin(p-r)\bigr]\\
-   &=2p\sin p\cos r+2r\cos p\sin r ,
-\end{align*}
-so that, writing $\Phi(p,r):=S(u,v,w)$,
-\begin{equation}\label{eq:Phi}
-   \Phi(p,r)=2p\sin2p+2p\sin p\cos r+2r\cos p\sin r .
+For a vector $z$ write $\Vd(z)=\prod_{i<j}(z_i-z_j)$.
+For regular angles $2\pi y$ with $\sum_i y_i=1$, we use the wrapped
+Gaussian formula (compare \cite[Theorem~5]{Maher})
+\begin{equation}\label{eq:wrapped}
+ K_t(g(2\pi y))=
+ A(t)\,\frac{(-1)^m\displaystyle\sum_{\substack{k\in\Z^n\\ \sum k_i=-1}}
+      \Vd(y+k)e^{-T|y+k|^2}}
+ {\displaystyle\prod_{i<j}\sin\pi(y_i-y_j)},\qquad A(t)>0.
 \end{equation}
-We claim $\Phi(p,\cdot)$ is strictly concave on $[-R,R]$. Differentiating
-\eqref{eq:Phi} twice,
-\[
-   \partial_r^2\Phi=-2p\sin p\cos r+2\cos p\,\bigl(2\cos r-r\sin r\bigr).
-\]
-Put $p=\frac\pi2+\varepsilon$ with $\varepsilon\in(0,\pi/6]$, so that
-$\cos p=-\sin\varepsilon$ and $R=\frac\pi2-3\varepsilon$; in particular
-$|r|\le R<\pi/2$, so $\cos r>0$. On $[\pi/2,2\pi/3]$ the function
-$p\mapsto p\sin p$ attains its minimum $\pi/2$ at $p=\pi/2$, and
-$\cos r\ge\cos R=\sin3\varepsilon$; hence the first term is at most
-$-\pi\sin3\varepsilon$. For the second, $2\cos r-r\sin r$ has derivative
-$-3\sin r-r\cos r<0$ on $(0,\pi/2)$, so it decreases from $2$ to $-\pi/2$
-and $|2\cos r-r\sin r|\le2$ there; hence the second term is at most
-$4\sin\varepsilon$. Therefore
-\[
-   \partial_r^2\Phi\;\le\;-\pi\sin3\varepsilon+4\sin\varepsilon
-   \;=\;-\sin\varepsilon\bigl[\pi(3-4\sin^2\varepsilon)-4\bigr]\;<\;0,
-\]
-using $\sin3\varepsilon=\sin\varepsilon\,(3-4\sin^2\varepsilon)$ and,
-for the final inequality, $\sin\varepsilon\le\sin\frac\pi6=\frac12$, which
-gives $\pi(3-4\sin^2\varepsilon)\ge2\pi>4$.
+Here we also use $g$ for diagonal angles summing to $2\pi$.
 
-A strictly concave function on an interval attains its minimum at an
-endpoint, so it suffices to bound $\Phi(p,\pm R)$. At $r=\pm R$ the triple
-$(u,v,w)$ is, up to order, $(u,\,2\pi-2u,\,u-2\pi)$, which is the family
-$x(a)$ of Proposition \ref{prop:edge} with $n=3$ and $a=u$. By
-\eqref{eq:edgefactor},
+We derive the formula to fix the sign and time scale. Set $p=\binom n2$.
+For $x\in V_n$ the Weyl character and dimension formulas give
 \[
-   \Phi(p,\pm R)=4(u-\pi)\cos\tfrac{u}{2}\sin\tfrac{3u}{2}.
+ K_t(g(x))=\frac{e^{t|\rho|^2}}
+ {\Vd(\rho)\prod_{i<j}2\mathrm i\sin((x_i-x_j)/2)}
+ \sum_{\mu\in Q_n^*}\Vd(\mu)e^{-t|\mu|^2+i\langle\mu,x\rangle}.
 \]
-For $u\in(\pi,4\pi/3]$ we have $u-\pi>0$, $\cos\frac u2<0$ (as
-$\frac u2\in(\frac\pi2,\frac{2\pi}{3}]$) and $\sin\frac{3u}{2}\le0$ (as
-$\frac{3u}{2}\in(\frac{3\pi}{2},2\pi]$), so $\Phi(p,\pm R)\ge0$, with
-equality only at $u=4\pi/3$, i.e.\ at
-$x=\frac{2\pi}{3}(2,-1,-1)$. Hence $S\ge0$ throughout Case 2, and the
-equality set is as claimed. Theorem \ref{thm:A} completes the proof.
+Indeed the strictly dominant $\mu=\lambda+\rho$ represent the regular
+orbits of the dual lattice $Q_n^*$, and the alternant sign is absorbed
+by $\Vd(\mu)$. Here $Q_n^*$ consists of the trace-zero vectors with
+integral pairwise differences. By Poisson summation on $V_n$,
+\[
+ \sum_{\mu\in Q_n^*}e^{-t|\mu|^2+i\langle\mu,x\rangle}
+ =\sqrt n\,(\pi/t)^{m/2}\sum_{\nu\in Q_n}e^{-|x+2\pi\nu|^2/(4t)},
+\]
+since the covolume of $Q_n$ is $\sqrt n$. Apply $i^{-p}\Vd(\partial_x)$.
+On each Gaussian this introduces the factor
+$(i/(2t))^p\Vd(x+2\pi\nu)$. All lower-degree terms vanish, since the
+polynomial multiplying the Gaussian is alternating and hence divisible
+by $\Vd$. The derivatives are differences of coordinate derivatives,
+tangent to $V_n$. Now take $x=2\pi(y-e_n)$. The new lifts are $y+k$
+as in \eqref{eq:wrapped}, and the $m$ sine factors involving $n$ change
+sign. This proves the formula with
+\[
+ A(t)=\frac{\sqrt n\,e^{t|\rho|^2}}{2^p\Vd(\rho)}
+               (\pi/t)^{p+m/2}.
+\]
+
+Choose $w_1>\cdots>w_m$ with zero sum and set
+\[
+ y(h)=(u+h w_1,\ldots,u+h w_m,1-mu),\qquad d=\binom m2 .
+\]
+At $h=0$ the denominator in \eqref{eq:wrapped} has first nonzero
+coefficient $\pi^d\Vd(w)\sin^m(\pi D)$ at degree $d$. The numerator
+sum is alternating in the first $m$ entries, so all lower coefficients
+vanish. Equivalently its Taylor polynomials in the perturbations are
+alternating, hence divisible by their Vandermonde. We may take the
+quotient of the degree-$d$ coefficients. The common exponential
+$e^{-Th^2|w|^2}$ can be removed before extracting the coefficient.
+
+The shortest lifts at $u_0$ are precisely $k=-e_j$ for $1\le j\le m$.
+In fact at $h=0$, $u=u_0$, the excess squared length over $E(u_0)$ is
+\begin{equation}\label{eq:excess}
+ |k|^2-1-\frac2m k_n .
+\end{equation}
+The other unit lift has excess $2/m$. Otherwise $|k|^2$ is an odd
+integer at least $3$, so the excess is bounded below by
+$|k|^2-1-2|k|/3>0$. The gap persists near
+$u_0$ since the excess grows quadratically in $|k|$ uniformly there.
+After factoring out $e^{-TE(u)}$, the remaining lifts contribute
+$O(e^{-\eta T})$ for some $\eta>0$, also after differentiation.
+Indeed the fixed Taylor coefficient and one derivative introduce only
+polynomial factors in $T$ and $|k|$, absorbed by part of the Gaussian gap.
+
+For $k=-e_j$ the first nonzero power in $\Vd(y(h)-e_j)$ is
+$h^{d-(m-1)}$, with coefficient
+\[
+ (-1)^{m-j}\Vd(w_{\widehat j})D^{m-1}(D-1),
+\]
+where $w_{\widehat j}$ omits $w_j$. The remaining exponential is
+$e^{2Thw_j}$ after the common factors are removed. Thus the top power of
+$T$ in the degree-$d$ coefficient is $T^{m-1}$. Its sum is evaluated by
+expanding a Vandermonde determinant,
+\[
+ \sum_{j=1}^m(-1)^{m-j}\Vd(w_{\widehat j})w_j^{m-1}
+     =(-1)^{m-1}\Vd(w).
+\]
+Combining this with $D-1$ and the sign in \eqref{eq:wrapped} gives
+\eqref{eq:short}, with $c(t)=A(t)2^{m-1}/(\pi^d(m-1)!)$.
+The lower powers of $T$ have smooth coefficients on the chosen
+neighborhood, giving the claimed derivative estimate.
+
+Finally,
+\[
+ \frac{B_m'(1/m)}{m B_m(1/m)}
+ = m-1-\frac1{m-1}-\pi\cot(\pi/m)<0.
+\]
+Indeed $\pi\cot(\pi/m)>m\cos(\pi/m)$ and
+$\cos(\pi/m)\ge1-1/(m-1)$. The latter is equality for $m=3$ and follows
+for $m\ge4$ from $1-\cos z\le z^2/2$ and $\pi^2/2<16/3\le m^2/(m-1)$.
+Since $E'(u_0)=0$, the sign follows.
 \end{proof}
 
-% =====================================================================
-\section{Numerical evidence, and the critical scale}\label{sec:numerics}
-% =====================================================================
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For each fixed $n\ge4$ the zero set of $F_t'(u_0)$ lies in a compact
+subinterval of $(0,\infty)$ by Proposition~\ref{prop:short} and
+\eqref{eq:long}. Analyticity makes this set finite.
+Lemma~\ref{lem:edge} and \eqref{eq:radial} give part (3), taking $E_n$
+to be this zero set. A zero is only a necessary condition for decrease.
+For $n=4$, Appendix~\ref{app:four} proves strict negativity of
+$F_t'(1/3)$ throughout $(0,\infty)$, giving part (2).
+\end{proof}
 
-Theorems \ref{thm:B} and \ref{thm:C} concern the limit $s\to\infty$. The
-behaviour at finite time was explored numerically by evaluating
-\eqref{eq:PW} and its radial derivative directly, in arbitrary precision,
-over $\mathcal M$; the code is available at
-\url{https://github.com/chcaru/heat-kernel-monotonicity} and the
-computations reported here were carried out at $102$--$258$ significant
-digits, the working precision at each candidate being set from the local
-conditioning of the Weyl denominator and the cancellation in the
-character sum.
-
-For $\SU(3)$, from a pool of $1.2\times10^{5}$ points sampled from the
-closed alcove at three concentrations, enlarged at each scale by two
-families of gradient ascent and by the radial and Weyl-wall projections
-of the leading candidates, the maximum of $R_s(x)/|x|^2$ over $\mathcal M$ is
-negative at every $s$ tested in $[0.1,60]$, the largest value being
-$-1.6\times10^{-26}$ at $s=0.1$. This is the evidence for Conjecture
-\ref{conj:D}. As $s$ grows the maximiser converges to the points where
-the large-time limit vanishes exactly, namely the orbits identified in
-Theorem \ref{thm:C}: $\SU(3)$ satisfies the property but saturates it.
-
-For $\SU(4)$ the failure has a threshold. Scanning $\mathcal M$:
+\begin{corollary}\label{cor:scale}
+Put $\beta=-B_m'(1/m)/B_m(1/m)>0$. For fixed
+$0<c<\beta/(2m)$ the choice $u=u_0-c/T$ gives
 \[
-\renewcommand{\arraystretch}{1.25}
-\begin{array}{c|cccccc}
- s & 0.20 & 0.60 & 1.00 & 2.40 & 6.00 & 60.0\\\hline
- \max_{\mathcal M} R_s/|x|^2
-   & \text{\small$-1.7e{-}13$} & \text{\small$-1.2e{-}7$}
-   & \text{\small$+5.6e{-}3$} & \text{\small$+5.2e{-}2$}
-   & \text{\small$+6.7e{-}2$} & \text{\small$+6.75e{-}2$}
+ \frac{R_t(x(u))}{F_t(u)}
+     =\frac{cn}{T}(\beta-2mc)+O(T^{-2})>0
+\]
+for all sufficiently small $t$.
+\end{corollary}
+\begin{proof}
+Use $E''=2mn$ in the logarithmic derivative of \eqref{eq:short} and
+apply \eqref{eq:factor}.
+\end{proof}
+Thus one can find a rise at distance of order $t$ from $x(u_0)$ on the
+edge, even though for a fixed nonzero regular interior point the shortest
+Gaussian gives a negative radial derivative for all sufficiently small
+times. This distinction matters when sampling the angles numerically.
+
+\appendix
+\section{Excluding exceptional times on \texorpdfstring{$\SU(4)$}{SU(4)}}
+\label{app:four}
+
+We prove $F_t'(1/3)<0$ by estimating the wrapped sum for $0<t\le1$
+and the character sum for $t\ge1$. All constants below refer to
+$-\tr(XY)$. Neither estimate requires a numerical search.
+
+\subsection{The wrapped sum for \texorpdfstring{$t\le1$}{t at most 1}}
+Here $T=\pi^2/t>39/4$. Use $w=(1,0,-1)$ in \eqref{eq:wrapped}.
+Write $y=y(h)$ as in Section~\ref{sec:short} and set
+\[
+ E_k(u)=|y(0)+k|^2,\qquad
+ C_k(u)=[h^3]\,\Vd(y(h)+k)e^{-2Th(k_1-k_3)} .
+\]
+The brackets mean coefficient extraction. Evaluate at $u=1/3$ unless
+otherwise indicated. By \eqref{eq:excess},
+\[
+ E_k=\tfrac23(1+\ell),\qquad
+ \ell=\tfrac32(|k|^2-1)-k_4\in\Z_{\ge0},\qquad E_k'=-8k_4.
+\]
+Set $P=12\pi\cot(\pi/3)=4\pi\sqrt3$, so $108/5<P<22$.
+Since the overall sign in \eqref{eq:wrapped} is negative and the
+denominator contributes logarithmic derivative $P$, it suffices to show
+\begin{equation}\label{eq:shortsum}
+ \sum_{\sum k_i=-1}e^{-2\ell T/3}
+       \big(C_k'+(8Tk_4-P)C_k\big)>0.
+\end{equation}
+
+\smallskip\noindent\textit{The first three shells.}
+For $\ell=0,1,2,3$ the possible $k$, up to permutations of the first
+three entries, are respectively
+\[
+ (-1,0,0,0),\quad (0,0,0,-1),\quad (-1,-1,0,1),\quad (-1,-1,1,0).
+\]
+Indeed $|k|^2$ is odd, and for $|k|^2\ge5$ the formula for $\ell$ and
+$k_4\le|k|$ give $\ell>3$. With $D=4u-1$, let
+\[
+ G(D)=4D^2(D-1)(T^2-3T)+4DT+6D^3-6D^2-6D-2 .
+\]
+On the first three shells the sums of $C_k(u)$ are respectively
+\[
+ G(D),\qquad 2(D+1)^3,\qquad -G(2-D).
+\]
+For the first, the middle shift contributes $2(D-1)(D^2+1)$.
+Each other shift contributes
+$2D[D(D-1)(T^2-3T+1)+T-2]$ by multiplying the six linear factors
+and the exponential through degree three. For the second shell the three
+pair differences in the first block multiply to $2h^3$. For the third,
+negate all differences and replace $(D,h)$ by $(2-D,-h)$ in the first.
+The six signs cancel and the cubic coefficient changes sign.
+
+At $D=1/3$, $G=-\frac4{27}(2T^2-15T+30)$ and
+$4G'=-\frac{16}3(T^2-6T+6)$, with $G'$ denoting differentiation in $D$.
+The contribution of $\ell=0$ to \eqref{eq:shortsum} is
+\[
+ \tfrac4{27}\big((2P-36)T^2+(216-15P)T+30P-216\big)>9.
+\]
+Indeed $2T^2-15T+30>0$, and replacing $P$ by $108/5$ gives an increasing
+quadratic on $[39/4,\infty)$ with initial value $47/5$.
+
+The $\ell=1$ contribution is
+$\frac{128}{27}(9-8T-P)e^{-2T/3}>-50Te^{-2T/3}$.
+For $\ell=2$ we have
+\[
+ 0<G(5/3)=\tfrac4{27}(50T^2-105T-6)<\tfrac{15}2 T^2,
+ \qquad 4G'(5/3)=\tfrac{16}3(15T^2-42T+18)>0 .
+\]
+Thus this shell contributes more than $-60T^3e^{-4T/3}$.
+Each of the two lower bounds exceeds $-1$. Here and below we use
+\begin{equation}\label{eq:small}
+ T^a e^{-2\ell T/3}<10^a 600^{-\ell}
+ \qquad(0\le a\le4,\ \ell\ge1).
+\end{equation}
+The left side is decreasing for $T\ge39/4$, and $e^{13/2}>600$
+already by the Taylor sum through degree ten.
+
+\smallskip\noindent\textit{The remaining shells.}
+For $\ell\ge3$ set $r=\sqrt{E_k}\ge\sqrt{8/3}$. We claim
+\[
+ |C_k'+(8Tk_4-P)C_k|\le210 T^4 r^{10}.
+\]
+On the complex polydisc $|h|,|u-1/3|\le1/(Tr)$ the vector $z=y(h)+k$
+satisfies
+\[
+ |z|\le r+\frac{\sqrt2+\sqrt{12}}{Tr}<\tfrac65r
+\]
+since $Tr^2\ge26$. We have $\sum_{i<j}|z_i-z_j|^2=4|z|^2$
+since $\sum z_i=0$. Hence $|\Vd(z)|\le(2|z|^2/3)^3<r^6$.
+The exponential in $C_k$ has modulus at most $e^{2\sqrt2}<21$
+since $|k_1-k_3|\le\sqrt2 r$. Cauchy's estimates in $h,u$ give
+$|C_k|\le21T^3r^9$ and $|C_k'|\le21T^4r^{10}$.
+Finally $|8k_4|=|E_k'|\le2\sqrt{12}\,r<7r$ and $P<2Tr$,
+which proves the claim.
+
+The three lifts with $\ell=3$ together contribute in modulus at most
+\[
+ 3\cdot210\cdot10^4(8/3)^5/600^3<4
+\]
+by \eqref{eq:small}. At any fixed $\ell\ge4$ there are at most
+$(2r+1)^3\le27r^3$ lifts by choosing the first three coordinates.
+Using $r^{13}\le r^{14}$, the remaining absolute sum is at most
+\[
+ 27\cdot210\cdot10^4\sum_{\ell\ge4}
+ \left(\tfrac23(1+\ell)\right)^7 600^{-\ell}<3.
+\]
+The ratio is at most $(6/5)^7/600<1/100$.
+Thus the sum in \eqref{eq:shortsum} is strictly greater than
+$9-1-1-4-3=0$.
+
+\subsection{The character sum for \texorpdfstring{$t\ge1$}{t at least 1}}
+Put $q=e^{-t/4}<39/50$, using the cubic Taylor lower bound for $e^{1/4}$.
+Write a highest weight in Dynkin labels $(a,b,c)$ with
+$s=a+b+c$, and set $d=\dim V_\lambda$ and $j=4C_\lambda$.
+The dimension and Casimir formulas give
+\begin{align*}
+ d&=(a+1)(b+1)(c+1)(a+b+2)(b+c+2)(s+3)/12,\\
+ j&=3a^2+4b^2+3c^2+4ab+2ac+4bc+12a+16b+12c .
+\end{align*}
+For the character restricted to our edge put
+\[
+ L_\lambda=-\frac1{\pi\sqrt3}\left.\frac d{du}
+ \Re\chi_\lambda\big(\diag(e^{2\pi i u}I_3,e^{-6\pi i u})\big)
+ \right|_{u=1/3}.
+\]
+We must prove
+\begin{equation}\label{eq:series}
+ -\frac{F_t'(1/3)}{\pi\sqrt3\,q^{15}}
+ =\sum_{s\ge1}\ \sum_{a+b+c=s}d L_\lambda q^{j-15}>0.
+\end{equation}
+The trivial character has zero derivative.
+
+To compute $L_\lambda$, take the partition $\lambda=(s,b+c,c,0)$.
+For each interlacing triple
+$s\ge r\ge b+c\ge v\ge c\ge h\ge0$, the branching rule
+\cite[Theorem~1]{RS} gives a term $d_3 e^{2\pi i k u}$ where
+\[
+ d_3=\tfrac12(r-v+1)(r-h+2)(v-h+1),\quad
+ k=4(r+v+h)-3(s+b+2c).
+\]
+Indeed the degree in the last variable is $s+b+2c-r-v-h$.
+The contribution to $L_\lambda$ is $d_3 k\epsilon(k)$, where
+$\epsilon(k)$ is $0,1,-1$ on residues $0,1,2$ modulo three.
+Interlacing gives $0\le s+b+2c-r-v-h\le s$. Since
+$s\le s+b+2c\le3s$, we get $|k|\le3s$.
+Summing the dimensions gives $\sum d_3=d$, hence $|L_\lambda|\le3sd$.
+
+For $s=1,2$ this short sum gives the following table. Dual labels
+$(c,b,a)$ have the same entries. We display one representative per
+pair and count both distinct labels in the sum.
+\[
+\begin{array}{c|rrrrrr}
+ (a,b,c)&(1,0,0)&(0,1,0)&(1,0,1)&(2,0,0)&(1,1,0)&(0,2,0)\\ \hline
+ j&15&20&32&36&39&48\\
+ d&4&6&15&10&20&20\\
+ L_\lambda&3&-12&24&-18&-6&48
 \end{array}
 \]
-Bisecting on the sign of $\max_{\mathcal M}R_s$ brackets the critical
-scale as $s^{*}\in[0.725,0.747]$, i.e.\ $s^{*}\approx0.736$. That the
-failure has a threshold is sharper than a bare counterexample, and it is
-the natural quantitative form of the question: the positive results of
-\cite{BM} hold for all $t$, whereas their counterexamples, like ours, are
-large-$t$ phenomena.
-
-As a check on the machinery, the case $n=2$ was computed both by
-\eqref{eq:PW} and, independently, by Poisson summation on the round
-$S^3$ --- to which $\SU(2)$ with the bi-invariant metric is isometric ---
-the two routes agreeing to a relative error of at most
-$1.1\times10^{-14}$ at twenty test points. We stress
-that $\SU(2)$ is \emph{not} a new example: as the round $S^3$ it is
-covered by \cite[Thm.~1.1]{BM} and, before that, by Cheeger--Yau
-\cite{CY} and \cite{AOCMM}; sharp two-sided estimates for the sphere's
-heat kernel are in \cite{NSS}.
-
-% =====================================================================
-\section{Remarks and questions}\label{sec:remarks}
-% =====================================================================
-
-\subsection{The multiplicity heuristic}
-Burchard and Mart\'inez observe \cite[\S2]{BM} that ``in known cases where
-monotonicity holds, all non-trivial eigenvalues have large multiplicity'',
-and suggest that this may be connected to their necessary conditions. On
-$\SU(n)$ every non-trivial Laplace eigenvalue has large multiplicity for
-every $n$ --- the smallest is $4,18,32,50,\dots$ at $n=2,3,4,5$ --- so the
-heuristic predicts monotonicity throughout the family. By Theorem
-\ref{thm:B} it fails from $n=4$ onwards. Large multiplicity is therefore
-not, on its own, the right mechanism.
-
-\subsection{The necessary conditions are automatic here}
-The load-bearing necessary condition of \cite{BM} is their equation
-(2.3): if the heat kernel is geodesically decreasing along a sequence of
-times not converging to zero, then for every eigenspace of a positive
-eigenvalue, with $\{\phi_i\}_{i\le m}$ an orthonormal basis,
+Thus $s=1$ contributes $24-72q^5>3$, while $s=2$ contributes
 \[
-   \phi_1(x)^2+\cdots+\phi_m(x)^2=\frac{m}{\vol(M)}
-   \qquad\text{for all }x\in M
+ 360q^{17}(1-q^4-\tfrac23 q^7)+960q^{33}>0.
 \]
-\cite[Thm.~2.4]{BM}. On any compact homogeneous space this holds
-identically: the left-hand side is the diagonal of the reproducing kernel
-of an isometry-invariant subspace, hence constant, and integrating fixes
-the constant at $m/\vol(M)$. For a compact group,
-Peter--Weyl gives it in one line, since
-$\sum_{ij}|\pi^\lambda_{ij}(x)|^2=\tr(\pi(x)\pi(x)^{*})=d_\lambda$. This
-is the addition formula for eigenfunctions of the Laplacian, due to
-Gin\'e \cite{Gine}, and classical on spheres as Uns\"old's theorem; we
-claim no part of it. It follows that \cite[Thm.~2.4]{BM} cannot detect the
-failure at $n\ge4$. We note, however, that the
-same is true of the flat tori in \cite{BM} --- every flat torus is
-homogeneous --- including the non-rectangular ones which they prove are
-not monotone. The phenomenon is thus already visible in \cite{BM}, and we
-record it only to explain why a different mechanism is needed.
+For the rest set $M_s=3s\sum_{a+b+c=s}d^2q^{j-15}$.
+The ten triples of sum three give
+\[
+ M_3=9q^{40}(2592+4096q^5+800q^8+4050q^9+7200q^{16}+2500q^{29})<2.
+\]
+Increasing $a,b,c$ by one, respectively, multiplies $d$ by at most
+$4,6,4$ by the product formula, since each factor ratio is largest at
+the zero label. The increments of $j$ are at least $15+2s,20+4s,15+2s$,
+respectively. Every triple in the next layer arises at least once,
+so for $s\ge3$
+\[
+ M_{s+1}\le\tfrac43(32q^{21}+36q^{32})M_s<\tfrac14 M_s .
+\]
+All numerical inequalities here follow by substitution of $39/50$ for
+$q$. The absolute tail is at most $4M_3/3<8/3$, proving
+\eqref{eq:series}. This completes the proof for $\SU(4)$.
 
-\subsection{Questions}
-\begin{question}
-Is $\SU(3)$ geodesically monotone at every $t>0$ (Conjecture
-\ref{conj:D})? The methods here reduce this to a statement about the
-character sum \eqref{eq:PW} at finite $s$, where the factorisation of
-\S\ref{sec:coincidence} is unavailable. Sums-of-squares certificates for
-$\Wgroup$-invariant trigonometric optimisation over an alcove
-\cite{HMMR} appear to be the most promising route.
-\end{question}
+\section*{Checks and disclosure}
+An earlier exploratory search suggested a transition near $t=0.736$
+on $\SU(4)$. It perturbed repeated angles and maximized over a finite
+sample. The edge identity and Appendix~\ref{app:four} rule out that
+transition. The proofs do not require computer calculations.
 
-\begin{question}
-Which compact simple Lie groups are geodesically monotone? The reduction
-of \S\ref{sec:polytope}--\ref{sec:largetime} is uniform in the root
-system: only the alcove and the analogue of \eqref{eq:S} change. The
-cases $\mathrm{Sp}(n)$, $\mathrm{Spin}(n)$ and $G_2$ are open.
-\end{question}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a6e41fbaa26948642603c128bd957a5ca42d6c94/lean/HeatKernel.lean}{Lean~4 source (commit \texttt{a6e41fb})}
+checks the zero sum, lattice inequalities, sign and padding in
+Proposition~\ref{prop:witness}. A separate Lean file checks the last
+trigonometric inequality in Proposition~\ref{prop:short} and selected
+scalar bounds in Appendix~\ref{app:four}. The heat-kernel arguments
+are not formalized.
 
-\begin{question}
-Burchard and Mart\'inez classify the geodesically monotone flat tori of
-rank two. The coroot tori of the simple Lie algebras are natural
-higher-rank candidates --- the $A_2$ case being their honeycomb torus.
-Which of them are monotone?
-\end{question}
+Large language models assisted with exploration, proof development,
+checking and programming, and generated substantial portions of the text.
 
-% =====================================================================
-\section*{Disclosure}
-% =====================================================================
-
-Symbolic and high-precision numerical exploration, and an independent
-re-derivation of the results reported here, were carried out with the
-assistance of large language model tooling; all statements presented as
-proved were verified by the author. Verification scripts are available at
-\url{https://github.com/chcaru/heat-kernel-monotonicity}, together with the
-Lean~4 development of Remark \ref{rem:lean}.
-
-% =====================================================================
-\begin{thebibliography}{99}
-
+\begin{thebibliography}{9}
 \bibitem{AOCMM}
 D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and A.~Mas,
 \emph{Pointwise monotonicity of heat kernels},
-Rev. Mat. Complut. \textbf{36} (2023), no.~1, 207--220.
-
-\bibitem{Baer}
-A.~Baernstein II,
-\emph{A minimum problem for heat kernels of flat tori},
-Contemp. Math. \textbf{201} (1997), 227--243.
+Rev. Mat. Complut. \textbf{36} (2023), 207--220.
+\href{https://doi.org/10.1007/s13163-021-00417-8}{doi:10.1007/s13163-021-00417-8}.
 
 \bibitem{BM}
 A.~Burchard and \'A.~D.~Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
-Trans. Amer. Math. Soc. \textbf{378} (2025), no.~9, 6203--6225.
+Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
+\arxiv{2502.08212}.
 
-\bibitem{CY}
-J.~Cheeger and S.-T.~Yau,
-\emph{A lower bound for the heat kernel},
-Comm. Pure Appl. Math. \textbf{34} (1981), no.~4, 465--480.
+\bibitem{BM2}
+A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{A new characterization of the round sphere}, preprint (2026).
+\arxiv{2611.08751}.
+
+\bibitem{GT}
+D.~Garc\'ia-Garc\'ia and M.~Tierz,
+\emph{Matrix models for classical groups and Toeplitz$\pm$Hankel minors
+with applications to Chern--Simons theory and fermionic models},
+\arxiv{1901.08922v2} (2020).
+
+\bibitem{Maher}
+D.~G.~Maher, \emph{Wrapping Brownian motion and heat kernels I:
+compact Lie groups}, \arxiv{1005.4746} (2010).
 
 \bibitem{DP}
-D.~Pertici and A.~Dolcetti,
-\emph{Some Riemannian properties of $\mathrm{SU}_n$ endowed with a
-bi-invariant metric},
-Ann. Mat. Pura Appl. (4) \textbf{204} (2025), 1003--1017.
+D.~Pertici and A.~Dolcetti, \emph{Some Riemannian properties of
+$\SU_n$ endowed with a bi-invariant metric}, \arxiv{2402.12209} (2024).
 
-\bibitem{Gine}
-E.~Gin\'e M.,
-\emph{The addition formula for the eigenfunctions of the Laplacian},
-Adv. Math. \textbf{18} (1975), 102--107.
-
-\bibitem{HMMR}
-E.~Hubert, T.~Metzlaff, P.~Moustrou and C.~Riener,
-\emph{Optimization of trigonometric polynomials with crystallographic
-symmetry and spectral bounds for set avoiding graphs},
-Math. Program. \textbf{213} (2025), 517--573.
-
-\bibitem{NSS}
-A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
-\emph{Sharp estimates of the spherical heat kernel},
-J. Math. Pures Appl. (9) \textbf{129} (2019), 23--33.
-
-\bibitem{RSD}
-O.~Regev and N.~Stephens-Davidowitz,
-\emph{An inequality for Gaussians on lattices},
-SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 749--757.
-
+\bibitem{RS}
+C.~S.~Rajan and S.~Shrivastava,
+\emph{Relative Weyl character formula, relative Pieri formulas and
+branching rules for classical groups}, \arxiv{2310.00323} (2023).
 \end{thebibliography}
-
 \end{document}
