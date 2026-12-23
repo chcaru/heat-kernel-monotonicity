@@ -1,0 +1,715 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\basepaper}{\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6c9c117546455f2e9aa0c6ba0e23c907f70884ea/paper/su-n-heat-kernel.pdf}{C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact classical groups}, revision \texttt{6c9c117} (2026)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\raggedbottom
+\hypersetup{pdftitle={Heat profiles, critical manifolds and angular order on classical groups and Grassmannians},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C35, 60J60, 57R70}
+\keywords{Heat kernel, Grassmannian, angular monotonicity, total positivity, Morse--Bott function}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\newcommand{\G}{\operatorname{Gr}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cone}{\mathcal D}
+\title[Heat profiles and angular order]{Heat profiles, critical manifolds and angular order\\
+on classical groups and Grassmannians}
+\begin{document}
+\begin{abstract}
+At every positive time the heat kernel based at a point on a compact
+real, complex or quaternionic Grassmannian decreases strictly along all
+minimizing geodesics from the point. On these spaces and on the compact
+groups $\SO(N)$, $\Sp(r)$ and $\SU(3)$ it is a Morse--Bott function
+smoothly equivalent to a trace function. We also prove a strict
+differential inequality for ratios at ordered orbits on the indicated
+groups and the complex and quaternionic Grassmannians. There the
+negative logarithmic time derivative has the same critical manifolds
+and indices as the heat kernel. A positivity property of the radial
+transition kernel used in this proof fails locally on every real
+Grassmannian of rank at least two.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Use the heat equation $\partial_t u=\Delta u$ and normalize volume to
+one. Write $K_t(x)$ for the heat kernel from a fixed pole $o$.
+We consider the following spaces and functions $f$.
+\begin{itemize}
+\item On $\SO(N)$, $N\ge2$, and $\Sp(r)$, $r\ge1$, take the metric
+$-\frac12\tr(XY)$ in the defining real and complex representations,
+respectively. On $\SU(3)$ take $-\tr(XY)$. The pole is the identity
+and $f(g)=\Re\tr g$. This includes $\SU(2)$ up to scale.
+\item Let $M=\G_r(\F^{r+p})$ with $p\ge r\ge1$,
+$\F=\R,\CC,\HH$, and $d=\dim_\R\F$. We use unoriented planes over
+$\R$. The tangent space at a plane $W$ is
+$\operatorname{Hom}_\F(W,W^\perp)$ with its real Hilbert--Schmidt metric.
+Fix an $r$-plane $E$ as pole and set
+$f(W)=\Re\tr(P_E P_W)$ for the orthogonal projections $P_E,P_W$.
+\end{itemize}
+Call a function Morse--Bott if its critical components are smooth
+submanifolds and the kernel of its Hessian at each critical point is
+precisely the tangent space to its critical component.
+
+\begin{theorem}\label{main}
+On every space above, at each $t>0$, $K_t$ decreases strictly along
+every nonconstant minimizing geodesic from $o$ up to its cut point.
+Moreover $K_t$ and $f$ are Morse--Bott with the same critical manifolds
+and indices. There exist a diffeomorphism $\Phi$ of $M$, isotopic to the
+identity and fixing every critical point, and an increasing diffeomorphism
+$\psi$ of $\R$ such that
+\[
+ K_t\circ\Phi=\psi\circ f .
+\]
+\end{theorem}
+
+In particular the topology of the level sets, after relabeling the
+levels, is independent of time. This does not require the heat kernel
+to be a function of the trace. For the orthogonal trace function
+itself see \cite{BGO}. The group monotonicity and the group critical
+sets were established in \cite{C}. Here we prove nondegeneracy
+transverse to each critical set and give a different proof of strictness
+at walls.
+
+Use decreasingly ordered absolute rotation angles in $[0,\pi]$
+for $\SO$ and $\Sp$, and decreasingly ordered principal angles in
+$[0,\pi/2]$ for $\G$. For $\SU(3)$ use $(a,b)$ such that the angles
+are $(a+b,-2b,b-a)$ and $0\le3b\le a\le\pi$, allowing permutation and
+inversion. These parameters specify the orbit of a point under a
+compact group of isometries fixing $o$. We write $x\preceq y$ if all
+coordinates of the first orbit are at most the corresponding coordinates
+of the second and $x\prec y$ if also the two orbits are distinct.
+
+\begin{theorem}\label{ratio}
+For the listed groups and the complex and quaternionic Grassmannians,
+if $x\prec y$ and $0<s<t$, then
+\begin{equation}\label{eq:ratio}
+ \frac{K_s(y)}{K_s(x)}<\frac{K_t(y)}{K_t(x)}<1.
+\end{equation}
+This also holds for real projective spaces.
+\end{theorem}
+
+Taking $x=o$ gives strict monotonicity in time of the normalized
+heat kernel. For the broader question of monotonic diffusion see
+\cite[Section 5 and Appendix B]{Price}. Equation \eqref{eq:ratio}
+compares arbitrary ordered orbits. It makes no assertion based solely on
+the distances of two points on different geodesics. Section~5 proves
+the strict differential form and identifies the critical manifolds of
+the time derivative of $\log K_t$. Section~6 determines the precise
+range of the underlying two-by-two minor inequality on Grassmannians.
+
+\section{Preservation of the order}
+
+For the groups we average over conjugation, also allowing orthogonal
+conjugation in even orthogonal dimension and inversion in $\SU(3)$.
+On the Grassmannian use the product of the isometry groups of $E$ and
+$E^\perp$ over $\F$. Let $C$ be the corresponding closed chamber of
+parameters. A smooth invariant function restricts to a smooth function
+of the angular variables. In orthogonal coordinates with metric
+$\sum_i D_i^{-1}d\theta_i^2$, $D_i>0$, its Laplacian in the interior is
+\begin{equation}\label{radial}
+ L=\frac1J\sum_i D_i\partial_i(J\partial_i),
+\end{equation}
+where $J$ is the density of volume on $C$. This follows from the
+Dirichlet form since the section meets the orbits orthogonally.
+All $D_i=1$ except on $\SU(3)$, where $(D_1,D_2)=(1/2,1/6)$.
+
+\subsection{Geometry of the Grassmannian}
+Singular value decomposition of the initial velocity reduces a
+geodesic through $E$ to simultaneous rotations of orthonormal $e_i\in E$
+towards orthonormal $v_i\in E^\perp$. Indeed the off-diagonal skew-adjoint
+block matrix built from the velocity generates the geodesic by the
+symmetric space description. The spanning vectors at unit time are
+$c_i e_i+s_i v_i$ with $c_i=\cos\theta_i$, $s_i=\sin\theta_i$.
+The absolute cosines are the singular values of projection onto $E$.
+The minimum possible squared length thus equals the sum of the squares
+of the principal angles, realized by these rotations in $[0,\pi/2]$.
+Every minimizing segment has a chamber representative which is a ray.
+For the groups the analogous facts are in \cite[Sections 2--3]{C}.
+
+The Grassmannian volume density is proportional to
+\begin{equation}\label{jac}
+ J=\prod_{i<j}|\cos^2\theta_i-\cos^2\theta_j|^d
+    \prod_i \sin^{d(p-r+1)-1}\theta_i\,\cos^{d-1}\theta_i .
+\end{equation}
+Compare the root multiplicities in \cite[Section 4]{RR}. For a direct
+calculation, take skew-adjoint generators $A,B$ on $E,E^\perp$.
+With the complement basis starting with $-s_j e_j+c_j v_j$, the
+$(j,i)$ tangent entry is $-s_j A_{ji} c_i+c_j B_{ji}s_i$.
+For $i\ne j$ use also the conjugate of the $(i,j)$ entry. The absolute
+real determinant of this pair is $|c_i^2-c_j^2|^d$. Imaginary diagonal
+directions give $(s_i c_i)^{d-1}$, and the $p-r$ unused complement
+directions give $s_i^{d(p-r)}$. The remaining real diagonal entries
+are the unit angular directions. This proves \eqref{jac}, including
+$p=r$, and also gives orthogonality.
+
+\subsection{The energy inequality}
+For $\SO(2r),\SO(2r+1),\Sp(r)$ the density is
+$\prod_{i<j}(\cos\theta_i-\cos\theta_j)^2\prod_i w(\theta_i)$ with
+$w=1,\sin^2(\theta/2),\sin^2\theta$, respectively. For $\SU(3)$
+it is proportional to
+$\sin^2 a\,\sin^2((a+3b)/2)\sin^2((a-3b)/2)$.
+In all cases $H=\nabla^2\log J$ is negative semidefinite with
+nonnegative off-diagonal entries. Indeed the logarithms are sums of
+concave log-sines of affine arguments. Pair factors
+$|\phi(\theta_i)-\phi(\theta_j)|^\alpha$ have mixed logarithmic
+derivative $\alpha\phi'(\theta_i)\phi'(\theta_j)/
+(\phi(\theta_i)-\phi(\theta_j))^2\ge0$. For $\SU(3)$ the sign follows
+from $\sin^2((a+3b)/2)-\sin^2((a-3b)/2)=\sin a\sin(3b)$.
+
+Let $\cone$ be the cone of smooth invariant functions with
+$\partial_i u\le0$ for every coordinate in the chamber. Because the
+chamber is convex this implies decrease for its partial order.
+
+\begin{lemma}\label{preserve}
+The heat semigroup $P_t$ preserves $\cone$, and $K_t\in\cone$.
+All angular derivatives of $K_t$ are strictly negative in the interior
+for $t>0$.
+\end{lemma}
+\begin{proof}
+For $u=P_t u_0$ put $p_i=\partial_i u$, $v_i=\max(p_i,0)$. In the
+interior $(\partial_t-L)p_i=\sum_j H_{ij}D_jp_j$. Integration by parts
+as in \cite[Lemma 3.1]{C} gives
+\begin{align*}
+ \tfrac12\frac d{dt}\int_C J\sum_i D_i v_i^2
+ &=-\int_C J\sum_{ij}D_iD_j|\partial_jv_i|^2
+   +\int_C J\sum_{ij}D_i v_i H_{ij}D_j p_j\le0.
+\end{align*}
+In the last term one can increase $p_j$ to $v_j$ since the diagonal
+products are unchanged. The face flux vanishes where $J=0$ and on
+the remaining faces by even reflection of $u$. In the Grassmannian
+case evenness at both endpoints follows from sign changes and the
+$\pi$-periodicity of each rotation as a line.
+
+For real Grassmannians the density may vanish to first order.
+Individual terms $JH_{ij}$ need not be bounded. Keep the sum over $j$
+together. In the interior,
+\[
+ J\sum_j H_{ij}D_jp_j=J\partial_t p_i
+       -\sum_j D_j\partial_j(J\partial_jp_i).
+\]
+The right side extends boundedly to the closure, since on the ordered
+chamber $J$ has a smooth one-sided extension. Thus the original reaction
+term is integrable, and the comparison is pointwise before integration.
+This justifies the calculation also for a simple zero of $J$.
+
+The zero initial energy proves preservation. Smooth decreasing bumps
+of squared distance supported in a normal ball, with mass one and
+shrinking support, give $K_t\in\cone$ by smooth convergence at positive
+times. In the interior each $p_i$ satisfies $(\partial_t-L)p_i\le-C_0p_i$
+locally for sufficiently large $C_0>0$. An interior zero would force
+$p_i$ to vanish at all earlier positive times throughout the connected
+interior, by the strong maximum principle on relatively compact
+subdomains, using the local bound $D_i H_{ii}\ge -C_0$ and $p_i\le0$.
+
+This would force the second derivative in the $i$-th direction at the
+pole to vanish. In fact the Hessian there is negative definite. Writing
+$k_t$ for the full kernel, homogeneity and the semigroup law give
+\[
+ 2(K_t(o)-K_t(x))=\|k_{t/2}(o,\cdot)-k_{t/2}(x,\cdot)\|_2^2.
+\]
+The derivative of the kernel row in any nonzero direction at $o$ is
+nonzero, since heat evolution is injective on distributions by the
+spectral expansion. Differentiating twice proves the assertion.
+\end{proof}
+
+\section{Strict inequalities at singular orbits}
+
+\begin{lemma}\label{strict}
+Let $\Lambda$ be a continuous linear functional on smooth invariant
+functions, nonnegative on $\cone$ and not identically zero.
+Then $\Lambda(K_t)>0$ for every $t>0$.
+\end{lemma}
+\begin{proof}
+Suppose $\Lambda(K_t)=0$. Put $s=t/2$. For any smooth test function
+$\varphi$ supported compactly in the chamber interior, its invariant
+lift is smooth and $K_s\pm\epsilon\varphi\in\cone$ for small enough
+$\epsilon>0$, by Lemma~\ref{preserve}. Apply $P_s$ and then $\Lambda$
+to get $\Lambda(P_s\varphi)=0$. Extend $\Lambda$ to a distribution
+by first averaging over the isometries defining the chamber.
+Its heat evolution at time $s$ is a smooth invariant density vanishing
+on the regular orbits, hence everywhere. Injectivity on distributions
+gives the contradiction.
+\end{proof}
+
+For example the difference of evaluations at $x\prec y$ is nonnegative
+on $\cone$ and nonzero since $f(x)>f(y)$. Indeed the group traces in
+ordered rotation angles are a constant plus $2\sum_i\cos\theta_i$,
+and the Grassmannian trace is $\sum_i\cos^2\theta_i$. For $\SU(3)$
+the trace function is $2\cos a\cos b+\cos(2b)$, with derivatives
+$-2\sin a\cos b$ and $-2\sin b(\cos a+2\cos b)$. These give strict
+decrease between distinct ordered points, including along the sides.
+This proves strict decrease of $K_t$ for the order, hence along
+minimizing rays.
+
+\subsection{Critical sets and indices}
+Consider first a chamber of ordered angles. At any angle strictly
+between its endpoints, increase the entire block of angles equal to
+it. Minus the first derivative along this curve satisfies
+Lemma~\ref{strict}, as witnessed by $f$. Thus all critical points have
+only endpoint angles. For groups these are the elements $g^2=I$.
+For Grassmannians they are the planes $W$ for which $P_W$ commutes
+with $P_E$. Conversely these are critical for every smooth invariant
+function. On groups the gradient is toral and the angular derivatives
+vanish by reflection. On Grassmannians at such a plane the symmetry
+$2P_W-I$ preserves $E$ and acts by $-I$ on the tangent space at $W$.
+
+At a zero angle use minus the second derivative as a functional,
+and at the upper endpoint use the second derivative. These are
+nonnegative on $\cone$ by evenness and one-sided monotonicity,
+permuting the angles if necessary. They are strictly positive on $f$
+and therefore on $K_t$. The mixed angular derivatives vanish at these
+vertices by separate reflection. The resulting normal signs give
+the following indices, meaning the numbers of negative directions.
+\begin{itemize}
+\item For $\SO(N)$ or $\Sp(r)$ the critical components are conjugacy
+classes of involutions, including the identity. The normal space after
+translation is the Lie algebra of the centralizer, a direct sum on the
+two eigenspaces. The Hessian is negative on the $+1$ block and positive
+on the $-1$ block. Indeed both blocks can be reduced to torus form
+independently by the stabilizer. For a $+1$ eigenspace of dimension
+$k$ over $\R$ or $\HH$, the index is $k(k-1)/2$ or $k(2k+1)$,
+respectively.
+\item For $\G_r(\F^{r+p})$ let $j=\dim_\F(W\cap E^\perp)$.
+The critical component is
+$\G_{r-j}(E)\times\G_j(E^\perp)$. The two normal blocks of
+$\operatorname{Hom}_\F(W,W^\perp)$ map $W\cap E$ into
+$W^\perp\cap E^\perp$, and $W\cap E^\perp$ into $W^\perp\cap E$.
+Independent singular value decompositions reduce these to rotations
+from angles zero and $\pi/2$, respectively. Thus the index is
+$d(r-j)(p-j)$ and the positive normal dimension is $d j^2$.
+\end{itemize}
+The tangent directions of each critical submanifold are in the Hessian
+kernel because the gradient vanishes along it. The normal signs above
+therefore prove the Morse--Bott property.
+
+On $\SU(3)$ the chamber is the triangle with vertices $O=(0,0)$,
+$P=(\pi,0)$ and $Q=(\pi,\pi/3)$. The derivatives of $f$ given above
+and Lemma~\ref{strict} exclude critical points off the vertices.
+At the vertices two independent reflection directions force vanishing
+of all first derivatives. The identity is a maximum. At the two other
+central elements, represented by $Q$, the second derivative on the
+line $QO$ is positive by Lemma~\ref{strict}, since $Q$ is the largest
+point and $f$ has positive second derivative there. Adjoint invariance
+and simplicity imply a positive definite Hessian. At $P$ the second
+derivatives in $a,b$ are respectively positive and negative by the same
+test on $PO,PQ$ and the mixed derivative is zero. The conjugacy class
+is $\CC P^2$, parametrized by the $+1$ line. Its translated normal
+space is $\mathfrak{su}(2)\oplus\R$. The $a$ direction generates the
+traceless block under conjugation and $b$ spans the scalar direction.
+Thus the normal signature is three positive, one negative.
+
+\subsection{Equivalence of level sets}
+All the strict tests used above hold along
+$f_\sigma=(1-\sigma)f+\sigma K_t$, $0\le\sigma\le1$. The critical
+manifolds are fixed, with nondegenerate normal Hessians, and the
+distinct critical values stay in strict order by the chamber order.
+On $\SU(3)$ the two minima remain equal by inversion. Choose smooth
+increasing diffeomorphisms $\psi_\sigma$ of $\R$ starting at the
+identity and transporting each initial critical value to the
+corresponding one at $\sigma$. For example integrate a time-dependent
+vector field with the prescribed velocities, cut off in disjoint
+neighborhoods of the moving values.
+
+Put $g_\sigma=\psi_\sigma^{-1}\circ f_\sigma$. Its critical values are
+constant. We solve $dg_\sigma(X_\sigma)=-\partial_\sigma g_\sigma$
+with $X_\sigma$ zero along the critical sets. Away from them use the
+gradient divided by its squared norm times the right side. Near a
+critical manifold use local coordinates $(y,z)$ with manifold $z=0$.
+The vector $w=\partial_z g_\sigma$ can replace $z$ as a coordinate by
+normal nondegeneracy. The right side, expressed in $(y,w)$, vanishes
+to second order in $w$ since the values and differentials are fixed
+on $z=0$. By integration along $sw$, $0\le s\le1$, it is a sum
+$\sum w_i b_i$ with smooth $b_i$ vanishing at $w=0$. Use $b_i$ as the
+components in the original $z$ directions. A partition of unity in
+space and parameter patches the solutions. The time-one map $\Phi$
+of this field satisfies $g_1\circ\Phi=f$. This gives
+Theorem~\ref{main} with $\psi=\psi_1$.
+
+\section{Comparing two times}
+Let $p_t(x,y)$ denote the transition density of the orbit process
+with respect to the pushforward $\mu$ of normalized volume to $C$.
+It is the average of the full heat kernel over the orbits. It is
+continuous, symmetric, strictly positive, and $p_t(o,y)=K_t(y)$.
+We will prove that
+\begin{equation}\label{cross}
+ p_s(x,y)p_s(x',y')\ge p_s(x,y')p_s(x',y)
+ \qquad (x\preceq x',\ y\preceq y')
+\end{equation}
+in the cases of Theorem~\ref{ratio}.
+
+Here is why this suffices. For $x\prec y$, compare rows $o,z$ and
+columns $x,y$ in \eqref{cross}. Integrate in $z$ against
+$p_{t-s}(o,z)d\mu(z)$ to obtain the first inequality in
+\eqref{eq:ratio} with a weak sign. Equality would force the two
+columns of $p_s$ to be proportional for all $z$, by positivity and
+continuity. Each has integral one, so they would be identical.
+Injectivity of heat flow on distributions then identifies the two
+invariant orbit measures, which contradicts $x\prec y$. The last
+inequality follows from Section~3.
+
+\subsection{A lattice inequality}
+We use the following standard facts about multivariate total
+positivity of order two \cite{KR}, with a proof for clarity.
+For coordinatewise minimum and maximum write $v\wedge w,v\vee w$.
+The property for a nonnegative function $H$ on a product of intervals is
+\begin{equation}\label{mtp}
+ H(v\wedge w)H(v\vee w)\ge H(v)H(w).
+\end{equation}
+It is preserved by products, by indicators of sets closed under these
+two operations, and by integration in any coordinate against a fixed
+positive measure when the integrals are finite. For the last assertion
+fix $r\le s$ in that coordinate and set $a=v\wedge w,b=v\vee w$ in
+the remaining ones. Put
+\[
+ A=H(v,r)H(w,s),\quad B=H(v,s)H(w,r),\quad
+ D=H(a,r)H(b,s),\quad E=H(a,s)H(b,r).
+\]
+Then $A,B\le D$ and $AB\le DE$, so
+$A+B\le D+E$ by $(D-A)(D-B)\ge0$ when $D>0$, and directly if $D=0$.
+Symmetrizing the double integral proves the assertion.
+
+One-dimensional diffusion kernels below have property \eqref{mtp}
+in their starting and ending variables. Indeed, run independent copies
+from two ordered points. If their endpoints are in reversed order,
+the continuous paths have met. Swapping the paths after their first
+meeting preserves the law by the strong Markov property, and sends
+this event into the ordered event. Apply this to two disjoint ordered
+terminal intervals and shrink them to points. This is the two-particle
+argument of Karlin and McGregor \cite{KM}.
+
+\subsection{A representation by independent coordinates}
+First consider the ordered angle chambers for $\SO,\Sp$ and the
+complex and quaternionic Grassmannians. Set
+\[
+ \begin{array}{c|c|c|c}
+ M & \phi(x) & w(x)& \gamma\\ \hline
+ \SO(2r)&\cos x&1&1\\
+ \SO(2r+1)&\cos x&\sin^2(x/2)&1\\
+ \Sp(r)&\cos x&\sin^2 x&1\\
+ \G_r(\F^{r+p})&\cos(2x)&\sin^{d(p-r+1)-1}x\cos^{d-1}x&d/2
+ \end{array}
+\]
+where $d=2,4$ in the last row. In the chamber interior define
+\[
+ D=\prod_{i<j}(\phi(\theta_j)-\phi(\theta_i)),\quad h=D^\gamma,\quad
+ L_0=\sum_i\big(\partial_i^2+(\log w)'(\theta_i)\partial_i\big).
+\]
+Then $J$ is proportional to $h^2\prod_i w(\theta_i)$ and
+\begin{equation}\label{htrans}
+ h L u=(L_0-V)(hu),\qquad V=L_0 h/h .
+\end{equation}
+The independent processes for $L_0$ are the one-angle processes
+on $\SO(2),\SO(3),\Sp(1)$ and the lines in $\F^{p-r+2}$, respectively,
+with reflection where appropriate. This description also fixes their
+endpoint conditions. Real projective spaces have one angle and the
+one-dimensional argument already proves \eqref{cross}.
+
+Both $L_0D/D$ and $\Delta D/D$, with $\Delta$ the flat angular
+Laplacian, are constants. Indeed the one-variable operators act
+triangularly on powers of $\phi$ by direct differentiation. Their sum
+applied to the Vandermonde is alternating with no increase in degree,
+so is a constant multiple of it. Hence
+\[
+ V=\gamma L_0D/D+\gamma(\gamma-1)|\nabla\log D|^2.
+\]
+This is constant except possibly for quaternionic Grassmannians. In
+that case $|\nabla\log D|^2=\Delta D/D-\Delta\log D$ and the second
+term, including its minus sign, equals
+\[
+ 2\sum_{i<j}\bigl(\csc^2(\theta_i-\theta_j)+
+                      \csc^2(\theta_i+\theta_j)\bigr).
+\]
+Consequently $V$ is bounded below, and $e^{-\epsilon V}$ extended by
+zero off the strictly ordered region satisfies \eqref{mtp} for every
+$\epsilon>0$. Indeed for $0<y<x<\pi/2$ and $g(v)=\csc^2 v$,
+\[
+ \partial_x\partial_y\bigl(g(x-y)+g(x+y)\bigr)
+ =-g''(x-y)+g''(x+y)\le0 .
+\]
+Here $g''=6\csc^4-4\csc^2$ and $\sin(x-y)\le\sin(x+y)$.
+For incomparable pairs the rectangle between them lies in the ordered
+two-coordinate region, so integration of this inequality proves
+\eqref{mtp} for each exponential factor. For comparable pairs it is
+an equality. The strictly ordered region is closed under coordinatewise
+minimum and maximum.
+
+For $\SU(3)$ take independent Brownian motions in $a\in\R$ and
+$b\in[0,\infty)$, reflecting at $b=0$, with generator
+$L_0=\frac12\partial_a^2+\frac16\partial_b^2$. Use the region
+$3b<a<\pi$ in this half-plane and
+\[
+ h=\sin a\sin((a+3b)/2)\sin((a-3b)/2).
+\]
+The region is closed under minimum and maximum. The function $h$
+is positive there, even in $b$, and vanishes on the other two sides.
+Identity \eqref{htrans} holds with $V=-2$ by direct differentiation.
+
+\subsection{Passage from a finite time partition}
+Write $Z$ for the independent coordinate processes just specified.
+Kill them upon collision in the ordered case, or upon reaching
+$a=3b$ or $a=\pi$ in the triangular case. Call this time $\tau$.
+For interior $x$ and any smooth invariant $f_0$, \eqref{htrans} yields
+\begin{equation}\label{fk}
+ h(x)P_s f_0(x)=
+ \E_x\left[\mathbf1_{\{\tau>s\}}\,
+    e^{-\int_0^s V(Z_u)\,du}h(Z_s)f_0(Z_s)\right].
+\end{equation}
+Indeed apply the time-dependent diffusion formula to
+$hP_{s-u}f_0$ with the exponential weight, stopped short of the
+killing boundary. At other endpoints the functions are smooth even
+extensions in the corresponding angular coordinates. Equivalently
+they lift to smooth radial functions on the rank-one factors.
+One may take the limit by bounded convergence, since $V$ is bounded
+below and $h$ vanishes on the killing boundary.
+
+Divide $[0,s]$ into $2^k$ equal intervals of length $\epsilon$.
+Require the process to stay in the region at partition times and
+multiply by the weights $e^{-\epsilon V}$ at the right endpoints.
+The product of these factors and all the one-dimensional transition
+densities satisfies \eqref{mtp} in all the space variables simultaneously.
+Integrating the intermediate variables against the product reference
+measure gives a kernel with \eqref{mtp}, hence \eqref{cross}.
+
+The weighted terminal measures converge to those of \eqref{fk} before
+multiplication by $h(Z_s)f_0(Z_s)$. For surviving paths this is ordinary
+Riemann sum convergence. A path hitting a killing face before $s$ crosses
+it immediately almost surely and is eventually excluded. For a collision,
+two equal independent copies exchange order arbitrarily soon. Indeed
+the event that they keep one weak order for some initial interval has
+probability zero or one by the Brownian germ zero-one law applied to
+their independent rank-one realizations. Symmetry and the absence
+of atoms at positive times exclude probability one. Use the strong
+Markov property at collision. On the triangle an ordinary Brownian
+normal component crosses a straight side immediately. At the origin
+it suffices that $a$ becomes negative immediately. An endpoint on a
+killing face at the fixed time $s$ has probability zero. The weights
+are uniformly bounded above, giving the asserted convergence.
+
+Finally, integrate the partition version of \eqref{cross} over two small
+ordered terminal boxes for strictly ordered interior endpoints and
+pass to the limit. The limiting kernel relative to product reference
+measure is a positive constant times $h(x)h(y)p_s(x,y)$ by \eqref{fk}
+and the density formula. Shrinking the boxes and canceling these
+positive factors proves \eqref{cross} in the interior. Continuity of the
+orbital kernel gives the inequality for weak coordinate orders and
+on every face, including the pole. This proves Theorem~\ref{ratio}.
+
+\section{The logarithmic time derivative}
+We prove the assertions about critical points for two more functions.
+A strict increase between two times alone would allow an instantaneous
+derivative to vanish, even away from the critical sets.
+
+\begin{theorem}\label{scores}
+In the cases of Theorem~\ref{ratio} one has
+\[
+ \partial_t\log\frac{K_t(y)}{K_t(x)}>0\quad(x\prec y,\ t>0).
+\]
+For $0<s<t$ each of
+\[
+ A_t=-\partial_t\log K_t,\qquad B_{s,t}=\log K_s-\log K_t
+\]
+obeys all the conclusions of Theorem~\ref{main} in place of $K_t$.
+In particular the Hessians of $\log K_t$ at the fixed critical orbits
+move strictly towards zero on each of the positive and negative
+normal blocks described in Section~3.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{ratio} we have $A_t\in\cone$. To get the strict
+assertions we need one further consequence of the partition argument.
+For fixed interior $x$, its terminal kernel satisfies \eqref{mtp} in
+the terminal variables. This property passes to $h(y)p_s(x,y)$.
+Indeed, for two terminal boxes with distinct centers in each coordinate,
+use the same small radius in every interval. On their product the
+minimum and maximum operation just permutes coordinates between
+the two copies. It preserves product reference measure and maps the
+product bijectively to the product of the two boxes with the sorted
+centers. Integrate \eqref{mtp}, pass to the limit and shrink the boxes.
+All four centers are in the interior by the lattice property. By
+continuity we can now allow ties and let $x$ approach the pole.
+Consequently $h K_s$ satisfies \eqref{mtp} in the interior. For one
+angle this property is automatic and we take $h=1$.
+
+Set $J_s=J K_s^2$. Since $J/h^2$ is a product of individual weights,
+$\nabla^2\log J_s$ has nonnegative off-diagonal entries. To see this,
+take logarithms of \eqref{mtp} for a small coordinate rectangle and
+divide by its area. Also
+$\nabla^2\log J_s=H+2\nabla^2\log K_s$ is bounded above as a quadratic
+form on compact positive time intervals, by $H\le0$ and smoothness.
+For $0<u\le v$ define
+\[
+ Q_{u,v} b=\frac{P_{v-u}(K_u b)}{K_v}.
+\]
+The product rule gives
+\[
+ \partial_v Q_{u,v} b
+ =J_v^{-1}\sum_i D_i\partial_i(J_v\partial_i Q_{u,v} b),
+ \qquad Q_{u,v} A_u=A_v .
+\]
+In particular $Q_{u,v}$ preserves $\cone$. The calculation in
+Lemma~\ref{preserve} with $J_v$ now bounds the reaction term above by
+a constant times the energy, since the off-diagonal entries still have
+the required signs. Differentiating the weight contributes another
+such term, as $|\partial_v\log K_v|$ is bounded. Face fluxes still
+vanish. Gronwall's inequality gives the assertion.
+
+At the pole the Hessian of $A_v$ is negative definite. Indeed
+$\nabla K_v(o)=0$ for all $v$, so
+\[
+ (\Delta A_v)(o)=-\partial_v^2\log K_v(o)<0 .
+\]
+The second derivative of the logarithm is the
+variance of the eigenvalues in the heat trace, with probabilities
+proportional to multiplicity times $e^{-v\lambda}$. This uses homogeneity
+and normalized volume. The Hessian at $o$ is a scalar multiple of the
+metric. On the section this follows by sign changes and permutations,
+or by permutation symmetry on the trace-zero plane for $\SU(3)$,
+and every tangent vector can be moved into the section.
+
+Apply the interior strong maximum principle of Lemma~\ref{preserve}
+to the first derivatives of $A_v$ with $J_v$ in place of $J$.
+The strict pole Hessian excludes an identically vanishing derivative
+at earlier times. Thus $A_v$ has strictly negative partial derivatives
+in the interior. For $\Lambda$ as in Lemma~\ref{strict}, repeat its
+perturbation argument with $A_u$ at $u=t/2$ and $Q_{u,t}$ in place of
+$P_{t/2}$. The adjoint on distributions is injective, since it is
+heat evolution between multiplications by smooth positive functions.
+It also smooths, so $\Lambda(A_t)>0$. Integration from $s$ to $t$
+gives $\Lambda(B_{s,t})>0$.
+
+This applies to differences of evaluations and to every first and
+second derivative test of Section~3. The critical set, normal
+signatures and level equivalence therefore follow by exactly the
+same interpolation, completing the proof.
+\end{proof}
+
+In particular $K_t/K_s$ itself for $t>s$ has the same critical
+manifolds, with the positive and negative normal spaces interchanged.
+The conclusion follows by applying the decreasing function $e^{-x}$
+to $B_{s,t}$.
+
+\section{A sharp obstruction for real Grassmannians}
+
+\begin{theorem}\label{real}
+On every real Grassmannian in Section~1 of rank at least two,
+\eqref{cross} fails for all sufficiently small positive times.
+The four orbits giving a reversed inequality can be chosen in any
+prescribed interior neighborhood and kept fixed as time tends to zero.
+\end{theorem}
+
+\begin{proof}
+Work in the interior and put $b=\sqrt{J}$, choosing the constant
+so that $d\mu=J\,d\theta$. Conjugation by $b$ takes the radial
+operator to $\Delta-U$ for the flat Laplacian and $U=\Delta b/b$.
+In the notation of Section~4, $b$ is a constant times $h\prod_i
+\sqrt{w(\theta_i)}$. Hence $U$ differs from $V$ only by one-variable
+terms. The calculation there is algebraic and still holds for $d=1$,
+$\gamma=1/2$. For distinct indices $i,j$ we obtain
+\[
+ U_{ij}=\partial_i\partial_j U
+ =\tfrac12\bigl(g''(\theta_i-\theta_j)-g''(\theta_i+\theta_j)\bigr)>0,
+ \qquad g(v)=\csc^2 v .
+\]
+The sign is strict since $|\sin(\theta_i-\theta_j)|<
+\sin(\theta_i+\theta_j)$ in the interior.
+
+We record the local expansion needed here. In a sufficiently small
+ball about any interior point, uniformly for $x,y$ in the ball,
+\begin{equation}\label{local}
+ b(x)b(y)p_s(x,y)
+ =G_s(x-y)\big(1-s I(x,y)+O(s^2)\big),\qquad
+ I(x,y)=\int_0^1 U((1-v)x+vy)\,dv ,
+\end{equation}
+where $G_s(z)=(4\pi s)^{-r/2}\exp(-|z|^2/(4s))$.
+
+Here are details ensuring that the singularities outside the ball
+have no effect on \eqref{local}. First extend $U$ from a larger compact
+interior ball to a smooth compactly supported potential on $\R^r$.
+The flat heat kernel $q_s$ with this potential divided by $G_s(x-y)$
+is the Brownian bridge expectation of
+$\exp(-s\int_0^1 U((1-v)x+vy+\sqrt{2s}\,\beta_v)\,dv)$,
+where $\beta$ is a standard bridge on $[0,1]$. This follows by
+conditioning Brownian motion in the Feynman--Kac formula. Taylor
+expansion, centering of the bridge and bounded second derivatives of
+the extension give $1-sI+O(s^2)$. Differentiating this expectation
+in either endpoint gives an $O(s)$ bound on its first derivatives.
+
+For fixed $y$ multiply $u_s(z)=b(z)b(y)p_s(z,y)$ by a smooth cutoff
+$\chi$ supported where the extension agrees with $U$, equal to one on
+a smaller concentric ball containing the allowed $x,y$. This product has
+initial distribution $\delta_y$ and solves the flat equation with
+additional source
+$-2\operatorname{div}(u_s\nabla\chi)+u_s\Delta\chi$.
+The mass of $u_s$ on the support of the cutoff is bounded uniformly
+by normalization of $p_s$ and the positive lower bound for $b$ there.
+By Duhamel's formula, after integration by parts, the error from
+$q_s(x,y)$ is controlled by the integral over $0<\tau<s$ of a constant
+times $\sup_z(|q_\tau(x,z)|+|\nabla_z q_\tau(x,z)|)$ on the support
+of the cutoff derivatives. At positive distance $\delta$ from this
+support the last bound is $O(\exp(-\delta^2/(8\tau)))$ by the Gaussian
+and the bridge estimate. Take the final ball so small that its
+diameter is less than $\delta/2$. The error divided by $G_s(x-y)$
+is then exponentially small, proving \eqref{local}.
+
+Choose $x=y$ in this ball, $x'=x+\epsilon e_i$,
+$y'=y+\epsilon e_j$ for small fixed $\epsilon>0$. In the logarithm of
+the left product of \eqref{cross} divided by the right product, the
+$b$ factors cancel. The Gaussian contribution also vanishes since
+the two displacements are orthogonal. But
+\[
+ \partial_{x_i}\partial_{y_j}I(x,y)
+ =\int_0^1 v(1-v)U_{ij}((1-v)x+vy)\,dv>0 .
+\]
+Thus the mixed finite difference of $I$ is strictly positive.
+It enters the logarithm with coefficient $-s$, and the $O(s^2)$
+remainder cannot change its sign for sufficiently small $s$.
+\end{proof}
+
+This classifies the validity of \eqref{cross} for all positive times
+among the Grassmannians considered here. The failure concerns two
+arbitrary starting orbits. It leaves the two-time comparison from
+the pole on higher-rank real Grassmannians undecided.
+
+\begin{thebibliography}{9}
+\bibitem{BGO}H.~I. Bozma, W.~D. Gillam and F.~\"Ozt\"urk,
+\emph{Morse--Bott functions on orthogonal groups},
+\href{https://arxiv.org/abs/1807.05863}{arXiv:1807.05863}.
+\bibitem{C}\basepaper.
+\bibitem{KM}S.~Karlin and J.~McGregor,
+\href{https://msp.org/pjm/1959/9-4/pjm-v9-n4-p13-s.pdf}{\emph{Coincidence probabilities}},
+Pacific J. Math. \textbf{9} (1959).
+\bibitem{KR}S.~Karlin and Y.~Rinott,
+\emph{Classes of orderings of measures and related correlation inequalities.
+I. Multivariate totally positive distributions},
+\href{https://doi.org/10.1016/0047-259X(80)90065-2}{J. Multivariate Anal.
+\textbf{10} (1980), 467--498}.
+\bibitem{Price}T.~M. Price, \emph{An inequality for the heat kernel on an Abelian
+Cayley graph}, \href{https://arxiv.org/abs/1612.07306}{arXiv:1612.07306}.
+\bibitem{RR}H.~Remling and M.~R\"osler,
+\emph{Convolution algebras for Heckman--Opdam polynomials derived from compact
+Grassmannians}, \href{https://arxiv.org/abs/0911.5123}{arXiv:0911.5123}.
+\end{thebibliography}
+\end{document}

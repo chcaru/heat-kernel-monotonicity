@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software or the accompanying results, please cite the paper."
-title: "Geodesic monotonicity of heat kernels on compact classical groups — verification code"
+title: "Heat kernels on compact classical groups and Grassmannians — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
   integer certificate for SU(4), exact checks for SU(5) through SU(7),
-  Lean 4 proofs of selected inequalities,
-  and exploratory character sums on SU(n).
+  Lean 4 proofs of selected inequalities, checks of heat profiles and
+  transition densities on Grassmannians, and character sums on SU(n).
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -23,4 +23,6 @@ keywords:
   - special orthogonal group
   - compact symplectic group
   - alcove
+  - Grassmannian
+  - total positivity
   - trigonometric inequality

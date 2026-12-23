@@ -2,6 +2,8 @@
 
 [Main paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
 
+[Heat profiles on groups and Grassmannians](paper/heat-profiles.pdf) · [LaTeX](paper/heat-profiles.tex) · [Paper guide](PAPERS.md)
+
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
 paper studies the standard bi-invariant metrics. On SU(n) the metric is
@@ -47,6 +49,24 @@ It uses exact arithmetic for a finite collection of inequalities and
 analytic estimates for the omitted terms. The two time ranges meet at
 t = 2/5. Neither proof samples a time grid.
 
+## Heat profiles and angular order
+
+The [second paper](paper/heat-profiles.pdf) proves strict geodesic
+decrease on compact real (unoriented), complex and quaternionic
+Grassmannians. On these spaces and the positive groups in the table,
+the heat kernel has the same critical manifolds and normal Hessian signs
+as a trace function. Its level sets are smoothly equivalent to the
+trace levels after an increasing change of values.
+
+For the positive groups, the complex and quaternionic Grassmannians
+and real projective spaces, the logarithm of the ratio of the heat at
+a farther orbit to that at a nearer orbit has **strictly positive time
+derivative** whenever the orbits are distinct and ordered in each angular
+coordinate. This includes normalization by the heat at the pole.
+Theorem 6.1 proves a local failure of the underlying transition-density
+inequality for higher-rank real Grassmannians. The ratio from a fixed
+pole on those spaces is still open here.
+
 ## Reproduction
 
 For the addendum, run these from the repository root with Python 3.10
@@ -63,6 +83,17 @@ shell and character coefficients by separate methods and verifies the
 polynomial inequalities. They share code for the final comparisons.
 The optional last program uses mpmath to compare truncated expansions
 at the join. It provides a diagnostic for the scale and sign.
+
+These optional numerical checks of the second paper use mpmath.
+The first compares spectral projections at two truncation levels.
+The second checks the predicted sign and short-time coefficient of a
+reversed minor on the real Grassmannian of two-planes in four-space
+using two Legendre kernels. The proofs in this paper are analytic.
+
+```
+python verify/check_profiles.py
+python verify/check_real_minors.py
+```
 
 Run the optional checks below from the repository root. These three files
 use only the Python 3 standard library.
@@ -87,12 +118,13 @@ spectral tail. See [the derivation](results/checks-2026-12-23.md).
 of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
 selected bounds in Appendix A. The full theorems are not formalized.
 
-To build the paper, run twice in `paper/` with an AMS LaTeX installation
-that includes TikZ, microtype, geometry and hyperref.
+To build the papers, run twice in `paper/` with an AMS LaTeX installation
+that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
 
 ```
 pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error higher-su.tex
+pdflatex -halt-on-error heat-profiles.tex
 ```
 
 ## Exploratory numerical work and correction
