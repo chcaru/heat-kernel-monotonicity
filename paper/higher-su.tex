@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\basepaper}{\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6c9c117546455f2e9aa0c6ba0e23c907f70884ea/paper/su-n-heat-kernel.pdf}{C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact classical groups}, revision \texttt{6c9c117} (2026)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\raggedbottom
+\hypersetup{pdftitle={The edge derivative on SU(5), SU(6) and SU(7)},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 65G20}
+\keywords{Heat kernel, special unitary group, geodesic monotonicity, cut locus, exact arithmetic}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\title[The edge derivative on three further groups]{The edge derivative on $\SU(5)$, $\SU(6)$ and $\SU(7)$}
+\begin{document}
+\begin{abstract}
+We give a computer-assisted proof that each of these three groups has
+a minimizing geodesic with an interval of heat-kernel increase at
+every positive time. A finite list of algebraic inequalities closes the
+gap between the small- and large-time estimates. In particular the
+possible exceptional times left by the general argument in \cite{C}
+are absent through degree seven.
+\end{abstract}
+\maketitle
+
+\section{One sign suffices}
+Use the metric $-\tr(XY)$, the heat equation $\partial_t K=\Delta K$
+and Haar probability measure. Write $K_t(g)$ for the heat kernel
+with pole at the identity. Put $m=n-1$, $u_0=1/m$ and
+\[
+ F_t(u)=K_t\big(\diag(e^{2\pi i u}I_m,e^{-2\pi i m u})\big).
+\]
+\begin{theorem}\label{main}
+If $n\in\{5,6,7\}$ then $F_t'(u_0)<0$ for every $t>0$.
+Consequently, for each such $t$, the heat kernel increases on an open
+subinterval of a minimizing geodesic before its cut point.
+\end{theorem}
+
+To see the consequence, take the trace-zero angles
+\[
+ x(u)=2\pi(\underbrace{u,\ldots,u}_{m-1},u-1,1-mu).
+\]
+For $1/n\le u\le 2/n$ their spread is $2\pi$, so they give a shortest
+logarithm. At its exponential the first $m$ eigenvalues coincide.
+Averaging the radial velocity over those $m$ positions gives
+$(u-u_0)x'(u)$. Thus the radial derivative is $(u-u_0)F_t'(u)$
+by \cite[Lemmas 2.1 and 4.2]{C}. Take $u$ just below $u_0$ and use
+continuity along the radius.
+
+We prove the sign by the wrapped expansion for $0<t\le2/5$ and
+the character expansion for $t\ge2/5$. There is no discretization of
+time. The finite computations use the parameters below. The final
+two columns count highest weights and polynomial coefficients.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Shell cutoff $L$ & Lifts with $\ell<L$ & Spectral cutoff $J$
+& Weights & Coefficients\\
+\midrule
+5&6&35&1200&3839&1177\\
+6&10&91&1900&20331&1866\\
+7&16&364&2850&101145&2803\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Wrapped expansion}
+Write $T=\pi^2/t$, $d=\binom m2$, $p=\binom n2$ and
+$\Vd(z)=\prod_{i<j}(z_i-z_j)$. Set $w_i=m+1-2i$ for $i\le m$,
+$w_n=0$, and
+\[
+ y=(u,\ldots,u,1-mu),\qquad
+ P=mn\pi\cot(\pi/m).
+\]
+For $k\in\Z^n$ with $\sum k_i=-1$, define
+\begin{align*}
+ \ell(k)&=\tfrac m2(|k|^2-1)-k_n,\\
+ C_k(u)&=[h^d]\Vd(y+hw+k)\exp(-2Th\langle w,k\rangle).
+\end{align*}
+Here $|k|^2$ is odd. If it is one then $k_n\le0$,
+and otherwise $m(|k|^2-1)/2>|k|$. Thus $\ell$ is a nonnegative integer. At $u_0$,
+$|y+k|^2=(m-1+2\ell)/m$ and $\partial_u|y+k|^2=-2nk_n$.
+The following polynomials use values at $u=u_0$.
+\[
+ A_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell} C_k,\qquad
+ B_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell}(C_k'+2nTk_n C_k).
+\]
+By the wrapped formula \cite[(13)]{C}, $-F_t'(u_0)$ has the sign of
+\begin{equation}\label{poly}
+ \sum_{\ell\ge0}e^{-2\ell T/m}(B_\ell(T)-P A_\ell(T)).
+\end{equation}
+Indeed the denominator's first nonzero coefficient is
+$\pi^d\Vd(w_1,\ldots,w_m)\sin^m(\pi(nu-1))$ at order $d$.
+It is positive at $u_0$ and has logarithmic derivative $P$ there.
+The alternating numerator has no lower powers in $h$. Its common
+Gaussian in $h^2$ can therefore be dropped. Its overall sign before
+differentiation is $(-1)^m$, accounting for the sign above.
+
+\subsection*{Finite shells}
+For $t\le 2/5$ we have $T\ge T_0=24$. Use the lower bound
+$E=\sum_{j=0}^{40}(48/m)^j/j!<e^{2T_0/m}$.
+For $P$ take the interval $[P_-,P_+]$ obtained from
+$3.14159<\pi<3.14160$ and the following bounds on $\cot(\pi/m)$,
+\[
+ \{1\},\qquad [1.37638,1.37639],\qquad [1.73205,1.73206]
+\]
+for $m=4,5,6$, respectively. For $m=5$ the square is $1+2/\sqrt5$.
+All displayed finite decimals in bounds denote rationals.
+
+For $A_0,B_0$ both degrees are at most $m-1$, by the nearest-lift
+calculation of \cite[Proposition 5.1]{C}. Define
+\[
+ U=\min_{\substack{0\le i\le m-1\\P'\in\{P_-,P_+\}}}
+ \frac{[x^i]\big(B_0(T_0+x)-P'A_0(T_0+x)\big)}
+      {\binom{m-1}{i}T_0^{m-1-i}}.
+\]
+By coefficient comparison $B_0-PA_0\ge U T^{m-1}$. For the other
+finite shells set
+\[
+ V=\sum_{\ell=1}^{L-1}\sum_{i=0}^{d+1}
+   E^{-\ell}T_0^{i-m+1}\max_{P'\in\{P_-,P_+\}}
+   \big|[T^i](B_\ell-P'A_\ell)\big|.
+\]
+For every nonzero term the calculation checks $m(i-m+1)\le2\ell T_0$.
+Hence $T^{i-m+1}e^{-2\ell T/m}$ decreases on this range and $V T^{m-1}$
+bounds the absolute contribution of these shells.
+
+\subsection*{An infinite tail bound}
+For $\ell\ge L$ put $r^2=(m-1+2\ell)/m$ and
+$W=1+\lfloor|w|\rfloor$. Note that $r\ge3/2$.
+In the complex polydisc $|h|\le1/(WTr)$,
+$|u-u_0|\le1/(nTr)$, the vector $z=y+hw+k$ satisfies
+$|z|\le r+2/(Tr)<1.05r$. Thus
+\[
+ |\Vd(z)|\le\big(\sqrt{2/m}\,|z|\big)^p\le r^p
+\]
+by the arithmetic-geometric mean inequality applied to the squared
+moduli of the pair differences, whose sum is $n|z|^2$.
+The exponential in $C_k$ has modulus at most $e^2<8$ since
+$\langle w,k\rangle=\langle w,y(u_0)+k\rangle$.
+Cauchy's estimates give
+\[
+ |C_k|\le 8r^p(WTr)^d,\qquad
+ |C_k'|\le 8r^p(WTr)^d nTr .
+\]
+As $|k_n|\le r$ and $P<n m^2\le nTr$, the combined absolute bound
+per lift before the shell exponential is
+$32nW^dT^{d+1}r^{p+d+1}$. At most $(3r)^m$ choices occur in a shell,
+since the first $m$ coordinates determine the last one.
+
+Here $p+d+1+m=2p+1$, so we may bound the resulting power by
+$r^{2p+2}$. Also $m(d+2-m)\le2LT_0$. After division by $T^{m-1}$
+one can therefore use $T_0$ for all remaining terms. With
+\[
+ R=E^{-1}\left(1+\frac{2}{m-1+2L}\right)^{p+1}<1
+\]
+bounding the ratio of successive majorants, the normalized tail is at most
+\[
+ Z=\frac{32n\,3^m W^d T_0^{d+2-m}}{E^L(1-R)}
+       \left(\frac{m-1+2L}{m}\right)^{p+1}.
+\]
+The finite tests yield the following outward bounds.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $U$ exceeds & $V$ below & $Z$ below\\
+\midrule
+5 & 33 & 0.001 & $10^{-10}$\\
+6 & 670 & 0.06 & $10^{-7}$\\
+7 & 64000 & 64 & 0.001\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $U>V+Z$, proving positivity in \eqref{poly}.
+
+\section{Character expansion}
+Take $t\ge2/5$ and put $q=e^{-t/n}\le q_0=5n/(5n+2)$.
+Let $x_1>\cdots>x_n=0$ be integers, $\lambda_i=x_i-n+i$,
+$S=\sum x_i$, $b_n=\prod_{i=1}^{n-1}i!$, and
+\[
+ c=\frac{n^2(n^2-1)}{12},\quad
+ j=n\sum_i x_i^2-S^2-c,\quad D_\lambda=\frac{\Vd(x)}{b_n}.
+\]
+These give $j=nC_\lambda$ and the dimension of the representation.
+Write $r_{\lambda,k}$ for the multiplicity at frequency $k$ on
+$\diag(zI_m,z^{-m})$, $z=e^{2\pi i u}$. Put
+\[
+ a_j=\sum_{\lambda:\,nC_\lambda=j}D_\lambda\sum_k r_{\lambda,k}
+       k\frac{\sin(2\pi k/m)}{\sin(2\pi/m)} .
+\]
+Since the first nontrivial representation and its dual have $j_0=n^2-1$,
+the character series gives
+\begin{equation}\label{eq:spec}
+ -\frac{F_t'(u_0)}{2\pi\sin(2\pi/m)\,q^{j_0}}
+ =\sum_{j\ge j_0} a_j q^{j-j_0},\qquad a_{j_0}=2nm .
+\end{equation}
+
+\subsection*{Computing frequencies}
+Write $|\lambda|=\sum\lambda_i$. In the branching rule
+\cite[Theorem 1]{RS} each $(n-1)$-tuple
+$x_{i+1}\le y_i<x_i$ contributes $\Vd(y)/b_m$ at frequency
+\[
+ k=n\left(\sum_{i=1}^m y_i-\binom m2\right)-m|\lambda|.
+\]
+Alternatively, putting $v=z^{-n}$, the character is
+\[
+ \frac{z^{|\lambda|}}{(1-v)^m}
+   \sum_{i=1}^n(-1)^{n+i}\frac{\Vd(x_{\widehat i})}{b_m}v^{x_i}.
+\]
+This follows by expanding the last row in the Weyl alternant at
+$(1,\ldots,1,v)$ and taking the confluent limit in the first $m$
+rows. Each minor divided by their Vandermonde is a dimension in
+$m$ variables. The last variable has degree at most $\lambda_1$ by
+interlacing, so expanding $(1-v)^{-m}$ only through that degree
+suffices. Both formulas yield the same $a_j$ in the certificate.
+
+\subsection*{Bounding the omitted terms}
+Projection of the centered $x$ onto $e_1-e_n$ gives
+$x_1\le X_j=\sqrt{2(j+c)/n}$. Thus at most $X_j^m/m!$ labels occur,
+and $D_\lambda\le X_j^p/b_n$. The degree in the last variable is
+between $0$ and $\lambda_1$, and $\lambda_1\le|\lambda|\le m\lambda_1$.
+Consequently $|k|\le mX_j$. The sine quotient has modulus at most two,
+and $\sum_k r_{\lambda,k}=D_\lambda$. With $a=\lceil n^2/2\rceil$
+and $j>J$ we have
+\[
+ |a_j|\le H_j=\frac{2m}{m!\,b_n^2}\left(\frac{2(j+c)}n\right)^a .
+\]
+Indeed the exponent of $X_j$ before rounding is $m+2p+1=n^2$.
+For each of the three cutoffs, exact rational evaluation gives
+\[
+ r_*=q_0\left(1+\frac1{J+1+c}\right)^a<1,\qquad
+ \frac{H_{J+1}q_0^{J+1-j_0}}{1-r_*}<10^{-6}.
+\]
+This bounds the absolute tail in \eqref{eq:spec}.
+
+\subsection*{Certifying every remaining time}
+Let $N=J-j_0$, $p_0(q)=\sum_{i=0}^N a_{i+j_0}q^i$ and
+$q_0=A/B$ in lowest terms. Every coefficient of
+\begin{equation}\label{eq:integer}
+ B^N(1+X)^N\left[10^6p_0\left(\frac{AX}{B(1+X)}\right)-1\right]
+\end{equation}
+is positive in each case. For $m=4,6$ the sine quotients are
+$0,\pm1$. For $m=5$ they are $0,\pm1,\pm(\sqrt5-1)/2$.
+For an entry $x+y(\sqrt5-1)/2$ compare $2x-y$ and $-y\sqrt5$ by
+signs and integer squares. In particular, no floating-point test
+decides a coefficient sign. Nonnegative $X$ covers $[0,q_0)$ and
+the leading coefficient gives the endpoint. Thus $p_0>10^{-6}$
+on the entire interval and \eqref{eq:spec} is positive.
+This proves Theorem~\ref{main} subject to the finite checks below.
+
+\section{Reproduction and scope}
+Both scripts are in the \href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{\texttt{verify/} directory of the project repository}.
+Run each with Python 3.10 or later. Only the standard library is needed.
+The primary check is \texttt{check\_higher.py}.
+It enumerates the lifted vectors by the sum of the first $m$ squares
+$(1+mk_i)^2$ and the last square $(mk_n)^2$, bounded together by
+$m(m-1+2(L-1))$. It multiplies differences through degree $d$ in $h$,
+differentiating in $u$ by the product rule. For \eqref{eq:integer}
+the starting entries are $10^6 a_{i+j_0}A^i B^{N-i}$, with $B^N$
+subtracted at index zero. For $j=0,\ldots,N-1$ add entry $i$ to entry
+$i+1$ for $i=j,j-1,\ldots,0$. This applies the factor $1+X$ to the
+current prefix before adjoining the next monomial.
+
+The separate audit \texttt{audit\_higher.py} uses a different splitting of the
+angles and polynomial interpolation, direct interlacing and a binomial
+expansion with a rational lower bound for every coefficient. Both
+programs check the same finite coefficient data. Neither program verifies the
+analytic reduction. The argument here makes no assertion about the
+absence of exceptional times on $\SU(n)$ for $n\ge8$.
+
+\begin{thebibliography}{9}
+\bibitem{C}\basepaper.
+\bibitem{RS}C.~S. Rajan and S.~Shrivastava,
+\emph{Relative Weyl character formula, relative Pieri formulas and branching
+rules for classical groups}, \href{https://arxiv.org/abs/2310.00323}{arXiv:2310.00323}.
+\end{thebibliography}
+\end{document}

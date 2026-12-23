@@ -3,7 +3,8 @@ message: "If you use this software or the accompanying results, please cite the 
 title: "Geodesic monotonicity of heat kernels on compact classical groups — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
-  integer certificate for SU(4), Lean 4 proofs of selected inequalities,
+  integer certificate for SU(4), exact checks for SU(5) through SU(7),
+  Lean 4 proofs of selected inequalities,
   and exploratory character sums on SU(n).
 authors:
   - family-names: Caruso

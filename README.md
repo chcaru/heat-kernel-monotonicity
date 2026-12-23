@@ -1,21 +1,22 @@
 # Geodesic monotonicity of heat kernels on compact classical groups
 
-[Manuscript (PDF)](paper/su-n-heat-kernel.pdf) · [LaTeX source](paper/su-n-heat-kernel.tex)
+[Main paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
 paper studies the standard bi-invariant metrics. On SU(n) the metric is
 −tr(XY). On SO(N) and compact Sp(r) in U(2r) it is −tr(XY)/2.
 
-| Group | Result in Theorem 1.1 |
+| Group | Result including the addendum |
 | --- | --- |
 | SO(N), N ≥ 2, and Sp(r), r ≥ 1 | Strict decrease at every positive time |
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
-| Each fixed SU(n), n ≥ 5 | A rise for all positive times outside a possibly empty finite set, including all sufficiently small and sufficiently large times |
+| SU(5), SU(6), SU(7) | A rise at **every** positive time by a computer-assisted proof |
+| Each fixed SU(n), n ≥ 8 | A rise for all positive times outside a possibly empty finite set, including all sufficiently small and sufficiently large times |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
-positive time. For n ≥ 5, no exceptional time is known to exist.
+positive time. No exceptional time is known for n ≥ 8.
 
 ## How the proofs work
 
@@ -37,11 +38,31 @@ positive time. For n ≥ 5, no exceptional time is known to exist.
   possible exceptions. Appendix A eliminates all of them for SU(4)
   by bounding the Gaussian sum for t ≤ 1 and the character sum for t ≥ 1.
 
-**All proofs can be checked by hand.** Section 5 derives the Gaussian
+**The main paper can be checked by hand.** Section 5 derives the Gaussian
 formula from the character expansion by Poisson summation, including
 the normalization and the sign at the cut locus.
 
+The **addendum** proves the derivative sign for three more groups.
+It uses exact arithmetic for a finite collection of inequalities and
+analytic estimates for the omitted terms. The two time ranges meet at
+t = 2/5. Neither proof samples a time grid.
+
 ## Reproduction
+
+For the addendum, run these from the repository root with Python 3.10
+or later. The first two programs use only the standard library.
+
+```
+python verify/check_higher.py
+python verify/audit_higher.py
+python verify/compare_edges.py
+```
+
+The first program performs the finite checks. The second recomputes the
+shell and character coefficients by separate methods and verifies the
+polynomial inequalities. They share code for the final comparisons.
+The optional last program uses mpmath to compare truncated expansions
+at the join. It provides a diagnostic for the scale and sign.
 
 Run the optional checks below from the repository root. These three files
 use only the Python 3 standard library.
@@ -71,6 +92,7 @@ that includes TikZ, microtype, geometry and hyperref.
 
 ```
 pdflatex -halt-on-error su-n-heat-kernel.tex
+pdflatex -halt-on-error higher-su.tex
 ```
 
 ## Exploratory numerical work and correction
