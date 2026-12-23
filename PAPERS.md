@@ -92,15 +92,33 @@ with failure of geodesic decrease even at the reversal time. The
 manuscript cites the exact revisions of both companion proofs. Archive
 both verification programs with any submission of Section 6.
 
+### Moving zeros of Jacobi heat kernels and a comparison on the real Grassmannian of two-planes in four-space
+
+[Paper](paper/moving-zeros.pdf) · [Source](paper/moving-zeros.tex)
+
+Keep as a separate analysis paper. Lead with simplicity, strictly
+negative velocity and interlacing of the zeros for the whole Jacobi
+parameter range. Theorem 4.1 locates the nth zero, including the first
+correction, by counting the windings of a limiting theta function.
+Compare the finite polynomial calculation with
+[Liggett and Vandenberg-Rodes, Section 4](https://arxiv.org/abs/1009.4899).
+The infinite-kernel limit and the angular application each need review.
+The latter uses concavity of the spherical slope in the rank-one paper.
+
+This resolves the comparison for **all ordered principal angles** on
+Gr₂(ℝ⁴) left open in the heat profiles and antipodal drafts. The
+negative result about general transition densities in the heat profiles
+paper still holds. Update the open-question paragraphs of both earlier
+papers to cite this result when preparing the submission versions.
+
 ## Questions to pursue
 
 - Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
   uniform in the degree would supersede most of Appendix B.
 - Is the heat ratio at two distinct ordered sets of principal angles
-  strictly increasing in time on higher-rank real Grassmannians?
-  Theorem 6.1 rules out a general transition-kernel proof using the
-  stated minor inequality. The antipodal note handles Gr₂(ℝ⁴) when
-  the nearer point is the pole.
+  strictly increasing in time on the remaining higher-rank real
+  Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles
+  paper rules out a proof using the stated transition-kernel minors.
 - Beyond the example of Theorem 6.1 in the antipodal paper, does
   the whole sign-reversal regime in Theorem 5.1 have exactly one
   zero? Can geodesic decrease ever hold at that isolated time?

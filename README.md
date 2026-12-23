@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf)
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -110,8 +110,27 @@ a farther orbit to that at a nearer orbit has **strictly positive time
 derivative** whenever the orbits are distinct and ordered in each angular
 coordinate. This includes normalization by the heat at the pole.
 Theorem 6.1 proves a local failure of the underlying transition-density
-inequality for higher-rank real Grassmannians. The full two-orbit
-comparison on those spaces remains open here.
+inequality for higher-rank real Grassmannians. The following paper
+settles the two-orbit comparison on Gr₂(ℝ⁴).
+
+## Moving zeros of Jacobi heat kernels
+
+[Paper](paper/moving-zeros.pdf) · [LaTeX](paper/moving-zeros.tex) · [Checks](verify/check_moving_zeros.py)
+
+In the coordinate 0 ≤ x ≤ 1 the Jacobi heat kernel from 1 has only
+simple negative zeros in the complex plane. Every zero moves strictly
+to the left as time increases. Raising both Jacobi parameters by one
+interlaces the zeros. The product gives strict alternating signs for
+the logarithmic derivatives of every positive order and their changes
+in time, for both Jacobi parameters greater than −1. Theorem 4.1
+gives the first correction to the position of the nth zero and the
+asymptotic speed of its logarithm. The ratio of consecutive zero
+magnitudes tends to exp(2t).
+
+The moving factors give a strict time comparison on Gr₂(ℝ⁴) for every
+pair of distinct coordinatewise ordered principal angles. The earlier
+result from the pole is a special case. The comparison on other real
+Grassmannians of rank at least two remains open here.
 
 ## Entropy in finite Ising systems
 
@@ -153,6 +172,14 @@ A second cut point detects failure there too. At every positive time
 a minimizing geodesic has a rise on this quotient.
 
 ## Reproduction
+
+The moving zeros paper is analytic. Its optional spectral diagnostic
+uses mpmath to check 60 zero speeds and shift identities, 18 distant
+zeros, 1,944 signs of logarithmic derivatives and 1,080 angle derivatives.
+
+```
+python verify/check_moving_zeros.py
+```
 
 The entropy proof is analytic. A standard-library check of the entropy
 inequality, equality conditions and the graph criterion uses exact
@@ -278,6 +305,7 @@ pdflatex -halt-on-error rank-one.tex
 pdflatex -halt-on-error antipodal.tex
 pdflatex -halt-on-error flat-surfaces.tex
 pdflatex -halt-on-error entropy.tex
+pdflatex -halt-on-error moving-zeros.tex
 ```
 
 ## Exploratory numerical work and correction

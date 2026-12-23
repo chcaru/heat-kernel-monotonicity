@@ -1,0 +1,627 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Moving zeros of Jacobi heat kernels and a comparison on the real Grassmannian of two-planes in four-space},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 35K08, 33C45. Secondary 30D15, 58J35}
+\keywords{Jacobi heat kernel, moving zeros, spherical heat kernel, real Grassmannian, principal angles}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\title[Moving zeros of Jacobi heat kernels]{Moving zeros of Jacobi heat kernels and a comparison\\
+on the real Grassmannian of two-planes in four-space}
+\begin{document}
+\begin{abstract}
+The Jacobi heat kernel from the right endpoint, in the coordinate
+$0\le x\le1$, extends to an entire function with infinitely many
+simple negative zeros. Every zero has strictly negative velocity at every
+positive time. We determine the asymptotics of their positions
+and logarithmic speeds. The product gives strict alternating signs and
+strict time comparisons for logarithmic derivatives of every order
+for all Jacobi parameters greater than $-1$. We apply the moving
+factors to a sum of two products of spherical kernels. On the
+unoriented real Grassmannian of two-planes in four-space the heat
+ratio at any two distinct coordinatewise ordered pairs of principal
+angles has strictly positive time derivative, even though a
+transition-kernel minor inequality fails locally on this space.
+\end{abstract}
+\maketitle
+
+\section{Two comparisons}
+
+For $p,q>0$ let
+\[
+ L_{p,q}=x(1-x)\partial_x^2+(p-(p+q)x)\partial_x,\qquad
+ d\mu_{p,q}=\frac{x^{p-1}(1-x)^{q-1}}{\mathrm B(p,q)}\,dx .
+\]
+Use the Jacobi polynomial semigroup on $[0,1]$. Write $H_t^{p,q}(x)$
+for the heat kernel from $1$ with respect to $\mu_{p,q}$, using
+$\partial_t=L_{p,q}$. Equivalently the eigenpolynomials are
+$P_n^{(q-1,p-1)}(2x-1)$ with eigenvalues $-n(n+p+q-1)$.
+Suppress the parameters when fixed.
+
+\begin{theorem}\label{zeros}
+At every $t>0$ the function $H_t$ is entire of order zero with
+simple zeros $-s_j$ where $0<s_1<s_2<\cdots$ and $s_j\to\infty$.
+For each $j$ the function $s_j$ is real analytic in time with
+$\partial_t s_j>0$. It increases strictly if either $p$ or $q$
+is increased while the other is fixed. Moreover
+\[
+ s_j(t;p,q)<s_j(t;p+1,q+1)<s_{j+1}(t;p,q).
+\]
+For every integer $k\ge1$ and $x\ge0$,
+\begin{equation}\label{hierarchy}
+ (-1)^{k-1}\partial_x^k\log H_t(x)>0,\qquad
+ (-1)^k\partial_t\partial_x^k\log H_t(x)>0 .
+\end{equation}
+The first expression also decreases strictly in each parameter.
+\end{theorem}
+
+For the geometric application let $M=\Gr_2(\R^4)$ with unoriented
+planes and the Hilbert--Schmidt metric on tangent maps. Write $K_t$
+for the heat kernel from a fixed plane, with $\partial_t=\Delta$.
+Let $\pi/2\ge\alpha\ge\beta\ge0$ be the principal angles to that plane.
+
+\begin{theorem}\label{gr}
+At each positive time the function $-\partial_t\log K_t$ has
+strictly positive partial derivatives in both variables
+$X=\cos^2\alpha$, $Y=\cos^2\beta$, up to the boundary of
+$0\le X\le Y\le1$. Consequently, if
+$\alpha'\ge\alpha$, $\beta'\ge\beta$ and one inequality is strict,
+then
+\[
+ \frac{d}{dt}\log
+ \frac{K_t(\alpha',\beta')}{K_t(\alpha,\beta)}>0 .
+\]
+\end{theorem}
+
+The comparison with the pole follows already from the antipodal
+quotient argument in \cite{Q}. A comparison of two arbitrary
+ordered orbits would follow from a two-by-two minor inequality
+for the radial transition density. The local obstruction of
+\cite[Theorem 6.1]{G} rules out that method here. Theorem~\ref{gr}
+instead uses the motion of zeros of a one-variable kernel and a
+concavity estimate for its logarithmic slope. Section~6 gives a
+version for products of two equal spheres of any dimension.
+
+The finite polynomial calculation below is related to preservation
+of real zeros for quadratic death chains \cite[Section 4]{LV}.
+On $x^k$ the lowering rate is $k(k+p-1)$ and there is an additional
+loss $qk$. We give the argument so as to track individual roots and
+their speeds through the heat-kernel limit. For classical Jacobi,
+Laguerre and theta identities see \cite{D}.
+
+\section{Finite polynomials}
+
+Let $f_N(t,x)=e^{tL_{p,q}}x^N$ for $N\ge1$. It has degree $N$ and
+positive leading coefficient at every finite time since
+\[
+ L_{p,q}x^k=k(k+p-1)x^{k-1}-k(k+p+q-1)x^k.
+\]
+\begin{lemma}\label{finite}
+At positive times $f_N$ has $N$ simple negative roots $-s_{i,N}$.
+Each $s_{i,N}$ has positive time derivative.
+\end{lemma}
+\begin{proof}
+At time zero the roots coincide. To separate them, the triangular
+formula above gives
+\[
+ t^{-N}f_N(t,ty)\longrightarrow N! L_N^{(p-1)}(-y)\qquad(t\downarrow0),
+\]
+coefficientwise. Indeed the coefficient of $y^{N-k}$ at time zero
+after rescaling is $\prod_{j=N-k+1}^N j(j+p-1)/k!$.
+The rescaled coefficients are analytic at zero. The Laguerre
+zeros are positive and simple, so the implicit function theorem
+gives $s_{i,N}=t\lambda_i+O(t^2)$ with positive initial speeds
+$\lambda_i$.
+
+Suppress $N$ and list the $s_i$ in increasing order. Differentiating
+$f_N(t,-s_i(t))=0$ gives
+\begin{equation}\label{flow}
+ \dot s_i=p+(p+q)s_i+2s_i(1+s_i) A_i,\qquad
+ A_i=\sum_{j\ne i}\frac1{s_i-s_j}.
+\end{equation}
+As long as the roots are distinct and positive in the $s$ coordinate,
+the off-diagonal derivatives of the right side are
+$2s_i(1+s_i)/(s_i-s_j)^2>0$. Hence the velocity vector stays strictly
+positive. It solves the linearized system, and each component, after
+multiplication by an integrating factor for its diagonal term, is
+nondecreasing while all components are nonnegative.
+
+No collision can end this interval, since
+\[
+ \frac d{dt}\log\prod_{i<j}(s_j-s_i)
+ =\sum_i \dot s_i A_i
+ =(p+q)\binom N2+2\sum_i s_i(1+s_i) A_i^2\ge0 .
+\]
+All roots stay bounded on bounded time intervals by the polynomial
+coefficients and the nonvanishing leading coefficient. None can
+return to zero. This proves the lemma.
+\end{proof}
+
+For later use each $s_{i,N}$ increases when $p$ or $q$ increases.
+Compare the larger-parameter system at time $t+h$, $h>0$, with the
+original at time $t$. Initially the shifted roots are strictly larger.
+At a first contact the off-diagonal monotonicity and the strictly
+larger drift of the touching root give a strictly positive difference
+of velocities, which is impossible. Letting $h\downarrow0$ proves
+weak order. Equality at a positive time is excluded by the same
+velocity comparison at a minimum of the difference.
+
+\section{The infinite product and strict speeds}
+
+\subsection*{Convergence}
+Normalize $f_N$ by $\int x^N\,d\mu_{p,q}$. The initial measures
+converge weakly to the mass at $1$. The normalized polynomials
+therefore converge to $H_t(x)$ locally uniformly for complex $x$
+and $\Re t>0$, with all derivatives. Here are details. Write
+$P_n$ for the orthonormal shifted Jacobi polynomials in this
+paragraph. In the series
+\[
+ H_t(x)=\sum_{n\ge0} e^{-tn(n+p+q-1)}P_n(1)P_n(x)
+\]
+replace $P_n(1)$ by the average of $P_n$ against the initial
+probability to get the normalized polynomial. On $[0,1]$ the
+supremum norm of $P_n$ grows at most polynomially. By Markov's
+inequality for polynomials there is an interval of length comparable
+to $n^{-2}$ on which the modulus is at least half its maximum.
+The beta weight of such an interval is bounded below by a negative
+power of $n$. On $|x|\le R$, interpolation at $k/n$, $0\le k\le n$,
+bounds $|P_n(x)|$ by its real supremum times
+$(1+R)^n n^n2^n/n!$. These bounds prove locally uniform convergence.
+Completing the square in the resulting Gaussian majorant gives
+$\log\max_{|x|\le R}|H_t(x)|=O_t(1+\log^2(2+R))$.
+
+The kernel is positive for $x\in[0,1]$. For instance, both endpoint
+kernels are nonnegative limits of normalized powers of $x$ or $1-x$
+by the triangular formula and reflection. They are positive in the
+interior by the strong minimum principle and mass one. At the two
+endpoints use the semigroup law at half time. The series has
+infinitely many nonzero Jacobi coefficients so $H_t$ is not a
+polynomial. By Lemma~\ref{finite} and Hurwitz's theorem all zeros
+are negative real. Hadamard factorization for order zero gives
+\begin{equation}\label{prod}
+ \frac{H_t(x)}{H_t(0)}=\prod_{j\ge1}(1+x/s_j),\qquad
+ \sum_{j\ge1}s_j^{-1}<\infty ,
+\end{equation}
+with infinitely many factors, for now counting multiplicities.
+
+\subsection*{Simplicity}
+Suppose $x_0<0$ is a zero of order $l\ge2$ at $t_0>0$, with leading
+Taylor coefficient $c\ne0$. Put $a=x_0(1-x_0)<0$. Then as
+$\epsilon\downarrow0$,
+\[
+ \epsilon^{-l}H_{t_0-\epsilon^2}(x_0+\epsilon z)
+ \longrightarrow c\sum_{j=0}^{\lfloor l/2\rfloor}
+ \frac{l!(-a)^j}{j!(l-2j)!}\,z^{l-2j}
+\]
+locally uniformly. Indeed each time derivative acts by $L_{p,q}$
+and its highest-order part at $x_0$ supplies the stated coefficient.
+All terms of weighted order below $l$ vanish. The polynomial on the
+right has nonreal roots. After division by $c$ the coefficient
+of $z^{l-1}$ is zero and that of $z^{l-2}$ is positive, impossible
+for real roots with zero sum. Hurwitz's theorem gives a contradiction.
+
+\subsection*{Strict motion of each zero}
+Simplicity gives locally analytic root curves. At any positive time,
+the first $j$ roots of the normalized polynomials converge to the
+first $j$ kernel roots by local uniform convergence and the argument
+principle. This holds locally uniformly in time with derivatives,
+by isolating each zero with a contour and integrating the logarithmic
+derivative times the coordinate. Thus $\dot s_j\ge0$.
+
+To obtain a strict inequality, fix $t_0>0$ and a root index $i$.
+On a short closed time interval about $t_0$ and for large $N$,
+$s_{i,N}$ is bounded and separated by a uniform positive gap from
+all other roots. Further,
+\[
+ \sum_{j=1}^N \frac1{s_{j,N}}
+ =\frac{\partial_x f_N(t,0)}{f_N(t,0)}
+\]
+is bounded uniformly by convergence at zero. Consequently the sums
+of $|s_{i,N}-s_{j,N}|^{-1}$ and $|s_{i,N}-s_{j,N}|^{-2}$ over
+$j\ne i$ are bounded. Indeed distant roots are controlled by the
+reciprocal sum, and that sum also bounds the number of nearby roots.
+The diagonal derivative in the linearization of \eqref{flow} is
+therefore bounded below by $-C$ independently of $N$. Its other
+terms are nonnegative after multiplication by the corresponding
+velocities. Thus
+\[
+ \dot s_{i,N}(t_0)\ge e^{-C(t_0-t)}\dot s_{i,N}(t)
+ \quad (t\le t_0)
+\]
+on this interval. Pass to the limit. A zero velocity at $t_0$ would
+give a constant root on a preceding interval. By analyticity in
+time $H_t$ would vanish at this same point for every positive $t$,
+contradicting its locally uniform limit $1$ as $t\to\infty$.
+
+\subsection*{Parameters and derivatives}
+The finite parameter comparison passes to the limit. For strictness,
+\eqref{flow} also holds for the kernel roots with the infinite sum,
+by differentiating at a simple zero and using \eqref{prod} for
+the remaining factors. At an equality of two corresponding roots
+the terms in the sum for the larger parameters are at least those
+for the smaller ones, since the relative order of the indices is
+unchanged. The drift term is strictly larger. This contradicts
+tangency at a minimum.
+
+For $x\ge0$ logarithmic differentiation of \eqref{prod} gives
+\[
+ \frac{(-1)^{k-1}}{(k-1)!}\partial_x^k\log H_t(x)
+   =\sum_{j\ge1}(x+s_j)^{-k}.
+\]
+This proves the first inequality and the parameter assertion.
+For the second, differentiate the analogous finite identity in time.
+After changing the sign, the sum is at least
+$k\dot s_{1,N}/(x+s_{1,N})^{k+1}$. Convergence of the derivatives
+and strict speed of the first root give the result, without
+interchanging an infinite sum of speeds with differentiation.
+
+Finally the Jacobi derivative shift is
+\begin{equation}\label{shift}
+ \partial_x H_t^{p,q}(x)
+ =\frac{(p+q)(p+q+1)}p\, e^{-(p+q)t}H_t^{p+1,q+1}(x).
+\end{equation}
+Indeed the differentiated equation has generator
+$L_{p+1,q+1}-(p+q)$. Integration by parts against a test polynomial
+with the shifted beta measure gives initial mass
+$q\mathrm B(p,q)/\mathrm B(p+1,q+1)$ at $1$.
+The differentiated polynomial moments determine the solution by
+the eigenfunction expansion. The logarithmic derivative in
+\eqref{prod} is strictly decreasing from $+\infty$ to $-\infty$
+on each interval between consecutive negative zeros and is positive
+to the right of the first. This proves interlacing and completes
+Theorem~\ref{zeros}.
+\qed
+
+\begin{corollary}\label{bounds}
+For $1/2\le p,q\le 1/2+l$ with an integer $l\ge1$,
+\[
+ \sinh^2((j-1/2)t)\le s_j(t;p,q)<\sinh^2((j+l-1/2)t).
+\]
+For arbitrary $p,q>0$ one has
+$\log s_j(t;p,q)=2jt+O_{p,q,t}(1)$ as $j\to\infty$.
+\end{corollary}
+\begin{proof}
+At $p=q=1/2$ use $x=(1+\cos r)/2$. The circle series
+$1+2\sum_{n\ge1}e^{-tn^2}\cos(nr)$ has factors
+$1+2e^{-(2j-1)t}\cos r+e^{-2(2j-1)t}$ by the Jacobi triple
+product \cite[Section 20.5]{D}. This gives the lower endpoints as
+exact zeros in the $s$ coordinate. Apply parameter order and
+interlacing $l$ times. If either parameter is less than $1/2$,
+the upper bound still holds for large enough $l$, and
+$s_j(t;p,q)>s_{j-1}(t;p+1,q+1)$ for $j\ge2$ gives the asymptotic
+lower bound.
+\end{proof}
+
+One consequence is a coefficientwise refinement of a heat ratio.
+With $0\le z\le1$,
+\[
+ \log\frac{H_t(1)}{H_t(1-z)}
+ =\sum_{k\ge1}\frac{z^k}{k}\sum_{j\ge1}(1+s_j)^{-k}.
+\]
+Every coefficient is strictly positive with strictly negative time
+derivative by \eqref{hierarchy} at $x=1$. Increasing either parameter
+strictly decreases every coefficient. The expansion follows from
+\eqref{prod} and converges even at $z=1$ since $s_1>0$.
+
+\section{Asymptotics of the distant zeros}
+
+The coefficient in the leading exponential can be pinned down without
+using a zero count from the differential equation.
+
+\begin{theorem}\label{speed}
+For fixed $p,q>0$, locally uniformly in $t>0$,
+\begin{align*}
+ s_n(t)&=\frac{e^{(2n+p+q-2)t}}4
+   \left(1+\frac{1/2-q}{n}+O(n^{-2})\right),\\
+ \partial_t\log s_n(t)&=2n+p+q-2+O(n^{-2}).
+\end{align*}
+In particular $s_{n+1}/s_n\to e^{2t}$.
+\end{theorem}
+\begin{proof}
+Put $h=p+q$, $\lambda_n=n(n+h-1)$ and
+$C_n=(h)_{2n}/(n!(p)_n)$ with rising factorials. Repeated use of
+\eqref{shift} gives the Taylor coefficient
+\[
+ [x^n]H_t(x)=C_n e^{-\lambda_n t} b_n(t),\qquad
+ b_n(t)=H_t^{p+n,q+n}(0).
+\]
+For $\Re t\ge\delta>0$ one has $b_n(t)=1+O_\delta((1+n)e^{-2n\delta})$,
+with dependence on $p,q$ implicit. Indeed put $h_n=h+2n$.
+The endpoint values and squared norms of the Jacobi polynomials
+\cite[Sections 18.3 and 18.5]{D} give
+\[
+ b_n(t)=1+\sum_{l\ge1}(-1)^l
+ \frac{(2l+h_n-1)(h_n)_{l-1}}{l!}
+ e^{-l(l+h_n-1)t}.
+\]
+For $n\ge1$ bound the terms in modulus by
+$(1+2l)(h_n)_l e^{-l h_n\delta}/l!$ and sum by the binomial
+series and its derivative. The term $n=0$ is bounded separately.
+
+Let $D_n=C_n/C_{n-1}$ and put
+\[
+ R_n(t)=\frac{e^{(2n+h-2)t}}{D_n},\qquad
+ D_n=\frac{(2n+h-2)(2n+h-1)}{n(n+p-1)}.
+\]
+Substituting $x=-R_n z$ and dividing by the $n$-th monomial with
+$b_n$ omitted gives
+\[
+ G_n(t,z)=\frac{H_t(-R_n z)}{C_n e^{-\lambda_n t}(-R_n z)^n}
+ =\sum_{k\ge-n}(-1)^k e^{-tk(k+1)}z^k
+       \frac{C_{n+k}}{C_n D_n^k}\, b_{n+k}(t).
+\]
+Locally uniformly for $z\ne0$ and $\Re t>0$,
+\[
+ G_n(t,z)=G(t,z)+O(n^{-2}),\qquad
+ G(t,z)=\sum_{k\in\mathbb Z}(-1)^k e^{-tk(k+1)}z^k .
+\]
+Indeed for $|k|\le n/2$, the logarithm of the coefficient ratio
+$C_{n+k}/(C_n D_n^k)$ is $O((|k|+1)^2/n^2)$ by summing differences
+of $\log D_j$. The rational formula for $D_j$ gives successive
+differences of these logs of order $j^{-2}$. For the remaining
+indices the ratio is bounded by a fixed constant to the power
+$|k|$ since $D_j$ stays between two positive constants. Gaussian
+decay now gives the error after summation.
+
+The triple product gives, for $Q=e^{-2t}$,
+\[
+ G(t,z)=\prod_{j\ge1}(1-Q^j)(1-Q^j z)(1-Q^{j-1}/z).
+\]
+For real positive $t$ this has a simple zero at $1$. Its winding
+number on $|z|=e^t$ is zero since each nonconstant factor there
+lies in the open right half-plane. On $|z|=e^{-t}$ the winding
+number is $-1$, due solely to $1-1/z$. The same counts hold for
+$G_n$ for large $n$ by uniform convergence. Since $G_n$ has a pole
+of order $n$ at zero, the unique zero in this annulus is
+$s_n(t)/R_n(t)$, with the indicated index.
+
+On a small disk about $1$ the simple zero of $G$ is separated from
+all others, also for complex times near each positive real time.
+Rouch\'e's theorem gives a single analytic zero of $G_n$ there.
+Since $G(t,z)/(z-1)$ is bounded away from zero on a smaller disk,
+this zero is $1+O(n^{-2})$ uniformly in that complex neighborhood.
+Cauchy's estimate gives the same error for its derivative on a
+smaller neighborhood. A finite covering handles compact time
+intervals. Expanding $1/D_n$ proves both assertions.
+\end{proof}
+
+\section{Two spherical inputs}
+
+For a unit $d$-sphere, $d\ge1$, let
+\[
+ f_t(z)=H_t^{d/2,d/2}((1+z)/2),\quad
+ k_t(r)=f_t(\cos r),\quad w_t(r)=-\partial_r\log k_t(r).
+\]
+These are the kernels in cosine and distance coordinates for
+probability volume. Indeed the radial generator is
+$\partial_r^2+(d-1)\cot r\,\partial_r$.
+Theorem~\ref{zeros} gives
+\begin{equation}\label{factor}
+ f_t(z)=f_t(0)\prod_{i\ge1}(1+a_i z),\qquad
+ a_i=(1+2s_i)^{-1}\in(0,1),\qquad \dot a_i<0 .
+\end{equation}
+The normalized finite approximations have exactly the same form,
+with $a_{i,N}$ in place of $a_i$. In particular, all mixed derivatives
+of their logarithms on the real interval converge locally in positive
+time, and $\dot a_{1,N}\to \dot a_1$.
+
+We also use strict concavity of $w_t$ on $[0,\pi]$
+\cite[Proposition 2.1]{R}. In particular
+\begin{equation}\label{U}
+ U_t(r)=w_t(r)+w_t(\pi-r)
+\end{equation}
+is nonnegative, symmetric about $\pi/2$ and increasing on
+$[0,\pi/2]$. The only input from \cite{R} needed here is this last
+monotonicity. Its proof there uses the angular heat equation,
+independently of the zeros. Finally, writing a dot for a time
+derivative and a prime for a cosine derivative, we have
+\begin{equation}\label{P}
+ P(z)=-\partial_t\partial_z\log f_t(z)>0,\qquad P'(z)<0
+ \quad(-1\le z\le1)
+\end{equation}
+by \eqref{hierarchy}. For the finite approximations the function
+corresponding to $P$ is
+$\sum_i(-\dot a_{i,N})/(1+a_{i,N}z)^2$.
+
+\section{Ordering two angles}
+
+Let $0\le\beta\le\alpha\le\pi/2$. Put
+\[
+ r=\alpha+\beta,\quad s=\alpha-\beta,\quad
+ x=\cos r,\quad y=\cos s,\quad X=\cos^2\alpha,\quad Y=\cos^2\beta.
+\]
+Then $0\le s\le r$, $r+s\le\pi$, $-y\le x\le y$ and
+\[
+ xy=X+Y-1,\qquad x+y=2\sqrt{XY}.
+\]
+Define the folded kernel and its negative logarithmic time derivative
+by
+\[
+ K=f_t(x)f_t(y)+f_t(-x)f_t(-y),\qquad A=-\partial_t\log K.
+\]
+Up to a constant this is the heat kernel of the product of two
+equal unit spheres modulo simultaneous antipodes, in a chamber
+also allowing exchange of the factors. Indeed $r,s$ are the two
+central angles on the cover and the other lift has complementary
+angles. The chamber conditions can always be achieved by choosing
+the lift and ordering the angles.
+
+Both $K$ and $A$ are smooth in $X,Y$ up to all walls, including
+the corners. To see this write $w=x+y$, $v=xy$. The product
+$f_t((w+z)/2)f_t((w-z)/2)$ is entire and even in $z$, hence entire
+in $w,z^2$. Substitute $z^2=w^2-4v$ and add the result at $-w$.
+The sum is entire in $w^2=4XY$ and $v=X+Y-1$. This reasoning also
+gives local uniform convergence in these variables of the finite
+approximations and of their derivatives, by power series or Cauchy's
+formula. The logarithm is taken near a positive real value.
+
+\begin{theorem}\label{fold}
+For every $d\ge1$, the function $A$ has $A_X>0$ and $A_Y>0$
+throughout $0\le X\le Y\le1$.
+\end{theorem}
+\begin{proof}
+The two inequalities use different features of the spherical kernel.
+
+\subsection*{The smaller squared cosine}
+First use the finite approximations in \eqref{factor}, suppressing
+$N$. For a fixed factor $a=a_i$ keep the others constant. Let
+\[
+ M_\pm=\prod_{j\ne i}(1\pm a_j x)(1\pm a_j y),\qquad
+ b=\frac{M_+-M_-}{M_++M_-},\qquad h=(x+y)b.
+\]
+The part of $K$ depending on this factor, apart from normalization,
+is proportional to $1+a^2v+ah$. For $0<X<Y<1$ we have $h\ge0$
+and $\partial_X h\ge0$. Indeed
+\[
+ b=\tanh\!\left(\sum_{j\ne i}\operatorname{arctanh}
+ \frac{2a_j\sqrt{XY}}{1+a_j^2(X+Y-1)}\right).
+\]
+Each fraction belongs to $[0,1)$ by positivity of the two products
+for that factor. Its $X$ derivative has the sign of
+$1+a_j^2(Y-X-1)>0$.
+
+The $a$ derivative of the log of the indicated factor is
+\[
+ \Phi(v,h)=\frac{2av+h}{1+a^2v+ah}.
+\]
+Writing $D=1+a^2v+ah$ gives
+\[
+ \Phi_v=\frac{2a+a^2h}{D^2}\ge\frac a8,\qquad
+ \Phi_h=\frac{1-a^2v}{D^2}>0,
+\]
+since $0<D\le4$. Thus $\partial_X\Phi\ge a/8$.
+The normalization contributes nothing to the mixed derivative.
+Summing with coefficients $-\dot a_i>0$ and retaining just the
+first term gives, in the original indexing,
+\[
+ (A_N)_X\ge \tfrac18 a_{1,N}(-\dot a_{1,N}).
+\]
+The right side has a strictly positive limit independent of the
+angles. This proves $A_X>0$ on the whole closed triangle.
+
+\subsection*{The larger squared cosine}
+Now put
+\[
+ \rho=\frac{f_t(-x)f_t(-y)}{f_t(x)f_t(y)},\qquad
+ \eta=\frac{\rho}{1+\rho},\qquad B(z)=P(z)-\rho P(-z)
+\]
+with $\rho$ held fixed when differentiating $B$. We have
+$\dot\eta\ge0$. Indeed for a finite product each factor of $\rho$
+is $Z_a(x)Z_a(y)$ with $Z_a(z)=(1-az)/(1+az)$.
+Its logarithmic derivative in $a$ is
+\[
+ -2\left(\frac{x}{1-a^2x^2}+\frac{y}{1-a^2y^2}\right)\le0
+\]
+since $y\ge |x|$. Now $\dot a<0$ and the assertion passes to the limit.
+
+We also have $B(x)\ge0$. For the finite product, with $\rho_N$
+computed from that same product, each factor $Z_a(x)Z_a(y)$ is at
+most one, so
+$\rho_N\le Z_a(x)Z_a(y)\le Z_a(x)^2$ for each $a$.
+Consequently
+\[
+ \frac{1}{(1+ax)^2}-\frac{\rho_N}{(1-ax)^2}\ge0.
+\]
+Multiply by $-\dot a$ and sum, then pass to the limit using
+\eqref{P}. Moreover $B'(z)=P'(z)+\rho P'(-z)<0$.
+
+Direct differentiation, first in $r$ and then in time, gives
+\[
+ \partial_t\partial_r\log K
+   =\frac{\sin r}{1+\rho}B(x)+\dot\eta U_t(r)
+\]
+and the corresponding formula with $s,y$. Subtract the latter
+from the former. Since $\sin r\ge\sin s$ and $U_t(r)\ge U_t(s)$
+by \eqref{U}, for $0<\beta<\alpha<\pi/2$ we get
+\begin{align*}
+ A_Y&=\frac{\partial_t(\partial_r-\partial_s)\log K}{\sin(2\beta)}
+ \ge \frac{\sin s\,(B(x)-B(y))}{(1+\rho)\sin(2\beta)}\\
+ &\ge c_t\,\frac{\sin(\alpha-\beta)\sin\alpha}{\cos\beta},
+ \qquad c_t=\min_{[-1,1]}(-P')>0.
+\end{align*}
+Here $-B'(z)\ge(1+\rho)c_t$ and $y-x=2\sin\alpha\sin\beta$.
+This lower bound stays positive
+in the limit at every point with $\alpha>\beta$. At equality use
+symmetry in $X,Y$ and the already proved strict $X$ derivative.
+\end{proof}
+
+\subsection*{The Grassmannian}
+An oriented plane gives a unit simple two-vector in $\R^4$.
+Its self-dual and anti-self-dual parts both have norm $1/\sqrt2$.
+Conversely equal norms give vanishing wedge square and hence
+simplicity. The map to the pair of components is isometric for
+the Hilbert--Schmidt metric, since varying an orthonormal basis
+$e_1,e_2$ by normal columns $v_1,v_2$ gives derivative
+$v_1\wedge e_2+e_1\wedge v_2$ with squared norm $|v_1|^2+|v_2|^2$.
+Forgetting orientation identifies simultaneous antipodes \cite{Q}.
+
+For the pole $e_1\wedge e_2$, take the other plane spanned by
+$\cos\alpha\,e_1+\sin\alpha\,e_3$ and
+$\cos\beta\,e_2+\sin\beta\,e_4$ in a principal basis. The inner
+products of the normalized components with those of the pole are
+$\cos\alpha\cos\beta\pm\sin\alpha\sin\beta$. Thus the two central
+angles are $r,s$, in either order. The radii replace $t$ by $2t$.
+Theorem~\ref{fold} proves Theorem~\ref{gr} by integrating the
+partial derivatives along a straight segment in $(X,Y)$.
+\qed
+
+\begin{corollary}
+On $\Gr_2(\R^4)$ each of $-\partial_t\log K_t$ and
+$\log K_{t_1}-\log K_{t_2}$, $0<t_1<t_2$, is Morse--Bott with
+exactly the same critical manifolds and normal indices as
+$X+Y$. Its maximum is at the pole and its minimum at the
+orthogonal plane.
+\end{corollary}
+\begin{proof}
+The second function is the integral of the first in time.
+For either, an interior principal angle gives a nonzero differential
+by varying that angle. At the pole and orthogonal plane the quadratic
+terms in normal coordinates are respectively a negative and a
+positive multiple of the squared norm, by symmetry of the partial
+derivatives at the two diagonal corners. At $(X,Y)=(0,1)$ the
+critical orbit consists of the direct sums of a line in the pole and
+a line in its orthogonal complement. In a principal basis the two
+normal directions rotate those lines separately into the unused
+line in the opposite summand. These directions are orthonormal
+and perpendicular to the two within-summand rotations spanning the
+orbit. In normal rotation coordinates $a,b$ we have
+$(X,Y)=(\sin^2 a,\cos^2 b)$. Thus the normal quadratic terms are
+$A_X a^2-A_Y b^2$ for the first function, with the integrated
+coefficients for the second. Invariance gives criticality on the
+orbit and the tangent directions are in the Hessian kernel.
+\end{proof}
+
+The comparison on the remaining higher-rank real Grassmannians
+is open here. The proof uses the product for an endpoint kernel.
+\enlargethispage{\baselineskip}
+
+\begin{thebibliography}{9}
+\bibitem{G}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0ac7b335af87572e96a12478b5d5fe89268f6be9/paper/heat-profiles.pdf}{\emph{Heat profiles, critical manifolds and angular order on classical groups and Grassmannians}},
+revision \texttt{0ac7b33} (2026).
+\bibitem{Q}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/c03843c272f49d17c7c3d4d5ce856ee8071de4de/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{c03843c} (2026).
+\bibitem{R}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
+revision \texttt{7ef6707} (2026).
+\bibitem{D}NIST, \href{https://dlmf.nist.gov/}{\emph{Digital Library of Mathematical Functions}},
+Sections 18.2, 18.3, 18.5, 18.9 and 20.5.
+\bibitem{LV}T.~M. Liggett and A.~Vandenberg-Rodes,
+\emph{Stability on $\{0,1,2,\ldots\}^S$: birth-death chains and particle systems},
+\href{https://arxiv.org/abs/1009.4899}{arXiv:1009.4899}.
+\end{thebibliography}
+\end{document}
