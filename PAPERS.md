@@ -39,6 +39,20 @@ monotonically to the Riemannian distance.
 Keep this paper independent of both the Lie group work and the
 computational certificates. The proof uses no experimental input.
 
+### An entropy comparison for finite Ising systems with arbitrary interaction signs
+
+[Paper](paper/entropy.pdf) · [Source](paper/entropy.tex)
+
+Send for a separate statistical mechanics review. The key question
+is whether a published comparison already covers the entropy itself
+at arbitrary signs, including equality for every positive finite
+Rényi order. Distinguish this from the classical comparison of
+spin correlations. Section 5 gives the effective coupling comparison
+and an exact condition for strictness on finite graphs. Section 6
+explains why ordinary majorization fails. The proof needs no heat
+kernel theory. Equation (2) supplies the missing entropy estimate
+for the antipodal paper. Keep the two papers cross-referenced.
+
 ### Geodesic monotonicity of heat kernels on compact classical groups
 
 [Revised paper](paper/su-n-heat-kernel.pdf) · [Source](paper/su-n-heat-kernel.tex)
@@ -79,10 +93,11 @@ rank-one paper and a stable reference to its proof.
 
 - Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
   uniform in the degree would supersede most of Appendix B.
-- Does the two-time comparison still hold from the pole on real
-  Grassmannians of rank at least two? Theorem 6.1 rules out a general
-  transition-kernel proof using the stated minor inequality. The
-  antipodal note proves the comparison with the pole on Gr₂(ℝ⁴).
+- Is the heat ratio at two distinct ordered sets of principal angles
+  strictly increasing in time on higher-rank real Grassmannians?
+  Theorem 6.1 rules out a general transition-kernel proof using the
+  stated minor inequality. The antipodal note handles Gr₂(ℝ⁴) when
+  the nearer point is the pole.
 - Does the scaled log ratio in the antipodal note increase for an
   arbitrary subgroup? The last paragraph gives a sufficient condition.
 - Does the four-factor inequality extend to irreducible compact

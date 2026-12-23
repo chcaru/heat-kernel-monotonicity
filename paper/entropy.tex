@@ -1,0 +1,381 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={An entropy comparison for finite Ising systems with arbitrary interaction signs},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 82B20, 60E15. Secondary 94A17, 82B44}
+\keywords{Ising model, entropy, frustration, ferromagnetic comparison, binary subspace}
+\date{23 December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying code.
+The results have not undergone independent peer review.}
+\title[An entropy comparison for finite Ising systems]{An entropy comparison for finite Ising systems\\
+with arbitrary interaction signs}
+\begin{document}
+\begin{abstract}
+For a finite Ising system with fields and interactions of any order,
+replacing every coupling by its absolute value can only lower the
+Shannon entropy. The same holds for every positive finite R\'enyi
+order. The inequality is strict unless some spin configuration
+satisfies all nonzero interactions simultaneously. Equivalently,
+the excess free energy due to frustration is strictly decreasing
+in temperature. For a ferromagnetic graph the effective coupling
+between two vertices increases with inverse temperature from the
+direct edge weight to the minimum separating cut weight.
+The proof compares a product weight on a binary
+subspace with the same weight on a translate. The entropy difference
+is concave in the probability of a single bit on the translate.
+Its two endpoint values reduce to comparisons in lower dimension.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+For a finite set $V$ let $\sigma\in\{-1,1\}^V$ and
+$\sigma_A=\prod_{i\in A}\sigma_i$. Use the Gibbs law
+\[
+ P_J(\sigma)=\frac{\exp\big(\sum_{\varnothing\ne A\subseteq V}
+ J_A\sigma_A\big)}{Z(J)}
+\]
+with finite real couplings. Temperature is absorbed into $J$ for now.
+For a positive probability vector $P$ write
+\[
+ \sH_1(P)=-\sum_i P_i\log P_i,\qquad
+ \sH_q(P)=\frac{\log\sum_i P_i^q}{1-q}\quad(0<q<\infty,\ q\ne1).
+\]
+All logarithms are natural.
+
+\begin{theorem}\label{main}
+Suppose $K_A\ge |J_A|$ for every $A$. For every $0<q<\infty$,
+\begin{equation}\label{ineq}
+ \sH_q(P_J)\ge \sH_q(P_K).
+\end{equation}
+Equality for one such $q$ is equivalent to equality for all, and
+occurs precisely when $K=|J|$ and there exists a configuration
+$\tau$ with $\tau_A=\operatorname{sgn}(J_A)$ for every $J_A\ne0$.
+\end{theorem}
+
+Thus at fixed magnitudes the minimizers are exactly the sign choices
+obtained by flipping spins in the ferromagnet. The result holds
+for a single system, without averaging over signs. For pair
+interactions without fields the sign condition means that all
+cycles have positive sign product on the graph of nonzero bonds.
+Indeed choose a root sign in each component and propagate along paths.
+
+The correlation comparison $|\E_J\sigma_A|\le\E_K\sigma_A$ is
+classical, see for instance Schwartz, Efrat and Monroe \cite{SEM}.
+For nonnegative couplings, entropy monotonicity follows by
+differentiation and the second Griffiths inequality in its
+many-spin form \cite{KS}. With arbitrary signs, both the log partition
+function and the mean of the exponent are bounded above by the
+ferromagnetic values. The mean comparison follows by summing
+the correlation bounds, the partition comparison by integration
+in inverse temperature. Their difference is the Shannon entropy, so those
+two comparisons alone do not give \eqref{ineq}. We use a
+one-coordinate concavity argument.
+
+\section{A comparison on a binary subspace}
+
+Let $H\le\F_2^n$, $v\in\F_2^n$ and $x_i\ge0$. Interpret bits as
+ordinary integers in the energy $E(a)=\sum_i x_i a_i$. Write
+\[
+ Z_v=\sum_{a\in H+v}e^{-E(a)},\qquad
+ P_v(a)=e^{-E(a)}/Z_v\quad(a\in H+v),\qquad S_v=\sH_1(P_v).
+\]
+A coordinate is \emph{variable} if some member of $H$ has a one
+there. Put $I=\{i:x_i>0,\ i\text{ variable}\}$, and denote coordinate
+projection by $\pi_I$.
+
+\begin{proposition}\label{coset}
+$S_v\ge S_0$, with equality precisely when $\pi_I v\in\pi_I H$.
+Also $S_0$ is nonincreasing in every $x_i$, strictly so for each
+variable coordinate.
+\end{proposition}
+
+We recall the needed partition inequalities. In terms of convolution
+on $\F_2^n/H$ the product weights give the two-point comparison of
+Price \cite[Corollary 2.6 and Theorem 3.8]{P}. For $x_i>0$ each
+one-bit factor is proportional to a convolution exponential with
+parameter $\operatorname{arctanh}(e^{-x_i})$. The following proof
+also gives the strictness needed below.
+
+\begin{lemma}\label{product}
+For all $u,v$,
+\[
+ Z_0\ge Z_v,\qquad Z_0 Z_{u+v}\ge Z_u Z_v,\qquad
+ P_v\{a_i=1\}\ge P_0\{a_i=1\}\quad(1\le i\le n).
+\]
+In particular $\E_v E\ge \E_0 E$. If all $x_i>0$ and $v\notin H$,
+some bit inequality is strict.
+\end{lemma}
+
+\begin{proof}
+For any $0<z_i\le1$ the product $\prod_i z_i^{a_i}$ expands as a
+nonnegative sum of characters by writing each factor as
+$(1+z_i)/2+(-1)^{a_i}(1-z_i)/2$. Its sum over $H$ dominates that
+over $H+v$, since only characters trivial on $H$ survive and
+translation can only change their signs. For $z_i=e^{-x_i}$ this
+proves the first claim. In the second comparison group pairs by
+their sum $s\in H+u+v$. For fixed $s$ the product of the two
+weights is
+\[
+ \prod_{j:s_j=1}z_j\prod_{j:s_j=0}z_j^{2a_j}.
+\]
+Sum over $a$ in $H$ and in $H+v$ and use the first argument.
+Direct expansion in the $i$-th bit gives
+\[
+ (1-z_i^2) Z_v Z_0
+ \big(P_v\{a_i=1\}-P_0\{a_i=1\}\big)
+ =z_i(Z_0 Z_{v+e_i}-Z_v Z_{e_i}).
+\]
+This proves the bit inequality, using continuity at $z_i=1$.
+
+For strictness choose a representative $v$ of minimum support size
+in its nonzero coset and $i\in\supp v$. For $u=e_i$, consider the
+pair sum $s=v+e_i$. The vector $e_i$ does not lie in the sum of $H$
+and the span of $e_j$ for $j\in\supp s$, since otherwise $v$ could
+be replaced by a representative supported in $\supp s$. There is
+therefore a character trivial on this sum and equal to $-1$ on
+$e_i$, hence on $v$. Its coefficient for this $s$ is positive when
+all $z_j<1$, proving strictness.
+\end{proof}
+
+\section{Concavity of the entropy difference}
+
+Fix a variable coordinate and write $x$ for its cost. Split the
+subspace and translate according to this bit. In the other coordinates
+the two slices of $H$ are $L,L+h$, where $L$ is a subspace.
+The slices of $H+v$ are $L+w,L+w+h$ for some $w$. Use $Z^L$ for
+the partition sums in these coordinates and put
+\[
+ a=\log\frac{Z^L_0}{Z^L_h},\qquad b=\log\frac{Z^L_w}{Z^L_{w+h}}.
+\]
+Lemma~\ref{product} gives $a\ge |b|$ by applying the second inequality
+to $(h,w)$ and $(h,w+h)$. The probabilities of bit one are
+\[
+ p_0(x)=(1+e^{x+a})^{-1},\qquad p_v(x)=(1+e^{x+b})^{-1}.
+\]
+
+\begin{lemma}\label{concavity}
+On $0\le x<\infty$, $S_v-S_0$ is concave as a function of $p_v$,
+strictly concave if $a>b$. The assertion includes the limit at
+$p_v=0$ by continuity.
+\end{lemma}
+
+\begin{proof}
+For $j=0,v$ write $S_{j,i}$ and $m_{j,i}$ for the conditional
+entropy and the conditional mean of the remaining energy given
+bit $i\in\{0,1\}$. They are independent of $x$. Put
+$c_j=m_{j,1}-m_{j,0}$. Then $c_0\ge0$ by Lemma~\ref{product} on
+$L$ and $L+h$. With $h_2$ the binary entropy,
+\[
+ S_j=h_2(p_j)+(1-p_j)S_{j,0}+p_j S_{j,1},\qquad
+ \frac{dS_j}{dx}=-p_j(1-p_j)(x+c_j).
+\]
+Indeed $h_2'(p_j)=\log((1-p_j)/p_j)$, and the conditional entropy
+equals the log slice sum plus the conditional mean energy. The
+log slice sums cancel. In particular $S_0$ decreases strictly
+for $x>0$.
+
+Now
+\begin{align*}
+ \frac{d(S_v-S_0)}{dp_v}
+ &=x+c_v-R(x)(x+c_0),\\
+ R(x)&=\frac{p_0(1-p_0)}{p_v(1-p_v)}
+      =\frac{\cosh^2((x+b)/2)}{\cosh^2((x+a)/2)}.
+\end{align*}
+Since $a\ge|b|$ and $x\ge0$, $R\le1$ and
+\[
+ (\log R)'=\tanh((x+b)/2)-\tanh((x+a)/2)\le0 .
+\]
+The derivative in $x$ of the first line is
+$1-R-R'(x+c_0)\ge0$, strictly positive for $x>0$ if $a>b$.
+Since $p_v$ decreases with $x$, this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coset}]
+Induct on $n$, starting with a point. A fixed bit can be discarded
+because its weight cancels after normalization. For a variable bit,
+Lemma~\ref{concavity} bounds the entropy difference below by the
+smaller of its endpoint values. At $x=0$ project away the bit.
+The weights are constant on each fiber and the two fiber sizes
+agree since the two sets are translates. Each entropy acquires the
+same additive log fiber size. At $x\to\infty$ only the zero slice
+survives, giving the comparison between $L+w$ and $L$. Both endpoint
+differences are nonnegative by induction. This proves the inequality.
+The formula for $dS_0/dx$ gives the monotonicity assertion.
+
+Discard fixed and zero-cost coordinates as above. If the projected
+translate equals the projected subspace the entropies agree.
+Otherwise every remaining coordinate is variable with positive
+cost. Lemma~\ref{product} supplies a bit with $p_v>p_0$, hence
+$a>b$. Strict concavity for that bit gives strict inequality at
+the actual finite positive cost.
+\end{proof}
+
+\section{Spin systems, temperature and R\'enyi orders}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Index coordinates by all nonempty subsets of $V$. The image $H$ of
+$\sigma\mapsto ((1-\sigma_A)/2)_A$ is a binary subspace, since
+multiplying configurations adds their bits. This map is one-to-one
+by the singleton coordinates, and every coordinate is variable.
+Take $x_A=2|J_A|$, $v_A=\mathbf1_{\{J_A<0\}}$. Adding $v$ to the
+image records the unsatisfied interactions on the positive-cost
+coordinates. The exponent in $P_J$ is $\sum_A|J_A|-E(a)$ on this
+translate. Proposition~\ref{coset} compares its entropy with that
+of $P_{|J|}$ and then with that of $P_K$ by increasing costs.
+The equality condition in the proposition is precisely the sign
+condition in the theorem, and any strict cost increase decreases
+the entropy. This proves the Shannon case.
+
+For $\beta>0$ set $F(\beta)=\log Z(\beta K)-\log Z(\beta J)$.
+Then
+\[
+ \frac{d}{d\beta}\frac{F(\beta)}{\beta}
+ =\frac{\sH_1(P_{\beta J})-\sH_1(P_{\beta K})}{\beta^2}\ge0 .
+\]
+The derivative is strictly positive throughout unless the equality
+condition holds. For $q\ne1$ the difference of R\'enyi entropies is
+\[
+ \sH_q(P_J)-\sH_q(P_K)
+ =\frac{q}{q-1}\left(\frac{F(q)}q-F(1)\right),
+\]
+which gives both the inequality and its strictness on either side
+of one. When the sign condition holds and $K=|J|$, multiplication
+by $\tau$ permutes the laws into one another.
+\end{proof}
+
+\begin{corollary}\label{temperature}
+The excess free energy
+\[
+ D(T)=T\log\frac{Z(K/T)}{Z(J/T)}
+\]
+has negative derivative for $T>0$ unless the two laws agree up to the
+spin flips in Theorem~\ref{main}, in which case $D$ vanishes.
+Its limits as $T$ increases from zero to infinity are
+\[
+ \sum_A K_A-\max_\sigma\sum_A J_A\sigma_A
+ \quad\text{and}\quad 0 .
+\]
+For $K=|J|$ the first limit is twice the minimum total magnitude of
+the unsatisfied interactions.
+\end{corollary}
+\begin{proof}
+Use $D(T)=F(1/T)/(1/T)$ and the preceding derivative formula. At low
+temperature the largest exponent determines the limit. At high
+temperature $F(0)=F'(0)=0$ because the uniform mean of each
+nonconstant spin product vanishes.
+\end{proof}
+
+The same differentiation applied to the binary sums gives a useful
+form for varying costs. Let $\ell_i(t)\ge0$ be differentiable and
+nonincreasing, and in Section~2 take $x_i=\ell_i(t)/t$. Then
+\begin{equation}\label{moving}
+ \frac{d}{dt}\left(t\log\frac{Z_v}{Z_0}\right)
+ =S_v-S_0-\sum_i\ell_i'(t)
+       \big(P_v\{a_i=1\}-P_0\{a_i=1\}\big)\ge0 .
+\end{equation}
+Indeed $\frac{d}{dt}(t\log Z_j)=S_j-\sum_i\ell_i'P_j\{a_i=1\}$.
+The sign follows from Proposition~\ref{coset} and Lemma~\ref{product}.
+If all costs are positive with strictly negative derivatives and
+$v\notin H$, the comparison is strict even when $S_v=S_0$.
+
+\section{Effective coupling and the minimum cut}
+
+Fix $K\ge0$ and a nonempty $A$. Write $m_A(\beta)=\E_{\beta K}\sigma_A$
+and set
+\[
+ J_A^{\rm eff}(\beta)=\frac{\operatorname{arctanh}m_A(\beta)}{\beta}.
+\]
+For two spins in a system with pair interactions and no fields,
+this is the coupling giving the same two-spin marginal in isolation.
+
+\begin{theorem}\label{effective}
+For $\beta>0$,
+\[
+ \beta m_A'(\beta)\ge (1-m_A(\beta)^2)\operatorname{arctanh}m_A(\beta).
+\]
+Equivalently $(J_A^{\rm eff})'(\beta)\ge0$. Both inequalities are
+strict throughout if $A$ is a symmetric difference of sets
+$B\ne A$ with $K_B>0$. Otherwise $J_A^{\rm eff}(\beta)=K_A$.
+The limits at zero and infinity, respectively, are
+\[
+ K_A,\qquad
+ \min_{\sigma:\,\sigma_A=-1}\ \sum_{B:\,\sigma_B=-1}K_B .
+\]
+\end{theorem}
+\begin{proof}
+Let $Z_+,Z_-$ denote the partition sums on the two slices
+$\sigma_A=+1,-1$, and $S_+,S_-$ their conditional Shannon entropies.
+Since $2\operatorname{arctanh}m_A=\log(Z_+/Z_-)$,
+\[
+ 2\beta^2(J_A^{\rm eff})'=S_- - S_+ .
+\]
+Use the bit representation of Section~4. On the plus slice it gives
+a subspace, and on the minus slice a translate. The bit indexed by
+$A$ is fixed. Every other bit is variable since two distinct
+nonempty sets give linearly independent binary linear forms.
+By Proposition~\ref{coset} the difference is nonnegative and vanishes
+exactly when some configuration on the minus slice satisfies all
+other positive couplings. By linear algebra this occurs precisely
+when the vector of $A$ is outside the span of the indicated sets $B$.
+
+At zero the uniform law gives $m_A(0)=0$ and $m_A'(0)=K_A$ by
+orthogonality of spin products. At infinity take the largest exponent
+in each partition sum. The all-plus configuration maximizes the
+first, and each violated interaction costs twice its coupling in
+the second. These limits also identify the constant in the equality
+case.
+\end{proof}
+
+On a graph with nonnegative pair couplings and no fields, take
+$A=\{u,v\}$. The effective coupling increases from the direct edge
+weight (zero if absent) to the minimum weight of a cut separating
+$u$ from $v$. Its derivative is strictly positive precisely when a path
+of positive weight edges joins $u$ to $v$ after removing the direct
+edge. Indeed the edge sets along such a path have symmetric difference
+$\{u,v\}$, and without such a path a spin flip on one component
+satisfies all other positive edges. The comparison is sharp already
+for a single edge.
+
+\section{Failure of majorization}
+
+Majorization would imply the entropy inequalities, but it fails
+already for two spins. For $s>0$ consider the exponents
+$s(\sigma_1+\sigma_2+\sigma_1\sigma_2)$ and
+$s(\sigma_1+\sigma_2-\sigma_1\sigma_2)$. Put $r=e^{-4s}\in(0,1)$.
+The respective probability vectors in decreasing order are
+\[
+ (1,r,r,r)/(1+3r),\qquad (1,1,1,r)/(3+r).
+\]
+The first has both a larger maximum and a larger minimum than the
+second, so neither majorizes the other. The comparison of every
+positive finite R\'enyi order is strict by Theorem~\ref{main}.
+In particular no argument based on ordinary majorization alone
+can give this result for all signs.
+
+\begin{thebibliography}{9}
+\bibitem{KS} D.~G. Kelly and S.~Sherman,
+\href{https://doi.org/10.1063/1.1664600}{\emph{General Griffiths' inequalities on correlations in Ising ferromagnets}},
+J. Math. Phys. \textbf{9} (1968), 466--484.
+\bibitem{P} T.~M. Price, \emph{An inequality for the heat kernel on an Abelian
+Cayley graph}, \href{https://arxiv.org/abs/1612.07306}{arXiv:1612.07306}.
+\bibitem{SEM} M.~Schwartz, A.~Efrat and J.~L. Monroe,
+\emph{Effect of couplings weakening and reversing in ferromagnetic
+Ising systems -- rigorous inequalities},
+\href{https://arxiv.org/abs/cond-mat/0101110}{arXiv:cond-mat/0101110}.
+\end{thebibliography}
+\end{document}

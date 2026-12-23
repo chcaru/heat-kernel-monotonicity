@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf)
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -113,6 +113,24 @@ Theorem 6.1 proves a local failure of the underlying transition-density
 inequality for higher-rank real Grassmannians. The full two-orbit
 comparison on those spaces remains open here.
 
+## Entropy in finite Ising systems
+
+[Paper](paper/entropy.pdf) · [LaTeX](paper/entropy.tex) · [Exact checks](verify/check_entropy.py)
+
+Taking absolute values of all couplings in a finite Ising model can
+only decrease the Shannon entropy and the Rényi entropy of every
+positive finite order. This covers fields and interactions of any
+order. Equality means that some spin configuration satisfies all
+nonzero interactions. The proof compares entropy on a binary subspace
+and a translate. The resulting inequality for varying costs in (2)
+applies directly to the heat kernel sums on antipodal quotients.
+
+For a graph with nonnegative pair couplings and zero field, the
+effective coupling between two vertices increases with inverse
+temperature from their direct edge weight to the minimum weight of
+a separating cut. Its derivative is positive precisely when another
+positive-weight path joins the vertices.
+
 ## Antipodal quotients
 
 [Paper](paper/antipodal.pdf) · [LaTeX](paper/antipodal.tex)
@@ -127,6 +145,17 @@ dimensions by simultaneous antipodes, one fixed minimizing geodesic
 has an interval of heat increase at every positive time.
 
 ## Reproduction
+
+The entropy proof is analytic. A standard-library check of the entropy
+inequality, equality conditions and the graph criterion uses exact
+integer comparisons for Shannon entropy and Rényi orders two and three.
+It checks 90,480 subspace cases, 4,374 three-spin comparisons and
+4,374 vertex pairs across all four-vertex graphs with edge weights
+chosen from zero, one and two in units of log(2)/2.
+
+```
+python verify/check_entropy.py
+```
 
 The flat surface paper is analytic. This mpmath check compares the
 Gaussian images and Fourier harmonics at the prescribed points, including
@@ -226,6 +255,7 @@ pdflatex -halt-on-error heat-profiles.tex
 pdflatex -halt-on-error rank-one.tex
 pdflatex -halt-on-error antipodal.tex
 pdflatex -halt-on-error flat-surfaces.tex
+pdflatex -halt-on-error entropy.tex
 ```
 
 ## Exploratory numerical work and correction
