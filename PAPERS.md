@@ -41,18 +41,14 @@ computational certificates. The proof uses no experimental input.
 
 ### Geodesic monotonicity of heat kernels on compact classical groups
 
-[Main text](paper/su-n-heat-kernel.pdf) · [Computational supplement](paper/higher-su.pdf)
+[Revised paper](paper/su-n-heat-kernel.pdf) · [Source](paper/su-n-heat-kernel.tex)
 
-Keep these as a single submission with the finite checks in a separate
-appendix or linked supplement. The contrast between SU(4) and SO(6)
-is a short way to state what is at stake. The analytic proof and the
-supplement share their geometric obstruction. The supplement strengthens
-the time quantifier in exactly three degrees.
-
-In a combined version, state the all-time conclusion through SU(7) in
-the abstract and first theorem. Mark the dependence on exact computation
-for degrees five through seven, update the open range to n ≥ 8, and cite
-the source revision of both checks. Preserve the analytic proof for SU(4).
+Use the combined 17-page version as a single submission. Lead with the
+contrast between SU(4) and SO(6). The first theorem now gives the
+all-time conclusion through SU(10). Appendix A retains the analytic
+argument for SU(4). Appendix B gives the exact computation for degrees
+five through ten. The [earlier addendum](paper/higher-su.pdf) is superseded
+and should be kept only for reproducibility of its separate calculation.
 [Revision 6c9c117](https://github.com/chcaru/heat-kernel-monotonicity/tree/6c9c117546455f2e9aa0c6ba0e23c907f70884ea)
 fixes the numbering used in the follow-ups.
 
@@ -81,8 +77,8 @@ rank-one paper and a stable reference to its proof.
 
 ## Questions to pursue
 
-- Does any exceptional time exist on SU(n) for n ≥ 8? A single argument
-  uniform in the degree would supersede most of the supplement.
+- Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
+  uniform in the degree would supersede most of Appendix B.
 - Does the two-time comparison still hold from the pole on real
   Grassmannians of rank at least two? Theorem 6.1 rules out a general
   transition-kernel proof using the stated minor inequality. The
@@ -96,9 +92,9 @@ rank-one paper and a stable reference to its proof.
 
 ## Before submission
 
-Have a human specialist check each manuscript and its attribution.
-The AI contributions include proof development, substantial writing
-and programming. Use the applicable authorship disclosure under the
-[alphaXiv submission policy](https://www.alphaxiv.org/docs/submission-policy).
+I recommend specialist review of the arguments and author approval
+of the text and attribution. The AI contributions include proof development,
+substantial writing and programming. The current drafts belong on the
+AI Track under the [alphaXiv submission policy](https://www.alphaxiv.org/docs/submission-policy).
 Check the closest literature and link the exact repository revision
 used for any computational claims. No alphaXiv submission is recorded here.

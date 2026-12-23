@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [SU addendum](paper/higher-su.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf)
+[Paper guide](PAPERS.md) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf)
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -46,23 +46,23 @@ of the rank-one spaces considered here.
 
 ## Geodesic monotonicity on compact classical groups
 
-[Main text](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Higher-degree addendum](paper/higher-su.pdf) · [LaTeX](paper/higher-su.tex)
+[Revised paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Exact checks](verify/check_extended.py) · [Second calculation](verify/audit_extended.py)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
 paper studies the standard bi-invariant metrics. On SU(n) the metric is
 −tr(XY). On SO(N) and compact Sp(r) in U(2r) it is −tr(XY)/2.
 
-| Group | Result including the addendum |
+| Group | Result in Theorem 1.1 |
 | --- | --- |
 | SO(N), N ≥ 2, and Sp(r), r ≥ 1 | Strict decrease at every positive time |
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
-| SU(5), SU(6), SU(7) | A rise at **every** positive time by a computer-assisted proof |
-| Each fixed SU(n), n ≥ 8 | A rise for all positive times outside a possibly empty finite set, including all sufficiently small and sufficiently large times |
+| SU(5) through SU(10) | A rise at **every** positive time by a computer-assisted proof |
+| Each fixed SU(n), n ≥ 11 | A rise for all positive times outside a possibly empty finite set, including all sufficiently small and sufficiently large times |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
-positive time. No exceptional time is known for n ≥ 8.
+positive time. No exceptional time is known for n ≥ 11.
 
 ### How the group proofs work
 
@@ -84,14 +84,16 @@ positive time. No exceptional time is known for n ≥ 8.
   possible exceptions. Appendix A eliminates all of them for SU(4)
   by bounding the Gaussian sum for t ≤ 1 and the character sum for t ≥ 1.
 
-**The main paper can be checked by hand.** Section 5 derives the Gaussian
+**The proof through Appendix A can be checked by hand.** Section 5 derives the Gaussian
 formula from the character expansion by Poisson summation, including
 the normalization and the sign at the cut locus.
 
-The **addendum** proves the derivative sign for three more groups.
+**Appendix B** proves the derivative sign for six more groups.
 It uses exact arithmetic for a finite collection of inequalities and
 analytic estimates for the omitted terms. The two time ranges meet at
-t = 2/5. Neither proof samples a time grid.
+t = 2/5 in degrees five through nine and t = 1/3 in degree ten.
+No proof samples a time grid. The [earlier addendum](paper/higher-su.pdf)
+has a different finite check for degrees five through seven.
 
 ## Heat profiles and angular order
 
@@ -108,8 +110,8 @@ a farther orbit to that at a nearer orbit has **strictly positive time
 derivative** whenever the orbits are distinct and ordered in each angular
 coordinate. This includes normalization by the heat at the pole.
 Theorem 6.1 proves a local failure of the underlying transition-density
-inequality for higher-rank real Grassmannians. The ratio from a fixed
-pole on those spaces is still open here.
+inequality for higher-rank real Grassmannians. The full two-orbit
+comparison on those spaces remains open here.
 
 ## Antipodal quotients
 
@@ -146,7 +148,24 @@ python verify/check_antipodal.py
 The second command checks the finite coset inequality with integer
 weights and tests examples of the quotient results by spectral sums.
 
-For the addendum, run these from the repository root with Python 3.10
+For Appendix B of the classical groups paper, run the following with
+Python 3.10 or later. Each takes an optional list of degrees, e.g.
+`python verify/check_extended.py 8 9`. The first command alone covers
+the finite part of the proof. Both use the standard library and
+require `verify/check_higher.py` in the same directory.
+
+```
+python verify/check_extended.py
+python verify/audit_extended.py
+```
+
+The full calculation covers 58,321 Gaussian lifts, 2,112,420 highest
+weights and 16,757 transformed coefficients. The audit also recomputes
+the shell coefficients after a change of direction and checks the
+frequency sums using a differentiated character quotient. It shares
+the interval arithmetic and final polynomial test with the primary check.
+
+For the historical SU(5)–SU(7) addendum, run these with Python 3.10
 or later. The first two programs use only the standard library.
 
 ```

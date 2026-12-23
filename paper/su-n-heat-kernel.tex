@@ -1,7 +1,7 @@
-% Compile twice with pdflatex. All estimates are given in the text.
+% Compile twice with pdflatex. See verify/check_extended.py for Appendix B.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Geodesic monotonicity of heat kernels on compact classical groups},
   pdfauthor={Chris Caruso}}
@@ -42,8 +42,9 @@ Riemannian double cover $\SU(4)$, at each such time some minimizing
 geodesic contains an interval of increase. More generally, for the
 standard bi-invariant metrics we prove strict decrease at all positive
 times on $\SO(N)$, $\Sp(r)$, $\SU(2)$ and $\SU(3)$. On each $\SU(n)$
-with $n\ge5$ we prove failure outside a possibly empty finite set of
-times. A weighted energy estimate controls the angular derivatives in
+with $5\le n\le10$ we prove failure at every positive time by exact
+computation and analytic tail estimates. For each $n\ge11$ we prove
+failure outside a possibly empty finite set of times. A weighted energy estimate controls the angular derivatives in
 the positive cases, where we also determine the critical points.
 In the negative cases the radial derivative factors on an edge of
 the cut locus. Estimates for the wrapped Gaussian and character
@@ -85,7 +86,9 @@ $\SU(3)$ the heat kernel is strictly geodesically decreasing for every
 $t>0$.
 \item On $\SU(4)$, for each $t>0$ there is a minimizing geodesic along
 which the heat kernel increases on an open subinterval before the cut point.
-\item For each $n\ge5$ the same failure occurs for all $t>0$ outside a
+\item For $5\le n\le10$ the same failure occurs at every $t>0$
+by a computer-assisted proof.
+\item For each $n\ge11$ the same failure occurs for all $t>0$ outside a
 finite set $E_n$. In particular it occurs for all sufficiently small and
 all sufficiently large positive times.
 \end{enumerate}
@@ -96,8 +99,9 @@ and $\SU(3)$ have the property at every positive time. The argument
 for this classification uses only Sections~\ref{sec:positive}
 and~\ref{sec:negative} after the preliminaries. The stronger assertion
 that \emph{no single time} works for $\SU(4)$ uses the explicit bounds
-in Appendix~\ref{app:four}. We do not know whether any exceptional time
-exists for $n\ge5$. On the positive side, the critical set at each time
+in Appendix~\ref{app:four}. Appendix~\ref{app:high} proves the analogous
+assertion in degrees five through ten by finite rational inequalities.
+We do not know whether any exceptional time exists for $n\ge11$. On the positive side, the critical set at each time
 is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
 For $\SU(3)$ it consists of the center and a single conjugacy class of
 saddles, as shown in Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}.
@@ -915,11 +919,289 @@ All numerical inequalities here follow by substitution of $39/50$ for
 $q$. The absolute tail is at most $4M_3/3<8/3$, proving
 \eqref{eq:series}. This completes the proof for $\SU(4)$.
 
+\section{Exact inequalities for degrees five through ten}\label{app:high}
+
+For each $n\in\{5,6,7,8,9,10\}$ we prove $F_t'(u_0)<0$
+for every $t>0$, with $m=n-1$ and $u_0=1/m$ as in
+Lemma~\ref{lem:edge}. The sign implies a rise on an interval before
+the cut point by taking $u$ just below $u_0$. The proof is
+computer-assisted. A wrapped expansion handles $0<t\le t_*$, and
+a character expansion handles $t\ge t_*$. Each is reduced to finitely
+many rational inequalities. There is no discretization of time.
+
+The shell cutoff is $L$ and the spectral cutoff is $J$. The last two
+columns count highest weights including the trivial label, and the
+coefficients of the transformed polynomial, respectively.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $t_*$ & $T_0$ & $L$ & Lifts & $J$ & Weights & Coefficients\\
+\midrule
+5 & $2/5$ &24&6&35&1200&3839&1177\\
+6 & $2/5$ &24&10&91&1900&20331&1866\\
+7 & $2/5$ &24&16&364&2850&101145&2803\\
+8 & $2/5$ &24&24&2192&2500&75386&2438\\
+9 & $2/5$ &24&37&13059&3300&213181&3221\\
+10& $1/3$ &29&45&42580&5350&1698538&5252\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Wrapped expansion}
+Write $T=\pi^2/t$, $d=\binom m2$, $p=\binom n2$ and
+$\Vd(z)=\prod_{i<j}(z_i-z_j)$. Set $w_i=m+1-2i$ for $i\le m$,
+$w_n=0$, and
+\[
+ y=(u,\ldots,u,1-mu),\qquad
+ P=mn\pi\cot(\pi/m).
+\]
+For $k\in\Z^n$ with $\sum k_i=-1$, define
+\begin{align*}
+ \ell(k)&=\tfrac m2(|k|^2-1)-k_n,\\
+ C_k(u)&=[h^d]\Vd(y+hw+k)\exp(-2Th\langle w,k\rangle).
+\end{align*}
+Here $|k|^2$ is odd. If it is one then $k_n\le0$,
+and otherwise $m(|k|^2-1)/2>|k|$. Thus $\ell$ is a nonnegative integer. At $u_0$,
+$|y+k|^2=(m-1+2\ell)/m$ and $\partial_u|y+k|^2=-2nk_n$.
+The following polynomials use values at $u=u_0$.
+\[
+ A_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell} C_k,\qquad
+ B_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell}(C_k'+2nTk_n C_k).
+\]
+By the wrapped formula \eqref{eq:wrapped}, $-F_t'(u_0)$ has the sign of
+\begin{equation}\label{poly}
+ \sum_{\ell\ge0}e^{-2\ell T/m}(B_\ell(T)-P A_\ell(T)).
+\end{equation}
+Indeed the denominator's first nonzero coefficient is
+$\pi^d\Vd(w_1,\ldots,w_m)\sin^m(\pi(nu-1))$ at order $d$.
+It is positive at $u_0$ and has logarithmic derivative $P$ there.
+The alternating numerator has no lower powers in $h$. Its common
+Gaussian in $h^2$ can therefore be dropped. Its overall sign before
+differentiation is $(-1)^m$, accounting for the sign above.
+
+\subsubsection*{Finite shells}
+For $0<t\le t_*$ we have $T\ge T_0$. Set
+$E=\sum_{j=0}^{40}(2T_0/m)^j/j!<e^{2T_0/m}$ and use the rational
+interval $[P_-,P_+]$ for $P$ specified below.
+
+For $A_0,B_0$ both degrees are at most $m-1$, by the nearest-lift
+calculation of Proposition~\ref{prop:short}. Define
+\[
+ U=\min_{\substack{0\le i\le m-1\\P'\in\{P_-,P_+\}}}
+ \frac{[x^i]\big(B_0(T_0+x)-P'A_0(T_0+x)\big)}
+      {\binom{m-1}{i}T_0^{m-1-i}}.
+\]
+By coefficient comparison $B_0-PA_0\ge U T^{m-1}$. For the other
+finite shells set
+\[
+ V=\sum_{\ell=1}^{L-1}\sum_{i=0}^{d+1}
+   E^{-\ell}T_0^{i-m+1}\max_{P'\in\{P_-,P_+\}}
+   \big|[T^i](B_\ell-P'A_\ell)\big|.
+\]
+For every nonzero term the calculation checks $m(i-m+1)\le2\ell T_0$.
+Hence $T^{i-m+1}e^{-2\ell T/m}$ decreases on this range and $V T^{m-1}$
+bounds the absolute contribution of these shells.
+
+\subsubsection*{An infinite tail bound}
+For $\ell\ge L$ put $r^2=(m-1+2\ell)/m$ and
+$W=1+\lfloor|w|\rfloor$. The listed cutoffs give $r\ge3/2$ and $m^2\le T_0 r$.
+In the complex polydisc $|h|\le1/(WTr)$,
+$|u-u_0|\le1/(nTr)$, the vector $z=y+hw+k$ satisfies
+$|z|\le r+2/(Tr)<1.05r$. Thus
+\[
+ |\Vd(z)|\le\big(\sqrt{2/m}\,|z|\big)^p\le r^p
+\]
+by the arithmetic-geometric mean inequality applied to the squared
+moduli of the pair differences, whose sum is $n|z|^2$.
+The exponential in $C_k$ has modulus at most $e^2<8$ since
+$\langle w,k\rangle=\langle w,y(u_0)+k\rangle$.
+Cauchy's estimates give
+\[
+ |C_k|\le 8r^p(WTr)^d,\qquad
+ |C_k'|\le 8r^p(WTr)^d nTr .
+\]
+As $|k_n|\le r$ and $P<n m^2\le nTr$, the combined absolute bound
+per lift before the shell exponential is
+$32nW^dT^{d+1}r^{p+d+1}$. At most $(3r)^m$ choices occur in a shell,
+since the first $m$ coordinates determine the last one.
+
+Here $p+d+1+m=2p+1$, so we may bound the resulting power by
+$r^{2p+2}$. Also $m(d+2-m)\le2LT_0$. After division by $T^{m-1}$
+one can therefore use $T_0$ for all remaining terms. With
+\[
+ R=E^{-1}\left(1+\frac{2}{m-1+2L}\right)^{p+1}<1
+\]
+bounding the ratio of successive majorants, the normalized tail is at most
+\[
+ Z=\frac{32n\,3^m W^d T_0^{d+2-m}}{E^L(1-R)}
+       \left(\frac{m-1+2L}{m}\right)^{p+1}.
+\]
+The finite tests yield the following outward bounds.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $U$ exceeds & $V$ below & $Z$ below\\
+\midrule
+5 & 33 & $10^{-3}$ & $10^{-10}$\\
+6 & 670 & $6\cdot10^{-2}$ & $10^{-7}$\\
+7 & 64000 & 64 & $10^{-3}$\\
+8 & $42\cdot10^6$ & $52\cdot10^4$ & $10^4$\\
+9 & $19\cdot10^{10}$ & $48\cdot10^9$ & $42\cdot10^7$\\
+10 & $43\cdot10^{15}$ & $37\cdot10^{14}$ & $21\cdot10^{13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $U>V+Z$, proving positivity in \eqref{poly}.
+
+\subsection{Character expansion}
+Take $t\ge t_*$ and put $q=e^{-t/n}\le q_0=(1+t_*/n)^{-1}$.
+Let $x_1>\cdots>x_n=0$ be integers, $\lambda_i=x_i-n+i$,
+$S=\sum x_i$, $b_n=\prod_{i=1}^{n-1}i!$, and
+\[
+ c=\frac{n^2(n^2-1)}{12},\quad
+ j=n\sum_i x_i^2-S^2-c,\quad D_\lambda=\frac{\Vd(x)}{b_n}.
+\]
+These give $j=nC_\lambda$ and the dimension of the representation.
+Write $r_{\lambda,k}$ for the multiplicity at frequency $k$ on
+$\diag(zI_m,z^{-m})$, $z=e^{2\pi i u}$. Put
+\[
+ a_j=\sum_{\lambda:\,nC_\lambda=j}D_\lambda\sum_k r_{\lambda,k}
+       k\frac{\sin(2\pi k/m)}{\sin(2\pi/m)} .
+\]
+Since the first nontrivial representation and its dual have $j_0=n^2-1$,
+the character series gives
+\begin{equation}\label{eq:spec}
+ -\frac{F_t'(u_0)}{2\pi\sin(2\pi/m)\,q^{j_0}}
+ =\sum_{j\ge j_0} a_j q^{j-j_0},\qquad a_{j_0}=2nm .
+\end{equation}
+
+\subsubsection*{Computing frequencies}
+Write $|\lambda|=\sum\lambda_i$. In the branching rule
+\cite[Theorem 1]{RS} each $(n-1)$-tuple
+$x_{i+1}\le y_i<x_i$ contributes $\Vd(y)/b_m$ at frequency
+\[
+ k=n\left(\sum_{i=1}^m y_i-\binom m2\right)-m|\lambda|.
+\]
+Alternatively, putting $v=z^{-n}$, the character is
+\[
+ \frac{z^{|\lambda|}}{(1-v)^m}
+   \sum_{i=1}^n(-1)^{n+i}\frac{\Vd(x_{\widehat i})}{b_m}v^{x_i}.
+\]
+This follows by expanding the last row in the Weyl alternant at
+$(1,\ldots,1,v)$ and taking the confluent limit in the first $m$
+rows. Each minor divided by their Vandermonde is a dimension in
+$m$ variables. The last variable has degree at most $\lambda_1$ by
+interlacing, so expanding $(1-v)^{-m}$ only through that degree
+suffices. The program collects the integer sums of $D_\lambda r_{\lambda,k}k$
+by $j$ and residue $k\bmod m$ before applying the sine quotients.
+
+\subsubsection*{Bounding the omitted terms}
+Projection of the centered $x$ onto $e_1-e_n$ gives
+$x_1\le X_j=\sqrt{2(j+c)/n}$. Thus at most $X_j^m/m!$ labels occur.
+For the dimension, using \emph{all} the pairwise differences gives
+a substantially smaller tail than bounding each one by $X_j$.
+Indeed $\sum_{i<k}(x_i-x_k)^2=j+c$, so by the arithmetic-geometric
+mean inequality
+\[
+ D_\lambda^2\le \frac{1}{b_n^2}\left(\frac{j+c}{p}\right)^p .
+\]
+The degree in the last variable is between zero and $\lambda_1$,
+and $\lambda_1\le|\lambda|\le m\lambda_1$. Consequently $|k|\le mX_j$.
+The sine quotients have modulus below two for $4\le m\le9$, and
+$\sum_k r_{\lambda,k}=D_\lambda$. Setting $a=\lceil n/2\rceil$
+gives for $j>J$
+\[
+ |a_j|\le H_j=\frac{2m}{m!\,b_n^2}\left(\frac{2(j+c)}n\right)^a
+                       \left(\frac{j+c}{p}\right)^p .
+\]
+Here $X_j^{m+1}=X_j^n$ was rounded up to an even power.
+For each cutoff exact rational evaluation gives
+\[
+ r_*=q_0\left(1+\frac1{J+1+c}\right)^{a+p}<1,\qquad
+ \frac{H_{J+1}q_0^{J+1-j_0}}{1-r_*}<10^{-6}.
+\]
+This bounds the absolute tail in \eqref{eq:spec}.
+
+\subsection{Certifying the polynomial and the inputs}
+Use closed rational intervals to enclose $\pi$, $P$ and the sine
+quotients. In Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$
+bound each arctangent by the first 60 and 61 terms of its alternating
+series. Enclose the resulting interval for $\pi$ in one grid cell of
+width $10^{-60}$. For $\sin(\beta\pi)$ or $\cos(\beta\pi)$ take the
+Taylor polynomial of degree 119 at zero evaluated at
+$x=\beta\pi_-$, where $\pi_\pm$ are the grid endpoints. All multipliers
+$\beta$ used here are nonnegative. Allow error
+$x^{120}/120!+\beta(\pi_+-\pi_-)$ by the Taylor remainder and the
+Lipschitz bound. Round the ends outward on the same grid. Use the
+extrema over endpoint pairs for divisions, checking the denominators
+are positive. This gives the interval for $P$ and for each sine
+quotient. Round the latter outward to multiples of $1/M$ with
+$M=10^{44}$. For an upper endpoint one may always use the next
+grid point above its floor.
+
+Write $N=J-j_0$, $q_0=A/B$ in lowest terms, and take $c_i/M$ as a
+lower bound on $a_{i+j_0}$ for $0\le i\le N$. To get $c_i$, multiply
+the exact integer sum in each residue class by the lower integer
+endpoint of the scaled sine quotient if the sum is nonnegative, and
+by the upper one otherwise, then add. Every coefficient of
+\begin{equation}\label{eq:integer}
+ B^N(1+X)^N\left[10^6\sum_{i=0}^N c_i
+        \left(\frac{AX}{B(1+X)}\right)^i-M\right]
+\end{equation}
+is a strictly positive integer in each case. Since nonnegative $X$
+covers $0\le q<q_0$ and the leading coefficient tests the endpoint,
+the truncated series exceeds $10^{-6}$ everywhere on this interval.
+Together with the tail bound this proves the sign in \eqref{eq:spec}.
+
+\subsection{Reproduction}
+The two programs in the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{\texttt{verify/} directory}
+use Python 3.10 or later and only its standard library.
+Run \texttt{python verify/check\_extended.py} for the finite
+inequalities. The shell routine in \texttt{check\_higher.py} enumerates
+lifts by bounding $\sum_{i\le m}(1+mk_i)^2+(mk_n)^2$ by
+$m(m-1+2(L-1))$. It multiplies differences through degree $d$ in $h$,
+differentiating in $u$ by the product rule. For the spectral cutoff,
+build the nonnegative Dynkin coordinates $\alpha_i=\lambda_i-\lambda_{i+1}$
+one at a time. When $\alpha_i=k$ is added to a prefix with
+$S_i=\sum_{l<i}l\alpha_l$, the increment to $j$ is
+\[
+ (n-i)k(ik+in+2S_i)
+\]
+by expansion of the squared pair differences. Later increments are
+nonnegative, allowing a cutoff as soon as $j>J$.
+For \eqref{eq:integer} initialize entries $10^6c_i A^i B^{N-i}$,
+subtract $MB^N$ at index zero, then for $j=0,\ldots,N-1$ add entry
+$i$ to entry $i+1$ for $i=j,j-1,\ldots,0$. This multiplies the
+current prefix by $1+X$ before adjoining the next monomial.
+
+For a separate calculation run \texttt{python verify/audit\_extended.py}.
+It changes the splitting direction $w$, recovers polynomial coefficients
+as balanced digits after integer substitution and compares after
+division by the change in the Vandermonde of the first $m$ entries.
+It enumerates the spectral labels from the smallest entry of $x$
+and differentiates the Weyl quotient before reducing powers modulo $m$.
+In detail, write the character as $N(z)/(1-z^{-n})^m$ with Laurent
+numerator $N(z)$. Each numerator monomial $c z^k$ contributes
+\[
+ c z^k\big(k-(k+mn)z^{-n}\big)
+\]
+to $(1-z^{-n})^{m+1}z\,d\chi/dz$. Compare this formula with the
+residue-class sums in the first calculation modulo $z^m-1$.
+The multiplying factor is nonzero at all nonidentity $m$-th roots
+since $n=m+1$, and the unmultiplied sum at one is zero by the trace
+of the infinitesimal generator. This checks all the integer sums used
+in the comparison. The second program shares the interval and final
+positivity calculations with the first. Neither verifies the
+analytic reduction.
+
 \section*{Checks and disclosure}
 An earlier exploratory search suggested a transition near $t=0.736$
 on $\SU(4)$. It perturbed repeated angles and maximized over a finite
 sample. The edge identity and Appendix~\ref{app:four} rule out that
-transition. The proofs do not require computer calculations.
+transition. The proofs through Appendix~\ref{app:four} are analytic.
+Only the all-time conclusion in degrees five through ten requires the
+finite calculations in Appendix~\ref{app:high}.
 
 The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a6e41fbaa26948642603c128bd957a5ca42d6c94/lean/HeatKernel.lean}{Lean~4 source (commit \texttt{a6e41fb})}
 checks the zero sum, lattice inequalities, sign and padding in
@@ -930,6 +1212,8 @@ are not formalized.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
+The extended computation and Appendix~\ref{app:high} were generated
+by AI. This research draft has not undergone independent peer review.
 
 \begin{thebibliography}{9}
 \bibitem{AOCMM}
