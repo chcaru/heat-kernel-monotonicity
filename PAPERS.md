@@ -147,6 +147,28 @@ repeated factor in Lemma 9.2 and the marked extension in Theorem
 10.1 together with the winding paper. Do not count the same geodesic theorem
 as a separate alphaXiv result.
 
+### Contraction and classification for the zeros of circle heat determinants
+
+[Paper](paper/zero-contraction.pdf) · [Source](paper/zero-contraction.tex) · [Proof and checks](results/zero-contraction.md) · [Lean scope](lean/README.md#comparison-of-two-rows)
+
+A candidate for an independent paper on integrable systems.
+Sections 1–5 give a self-contained real boundary value problem,
+a classification by terminal velocities, a quantitative comparison
+and a limiting Markov generator. The application to heat determinants
+uses the winding zero theorem. The first differing fundamental
+character selects the exact rate of approach. The last result
+quantifies inversion at a fixed time, including multiple turns in
+character coordinates.
+
+The earlier winding paper has qualitative endpoint majorization.
+Keep that distinction explicit. Check the singular boundary problem
+against the literature on nonautonomous elliptic Calogero–Moser
+systems, including [Takasaki](https://arxiv.org/abs/math/9905101).
+Seek independent review of compactness at the cut, the symmetric
+generator and the uniformity argument in Theorem 8.1 before
+submission. The Lean checks cover the comparison, uniqueness and
+initial velocities under the hypotheses named in the proof guide.
+
 ### Strict minors of doubly infinite Hurwitz matrices
 
 [Paper](paper/strict-hurwitz.pdf) · [Source](paper/strict-hurwitz.tex) · [Proof and checks](results/strict-hurwitz.md)

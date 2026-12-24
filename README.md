@@ -45,6 +45,18 @@ conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inpu
 The link from those hypotheses to the heat determinant remains
 outside the formalization.
 
+### Contraction and classification for the zeros of circle heat determinants
+
+[Paper](paper/zero-contraction.pdf) · [Source](paper/zero-contraction.tex) · [Proof and checks](results/zero-contraction.md) · [Lean scope](lean/README.md#comparison-of-two-rows)
+
+The ordered solutions of the moving-period force equation are
+classified by their terminal velocities. A quantitative majorization
+bound compares any two solutions at any two positive times.
+In reciprocal time their normalized differences evolve under a
+Markov generator with symmetric rates. A character formula gives
+the exact leading mode. It quantifies recovery of the endpoints
+from the zeros at a single time.
+
 ### Strict minors of doubly infinite Hurwitz matrices
 
 [Paper](paper/strict-hurwitz.pdf) · [Source](paper/strict-hurwitz.tex) · [Proof and checks](results/strict-hurwitz.md)

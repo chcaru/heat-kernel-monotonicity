@@ -22,7 +22,9 @@ abstract: >-
   bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
-  zero motion for arbitrary circle endpoints, a strictness criterion
+  zero motion for arbitrary circle endpoints, classification of ordered
+  trajectories, quantitative majorization, a limiting Markov generator,
+  recovery of endpoints from circle heat zeros, a strictness criterion
   for Hurwitz minors, signed heat minors, ordered minima for corrected
   special unitary edge profiles and a projection preserving their foot slopes,
   an angular estimate and a comparison of two heat times giving a

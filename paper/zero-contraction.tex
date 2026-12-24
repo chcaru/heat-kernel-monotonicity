@@ -1,0 +1,923 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Contraction and classification for the zeros of circle heat determinants},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Contraction for circle heat zeros]{Contraction and classification for the zeros of circle heat determinants}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 37K10, 34B40. Secondary 15B51, 30C15, 58J35}
+\keywords{Calogero--Moser equation, majorization, terminal velocity,
+heat kernel, winding number, elementary symmetric function}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{abstract}
+We classify the global ordered real solutions of a nonautonomous
+elliptic Calogero--Moser equation in a period of length $2T$.
+Every solution has limiting velocities. The possible vectors
+form a closed alcove with a free translation, and each vector
+specifies one solution after a common shift is fixed.
+An explicit majorization inequality compares any two solutions
+at any two positive times. In reciprocal time their normalized
+difference evolves by a Markov generator with symmetric rates.
+The limiting generator has eigenvalues $-\pi^2 k(n-k)$.
+For the zeros of circle heat determinants we identify exactly
+which rate occurs and compute its coefficient from the first
+elementary symmetric function on which the centered endpoint
+configurations differ. A uniform estimate in these coordinates
+quantifies recovery of the endpoints from one row of zeros.
+\end{abstract}
+
+\maketitle
+
+\section{Ordered solutions}
+
+Let $n\ge2$. Consider strictly ordered real functions $X_i(T)$,
+$i\in\Z$, of class $C^2$ for $T>0$, satisfying
+\begin{equation}\label{eq:ode}
+ X_{i+n}=X_i+2T,\qquad
+ \ddot X_i=\sum_{j\ne i} f(X_j-X_i),\qquad
+ f(x)=\frac{\cosh(x/2)}{\sinh^3(x/2)} .
+\end{equation}
+The sum runs over the whole integer line. It is locally normally
+convergent, as are its spatial derivatives. The sign in
+\eqref{eq:ode} matters. A point displaced to the right relative
+to all its neighbors acquires a positive difference of accelerations.
+Consequently it is natural to prescribe the velocities at infinity.
+
+Write $\bar a=n^{-1}\sum_{i=0}^{n-1}a_i$ and $a^\circ=a-\bar a\one$.
+All vectors below use these $n$ consecutive labels unless otherwise
+specified. We call a row normalized if $X_i(0+)=0$.
+Every solution has such a normalization by a common constant
+translation. Indeed the acceleration sums to zero over a period
+by oddness, and the diameter of the period is at most $2T$.
+
+\begin{theorem}\label{thm:class}
+The normalized solutions of \eqref{eq:ode} are in bijection with
+\[
+ \mathcal A=\{a\in\R^n:a_0\le\cdots\le a_{n-1}\le a_0+2\}.
+\]
+The corresponding row satisfies
+\begin{equation}\label{eq:vel}
+ \lim_{T\to\infty}\dot X_i(T)=\lim_{T\to\infty}X_i(T)/T=a_i,
+ \qquad
+ \dot X_i(0+)=\bar a+\frac{2i+1-n}{n}.
+\end{equation}
+In particular the limit of the velocity exists even at a
+repeated terminal slope. For the initial velocity the formula
+extends to all integer labels.
+\end{theorem}
+
+For vectors of equal sum, $u\prec v$ means that for every
+$1\le k<n$ the sum of the $k$ largest entries of $u$ is at most
+that for $v$. Define
+\[
+ \rho(s,T)=
+ \exp\!\left[-2\sqrt{3n}\left(\coth(s/2)-\coth(T/2)\right)\right],
+ \qquad 0<s\le T\le\infty ,
+\]
+with $\coth(\infty)=1$.
+
+\begin{theorem}\label{thm:maj}
+For any two normalized rows $X,Y$, put $d(T)=(X(T)-Y(T))/T$.
+Then
+\begin{equation}\label{eq:maj}
+ d(s)^\circ\prec \rho(s,T)d(T)^\circ .
+\end{equation}
+At $T=\infty$ take $d(\infty)=a-b$ for the two terminal velocity
+vectors. The mean $\bar d$ is constant. If $s<T$ and $d(T)$
+is nonconstant, every proper partial sum strictly contracts
+relative to its value at $T$.
+\end{theorem}
+
+For example, compare a row $X_i$ with its shift $X_{i+1}$.
+The vector $p_i(T)=(X_{i+1}-X_i)/(2T)$ is a probability vector.
+With $u=\one/n$ and $p_i(\infty)=(a_{i+1}-a_i)/2$, $a_n=a_0+2$,
+\begin{equation}\label{eq:gaps}
+ p(s)\prec (1-\rho(s,T))u+\rho(s,T)p(T),\qquad
+ p_i(s)\ge \frac{1-\rho(s,\infty)}{n}.
+\end{equation}
+Thus every convex symmetric function of the gaps divided by
+the period is nondecreasing. This includes the negative Shannon
+entropy. The lower bound also applies when the corresponding
+terminal gap is zero.
+
+The comparison and the classification have proofs directly
+from \eqref{eq:ode}. Sections~\ref{sec:transfer} and~\ref{sec:limit}
+give the linear evolution behind the comparison and its exact
+limiting rates. Section~\ref{sec:heat} identifies all the solutions
+with heat determinant zeros, using the zero and endpoint theorems
+in \cite{W,C}. Section~\ref{sec:characters} resolves the different
+rates by endpoint characters.
+
+\subsection*{Context}
+The image sum in \eqref{eq:ode} is elliptic in spatial differences,
+with periods $2T$ and $2\pi i$. For the broader setting of
+nonautonomous elliptic Calogero--Moser systems see Takasaki
+\cite{T}. Hall and Ho \cite{HH} study second order equations
+for polynomial roots in heat flow. Borcea and Br\"and\'en
+\cite{BB} study linear operators preserving majorization
+between the zeros of real-rooted polynomials.
+For circle heat determinants, \cite[Section~4]{W} proves
+qualitative majorization of the change of zeros by the endpoint
+displacement via a doubly stochastic Jacobian. Here the initial
+locations of the heat paths coincide. The comparison concerns
+the same displacement at two different times, with an explicit
+factor and a symmetric infinitesimal generator. The argument works
+on the entire ordered solution space of \eqref{eq:ode}.
+
+\section{Comparison by subset sums}\label{sec:subsets}
+
+Set $k(x)=-f'(x)$ for $x>0$. The formulas
+\[
+ k(x)=\frac{3}{2\sinh^4(x/2)}+\frac1{\sinh^2(x/2)},\qquad
+ F_T(x)=\sum_{\ell\in\Z} f(x+2\ell T)
+\]
+give an odd periodic force with
+\begin{equation}\label{eq:stiff}
+ -F_T'(x)\ge k(x)+k(2T-x)\ge 2k(T)\qquad(0<x<2T).
+\end{equation}
+Indeed the terms are positive, and both inverse powers of
+$\sinh(x/2)$ in $k$ are convex on $x>0$. Equivalently, their
+two-point inequalities follow from
+$\sinh(x/2)\sinh((2T-x)/2)\le\sinh(T/2)^2$.
+The same bound holds on $(-2T,0)$.
+
+Put $D=X-Y$ and $z=D^\circ$. In subtracting the two equations,
+a given difference stays on the same side of the pole for
+the two rows. For $i\ne j$ in the period put
+\begin{equation}\label{eq:secant}
+ w_{ij}=\int_0^1 -F_T'\!\left((1-h)(X_j-X_i)+h(Y_j-Y_i)\right)\,dh.
+\end{equation}
+Then $w_{ij}=w_{ji}\ge2k(T)$ and
+\begin{equation}\label{eq:lap}
+ \ddot z_i=\ddot D_i=\sum_{j\ne i}w_{ij}(z_i-z_j)=:(L(T)z)_i .
+\end{equation}
+Here and below $L$ acts on a single period. The self-images
+omitted in this formula cancel in opposite pairs.
+
+Let $H_j$ be the maximum of $h_I=\sum_{i\in I}z_i$ over all
+subsets of size $j$. At any maximizing subset internal forces
+cancel, and each term across the cut has the favorable sign.
+Consequently
+\begin{equation}\label{eq:cut}
+ \ddot h_I=\sum_{i\in I,\ l\notin I}w_{il}(z_i-z_l)
+ \ \ge\ 2n k(T) H_j(T).
+\end{equation}
+In particular $H_j$ is nonnegative and convex. To see convexity,
+subtract a chord and add $\epsilon(t-a)(t-b)$ on $[a,b]$.
+A positive maximum would be attained by one of these smooth
+functions in the interior, contradicting \eqref{eq:cut}.
+Let $\epsilon$ decrease to zero. Ties cause no problem.
+
+Write $q_0=\sqrt{3n}$, $c(t)=\coth(t/2)$ and
+$b(t)=t\exp(-2q_0 c(t))$. It vanishes continuously at zero.
+For $p=q_0\csch^2(t/2)$,
+\[
+ b''/b=p^2+p(2/t-c(t))\le p^2\le 2n k(t).
+\]
+The first inequality follows from $\sinh x\le x\cosh x$ for
+$x\ge0$. On $[0,T]$ compare $H_j$ to $C b$, where $C=H_j(T)/b(T)$.
+At a positive interior maximum of $H_j-C b$ the active
+$h_I-C b$ has strictly positive second derivative by \eqref{eq:cut}.
+Both endpoints have value zero. This proves \eqref{eq:maj}
+for finite $T$. The same comparison holds on $[\epsilon,T]$
+if the centered difference vanishes at $\epsilon$.
+More generally one can compare with $Cb$ whenever both boundary
+inequalities hold and $C\ge0$.
+
+Every proper top sum of a nonconstant centered vector is
+positive, which gives the strict assertion. Since
+$\overline{D}$ is linear and vanishes at zero, the normalized
+mean is constant. These facts also prove \eqref{eq:gaps}
+for finite $T$.
+
+\section{The two ends and existence}\label{sec:ends}
+
+\subsection{Terminal velocities}
+For any normalized row write $\bar X(T)=\mu T$. The affine row
+\[
+ U_i(T)=\beta_i T,\qquad \beta_i=\mu+(2i+1-n)/n
+\]
+solves \eqref{eq:ode} by reflection about each site. Take $Y=U$
+in the preceding comparison. Thus $z=X-U$, and $H_j$ is convex
+of at most linear growth, since both rows have diameter less
+than $2T$. The limit of $H_j(T)/T$ is finite and equals the limit
+of the right derivative $H'_{j,+}(T)$, by the secant inequalities
+for a convex function. Include $H_0=H_n=0$.
+
+In descending order the coordinates of $z$ are $H_j-H_{j-1}$.
+Their ratios to $T$ and their right derivatives therefore have
+the same respective limits. Each fixed labeled ratio $z_i/T$
+converges as well. It is continuous and for all sufficiently
+large $T$ must lie in arbitrarily small neighborhoods of a
+finite set of numbers. To check the derivatives at changes of
+order, sort the coordinates at $T$ using descending derivative
+to break ties. The right derivative of a finite maximum is the
+largest derivative among the active branches, by their first
+order expansions. Hence these sorted derivatives are just the
+successive differences of $H'_{j,+}$. This proves
+$\max_i|\dot z_i-z_i/T|\to0$.
+
+It follows that both terminal limits in \eqref{eq:vel} exist
+and coincide. The order and shift put $a$ in $\mathcal A$.
+Pass to the limit in \eqref{eq:maj} and \eqref{eq:gaps}.
+This proves Theorem~\ref{thm:maj}. In particular any two rows
+with the same terminal data coincide, including their means.
+More generally
+\begin{equation}\label{eq:lipschitz}
+ \min_i(a_i-b_i)\le (X_j(T)-Y_j(T))/T \le\max_i(a_i-b_i)
+\end{equation}
+for all $j$. The interval can be contracted about the coordinate mean
+$\overline{a-b}$ by the factor $\rho(T,\infty)$.
+
+\subsection{Initial velocities}
+Comparison with $U$ gives
+$X_i(T)-\beta_iT=O(T\exp(-4q_0/T))$ as $T\downarrow0$.
+To differentiate this estimate, first note that for $0<x<2T$,
+$F_T(x)\le f(x)$ by pairing the images at $\pm 2\ell T$.
+Oddness and periodicity give the lower bound $-f(2T-x)$.
+For small $T$ all nearest gaps are at least $T/n$,
+so $|\ddot X_i|\le n f(T/n)=O(T^{-3})$. In particular
+$X_i(T)-\beta_i T=O(T^5)$ gives an error $O(T)$ for the
+slope on $[T,T+T^4]$. The acceleration bound changes this
+slope by at most $O(T)$ when passing to $\dot X_i(T)$.
+For any positive integer $N$, take the interval of length
+$T^{N+3}$ and use a displacement bound of order $T^{2N+3}$.
+This gives $\dot X_i-\beta_i=O(T^N)$.
+
+\subsection{Existence from a convex action}
+First take $a_0<\cdots<a_{n-1}<a_0+2$ and $\mu=\bar a$.
+On $[\epsilon,R]$, with $0<\epsilon<1<2<R$, prescribe
+$X(\epsilon)=U(\epsilon)$ and $X(R)=Ra$. Minimize
+\begin{equation}\label{eq:action}
+ \int_\epsilon^R\left\{\frac12|\dot X-a|^2+
+       V(t,X)-V(t,U)\right\}\,dt,\qquad
+ V(t,X)=\sum_{i<j}\sum_{\ell\in\Z}
+      \csch^2\!\left(\frac{X_j-X_i+2\ell t}{2}\right)
+\end{equation}
+over $H^1$ paths in the closed ordered region
+$X_0\le\cdots\le X_{n-1}\le X_0+2t$.
+The value of the potential at a collision is $+\infty$.
+Its gradient in the interior is the right side of \eqref{eq:ode},
+since the derivative of $\csch^2(x/2)$ is $-f(x)$.
+The Hessian is a Laplacian with positive weights, so $U$
+minimizes the potential at every time.
+
+As a competitor take $U$ up to time one, interpolate the
+normalized coordinates $X/t$ linearly to $a$ between one and
+two, then take $ta$. The potential on this last ray decays
+exponentially because all cyclic gaps of $a$ are positive.
+The action is thus bounded independently of $\epsilon,R$.
+On each fixed interval a minimizing sequence is bounded in
+$H^1$ and admits a uniformly converging, weakly $H^1$ converging
+subsequence. Lower semicontinuity of the kinetic integral and
+Fatou's lemma give a minimizer. A gap vanishing at $t_0$ would
+be $O(|t-t_0|^{1/2})$ by Cauchy--Schwarz, so its contribution
+to the action would diverge. This also applies to the gap across
+the period. Interior variations give the smooth equation
+\eqref{eq:ode}, and the mean is $\mu t$ by its two boundary
+values.
+
+Compare the minimizer with its one-label shift on
+$[\epsilon,R]$. The centered gap difference is zero at
+$\epsilon$. By the finite-interval argument in
+Section~\ref{sec:subsets} the lower bound in \eqref{eq:gaps}
+holds throughout, since $\rho(t,R)\le\rho(t,\infty)$.
+On compact subintervals of $(0,\infty)$ the mean, diameter
+and this bound control positions and accelerations uniformly.
+The mean value theorem on slightly larger compact intervals
+then controls velocities. Local compactness and a diagonal
+subsequence as $\epsilon\downarrow0$, $R\uparrow\infty$
+give a solution on $(0,\infty)$, normalized by its mean and
+diameter. The uniform kinetic bound gives
+\[
+ |X(t)-ta|\le \epsilon|\beta-a|+C\sqrt{t-\epsilon}
+\]
+before passage to the limit, proving the terminal condition.
+
+For $a$ on the boundary, approximate by interior data.
+By \eqref{eq:lipschitz} the normalized positions $X(t)/t$
+converge uniformly on the whole positive half-line. The same
+gap bound and local compactness give a smooth solution, and
+uniform convergence preserves the terminal condition.
+This completes the proof of Theorem~\ref{thm:class}.
+
+\section{A linear evolution in reciprocal time}\label{sec:transfer}
+
+The same pair of rows determines a transition matrix that acts
+on arbitrary data. Keep $L$ from \eqref{eq:lap}, set $r=1/T$
+and put
+\[
+ B(r)=r^{-4}L(1/r),\qquad
+ u(r)=r\{X(1/r)-Y(1/r)\}.
+\]
+Direct differentiation gives $u''=B u$, now with primes in
+$r$. Write $J=\one\one^{\mathsf T}/n$.
+
+\begin{theorem}\label{thm:markov}
+For each $s>0$ the bounded solutions of $u''=B u$ on
+$[s,\infty)$ are $u(r)=P(r,s)u(s)$ for a unique matrix $P$.
+For $r\ge h\ge s$,
+\[
+ P(r,h)P(h,s)=P(r,s),\quad P(s,s)=I,\qquad
+ P(r,s)_{ij}\ge\frac{1-\rho(1/r,1/s)}{n}.
+\]
+The matrices are doubly stochastic and nonsingular.
+They satisfy
+\begin{equation}\label{eq:markov}
+ \partial_r P(r,s)=-M(r)P(r,s),\qquad
+ M^{\mathsf T}=M,\qquad M\one=0 ,
+\end{equation}
+with
+\[
+ -M_{ij}(r)\ \ge\ \frac{\sqrt{3n}}{nr^2}\csch^2(1/(2r)),
+ \qquad i\ne j .
+\]
+Thus the infinitesimal Markov rates are symmetric, even though
+no commutation between different times is assumed.
+\end{theorem}
+
+\begin{proof}
+For any solution $v$,
+\begin{equation}\label{eq:conv}
+ (|v|^2)''=2|v'|^2+2v^{\mathsf T}Bv\ge 2|v'|^2 .
+\end{equation}
+A bounded solution with zero initial value must vanish.
+For existence, on $[s,R]$ prescribe $v(s)=a$, $v(R)=0$.
+The linear shooting map from initial derivative to terminal
+value has invertible linear part by \eqref{eq:conv}. The same
+formula gives $|v|\le |a|$. Local bounds on $v''$ give local
+bounds on $v'$, also at $s$, and we may pass to the limit
+$R\to\infty$. Uniqueness implies linearity and the composition
+rule. If a solution vanishes at a later time, bounded uniqueness
+on the tail and ordinary initial value uniqueness imply that
+it vanishes identically. This proves nonsingularity.
+
+Constants solve the equation. Also the mean of a bounded solution
+is bounded affine, hence constant. For the $j$th column $v$ put
+$z_i=1/n-v_i$, so $\sum z_i=0$. The off-diagonal weights of
+$B$ in the Laplacian convention are at least $2r^{-4}k(1/r)$.
+At a maximizing coordinate,
+\[
+ z_i''\ge 2nr^{-4}k(1/r)\,z_i .
+\]
+The function $g(r)=\rho(1/r,1/s)$ satisfies
+$g''\le 2nr^{-4}k(1/r)g$, as follows by the same change of
+variables from the bound on $b''$ in Section~\ref{sec:subsets}.
+Compare $z_i$ to $g/n+\epsilon(r-s)$ on the half-line. At $s$
+the majorant holds, and at infinity it dominates by boundedness.
+The positive interior maximum argument gives the entrywise
+bound upon taking $\epsilon\downarrow0$.
+
+For fixed $s$, $P^{\mathsf T}P'-(P')^{\mathsf T}P$ is constant
+by symmetry of $B$. It vanishes along a sequence tending to
+infinity, since \eqref{eq:conv} makes the first derivatives
+of all columns square integrable. Indeed $|v|^2$ is
+bounded convex with nonpositive increasing derivative.
+Thus $M=-P'P^{-1}$ is symmetric and by composition is independent
+of the starting time. Differentiating the inequality for
+off-diagonal entries at $r=s$ gives the rate bound.
+\end{proof}
+
+For the original pair the function $u$ is bounded by the constant
+mean and the diameter. The theorem gives another proof of
+\eqref{eq:maj}. Subtract $(1-\rho)J$ from $P$ and divide by
+$\rho$ to obtain a doubly stochastic matrix. The sum over any
+$k$ output rows of such a matrix weights the inputs by numbers
+in $[0,1]$ of sum $k$.
+
+\section{The limiting generator}\label{sec:limit}
+
+\begin{theorem}\label{thm:generator}
+For every pair of rows the same limit holds in operator norm,
+\[
+ M(r)=A+O_n(r^{-3}),\qquad
+ A_{ij}=-\frac{\pi^2}{2\sin^2(\pi(i-j)/n)}\quad(i\ne j),
+ \qquad A\one=0 .
+\]
+The eigenvalue on the $k$th cyclic Fourier mode is
+$\lambda_k=\pi^2k(n-k)$ for $0\le k<n$.
+In particular, uniformly for $r\ge s$ with $s$ sufficiently large,
+\begin{equation}\label{eq:norm}
+ \|P(r,s)-J\|_2
+ \le \exp\{-\pi^2(n-1)(r-s)+O_n(s^{-2})\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the comparison with the affine solution. The constants in
+the centered exponential error for $X/T$ and $Y/T$ are uniform
+for fixed $n$ since the centered normalized coordinates lie in
+a bounded set. At $T=1/r$, the differences in the image sums
+for \eqref{eq:secant} thus have the form
+$r^{-1}(2m/n+O_n(e^{-4q_0r}))$, $m=j-i+\ell n\ne0$,
+uniformly along the straight segment. We have
+\[
+ k(x)=24x^{-4}+O(1)\quad(x\downarrow0),\qquad
+ k(x)=O(e^{-x})\quad(x\to\infty).
+\]
+In the first expansion the $x^{-2}$ terms cancel. Thus the
+error after subtracting $24x^{-4}$ is bounded in modulus by
+$C/(1+x^4)$ on the positive line. The sum of these errors
+over images is $O_n(r)$ for $r\ge1$ large. In the principal
+terms displacing $2m/n$ by $O_n(e^{-4q_0r})$ costs
+$O_n(e^{-4q_0r}|m|^{-5})$ after scaling. It follows that
+\[
+ B(r)=B_\infty+O_n(r^{-3}),\quad
+ (B_\infty v)_i=\frac32n^4\sum_{m\ne0}\frac{v_i-v_{i+m}}{m^4},
+ \qquad v_{i+n}=v_i .
+\]
+Twice the real Fourier sum
+$\sum_{m\ge1}(1-\cos(2\pi m x))/m^4$ equals
+$2\pi^4x^2(1-x)^2/3$ on $[0,1]$, by four integrations by parts
+for the Fourier coefficients of $x^2(1-x)^2$.
+Consequently the eigenvalues of $B_\infty$ are $\lambda_k^2$.
+For $A=B_\infty^{1/2}$ the off-diagonal formula follows by
+applying $n z\partial_z-(z\partial_z)^2$ to
+$(1-z^n)/(1-z)$ at nontrivial $n$th roots of unity and
+multiplying by $\pi^2/n$.
+
+Now let $Q(r)=\exp(-(r-s)A)$ and differentiate
+$QP'-Q'P$, where $P=P(r,s)$. Its value at $s$ is $A-M(s)$
+and its derivative is $Q(B-B_\infty)P$. As in the preceding
+proof the boundary term vanishes along a sequence at infinity.
+Thus
+\begin{equation}\label{eq:matrix}
+ M(s)-A=\int_s^\infty e^{-(r-s)A}\,(B(r)-B_\infty)P(r,s)\,dr .
+\end{equation}
+The middle factor has centered range, the first contracts that
+range by $e^{-\lambda_1(r-s)}$, and $\|P\|_2\le1$ by
+\eqref{eq:conv}. This proves the asserted rate for $M$.
+Integrating the differential inequality for the length of a
+centered solution of \eqref{eq:markov} gives \eqref{eq:norm}.
+\end{proof}
+
+In fact every singular value on the centered subspace has its
+own exponential scale. Arrange $\lambda_1,\dots,\lambda_{n-1}$
+in nondecreasing order $\mu_1,\dots,\mu_{n-1}$, including
+multiplicity. In decreasing order of the singular values,
+\begin{equation}\label{eq:singular}
+ \log \sigma_j\!\left(P(r,s)|_{\one^\perp}\right)
+ =-\mu_j(r-s)+O_n(s^{-2})\qquad(r\ge s\gg_n1).
+\end{equation}
+Indeed on the $j$th exterior power the induced differential
+equation has limiting positive operator with least eigenvalue
+$\nu_j=\mu_1+\cdots+\mu_j$, and the perturbation has norm
+$O_n(r^{-3})$. This follows by differentiating a wedge one
+factor at a time. After multiplication of the propagator by
+$e^{\nu_j(r-s)}$ the unperturbed evolution is a contraction
+and fixes a unit vector. The integral equation and Gronwall's
+inequality bound the difference from it by
+$\exp(\int_s^\infty O_n(h^{-3})\,dh)-1=O_n(s^{-2})$.
+Thus the norm of the rescaled propagator is $1+O_n(s^{-2})$.
+Use that the exterior norm is the product of the largest $j$
+singular values, then divide successive products.
+
+\section{Realization by heat determinants}\label{sec:heat}
+
+Write $a_i=1+2y_i$ and $S=\sum_i y_i$. First suppose
+$y_0\le\cdots\le y_{n-1}<y_0+1$. Define
+\begin{equation}\label{eq:det}
+ P_y(w)=\frac{1}{\prod_{i<j}\sin\pi(y_j-y_i)}
+ \det\left[\sum_{m\in\Z}((-1)^{n-1}w)^m(m+y_i)^b
+                       e^{-T(m+y_i)^2}\right]_{0\le i,b<n}.
+\end{equation}
+Take confluent limits at coincidences. We use the zero theorem
+and the product formula in \cite[Sections~2--4]{W}, with the
+normalization of \cite[Section~2]{C}. All zeros are negative
+and simple. Label them $-e^{X_i}$ in increasing order of $X_i$
+so that
+\begin{align}
+ X_{i+n}&=X_i+2T,\qquad \sum_{i=0}^{n-1} X_i=(n+2S)T,
+ \label{eq:normal}\\
+ P_y(w)&=c\prod_{i\ge0}(1+w e^{-X_i})
+              \prod_{i<0}(1+e^{X_i}/w),\qquad c>0 .
+ \label{eq:product}
+\end{align}
+The zeros vary analytically with $T$.
+
+\begin{proposition}\label{prop:heat}
+The row in \eqref{eq:normal} is the unique normalized row with
+terminal vector $a$. Every normalized ordered solution is obtained
+in this way, allowing cyclic relabeling.
+\end{proposition}
+
+We include a local proof of the dynamics and a counting proof of
+the terminal formula in \cite[Theorem~2.1]{C}. These avoid an
+auxiliary determinant of larger size and a separate approximation
+argument for repeated turns.
+
+\subsection{One adjacent bilinear equation}
+Write $P=e^{Sx}P_y(-e^x)$, a Wronskian in $x$ up to a constant.
+The underlying functions
+\[
+ g_i(x)=\sum_{m\in\Z}(-1)^{nm}
+        e^{(m+y_i)x-T(m+y_i)^2}
+\]
+satisfy $\partial_T g_i=-g_i''$, as do the consecutive
+turn derivatives at repeated turns. Here primes denote
+$x$ derivatives. At a collision the factors $e^{y_i x}$
+can be stripped by triangular row operations.
+Let $Q$ be the Wronskian of the first $n-1$ functions in the
+confluent list. Its determinant argument is positive because
+of the change of parity. In particular $Q$ does not vanish for
+real $x$, by the same product theorem, or directly in size one.
+
+For these Wronskians
+\begin{equation}\label{eq:heat}
+ P_T Q-PQ_T+P''Q-2P'Q'+PQ''=0 .
+\end{equation}
+Indeed, for either Wronskian $W$ write $W_1,W_2$ for raising
+the last derivative order by one or two, and $W_{11}$ for
+raising the last two by one, zero in size one. Differentiating
+the columns gives $W'=W_1$, $W''=W_2+W_{11}$ and
+$W_T=-W_2+W_{11}$. The left side of \eqref{eq:heat}
+is twice $P_{11}Q-P_1Q_1+P Q_2$, which vanishes by the
+three-term minor identity. Explicitly, modulo the common
+columns of orders $0,\ldots,n-3$, take the three columns of
+orders $n-2,n-1,n$ in dimension two. Their alternating
+linear dependence by two-row minors, evaluated by the
+functional defining the smaller determinant, is the stated
+identity. If the common columns are dependent the identity
+holds trivially.
+
+Put $U=P/Q$ and $V=2(\log|Q|)''$. Then $U_T=-U''-VU$.
+At $x=X_i$, $U=0$, $U'\ne0$, so $\dot X_i=U''/U'$.
+Differentiating once along the zero and substituting the same
+equation gives, with $v=\dot X_i$,
+\begin{align*}
+ \ddot X_i
+ &= -U''''/U' +2vU'''/U'-v^3-2V'\\
+ &= -4\left.\partial_x^3\log\left|\frac{P(x)}{x-X_i}\right|
+                      \right|_{x=X_i}.
+\end{align*}
+The second equality follows by taking three derivatives of
+the regular factor, using $P=UQ$. For $j\ne i$ the second
+logarithmic derivative of either type of factor in
+\eqref{eq:product} at $-e^x$ is
+$-\frac14\csch^2((x-X_j)/2)$. The third regular logarithmic
+derivative of the removed factor at $i$ vanishes by reflection
+after stripping an exponential. The tails allow termwise
+differentiation. This proves \eqref{eq:ode}. The sum and diameter
+give the normalization at zero.
+
+\subsection{Counting the terminal jumps}
+Take a real $v$ away from the numbers $y_i+1/2+\Z$.
+For $w=e^{2Tv}$, row $i$ of \eqref{eq:det} has a unique leading
+integer $m_i=\lfloor v-y_i+1/2\rfloor$, found by completing
+the square. In a cluster of identical turns these integers
+coincide. In the leading determinant remove the scalar Gaussian
+in each row, using triangular operations on its derivative rows
+within each cluster. The remaining determinant is a confluent
+Vandermonde at the distinct values of $m_i+y_i$ for the
+different clusters. It is nonzero. Every other lift loses an
+exponential factor, even with the polynomial factors from
+confluence or one logarithmic derivative in $w$. Indeed each
+row has a positive energy gap and quadratic tails. Consequently
+\begin{equation}\label{eq:count}
+ \lim_{T\to\infty}
+ \frac{w\partial_wP_y(w)}{P_y(w)}\bigg|_{w=e^{2Tv}}
+ =\sum_{i=0}^{n-1}\lfloor v-y_i+1/2\rfloor .
+\end{equation}
+
+By Theorem~\ref{thm:class} this row already has some terminal
+velocities $a_i^*$, extended by $a^*_{i+n}=a_i^*+2$.
+For $2v\ne a_i^*$ the product gives the same limit as
+\[
+ \sum_{i\in\Z}\big(\mathbf 1_{\{a_i^*/2<v\}}
+                              -\mathbf 1_{\{i<0\}}\big).
+\]
+The exchange follows by geometric tails over periods.
+The right side of \eqref{eq:count} is this very count for
+$1/2+y_i$, with $y_{i+n}=y_i+1$, by summing over the translates
+of each label. Away from jumps the count equals the first
+label at or above $v$ in the respective arrays. Equality at
+all common continuity points therefore identifies all labels
+and multiplicities. This proves $a_i^*=1+2y_i$.
+
+When $y_{n-1}=y_0+1$, cut the periodic list in a strictly
+positive gap. At least one exists since a full turn has length
+one. The preceding proof applies in the new labeling.
+Undoing the cyclic reindexing preserves \eqref{eq:ode} with
+the prescribed slopes. This proves Proposition~\ref{prop:heat}.
+
+\section{Which exponential rate occurs?}\label{sec:characters}
+
+Write $X^y$ for the row with $a_i=1+2y_i$. For each configuration
+define
+\[
+ u_i(y)=e^{2\pi i(y_i-\bar y)},\quad
+ E_k(y)=e_k(u_0(y),\ldots,u_{n-1}(y)),\quad
+ v_i^y(T)=X_i^y(T)/(2T)-\bar y ,
+\]
+where $e_k$ is elementary symmetric. Thus $E_n=1$ and
+$E_{n-k}=\overline{E_k}$. Put
+$q=\exp(-\pi^2/T)$, $v_j^*=(j+1/2)/n$ and
+$\zeta_j=\exp(-2\pi i v_j^*)$. The superscript $*$ on $v_j^*$
+denotes the limiting grid, independent of $y$.
+
+\begin{theorem}\label{thm:mode}
+Given $y,\tilde y$, let $k$ be the least positive index with
+$\Delta E_k=E_k(y)-E_k(\tilde y)\ne0$. If there is no such
+index then the centered configurations and the normalized
+rows $v^y,v^{\tilde y}$ agree. Otherwise $k\le n/2$ and
+\begin{equation}\label{eq:mode}
+ v_j^y-v_j^{\tilde y}
+ =-\frac{\binom nk}{\pi n(1+\mathbf 1_{\{2k=n\}})}
+   \im(\zeta_j^k\Delta E_k)\ q^{\,k(n-k)}
+   +O\!\left(q^{\,k(n-k)+1}\right).
+\end{equation}
+The leading vector is nonzero. Each possible $k$ occurs.
+\end{theorem}
+
+Thus the first differing fundamental character of the centered
+turns selects the decay exponent. In particular the slowest
+exponent $\pi^2(n-1)$ in \eqref{eq:norm} is attained by actual
+displacements. The middle character in even degree counts once.
+
+\subsection{A weighted alternant expansion}
+A common translation of the $y_i$ by $b$ shifts every $X_i$
+by $2Tb$, by uniqueness. We can therefore take $\bar y=0$.
+Apply Poisson summation to the Wronskian functions at $x=2Tv$,
+as in \cite[Section~2]{C},
+\[
+ g_i(x)=\sqrt{\pi/T}\sum_{r\in\Z+n/2}
+ e^{2\pi i r y_i}\exp((x-2\pi i r)^2/(4T)).
+\]
+For each set of $n$ distinct frequencies the Wronskian of
+their Gaussian factors contributes, besides their product,
+a common nonzero scalar times the Vandermonde in the frequencies.
+This follows by removing the common exponential in $x^2$
+and differentiating the remaining exponentials. Index an
+increasing set by
+\[
+ r_j=-n/2+j+d_j,\qquad d_0\le\cdots\le d_{n-1},\qquad d_j\in\Z .
+\]
+Write $|d|=\sum_j d_j$ here, allowing negative values.
+Relative to the term $d=0$, and with $u_i=u_i(y)$, put
+\[
+ c_d=\prod_{i<j}\frac{j-i+d_j-d_i}{j-i},\qquad
+ S_d(u)=\frac{\det[u_i^{j+d_j}]}{\det[u_i^j]} .
+\]
+The alternating numerator is divisible by the Vandermonde
+after clearing a common monomial. Thus $S_d$ is a symmetric
+Laurent polynomial, including at collisions. The zero equation
+becomes
+\begin{equation}\label{eq:series}
+ H_y(v,q)=\sum_d c_d S_d(u)\,q^{\,D(d)} e^{-2\pi i |d| v}=0 ,
+\end{equation}
+where
+\begin{equation}\label{eq:cost}
+ D(d)=\sum_{j=0}^{n-1}d_j(d_j-1)
+       +\sum_{j=1}^{n-1}j(n-j)(d_j-d_{j-1}).
+\end{equation}
+Indeed $D$ is the increase in the sum of squared frequencies
+from the set $d=0$. Expand the squares and use
+$\sum_{i<j}(d_j-d_i)=\sum_{j=1}^{n-1}j(n-j)(d_j-d_{j-1})$.
+
+For precision, \eqref{eq:series} converges normally for bounded
+$v$ and $|q|\le q_*<1$ on compact annuli in each nonzero $u_i$.
+On products of circles of pairwise distinct radii the denominator
+of $S_d$ is bounded away from zero and its numerator grows at
+most exponentially in $\sum_j|d_j|$. Choose inner and outer
+radii for each variable, all distinct, enclosing the annuli.
+The maximum principle in each variable gives the same bound
+throughout. The quadratic tail in \eqref{eq:cost} suffices.
+This proves the expansion also by confluence. At a coincidence
+across the cut one may take limits of interior configurations
+by \eqref{eq:lipschitz}. The leading term before the division
+in \eqref{eq:series} has a nonzero confluent normalization
+since $\det[u_i^j]$ is the sine product times a nonvanishing
+factor.
+
+The only zero costs occur at the all-zero and all-one vectors.
+Hence $H_y(v,0)=1+e^{-2\pi i n v}$. Its derivative at
+$v_j^*$ is $2\pi i n$. The analytic implicit function theorem,
+together with \eqref{eq:vel}, identifies the analytic branch
+there with $v_j^y(T)$ for small positive $q$.
+
+\subsection{The first coefficient that can distinguish two endpoints}
+
+\begin{lemma}\label{lem:cost}
+For $1\le k\le n/2$ the terms with $D(d)\le k(n-k)$ are
+determined by the characters $E_1,\ldots,E_{k-1}$ and their
+conjugates, with the possible exception of a step from zero
+to one on the last $k$ or the last $n-k$ entries.
+\end{lemma}
+
+\begin{proof}
+If a jump occurs at an index $j$ in $[k,n-k]$, its cost alone
+is at least $k(n-k)$. Equality requires $j=k$ or $n-k$, a
+single unit jump and $d_i\in\{0,1\}$. Otherwise, with $b$ any
+integer median of the $d_i$,
+\[
+ (n-k+1)\sum_i|d_i-b|
+ =(n-k+1)\sum_{j=1}^{n-1}\min(j,n-j)(d_j-d_{j-1})
+ \le D(d)\le k(n-k).
+\]
+Thus $\sum_i|d_i-b|<k$. Subtracting $b$ from all entries
+does not change $S_d$ on $\prod u_i=1$.
+
+After that subtraction, in every monomial of $S_d$ the sum
+of the positive exponents, and likewise the sum of the
+absolute negative exponents, is less than $k$. Indeed for
+any $p$ specified variables the largest total exponent in
+their product grading is additive under multiplication of
+Laurent polynomials. On the two determinants defining $S_d$
+these largest degrees are sums of the $p$ largest column
+exponents. Their difference is the sum of the $p$ largest
+shifted $d_i$. Apply also the smallest-degree version.
+
+A symmetric Laurent polynomial subject to these bounds is
+determined by power sums of $u$ and $u^{-1}$ of orders below $k$
+and the dimension. For an orbit sum, sum first over distinct
+indices for the nonzero powers. Inclusion-exclusion on equal
+indices writes this in products of power sums, since every
+merged exponent remains strictly between $-k$ and $k$.
+Newton's identities now give the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mode}]
+For a step on the last $l$ entries one has
+$c_d=\binom nl$ by telescoping, and $S_d=E_l$ by the alternant
+formula. For the latter, multiply each row of $\det[u_i^j]$
+by $1+z u_i$ and compare the coefficient of $z^l$. Any choice
+of $l$ columns to raise except the last $l$ duplicates a column.
+The lemma therefore gives, at cost $k(n-k)$, a difference
+$\binom nk\zeta_j^k\Delta E_k$ at $v_j^*$, together with the
+term of index $n-k$ when distinct. Since $\zeta_j^n=-1$, their
+sum is $2i\binom nk\im(\zeta_j^k\Delta E_k)$ for $2k<n$.
+For $2k=n$ the single term is purely imaginary. The lower
+coefficients agree as functions of $v$. Subtract the two
+implicit equations and divide the first difference by
+$-2\pi i n$ to obtain \eqref{eq:mode}.
+
+For $2k<n$ two successive powers $\zeta_j^k$ have a nonreal
+ratio. At $2k=n$ the character is real and the powers are
+purely imaginary. Thus the leading vector cannot vanish.
+If all characters agree the equations agree identically and
+the branches agree near $q=0$. Ordinary uniqueness away from
+collisions then extends equality to all positive times.
+The terminal velocities give equality of the centered turns.
+
+Finally compare the centered regular $n$-gon with a union of
+two regular polygons of sizes $k$ and $n-k$, with total turns
+$\alpha$ and $-\alpha$. More explicitly take the $l$ turns
+$(2j+1-l)/(2l)+b/l$, $0\le j<l$, for $(l,b)$ equal to
+$(k,\alpha)$ and $(n-k,-\alpha)$, and sort the union.
+For generic $0<\alpha<1/4$ all turns lie in the open interval
+$(-1/2,1/2)$ and are distinct. The characteristic polynomials
+of the two polygons are binomials. Hence the first nonzero
+character below degree $n$ is $E_k$. This realizes all cases.
+\end{proof}
+
+\section{Recovery from a single row}\label{sec:inverse}
+
+Use real coordinates $\xi=(\Re E_k,\im E_k)_{k<n/2}$ for
+$k\ge1$, adjoining the single real coordinate $E_{n/2}$ in
+even degree. Let $K$ be the compact set of such coordinates
+from centered ordered turns of spread at most one.
+Define
+\[
+ w_k=\frac{\binom nk^2}{2\pi^2 n(1+\mathbf 1_{\{2k=n\}})},\qquad
+ N_q(\Delta\xi)^2=\sum_{1\le k\le n/2}
+     w_k q^{2k(n-k)}|\Delta E_k|^2 .
+\]
+
+\begin{theorem}\label{thm:inverse}
+At every fixed $T>0$ the map $\Phi_T:\xi\mapsto v^y(T)$
+is injective and locally real analytic with invertible differential
+into the affine hyperplane of sum $n/2$, including at repeated
+turns in these coordinates. Uniformly for all $\xi,\tilde\xi\in K$,
+\begin{equation}\label{eq:metric}
+ |\Phi_T(\xi)-\Phi_T(\tilde\xi)|^2
+   =\big(1+O_n(q)\big) N_q(\xi-\tilde\xi)^2\qquad(q\downarrow0).
+\end{equation}
+For $0<T\le T_0<\infty$, the two squared lengths are comparable
+by positive constants depending only on $n,T_0$.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:series} express the symmetric Laurent polynomials
+in the elementary symmetric functions with $E_n=1$. Extend
+$\xi$ to complex coordinates by using $x_k\pm i y_k$ for
+$E_k,E_{n-k}$ in each pair, with $x_k,y_k$ independent.
+On compact coordinate sets the roots of the corresponding monic
+polynomial lie in a fixed compact annulus, by bounded coefficients
+and unit constant term in modulus. The normal convergence proof
+therefore holds on these sets. At each physical point the zeros
+are simple, so the analytic implicit function theorem gives local extensions.
+The same conclusion holds across the cut by using a cyclically
+shifted list, or by the confluent alternant division. At fixed $T$
+the physical branches agree locally with these extensions by
+\eqref{eq:lipschitz} and continuity of the inverse from $K$ to
+the compact centered alcove, which follows from
+Theorem~\ref{thm:mode}.
+
+The strictly ordered configurations of spread less than one
+give open sets in the real coordinates. Indeed their polynomial
+has simple roots. For small real coordinate changes reciprocal
+conjugation still permutes the roots. Uniqueness near each simple
+root fixes it under that involution, so it stays on the circle.
+The arguments lift continuously with zero sum. Such configurations
+are dense in the alcove. Thus the implicit extensions take real
+values for real parameters locally by analytic continuation.
+All differential identities in these coordinates obtained in
+the interior also hold at boundary points by continuity.
+
+For $q$ sufficiently small, the implicit branches at the grid
+extend uniformly over a neighborhood of the convex hull of $K$,
+since at $q=0$ their equations and simple derivatives are
+independent of the parameters. For example, take disjoint small
+circles about the grid points and use uniform convergence and
+Rouch\'e's theorem. By Lemma~\ref{lem:cost} the derivative
+in the $k$th coordinate pair starts at degree $k(n-k)$ in $q$.
+The same proof uses the reciprocal elementary functions $E_{n-l}$
+in place of conjugates in the complex extension. The leading
+columns are exactly the real sine and cosine columns of
+\eqref{eq:mode}, or the alternating column in the middle.
+These $n-1$ vectors are orthogonal by the finite Fourier sum
+and have squared lengths $w_k$.
+
+Consequently, after scaling each input column by
+$1/(\sqrt{w_k}q^{k(n-k)})$, the derivative is a fixed isometry
+plus $O_n(q)$ in operator norm, uniformly on the convex hull.
+Integrate along the straight segment in coordinates before
+taking norms. This proves \eqref{eq:metric} even when the
+parameters depend on $q$.
+
+For arbitrary $T$, if two centered rows agree at that time,
+\eqref{eq:maj} makes them agree at all smaller times, giving
+injectivity. A derivative of $X^y$ at fixed center solves the
+linearized equation \eqref{eq:lap}, with equal rows in
+\eqref{eq:secant}. After division by $T$ it gives a bounded
+solution in reciprocal time towards infinity by the expansion
+just proved. If it vanishes at any positive time, bounded
+uniqueness in Theorem~\ref{thm:markov} makes it vanish at
+all smaller $T$. The leading isometry rules this out for a
+nonzero direction. Thus the differential is invertible.
+On compact positive time intervals the two-sided comparison
+now follows by compactness, using local Taylor estimates near
+the diagonal and injectivity away from it.
+\end{proof}
+
+The smallest scale in \eqref{eq:metric} is
+$q^{\lfloor n^2/4\rfloor}$. Thus a single exact row recovers
+all centered endpoints, but recovery in the last character
+direction becomes exponentially ill-conditioned. The individual
+turns can be less stable still at a multiple polynomial root.
+
+\section*{Verification and disclosure}
+
+The Lean 4 development at
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/5d0d17c19d23b557e78bd90aaeda3c44fc3cf898/lean/FirstFoot}{revision \texttt{5d0d17c}}
+checks the finite-time and terminal majorization inequalities,
+uniqueness given terminal slopes, and the initial velocity
+limit given the center. It also checks the local extraction of
+the zero laws from product values and a bilinear heat equation.
+Existence, automatic terminal limits, the generator, identification
+with the determinant and character asymptotics are analytic
+arguments in this paper.
+
+The accompanying check brackets zeros of the original Gaussian
+determinant with explicit tail bounds. It tests \eqref{eq:mode}
+in all possible modes of degrees two through ten, including the
+even middle mode. Separate checks use pairs with repeated turns
+or shared lower characters to test the metric and the partial sums.
+No numerical evidence is used in the proofs.
+AI generated the arguments, writing, code and formalization in
+this research draft. It has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BB} J.~Borcea and P.~Br\"and\'en,
+\href{https://doi.org/10.1016/j.crma.2010.07.006}{\emph{Hyperbolicity preservers and majorization}},
+C. R. Math. Acad. Sci. Paris \textbf{348} (2010), 843--846.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{C} C.~Caruso, \emph{Heat kernel ratios on the center of
+$\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-central-order.pdf}{revision \texttt{12de8ca}}.
+\bibitem{HH} B.~C.~Hall and C.-W.~Ho, \emph{The heat flow conjecture
+for polynomials and random matrices}, \arxiv{2202.09660}.
+\bibitem{T} K.~Takasaki, \emph{Elliptic Calogero--Moser systems
+and isomonodromic deformations}, \arxiv{math/9905101}.
+\end{thebibliography}
+\end{document}
