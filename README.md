@@ -14,7 +14,7 @@ as follows analytically by lifting the antipode of SO(6).
 
 ### A strict mixed derivative on SU(n)
 
-[Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
+[Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md) · [Lean scope](lean/README.md#first-foot-inequality)
 
 For every **n ≥ 4 and every positive time**, the first-foot
 winding law satisfies **E[L₁] < 1**. This proves strict decrease
@@ -23,6 +23,11 @@ Its limit at T = 0 is zero. The same argument therefore proves
 the fixed slope sign at all positive times, including degree four.
 It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
+
+[Lean](lean/FirstFoot.lean) checks the dynamical comparison, the
+quantitative estimates and the reduction to analytic hypotheses.
+The link from those hypotheses to the heat determinant remains
+outside the formalization.
 
 ### Brownian cutoff profiles on compact classical groups
 
@@ -831,6 +836,7 @@ spectral tail. See [the derivation](results/checks-2026-12-23.md).
 of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
 selected bounds in Appendix A of the group paper. It also checks the
 slope, cotangent and concave-cost inequalities of the rank-one paper.
+The first-foot work has a [separate audit](lean/FirstFootAudit.lean).
 The full theorems are not formalized.
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation

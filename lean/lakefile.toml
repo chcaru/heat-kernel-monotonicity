@@ -1,5 +1,5 @@
 name = "heatkernel"
-defaultTargets = ["HeatKernel"]
+defaultTargets = ["HeatKernel", "FirstFoot"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "v4.32.2"
 
 [[lean_lib]]
 name = "HeatKernel"
+
+[[lean_lib]]
+name = "FirstFoot"

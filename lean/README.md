@@ -1,5 +1,52 @@
 # Lean 4 scope and reproduction
 
+## First-foot inequality
+
+[FirstFoot.lean](FirstFoot.lean) proves a **conditional** theorem for
+the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
+`p.mean < 1`, where `p.mean` is the absolutely convergent sum of
+the integer labels times their probabilities. The file gives the
+complete list of hypotheses for `mean_lt_one_of_analytic_data`.
+An end-to-end formal proof for the heat determinant is still open.
+
+The strongest self-contained dynamical result is
+[`Motion.weighted`](FirstFoot/Dynamics.lean). Given a trajectory,
+a logarithmic field, a point in the specified strip and a kernel
+satisfying the ratio comparison, it proves the weighted inequality
+for **all n ≥ 4 and T > 0**. The trajectory type
+[`Motion`](FirstFoot/Motion.lean) specifies strict ordering, translation
+over a period, the bilateral force law, differentiability, continuity
+and the data at both ends of the time interval. Neither velocity order
+nor the order of the reflected centers is assumed.
+
+| Part of the proof | What Lean checks |
+| --- | --- |
+| [Largest violation](FirstFoot/FamilyBarrier.lean), [reflected forces](FirstFoot/FoldForce.lean), [folds](FirstFoot/AllFolds.lean) | An order violation of largest size has nonnegative acceleration. A maximum principle on the half line rules it out. One formula covers every reflection center from −1/2 through (n−2)/2. |
+| [Periodization](FirstFoot/Periodize.lean), [block cancellation](FirstFoot/FieldBlocks.lean), [residual](FirstFoot/Ordered.lean) | Regrouping by residue class, cancellation of internal forces, the two families of block signs and the outer-gap order. |
+| [Tails](FirstFoot/ForceTail.lean), [acceleration](FirstFoot/Acceleration.lean), [gap bounds](FirstFoot/GapLength.lean) | A telescoping bound of 13 n f(L)/40 for the exterior forces. L > S forces n = 4. In degree four L ≤ 9S/8 and L ≤ S + log(13/9). |
+| [First hitting time](FirstFoot/Stopping.lean), [velocity](FirstFoot/FourVelocity.lean), [pair](FirstFoot/FourPair.lean) | The lower bound for b₁ and upper bound for b₀ + b₃. Stopping at the first crossing avoids a separate velocity-order theorem. |
+| [Hyperbolic estimates](FirstFoot/Hyperbolic.lean), [line kernel](FirstFoot/KernelRatio.lean), [pointwise sign](FirstFoot/Pointwise.lean) | The ratio estimate on the line, the quantitative margin and the full cost when the pair of weights reverses. |
+| [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
+
+### Remaining inputs
+
+The transfer to the particular heat determinant still requires the
+following mathematics from the papers.
+
+* Identify its zeros with a `Motion` and the correction term with
+  the signed logarithmic field. Establish the adjacent determinant
+  relation, the law of L₁ and its atomwise mixture.
+* Verify the regular-part coefficient identity, positivity of η
+  and the signs of the two conditional means.
+* Construct the contour integral, prove the strip bounds and verify
+  the periodic kernel comparison in `RatioKernel`.
+
+The analytic argument for these inputs is in the research drafts.
+The audit of a conditional theorem checks the proof from its hypotheses.
+It cannot certify that the determinant satisfies them.
+
+## Earlier bounds
+
 The file [HeatKernel.lean](HeatKernel.lean) checks the **arithmetic of the fixed large-time witness**
 in Proposition 4.1 of the [paper](../paper/su-n-heat-kernel.pdf).
 
@@ -51,14 +98,16 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 
 ```
 lake exe cache get
-lake build HeatKernel
+lake build
+lake env lean FirstFootAudit.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-The audit, Bounds.lean and RankOne.lean print the dependencies of 13, 8 and 4 declarations,
-respectively. Each should report
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 22 results.
+The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
+respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
 must contain neither `sorryAx` nor `Lean.trustCompiler`.

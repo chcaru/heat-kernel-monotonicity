@@ -44,6 +44,16 @@ derivative statement for higher feet is a separate question.
 The [reversal of the short-time tails](su-neighbors.md) still
 rules out stochastic domination by reflection.
 
+## Formalization
+
+The [Lean proof](../lean/FirstFoot.lean) is conditional on the
+analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
+It derives the reflection orders, block signs, gap and velocity
+bounds and the weighted inequality. The formalization also checks
+the tail identity for integer laws and the reduction from the
+mixture to a strict sign. It leaves the construction of the analytic
+data for the heat determinant open.
+
 ## Reproduction and status
 
 Run `python verify/audit_su_mean.py` from the repository root
