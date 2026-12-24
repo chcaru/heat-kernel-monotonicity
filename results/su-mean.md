@@ -101,6 +101,12 @@ the [partial fractions](../lean/FirstFoot/LaurentPartial.lean), the
 two separate row sums, and the conversion of the constant term
 to [conditional moments](../lean/FirstFoot/TripleBalance.lean).
 
+The [coefficient construction](../lean/FirstFoot/PinnedLaw.lean)
+derives the cumulative mixture and constructs the integrable
+probability law. In particular every integer has strictly positive
+probability. The remaining analytic work includes identifying the
+pinned coefficients with the derivative in the definition of L₁.
+
 ## Reflected translates
 
 Proposition 4.2 proves strict total positivity of all orders for

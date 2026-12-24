@@ -5,7 +5,7 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
-import FirstFoot.MinorIdentity
+import FirstFoot.PinnedLaw
 import FirstFoot.Vacancy
 import FirstFoot.CumulativeMix
 
@@ -105,5 +105,23 @@ theorem mean_lt_one_of_coefficients {n m r : ℕ} (M : Motion n)
     (ha : ArcWeights (M.X T) (M.weights T B) μ x θ) : p.mean < 1 :=
   mean_lt_one_of_products M Y Z ht hm hy hz hg hd hcdf (hw.regular hg)
     (M.eta_pos Y Z ht hw.scale) hx ha
+
+/-- The pinned coefficient law, constructed without a CDF assumption.
+All integer labels have positive mass and the mean is strictly below one. -/
+theorem mean_lt_one_of_minor {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {B g : ℤ → ℝ} {a : ℝ}
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hw : M.MinorIdentity Y Z ht B a)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
+    (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
+    (ha : ArcWeights (M.X T) (M.weights T B) μ x θ) :
+    ∃ p : IntegerLaw, p.cdf = M.pinned Y ht B ∧ p.Full ∧ p.mean < 1 := by
+  refine ⟨hw.law hg hd ha.nonneg,hw.recover hg hd ha.nonneg,hw.full hg hd ha.nonneg,?_⟩
+  refine mean_lt_one_of_coefficients M Y Z ht hm hy hz hg hd hw ?_ hx ha
+  rw [hw.recover]
+  exact hw.cdf
 
 end HeatKernel.FirstFoot

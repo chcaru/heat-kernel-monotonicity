@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_coefficients`.
+complete list of hypotheses for `mean_lt_one_of_minor`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -44,6 +44,8 @@ nor the order of the reflected centers is assumed.
 | [Signed series](FirstFoot/LaurentBasic.lean), [geometric factors](FirstFoot/LaurentPowers.lean), [recurrence](FirstFoot/LaurentStep.lean), [partial fractions](FirstFoot/LaurentPartial.lean) | A one-step recurrence for geometric coefficients proves the distinct-factor identity away from the constant term. The diagonal identity cancels the derivative. |
 | [Convergence](FirstFoot/LaurentFamily.lean), [pairing](FirstFoot/LaurentPair.lean), [row sums](FirstFoot/LaurentRows.lean), [balance](FirstFoot/LaurentBalance.lean) | Absolute convergence before separating the two row sums. The sum of regular parts follows from a coefficient identity. |
 | [Marked factors](FirstFoot/LaurentMarked.lean), [zero total](FirstFoot/TripleBalance.lean), [adjacent minor](FirstFoot/MinorIdentity.lean) | Exact evaluation of the signed Bernoulli and geometric terms. The scalar η is positive and the two expressions for the total weight agree. |
+| [Division](FirstFoot/LaurentCut.lean), [vacancy](FirstFoot/LaurentVacancy.lean), [pinned coefficients](FirstFoot/Pinned.lean) | The bounded coefficient test uses opposite series on the two sides of the annulus and applies also at radius one. It recovers the cumulative mixture from the adjacent minor. |
+| [Two deletions](FirstFoot/TwoFactors.lean), [strict order](FirstFoot/PinnedOrder.lean), [first moment](FirstFoot/TiltCost.lean), [construction](FirstFoot/PinnedLaw.lean) | A comparison after deleting two factors makes the CDF strictly increasing. Summability of the centered tails produces a probability law with a finite first absolute moment and positive mass at every integer. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Scope of the phase theorem
@@ -78,7 +80,8 @@ probability limit or conditional mean inequality is assumed.
 
 ### Cumulative probabilities and means
 
-At each label j, the hypothesis `hcdf` has exactly the form of
+At each label j, the formula proved in [`MinorIdentity.cdf`](FirstFoot/Pinned.lean)
+has the form of
 the cumulative mixture in Section 9 of the [neighboring determinant
 paper](../paper/su-neighbors.pdf).
 
@@ -121,6 +124,26 @@ and the regular-part sum from the coefficient equation. The proof uses
 only absolutely summable real series, including the rearrangement
 of both off-diagonal row sums.
 
+### The constructed law
+
+For the signed series P and B above and any label j write
+y = exp(c − Yⱼ), where c is the center of the first gap in X.
+Let h be the mean of the centered bits of X at tilt Yⱼ. The
+[coefficient formula](FirstFoot/Pinned.lean) for the cumulative
+probability at j uses the sequence
+
+```
+N(k) = P(k) + (k − h) B(k).
+```
+
+If y ≤ 1 it sums N(k)(−y)^(−k) for k ≤ 0.
+If y > 1 it takes the negative of the sum for k > 0.
+Both tests have coefficients of absolute value at most one.
+Each test applied to (1 + y z) times a summable series gives the
+constant coefficient of the series. This recovers the single-site
+formula above, proves strict increase and constructs the law
+without assuming either the CDF or the existence of a random variable.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -130,8 +153,8 @@ following mathematics from the papers.
   the signed logarithmic field. Establish the two adjacent velocity
   identities and identify the products with the winding determinants.
 * Supply the sequence B and the positive scale from the determinant,
-  prove the adjacent minor equation and identify the cumulative
-  probabilities of L₁ with the vacancy mixture.
+  prove the adjacent minor equation and identify the constructed
+  cumulative probabilities with the differentiated tail defining L₁.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
   at each site with its coefficient.
@@ -207,7 +230,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 152 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 176 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
