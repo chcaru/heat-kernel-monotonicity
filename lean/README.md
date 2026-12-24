@@ -21,6 +21,7 @@ assembles the following results.
 | `DualHeat.lower_exists_unique`, `L₁_cdf` | For the unique ordered lower-determinant zero sequence with the prescribed sum, minus the derivative of the [Gaussian tail](FirstFoot/GaussDeform.lean) is the CDF at every label. |
 | `Edge.coeff_unique`, `Edge.coeff_pos`, `Edge.h_spec` | The raw determinant defines its unshifted coefficients uniquely. Each is positive throughout 0 < D < 1. Their tilted mean is the logarithmic slope. |
 | `paper_law`, `paper_cdf`, `paper_mean` | The [unshifted law](FirstFoot/EdgeLaw.lean) uses the sum over k ≤ 1 differentiated at D = 1/(n−1). It gives the same strict bound for every admissible scalar normalization. |
+| `mixed_identity`, `mixed_neg`, `spatial_strictAntiOn` | The [log slope of the normalized coefficient](#the-mixed-derivative) has inverse-time derivative 2(E[L₁]−1) < 0. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -597,12 +598,40 @@ The older interface `mean_lt_one_of_analytic_data` allows a general
 kernel satisfying `RatioKernel`. The specialized theorem
 `mean_lt_one_of_arc` proves that property for the required series.
 
+### The mixed derivative
+
+For m = n−1 the [normalized first coefficient](FirstFoot/MixedProfile.lean) is
+
+```
+G(T,D) = exp(T(1+D)²/n) Edge.coeff(m,T,D,1) / sin(πD)^m.
+```
+
+The paper identifies G with the heat profile up to a factor independent
+of D. Lean defines `Mixed.spatial m T` as the derivative of log G in D
+at 1/m. With only 4 ≤ n and 0 < T, `mixed_identity` gives
+
+```
+d/dT Mixed.spatial (n−1) T = 2 (E[L₁] − 1).
+```
+
+Theorems `mixed_neg`, `spatial_strictAntiOn` and `spatial_strictMonoOn`
+give the strict sign and the orders in T and t = π²/T respectively.
+
+| Step | Proof |
+| --- | --- |
+| Differentiate the turn score in inverse time | [Gaussian bounds](FirstFoot/MixedTime.lean), [uniqueness of the two parameter expansions](FirstFoot/MixedSwitch.lean) and the [quotient rule](FirstFoot/MixedScore.lean) keep the coefficient index fixed. |
+| Subtract the two bilinear equations | A [fixed linear combination](FirstFoot/MixedVariation.lean) of the basic determinant and its turn derivative removes a scalar. The [resulting equation](FirstFoot/MixedEquation.lean) contains the time derivative of the score at coefficient zero. |
+| Extract the constant coefficient | [Local Laurent expansions](FirstFoot/MixedExpansion.lean) admit [differentiation](FirstFoot/MixedDifferentiate.lean) on the open strip. [Integration by parts](FirstFoot/MixedConstant.lean) reduces the equation to three tests against the logarithmic derivatives of the lower determinant. |
+| Identify the tests | The lower slope is [pinned at each zero](FirstFoot/MixedSite.lean). Differentiating this relation [recovers the CDF](FirstFoot/MixedTrace.lean) without interchanging a probability sum and a derivative. |
+| Control the moving zeros | On a neighborhood of T, [the odds at T/4](FirstFoot/MixedMajorant.lean) dominate the product of velocity and odds up to a constant. This justifies [time differentiation](FirstFoot/MixedEnergy.lean) and the [two Laurent expansions](FirstFoot/MixedTransport.lean). |
+| Sum over the labels | The [two tails of the law](FirstFoot/MixedTest.lean) leave [twice one minus the mean](FirstFoot/MixedCancel.lean). The [raw score](FirstFoot/MixedIdentity.lean) has derivative 2(E[L₁]−1−1/m). The Gaussian normalization adds 2/m. |
+
 ### Scope boundary
 
-The statement proved here is the strict first moment bound with the
-Gaussian determinant definition in Section 1 of the paper. The conversion
-to a mixed derivative of the SU(n) heat kernel, its large-time limit
-and the interpretation along minimizing geodesics are analytic arguments
+Lean proves the mean bound for the Gaussian determinant law and the
+mixed derivative identity and strict sign for G. The identification
+with the SU(n) heat kernel, the limit as T tends to zero and the
+interpretation along minimizing geodesics are analytic arguments
 in the papers. The full classification and the stronger total positivity
 statements are outside this formal claim.
 
@@ -670,7 +699,7 @@ lake env lean RankOne.lean
 The first command fetches mathlib binaries on a fresh checkout.
 [FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
 consumer that expands the ordered zeros, CDF, full support, normalization,
-absolute convergence and strict sum. Its five checks make it possible
+absolute convergence, strict sum and mixed derivative. Its six checks allow you
 to inspect the theorem without reading the intermediate reductions.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
@@ -685,7 +714,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 812 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 872 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

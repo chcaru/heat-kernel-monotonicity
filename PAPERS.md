@@ -85,8 +85,9 @@ independent calculations in lower degrees. Both are superseded.
 
 [Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
 
-The [Lean theorem](lean/FirstFoot.lean) now proves the strict mean bound
-directly from the determinant law. Link the [scope and reproduction guide](lean/README.md)
+The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
+and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
+for the normalized Gaussian coefficient. Link the [scope and reproduction guide](lean/README.md)
 in the submission and ask a reviewer to check the dictionary between
 the formal statement and the geometric application.
 

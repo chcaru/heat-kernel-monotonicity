@@ -19,7 +19,8 @@ abstract: >-
   growing indices, strict temporal order of all central heat ratios,
   a strict mixed derivative on the first special unitary edge for
   every degree at least four and every positive time, a Lean 4 proof of
-  the associated strict winding mean inequality, winding probability
+  the strict winding mean inequality and the mixed derivative identity
+  for the normalized Gaussian coefficient, winding probability
   bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,

@@ -67,7 +67,16 @@ as an absolutely convergent sum. The [short consumer](../lean/FirstFootStatement
 spells out the unshifted expansion and the derivative at D = 1/(n−1).
 The [equivalence proof](../lean/FirstFoot/EdgeScale.lean) covers any
 nonzero turn-dependent scalar multiplying the coefficients.
-It derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
+
+The [normalized first coefficient](../lean/FirstFoot/MixedProfile.lean)
+has the Gaussian correction and the sine denominator used in the paper.
+Lean proves [the exact mixed identity](../lean/README.md#the-mixed-derivative)
+for this function and strict monotonicity of its log slope in both
+time conventions. This includes estimates for differentiating the
+infinite lower product in time. The group interpretation uses the
+analytic argument of Appendix A.
+
+Lean derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient identity](../lean/FirstFoot/WrBracket.lean)
 from the turn variation by Jacobi's identity. It derives the
 [zero dynamics](../lean/README.md#from-the-bilinear-equation-to-the-force)

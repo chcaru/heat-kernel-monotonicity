@@ -55,10 +55,24 @@ theorem conclusion (hn : 4 ≤ n) (ht : 0 < T) :
   ⟨(first_mean_of_law hn (L₁_spec hn ht)).1, (L₁ hn ht).probability,
     (L₁ hn ht).integrable.abs, mean_lt_one hn ht⟩
 
+/-- The normalized first coefficient, with no hypothesis on the law or the zeros.
+Here T is inverse time. The derivative in the turn comes first. -/
+theorem mixed (hn : 4 ≤ n) (ht : 0 < T) :
+    let m := n-1
+    let F := fun s y : ℝ => Real.exp (s*(1+y)^2/(m+1:ℝ)) *
+      Edge.coeff m s y 1 / Real.sin (Real.pi*y)^m
+    let slope := fun s => deriv (fun y => Real.log (F s y)) (1/(m:ℝ))
+    HasDerivAt slope (2*((∑' j : ℤ, (j:ℝ)*(L₁ hn ht).mass j)-1)) T ∧
+      deriv slope T < 0 ∧ StrictAntiOn slope (Set.Ioi 0) := by
+  dsimp only
+  rw [← Mixed.foot_eq]
+  exact ⟨mixed_identity hn ht,mixed_neg hn ht,spatial_strictAntiOn hn⟩
+
 #print axioms existence
 #print axioms cdf
 #print axioms coefficients
 #print axioms original_cdf
 #print axioms conclusion
+#print axioms mixed
 
 end FirstFootStatement

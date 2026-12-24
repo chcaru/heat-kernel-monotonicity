@@ -18,6 +18,7 @@ REQUIRED = {
     "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
     "mean_lt_one", "first_moment", "Edge.coeff_unique", "Edge.coeff_pos",
     "Edge.tail_derivative", "paper_law", "paper_cdf", "paper_mean",
+    "Mixed.mixed", "mixed_identity", "mixed_neg", "spatial_strictAntiOn", "spatial_strictMonoOn",
 }
 
 
@@ -61,7 +62,7 @@ def main() -> None:
     print(run("lake", "build", "FirstFoot").strip().splitlines()[-1])
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
     audit("FirstFootStatement.lean", "FirstFootStatement",
-          {"existence", "cdf", "coefficients", "original_cdf", "conclusion"})
+          {"existence", "cdf", "coefficients", "original_cdf", "conclusion", "mixed"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

@@ -5,7 +5,7 @@ The unconditional results begin in section FirstFootTheorem below.
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
-import FirstFoot.EdgeLaw
+import FirstFoot.MixedProfile
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -366,6 +366,33 @@ theorem paper_mean (hn : 4 ≤ n) (ht : 0 < T) {A : ℝ → ℤ → ℝ}
     p = L₁ hn ht ∧ p.Full ∧ p.mean < 1 := by
   have hf := (Edge.law_iff (by omega : 3 ≤ n-1) ht hA).mp hp
   exact ⟨(first_law_exists_unique hn ht).unique hf (L₁_spec hn ht),first_mean_of_law hn hf⟩
+
+/-- Differentiate in the turn first and then in inverse time. The
+normalization includes the Gaussian and the confluent sine power. -/
+theorem mixed_identity (hn : 4 ≤ n) (ht : 0 < T) :
+    HasDerivAt (Mixed.spatial (n-1)) (2*((L₁ hn ht).mean-1)) T :=
+  Mixed.mixed (by omega) ht (L₁_spec hn ht)
+
+theorem mixed_neg (hn : 4 ≤ n) (ht : 0 < T) :
+    deriv (Mixed.spatial (n-1)) T < 0 := by
+  rw [(mixed_identity hn ht).deriv]
+  exact mul_neg_of_pos_of_neg (by norm_num) (sub_neg.mpr (mean_lt_one hn ht))
+
+/-- The spatial logarithmic derivative strictly decreases on all positive inverse times. -/
+theorem spatial_strictAntiOn (hn : 4 ≤ n) :
+    StrictAntiOn (Mixed.spatial (n-1)) (Set.Ioi 0) :=
+  strictAntiOn_of_deriv_neg (convex_Ioi _)
+    (fun _ ht => (mixed_identity hn ht).continuousAt.continuousWithinAt)
+    (fun _ ht => mixed_neg hn (interior_subset ht))
+
+theorem spatial_strictMonoOn (hn : 4 ≤ n) :
+    StrictMonoOn (fun t => Mixed.spatial (n-1) (Real.pi^2/t)) (Set.Ioi 0) := by
+  intro a ha b hb hab
+  change 0 < a at ha
+  change 0 < b at hb
+  have hp := pow_pos Real.pi_pos 2
+  exact spatial_strictAntiOn hn (div_pos hp hb) (div_pos hp ha)
+    (div_lt_div_of_pos_left hp ha hab)
 
 end FirstFootTheorem
 

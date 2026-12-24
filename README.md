@@ -33,6 +33,9 @@ for alternating cycles, [canonical products](lean/FirstFoot/ZeroRoots.lean),
 [zero dynamics](lean/README.md#from-the-bilinear-equation-to-the-force),
 [phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 [contour measure](lean/FirstFoot/ContourCoefficient.lean).
+The [formal mixed identity](lean/README.md#the-mixed-derivative)
+then proves that the log slope of the normalized first coefficient has
+inverse-time derivative 2(E[L₁]−1) < 0.
 The heat-kernel interpretation and geometric conclusions are proved
 in the papers. See the [formal scope](lean/README.md#scope-boundary)
 and [reproduction steps](lean/README.md#build-and-audit). Check the
