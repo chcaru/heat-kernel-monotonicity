@@ -49,10 +49,22 @@ rules out stochastic domination by reflection.
 The [Lean proof](../lean/FirstFoot.lean) is conditional on the
 analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
 It derives the reflection orders, block signs, gap and velocity
-bounds and the weighted inequality. The formalization also checks
-the tail identity for integer laws and the reduction from the
-mixture to a strict sign. It leaves the construction of the analytic
-data for the heat determinant open.
+bounds and the weighted inequality. It proves the total mass
+formula from the atomwise mixture and folds the individual integrals
+into the weighted inequality. The construction of the analytic data
+for the heat determinant remains open in Lean.
+
+The [periodic kernel lemma](../lean/FirstFoot/CircleComparison.lean)
+is fully verified. A real addition formula and induction by halving
+the period give a strict comparison of consecutive secants for
+every T > 0. For fixed ordered sites a < b < c in [0,T], write U
+for the periodization of 1/(cosh x + u). The [parameter theorem](../lean/FirstFoot/CircleRatio.lean)
+gives the identity
+
+    d/du log ((U(b) − U(c))/(U(a) − U(b))) = U(a) − U(c).
+
+The ratio is strictly increasing and strictly concave on (−1,1].
+Consequently its maximum over angles occurs at θ = 0.
 
 ## Reproduction and status
 

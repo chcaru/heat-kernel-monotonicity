@@ -25,7 +25,8 @@ It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
 
 [Lean](lean/FirstFoot.lean) checks the dynamical comparison, the
-quantitative estimates and the reduction to analytic hypotheses.
+quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/CircleComparison.lean)
+and the reduction to analytic hypotheses.
 The link from those hypotheses to the heat determinant remains
 outside the formalization.
 

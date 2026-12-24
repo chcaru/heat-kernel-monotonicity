@@ -6,13 +6,12 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_analytic_data`.
+complete list of hypotheses for `mean_lt_one_of_arc`.
 An end-to-end formal proof for the heat determinant is still open.
 
-The strongest self-contained dynamical result is
-[`Motion.weighted`](FirstFoot/Dynamics.lean). Given a trajectory,
-a logarithmic field, a point in the specified strip and a kernel
-satisfying the ratio comparison, it proves the weighted inequality
+[`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
+weighted inequality for the actual periodized hyperbolic kernel
+given a trajectory, a logarithmic field and a point in the strip,
 for **all n ≥ 4 and T > 0**. The trajectory type
 [`Motion`](FirstFoot/Motion.lean) specifies strict ordering, translation
 over a period, the bilateral force law, differentiability, continuity
@@ -26,6 +25,10 @@ nor the order of the reflected centers is assumed.
 | [Tails](FirstFoot/ForceTail.lean), [acceleration](FirstFoot/Acceleration.lean), [gap bounds](FirstFoot/GapLength.lean) | A telescoping bound of 13 n f(L)/40 for the exterior forces. L > S forces n = 4. In degree four L ≤ 9S/8 and L ≤ S + log(13/9). |
 | [First hitting time](FirstFoot/Stopping.lean), [velocity](FirstFoot/FourVelocity.lean), [pair](FirstFoot/FourPair.lean) | The lower bound for b₁ and upper bound for b₀ + b₃. Stopping at the first crossing avoids a separate velocity-order theorem. |
 | [Hyperbolic estimates](FirstFoot/Hyperbolic.lean), [line kernel](FirstFoot/KernelRatio.lean), [pointwise sign](FirstFoot/Pointwise.lean) | The ratio estimate on the line, the quantitative margin and the full cost when the pair of weights reverses. |
+| [Hyperbolic series](FirstFoot/CircleSeries.lean), [addition formula](FirstFoot/CircleAddition.lean), [mixed product](FirstFoot/CircleMixed.lean), [square](FirstFoot/CircleSquare.lean) | Absolute convergence, the constant product and doubling the period. |
+| [Secants](FirstFoot/CircleSecant.lean), [large periods](FirstFoot/CircleLarge.lean), [factors](FirstFoot/CircleFactors.lean), [transfer](FirstFoot/CircleTransfer.lean), [descent](FirstFoot/CircleDescent.lean) | A rational identity for paired images starts the induction. An exact formula for secants propagates strict comparison from period 4T to 2T. |
+| [Comparison](FirstFoot/CircleComparison.lean), [parameter derivative](FirstFoot/CircleParameter.lean), [variation of the ratio](FirstFoot/CircleRatio.lean) | Both periodizations strictly decrease. The ratio is strictly smaller than its line bound. As a function of the cosine parameter, it is strictly increasing and strictly concave, with a logarithmic derivative independent of the middle site. |
+| [Mass](FirstFoot/WeightMass.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the atomwise mixture and interchange of summation and integration from the individual coefficient formulas. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Remaining inputs
@@ -38,8 +41,15 @@ following mathematics from the papers.
   relation, the law of L₁ and its atomwise mixture.
 * Verify the regular-part coefficient identity, positivity of η
   and the signs of the two conditional means.
-* Construct the contour integral, prove the strip bounds and verify
-  the periodic kernel comparison in `RatioKernel`.
+* Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
+  prove the strip bounds and identify the integral of the line kernel
+  at each site with its coefficient.
+
+The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
+itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
+The older interface `mean_lt_one_of_analytic_data` allows a general
+kernel satisfying `RatioKernel`. The specialized theorem
+`mean_lt_one_of_arc` proves that property for the required series.
 
 The analytic argument for these inputs is in the research drafts.
 The audit of a conditional theorem checks the proof from its hypotheses.
@@ -106,7 +116,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 22 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 41 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

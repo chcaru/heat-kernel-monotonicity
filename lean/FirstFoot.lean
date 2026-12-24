@@ -3,7 +3,8 @@ Conditional formalization for su-mean.tex. Read the hypotheses below
 and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.FromMotion
-import FirstFoot.Mixture
+import FirstFoot.ArcWeights
+import FirstFoot.CircleRatio
 
 open Finset MeasureTheory Filter
 
@@ -33,5 +34,25 @@ theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 
     ?_ hreg hη (sub_neg.mpr hH) (sub_pos.mpr hV) μ x K hx hk harc
   rw [p.tailMean_eq]
   exact hmix.centered_mean
+
+/-- Specialization to the concrete hyperbolic kernels. The analytic input
+for the weights is just the coefficient formula for each label on a
+common measure space. Nonnegativity, total mass, folding, and the strict
+circle-to-line comparison are theorems. -/
+theorem mean_lt_one_of_arc {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
+    {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
+    (hg : Field signedBose (m.X T) (correction g))
+    (hd : ∀ i, m.v T i / 2 = g i + foot n - (r i).mean)
+    (hatoms : ∀ j, HasSum (fun i => d i * (r i).mass j) (p.mass j - η*q.mass j))
+    (hreg : HasSum (fun i => d i * (g i - 1)) (-η/2 * ((q.mean-1) + (v.mean-1))))
+    (hη : 0 < η) (hH : q.mean < 1) (hV : 1 < v.mean)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
+    (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => m.X T i) (x z))
+    (ha : ArcWeights (m.X T) d μ x θ) : p.mean < 1 := by
+  have hmix : p.Mixture q η d r := ⟨ha.nonneg,hatoms⟩
+  exact mean_lt_one_of_analytic_data m ht hg hd hmix hreg hη hH hV μ x
+    (fun z => Circle.K T (Real.cos (θ z))) hx
+    (ha.angle.mono fun _ hz => (Circle.valid_cos hz).kernel ht)
+    (ha.fold (m.row T ht) hmix.total.summable (m.residual T g))
 
 end HeatKernel.FirstFoot
