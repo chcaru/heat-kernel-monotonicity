@@ -89,6 +89,10 @@ def check(n, time, nodes, weights):
     H1 = {j0: v*j0 for j0, v in H.items()}
     V1 = {j0: v*j0 for j0, v in V.items()}
     eta = hmass = vmass = mp.mpf(0)
+    sites = (-1, 0, 1, 2, 3)
+    empty = {j: mp.mpf(0) for j in sites}
+    exponent_cdf = mp.mpf(0)
+    Hlow = {k: v for k, v in H.items() if k <= 0}
     steps = 2*(int(70/(X(1)-c))+30)
     for i in range(steps//2+1):
         z = mp.expjpi(mp.mpf(2*i)/steps)
@@ -99,6 +103,9 @@ def check(n, time, nodes, weights):
             assert h.imag < 0 and (h*r).imag < 0
         r *= (1 if i in (0, steps//2) else 2)/(steps*A[0])
         eta += (h*v*r).real
+        for j in sites:
+            empty[j] += (h*v*r/(1+z*mp.exp(c-Y(j)))).real
+        exponent_cdf += (eval_series(Hlow, z)*v*r).real
         hmass += (eval_series(H1, z)*v*r).real
         vmass += (h*eval_series(V1, z)*r).real
     assert 0 < eta < 1 and hmass < 0 < vmass
@@ -119,9 +126,22 @@ def check(n, time, nodes, weights):
     primitive = [mp.fsum(B[:i]) for i in range(n)]
     order = [(-1 if i % 2 else 1)*((i+1)//2) for i in range(n)]
     assert all(primitive[i] <= primitive[j]+tol for i, j in zip(order, order[1:]))
+    # The CDF mixture uses single-site vacancies. Its mean agrees
+    # with that of an auxiliary mixture of exponent laws. Compare
+    # both directly to the differentiated Stein kernel at label 1.
     d = [mp.mpf(0)]*n
     for i in indices:
-        d[i % n] += weight(i)
+        di = weight(i)
+        d[i % n] += di
+        for j in sites:
+            empty[j] += di/(1+mp.exp(X(i)-Y(j)))
+        scale = mp.exp(X(i)-c)
+        exponent_cdf += di*eval_series(Hlow, scale)/eval_series(H, scale)
+    cdf_error = max(abs(empty[j]-cdf[j+tail-1]) for j in sites)
+    assert cdf_error < tol, (cdf_error, empty)
+    discrepancy = abs(exponent_cdf-cdf[tail])
+    if n == 4 and time == 7:
+        assert discrepancy > mp.mpf('1e-8')
     assert abs(mp.fsum(d)+eta-1) < tol
     periodic = mp.fdot(B, d)
     assert periodic > 0
@@ -173,7 +193,8 @@ def check(n, time, nodes, weights):
 
     print("n", n, "T", time, "deficit", mp.nstr(direct, 10),
           "periodic", mp.nstr(periodic, 8), "law error", mp.nstr(abs(law-direct), 3),
-          "contour error", mp.nstr(error, 3), flush=True)
+          "contour error", mp.nstr(error, 3), "CDF error", mp.nstr(cdf_error, 3),
+          "auxiliary CDF difference at 1", mp.nstr(discrepancy, 5), flush=True)
 
 
 if __name__ == "__main__":

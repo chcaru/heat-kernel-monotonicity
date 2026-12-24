@@ -116,4 +116,17 @@ open HeatKernel.FirstFoot
 #print axioms Motion.next_strict
 #print axioms TripleLaw.signs
 #print axioms Motion.conditional_signs
+#print axioms conv_assoc
+#print axioms IntegerLaw.restricted_plus
+#print axioms IntegerLaw.Active.take_out
+#print axioms IntegerLaw.Active.restrict_sum
+#print axioms IntegerLaw.Active.remove
+#print axioms IntegerLaw.Active.marked_sum
+#print axioms IntegerLaw.bern_mark
+#print axioms IntegerLaw.flip_mark
+#print axioms IntegerLaw.tails_one
+#print axioms vacancy_eq
+#print axioms Motion.vacancy_sum
+#print axioms CumulativeMix.total
+#print axioms CumulativeMix.weighted
 #print axioms mean_lt_one_of_products

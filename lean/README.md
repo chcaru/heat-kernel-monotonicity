@@ -39,7 +39,8 @@ nor the order of the reflected centers is assumed.
 | [Polar form](FirstFoot/Polar.lean), [limits](FirstFoot/InfinitePolar.lean), [derivative](FirstFoot/DecreasingSymbol.lean), [reference law](FirstFoot/Reference.lean) | The limiting transform has strictly positive radius. The derivative of the symmetric transform is strictly negative on (0,π). |
 | [Bernoulli](FirstFoot/LinearFactor.lean), [geometric](FirstFoot/GeometricFactor.lean), [products](FirstFoot/ArrayLaw.lean), [tilts](FirstFoot/TiltLaw.lean) | Probability laws, phases and likelihood comparisons for the paired factors, including the mean formula at every real tilt. |
 | [Pair at a maximum](FirstFoot/MaxPair.lean), [speed](FirstFoot/SpeedBarrier.lean), [adjacent sizes](FirstFoot/AcrossSizes.lean), [conditional means](FirstFoot/ConditionalMeans.lean) | Every reflected center in the next array lies strictly below the first center. The law conditioned on zero total has the two claimed strict mean signs. |
-| [Mass](FirstFoot/WeightMass.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the atomwise mixture and interchange of summation and integration from the individual coefficient formulas. |
+| [Deleting a factor](FirstFoot/OmitFactor.lean), [two tails](FirstFoot/TwoTails.lean), [vacancies](FirstFoot/Vacancy.lean) | Summing the centered single-site vacancy probabilities gives the conditional mean of the centered H exponent. |
+| [Cumulative probabilities](FirstFoot/CumulativeMix.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the cumulative mixture and interchange of summation and integration from the individual coefficient formulas. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Scope of the phase theorem
@@ -72,6 +73,30 @@ the first-foot motion and the next trajectory, together with the two
 adjacent velocity equations and their signed fields. No phase sign,
 probability limit or conditional mean inequality is assumed.
 
+### Cumulative probabilities and means
+
+At each label j, the hypothesis `hcdf` has exactly the form of
+the cumulative mixture in Section 9 of the [neighboring determinant
+paper](../paper/su-neighbors.pdf).
+
+```
+Pr(L₁ ≤ j) = η eⱼ + ∑ᵢ dᵢ / (1 + exp(Xᵢ − Yⱼ)).
+```
+
+Here eⱼ is the probability of a vacancy at j conditional on zero
+total. It is computed by removing the j-th factor from H. The bit
+is zero for a vacancy on the right and takes a negative step for a
+vacancy on the left. Summing the centered probabilities gives the
+conditional mean. The analogous sum for the logistic fraction gives
+the tilted mean. Absolute convergence is proved before exchanging
+the two series.
+
+The earlier `mean_lt_one_of_arc` and `mean_lt_one_of_analytic_data`
+apply to an auxiliary mixture of exponent laws. In earlier versions
+the documentation identified this auxiliary law with L₁. These laws
+agree in mean but their cumulative probabilities need not agree.
+The product theorem uses the cumulative probabilities directly.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -80,7 +105,7 @@ following mathematics from the papers.
 * Identify its zeros with a `Motion` and the correction term with
   the signed logarithmic field. Establish the two adjacent velocity
   identities and identify the products with the winding determinants.
-* Construct the law of L₁. Prove its atomwise mixture, the
+* Identify the cumulative probabilities of L₁. Prove their mixture, the
   regular-part coefficient identity and positivity of η.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
@@ -157,7 +182,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 115 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 128 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

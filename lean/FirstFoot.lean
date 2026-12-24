@@ -5,17 +5,17 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
-import FirstFoot.ConditionalMeans
+import FirstFoot.Vacancy
+import FirstFoot.CumulativeMix
 
 open Finset MeasureTheory Filter
 
 namespace HeatKernel.FirstFoot
 
-/-- The dynamical, quantitative and summation parts of the first-foot theorem.
-Here p is the L₁ law, q and v are the two conditional marginals of Q, and
-r i is the law of H tilted at Xᵢ. The identities and the two conditional
-mean signs used below are hypotheses. The product theorem below derives
-both signs from the trajectories and adjacent identities. -/
+/-- An auxiliary result for a mixture of probability masses.
+The actual winding law uses the cumulative mixture in
+`mean_lt_one_of_products`. The two mixtures have the same first
+moment and can have different distributions. -/
 theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (m.X T) (correction g))
@@ -36,7 +36,7 @@ theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 
   rw [p.tailMean_eq]
   exact hmix.centered_mean
 
-/-- Specialization to the concrete hyperbolic kernels. The analytic input
+/-- Auxiliary mass mixture with concrete hyperbolic kernels. The analytic input
 for the weights is just the coefficient formula for each label on a
 common measure space. Nonnegativity, total mass, folding, and the strict
 circle-to-line comparison are theorems. -/
@@ -65,8 +65,8 @@ theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
     {p : IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (M.X T) (correction g))
     (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
-    (hatoms : ∀ j, HasSum (fun i => d i * (M.tilts Y ht i).mass j)
-      (p.mass j - η*(M.triple Y Z ht).conditionalH.mass j))
+    (hcdf : ∀ j, HasSum (fun i => d i * vacancy (Y.X T) (M.X T i) j)
+      (p.cdf j - η*M.emptyAt Y Z ht j))
     (hreg : HasSum (fun i => d i * (g i - 1))
       (-η/2 * (((M.triple Y Z ht).conditionalH.mean-1) +
         ((M.triple Y Z ht).conditionalV.mean-1))))
@@ -75,6 +75,16 @@ theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
     (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
     (ha : ArcWeights (M.X T) d μ x θ) : p.mean < 1 := by
   obtain ⟨hH,hV⟩ := M.conditional_signs Y Z ht hm hy hz hg hd
-  exact mean_lt_one_of_arc M ht hg hd hatoms hreg hη hH hV hx ha
+  have hmix : CumulativeMix (Y.X T) (M.X T) p (M.emptyAt Y Z ht) η d := ⟨ha.nonneg,hcdf⟩
+  have he := M.vacancy_sum Y Z ht
+  have hs := hmix.total (Y.row T ht) ht he
+  rw [← p.tailMean_eq]
+  refine mean_of_motion M ht (h := fun i => (M.tilts Y ht i).mean) hg hd p.tails.summable
+    ?_ hreg hη (sub_neg.mpr hH) (sub_pos.mpr hV) μ x
+    (fun z => Circle.K T (Real.cos (θ z))) hx
+    (ha.angle.mono fun _ hz => (Circle.valid_cos hz).kernel ht)
+    (ha.fold (M.row T ht) hs.summable (M.residual T g))
+  rw [p.tailMean_eq]
+  exact hmix.weighted (Y.row T ht) ht he
 
 end HeatKernel.FirstFoot

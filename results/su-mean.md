@@ -50,7 +50,7 @@ The [Lean proof](../lean/FirstFoot.lean) is conditional on the
 analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
-formula from the atomwise mixture and folds the individual integrals
+formula from the cumulative probabilities and folds the individual integrals
 into the weighted inequality. The construction of the analytic data
 for the heat determinant remains open in Lean.
 
@@ -87,6 +87,13 @@ evaluate a restricted first moment. It also gives the stronger
 [adjacent-size inequality](../lean/FirstFoot/AcrossSizes.lean)
 $(Z_i+Z_{1-i})/2<c$ for every label of the next array.
 
+The [cumulative mixture](../lean/FirstFoot/CumulativeMix.lean)
+uses the [single-site vacancy probabilities](../lean/FirstFoot/Vacancy.lean).
+The local probabilities enter the CDF of L₁. Only after summing
+the tails does the formula involve the means of the full exponent
+laws. Earlier Lean versions concerned an auxiliary mass mixture,
+which has the right mean but can have a different distribution.
+
 ## Reflected translates
 
 Proposition 4.2 proves strict total positivity of all orders for
@@ -116,6 +123,9 @@ compares the weights obtained by Laurent expansion with numerical
 integration on the real contour, and tests the adverse ordering
 at the right endpoint in degree four. It checks the two-angle bound
 on 288 pairs and compares the factor phases with Fourier sums.
+It compares the cumulative mixture with the differentiated
+Stein kernel at five labels and tests that the auxiliary mixture
+can give a different cumulative probability.
 These are consistency checks
 with truncated sums and numerical differentiation.
 
