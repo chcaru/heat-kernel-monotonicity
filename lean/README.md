@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_gaussian_products`.
+complete list of hypotheses for `mean_lt_one_of_zero_products`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,7 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Nearest lift](FirstFoot/EndNear.lean), [confluent limits](FirstFoot/EndAdjusted.lean), [logarithmic slopes](FirstFoot/EndSlope.lean), [terminal positions](FirstFoot/EndTerminal.lean) | Derive the terminal velocities at the two smaller sizes using Gaussian asymptotics and periodic occupation counts. |
 | [Gaussian moments](FirstFoot/GaussBound.lean), [time and space](FirstFoot/GaussTime.lean), [turn](FirstFoot/GaussTurn.lean), [confluence](FirstFoot/GaussTrace.lean) | Construct the two scalar heat banks, including all endpoint derivatives and the column replacement at the middle size. |
 | [Elimination](FirstFoot/GaussLower.lean), [Laplace expansion](FirstFoot/GaussExpand.lean), [coefficients](FirstFoot/GaussCoeff.lean) | Both ray signs of a single Laurent series, uniqueness of each coefficient and its dependence on the turn. |
 | [Normalization](FirstFoot/GaussNormal.lean), [Stein tail](FirstFoot/GaussDeform.lean), [assembly](FirstFoot/GaussData.lean) | Construct the deformation with summable local derivative bounds and eliminate the arbitrary working tilt. |
@@ -429,16 +430,32 @@ is linear and determined by the terminal slopes. The
 [continuous velocity extension](FirstFoot/CoolInitial.lean)
 therefore supplies all the initial data of the middle row.
 
+### From Gaussian limits to terminal slopes
+
+The tilt is x = vT with −1 < v < 1. At a turn y the nearest integer
+to v/2 − y gives the leading term when there is no tie. Every
+other lift has an exponentially small contribution, even after
+multiplication by any fixed power of T. To treat the repeated
+zero turn the proof [removes lower derivatives](FirstFoot/EndPivot.lean)
+before taking the limit. The limiting matrix is diagonal with
+[positive factorials](FirstFoot/EndProfile.lean). For the single
+extra column only the largest order survives the Laplace expansion.
+
+With the winding origin moved to one the limiting mean on the smaller
+row is −1 throughout this open interval. On the middle row it is
+−2 below 2D−1 and −1 above. A [tail bound](FirstFoot/EndCount.lean)
+uses the change of occupation over one period to locate the two
+labels bracketing the tilt. [Taking limits](FirstFoot/EndBand.lean)
+gives the common slope 1 and the single exceptional slope 1+2D.
+This argument works for every 0 < D < 1 in the middle row.
+
 ### Remaining inputs
 
-The transfer to the particular heat determinant still requires the
-following mathematics from the papers.
-
-* Construct the ordered zero paths and identify the ordinary-ray
-  [Gaussian coefficients](FirstFoot/GaussProduct.lean) with positive
-  multiples of the canonical product coefficients at all three sizes.
-  The opposite ray follows by changing the sign character.
-* Verify the terminal slopes of the smaller and middle rows.
+The remaining task is to construct the three differentiable
+[ordered paths](FirstFoot/JetPath.lean) and identify the ordinary-ray
+[Gaussian coefficients](FirstFoot/GaussProduct.lean) with positive
+multiples of their canonical product coefficients. The opposite ray
+follows by changing the sign character.
 
 The force laws, velocity identities, interlacing, phase estimates
 and contour are all consequences of these data.
@@ -514,7 +531,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 608 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 635 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

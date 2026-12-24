@@ -30,6 +30,8 @@ It derives the [adjacent bilinear equation](lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient equation](lean/FirstFoot/WrBracket.lean)
 from the turn variation. The real product values then give the
 [force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force).
+The [terminal slopes](lean/FirstFoot/EndTerminal.lean) follow by
+counting occupations between successive changes of nearest lift.
 A [quantitative majorization theorem](lean/README.md#comparison-of-two-rows)
 for two arbitrary ordered solutions supplies the initial velocities
 from the terminal slopes. Lean checks the dynamical comparison, the
@@ -46,8 +48,8 @@ from the same coefficient equation, proves the
 [graph](lean/FirstFoot/ContourData.lean) and
 [measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
-The outstanding steps concern its ordered zeros, their canonical
-products and the terminal slopes.
+The remaining inputs are the three ordered paths and their
+ordinary-ray product identities.
 
 ### Contraction and classification for the zeros of circle heat determinants
 

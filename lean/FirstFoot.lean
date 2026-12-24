@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.GaussData
+import FirstFoot.EndData
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -266,5 +266,17 @@ theorem mean_lt_one_of_gaussian_products {m : ℕ} (h : Gaussian.Data m) {T : �
   obtain ⟨A,ha,he⟩ := h.inputs ht
   obtain ⟨p,hp,hf,hm⟩ := mean_lt_one_of_wronskians h.wr ht A ha
   exact ⟨p,fun j => by rw [← he]; exact hp j,hf,hm⟩
+
+/-- The terminal slopes and initial velocities follow from the
+three real product identities on ordered paths. -/
+theorem mean_lt_one_of_zero_products {m : ℕ} (hm : 3 ≤ m)
+    {Y : Jets.Path m} {X : Jets.Path (m+1)} {Z : Jets.Path (m+2)}
+    (hy : Gaussian.Product Y m 0 (m+1) (foot (m+1)))
+    (hx : Gaussian.Product X m 1 m (foot (m+1)))
+    (hz : Gaussian.Product Z m 2 (m+1) (foot (m+1)))
+    {T : ℝ} (ht : 0 < T) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tau m ht (Y.X T j))
+      (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_gaussian_products (Terminal.data hm hy hx hz) ht
 
 end HeatKernel.FirstFoot

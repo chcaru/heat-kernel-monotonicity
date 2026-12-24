@@ -121,8 +121,10 @@ and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
 The [Gaussian expansion](../lean/FirstFoot/GaussExpand.lean) now
 gives this family with [local bounds](../lean/FirstFoot/GaussNormal.lean).
 Its [identification with the determinant tail](../lean/FirstFoot/GaussData.lean)
-includes the moving tilted mean. The ordered zero paths, the
-ordinary-ray products and the terminal slopes remain inputs.
+includes the moving tilted mean. The [terminal slopes](../lean/FirstFoot/EndTerminal.lean)
+follow from a [Gaussian limit with repeated turns](../lean/FirstFoot/EndProfile.lean)
+and a [bound on whole tails](../lean/FirstFoot/EndCount.lean).
+The three ordered zero paths and their ordinary-ray products remain inputs.
 
 ## An interlacing criterion
 
