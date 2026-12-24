@@ -35,10 +35,10 @@ the permutation-symmetric bifurcation model of
 Review Sections 6–8, the projected sign-change count in Theorem 11.1,
 the first Fourier coefficient in Proposition 12.4, the variance
 bound for large scaled times and the equal-block sign in Section 15.
-The [rational verification](verify/check_su_uniform.py) covers all
-n ≥ 49 with 230 time intervals. The [second program](verify/audit_su_uniform.py)
-uses different tail estimates on the same vectors. Both assume the
-analytic reductions. For n = 5 through 48 seek an independent
+For n ≥ 49 check the new comparison with the convex sequence in
+Section 13 and the seven-site argument in Section 14. All ten sets
+of bounds are printed, with an optional [rational check](verify/audit_su_analytic.py).
+The previous proof used 230 intervals. For n = 5 through 48 seek an independent
 implementation of the [full interval proof](results/su-edge.md).
 The [character comparison](verify/audit_su_edge.py) checks one time
 per degree. Section 16 needs a separate review of the

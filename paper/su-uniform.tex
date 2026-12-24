@@ -1,4 +1,4 @@
-% Compile twice with pdflatex from paper/. Requires su-center-sections.tex. See verify/check_su_uniform.py and verify/check_su_center.py.
+% Compile twice with pdflatex from paper/. Requires su-center-sections.tex. See verify/check_su_center.py.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
@@ -44,9 +44,9 @@ local minimum for all time. We use a convex Brownian bridge
 comparison and relate the heat equation at central elements to the variance of a
 discrete Gaussian ensemble. We show that the generating function
 of its dual winding distribution has only simple negative real zeros.
-A relation between adjacent ensemble sizes yields a finite system
-of rational inequalities uniform in the degree. The proof is
-computer-assisted.
+A comparison across adjacent sizes gives a variance bound for
+all sizes and times. We use interval computations in degrees
+four through 48.
 \end{abstract}
 \maketitle
 
@@ -137,7 +137,7 @@ particular edge derivative ever vanishes.
 
 For Theorem~\ref{thm:center}, Section~\ref{sec:turn} treats the two
 ends of the time axis, including the change of spatial type.
-Section~\ref{sec:bridge} uses a convex domain to reach $nt=11/2$.
+Section~\ref{sec:bridge} uses a convex domain to reach $nt=5.55$.
 The discrete Gaussian determinants in Section~\ref{sec:hankel}
 are familiar from nonintersecting Brownian motions on the circle.
 In particular, the winding interpretation and the differential
@@ -145,16 +145,16 @@ identity for the lattice shift are due to Liechty and Wang
 \cite[(185)--(186)]{LW}. We give the details needed for our
 normalization. Section~\ref{sec:zeros} proves the zero theorem
 by counting sign changes on the line. Section~\ref{sec:test} turns
-the desired sign into an upper bound for a variance. Sections~\ref{sec:large}--\ref{sec:table} prove that bound, using one finite table for
-every degree $n\ge49$ in the range $11/2\le nt\le17$ and an analytic
-argument beyond it. Section~\ref{sec:remaining} treats the remaining
+the desired sign into an upper bound for a variance. Sections~\ref{sec:large}--\ref{sec:table} prove that bound, using one comparison
+profile at seven adjacent sizes. The estimates for $n\ge49$ are
+elementary once the variance identities are available. Section~\ref{sec:remaining} treats the remaining
 time intervals in the lower degrees.
 
 \input{su-center-sections.tex}
 
 \section*{Scope and disclosure}
-For the unbounded family $n\ge49$ the finite comparisons have
-size independent of the group degree. Section~\ref{sec:remaining}
+For the unbounded family $n\ge49$ the ten elementary comparisons
+are given in full. Section~\ref{sec:remaining}
 is needed here for the central and local results in the smaller
 degrees. The earlier proof in \cite{CG} for degrees five through 48
 uses a separate interval computation to exclude good times.

@@ -1,6 +1,6 @@
 # A uniform test for the special unitary groups
 
-[Combined manuscript](../paper/su-n-heat-kernel.pdf) · [Short note](../paper/su-uniform.pdf) · [Shared source](../paper/su-center-sections.tex) · [Integer table](su-uniform.txt)
+[Combined manuscript](../paper/su-n-heat-kernel.pdf) · [Short note](../paper/su-uniform.pdf) · [Shared source](../paper/su-center-sections.tex) · [Lower degrees](su-center.md)
 
 The numbers below refer to the combined paper. The shorter version
 takes the earlier results from [revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/tree/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1).
@@ -18,7 +18,7 @@ on both n and t.
 | 2, 3 | Strict decrease by Section 3 | None |
 | 4 | Edge test and Appendix A | None |
 | 5–48 | Sections 6–7 and Appendix B | [Interval proof](su-edge.md) |
-| ≥ 49 | Short-time edge test and the first central element | [Exact comparisons](../verify/check_su_uniform.py) |
+| ≥ 49 | Short-time edge test and the first central element | None, optional [arithmetic check](../verify/audit_su_analytic.py) |
 
 The central transition starts in degree **five**. The
 [lower-degree verification](su-center.md) treats degrees four through
@@ -32,10 +32,10 @@ The Hessian at z₁ is scalar with this derivative as its trace.
 | Range | Mechanism | Sign of ∂ₜ Kₜ(z₁) |
 | --- | --- | --- |
 | 0 < t ≤ 3π²/n² | Section 8, strict log concavity in T = π²/t, with the full image remainder | Positive, zero at τₙ, then negative |
-| 3π²/n ≤ b ≤ 11/2 | Section 9, survival of a bridge in a convex matrix domain | Negative |
-| 11/2 ≤ b ≤ min(17, log n + 11/2) | Sections 10–12 and 14, first Fourier coefficient | Negative |
-| 17 ≤ b ≤ log n + 11/2, when nonempty | Sections 10–13, moment bound and cancellation of the common translation sum | Negative |
-| b ≥ log n + 11/2 | Sections 7–8, spectral tail | Negative |
+| 3π²/n ≤ b ≤ 5.55 | Section 9, survival of a bridge in a convex matrix domain | Negative |
+| 5.55 ≤ b ≤ min(17, log n + 9/2) | Sections 10–12 and 14, first Fourier coefficient | Negative |
+| 17 ≤ b ≤ log n + 9/2, when nonempty | Sections 10–13, moment bound and cancellation of the common translation sum | Negative |
+| b ≥ log n + 9/2 | Sections 7–8, spectral tail | Negative |
 
 For **t > τₙ** every minimizing segment to z₁ has a rise just before
 its endpoint. For **t ≤ 3π²/n²** Lemma 4.2 and Proposition 6.1
@@ -44,11 +44,36 @@ give a rise on a ray found by moving the endpoint on an edge. Since
 itself. No assumption on an intermediate zero of the original edge
 derivative is needed.
 
-## The finite calculation for all degrees n ≥ 49
+## A hand-checkable comparison for n ≥ 49
 
-Run from the repository root with Python 3.12. Only the first
-command is required for this part. It uses the standard library.
-The other commands use python-flint 0.9.0.
+Proposition 13.1 gives a separate result for the shifted discrete
+Gaussian ensemble at shift zero, valid at **every** size j ≥ 1
+and **every** t > 0. The variance of the sum of its particles is
+strictly below both j/(2t) and π²/(4t²). The maximum principle
+compares j − 2t Var(S) to the positive part of j − π²/(2t).
+The bound starts the large-time estimate without a size cutoff.
+
+Section 14 uses the same lower comparison profile in each range of
+b, namely x times (0.37, 0.70, 0.92, 1, 0.92, 0.70, 0.37) with
+zero endpoints just outside these seven sites. For each of the
+ten ranges it suffices to check four inequalities because the
+bounds on the coefficients are symmetric. All constants and
+elementary rounding instructions are in the manuscript. The smallest
+margin in (45) using the printed bounds is 183/9520, on [7.4,8.2].
+
+An optional check with Python 3.12 uses fractions and directed
+Taylor bounds, including a check of the stated limits on π².
+
+```
+python verify/audit_su_analytic.py
+```
+
+## Historical 230-interval proof
+
+The [previous version](https://github.com/chcaru/heat-kernel-monotonicity/tree/5eb12a4a7bbf7adfa39af9897f9f9e7570a210e9)
+used [stored integer vectors](su-uniform.txt). Equation numbers and
+margins in this subsection refer to that version. The first command
+uses the standard library. The others use python-flint 0.9.0.
 
 ```
 python verify/check_su_uniform.py
@@ -80,7 +105,7 @@ python verify/audit_su_uniform.py --moments
 4. The extra rows 340–379 reproduce the [first uniform proof](https://github.com/chcaru/heat-kernel-monotonicity/blob/e5f427b8327c2a4a3f4e77a5dbe500a4257e00bd/paper/su-uniform.pdf).
    That version only seeks some nonidentity central element.
    The full 270 rows pass 2,970 strict comparisons. Its final ratio
-   exceeds 1.102, with the smallest value in row 110. The updated
+   exceeds 1.102, with the smallest value in row 110. The 230-interval
    proof uses an analytic estimate starting at b = 17.
 
 The optional command `python verify/check_su_uniform.py --generate`
@@ -92,7 +117,7 @@ reads the stored integers and never depends on this search.
 
 The option `--turns` brackets the unique maximum in time. It uses
 84 bisections in T, a monic associated Laguerre recurrence and the
-Cauchy error bound 4 exp(−0.15T) from Section 8. Both final endpoint
+Cauchy error bound 4 exp(−0.15T) from Sections 8 and 14. Both final endpoint
 signs are checked again from the explicit polynomial coefficients.
 The following brackets are rounded outwards.
 

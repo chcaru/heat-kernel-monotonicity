@@ -173,7 +173,7 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
 | SU(5) through SU(48) | A rise at **every** positive time by a computer-assisted proof |
-| SU(n), every n ≥ 49 | A rise at **every** positive time, with one finite table valid in every such degree |
+| SU(n), every n ≥ 49 | A rise at **every** positive time, using a single comparison across seven adjacent sizes |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
 positive time. Theorems 1.3 and 1.4 describe what happens at the
@@ -230,9 +230,11 @@ of this profile. The all-time exclusion holds on both sides of it.
 
 **Computation.** Parts (1) and (2) of Theorem 1.1 are analytic.
 Part (3) uses inequality (25) and the [interval proof](results/su-edge.md)
-in Appendix B. Part (4) uses the [rational comparisons](results/su-uniform.md)
-in Section 14. The same 230 closed intervals in nt cover the finite
-calculation for **all** n ≥ 49. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+in Appendix B. For part (4) the [proof](results/su-uniform.md)
+in Sections 8–14 now works from the text alone. Section 13 proves
+a variance bound at every size by comparison with a convex sequence.
+Section 14 uses a single profile on seven sites and prints all
+ten elementary estimates for **all** n ≥ 49. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 uses exact rational inequalities in degrees five through ten.
 The [central transition proof](results/su-center.md) uses a separate
 interval computation in Section 16 for degrees four through 48.
@@ -518,14 +520,14 @@ python verify/check_su_center.py
 python verify/audit_su_center.py
 ```
 
-For Section 14 of the classical groups paper the required command is
-the first one below. It uses only the Python standard library and exact
-rational arithmetic. The remaining commands use python-flint 0.9.0.
-The [proof map](results/su-uniform.md) gives the precise ranges and
-explains why the first 230 rows suffice. The checker also verifies the
-40 additional rows of the [initial uniform proof](https://github.com/chcaru/heat-kernel-monotonicity/blob/e5f427b8327c2a4a3f4e77a5dbe500a4257e00bd/paper/su-uniform.pdf).
+The first command below is an optional exact check of the ten
+rows printed in Section 14. The remaining commands reproduce the
+[earlier comparison](results/su-uniform.md) with 230 time intervals
+and the additional 40 intervals of the initial proof. The first two
+commands use the Python standard library, the rest python-flint 0.9.0.
 
 ```
+python verify/audit_su_analytic.py
 python verify/check_su_uniform.py
 python verify/audit_su_uniform.py
 python verify/audit_su_uniform.py --turns

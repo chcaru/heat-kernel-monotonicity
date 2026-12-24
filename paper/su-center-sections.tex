@@ -124,7 +124,7 @@ The curve extends to both sides of $D=0$ in the group, so the
 nonzero cubic gives a saddle.
 
 \subsection{The other end of the time axis}
-For $n\ge49$ and $b\ge\log n+11/2$ we show $\partial_t K_t(z_1)<0$.
+For $n\ge49$ and $b\ge\log n+9/2$ we show $\partial_t K_t(z_1)<0$.
 Use the tensor degrees $d=d_++d_-$ of Section~7%
 \ifdefined\shortnote\ of \cite{CG}\fi.
 In $-\partial_t K_t(z_1)$ the summands after taking real parts are
@@ -134,10 +134,34 @@ In $-\partial_t K_t(z_1)$ the summands after taking real parts are
 \]
 Those with $d\le n/4$ are nonnegative. The two with $d=1$ give
 $2n^2 C_* e^{-t C_*}\cos(2\pi/n)$, $C_*=(n^2-1)/n$.
-At $b=\log n+11/2$ the total absolute contribution for $d>n/4$
-is bounded, by $C_\lambda\le n(d+d^2/n)$ and (24), by
+At $b=\log n+9/2$ we sharpen the exponential moment used in (24) to
 \[
- \frac{5n^2}{16}\,e^{-3n/16+2}
+ \sum_\lambda D_\lambda^2 e^{d-b C_\lambda/n}\le e^{n/6+0.4}.
+\]
+Indeed for columns of height $r\le n/b$ the same pair of Cauchy
+identities bounds the log cost by
+$-2n^2\log(1-e^{-5/2}/n)<n/6$. For larger heights $r$ on either
+side put $y=n/r\in[2,b]$ and
+$f(y)=y\log y-(y-1)\log(y-1)$. Stirling's inequalities give
+$\binom nr\le r^{-1/2}e^{r f(y)}$, since
+$e^{1/(12n)}\sqrt{n/(2\pi(n-r))}<1$.
+Thus each added column costs at most
+\[
+ r^{-1}\exp\{r[1+2 f(y)-b(1-1/y)]\}.
+\]
+The bracket takes its maximum at an endpoint, since
+$y^2\log(y/(y-1))$ is increasing for $y\ge2$.
+At 2 the value is $1+4\log 2-b/2<-0.42$. At $b$ it is at most
+$4+2\log b-b-1/b<-0.24$ by expanding $\log(1-1/b)$.
+Here $r>n/b>5$. Summing geometric series over multiplicities,
+the total log cost for large columns is at most
+\[
+ \frac{2 e^{-1.44}}{6(1-e^{-0.24})(1-e^{-1.44}/6)}<0.4 .
+\]
+This proves the sharpened bound. Now the absolute contribution
+for $d>n/4$ is bounded, using $C_\lambda\le n(d+d^2/n)$, by
+\[
+ \frac{5n^2}{16}\,e^{-n/12+0.4}
  < n^2 C_* e^{-b}.
 \]
 Here $(d+d^2/n)e^{-d}$ decreases on this range. The inequality
@@ -202,11 +226,11 @@ Take $X=2\pi\operatorname{diag}(1/n,\ldots,1/n,1/n-1)$.
 Then $e^{iX}=z_1$ and $|X|^2=4\pi^2(n-1)/n$. The upper bound is
 negative if $b(6-b)>12\pi^2/(n+1)$, which holds on
 $[\pi^2/7,4\pi^2/9]$ for $n\ge18$ and on
-$[\pi^2/7,11/2]$ for $n\ge49$. Thus for $18\le n\le48$
+$[\pi^2/7,5.55]$ for $n\ge49$. Thus for $18\le n\le48$
 we have proved the transition and the sign for $T\ge9n/4$.
 Section~\ref{sec:remaining} covers the rest of degrees four
 through 48. For $n\ge49$ it remains to treat
-$11/2\le b\le\log n+11/2$.
+$5.55\le b\le\log n+9/2$.
 
 \section{Discrete Gaussians and central elements}\label{sec:hankel}
 
@@ -486,7 +510,7 @@ This contradiction and \eqref{eq:Y} imply \eqref{eq:energy}.
 
 \subsection{The first Fourier coefficient}
 At size $n$ write $R=R_n(0)$, $R_\pm=R_{n\pm1}(1/2)$ and
-$r=r_n$. Throughout $11/2\le b\le\log n+11/2$ we want the
+$r=r_n$. For $n\ge49$ throughout $5.55\le b\le\log n+9/2$ we want the
 first Fourier coefficient of $H_n^C$ to be positive, by
 Lemma~\ref{lem:fourier}. Define
 \[
@@ -518,13 +542,17 @@ $s$. By \eqref{eq:log}--\eqref{eq:toda} it is
 $R(R_++R_--2R)$, and adding $2R^2$ gives the variance.
 Subtract $\Var(S^2)/n$ to prove \eqref{eq:enscov}.
 By the product \eqref{eq:prod}, $H_{n-1}$ has a minimum on the
-real line at $s=1/2$. Thus $R_-\ge(n-1)/(2t)$ by \eqref{eq:log}.
+real line at $s=1/2$. Thus
+$v_-=2tR_-/(n-1)-1\ge0$ by \eqref{eq:log}.
 By Lemma~\ref{lem:translate}, $R_+\le0.26(n+1)^2$. Consequently
 \[
  \frac{\Cov(C,S^2)}{n^2R}
- \le0.26(1-1/n)(1+1/n)^2-\frac{1-1/n^2}{2b}\le D(b).
+ \le0.26(1-1/n)(1+1/n)^2-\frac{(1-1/n^2)(1+v_-)}{2b}
+ \le D(b)-0.499v_-/b .
 \]
-Now $2b R/n^2=r$. This proves the estimate.
+Now $2b R/n^2=r$. This proves the estimate and allows us
+to replace $D(b)$ in \eqref{eq:goal} by any positive upper bound
+for $D(b)-0.499v_-/b$.
 \end{proof}
 
 \begin{proposition}\label{prop:criterion}
@@ -557,8 +585,8 @@ including the nonzero multiples of $n$, are included here.
 
 \section{Large scaled times}\label{sec:large}
 
-Suppose $17\le b\le\log n+11/2$. In particular $n\ge e^{11.5}$,
-so $b_j\ge16.9$ for $|j-n|\le8$. We will show
+Suppose $17\le b\le\log n+9/2$. In particular $n\ge e^{12.5}$,
+so $b_j\ge16.9$ for $|j-n|\le7$. We will show
 \begin{equation}\label{eq:target}
  r_n\le 0.52 b e^{-0.58b}.
 \end{equation}
@@ -584,9 +612,34 @@ By \eqref{eq:log}--\eqref{eq:toda} and evenness,
    &=4t^2 R_j''(0)=2 b_j r_j(\log R_j)''(0),\\
  (\log R_j)''(0)&\ge4 b_j p_j+2 b_{j-1}p_{j-1}+2 b_{j+1}p_{j+1}.
 \end{align*}
-Hence $r_j\le\pi^2/b_j<0.585$ for $|j-n|\le8$.
-For $|j-n|\le7$ the neighbor terms improve this to
-$r_j\le0.585 p_j/(p_j+1-0.585)\le0.585/(2-0.585)<0.414$.
+These inequalities also give a bound independent of the time range.
+
+\begin{proposition}\label{prop:variance}
+For all $j\ge1$ and $t>0$ at the symmetric shift $s=0$,
+\[
+  \Var_{j,0}(S)<\min\left(\frac{j}{2t},\frac{\pi^2}{4t^2}\right).
+\]
+\end{proposition}
+\begin{proof}
+Set $y_j=jp_j$ and $y_0=0$. The preceding derivative calculation
+applies to all sizes, including $j=1$ with $H_0=1$.
+Since $\mu_j>0$,
+\[
+ r_j(2y_j+y_{j-1}+y_{j+1})<
+           \frac{2\pi^2}{jt} y_j .
+\]
+Dropping the neighbors gives $r_j<\pi^2/(jt)$, so
+$y_j/j\to1$ at fixed $t$. Compare with
+$w_j=(j-\pi^2/(2t))_+$. If any ratio $y_j/w_j$ for $w_j>0$
+is below one, its minimum is attained at a finite index.
+There $y_{j-1}+y_{j+1}\ge2y_j$ by convexity of $w$, including
+the case $w_{j-1}=0$. This forces $r_j<\pi^2/(2jt)$, equivalently
+$y_j>w_j$, a contradiction. The same argument rules out equality
+at a positive $w_j$, and $y_j>0$ at every positive index.
+\end{proof}
+
+Return to $b\ge17$ in the range above. For $|j-n|\le7$
+we now have $r_j<0.293$.
 
 Taking the ratio of \eqref{eq:toda} at zero and at $1/2$ gives
 \[
@@ -597,11 +650,11 @@ Consequently if $r_{j-1},r_j,r_{j+1}\le u$, then
  r_j\le0.52 b_j\exp(-4b_j(1-u)/\pi^2)
 \]
 by Lemma~\ref{lem:translate} and \eqref{eq:d}. Starting from
-$0.414$, remove one site on each side at each step. For
+$0.293$, remove one site on each side at each step. For
 $b_j\ge16.9$ the right side decreases with $b_j$ and the
-successive bounds are $0.16$, $0.03$, $0.013$ and $0.011$.
+successive bounds are $0.070$, $0.016$, $0.011$ and $0.011$.
 The last step also gives $r_j\le0.52 b_j e^{-0.4b_j}$ for
-$|j-n|\le3$, since $4(1-0.013)/\pi^2>0.4$.
+$|j-n|\le3$, since $4(1-0.011)/\pi^2>0.4$.
 
 For $|j-n|\le1$ bound the curvature from above, using
 \eqref{eq:log}--\eqref{eq:toda} and Lemma~\ref{lem:translate}. We get
@@ -635,11 +688,11 @@ For $|y|\le1/4$ use $1-2\pi^2y^2$ as a lower bound.
 Otherwise the left side is at least $-0.505 e^{b/4}$,
 while $1-9 e^{b/4}/16\le-0.505 e^{b/4}$.
 
-By Lemma~\ref{lem:move}, $ne^{-b}\ge e^{-11/2}$ and
-\eqref{eq:target}, we may use $W_0=0.00365$ in
-Lemma~\ref{lem:criterion}. Hence $2bM\le75 r_n$, and
+By Lemma~\ref{lem:move}, $ne^{-b}\ge e^{-9/2}$ and
+\eqref{eq:target}, we may use $W_0=0.0099$ in
+Lemma~\ref{lem:criterion}. Hence $2bM\le28 r_n$, and
 \[
-  9 e^{b/4} M\le 9\cdot75\cdot0.26 e^{-0.33b}<1.
+  9 e^{b/4} M\le 9\cdot28\cdot0.26 e^{-0.33b}<1.
 \]
 Multiply \eqref{eq:coslower} at $y=S/n$ by $C$ and average
 at shift zero. The right side has positive expectation.
@@ -648,15 +701,15 @@ translations in the proof of Lemma~\ref{lem:fourier}. The result
 is a positive multiple of $-\partial_t K_t(z_1)$. This proves
 the desired sign throughout this range.
 
-\section{Comparison of eleven adjacent sizes}\label{sec:table}
+\section{Comparison of seven adjacent sizes}\label{sec:table}
 
 It remains to prove the criterion for
 \[
- 11/2\le b\le17,\qquad n\ge49,\qquad b\le\log n+11/2 .
+ 5.55\le b\le17,\qquad n\ge49,\qquad b\le\log n+9/2 .
 \]
 We use only two Fourier coefficients of the bilinear form of
 the shift identity. Write $x_j=c_{j,1}$ and $q_j=e^{-a_j}$,
-where $a_j=\pi^2/(jt)$. Throughout $|j-n|\le6$,
+where $a_j=\pi^2/(jt)$. Throughout $|j-n|\le4$,
 $a_j>2/5$ and $0<x_j\le q_j<0.63$.
 Define
 \[
@@ -683,8 +736,8 @@ Both are strictly positive by the neighboring product. More precisely,
 The tail in the denominator has successive ratio at most $0.63^{10}$.
 
 \subsection{A finite comparison principle}
-For each size with $|j-n|\le5$ take upper bounds $A_j\ge a_j$,
-$Q_j\ge q_j$, and include $Q_{n\pm6}$, all $Q_j<0.63$.
+For each size with $|j-n|\le3$ take upper bounds $A_j\ge a_j$,
+$Q_j\ge q_j$, and include $Q_{n\pm4}$, all $Q_j<0.63$.
 Set, with $A=A_j$, $Q=Q_j$,
 \begin{align*}
  U_j&=(32A-2)Q^8+80A Q^{18},& M_j&=8A-2,\\
@@ -706,13 +759,13 @@ by Corollary~\ref{cor:wind}. From $k=2$ the majorants in
 $2A(2k+1)^2 Q^{2k^2+k+1}$. The first is $50A Q^{11}$
 and subsequent ratios are at most $(7/5)^2(0.63)^{11}$.
 
-Suppose $0<X_j<0.63$ for $|j-n|\le5$, $X_{n\pm6}=0$, and
+Suppose $0<X_j<0.63$ for $|j-n|\le3$, $X_{n\pm4}=0$, and
 \begin{equation}\label{eq:barrier}
  (1-U_j-M_jX_j^2)(X_{j-1}+X_{j+1})
    > V_j X_j(P_j+2X_{j-1}X_{j+1})
-       \qquad (|j-n|\le5).
+       \qquad (|j-n|\le3).
 \end{equation}
-Then $x_j>X_j$ on these eleven sites. Otherwise let
+Then $x_j>X_j$ on these seven sites. Otherwise let
 $\lambda\le1$ be the minimum of $x_j/X_j$, attained at $j$.
 The function $(y+z)/(P_j+2yz)$ is increasing in each variable
 on $[0,0.63]^2$ since $2(0.63)^2<1$. By \eqref{eq:comp},
@@ -737,76 +790,111 @@ of that product is at least one. At $s=0$ each neighbor is evaluated
 at $1/2$ and satisfies $0<h_j(1/2)\le1-2x_j+2.1q_j^4$ by the even
 tail. Now use $h_n(0)\ge1+2x_n$ and \eqref{eq:D}.
 
-\subsection{Exact rational checks}
-For each $i=110,\ldots,339$ put $l=i/20$, $u=(i+1)/20$.
-On $l\le b\le u$ and for $j=n+k$ use
+\subsection{One comparison profile for all degrees}
+Use $A_j=a_j$ and $Q_j=q_j$ in the comparison principle.
+Write $U(a)$, $V(a)$ for the corresponding functions with
+$A=a$, $Q=e^{-a}$, and put $P(a)=1+2.1e^{-8a}$.
+Then $P_j\le P(a_j)$ by convexity of the reciprocal.
+For the whole range take the same shape
 \[
- l_k=l(1+\min(k,0)/49)\le b_j\le
- u_k=u(1+\max(k,0)/49).
+ X_{n+k}=xw_{|k|},\qquad
+ (w_0,w_1,w_2,w_3,w_4)=(1,0.92,0.70,0.37,0),\qquad w_{-1}=w_1 .
 \]
-Set $\pi_-^2=9.8696043$, $\pi_+^2=9.8696045$, rational bounds on
-$\pi^2$, and take
+Only its height $x$ changes. For each interval $[l,u]$ below
+we use $n\ge L$, following from $n\ge49$ and $n\ge e^{l-9/2}$.
+Put
 \[
- A_j=\pi_+^2/l_k,\qquad a_*=\pi_-^2/u,\qquad
- Q_j=\frac{1+\left\lfloor 10^9/
-   \sum_{h=0}^{24}(\pi_-^2/u_k)^h/h!\right\rfloor}{10^9}.
+ a_0^*=\pi^2/u,\quad q=e^{-a_0^*},\quad
+ H=\frac{a_0^*}{1+3/L},\quad A_k^*=\frac{\pi^2}{l(1-k/L)} .
 \]
-For $0<x\le19$ let $E(x)=(\sum_{h=0}^{31}(-x/4)^h/h!)^4$,
-a lower bound on $e^{-x}$ by the Taylor remainder
-(the inner sum is checked positive). Put
-$E_*=\max(49E(u),E(11/2))\le n e^{-b}$.
-The $i$th labeled row of the accompanying table contains $i$
-followed by the eleven integers $10^6 X_{n+k}$ for $-5\le k\le5$.
-For example the first vector, before division by $10^6$, is
+For $k=|j-n|\le3$ one has $0.54<H\le a_j\le A_k^*$.
+Both $U$ and $P$ decrease there and $V$ is convex. Indeed
 \[
- \begin{gathered}
- 20615,\ 41987,\ 62862,\ 81607,\ 97044,\ 107931,\\
- 111027,\ 109181,\ 101543,\ 83720,\ 49584 .
- \end{gathered}
+ e^{4a}V''(a)=288a-176+52(121a-22)e^{-7a}>0.
 \]
-All 2,530 comparisons \eqref{eq:barrier} are strict.
-In every row $0<R_*<1/2$ and, putting
+On $[0.54,0.612]$ the last term exceeds 36, and above that
+interval both terms are positive. Thus put
+$V_k^*=\max(V(H),V(A_k^*))$. After dividing by the sum of the
+neighboring entries, \eqref{eq:barrier} follows from $g>0$, where
 \[
- W_0=0.9 E_*-\frac{R_*}{98l},\qquad Q=Q_n,
+ g=\min_{0\le k\le3}\left\{1-U(H)-(8A_k^*-2)x^2 w_k^2-
+ V_k^* w_k\,\frac{P(H)+2x^2w_{k-1}w_{k+1}}{w_{k-1}+w_{k+1}}\right\}.
 \]
-one has $W_0>0$, $2B(Q)<1$ and
-\begin{equation}\label{eq:margin}
- 1-R_*\left(1+\frac{D(u)}{W_0}\right)-4 A_n B(Q)>0.054 .
-\end{equation}
-The smallest margin occurs in row 339. Lemma~\ref{lem:move}
-gives $\E C/n^2\ge W_0$, and $D(b)\le D(u)$. Thus
-\eqref{eq:goal} and Proposition~\ref{prop:criterion} imply
-$\partial_t K_t(z_1)<0$ here as well.
-This finishes the proof of Theorem~\ref{thm:center} for $n\ge49$.
+Writing $y=0.92x$, we deduce from \eqref{eq:final} and
+Lemma~\ref{lem:move} that $r_n\le R_0$ and $\E C/n^2\ge W$, where
+\[
+ R_0=(1-(8a_0^*-2)x^2)
+       \left(\frac{1-2y+2.1 e^{-4H}}{1+2x}\right)^2,\qquad
+ W=0.9\max(49 e^{-u},e^{-9/2})-\frac{R_0}{2lL}.
+\]
+For the covariance use the half shift of the left neighbor.
+Since $a_{n-1}\ge a_0^*$, $x_{n-1}>y$ and $q<0.56$,
+\[
+ v_-\ge v=\max\left(0,\frac{4a_0^*(y-4.1 q^4)}{1-2y+2.1q^4}\right),
+ \qquad D(b)-0.499v_-/b\le D_0=0.266-\frac{0.499(1+v)}u .
+\]
+Indeed $v_-=(\log h_{n-1})''(1/2)/(2b_{n-1})$. In the numerator
+of the Fourier expression keep the first mode and bound
+$\sum_{k\ge2,\ k\ {\rm even}} k^2 q^{k^2}\le4.1q^4$ by a geometric
+series. In the denominator use the same upper bound for the
+half shift as in \eqref{eq:final}.
 
-\subsection{How the table was found and how to check it}
-For a trial vector solve \eqref{eq:barrier} at equality for each
-central entry, using its two old neighbors. This is a quadratic
-with one positive root. Starting at $Q_j$, iterate simultaneously
-200 times, then multiply by $0.997$ and round to millionths.
-Only the resulting integer table enters the proof.
+Finally $F=4a_0^*B(q)$ bounds $4a_n B(q_n)$ from above.
+For $a\ge0.58$ the function $aB(e^{-a})$ decreases, since
+$QB'(Q)/B(Q)\ge4/(1+2Q^4)$ for $Q=e^{-a}$. Also $2B(0.56)<1$.
 
-The \href{https://github.com/chcaru/heat-kernel-monotonicity}{source repository}
-includes the table \texttt{results/su-uniform.txt}.
-Run the following command with Python 3.12 from the repository root.
-\begin{center}
-\texttt{python verify/check\_su\_uniform.py}
+Here are lower bounds in the $g,W$ columns and upper bounds
+in the $R_0,D_0,F$ columns. Use the printed upper bound for $R_0$
+also when bounding $W$ below.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$l$ & $u$ & $L$ & $x$ & $g$ & $R_0$ & $D_0$ & $W$ & $F$\\
+\midrule
+5.55 & 5.9 & 49 & .092 & .0041 & .4490 & .1275 & .1199 & .0332 \\
+5.9 & 6.6 & 49 & .137 & .0108 & .2859 & .1210 & .0594 & .0602 \\
+6.6 & 7.4 & 49 & .192 & .0226 & .1550 & .1127 & .0267 & .1023 \\
+7.4 & 8.2 & 49 & .243 & .0215 & .0824 & .1074 & .0119 & .1547 \\
+8.2 & 9.1 & 49 & .283 & .0303 & .0503 & .1141 & .0099 & .2233 \\
+9.1 & 10.6 & 95 & .323 & .0287 & .0341 & .1428 & .0099 & .3511 \\
+10.6 & 12.5 & 400 & .380 & .0201 & .0188 & .1694 & .0099 & .5188 \\
+12.5 & 14.5 & 2000 & .435 & .0210 & .0114 & .1953 & .0099 & .6851 \\
+14.5 & 16 & 2000 & .485 & .0184 & .0066 & .2083 & .0099 & .7975 \\
+16 & 17 & 2000 & .520 & .0111 & .0043 & .2158 & .0099 & .8660 \\
+\bottomrule
+\end{tabular}
 \end{center}
-The default mode uses only integer and rational arithmetic.
-It checks the bounds on $\pi^2$ by Machin's formula, $A_j,Q_j$,
-the ranges, \eqref{eq:barrier} and \eqref{eq:final} and
-the margin in \eqref{eq:margin}. For reproducibility the program
-also checks the forty extra rows 340--379 used in an earlier proof.
-The optional flag \texttt{--generate} prints candidate rows.
+For example, the entries can be checked with
+$9.8696043<\pi^2<9.8696045$ (Machin's formula). Round $H,a_0^*$
+down and $A_k^*$ up, enlarging the interval for convexity.
+To bound $e^{-z}$ take $s=z/16$ and $J=\sum_{i=0}^{10}s^i/i!$.
+For $0\le z\le17$ use
+\[
+ \left(J+\frac{s^{11}}{11!(1-s/12)}\right)^{-16}
+ \le e^{-z}\le J^{-16}.
+\]
+All larger exponents can be taken as powers of these bounds.
+In particular even with the displayed rounding, in each line
+\begin{equation}\label{eq:margin}
+ 1-R_0(1+D_0/W)-F\ \ge\ 183/9520>0 .
+\end{equation}
+The smallest printed margin occurs on $[7.4,8.2]$.
+Taking $Q=q_n$ in Proposition~\ref{prop:criterion} proves
+$\partial_t K_t(z_1)<0$ throughout the remaining range by
+\eqref{eq:goal}. This finishes Theorem~\ref{thm:center} for $n\ge49$.
 
-The second program uses python-flint 0.9.0. Run
-\texttt{verify/audit\_su\_uniform.py}
-to test the same vectors with ball arithmetic. It sums series
-majorants through index ten before bounding the tails. Its
-optional \texttt{--moments} calculation tests truncated moment
-determinants at sizes $49,64,100$ and $b=5.5,7,9,12,19$.
-Those examples have no truncation guarantee and play no role
-in the proof. With \texttt{--turns} the same program encloses
+\subsection{Reproducing the bounds}
+The estimates above need no external table. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity}{repository}
+includes an optional rational check of the displayed numbers.
+From the root run
+\begin{center}
+\texttt{python verify/audit\_su\_analytic.py}
+\end{center}
+For numerical enclosures use Python 3.12 and python-flint 0.9.0.
+The command \texttt{python verify/audit\_su\_uniform.py --turns}
+also runs the comparisons of a previous version. The option
+\texttt{--turns} encloses
 $\tau_n$ by bisection in $T$, using \eqref{eq:temporal} and the
 sharper error bound $4e^{-0.15T}$ for the log derivative at
 $T\ge n^2/3$ for $n\ge49$. Indeed the exponent in
