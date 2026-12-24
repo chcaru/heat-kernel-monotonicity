@@ -7,8 +7,8 @@
 [Paper](paper/classification.pdf) · [LaTeX](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Independent calculation](verify/audit_classification.py)
 
 On any compact connected Riemannian symmetric space, geodesic decrease
-at arbitrarily large heat times forces strict decrease at **every**
-positive time. The positive spaces are exactly the Riemannian products
+at **infinitely many distinct positive times** forces strict decrease at
+**every positive time**. The positive spaces are exactly the Riemannian products
 of these building blocks, with independent metric scales.
 
 - The irreducible global forms in the table below
@@ -27,8 +27,10 @@ Section 7 treats **all flat tori**. Even infinitely many distinct good
 heat times force the lattice to split as an orthogonal sum of the listed
 flat blocks. Sections 8–10 treat central identifications across factors.
 The proof compares a regular shortest lift with a conjugate shortest
-lift. Every excluded space has an interval of increase at every
-sufficiently large time. The general single-time question remains open.
+lift. Sections 11–12 treat the short-time behavior on a singular face.
+Every excluded space has an interval of increase at every positive
+time except possibly a finite set. Whether even one good time can
+occur on an excluded space remains open in general.
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -243,8 +245,10 @@ minimum has a positive fourth-order term in two directions.
 
 The classification paper gives the finite recurrences in Section 6.
 The first program uses only Python 3.9+ and rational arithmetic. The
-second uses SymPy (tested with 1.14.0) to project the Euclidean E₈ roots
-and simplify the derivative sums independently. The third checks
+second uses SymPy (tested with 1.14.0) to project the Euclidean E₈ roots,
+simplify the derivative sums independently and reconstruct the
+short-time correction for the oriented Grassmannian of three-planes
+in ℝ⁸. The third checks
 examples of the triangle inequalities and all binary subspaces through
 six coordinates for three choices of scales. The geometric and
 analytic arguments are in the paper.
@@ -254,6 +258,18 @@ python verify/check_classification.py
 python verify/audit_classification.py
 python verify/check_global.py
 ```
+
+For an optional numerical comparison run
+`python verify/diagnose_grassmannian.py` with mpmath. This computes
+the logarithmic edge derivative divided by t in the oriented
+Grassmannian of three-planes in ℝ⁸, using the triangular orbit
+recurrence and SO(8) dimensions. It compares two spectral cutoffs and
+extrapolates to t = 0. The exact expression in Section 12 is
+405/4 − 27√3π/4 − 6π², approximately 5.30293647.
+The larger run used 6,284 dominant weights. Extrapolating from
+five, six and seven points gave 5.30292058, 5.30293931 and 5.30293577.
+Truncation, roundoff and extrapolation errors are uncontrolled.
+The theorem uses the analytic expansion.
 
 The interval proof of Theorem 5.2 of the cold spots paper uses the
 standard library and the integer arithmetic primitives in

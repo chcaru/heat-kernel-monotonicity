@@ -20,7 +20,11 @@ cases on binary quotients. Ask a symmetric-space specialist to check the global 
 conventions, the folded order argument with zero multiplicities, the
 rank-three eigenspace tie, the rank-four second level and the E-type
 edge and quotient tests. The two programs reconstruct the exceptional
-sums by different methods.
+sums by different methods. Theorem 12.1 strengthens the time
+quantifier to infinitely many distinct times. Seek a separate
+analytic review of the differentiated remainder in Lemma 11.1
+and the first correction on the oriented Grassmannian in ℝ⁸.
+The spectral tie in ℝ⁹ occurs on a different space.
 
 Keep the classification together as one paper. Its appendix repeats
 the mixed derivative computation from the exceptional paper with
@@ -173,7 +177,8 @@ and the interval primitives they import.
 ## Questions to pursue
 
 - Can a compact symmetric space outside the classification have even
-  one good heat time? For tori the set of such times is finite.
+  one good heat time? For every excluded space the set of such times
+  is finite.
 
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?

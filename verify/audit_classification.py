@@ -1,14 +1,15 @@
-"""Independent E-type audit via the 240 standard Euclidean E8 roots.
+"""E-type audit via the 240 standard Euclidean E8 roots.
 
 No Weyl closure or Cartan inverse from check_classification.py is used.
 Project E8 onto the nested spans of its first six and seven simple roots.
 The E6 projection gives both conjugate orbits, so its real derivative doubles.
+Also compute the B3 short-time coefficient symbolically from the root list.
 Run with Python 3.9+ and SymPy.
 """
 from collections import Counter
 from itertools import combinations, product
 
-from sympy import Matrix, Rational as Q, eye, pi, simplify, sin, sqrt
+from sympy import Matrix, Rational as Q, Symbol, cot, eye, pi, simplify, sin, sqrt
 
 
 def e8():
@@ -60,6 +61,8 @@ def check(n):
                 7: 3*sqrt(3)/4, 8: (56 - 40*sqrt(2))/3}
     assert simplify(slope - expected[n]) == 0
     print(f"E{n} projection: {waves.rows} short vectors, edge sum {slope}")
+    slopes = sum(t / y for t, y in zip(subsystem * d, subsystem * q) if 0 < y < 1)
+    assert slopes == {6: Q(-125, 12), 7: Q(351, 20), 8: Q(-1312, 105)}[n]
     if n < 8:
         q = (dual * Matrix([1, 2, 0, 0, 0, 1]) / 6 if n == 6 else
              dual * Matrix([3, 0, 0, 0, 0, 0, 2]) / 8)
@@ -72,8 +75,36 @@ def check(n):
         print(f"E{n} subsystem: {subsystem.rows} roots, radial sum {radial}")
 
 
+def short_b3():
+    """Compute the first two log-amplitude slopes directly from all roots."""
+    e = eye(3)
+    roots = [(e.row(i), 1) for i in range(3)]  # half multiplicities
+    roots.extend((e.row(i) + sign*e.row(j), Q(1, 2))
+                 for i, j in combinations(range(3), 2) for sign in (1, -1))
+    q = Matrix([2, 1, 1]) / 3
+    d = Matrix([-1, 1, 1])
+    sigma = sum((2*k*r for r, k in roots if r.dot(q) == 1), Matrix([[0, 0, 0]]))
+    assert sigma == Matrix([[2, 1, 1]])
+    y = Symbol("y")
+    g = pi*cot(pi*y)/y - 1/y**2
+    first = correction = transport = 0
+    for r, k in roots:
+        val, slope = r.dot(q), r.dot(d)
+        if val == 0 or val == 1:
+            assert slope == 0
+            continue
+        assert 0 < val < 1
+        first += k * slope * (1/val - pi*cot(pi*val))
+        correction += k * slope * r.dot(sigma) / val**2
+        transport += k * (k-1) * r.dot(r) * slope * g.diff(y).subs(y, val)
+    assert simplify(first) == correction == 0
+    assert simplify(transport - (Q(405, 4) - Q(27, 4)*sqrt(3)*pi - 6*pi**2)) == 0
+    print(f"B3 short-time correction: {simplify(transport + correction)}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Use Python without -O so the assertions run.")
     for rank in (6, 7, 8):
         check(rank)
+    short_b3()

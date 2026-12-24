@@ -104,6 +104,14 @@ def exceptional(n):
     assert sine_coeffs(waves, g, q, d) == expected[n]
     assert 5 > 2**2 and 15 > 2 * 6 and 56**2 < 2 * 40**2
     print(f"E{n} coroot periods: {len(waves)} frequencies, edge and coefficients OK")
+    # Short-time tests sum over roots with evaluation strictly between
+    # zero and one. Both the long-time and short-time tests use this edge.
+    vals = mul(g, q)
+    derivatives = mul(g, d)
+    ratios = [dot(w, derivatives) / dot(w, vals) for w in roots
+              if 0 < dot(w, vals) < 1]
+    assert sum(ratios) == {6: F(-125, 12), 7: F(351, 20), 8: F(-1312, 105)}[n]
+    print(f"E{n} short-time rational part before multiplicity: {sum(ratios)}")
     if n == 8:
         return
 
@@ -135,6 +143,9 @@ def classical():
     assert sums == {k: 2 + 2 * (k == 0) for k in range(-4, 5)}
     sin = (0, 1, 1, 0, -1, -1)
     assert sum(F(k, 6) * sin[k % 6] * c for k, c in sums.items()) == F(-2, 3)
+    # Full A quotient, small ranks before the exponential comparison.
+    for n in range(4, 9):
+        assert (n-1)**(n-1) > (n+1)**(n-2)
     # B3 edge derivative in units of pi*sqrt(3)/2.
     projection = 9 * 10 // 2 - 1
     plucker = comb(9, 3)
