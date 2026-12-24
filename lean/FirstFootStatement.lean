@@ -27,6 +27,26 @@ theorem cdf (hn : 4 ≤ n) (ht : 0 < T) (Y : ℤ → ℝ)
       (-(∑' k : ℤ, if k ≤ j then (L₁ hn ht).mass k else 0)) 0 :=
   L₁_cdf hn ht ⟨⟨ho,hp⟩,hs,hz⟩ j
 
+/-- The unshifted Gaussian coefficients exist, are unique and are positive.
+There is no choice of Laurent convention in the next statement. -/
+theorem coefficients (hn : 4 ≤ n) (ht : 0 < T) (y : ℝ) (hy : 0 < y) (hu : y < 1) :
+    (∃! a : ℤ → ℝ, ∀ x : ℝ, HasSum (fun k : ℤ => Real.exp ((k+y)*x)*a k)
+      ((Gaussian.bank (n-1) (n-1) y 1).eval T x)) ∧
+    (∀ k, 0 < Edge.coeff (n-1) T y k) ∧
+    ∀ x, HasDerivAt (fun u => Real.log (∑' k : ℤ,
+      Real.exp (k*u) * Edge.coeff (n-1) T y k)) (Edge.h (Edge.coeff (n-1) T y) x) x :=
+  ⟨Edge.coeff_unique _ ht _,Edge.coeff_pos (by omega) ht hy hu,fun x =>
+    Edge.h_spec (Edge.coeff_rapid _ ht _) (Edge.eval_pos (by omega) ht hy hu x).ne'⟩
+
+/-- The printed formula, differentiated at the actual turn. -/
+theorem original_cdf (hn : 4 ≤ n) (ht : 0 < T) (Y : ℤ → ℝ)
+    (hY : Lower (n-1) T Y) (j : ℤ) :
+    let A := Edge.coeff (n-1) T
+    HasDerivAt (fun y => ∑' k : ℤ, if k ≤ 1 then
+        (Edge.h (A y) (Y j) - k) * (A y k / A y 1) * Real.exp ((k-1:ℝ)*Y j) else 0)
+      (-(∑' k : ℤ, if k ≤ j then (L₁ hn ht).mass k else 0)) (1/((n-1:ℕ):ℝ)) :=
+  paper_cdf hn ht hY (Edge.represents_coeff _ _) j
+
 /-- No data about zeros, a law or its moments are required from the caller. -/
 theorem conclusion (hn : 4 ≤ n) (ht : 0 < T) :
     (∀ j, 0 < (L₁ hn ht).mass j) ∧ HasSum (L₁ hn ht).mass 1 ∧
@@ -37,6 +57,8 @@ theorem conclusion (hn : 4 ≤ n) (ht : 0 < T) :
 
 #print axioms existence
 #print axioms cdf
+#print axioms coefficients
+#print axioms original_cdf
 #print axioms conclusion
 
 end FirstFootStatement

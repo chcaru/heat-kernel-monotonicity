@@ -19,6 +19,8 @@ assembles the following results.
 | `first_foot` | Existence, uniqueness, full support and the strict bound for the specified law. |
 | `first_law_exists_unique`, `L₁_spec` | [The defining CDF](FirstFoot/ZeroLaw.lean) uniquely determines L₁. The definition selects the law using the CDF alone. |
 | `DualHeat.lower_exists_unique`, `L₁_cdf` | For the unique ordered lower-determinant zero sequence with the prescribed sum, minus the derivative of the [Gaussian tail](FirstFoot/GaussDeform.lean) is the CDF at every label. |
+| `Edge.coeff_unique`, `Edge.coeff_pos`, `Edge.h_spec` | The raw determinant defines its unshifted coefficients uniquely. Each is positive throughout 0 < D < 1. Their tilted mean is the logarithmic slope. |
+| `paper_law`, `paper_cdf`, `paper_mean` | The [unshifted law](FirstFoot/EdgeLaw.lean) uses the sum over k ≤ 1 differentiated at D = 1/(n−1). It gives the same strict bound for every admissible scalar normalization. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -355,6 +357,16 @@ is taken with respect to the displacement from D = 1/m. The
 [identification](FirstFoot/GaussData.lean) is an equality of functions
 before differentiation, so it also tracks the moving tilted mean.
 
+The [unshifted coefficients](FirstFoot/EdgeCoeff.lean) are also
+characterized by the original Laurent expansion with power k. The
+[positivity argument](FirstFoot/EdgePositive.lean) uses full support
+of the two-sided Bernoulli product and continuation with respect
+to the turn. The [original tail](FirstFoot/EdgeTail.lean) has an
+[absolutely convergent series](FirstFoot/EdgeIndex.lean). Lean
+[transfers the derivative](FirstFoot/EdgeScale.lean) between the two
+indexings at the actual foot and proves invariance under arbitrary
+nonzero scalar factors that may depend on the turn.
+
 ### From scalar heat solutions to both determinant identities
 
 [Wronskians.Data](FirstFoot/WrData.lean) uses two lists of m+2
@@ -658,7 +670,7 @@ lake env lean RankOne.lean
 The first command fetches mathlib binaries on a fresh checkout.
 [FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
 consumer that expands the ordered zeros, CDF, full support, normalization,
-absolute convergence and strict sum. Its three checks make it possible
+absolute convergence and strict sum. Its five checks make it possible
 to inspect the theorem without reading the intermediate reductions.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
@@ -673,7 +685,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 787 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 812 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

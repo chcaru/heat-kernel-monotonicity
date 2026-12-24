@@ -16,7 +16,8 @@ AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
     "DualHeat.seeds", "Parabolic.Seeds.three", "first_foot",
     "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
-    "mean_lt_one", "first_moment",
+    "mean_lt_one", "first_moment", "Edge.coeff_unique", "Edge.coeff_pos",
+    "Edge.tail_derivative", "paper_law", "paper_cdf", "paper_mean",
 }
 
 
@@ -59,7 +60,8 @@ def main() -> None:
     print(run("lake", "env", "lean", "--version").strip())
     print(run("lake", "build", "FirstFoot").strip().splitlines()[-1])
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
-    audit("FirstFootStatement.lean", "FirstFootStatement", {"existence", "cdf", "conclusion"})
+    audit("FirstFootStatement.lean", "FirstFootStatement",
+          {"existence", "cdf", "coefficients", "original_cdf", "conclusion"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

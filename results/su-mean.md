@@ -63,7 +63,10 @@ Gaussian determinant law with only n ≥ 4 and T > 0 as hypotheses.
 See [the theorem statements](../lean/README.md#first-foot-inequality)
 and the [boundary of the formal claim](../lean/README.md#scope-boundary).
 The final declaration `first_moment` states the inequality directly
-as an absolutely convergent sum.
+as an absolutely convergent sum. The [short consumer](../lean/FirstFootStatement.lean)
+spells out the unshifted expansion and the derivative at D = 1/(n−1).
+The [equivalence proof](../lean/FirstFoot/EdgeScale.lean) covers any
+nonzero turn-dependent scalar multiplying the coefficients.
 It derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient identity](../lean/FirstFoot/WrBracket.lean)
 from the turn variation by Jacobi's identity. It derives the

@@ -5,6 +5,7 @@ The unconditional results begin in section FirstFootTheorem below.
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
+import FirstFoot.EdgeLaw
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -347,6 +348,24 @@ theorem first_moment (hn : 4 ≤ n) (ht : 0 < T) :
     Summable (fun j : ℤ => (j:ℝ)*(L₁ hn ht).mass j) ∧
       (∑' j : ℤ, (j:ℝ)*(L₁ hn ht).mass j) < 1 :=
   ⟨(L₁ hn ht).integrable,mean_lt_one hn ht⟩
+
+theorem paper_law (hn : 4 ≤ n) (ht : 0 < T) :
+    Edge.Law (n-1) T (Edge.coeff (n-1) T) (L₁ hn ht) :=
+  (Edge.law_iff (by omega : 3 ≤ n-1) ht (Edge.represents_coeff _ _)).mpr (L₁_spec hn ht)
+
+/-- In unshifted notation, differentiating the tail at D = 1/(n−1) gives minus
+the cumulative probability. A turn-dependent scalar normalization is allowed. -/
+theorem paper_cdf (hn : 4 ≤ n) (ht : 0 < T) {Y : ℤ → ℝ} (hY : Lower (n-1) T Y)
+    {A : ℝ → ℤ → ℝ} (hA : Edge.Represents (n-1) T A) (j : ℤ) :
+    HasDerivAt (fun y => Edge.tail (A y) (Y j)) (-(L₁ hn ht).cdf j) (1/((n-1:ℕ):ℝ)) :=
+  (Edge.tail_derivative (by omega : 3 ≤ n-1) ht hA _ _).mpr (L₁_cdf hn ht hY j)
+
+/-- The bound for any law satisfying the printed definition. -/
+theorem paper_mean (hn : 4 ≤ n) (ht : 0 < T) {A : ℝ → ℤ → ℝ}
+    (hA : Edge.Represents (n-1) T A) {p : IntegerLaw} (hp : Edge.Law (n-1) T A p) :
+    p = L₁ hn ht ∧ p.Full ∧ p.mean < 1 := by
+  have hf := (Edge.law_iff (by omega : 3 ≤ n-1) ht hA).mp hp
+  exact ⟨(first_law_exists_unique hn ht).unique hf (L₁_spec hn ht),first_mean_of_law hn hf⟩
 
 end FirstFootTheorem
 
