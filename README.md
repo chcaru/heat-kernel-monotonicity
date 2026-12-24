@@ -172,7 +172,8 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 | SO(N), N ≥ 2, and Sp(r), r ≥ 1 | Strict decrease at every positive time |
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
-| SU(5) through SU(48) | A rise at **every** positive time by a computer-assisted proof |
+| SU(5) through SU(13) | A rise at **every** positive time by an interval proof |
+| SU(14) through SU(48) | A rise at **every** positive time by an analytic comparison of three adjacent sizes |
 | SU(n), every n ≥ 49 | A rise at **every** positive time, using a single comparison across seven adjacent sizes |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
@@ -230,7 +231,11 @@ of this profile. The all-time exclusion holds on both sides of it.
 
 **Computation.** Parts (1) and (2) of Theorem 1.1 are analytic.
 Part (3) uses inequality (25) and the [interval proof](results/su-edge.md)
-in Appendix B. For part (4) the [proof](results/su-uniform.md)
+in Appendix B. In degrees 14 through 48 the proof in Section 17
+gives an independent route to the rise using the first two Fourier
+coefficients and five polynomial comparisons. All constants are in
+the paper. The geodesic result therefore needs interval arithmetic
+only for **5 ≤ n ≤ 13**. For part (4) the [proof](results/su-uniform.md)
 in Sections 8–14 now works from the text alone. Section 13 proves
 a variance bound at every size by comparison with a convex sequence.
 Section 14 uses a single profile on seven sites and prints all
@@ -518,6 +523,14 @@ one time per degree. Both accept a list of degrees for shorter runs.
 ```
 python verify/check_su_center.py
 python verify/audit_su_center.py
+```
+
+Section 17 gives an alternative proof in degrees 14 through 48.
+To check the printed numbers with 192-bit balls and exact rational
+polynomials, use Python 3.12 with python-flint 0.9.0.
+
+```
+python verify/audit_su_middle.py
 ```
 
 The first command below is an optional exact check of the ten

@@ -17,13 +17,55 @@ on both n and t.
 | --- | --- | --- |
 | 2, 3 | Strict decrease by Section 3 | None |
 | 4 | Edge test and Appendix A | None |
-| 5–48 | Sections 6–7 and Appendix B | [Interval proof](su-edge.md) |
+| 5–13 | Sections 6–7 and Appendix B | [Interval proof](su-edge.md) |
+| 14–48 | Short-time edge test and a central point from Section 17 | None, optional [arithmetic check](../verify/audit_su_middle.py) |
 | ≥ 49 | Short-time edge test and the first central element | None, optional [arithmetic check](../verify/audit_su_analytic.py) |
 
 The central transition starts in degree **five**. The
 [lower-degree verification](su-center.md) treats degrees four through
 48, including the positive time derivative at the first central
-element in degree four. The rest of this guide concerns n ≥ 49.
+element in degree four. Those computations address a specified point
+and its nearby critical orbits. For the geodesic assertion the
+analytic argument in Section 17 suffices from degree fourteen to 48.
+
+## A central point without choosing its index
+
+Put b = nt and a = π²/b. In degrees 14–48 the short-time edge
+argument covers t ≤ π²/(6(n−1)). For all later times Section 17
+gives a nonidentity central element with negative time derivative,
+hence a spatial local maximum. The proof only uses the analytic
+parts of Sections 4, 6–14. It makes no use of the central brackets.
+
+* For b ≥ 7.45 in degrees 14–23 or b ≥ 8.5 in degrees 24–48 the
+  character bound works directly at z₁. It retains the small
+  size of the negative cosine just past the first sign change.
+* In the remaining range the second Fourier coefficient of the
+  neighboring product bounds the half-shift variance error.
+  Two estimates for the energy use respectively the lattice move
+  and the bridge at the identity. For a ≥ 2.1 the comparison
+  reduces to a concavity inequality.
+* On 1.16 ≤ a ≤ 2.1 five ranges suffice. Each uses two neighboring
+  lower bounds and a split according to the first Fourier coefficient
+  x. Partial sums of polynomial coefficients bound the expressions
+  on the whole range. The smallest displayed lower bound is 0.0018.
+  The proof rules out simultaneous nonnegative time derivatives
+  at every nonidentity central point.
+* The [edge computation](su-edge.md) still provides additional
+  information here by detecting a rise using the same edge at all
+  times. Section 17 allows the central point to depend on time.
+
+To audit the numbers in the paper, run the following with Python 3.12
+and python-flint 0.9.0.
+
+```
+python verify/audit_su_middle.py
+```
+
+The endpoint evaluations use 192-bit balls. The 25 polynomials use
+exact rationals. The code checks the printed inequalities and assumes
+the analytic estimates leading to them.
+
+## The first central point in the unbounded family
 
 For n ≥ 49, let b = nt and z₁ = exp(2πi/n) I. Theorem 1.3 gives
 the sign of the time derivative at z₁ throughout the positive axis.

@@ -25,7 +25,7 @@ critical points on the whole group.
 Submit the combined paper once. The shorter note explains the
 central transition, with the earlier inputs pinned to
 [revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf).
-It shares Sections 8–16 of the combined paper. Keep the winding
+It shares Sections 8–17 of the combined paper. Keep the winding
 number result with its application unless it is developed into a
 substantially broader result. Compare the original winding formula
 of [Liechty and Wang](https://arxiv.org/pdf/1312.7390#page=39) and
@@ -38,7 +38,11 @@ bound for large scaled times and the equal-block sign in Section 15.
 For n ≥ 49 check the new comparison with the convex sequence in
 Section 13 and the seven-site argument in Section 14. All ten sets
 of bounds are printed, with an optional [rational check](verify/audit_su_analytic.py).
-The previous proof used 230 intervals. For n = 5 through 48 seek an independent
+The previous proof used 230 intervals. Section 17 gives a second
+argument for degrees 14–48. Check the second Fourier coefficient,
+the two energy bounds and the [five comparisons](verify/audit_su_middle.py).
+It suffices there to find some central point with a negative time
+derivative. For n = 5 through 13 seek an independent
 implementation of the [full interval proof](results/su-edge.md).
 The [character comparison](verify/audit_su_edge.py) checks one time
 per degree. Section 16 needs a separate review of the

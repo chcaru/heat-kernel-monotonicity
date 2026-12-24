@@ -4,7 +4,7 @@ title: "Heat kernel monotonicity — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
   integer certificate for SU(4), interval proofs for SU(5) through SU(48),
-  a uniform analytic comparison for all higher degrees, a separate
+  an analytic proof from degree fourteen, a separate
   exact calculation through SU(10), a large-degree edge profile, the
   unique temporal peak and spatial transition at the first central
   element for n at least five, a permanent local minimum in degree four,

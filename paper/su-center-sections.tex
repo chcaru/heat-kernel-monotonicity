@@ -1199,3 +1199,314 @@ rescaled interval. The output lists $K,N_0,2\rho$ and the
 number of terminal intervals for every panel. The node
 locations and the initial search for parameters are
 not used as evidence of the sign between nodes.
+
+\section{An analytic test from degree fourteen}\label{sec:middle}
+
+We give another proof of the geodesic assertion for $14\le n\le48$.
+It uses neither the interval proof in Section~\ref{sec:remaining}
+nor the edge interpolation in Appendix~B%
+\ifdefined\shortnote\ of \cite{CG}\fi. The distinction is that
+we can now use \emph{any} central element where the time derivative
+is negative, without having to specify $z_1$ in advance.
+
+\begin{proposition}\label{prop:middle}
+For $14\le n\le48$ and $t\ge\pi^2/(6(n-1))$ there exists
+$1\le k<n$ with $\partial_t K_t(z_k)<0$.
+\end{proposition}
+This suffices since the Hessian is then negative definite at $z_k$.
+The opposite time range, including equality, follows from
+Proposition~6.1 and Lemma~4.2%
+\ifdefined\shortnote\ of \cite{CG}\fi.
+
+\subsection{A bound at large times}
+First take $b=nt\ge b_0$, with the following choices.
+\[
+\begin{array}{cc|ccc}
+ L&J&b_0&s&\alpha\\ \hline
+ 14&23&7.45&0.94&0.168\\
+ 24&48&8.5&0.80&0.269
+\end{array}
+\qquad (L\le n\le J).
+\]
+We show $\partial_t K_t(z_1)<0$ here.
+Use the notation of Section~\ref{sec:turn} at $b=b_0$. Bound the
+logarithm of $\sum D_\lambda^2 e^{s d-b_0 C_\lambda/n}$ by
+\[
+ Z(n)=-2n^2\log(1-p_1)-2\log(1-p_2)-2\log(1-p_3)
+       +\frac{2w}{(1-w)(1-e^{-\alpha})},
+\]
+where $w=0.33e^{-4\alpha}/4$ and
+\[
+ p_1=e^{s-b_0(1-L^{-2})},\qquad
+ p_i=\binom ni^2 e^{i[s-b_0(1-i/L)(1+1/L)]}\quad (i=2,3).
+\]
+Indeed $C_\lambda\ge\sum_i a_i r_i(n-r_i)(1+1/n)$
+by superadditivity. For columns of height one on either side
+use the two Cauchy identities. For heights two and three sum
+geometric series, using the fact that $(1-i/n)(1+1/n)$
+increases with $n$. For $r\ge4$ Stirling's upper bound used
+in Section~\ref{sec:turn} has squared prefactor at most $0.33/r$.
+With $y=n/r$ the exponent per unit height is at most
+\[
+ s+2[y\log y-(y-1)\log(y-1)]-b_0(1-1/y)(1+1/J)\le-\alpha .
+\]
+Check the endpoints $2,J/4$ as before. Hence each such column
+costs at most $w e^{-(r-4)\alpha}$, which gives the last term.
+
+The negative part of the central cosine is at most
+$2\pi(d-n/4)_+/n$. For $d\ge n/4$ the logarithmic derivative
+of $d+d^2/n$ is at most $4.8/n$. Using
+$\max_{u\ge0}u e^{-hu}=1/(eh)$ for $h>0$, we obtain the following
+upper bound for the negative terms divided in modulus by the
+leading pair in $-\partial_t K_t(z_1)$:
+\[
+ \frac{0.176}{n}\exp\{b_0-sn/4+Z(n)\}
+             \frac{2\pi}{e(ns-4.8)}<1.
+\]
+Here $5/(32(1-n^{-2})\cos(2\pi/n))<0.176$. To check the last
+inequality, all $p_i<1$ at $J$ and the logarithm of the bound is
+convex in $n$ on $[L,J]$. In fact the binomial polynomials have
+nonnegative derivatives through order two there and $-\log(1-p)$
+is increasing and convex. Direct substitution at $L,J$ gives
+upper bounds $0.86,0.67$ in the first row and $0.12,0.01$ in
+the second. All negative terms decay faster than the pair.
+
+\subsection{A test using the three adjacent sizes}
+For the rest of the proof put
+\[
+ a=\frac{\pi^2}b,\quad q=e^{-a},\quad q_+=e^{-a/(1+1/n)},\qquad
+ x=c_{n,1},\quad y=c_{n-1,1},\quad z=c_{n+1,1}.
+\]
+Thus $1.16\le a\le6$ and $0<x\le q<0.314$, $y\le q$, $z<0.34$.
+Use $U=U(a)$, $V=V(a)$, $P=P(a)$ from Section~\ref{sec:table}
+and put $m_0=8a-2$. Write $D=D_n$ from \eqref{eq:D}. Then
+\begin{equation}\label{eq:near}
+ d_0=1-U-m_0x^2\le D\le1-m_0 x^2,\qquad
+ D(y+z)\le Vx(P+2yz).
+\end{equation}
+These are \eqref{eq:D}--\eqref{eq:comp} with the same series
+bounds, which apply since $a>1$ and $q_+<0.34$.
+We shall also use
+\begin{equation}\label{eq:two}
+ c_{j,2}\le c_{j,1}^2/(8a_j-2),\qquad j=n-1,n,n+1 .
+\end{equation}
+Indeed the second Fourier coefficient of $B_j$ is positive
+by the neighboring product. Its contribution from $(1,1)$ is
+$c_{j,1}^2$, from $(0,2),(2,0)$ it is $-(8a_j-2)c_{j,2}$,
+and all remaining terms are negative.
+
+Let $p=1-r_n$, $h=h_n(0)$, $W=b\E C/n^2$ at shift zero and set
+\[
+ S_0=\frac{2hW}{1-1/n},\qquad
+ \Gamma=\frac{D}{x}\left(z-y+\frac{4y^2}{m_0}
+       -\frac{2y}{n-1}(1-2z)(1-4y/m_0)\right).
+\]
+We claim that
+\begin{equation}\label{eq:midprice}
+ 1-2bM\ge p\left(1-\frac{\max(0,\Gamma)}{S_0}\right),
+ \qquad M=\frac{\E[C S^2]}{n^2\E C}.
+\end{equation}
+To prove it put $v_\pm=2tR_{n\pm1}(1/2)/(n\pm1)-1$.
+By \eqref{eq:enscov},
+\[
+ 1-2bM=p-\frac{(1-1/n^2)r_n}{2W}(v_+-v_-).
+\]
+Write $h_\pm=h_{n\pm1}(1/2)$. The neighboring product gives
+$r_n h^2\le D h_+h_-$, and \eqref{eq:log} gives $p h\ge4ax$.
+By alternating the Fourier series and using \eqref{eq:two},
+\[
+ h_+v_+\le4a_{n+1}z,\quad
+ h_-v_-\ge4a_{n-1}(y-4y^2/m_0),\quad
+ h_-\le1-2y+2y^2/m_0,\quad h_+\ge1-2z .
+\]
+For the differentiated sums the absolute terms decrease from
+index two onwards, since coefficient ratios are at most $0.34$
+by log concavity. If $v_+>v_-$ substitute these bounds and use
+\[
+ z(1-2y+2y^2/m_0)-y(1-4y/m_0)(1-2z)
+ =z-y+(4-6z)y^2/m_0 .
+\]
+This proves \eqref{eq:midprice}. For $v_+\le v_-$ it is immediate.
+
+\subsection{Lower bounds on the energy}
+For $a\ge1.8$ we have
+\[
+ S_0\ge H(a)=15\left(1-\frac{\pi^2}{6a}\right)(1-2e^{-a}).
+\]
+Indeed $h\E C$ equals the identity spectral mean
+$-\partial_t\log K_t(e)$ with each term in the numerator
+multiplied by the common translation sum normalized to have
+average one. This multiplier is at least $1-2q$, by the
+minimum at the half shift and the alternating Fourier series.
+Now apply Lemma~\ref{lem:bridge} at zero and use $n+1\ge15$.
+
+For lower $a$ put $f(a)=be^{-b}(1-2be^{-b})$. The proof of
+Lemma~\ref{lem:move} gives
+$W>n f(a)-r_n/(2n)$. Indeed if the auxiliary variable there
+satisfied $(M^2-1)/4\le e^{-b}(1-2be^{-b})$ then
+$M-1\le2e^{-b}(1-2be^{-b})$, contradicting
+$M-1>2e^{-bM}\ge2e^{-b}(1-b(M-1))$.
+Since $h\ge1+2x$ and $r_n\le1-4ax/(1+2x)$ by the Fourier
+series, we obtain
+\[
+ S_0\ge A_n(x)=
+ \frac{2n^2f(a)(1+2x)-1+(4a-2)x}{n-1}.
+\]
+Here the lower bound for $W$ after substitution is positive.
+For $1.16\le a\le1.32$ use $n\ge24$ and $f(a)>0.0016$.
+For $1.32\le a\le1.8$ use $n\ge14$ and $f(a)>0.004$.
+In each case $A_n(x)$ increases with $n$ since $(4a-2)q<1$.
+The function $f$ is convex on this range. Writing $u=be^{-b}$,
+the sign of its second derivative is that of
+$(1-4u)(b^2-4b+2)-4u(b-1)^2$, positive for $b\ge5.48$.
+
+\subsection{Two upper bounds for the covariance term}
+We prove $S_0-\Gamma>0.001$. Throughout, $D>0.27$ by
+\eqref{eq:near} since $U$ and $(8a-2)e^{-2a}$ decrease.
+Also $Vq<0.34$ by bounding $2(a-1)e^{-a}\le 2e^{-2}$ and
+the other terms at $1.16$. Thus $Vxq_+<D(1-4q/m_0)$.
+Using \eqref{eq:near} to bound $Dz$ and dropping the last
+subtraction in $\Gamma$ gives
+\[
+ x\Gamma\le VxP+2Vxyq_+-2Dy+4Dy^2/m_0\le VxP ,
+\]
+by monotonicity in $y$. For $2.1\le a\le6$ we are done:
+$H(a)>1.001V(a)+0.01>V P+0.001$. Check the first inequality
+at $2.1,6$ using convexity of $V$ and concavity of $H$.
+The latter holds from $1.8$ on by $2(1+a)e^{-a}<1$.
+
+It remains to cover $1.16\le a\le2.1$. On $l\le a\le u$
+use parameters $L,\beta$ and a lower bound $A(x)$ as follows:
+\[
+\begin{array}{cc|cc|c}
+ l&u& L&\beta&A(x)\\ \hline
+ 1.16&1.32&24&0&A_{24}(x)\\
+ 1.32&1.8 &14&0.03&A_{14}(x)\\
+ 1.8&2.1&14&0&H(a)
+\end{array}
+\]
+Use an applicable row at common endpoints.
+For $14\le n\le23$ on the middle row the last subtraction
+inside the parentheses defining $\Gamma$ is at least $0.03y$,
+since $z<0.292$, $y<0.268$, $m_0\ge8.56$.
+For $n\ge24$ on this row we can instead use
+$A_n(x)-A_{14}(x)>0.03$, directly from $f(a)>0.004$.
+
+Given $y\ge gx$ with $0<g<1$, define
+\[
+ \begin{split}
+ T(x)&=A(x)-VP+(2+\beta)g(1-U-m_0x^2)
+               -2Vgq_+x-\frac{4g^2x}{8l-2},\\
+ J(x)&=A(x)-(1-m_0x^2)
+       \left(q_+/x-(1+\beta)g+\frac{4g^2x}{8l-2}\right).
+ \end{split}
+\]
+Then $S_0-\Gamma\ge T(x)$, by repeating the decreasing bound
+above at $y=gx$. Also $S_0-\Gamma\ge J(x)$ whenever the
+parentheses in $J$ are nonnegative, by $z\le q_+$ directly
+in $\Gamma$. For $n\ge24$ the extra $0.03$ in the energy
+covers either use of $\beta$, since $D\le1$. Negative
+parentheses already give $S_0-\Gamma\ge A(x)$.
+The function $T$ is concave in $x$. The parentheses in $J$
+decrease for $0<x\le q$, while $A$ is nondecreasing.
+Thus it suffices to find $c>0$ such that
+\[
+ T(0)>0.001,\qquad T(c)>0.001,\qquad cJ(c)>0.001 ,
+\]
+where the last test is only needed when $c\le q$.
+
+\subsection{Five elementary comparisons}
+We force $y>gx$ by the comparison principle of Section~\ref{sec:table}
+at the two sites $n-1,n-2$, with proposed values $gx,h_*x$
+and boundary values $x,0$. For $i=1,2$ put
+$a_i^*=a/(1-i/L)$, $m_i=8a_i^*-2$, $V_i=V(a_i^*)$.
+It suffices that
+\[
+ I=(1-U-m_1 g^2q^2)(1+h_*)-V_1g(P+2h_*q^2)>0,\qquad
+ I'=(1-U-m_2 h_*^2q^2)g-V_2 h_*P>0 .
+\]
+Indeed $a\le a_{n-i}\le a_i^*$ and $V$ increases on $[1.16,\infty)$
+by its derivative and convexity. The boundary values in the
+minimum-ratio argument may be any lower bounds.
+
+Here are the details of the arithmetic. Interpolate each pair
+of entries linearly from $l$ to $u$, dividing the integers in
+the first three pairs by $10^4$. In the last pair divide by
+$10^6$ for the first four rows and by $10^5$ in the last.
+\begin{center}\small
+\begin{tabular}{rr|rr|rr|rr|rr}
+\toprule
+$l$&$u$&\multicolumn{2}{c|}{$g$}&\multicolumn{2}{c|}{$h_*$}&
+\multicolumn{2}{c|}{$c$}&\multicolumn{2}{c}{$f$ or $H$}\\
+\midrule
+1.16&1.32&9240&8370&7530&5860&3000&2580&1530&4000\\
+1.32&1.40&8330&7960&5600&5000&2537&2300&4142&5987\\
+1.40&1.60&7940&6750&4970&3350&2307&1710&5693&12240\\
+1.60&1.80&6690&5660&3340&2440&1720&1260&12271&21462\\
+1.80&2.10&5520&3730&2290&860&1280&760&86501&245438\\
+\bottomrule
+\end{tabular}
+\end{center}
+The energy entries bound the midpoint tangent of $f$ or the
+chord of $H$ from below, respectively. For the other functions
+use the following upper endpoints in units of $10^{-4}$ and
+interpolate linearly within a row of the preceding table.
+Here $Q_+=\exp(-a/(1+1/L))\ge q_+$.
+\begin{center}\small
+\begin{tabular}{rr|rrrrrrr}
+\toprule
+$L$&$a$&$V$&$V_1$&$V_2$&$U$&$P$&$q^2$&$Q_+$\\
+\midrule
+24&1.16&5026&5772&6626&33&10002&983&3284\\
+24&1.32&7509&8471&9554&11&10001&714&2817\\
+14&1.32&7509&9232&11344&11&10001&714&2918\\
+14&1.40&8859&10759&13066&6&10001&609&2708\\
+14&1.60&12446&14757&17515&2&10001&408&2247\\
+14&1.80&16227&18911&22081&1&10001&274&1864\\
+14&2.10&22081&25277&29024&1&10001&150&1409\\
+\bottomrule
+\end{tabular}
+\end{center}
+These functions are convex, directly by differentiation.
+The Taylor bounds of Section~\ref{sec:table} suffice for the
+entries. In using $Q_+$ in $cJ(c)$, note that $1-m_0 c^2>0$
+on each row, even using $a=u$ and the larger value of $c$.
+After substitution all five tests are polynomials of degree
+at most seven in $s=(a-l)/(u-l)$. On the fourth row instead
+use $s=(u-a)/(u-l)$. The following are lower bounds on
+the smallest partial sum of each polynomial's coefficients in
+ascending order, in units of $10^{-4}$:
+\[
+\begin{array}{c|rrrrr}
+ &I&I'&T(0)&T(c)&cJ(c)\\\hline
+1&44&35&10780&97&18\\
+2&33&35&8325&69&18\\
+3&112&111&4174&223&20\\
+4&115&115&962&254&65\\
+5&331&338&3460&664&172
+\end{array}
+\]
+For example, one can multiply the linear factors successively,
+updating coefficients by $b_i\mapsto r b_i+t b_{i-1}$ for a
+factor $r+ts$. A polynomial $\sum_{i=0}^d b_i s^i$ is bounded
+below on $[0,1]$ by the least partial sum, by summation by parts
+with weights $(1-s)s^i$ for $i<d$ and $s^d$ for the last one.
+This proves the five inequalities on closed intervals.
+
+\subsection{Recovering a nonidentity central point}
+Since $\Gamma\le VP<11$ and $S_0>0.01$ by the above lower bounds,
+\eqref{eq:midprice} gives $1-2bM>10^{-5}p$.
+Also $p\ge4ax/h>x$ since $h\le1+2\sum_{k\ge1}q^{k^2}<2$.
+By Corollary~\ref{cor:wind}, $x^n\ge c_{n,n}=q^{n^2}$.
+If every nonidentity central time derivative were nonnegative,
+the Fourier coefficients $d_k$ used in Proposition~\ref{prop:criterion}
+could be positive only for multiples of $n$. The denominator
+in its proof exceeds $1-2\sum_{k\ge1}q^{k^2}>0.3$, so
+\[
+ 10^{-5}q^n<1-2bM\le(4a/0.3)\sum_{r\ge1}(rn)^2 q^{(rn)^2}
+ <10^{-5}q^n .
+\]
+For the last inequality use $q<0.314$, $a\le6$, $n\ge14$ and
+a geometric tail of ratio below $1/2$. This contradiction
+proves Proposition~\ref{prop:middle}. The optional check
+\texttt{verify/audit\_su\_middle.py} reproduces the arithmetic.
