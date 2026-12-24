@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_alternation`.
+complete list of hypotheses for `mean_lt_one_of_seeds`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,8 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Compactness](FirstFoot/ParaCompact.lean), [maximizing tuple](FirstFoot/ParaBest.lean), [propagation](FirstFoot/ParaPropagate.lean) | A maximum principle for strict alternating cycles on a circle, including antiperiodic functions. |
+| [Rescaling](FirstFoot/ParaGauge.lean), [heat equation](FirstFoot/ParaGain.lean), [bounded loss](FirstFoot/ParaBound.lean), [induction](FirstFoot/ParaSeeds.lean) | Propagate sign changes from arbitrarily small times to every positive time. |
 | [Alternation](FirstFoot/ZeroAlternate.lean), [division](FirstFoot/ZeroFactor.lean), [period sum](FirstFoot/ZeroRoots.lean), [simplicity](FirstFoot/ZeroSimple.lean) | A full set of sign changes determines the product including its labeling. |
 | [Bracketing](FirstFoot/ZeroLines.lean), [matching](FirstFoot/ZeroPin.lean), [velocity](FirstFoot/ZeroVelocity.lean), [origin](FirstFoot/ZeroOrigin.lean) | Construct continuously labeled differentiable paths from separately given products. |
 | [Orientation](FirstFoot/ZeroOrientation.lean), [positivity](FirstFoot/ZeroWitness.lean), [law](FirstFoot/ZeroLaw.lean) | Determine the sign of all three ordinary determinants and prove uniqueness for the derivative prescription. |
@@ -486,13 +488,54 @@ normalized middle tail. It requires no product. The CDF increments
 determine the masses, so existence and uniqueness hold for the law
 itself.
 
+### Propagation of alternating signs
+
+Let P be the degree d determinant on the ray with character
+(−1)ᵈ. Delete its first column in the formal ordering to get Q.
+This is the ordinary ray for the preceding degree. Assume Q never
+vanishes and set
+
+```
+G(t,v) = exp(t(K − d v²/4)) P(t,tv).
+```
+
+Products of two values are unchanged when both arguments increase by
+2. On a compact positive time interval maximize the product of d squared
+values, taken at a weakly ordered cyclic tuple with weakly alternating
+signs. A simultaneous period shift keeps all points in [0,4],
+so a maximum exists. If a strict cycle exists at the starting time, the
+maximum is positive. Hence the maximizing tuple is strict. Moving
+each point separately shows that it is a spatial maximum of G².
+
+The [bilinear identity](FirstFoot/WrBilinear.lean) and first two spatial
+derivative tests give the following bound at such a maximum, with
+the derivatives of Q taken before evaluating at (t,tv).
+
+```
+∂t log |G| ≥ K − d/(2t) − d(d−1)v²/4 − (Qxx − Qt − d v Qx)/Q
+```
+
+[Joint continuity](FirstFoot/ParaJoint.lean) permits a single K making
+this strictly positive. If the maximizing time were earlier than the
+right endpoint, moving slightly forward with all points fixed would
+increase every squared value while preserving the signs. Thus a strict
+cycle exists at the right endpoint. The argument uses no regularity of
+a maximizing tuple as a function of time.
+
+Start with the empty determinant 1. At each degree, propagation gives
+the sign changes and the [factorization](FirstFoot/ZeroRoots.lean)
+gives the absence of zeros on the other ray, as needed for the next
+degree. First add all zero turns and then the two copies of 1/m.
+
 ### Remaining inputs
 
-For m ≥ 3, [`Three m`](FirstFoot/ZeroFinal.lean) asks for an alternating
-cycle at every positive time for each of the three determinants with
-m zero turns and r = 0, 1, 2 copies of 1/m. The formal argument derives
-the paths, products, force laws, velocity identities, interlacing,
-phase estimates and contour from these signs.
+For m ≥ 3, [`Seeds m`](FirstFoot/ParaSeeds.lean) asks for alternating
+cycles at arbitrarily small positive times for the all-zero determinants
+of degrees 1 through m, then the two sizes obtained by adding one and two
+copies of 1/m. The times and point sets can differ between sizes.
+The formal argument derives the cycles at all times, paths, products,
+force laws, velocity identities, interlacing, phase estimates and contour
+from these signs.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -565,7 +608,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 692 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 724 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

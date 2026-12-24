@@ -48,9 +48,9 @@ from the same coefficient equation, proves the
 [graph](lean/FirstFoot/ContourData.lean) and
 [measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
-Only [cyclic sign changes](lean/FirstFoot/ZeroAlternate.lean) of the three
-Gaussian determinants at every positive time remain as input. They imply
-[existence and uniqueness of the law](lean/FirstFoot/ZeroLaw.lean).
+The [sign propagation argument](lean/FirstFoot/ParaPropagate.lean)
+reduces the issue to [alternating cycles at arbitrarily small times](lean/FirstFoot/ParaSeeds.lean).
+These imply [existence and uniqueness of the law](lean/FirstFoot/ZeroLaw.lean).
 
 ### Contraction and classification for the zeros of circle heat determinants
 

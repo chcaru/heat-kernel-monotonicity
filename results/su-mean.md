@@ -61,8 +61,10 @@ for the differences of two trajectories.
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
 formula from the cumulative probabilities and folds the individual integrals
-into the weighted inequality. The cyclic sign changes of the three
-determinants at every positive time remain to be checked in Lean.
+into the weighted inequality. The remaining formal input is a family of
+sign changes at arbitrarily small times. A [compact maximum argument](../lean/FirstFoot/ParaBest.lean)
+[controls their propagation](../lean/FirstFoot/ParaBound.lean)
+via the bilinear equation and induction in the degree.
 
 The [periodic kernel lemma](../lean/FirstFoot/CircleComparison.lean)
 is fully verified. A real addition formula and induction by halving

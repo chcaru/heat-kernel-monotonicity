@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.ZeroFinal
+import FirstFoot.ParaSeeds
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -293,5 +293,13 @@ theorem mean_lt_one_of_alternation {m : ℕ} (hm : 3 ≤ m) (h : Three m)
   have hl : FirstLaw m ht p :=
     ⟨Y.X T,lower_of_product (by omega) (h 0 (by decide)) hy ht,hp⟩
   exact ⟨p,hl,fun q hq => hq.unique (h 0 (by decide)) (by omega) hl,hf,he⟩
+
+/-- It suffices to exhibit cycles at arbitrarily small positive times.
+The bilinear heat equation propagates the signs one degree at a time. -/
+theorem mean_lt_one_of_seeds {m : ℕ} (hm : 3 ≤ m) (h : Parabolic.Seeds m)
+    {T : ℝ} (ht : 0 < T) :
+    ∃ p : IntegerLaw, FirstLaw m ht p ∧ (∀ q, FirstLaw m ht q → q = p) ∧
+      p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_alternation hm (h.three (by omega)) ht
 
 end HeatKernel.FirstFoot
