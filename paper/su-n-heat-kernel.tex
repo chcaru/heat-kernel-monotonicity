@@ -1,4 +1,5 @@
-% Compile twice with pdflatex. See verify/check_su_edge.py for Appendix B.
+% Compile twice from paper/ with pdflatex. Requires su-center-sections.tex.
+% For the finite checks see verify/check_su_edge.py and verify/check_su_uniform.py.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,tikz,booktabs}
@@ -15,6 +16,10 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\SU}{\mathrm{SU}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\Sp}{\mathrm{Sp}}
 \newcommand{\tr}{\operatorname{tr}}
@@ -36,22 +41,19 @@
 formula, maximum principle, cut locus}
 
 \begin{abstract}
-At every positive time the heat kernel of $\SO(6)$ decreases strictly
-along every nonconstant minimizing geodesic from its pole. On its
-Riemannian double cover $\SU(4)$, at each such time some minimizing
-geodesic contains an interval of increase. More generally, for the
-standard bi-invariant metrics we prove strict decrease at all positive
-times on $\SO(N)$, $\Sp(r)$, $\SU(2)$ and $\SU(3)$. On each $\SU(n)$
-with $5\le n\le48$ we prove failure at every positive time by
-interval computation and analytic bounds. For each $n\ge49$ we
-prove failure outside a possibly empty finite set of times. We
-locate all possible exceptions in an explicit interval and obtain
-a limiting profile on the cut locus as the degree grows.
-A weighted energy estimate controls the angular derivatives in
-the positive cases, where we also determine the critical points.
-In the negative cases the radial derivative factors on an edge of
-the cut locus. Estimates for the wrapped Gaussian and character
-expansions exclude exceptional times on $\SU(4)$.
+On $\SU(n)$ with its standard metric we prove a dichotomy.
+For $n=2,3$ the heat kernel decreases strictly on every nonconstant
+minimizing geodesic from its pole at every positive time. For each
+$n\ge4$ and every positive time some such geodesic contains an
+interval of increase. The proof is computer-assisted for $n\ge5$.
+Strict decrease also holds on $\SO(N)$ and $\Sp(r)$, so
+$\SU(4)$ and its quotient $\SO(6)$ give opposite answers.
+For $n\ge49$ we show that $e^{2\pi i/n}I$ changes from a local
+minimum through a cubic saddle to a local maximum and classify
+the nearby critical orbits. One finite table suffices for this
+unbounded family. We also prove that the generating function
+of the total winding of nonintersecting Brownian bridges on a
+circle has only simple negative real zeros.
 \end{abstract}
 \maketitle
 
@@ -82,7 +84,7 @@ representations. The heat kernel is a density for Haar probability
 measure. A constant rescaling of the metric only changes the time scale.
 
 \begin{theorem}\label{thm:main}
-For these metrics the following statements hold.
+\leavevmode
 \begin{enumerate}
 \item On $\SO(N)$ for $N\ge2$, $\Sp(r)$ for $r\ge1$, $\SU(2)$ and
 $\SU(3)$ the heat kernel is strictly geodesically decreasing for every
@@ -91,13 +93,8 @@ $t>0$.
 which the heat kernel increases on an open subinterval before the cut point.
 \item For $5\le n\le48$ the same failure occurs at every $t>0$
 by a computer-assisted proof.
-\item For each $n\ge49$ the same failure occurs for all $t>0$ outside
-a finite set $E_n$ satisfying
-\[
- E_n\subset\left(\frac{\pi^2}{6(n-1)},\frac{\log n+11/2}{n}\right).
-\]
-For every $\epsilon>0$, all $t\in E_n$ satisfy $nt>\pi^2/2-\epsilon$
-for all sufficiently large $n$.
+\item For every $n\ge49$ the same failure occurs at every $t>0$.
+One finite set of rational inequalities works for all these degrees.
 \end{enumerate}
 \end{theorem}
 
@@ -110,16 +107,14 @@ in Appendix~\ref{app:four}. For degrees five through 48 a determinant
 of one-variable Gaussian sums makes a different proof feasible.
 Sections~\ref{sec:edet} and~\ref{sec:late} deal with short and long
 times, and Appendix~\ref{app:high} certifies the entire interval
-between them. We do not know whether any exceptional time exists
-for $n\ge49$.
+between them. For all higher degrees a strict local maximum at one
+specified point gives a rise at all but the shortest times.
 
-The large-degree restriction in part (4) follows from a local
-limit on the edge joining two neighboring central elements.
+The edge also gives quantitative information about the rise.
 Theorem~\ref{thm:layer} gives the limiting logarithmic profile with
 three derivatives. Corollaries~\ref{cor:amplitude} and~\ref{cor:best}
 give its next term and locate the ray with the largest endpoint
-derivative on a specified subsegment. These results and part (4)
-are analytic.
+derivative on a specified subsegment. These quantitative estimates are analytic.
 
 On the positive side, the critical set at each time
 is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
@@ -139,6 +134,53 @@ with angles $x_j$ summing to zero, the squared norm downstairs is
 $\frac12\sum_{i<j}(x_i+x_j)^2=\sum_j x_j^2$. Thus the cover is a local
 isometry with the given normalizations. Apply Theorem~\ref{thm:main}.
 \end{proof}
+
+On $\SU(n)$ a central element is a scalar matrix $z_k=e^{2\pi i k/n}I$.
+Following the heat kernel at the first such point $z_1$ also
+reveals a change of spatial type at a much smaller time scale.
+
+\begin{theorem}\label{thm:center}
+For every $n\ge49$ there is a unique $\tau_n>0$ at which
+$\partial_t K_t(z_1)=0$. This derivative is positive before
+$\tau_n$ and negative afterwards, with
+$\partial_t^2 K_{\tau_n}(z_1)<0$. Moreover $\tau_n<3\pi^2/n^2$ and
+\[
+ \tau_n=\frac{2\pi^2}{n^2}\left(1+\frac{\pi^2/3-3}{n}
+                                   +O(n^{-2})\right).
+\]
+In space $z_1$ is a strict local minimum for $t<\tau_n$ and a
+strict local maximum for $t>\tau_n$. At $t=\tau_n$ it is a saddle
+with zero Hessian and a nonzero cubic term.
+\end{theorem}
+
+
+The spatial transition has a local description in terms of complex
+Grassmannians. The index below counts negative normal directions.
+
+\begin{theorem}\label{thm:local}
+Let $n\ge49$. In a sufficiently small neighborhood of $z_1$
+the only critical point at time $\tau_n$ is $z_1$ itself.
+At nearby times $t\ne\tau_n$ the other critical points in this
+neighborhood form one conjugacy class diffeomorphic to
+$\mathrm{Gr}_k(\C^n)$ for each $k$ in the indicated range.
+\[
+\begin{array}{c|c|c}
+ & k & \text{index}\\ \hline
+ t<\tau_n & 1\le k\le n/2 & k^2\\
+ t>\tau_n & 1\le k<n/2 & (n-k)^2-1 .
+\end{array}
+\]
+Each class is a nondegenerate critical manifold. Its distance
+from $z_1$ is asymptotic to a positive constant times
+$|t-\tau_n|$ for $k<n/2$ and to a positive constant times
+$\sqrt{\tau_n-t}$ for $k=n/2$.
+\end{theorem}
+
+A consequence of the proof is a factorization of the generating
+function for the total winding number of nonintersecting Brownian
+bridges on a circle. Theorem~\ref{thm:zeros} and
+Corollary~\ref{cor:wind} give its zeros and a representation by
+independent Bernoulli variables, at every size and lifetime.
 
 Our approach to the positive cases starts from the angular derivatives,
 as in the honeycomb argument of \cite[Proposition~3.1]{BM}.
@@ -732,18 +774,15 @@ for $m\ge4$ from $1-\cos z\le z^2/2$ and $\pi^2/2<16/3\le m^2/(m-1)$.
 Since $E'(u_0)=0$, the sign follows.
 \end{proof}
 
-\begin{proof}[Proof of the finite-set assertion of Theorem~\ref{thm:main}]
+\subsection*{Limits of the edge test}
 For each fixed $n\ge4$ the zero set of $F_t'(u_0)$ lies in a compact
 subinterval of $(0,\infty)$ by Proposition~\ref{prop:short} and
 \eqref{eq:long}. Analyticity makes this set finite.
-Lemma~\ref{lem:edge} and \eqref{eq:radial} give the finite-set assertion in
-part (4), taking $E_n$ to be this zero set. A zero is only a necessary
-condition for decrease. The stated bounds on $E_n$ follow from
-Propositions~\ref{prop:uniform} and~\ref{prop:late} and the consequence
-of Theorem~\ref{thm:layer} below.
+By Lemma~\ref{lem:edge} only those times could give geodesic
+decrease. To exclude them one may either prove the sign at all
+times or change the family of endpoints.
 For $n=4$, Appendix~\ref{app:four} proves strict negativity of
-$F_t'(1/3)$ throughout $(0,\infty)$, giving part (2).
-\end{proof}
+$F_t'(1/3)$ throughout $(0,\infty)$, giving part (2) of Theorem~\ref{thm:main}.
 
 \begin{corollary}\label{cor:scale}
 Put $\beta=-B_m'(1/m)/B_m(1/m)>0$. For fixed
@@ -1101,7 +1140,7 @@ energy has its singularity at $\pi^2$. Our estimate concerns a
 spatial derivative on $\SU(n)$. It leaves the behavior of this
 derivative at the limiting scale itself undecided.
 
-\section{A logarithmic upper bound on exceptional times}\label{sec:late}
+\section{A logarithmic bound for the large-time edge test}\label{sec:late}
 
 \begin{proposition}\label{prop:late}
 For $n\ge5$ and $nt\ge\log n+11/2$ one has $F_t'(u_0)<0$.
@@ -1212,6 +1251,35 @@ columns of height two explain the last subtraction. The inequalities
 on $p_i$ and \eqref{eq:smallrank} are verified by the function
 \texttt{late} in Appendix~\ref{app:high} at 192-bit precision.
 \end{proof}
+
+\begin{proof}[Deduction of part (4) of Theorem~\ref{thm:main}]
+For $n\ge49$ and $t\le3\pi^2/n^2$ we have $t\le\pi^2/(6(n-1))$.
+Apply Proposition~\ref{prop:uniform} and Lemma~\ref{lem:edge}.
+For all $t>\tau_n$ apply Theorem~\ref{thm:center}. At a central element the differential
+vanishes and the Hessian is scalar by conjugation invariance and
+simplicity of the Lie algebra. Its trace is $\partial_t K_t$.
+Thus $z_1$ is a strict
+local maximum with negative definite Hessian. Every minimizing
+segment to it has a positive derivative immediately before its
+endpoint. This proves the conclusion without having to decide
+whether the particular edge derivative ever vanishes.
+\end{proof}
+
+For Theorem~\ref{thm:center}, Section~\ref{sec:turn} treats the two
+ends of the time axis, including the change of spatial type.
+Section~\ref{sec:bridge} uses a convex domain to reach $nt=11/2$.
+The discrete Gaussian determinants in Section~\ref{sec:hankel}
+are familiar from nonintersecting Brownian motions on the circle.
+In particular, the winding interpretation and the differential
+identity for the lattice shift are due to Liechty and Wang
+\cite[(185)--(186)]{LW}. We give the details needed for our
+normalization. Section~\ref{sec:zeros} proves the zero theorem
+by counting sign changes on the line. Section~\ref{sec:test} turns
+the desired sign into an upper bound for a variance. Sections~\ref{sec:large} and~\ref{sec:table} prove that bound, using one finite table for
+every degree in the range $11/2\le nt\le17$ and an analytic
+argument beyond it.
+
+\input{su-center-sections.tex}
 
 \appendix
 \section{Excluding exceptional times on \texorpdfstring{$\SU(4)$}{SU(4)}}
@@ -1399,7 +1467,7 @@ For $5\le n\le48$ and $n\le T\le 6m$ one has $F_t'(u_0)<0$.
 For $5\le n\le10$ this holds up to $T=24m$.
 \end{proposition}
 
-This is the computer-assisted step. With Proposition~\ref{prop:uniform}
+This is the interval computation for part (3). With Proposition~\ref{prop:uniform}
 and the inequality $\log48+11/2<\pi^2$ in Proposition~\ref{prop:late},
 it gives part (3) of Theorem~\ref{thm:main}. The proof encloses a
 polynomial on each of several intervals and bounds the difference
@@ -1587,8 +1655,11 @@ are diagnostics and play no role in the sign proof.
 An earlier exploratory search suggested a transition near $t=0.736$
 on $\SU(4)$. It perturbed repeated angles and maximized over a finite
 sample. The edge identity and Appendix~\ref{app:four} rule out that
-transition. Only part (3) of Theorem~\ref{thm:main} uses
-computer-assisted inequalities. The
+transition. The analytic parts (1) and (2) of Theorem~\ref{thm:main}
+require no computation. For part (3) the required tests are
+\eqref{eq:smallrank} and Appendix~\ref{app:high}. For part (4)
+the only computer-assisted step is the finite comparison in
+Section~\ref{sec:table}. The
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
 gave a separate proof for degrees five through ten by exact
 rational inequalities. The present method replaces that calculation.
@@ -1602,16 +1673,21 @@ are not formalized.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
-Sections~\ref{sec:edet} and~\ref{sec:late}, the extended
-computation and Appendix~\ref{app:high} were generated
+Sections~\ref{sec:edet}--\ref{sec:orbits}, the extended
+computations and Appendix~\ref{app:high} were generated
 by AI. This research draft has not undergone independent peer review.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AOCMM}
 D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and A.~Mas,
 \emph{Pointwise monotonicity of heat kernels},
 Rev. Mat. Complut. \textbf{36} (2023), 207--220.
 \href{https://doi.org/10.1007/s13163-021-00417-8}{doi:10.1007/s13163-021-00417-8}.
+
+\bibitem{AF}
+Y.~Arjevani and M.~Field,
+\emph{Equivariant bifurcation, quadratic equivariants, and symmetry
+breaking for the standard representation of $S_n$}, \arxiv{2107.02422}.
 
 \bibitem{BM}
 A.~Burchard and \'A.~D.~Mart\'inez,
@@ -1652,5 +1728,10 @@ $\SU_n$ endowed with a bi-invariant metric}, \arxiv{2402.12209} (2024).
 C.~S.~Rajan and S.~Shrivastava,
 \emph{Relative Weyl character formula, relative Pieri formulas and
 branching rules for classical groups}, \arxiv{2310.00323} (2023).
+
+\bibitem{LW}
+K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian motions on
+the unit circle}, \arxiv{1312.7390}. Equation numbers refer to
+the arXiv version.
 \end{thebibliography}
 \end{document}

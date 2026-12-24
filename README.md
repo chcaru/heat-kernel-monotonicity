@@ -2,6 +2,15 @@
 
 [Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
+**The special unitary group draft now covers every positive time.** On SU(2) and SU(3) the heat kernel
+decreases strictly along every nonconstant shortest path from the
+pole. On each SU(n) for n ≥ 4, at each positive time some shortest
+path has an interval of strict increase. For n ≥ 49 we also locate
+a change from a local minimum through a saddle to a local maximum
+at a fixed central point.
+
+[Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
 ## Classification on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [LaTeX](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Independent calculation](verify/audit_classification.py)
@@ -151,7 +160,7 @@ of the rank-one spaces considered here.
 
 ## Geodesic monotonicity on compact classical groups
 
-[Revised paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Interval proof](verify/check_su_edge.py) · [Character comparison](verify/audit_su_edge.py)
+[Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
@@ -164,10 +173,23 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
 | SU(5) through SU(48) | A rise at **every** positive time by a computer-assisted proof |
-| Each fixed SU(n), n ≥ 49 | A rise outside a finite set of possible exceptions contained in π²/(6(n−1)) < t < (log n + 11/2)/n |
+| SU(n), every n ≥ 49 | A rise at **every** positive time, with one finite table valid in every such degree |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
-positive time. No exceptional time is known for n ≥ 49.
+positive time. Theorems 1.3 and 1.4 describe what happens at the
+single point z₁ = exp(2πi/n) I in every degree n ≥ 49. As a function
+of time the heat density there has a unique peak at
+
+$$
+\tau_n=\frac{2\pi^2}{n^2}\left(1+\frac{\pi^2/3-3}{n}+O(n^{-2})\right).
+$$
+
+In space this point is a strict local minimum earlier and a strict
+local maximum later. At the peak the Hessian is zero and the cubic
+term gives a saddle. Nearby noncentral critical orbits are complex
+Grassmannians. In even degree the family of half-dimensional planes
+occurs only before the peak, locally. Section 15 gives the rates at which the orbits approach z₁ and
+their exact normal indices.
 
 ### How the group proofs work
 
@@ -185,26 +207,30 @@ positive time. No exceptional time is known for n ≥ 49.
 - **Individual times.** On an edge of the minimizing region, symmetry gives
   `R_t(x(u)) = (u − 1/(n−1)) F_t′(u)`. A nonzero edge derivative at
   `u = 1/(n−1)` forces a rise on one side. Section 5 proves its sign for
-  small times. Real analyticity and the large-time sign leave finitely many
-  possible exceptions. Appendix A eliminates all of them for SU(4)
-  by bounding the Gaussian sum for t ≤ 1 and the character sum for t ≥ 1.
+  small times. Appendix A settles SU(4). Sections 6–7 and Appendix B
+  settle SU(5) through SU(48) using the same edge.
+- **A fixed central point.** For n ≥ 49 the edge argument covers
+  t ≤ 3π²/n². At every t > τₙ the Hessian at z₁ is negative definite.
+  Every minimizing geodesic to this point then has a rise just before
+  the endpoint. The two ranges overlap. Whether that original edge
+  derivative is always nonzero in these degrees is a stronger question.
+- **Winding numbers.** Theorem 11.1 locates all zeros of a shifted
+  discrete Gaussian determinant. Corollary 11.2 factors the circular
+  Brownian bridge winding distribution into differences of independent
+  Bernoulli variables. Sections 12–14 turn the zero theorem and two
+  neighboring determinant identities into bounds on a variance.
 
-**As the degree grows**, any fixed value of nt strictly between zero
-and π²/2 gives a rise in all sufficiently large degrees. Theorem 6.2
-gives the logarithmic profile with three spatial derivatives near a
-central element. Corollary 6.3 identifies its next term and Corollary 6.4 locates the largest
-endpoint derivative among rays ending on a specified part of the edge. The value
-π²/2 here is a limit of the proved range. Whether a rise persists
-at every time in every higher degree remains open.
+Theorem 6.2 gives the large-degree logarithmic profile with three
+spatial derivatives near a central element. Corollary 6.3 gives its
+next term and Corollary 6.4 locates the largest endpoint derivative on
+a specified part of the edge. The scale nt = π²/2 limits the range
+of this profile. The all-time exclusion holds on both sides of it.
 
-**Proof methods.** Parts (1), (2) and (4) of Theorem 1.1 are analytic.
-Section 6 expresses the edge kernel by one Laurent coefficient of a
-determinant and uses a Laguerre polynomial to control short times.
-Section 7 groups characters by tensor degree to handle long times.
-For part (3), a scalar inequality in Section 7 and the middle
-intervals in Appendix B require computation. The latter encloses the
-error of polynomial interpolation throughout each closed interval.
-The [previous Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+**Computation.** Parts (1) and (2) of Theorem 1.1 are analytic.
+Part (3) uses inequality (25) and the [interval proof](results/su-edge.md)
+in Appendix B. Part (4) uses the [rational comparisons](results/su-uniform.md)
+in Section 14. The same 230 closed intervals in nt cover the finite
+calculation for **all** n ≥ 49. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 uses exact rational inequalities in degrees five through ten.
 
 ## Heat profiles and angular order
@@ -478,6 +504,24 @@ python verify/check_reversal.py
 python verify/audit_reversal.py
 ```
 
+For Section 14 of the classical groups paper the required command is
+the first one below. It uses only the Python standard library and exact
+rational arithmetic. The remaining commands use python-flint 0.9.0.
+The [proof map](results/su-uniform.md) gives the precise ranges and
+explains why the first 230 rows suffice. The checker also verifies the
+40 additional rows of the [initial uniform proof](https://github.com/chcaru/heat-kernel-monotonicity/blob/e5f427b8327c2a4a3f4e77a5dbe500a4257e00bd/paper/su-uniform.pdf).
+
+```
+python verify/check_su_uniform.py
+python verify/audit_su_uniform.py
+python verify/audit_su_uniform.py --turns
+python verify/audit_su_uniform.py --moments
+```
+
+The second calculation uses different series bounds. The third encloses
+five transition times with the analytic tail estimate. The last tests
+truncated moment determinants with no guarantee on the omitted tails.
+
 For Section 7 and Appendix B of the classical groups paper, use Python
 3.12 with python-flint 0.9.0. The first command covers the finite
 proof. It accepts individual degrees, for example
@@ -571,9 +615,11 @@ The full theorems are not formalized.
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation
 that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
+The two SU(n) manuscripts both load `su-center-sections.tex`.
 
 ```
 pdflatex -halt-on-error su-n-heat-kernel.tex
+pdflatex -halt-on-error su-uniform.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
 pdflatex -halt-on-error rank-one.tex

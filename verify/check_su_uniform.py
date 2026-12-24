@@ -100,7 +100,18 @@ def verify(i, row):
 
     E = max(49 * exp_minus_lower(hi), exp_minus_lower(Q(11, 2)))
     require(0 < R < Q(1, 2) and (1 - R) * E > Q(3, 10) * R, i, "center", R, E)
-    return (1 - R) * E / (Q(3, 10) * R)
+    # The first 230 rows also force the sign at the specified element z_1.
+    gap = None
+    if i < 340:
+        lo = Q(i, 20)
+        energy = Q(9, 10) * E - R / (2 * lo * 49)
+        require(energy > 0, i, "energy")
+        lower = 1 - R * (1 + (Q(266, 1000) - Q(499, 1000) / hi) / energy)
+        u = q[0]
+        tail = (4 * u**4 + 10 * u**9) / (1 + 2 * u**4)
+        gap = lower - 4 * (PI2_HIGH / lo) * tail
+        require(0 < 2 * tail < 1 and gap > Q(54, 1000), i, "first central element")
+    return (1 - R) * E / (Q(3, 10) * R), gap
 
 
 def check_pi():
@@ -127,7 +138,11 @@ if __name__ == "__main__":
             for r in TABLE.read_text(encoding="ascii").splitlines()
         ]
         require(len(rows) == len(indices), "row count")
-        margin, i = min((verify(i, r), i) for i, r in zip(indices, rows))
+        results = [verify(i, r) for i, r in zip(indices, rows)]
+        margin, i = min((v, j) for j, (v, _) in zip(indices, results))
+        gaps = [(g, j) for j, (_, g) in zip(indices, results) if g is not None]
+        require(len(gaps) == 230, "first center intervals")
+        gap, j = min(gaps)
         print(
             len(rows),
             "closed intervals,",
@@ -135,3 +150,5 @@ if __name__ == "__main__":
             "strict comparisons.",
         )
         print("Smallest final ratio exceeds", margin * 1000 // 1, "/1000. Interval", i)
+        print("First center:", len(gaps), "intervals,", len(gaps) * len(SITES), "comparisons.")
+        print("Smallest gap exceeds", gap * 1000 // 1, "/1000. Interval", j)

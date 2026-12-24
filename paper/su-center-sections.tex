@@ -1,0 +1,913 @@
+\section{The transition at the first central element}\label{sec:turn}
+
+Throughout the proof of Theorem~\ref{thm:center} let
+$n\ge49$, $m=n-1$, $N=n^2-1$, $c=nN/12$, $b=nt$,
+$T=\pi^2/t$ and $X=2T$. We first treat $T\ge n^2/3$.
+\ifdefined\shortnote
+In this section the edge formulas (15)--(18) and the character
+bounds (23)--(24) refer to Sections~6 and~7 of \cite{CG}.
+\fi
+On the edge with eigenangles $2\pi(u,\ldots,u,1-mu)$ let
+$D=nu-1$. At $D=0$ the point is $z_1$. Equations (17)--(18)
+give, with a positive constant independent of $T$,
+\begin{equation}\label{eq:temporal}
+ K_t(z_1)=\mathrm{const}\cdot T^{N/2}
+    e^{c\pi^2/T-mT/n}\,[P(2T)+W(T,0)],\qquad
+ P(X)=(-1)^m L_m^{(1)}(X).
+\end{equation}
+Here $W(T,D)$ is the part of $e^T J(D)$ from indices of squared
+length $s_0\ge3$. The remaining part is $J_1(D)$ in (18), with
+$J_1(0)=P(X)$. The $T$-power in \eqref{eq:temporal} includes
+the factor from the wrapped Gaussian.
+
+\subsection{Control of the remainder}
+For real $T\ge n^2/3$ we claim
+\begin{equation}\label{eq:remsmall}
+ \sup_{|T'-T|\le1,\ |D|\le1/(2T)}
+ |W(T',D)|\le 2e^{-0.15T}.
+\end{equation}
+Use (15)--(16) after the order-$m$ zero is removed by the
+integral Taylor formula. With the Gaussian weights suppressed,
+a zero-index row has norm one. For any other row with index $k$
+use the Cauchy circle of radius $1/(2(T+1)|k|)$ in its coefficient
+variable. The row norm is at most
+\[
+ \sqrt n\,e^{1+2|k|}(6(T+1))^m |k|^{2m}
+ \le (\sqrt n\,e^3(6(T+1))^m)^{k^2}\le e^{0.56Tk^2}.
+\]
+Indeed the shifted power has base of modulus at most $3|k|$,
+and the bottom row costs an extra $e^{2|k|}$ for the displacement.
+Use $2\log|k|\le k^2-1$. For the last inequality divide the
+logarithm by $T$ and take $T=n^2/3$, where it is at most
+$3(\tfrac12\log n+3+n\log(3n^2))/n^2<0.56$.
+
+By Hadamard's inequality each term including $e^{T'}$ is at most
+$\exp(0.56Ts_0-(T-1)(s_0-1))\le e^{-0.10Ts_0}$. Extract
+$e^{-0.15T}$ and sum without the constraint. The remaining factor
+is bounded by $(1+3e^{-0.05T})^n<2$, proving \eqref{eq:remsmall}.
+
+\subsection{Time and space derivatives}
+All roots $\xi_i$ of $P$ lie in $(0,4n)$, by differentiation
+of $L_n$ and the tridiagonal bound in the proof of Proposition~6.1%
+\ifdefined\shortnote\ of \cite{CG}\fi.
+In particular $|P(2T')|\ge(2T-2-4n)^m/m!>1$ on the same disk.
+The logarithm of $1+W(T',0)/P(2T')$ there has modulus below
+$4e^{-0.15T}$. By Cauchy's estimate its first two derivatives
+at $T$ have modulus below $T^{-4}$. Hence
+\[
+ \frac{d^2}{dT^2}\log K_{\pi^2/T}(z_1)
+ \le -\frac{N}{2T^2}+\frac{2c\pi^2}{T^3}
+       -\sum_{i=1}^m\frac{1}{(T-\xi_i/2)^2}+T^{-4}<0 .
+\]
+The first derivative tends to $-m/n$ at infinity. At $T=n^2/3$
+it is positive, since already $N/(2T)-c\pi^2/T^2-m/n>T^{-4}$.
+Thus there is exactly one critical time in this range, a
+nondegenerate maximum in time. Write $T_n=\pi^2/\tau_n$.
+The equation for it gives
+\[
+ \frac mn T_n=\frac N2-\frac{c\pi^2}{T_n}
+           +\sum_{i=1}^m\frac{T_n}{T_n-\xi_i/2}+O(T_n^{-3}).
+\]
+The sum is $m+O(1)$ by the root bound. First $T_n=n^2/2+O(n)$,
+then $T_n=n^2/2+(3/2-\pi^2/6)n+O(1)$. Inversion yields the
+stated expansion.
+
+The differential vanishes at $z_1$ and the Hessian is scalar
+by conjugation invariance and simplicity. Its trace equals
+$\partial_t K_t(z_1)$, so the Hessian vanishes at the critical time. We check that
+the cubic term is nonzero. In the logarithm of the edge kernel
+the only contribution to the third derivative at $D=0$ comes
+from $\log(J_1(D)+W(T,D))$, by (17). Put $v=X/n$. By the
+binomial formula in (18), for $r=1,2,3$,
+\[
+ J_1^{(r)}(0)=
+ \frac{(-X)^r r!}{n(n+1)\cdots(n+r-1)}(-1)^m L_m^{(r)}(X).
+\]
+Indeed the beta integral gives the factorial ratio, and
+$(1-\partial_X)^r L_m=L_m^{(r)}$ in associated Laguerre notation.
+Writing $a=P'/P$ and $d=P''/P$ with derivatives in $X$ gives
+\[
+ \frac{(\log J_1)'''(0)}{v^3}
+ =-\frac{6n^2(1-2a+d)}{(n+1)(n+2)}
+      +\frac{6n(1-a)}{n+1}-2<-1 .
+\]
+Use $0<a\le m/(X-4n)<0.035$ and $0\le d\le a^2$.
+For $0\le r\le3$ the error in each $J_1^{(r)}(0)/(Pv^r)$ from
+adding $W$ is at most $2r! n^r e^{-0.15T}<10^{-6}$ by
+\eqref{eq:remsmall}. The four unperturbed values have moduli at
+most $1,1,2,6$ and the first is one. Substitution in the logarithmic
+derivative changes the displayed expression by less than $10^{-3}$.
+The curve extends to both sides of $D=0$ in the group, so the
+nonzero cubic gives a saddle.
+
+\subsection{The other end of the time axis}
+For $b\ge\log n+11/2$ we show $\partial_t K_t(z_1)<0$.
+Use the tensor degrees $d=d_++d_-$ of Section~7%
+\ifdefined\shortnote\ of \cite{CG}\fi.
+In $-\partial_t K_t(z_1)$ the summands after taking real parts are
+\[
+ D_\lambda^2 C_\lambda e^{-tC_\lambda}
+                    \cos(2\pi(d_+-d_-)/n).
+\]
+Those with $d\le n/4$ are nonnegative. The two with $d=1$ give
+$2n^2 C_* e^{-t C_*}\cos(2\pi/n)$, $C_*=(n^2-1)/n$.
+At $b=\log n+11/2$ the total absolute contribution for $d>n/4$
+is bounded, by $C_\lambda\le n(d+d^2/n)$ and (24), by
+\[
+ \frac{5n^2}{16}\,e^{-3n/16+2}
+ < n^2 C_* e^{-b}.
+\]
+Here $(d+d^2/n)e^{-d}$ decreases on this range. The inequality
+holds at 49 and improves thereafter since $C_*e^{-b}$ increases.
+The leading pair dominates, and the tail relative to this pair
+can only decrease as time increases.
+
+\section{A bridge in a convex matrix domain}\label{sec:bridge}
+
+Identify the Lie algebra
+with traceless Hermitian matrices by multiplication by $i$.
+In this real Euclidean space let
+\[
+ \Omega=\{X:\lambda_{\max}(X)-\lambda_{\min}(X)<2\pi\}.
+\]
+This is a bounded convex domain containing zero, by the variational
+characterizations of the extreme eigenvalues. Write $x_i$ for
+the eigenvalues of $X$, and put
+\[
+ j(X)=\prod_{i<l}\frac{2\sin((x_i-x_l)/2)}{x_i-x_l}
+\]
+with the continuous convention. It is positive in $\Omega$ and
+vanishes on the boundary.
+
+\begin{lemma}\label{lem:bridge}
+For $X\in\overline{\Omega}$,
+\[
+ \partial_t\log K_t(e^{iX})\le c-\frac{N}{2t}
+                                  +\frac{|X|^2}{4t^2}.
+\]
+\end{lemma}
+\begin{proof}
+The Dirichlet kernel from zero in $\Omega$ is proportional to $e^{-ct} j(X)K_t(e^{iX})$. Here is a verification.
+With $\Vd(x)=\prod_{i<l}(x_i-x_l)$ and
+$\delta(x)=\prod_{i<l}2\sin((x_i-x_l)/2)$, the two radial
+Laplacians have densities $\Vd^2$ and $\delta^2$, by the
+Jacobian of diagonalization and Weyl integration. Multiplication
+by $\Vd$ or $\delta$ conjugates them to the flat trace-zero
+Laplacian or that Laplacian plus $c$, respectively. Indeed
+$\Vd$ is harmonic by alternation and $\delta$ is an alternant
+of frequencies of squared length $c$. This proves the heat
+equation at distinct eigenvalues. The identity extends smoothly,
+since $j$ is the positive square root of the exponential Jacobian
+in the interior. The boundary data are zero. The initial measure
+is a positive multiple of the point mass at zero, by normal
+coordinates there and uniform off-pole decay elsewhere. In the
+closure only zero exponentiates to $e$, since integer multiples
+of $2\pi$ of zero mean and spread at most $2\pi$ must all vanish.
+Dirichlet uniqueness gives the claim.
+
+For $X$ interior, divide this Dirichlet kernel by the free Gaussian.
+The ratio is the probability that the bridge
+$sX+\sqrt{2t}\,B_s$, $0\le s\le1$, stays in $\Omega$, where $B$
+is a standard Euclidean Brownian bridge from zero to zero.
+This follows by conditioning Brownian motion on the endpoint.
+Convexity makes the survival event decreasing in $t$ for each
+sample path, by contraction towards $sX$. Logarithmic differentiation
+gives the inequality. Take the limit from inside to include the boundary.
+\end{proof}
+
+Take $X=2\pi\operatorname{diag}(1/n,\ldots,1/n,1/n-1)$.
+Then $e^{iX}=z_1$ and $|X|^2=4\pi^2(n-1)/n$. The upper bound is
+negative if $b(6-b)>12\pi^2/(n+1)$, which holds on $[3\pi^2/n,11/2]$
+for $n\ge49$. It suffices hereafter to consider $11/2\le b\le\log n+11/2$.
+
+\section{Discrete Gaussians and central elements}\label{sec:hankel}
+
+We vary the size $j$ while keeping $t$ fixed. Let
+$\epsilon_j=(j-1)/2\bmod 1$ and put $H_0=1$. For $j\ge1$ define
+\begin{equation}\label{eq:ensH}
+ H_j(s)=\sum_{\substack{x_1>\cdots>x_j\\x_i\in\Z+\epsilon_j+s}}
+          \Vd(x)^2 e^{-t\sum_i x_i^2}.
+\end{equation}
+For nonreal $s$ continue by translating the real lattice in the
+sum. The result is even, entire and periodic with period one.
+For real $s$ normalize these weights to probabilities and put
+\[
+ S=\sum_i x_i,\qquad Q=\sum_i x_i^2,\qquad
+ C=Q-S^2/j-c_j,\qquad c_j=j(j^2-1)/12 .
+\]
+Dependence on size and shift is implicit in these random variables.
+Let $H_j^C(s)$ be the sum with one extra factor $C$.
+
+\begin{lemma}\label{lem:fourier}
+With $a_j=\pi^2/(jt)$,
+\begin{equation}\label{eq:ensseries}
+ h_j(s)=\frac{H_j(s)}{\int_0^1 H_j(v)\,dv}
+   =\sum_{k\in\Z} c_{j,k} e^{2\pi i k s},\qquad
+ c_{j,k}=e^{-a_j k^2}\frac{K^{(j)}_t(e^{2\pi i k/j}I)}
+                                {K^{(j)}_t(e)} .
+\end{equation}
+Here $K^{(j)}$ denotes the kernel on $\SU(j)$, taken to be one
+for $j=1$. In particular $0<c_{j,k}\le e^{-a_j k^2}$.
+In the same expansion for $H_j^C/\int_0^1 H_j$, replace the
+numerator kernel by its negative time derivative.
+\end{lemma}
+
+\begin{proof}
+Write $\rho_i=(j+1-2i)/2$. Modulo common integer translation the
+vectors at $s=0$ are precisely $\rho+\lambda$ for integer partitions
+$\lambda_1\ge\cdots\ge\lambda_j=0$. Centering removes the common
+translation. Thus $C$ is the Casimir in the metric of Section~1
+and $\Vd(x)/\Vd(\rho)$ is the dimension $D_\lambda$ by the Weyl
+formula. If $|\lambda|=\sum_i\lambda_i$, the remaining sum over
+translations is
+\[
+ \sum_{\ell\in\Z}e^{-jt(\ell+s+|\lambda|/j)^2}.
+\]
+Its $k$th coefficient is
+$\sqrt{\pi/(jt)}e^{-a_j k^2} e^{2\pi i k|\lambda|/j}$.
+The last phase is the central character. Summing
+$D_\lambda^2 e^{-tC}$ times this phase gives the stated kernel by
+Peter--Weyl. The extra factor $C$ differentiates this kernel alone.
+Positivity of the heat kernel and the triangle inequality give the bounds.
+\end{proof}
+
+\subsection{The shift identity}
+Write $R_j(s)=\Var_{j,s}(S)$ at real $s$.
+The following formulas will be used at both $s=0$ and $s=1/2$:
+\begin{align}
+ (\log H_j)''(s)&=4t^2 R_j(s)-2jt,\label{eq:log}\\
+ R_j(s)&=\frac{H_{j-1}(s+1/2)H_{j+1}(s+1/2)}{H_j(s)^2}.
+ \label{eq:toda}
+\end{align}
+The first follows by differentiation. For the second, take the
+monic orthogonal polynomials $p_l$ on the fixed shifted lattice
+with Gaussian weights, and write $h_l^*$ for their squared norms.
+Cauchy--Binet expresses $H_j$ as a moment determinant, hence as
+$\prod_{l<j}h_l^*$. Inserting $S$ into the alternant
+$\det[p_l(x_i)]_{l=0}^{j-1}$ multiplies one column at a time by
+the variable and sums. By the three-term recurrence only the
+diagonal part and the replacement of $p_{j-1}$ by $p_j$ remain.
+The latter determinant is orthogonal to the original and the
+squared norm ratio is $h_j^*/h_{j-1}^*$. This gives \eqref{eq:toda}
+since adding $1/2$ to the neighboring shifts preserves the lattice.
+This is the Toda identity in the form of \cite[Proposition~4.1]{LW}.
+
+\section{Zeros and winding numbers}\label{sec:zeros}
+
+Use $w=e^{2\pi i s}$ and regard $H_j$ as a holomorphic function of
+$w\in\C^\times$. We distinguish the variable $w$ from the shift
+$s$ in all derivatives.
+
+\begin{theorem}\label{thm:zeros}
+Every zero of $H_j$ in $\C^\times$ is simple and negative real.
+There are $j$ zeros modulo multiplication by $e^{-2\pi^2/t}$.
+There exist $0<\alpha_l<1$, $\sum_l\alpha_l<\infty$, such that
+\begin{equation}\label{eq:prod}
+ \frac{H_j(s)}{H_j(0)}
+ =\prod_l\frac{(1+\alpha_l w)(1+\alpha_l w^{-1})}{(1+\alpha_l)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the heat solution on the line with multiplier
+$\omega\in\C^\times$,
+\[
+ P(x,u)=\sum_{k\in\Z}\omega^k(4\pi u)^{-1/2}e^{-(x-k)^2/(4u)},
+ \qquad P(x+1,u)=\omega P(x,u).
+\]
+For $\omega=e^{2\pi i(s+\epsilon_j)}$, Poisson summation gives
+frequencies $l+s+\epsilon_j$, $l\in\Z$, with coefficients
+$e^{-4\pi^2u(l+s+\epsilon_j)^2}$. The formula extends to complex
+$s$ by normal convergence. At $u_0=t/(4\pi^2)$ the determinant
+of $[\partial_x^{a+b}P(0,u_0)]_{0\le a,b<j}$ is a nonzero
+constant times $H_j(s)$ by Cauchy--Binet.
+
+Suppose the determinant vanishes. There is a combination
+$U=\sum_{a=0}^d A_a\partial_x^a P$, $A_d\ne0$, $d<j$, vanishing
+at zero to order $r\ge j$ in space at time $u_0$. This order is
+finite by the Fourier expansion, since a nonzero polynomial cannot
+vanish at every frequency. At every integer $k$ the leading Taylor
+coefficient is $\omega^k B$ for a fixed $B\ne0$.
+
+We count sign changes of the real projection $\Re(e^{i\phi}U)$,
+averaging over uniform $\phi\in[0,2\pi)$. At time $u_0-h$,
+\[
+ \omega^{-k}h^{-r/2}U(k+\sqrt h\,y,u_0-h)
+ \longrightarrow B\sum_{l=0}^{\lfloor r/2\rfloor}
+        \frac{(-1)^l r!}{l!(r-2l)!}y^{r-2l}.
+\]
+This follows by Taylor expansion and the heat equation, uniformly
+for bounded $y$ and independently of $k$. The polynomial is a
+rescaled Hermite polynomial with $r$ distinct real zeros, by
+orthogonality for the Gaussian weight $e^{-y^2/4}$.
+Fix $r+1$ test points with alternating signs. For any $\eta>0$
+take $h>0$ small enough that these points in rescaled coordinates
+give $r$ sign changes near each $k$ whenever
+$|\Re(e^{i\phi}\omega^k B)|\ge\eta|\omega^k B|$. Use disjoint
+neighborhoods. The conclusion persists if the original series
+is truncated to $-M\le k\le M$, at sites $|k|\le M-L$.
+Indeed after division by $\omega^k$ the omitted tails there are
+bounded by the tails at distances at least $L$ of a differentiated
+Gaussian times a fixed exponential. Choose $L$ after $h,\eta$,
+independently of $M$ and the projection.
+
+For an upper bound, approximate each differentiated source by
+forward differences of point sources with a common mesh tending
+to zero. For almost every projection, at each of the finitely many
+sites the $d+1$ weights alternate in sign for small enough mesh,
+since the highest difference dominates. The first signs are
+$\operatorname{sgn}\Re(e^{i\phi}\omega^k A_d)$ up to a common
+sign. Thus there are $(2M+1)d$ internal changes. The expected
+number between successive sites is $2M p$, where
+\[
+ p=\mathbb P\{\operatorname{sgn}\Re(e^{i\phi}\omega)
+                 \ne(-1)^d\operatorname{sgn}\Re(e^{i\phi})\}.
+\]
+Gaussian evolution cannot increase this count. Indeed after a
+positive factor is removed, the solution for finitely many point
+sources is a sum of real exponentials in spatial order, with
+unchanged coefficient signs. The sign rule follows by dividing
+out the first exponential and differentiating. Rolle's theorem
+loses at most one zero, and if the first two coefficients have
+the same sign there is an additional derivative zero before the
+first zero, by the behavior at $-\infty$. This proves the rule
+by induction. Strict signs at the test points persist in the
+finite difference approximation, so the upper bound applies
+before approximation as well.
+
+Consequently
+\[
+ (2M-2L+1)r\,\mathbb P\{|\cos\phi|\ge\eta\}
+       \le(2M+1)d+2Mp.
+\]
+Let $M\to\infty$ and then $\eta\downarrow0$. Since
+$j\le r\le d+p\le j$, we must have $d=j-1$ and $p=1$.
+This forces $\omega/|\omega|=(-1)^j$, hence $w<0$.
+
+To prove simplicity, clear denominators in \eqref{eq:log}--\eqref{eq:toda}
+and continue in $s$. At a zero we obtain
+\[
+ -H_j'(s)^2=4t^2 H_{j-1}(s+1/2)H_{j+1}(s+1/2)\ne0.
+\]
+Both neighbors are positive by \eqref{eq:ensseries}, as their
+multiplicative argument is positive real.
+
+Finally let $\gamma=e^{-2\pi^2/t}$. Translating $s$ by $i\pi/t$
+in \eqref{eq:ensH} gives $H_j(\gamma w)=e^{j\pi^2/t}w^{-j}H_j(w)$
+in multiplicative notation, since $j\epsilon_j$ is integral.
+The argument principle on $\gamma<|w|<1$ counts $j$ zeros.
+There are none on the boundary by positivity on the unit circle
+and the dilation identity. Let $-\alpha_l$ be all zeros inside
+the unit circle. They lie in $j$ geometric sequences, and the
+exterior zeros are the reciprocals. The product on the right of
+\eqref{eq:prod} has exactly these zeros. Its ratio under dilation
+is a constant times $w^{-j}$ by cancellation of successive
+factors, since the inner zeros in the first annulus are paired
+by $w\mapsto\gamma/w$. The quotient of $H_j$ by the product
+therefore transforms by a constant. Its Laurent expansion has
+only one power, which must be zero by inversion symmetry.
+Normalization at one proves the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:wind}
+One has $c_{j,k}\le c_{j,1}^k$ for $k\ge1$. The total winding
+number of $j$ nonintersecting Brownian bridges on the unit
+circle from a common point back to that point, in the convention
+of \cite{LW} with lifetime $2jt$, has the law of
+$\sum_l(B_l-B'_l)$ for independent Bernoulli variables with
+$\mathbb P(B_l=1)=\mathbb P(B_l'=1)=\alpha_l/(1+\alpha_l)$.
+\end{corollary}
+\begin{proof}
+The product gives this probability generating function directly,
+using \cite[(185)]{LW} with lattice spacing $1/j$ before rescaling.
+The sum is almost surely finite since $\sum\alpha_l<\infty$.
+The coefficients are log concave. Indeed convolution with a
+two-point sequence preserves log concavity without internal zeros
+by direct expansion, and the inequalities survive the limit.
+Now use $c_{j,0}=1$.
+\end{proof}
+
+\section{A variance test for the time derivative}\label{sec:test}
+
+Use the notation
+\[
+ b_j=jt,\qquad r_j=\frac{2t R_j(0)}j,\qquad
+ L_j=\frac{H_j(1/2)}{H_j(0)} .
+\]
+We have $0<r_j<1$ by \eqref{eq:log} and the strictly positive
+first Fourier mode. The next bounds use two different kinds of
+lattice moves.
+
+\begin{lemma}\label{lem:translate}
+If $b_j\ge11/2$ then $R_j(1/2)\le0.26j^2$.
+\end{lemma}
+\begin{proof}
+The lattice is symmetric at the half shift, so $\E S=0$.
+Conditional on a common translation class, $S/j$ has weights
+proportional to $e^{-b_j y^2}$ on $\Z+u$. By inversion take
+$0\le u\le1/2$. On the nearest pair $u,u-1$ the conditional
+second moment is $1/4+d^2-d\tanh(b_j d)\le1/4$, where
+$d=1/2-u$. Use concavity of $\tanh$ on the positive half-line.
+For the remaining points divide by the weight at $u$.
+The contribution from $1+u$ is at most $e^{-b_j}$, by
+$(1+u)^2\le e^{2u}$. That from $u-2$ is at most $4e^{-2b_j}$.
+On each side the ratios of further terms are below $1/2$.
+Thus the excess is at most $2(e^{-b_j}+4e^{-2b_j})<0.01$.
+\end{proof}
+
+\begin{lemma}\label{lem:move}
+For the size $n$ ensemble at $s=0$ and $b=nt\ge11/2$,
+\begin{equation}\label{eq:energy}
+ \frac{\E C}{n^2}>\frac9{10}n e^{-b}-\frac{r_n}{2bn}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $x$, select one coordinate $i$ with probability $A_i(x)/n$,
+where
+\[
+ A_i(x)=\prod_{l\ne i}\left(1+\frac1{x_i-x_l}\right).
+\]
+These numbers are nonnegative, and a collision upon increasing
+$x_i$ by one gives zero. The partial fractions
+\[
+ \prod_l\left(1+\frac1{u-x_l}\right)
+          =1+\sum_i\frac{A_i}{u-x_i}
+\]
+give $\sum A_i=n$, $\sum x_i A_i=S+\binom n2$ and
+$\sum x_i^2 A_i=Q+(n-1)S+\binom n3$. Thus $Y=x_i+1/2$ has
+\begin{equation}\label{eq:Y}
+ \E Y=n/2,\qquad \E Y^2=n^2/4+\E C/n+R_n(0)/n^2.
+\end{equation}
+Here we used $\E S=0$. Increase the selected coordinate by one,
+negate all coordinates and reverse their order, carrying the
+selected index with them. This involution sends $Y$ to $-Y$.
+The Vandermonde squared gains $A_i^2$ and the new selection
+factor is $1/A_i$. Hence the ratio of new to old joint weight
+is $e^{-2tY}$.
+
+In particular $\E Y=\E[|Y|\tanh(t|Y|)]$. The function
+$v\mapsto\sqrt v\tanh(t\sqrt v)$ is concave on $[0,\infty)$,
+as its derivative is the sum of two decreasing terms, proportional
+to $\tanh u/u$ and $\operatorname{sech}^2 u$ with $u=t\sqrt v$.
+For $M=2\sqrt{\E Y^2}/n$ Jensen's inequality gives
+$1\le M\tanh(bM/2)$, whence $M-1\ge 2/(e^{bM}-1)$.
+If $(M^2-1)/4\le0.9e^{-b}$, then $M-1\le1.8e^{-b}$, whereas
+$2e^{-bM}\ge 2e^{-b}(1-1.8b e^{-b})>1.8e^{-b}$.
+This contradiction and \eqref{eq:Y} imply \eqref{eq:energy}.
+\end{proof}
+
+\subsection{The first Fourier coefficient}
+At size $n$ write $R=R_n(0)$, $R_\pm=R_{n\pm1}(1/2)$ and
+$r=r_n$. Throughout $11/2\le b\le\log n+11/2$ we want the
+first Fourier coefficient of $H_n^C$ to be positive, by
+Lemma~\ref{lem:fourier}. Define
+\[
+ D(b)=0.266-0.499/b,\qquad M=\frac{\E[C S^2]}{n^2\E C}.
+\]
+\begin{lemma}\label{lem:criterion}
+For any $W_0>0$ such that $\E C/n^2\ge W_0$ one has
+\begin{equation}\label{eq:goal}
+  -\frac{(H_n^C)''(0)}{2b H_n^C(0)}=1-2b M,\qquad
+ 2bM\le r\left(1+\frac{D(b)}{W_0}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first identity follows by differentiation, since $C$ is
+unchanged by common shifts. At size $n$ and shift zero,
+\begin{equation}\label{eq:enscov}
+ \Cov(C,S^2)=R\big((1-1/n)R_+-(1+1/n)R_-\big).
+\end{equation}
+Indeed $\Cov(Q,S^2)=-\partial_t R=R(R_+-R_-)$.
+To see the last equality, differentiate $R=h_n^*/h_{n-1}^*$
+on this fixed symmetric lattice. Monicity and orthogonality
+eliminate derivatives of the polynomials, and
+$\partial_t\log h_l^*=-(h_{l+1}^*/h_l^*+h_l^*/h_{l-1}^*)$
+by the symmetric three-term recurrence. Also
+$\Var(S^2)=R(R_++R_-)$.
+For this identity, the fourth cumulant of $S$ equals
+$R_n''(0)/(4t^2)$ by differentiating the exponential tilt in
+$s$. By \eqref{eq:log}--\eqref{eq:toda} it is
+$R(R_++R_--2R)$, and adding $2R^2$ gives the variance.
+Subtract $\Var(S^2)/n$ to prove \eqref{eq:enscov}.
+By the product \eqref{eq:prod}, $H_{n-1}$ has a minimum on the
+real line at $s=1/2$. Thus $R_-\ge(n-1)/(2t)$ by \eqref{eq:log}.
+By Lemma~\ref{lem:translate}, $R_+\le0.26(n+1)^2$. Consequently
+\[
+ \frac{\Cov(C,S^2)}{n^2R}
+ \le0.26(1-1/n)(1+1/n)^2-\frac{1-1/n^2}{2b}\le D(b).
+\]
+Now $2b R/n^2=r$. This proves the estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+Suppose $11/2\le b\le17$. For $e^{-\pi^2/b}\le Q<0.63$, put
+\[
+ B(Q)=\frac{4Q^4+10Q^9}{1+2Q^4}.
+\]
+If $2B(Q)<1$ and $1-2bM>4(\pi^2/b)B(Q)$, then
+$\partial_t K_t(z_1)<0$.
+\end{proposition}
+\begin{proof}
+Write $d_k$ for the Fourier coefficients of
+$H_n^C/\int_0^1 H_n^C$. By Lemma~\ref{lem:fourier},
+$d_0=1$, $d_{-k}=d_k$ and $|d_k|\le Q^{k^2}$, since the
+spectral sum at the identity has nonnegative terms. Also
+\[
+ 1-2bM=\frac{4\pi^2}{b}
+         \frac{\sum_{k\ge1}k^2d_k}{1+2\sum_{k\ge1}d_k}.
+\]
+The denominator is positive. If $d_1\le0$, then with $B=B(Q)$
+\[
+ \sum_{k\ge1}(k^2-2B)d_k
+ \le(4-2B)Q^4+10Q^9=B
+\]
+since $2B<1$. Indeed the terms $k^2 Q^{k^2}$ from $k=3$ on have
+successive ratios at most $(4/3)^2(0.63)^7<0.1$.
+This contradicts the strict bound. All Fourier indices,
+including the nonzero multiples of $n$, are included here.
+\end{proof}
+
+\section{Large scaled times}\label{sec:large}
+
+Suppose $17\le b\le\log n+11/2$. In particular $n\ge e^{11.5}$,
+so $b_j\ge16.9$ for $|j-n|\le8$. We will show
+\begin{equation}\label{eq:target}
+ r_n\le 0.52 b e^{-0.58b}.
+\end{equation}
+
+\subsection{Bounds from the zeros}
+Write $p_j=1-r_j$. At size $j$ set
+$d_l=\alpha_l/(1+\alpha_l)^2$ and
+$\mu_j=\sum_l d_l^2/\sum_l d_l$. The factors in
+\eqref{eq:prod} are $1-4d_l\sin^2(\pi s)$. Thus
+$4\pi^2\sum_l d_l=b_j p_j$ by \eqref{eq:log}, and
+\begin{gather}
+ L_j\le \exp(-b_j p_j f(\mu_j)/\pi^2),
+       \qquad f(x)=\frac{-\log(1-4x)}{4x},\label{eq:d}\\
+ (\log H_j)''(1/2)\ge 2b_j p_j,\qquad
+ (\log H_j)^{(4)}(0)=8\pi^2 b_j p_j(1-6\mu_j).\notag
+\end{gather}
+The first bound uses Jensen's inequality with weights proportional
+to $d_l$, since $f$ is increasing and convex by its power series
+and $f(0)=1$. The derivatives follow by direct expansion.
+By \eqref{eq:log}--\eqref{eq:toda} and evenness,
+\begin{align*}
+ 8\pi^2 b_j p_j(1-6\mu_j)
+   &=4t^2 R_j''(0)=2 b_j r_j(\log R_j)''(0),\\
+ (\log R_j)''(0)&\ge4 b_j p_j+2 b_{j-1}p_{j-1}+2 b_{j+1}p_{j+1}.
+\end{align*}
+Hence $r_j\le\pi^2/b_j<0.585$ for $|j-n|\le8$.
+For $|j-n|\le7$ the neighbor terms improve this to
+$r_j\le0.585 p_j/(p_j+1-0.585)\le0.585/(2-0.585)<0.414$.
+
+Taking the ratio of \eqref{eq:toda} at zero and at $1/2$ gives
+\[
+ r_j=\frac{2t}{j}R_j(1/2)L_{j-1}L_{j+1}L_j^2 .
+\]
+Consequently if $r_{j-1},r_j,r_{j+1}\le u$, then
+\[
+ r_j\le0.52 b_j\exp(-4b_j(1-u)/\pi^2)
+\]
+by Lemma~\ref{lem:translate} and \eqref{eq:d}. Starting from
+$0.414$, remove one site on each side at each step. For
+$b_j\ge16.9$ the right side decreases with $b_j$ and the
+successive bounds are $0.16$, $0.03$, $0.013$ and $0.011$.
+The last step also gives $r_j\le0.52 b_j e^{-0.4b_j}$ for
+$|j-n|\le3$, since $4(1-0.013)/\pi^2>0.4$.
+
+For $|j-n|\le1$ bound the curvature from above, using
+\eqref{eq:log}--\eqref{eq:toda} and Lemma~\ref{lem:translate}. We get
+\[
+ (\log R_j)''(0)
+ =4t^2(R_{j-1}(1/2)+R_{j+1}(1/2)-2R_j(0))
+ \le 2.1 b_j^2.
+\]
+It follows that
+\[
+ 1-6\mu_j\le\frac{2.1\cdot0.52 b_j^3 e^{-0.4b_j}}{4\pi^2(1-0.011)}
+ <0.166 ,
+\]
+where the right side before the last inequality is largest at
+$16.9$. Thus $\mu_j>0.139$ and $f(\mu_j)>1.45$.
+Use \eqref{eq:d} again in the formula for $r_n$.
+Since $4(1-0.011)\cdot1.45/\pi^2>0.58$, we get \eqref{eq:target}.
+
+\subsection{Recovering the specified central element}
+Put $\Theta(y)=\sum_{k\in\Z}e^{-b(k+y)^2}$. By the product
+\eqref{eq:prod} for size one with Gaussian parameter $b$,
+\[
+ 2e^{-b/4}\le\Theta(1/2)\le\Theta(y)\le\Theta(0)<1.01 .
+\]
+For all real $y$,
+\begin{equation}\label{eq:coslower}
+ \frac{\Theta(0)}{\Theta(y)}\cos(2\pi y)
+ \ge 1-9e^{b/4}y^2 .
+\end{equation}
+For $|y|\le1/4$ use $1-2\pi^2y^2$ as a lower bound.
+Otherwise the left side is at least $-0.505 e^{b/4}$,
+while $1-9 e^{b/4}/16\le-0.505 e^{b/4}$.
+
+By Lemma~\ref{lem:move}, $ne^{-b}\ge e^{-11/2}$ and
+\eqref{eq:target}, we may use $W_0=0.00365$ in
+Lemma~\ref{lem:criterion}. Hence $2bM\le75 r_n$, and
+\[
+  9 e^{b/4} M\le 9\cdot75\cdot0.26 e^{-0.33b}<1.
+\]
+Multiply \eqref{eq:coslower} at $y=S/n$ by $C$ and average
+at shift zero. The right side has positive expectation.
+On the left, $\Theta(S/n)$ cancels the sum over common
+translations in the proof of Lemma~\ref{lem:fourier}. The result
+is a positive multiple of $-\partial_t K_t(z_1)$. This proves
+the desired sign throughout this range.
+
+\section{Comparison of eleven adjacent sizes}\label{sec:table}
+
+It remains to prove the criterion for
+\[
+ 11/2\le b\le17,\qquad n\ge49,\qquad b\le\log n+11/2 .
+\]
+We use only two Fourier coefficients of the bilinear form of
+the shift identity. Write $x_j=c_{j,1}$ and $q_j=e^{-a_j}$,
+where $a_j=\pi^2/(jt)$. Throughout $|j-n|\le6$,
+$a_j>2/5$ and $0<x_j\le q_j<0.63$.
+Define
+\[
+ B_j=h_j^2+\frac{h_j h_j''-(h_j')^2}{2b_j}.
+\]
+By \eqref{eq:log}--\eqref{eq:toda} this is a positive constant
+times $h_{j-1}(s+1/2)h_{j+1}(s+1/2)$. Also
+$B_j(0)=r_j h_j(0)^2$. Denote the constant Fourier coefficient
+of $B_j$ by $D_j$ and the negative of the first by $N_j$.
+For $a=a_j$, $c_k=c_{j,k}$, symmetrizing the pair of frequencies
+gives
+\begin{align}
+ D_j&=1-2\sum_{k\ge1}(4ak^2-1)c_k^2,\label{eq:D}\\
+ N_j&=2\sum_{k\ge0}\big(a(2k+1)^2-1\big)c_k c_{k+1}.\label{eq:N}
+\end{align}
+Both are strictly positive by the neighboring product. More precisely,
+\begin{equation}\label{eq:comp}
+ \frac{N_j}{D_j}
+ =\frac{\sum_{k\in\Z} c_{j-1,k}c_{j+1,1-k}}
+        {1+2\sum_{k\ge1} c_{j-1,k}c_{j+1,k}}
+ \ge \frac{x_{j-1}+x_{j+1}}{1+2x_{j-1}x_{j+1}
+                       +2.1(q_{j-1}q_{j+1})^4}.
+\end{equation}
+The tail in the denominator has successive ratio at most $0.63^{10}$.
+
+\subsection{A finite comparison principle}
+For each size with $|j-n|\le5$ take upper bounds $A_j\ge a_j$,
+$Q_j\ge q_j$, and include $Q_{n\pm6}$, all $Q_j<0.63$.
+Set, with $A=A_j$, $Q=Q_j$,
+\begin{align*}
+ U_j&=(32A-2)Q^8+80A Q^{18},& M_j&=8A-2,\\
+ V_j&=2(A-1)+2(9A-1)Q^4+52A Q^{11},&
+ P_j&=1+2.1(Q_{j-1}Q_{j+1})^4 .
+\end{align*}
+Then
+\[
+ D_j\ge1-U_j-M_j x_j^2,\qquad N_j\le V_j x_j .
+\]
+For the first bound use \eqref{eq:ensseries} in \eqref{eq:D}.
+From $k=3$ the majorants $8A k^2 Q^{2k^2}$ sum to at most
+$80A Q^{18}$. For the second use
+\[
+ \frac{c_k}{x_j}\le c_k^{1-1/k}\le Q^{k(k-1)}
+\]
+by Corollary~\ref{cor:wind}. From $k=2$ the majorants in
+\eqref{eq:N} after division by $x_j$ are
+$2A(2k+1)^2 Q^{2k^2+k+1}$. The first is $50A Q^{11}$
+and subsequent ratios are at most $(7/5)^2(0.63)^{11}$.
+
+Suppose $0<X_j<0.63$ for $|j-n|\le5$, $X_{n\pm6}=0$, and
+\begin{equation}\label{eq:barrier}
+ (1-U_j-M_jX_j^2)(X_{j-1}+X_{j+1})
+   > V_j X_j(P_j+2X_{j-1}X_{j+1})
+       \qquad (|j-n|\le5).
+\end{equation}
+Then $x_j>X_j$ on these eleven sites. Otherwise let
+$\lambda\le1$ be the minimum of $x_j/X_j$, attained at $j$.
+The function $(y+z)/(P_j+2yz)$ is increasing in each variable
+on $[0,0.63]^2$ since $2(0.63)^2<1$. By \eqref{eq:comp},
+\[
+ \frac{V_j\lambda X_j}{1-U_j-M_jX_j^2}
+ \ge\frac{N_j}{D_j}
+ \ge\frac{\lambda(X_{j-1}+X_{j+1})}
+            {P_j+2X_{j-1}X_{j+1}}.
+\]
+Here $V_j>0$ by $N_j>0$, and the first denominator is positive
+by the strict test. Cancellation contradicts \eqref{eq:barrier}.
+
+\subsection{Returning to the variance}
+Given a lower bound $a_*\le a_n$ with $a_*>2/5$, form
+\begin{equation}\label{eq:final}
+ R_*=\frac{1-(8a_*-2)X_n^2}{(1+2X_n)^2}
+       \prod_{j=n\pm1}(1-2X_j+2.1Q_j^4).
+\end{equation}
+Then $r_n\le R_*$. Indeed the constant multiplying the neighboring
+product in $B_n$ is at most $D_n$, since the constant coefficient
+of that product is at least one. At $s=0$ each neighbor is evaluated
+at $1/2$ and satisfies $0<h_j(1/2)\le1-2x_j+2.1q_j^4$ by the even
+tail. Now use $h_n(0)\ge1+2x_n$ and \eqref{eq:D}.
+
+\subsection{Exact rational checks}
+For each $i=110,\ldots,339$ put $l=i/20$, $u=(i+1)/20$.
+On $l\le b\le u$ and for $j=n+k$ use
+\[
+ l_k=l(1+\min(k,0)/49)\le b_j\le
+ u_k=u(1+\max(k,0)/49).
+\]
+Set $\pi_-^2=9.8696043$, $\pi_+^2=9.8696045$, rational bounds on
+$\pi^2$, and take
+\[
+ A_j=\pi_+^2/l_k,\qquad a_*=\pi_-^2/u,\qquad
+ Q_j=\frac{1+\left\lfloor 10^9/
+   \sum_{h=0}^{24}(\pi_-^2/u_k)^h/h!\right\rfloor}{10^9}.
+\]
+For $0<x\le19$ let $E(x)=(\sum_{h=0}^{31}(-x/4)^h/h!)^4$,
+a lower bound on $e^{-x}$ by the Taylor remainder
+(the inner sum is checked positive). Put
+$E_*=\max(49E(u),E(11/2))\le n e^{-b}$.
+The $i$th labeled row of the accompanying table contains $i$
+followed by the eleven integers $10^6 X_{n+k}$ for $-5\le k\le5$.
+For example the first vector, before division by $10^6$, is
+\[
+ \begin{gathered}
+ 20615,\ 41987,\ 62862,\ 81607,\ 97044,\ 107931,\\
+ 111027,\ 109181,\ 101543,\ 83720,\ 49584 .
+ \end{gathered}
+\]
+All 2,530 comparisons \eqref{eq:barrier} are strict.
+In every row $0<R_*<1/2$ and, putting
+\[
+ W_0=0.9 E_*-\frac{R_*}{98l},\qquad Q=Q_n,
+\]
+one has $W_0>0$, $2B(Q)<1$ and
+\begin{equation}\label{eq:margin}
+ 1-R_*\left(1+\frac{D(u)}{W_0}\right)-4 A_n B(Q)>0.054 .
+\end{equation}
+The smallest margin occurs in row 339. Lemma~\ref{lem:move}
+gives $\E C/n^2\ge W_0$, and $D(b)\le D(u)$. Thus
+\eqref{eq:goal} and Proposition~\ref{prop:criterion} imply
+$\partial_t K_t(z_1)<0$ here as well.
+This finishes the proof of Theorem~\ref{thm:center}.
+
+\subsection{How the table was found and how to check it}
+For a trial vector solve \eqref{eq:barrier} at equality for each
+central entry, using its two old neighbors. This is a quadratic
+with one positive root. Starting at $Q_j$, iterate simultaneously
+200 times, then multiply by $0.997$ and round to millionths.
+Only the resulting integer table enters the proof.
+
+The \href{https://github.com/chcaru/heat-kernel-monotonicity}{source repository}
+includes the table \texttt{results/su-uniform.txt}.
+Run the following command with Python 3.12 from the repository root.
+\begin{center}
+\texttt{python verify/check\_su\_uniform.py}
+\end{center}
+The default mode uses only integer and rational arithmetic.
+It checks the bounds on $\pi^2$ by Machin's formula, $A_j,Q_j$,
+the ranges, \eqref{eq:barrier} and \eqref{eq:final} and
+the margin in \eqref{eq:margin}. For reproducibility the program
+also checks the forty extra rows 340--379 used in an earlier proof.
+The optional flag \texttt{--generate} prints candidate rows.
+
+The second program uses python-flint 0.9.0. Run
+\texttt{verify/audit\_su\_uniform.py}
+to test the same vectors with ball arithmetic. It sums series
+majorants through index ten before bounding the tails. Its
+optional \texttt{--moments} calculation tests truncated moment
+determinants at sizes $49,64,100$ and $b=5.5,7,9,12,19$.
+Those examples have no truncation guarantee and play no role
+in the proof. With \texttt{--turns} the same program encloses
+$\tau_n$ by bisection in $T$, using \eqref{eq:temporal} and the
+Cauchy error bound $4e^{-0.15T}$ for the log derivative. For example
+$0.00827825414487<\tau_{49}<0.00827825414488$.
+Both programs rely on the analytic reductions above.
+
+
+\section{Critical orbits near the transition}\label{sec:orbits}
+
+On diagonal matrices the local problem has permutation symmetry.
+For the general quadratic vector field with this symmetry, see
+Arjevani and Field \cite[Section~4]{AF}, including the extra
+branch for equal block sizes. Here we need to determine on which
+side of the transition that branch occurs for the heat kernel.
+We give the local argument and count the normal directions in
+the group.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Use normal coordinates $z_1 e^{iY}$ with $Y$ traceless Hermitian.
+In these coordinates put $p_j(Y)=\tr(Y^j)$ and write
+\[
+ F(t,Y)=\log K_t(z_1e^{iY})
+ =F(t,0)+\frac{h(t)}2 p_2(Y)+\frac{g(t)}3 p_3(Y)
+       +Q_t(Y)+O(|Y|^5).
+\]
+Here $Q_t$ is homogeneous of degree four. Invariance under
+conjugation gives this form by symmetry in the eigenvalues.
+The function is analytic locally, for example by the normally
+convergent character series in a complex neighborhood.
+By the heat equation $Nh(t)=\partial_t F(t,0)$. Hence
+$h(\tau_n)=0$, $h'(\tau_n)<0$, and $g(\tau_n)\ne0$ by the
+cubic calculation in Section~\ref{sec:turn}.
+
+\subsection*{The sign on equal blocks}
+We claim that $Q=Q_{\tau_n}$ is negative on nonzero matrices
+with eigenvalues of equal absolute value. Write
+$Q=A p_4+B p_2^2$. Its spherical mean on $p_2=1$ is negative.
+Indeed the flat iterated Laplacian of $Q$ at zero equals
+$\partial_t^2 K_t(z_1)/K_t(z_1)$ at $t=\tau_n$. In normal
+coordinates the second-order coefficients of the Laplacian
+differ from the Euclidean ones by $O(|Y|^2)$ and the first-order
+coefficients are $O(|Y|)$. The linear and quadratic Taylor
+terms vanish, so the corrections contribute nothing at zero
+after applying the Laplacian twice. Taking the logarithm divides
+the quartic term by the kernel value. Finally the flat iterated
+Laplacian on quartics is $8N(N+2)$ times the spherical mean,
+by rotation averaging.
+
+On the other hand $Q$ is positive in the edge direction used
+in Section~\ref{sec:turn}. To check this, use its notation at
+$T=T_n$. Put $e_3=P'''/P$, $0\le e_3\le a^3$, and set
+\[
+ U=\frac{n(1-a)}{n+1},\qquad V=\frac{n^2(1-2a+d)}{(n+1)(n+2)},
+ \qquad Z=\frac{n^3(1-3a+3d-e_3)}{(n+1)(n+2)(n+3)} .
+\]
+The same beta integral at order four gives
+$J_1^{(4)}(0)/(Pv^4)=24Z$. Thus
+\[
+ \frac{(\log J_1)^{(4)}(0)}{v^4}
+       =24(Z-V)+6-12(U-1)^2>3.
+\]
+Indeed $1-U<0.056$ and $V-Z\le 3/(n+3)+a+e_3<0.094$.
+Including $W$ changes the expression by less than $0.01$,
+by \eqref{eq:remsmall} and the same derivative bounds up to
+$r=4$. The other fourth derivative in the logarithm of the edge
+formula (17) used in Section~\ref{sec:turn} is that of
+$m\log(\pi D/\sin(\pi D))$ at zero, which is positive.
+Here $D$ parametrizes a straight line through zero in the
+normal coordinates, with velocity proportional to
+$\operatorname{diag}(1,\ldots,1,1-n)$.
+
+On the unit sphere the edge value of $p_4$ is
+$((n-1)^3+1)/(n^2(n-1))$, greater than its mean
+$(2n^2-3)/(n(n^2+1))$. For the mean use any orthonormal basis
+$E_i$ of traceless Hermitian matrices. The completeness identity
+$\sum E_i H E_i=\tr(H)I-H/n$ follows by adjoining $I/\sqrt n$
+and using the matrix units. Thus the flat Laplacian of $p_4$
+is $4(2N-1)p_2/n$ by differentiating twice. Applying it again
+gives the mean above. We conclude that $A>0$. Equal blocks
+attain the minimum $p_4=1/n$ by Cauchy--Schwarz, proving the claim.
+
+\subsection*{Exhaustion and indices}
+At any critical point near the origin there are at most two
+distinct eigenvalues. To see this, extend the restriction of $F$
+to arbitrary diagonal entries $y_i$ by subtracting their mean.
+For distinct indices put
+\[
+ G_{ij}=\frac{\partial_i F-\partial_j F}{y_i-y_j}.
+\]
+Permutation symmetry makes this quotient analytic. The difference
+$G_{ij}-G_{jk}$ is divisible by $y_i-y_k$ for three distinct
+indices, by the same symmetry. From the Taylor expansion the
+quotient is $g(t)+O(|y|)$, nonzero locally. Three distinct
+eigenvalues at a critical point would force this quotient to vanish.
+
+Up to conjugation any remaining nonzero candidate is $Y=rY_k$,
+where $1\le k\le n/2$ and
+\[
+ Y_k=\operatorname{diag}((1-k/n)I_k,-(k/n)I_{n-k}).
+\]
+The gradient there is parallel to $Y_k$ by invariance under
+block conjugations. Put $q=p_2(Y_k)=k(n-k)/n$. The scalar
+critical equation after division by $rq$ is
+\[
+ 0=h(t)+g(t)(1-2k/n)r+4Q_t(Y_k)r^2/q+O(r^3).
+\]
+For $k<n/2$ the implicit function theorem gives exactly one
+branch through zero with nonzero slope. For $2k=n$ the equation
+is even in $r$, since the two blocks can be exchanged. Its
+derivative in $r^2$ is strictly negative at the crossing.
+There is one positive solution for $r^2$ just before the
+crossing and none just after, with the two signs of $r$ giving
+the same orbit. These facts also give the stated distances
+and isolation at the critical time.
+
+The orbits are parametrized by the first eigenspace, giving
+$\mathrm{Gr}_k(\C^n)$. Their tangent spaces are the off-diagonal
+blocks, annihilated by the Hessian at a critical point.
+The complement consists of the two traceless Hermitian blocks
+and the line of $Y_k$. There are no mixed terms between them
+by block symmetry. In the two blocks the Hessian in these
+coordinates has eigenvalues
+\[
+ h(t)+2g(t)(1-k/n)r+O(r^2),\qquad
+ h(t)-2g(t)(k/n)r+O(r^2).
+\]
+These are $g(t)r+O(r^2)$ and $-g(t)r+O(r^2)$, with dimensions
+$k^2-1$ and $(n-k)^2-1$. Along the radial line the sign for
+$k<n/2$ is that of $g(t)r$, opposite to $h(t)$, by
+differentiating the undivided scalar equation. For $2k=n$ the
+radial sign is negative. Thus the normal form is nonsingular
+and the negative dimensions give the asserted indices.
+\end{proof}

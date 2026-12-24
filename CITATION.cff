@@ -4,7 +4,11 @@ title: "Heat kernel monotonicity — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
   integer certificate for SU(4), interval proofs for SU(5) through SU(48),
-  a separate exact calculation through SU(10), a large-degree edge profile,
+  a uniform rational verification covering all higher degrees, a separate
+  exact calculation through SU(10), a large-degree edge profile, the
+  unique temporal peak and spatial transition at the first central
+  element for n at least 49, nearby Grassmannian critical manifolds,
+  a factorization of the winding law for nonintersecting Brownian bridges,
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact
   rank one, antipodal quotients, flat surfaces, entropy comparisons in

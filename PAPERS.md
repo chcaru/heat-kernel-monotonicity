@@ -6,11 +6,49 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Geodesic monotonicity of heat kernels on compact classical groups
+
+[Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+My first choice for a preprint after independent review. The time
+quantifier is the main point. For every n ≥ 4 and **every** positive
+time, some minimizing geodesic in SU(n) has an interval of increase.
+On SU(2), SU(3), SO(N) and Sp(r) there is strict decrease at all
+times. In particular SU(4) and its quotient SO(6) give opposite
+answers at each time. Theorem 1.3 gives a unique maximum **in time**
+at a specified central element for n ≥ 49. Theorem 1.4 identifies
+the nearby spatial critical manifolds and their normal indices.
+This local description has no implication that these are the only
+critical points on the whole group.
+
+Submit the combined paper once. The shorter note explains the
+unbounded family, with the earlier inputs pinned to
+[revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf).
+It shares Sections 8–15 of the combined paper. Keep the winding
+number result with its application unless it is developed into a
+substantially broader result. Compare the original winding formula
+of [Liechty and Wang](https://arxiv.org/pdf/1312.7390#page=39) and
+the permutation-symmetric bifurcation model of
+[Arjevani and Field](https://arxiv.org/pdf/2107.02422#page=29).
+
+Review Sections 6–8, the projected sign-change count in Theorem 11.1,
+the first Fourier coefficient in Proposition 12.4, the variance
+bound for large scaled times and the equal-block sign in Section 15.
+The [rational verification](verify/check_su_uniform.py) covers all
+n ≥ 49 with 230 time intervals. The [second program](verify/audit_su_uniform.py)
+uses different tail estimates on the same vectors. Both assume the
+analytic reductions. For n = 5 through 48 seek an independent
+implementation of the [full interval proof](results/su-edge.md).
+The [character comparison](verify/audit_su_edge.py) checks one time
+per degree. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+and [original addendum](paper/higher-su.pdf) remain useful as
+independent calculations in lower degrees. Both are superseded.
+
 ### Isolated times of geodesic heat kernel decrease in type C₃
 
 [Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial audit](verify/audit_c3.py)
 
-My first choice for a stand-alone geometry preprint. Theorem 1.1
+Another strong stand-alone geometry paper. Theorem 1.1
 gives exactly one good time on a compact simple group. Theorem 9.1
 proves the existence of a last good time on every adjoint form of
 restricted type C₃. Keep these together. The earlier
@@ -108,7 +146,7 @@ link the companion and coordinate the two versions before submission.
 
 [Paper](paper/rank-one.pdf) · [Source](paper/rank-one.tex)
 
-Second priority for independent review. The statement is short, the proof is
+A priority for independent review. The statement is short, the proof is
 self-contained apart from the classical radial geometry and Jacobi theory,
 and the connection with an explicit question in
 [Price, Section 5](https://arxiv.org/pdf/1612.07306#page=7) is direct.
@@ -133,29 +171,6 @@ and an exact condition for strictness on finite graphs. Section 6
 explains why ordinary majorization fails. The proof needs no heat
 kernel theory. Equation (2) supplies the missing entropy estimate
 for the antipodal paper. Keep the two papers cross-referenced.
-
-### Geodesic monotonicity of heat kernels on compact classical groups
-
-[Revised paper](paper/su-n-heat-kernel.pdf) · [Source](paper/su-n-heat-kernel.tex)
-
-Keep this as one submission. SU(4) and its quotient SO(6) give
-opposite answers at every positive time. The proof rules out
-every time for SU(4) through SU(48) and confines any possible exceptions
-in higher degrees to an explicit interval. Sections 6 and 7 are
-especially worth independent review. Theorem 6.2 and Corollary 6.3
-give a two-term logarithmic profile near a central element as the
-degree grows. Corollary 6.4 locates the largest endpoint derivative
-on a specified subsegment. The asymptotic exclusion reaches every fixed scale
-nt below π²/2. There is no claim of a change of sign there.
-
-The [interval proof](verify/check_su_edge.py) ([run details](results/su-edge.md)) uses a determinant,
-an analytic bound on a complex ellipse and a subdivision test for
-polynomials. The [character comparison](verify/audit_su_edge.py)
-checks the normalization at T = n. Seek a separate implementation
-for the entire intermediate interval. The
-[earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
-and [original addendum](paper/higher-su.pdf) remain useful as
-independent calculations in lower degrees. Both are superseded.
 
 ### Heat profiles, critical manifolds and angular order on classical groups and Grassmannians
 
@@ -254,9 +269,10 @@ and the interval primitives they import.
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
-- Does any exceptional time exist on SU(n) for n ≥ 49? The open range
-  includes nt near π²/2. A zero of the edge derivative would
-  still require a test on other minimizing segments.
+- In degree n ≥ 49 can the original SU(n) edge derivative vanish?
+  The new central test bypasses that question. How far below 49
+  does the single transition at the first central element persist?
+  What are the time profiles at the other central elements?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles
