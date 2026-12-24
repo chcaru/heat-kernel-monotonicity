@@ -2,7 +2,7 @@
 
 [Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
-**The special unitary group draft now covers every positive time.** On SU(2) and SU(3) the heat kernel
+**The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
 pole. On each SU(n) for n ≥ 4, at each positive time some shortest
 path has an interval of strict increase. For n ≥ 5 we also locate
@@ -172,7 +172,7 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 | SO(N), N ≥ 2, and Sp(r), r ≥ 1 | Strict decrease at every positive time |
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
-| SU(5) through SU(13) | A rise at **every** positive time by an interval proof |
+| SU(5) through SU(13) | A rise at **every** positive time by edge estimates, finite character sums and a central comparison |
 | SU(14) through SU(48) | A rise at **every** positive time by an analytic comparison of three adjacent sizes |
 | SU(n), every n ≥ 49 | A rise at **every** positive time, using a single comparison across seven adjacent sizes |
 
@@ -229,17 +229,20 @@ next term and Corollary 6.4 locates the largest endpoint derivative on
 a specified part of the edge. The scale nt = π²/2 limits the range
 of this profile. The all-time exclusion holds on both sides of it.
 
-**Computation.** Parts (1) and (2) of Theorem 1.1 are analytic.
-Part (3) uses inequality (25) and the [interval proof](results/su-edge.md)
-in Appendix B. In degrees 14 through 48 the proof in Section 17
-gives an independent route to the rise using the first two Fourier
-coefficients and five polynomial comparisons. All constants are in
-the paper. The geodesic result therefore needs interval arithmetic
-only for **5 ≤ n ≤ 13**. For part (4) the [proof](results/su-uniform.md)
-in Sections 8–14 now works from the text alone. Section 13 proves
-a variance bound at every size by comparison with a convex sequence.
-Section 14 uses a single profile on seven sites and prints all
-ten elementary estimates for **all** n ≥ 49. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+**Analytic proof.** All parts of Theorem 1.1 now follow from
+[explicit estimates in the paper](results/su-uniform.md). Section 18
+uses short-time determinant bounds and one finite character sum per
+degree for **5 ≤ n ≤ 13**. Partial summation and a heat trace bound
+control every later time. Four central comparisons cover the intervening
+times in degrees nine through thirteen. Section 17 uses the first two
+Fourier coefficients and five polynomial comparisons for **14 ≤ n ≤ 48**.
+Section 13 proves a variance bound at every size by comparison with a
+convex sequence. Section 14 uses a single profile on seven sites and
+prints all ten elementary estimates for **all** n ≥ 49.
+
+**Other proofs and stronger statements.** The [interval proof](results/su-edge.md)
+in Appendix B finds a rise using one specified edge in degrees five
+through 48. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 uses exact rational inequalities in degrees five through ten.
 The [central transition proof](results/su-center.md) uses a separate
 interval computation in Section 16 for degrees four through 48.
@@ -525,12 +528,15 @@ python verify/check_su_center.py
 python verify/audit_su_center.py
 ```
 
-Section 17 gives an alternative proof in degrees 14 through 48.
-To check the printed numbers with 192-bit balls and exact rational
-polynomials, use Python 3.12 with python-flint 0.9.0.
+The following optional checks cover the printed estimates in Sections
+17 and 18. The first two use Python 3.12 with python-flint 0.9.0.
+The last checks the finite character sums again by a different
+formula, using only the Python standard library.
 
 ```
 python verify/audit_su_middle.py
+python verify/audit_su_low.py
+python verify/audit_su_low_exact.py
 ```
 
 The first command below is an optional exact check of the ten
@@ -547,7 +553,7 @@ python verify/audit_su_uniform.py --turns
 python verify/audit_su_uniform.py --moments
 ```
 
-The second calculation uses different series bounds. The third encloses
+The third calculation uses different series bounds. The fourth encloses
 five transition times with the analytic tail estimate. The last tests
 truncated moment determinants with no guarantee on the omitted tails.
 

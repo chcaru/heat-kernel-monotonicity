@@ -45,14 +45,15 @@ On $\SU(n)$ with its standard metric we prove a dichotomy.
 For $n=2,3$ the heat kernel decreases strictly on every nonconstant
 minimizing geodesic from its pole at every positive time. For each
 $n\ge4$ and every positive time some such geodesic contains an
-interval of increase. The proof uses interval computations in degrees five through
-thirteen. From degree fourteen we give analytic estimates.
+interval of increase. We give an analytic proof by cases with explicit
+finite inequalities.
 Strict decrease also holds on $\SO(N)$ and $\Sp(r)$, so
 $\SU(4)$ and its quotient $\SO(6)$ give opposite answers.
 For $n\ge5$ we show that $e^{2\pi i/n}I$ changes from a local
 minimum through a cubic saddle to a local maximum and classify
 the nearby critical orbits. For $n=4$ this point remains a local
-minimum. We also prove that the generating function
+minimum. The central results use interval computations through
+degree 48. We also prove that the generating function
 of the total winding of nonintersecting Brownian bridges on a
 circle has only simple negative real zeros.
 \end{abstract}
@@ -93,8 +94,8 @@ $t>0$.
 \item On $\SU(4)$, for each $t>0$ there is a minimizing geodesic along
 which the heat kernel increases on an open subinterval before the cut point.
 \item For $5\le n\le48$ the same failure occurs at every $t>0$
-by a computer-assisted proof. For $14\le n\le48$ there is also
-an analytic proof.
+by two arguments, an analytic proof and a computer-assisted
+proof using one edge.
 \item For every $n\ge49$ the same failure occurs at every $t>0$.
 The argument uses the same elementary bounds in every such degree.
 \end{enumerate}
@@ -109,9 +110,9 @@ in Appendix~\ref{app:four}. For degrees five through 48 a determinant
 of one-variable Gaussian sums makes a different proof feasible.
 Sections~\ref{sec:edet} and~\ref{sec:late} deal with short and long
 times, and Appendix~\ref{app:high} certifies the entire interval
-between them. In degrees fourteen through 48,
-Section~\ref{sec:middle} gives an alternative argument using
-neighboring ensemble sizes. For all higher degrees a strict local maximum at one
+between them. Sections~\ref{sec:middle}--\ref{sec:small} give an
+analytic proof for the same degrees. They use neighboring ensemble
+sizes, estimates on minors and finite character sums. For all higher degrees a strict local maximum at one
 specified point gives a rise at all but the shortest times.
 
 The edge also gives quantitative information about the rise.
@@ -1481,7 +1482,7 @@ For $5\le n\le48$ and $n\le T\le 6m$ one has $F_t'(u_0)<0$.
 For $5\le n\le10$ this holds up to $T=24m$.
 \end{proposition}
 
-This is the interval computation for part (3). With Proposition~\ref{prop:uniform}
+This is the independent interval computation for part (3). With Proposition~\ref{prop:uniform}
 and the inequality $\log48+11/2<\pi^2$ in Proposition~\ref{prop:late},
 it gives part (3) of Theorem~\ref{thm:main}. The proof encloses a
 polynomial on each of several intervals and bounds the difference
@@ -1670,11 +1671,12 @@ An earlier exploratory search suggested a transition near $t=0.736$
 on $\SU(4)$. It perturbed repeated angles and maximized over a finite
 sample. The edge identity and Appendix~\ref{app:four} rule out that
 transition. The analytic parts (1) and (2) of Theorem~\ref{thm:main}
-require no computation. In part (3) only degrees five through
-thirteen still require
-\eqref{eq:smallrank} and Appendix~\ref{app:high}.
-Section~\ref{sec:middle} gives an alternative for the rest of
-part (3). Part (4) uses
+require no computation. Part (3) has an analytic proof in
+Sections~\ref{sec:middle}--\ref{sec:small}. Its finite arithmetic
+includes the spectral sums in Section~\ref{sec:small}, with
+148 terms up to duality across nine degrees. The separate proof
+of the stronger edge sign in these degrees uses
+\eqref{eq:smallrank} and Appendix~\ref{app:high}. Part (4) uses
 the ten elementary estimates in Section~\ref{sec:table}. All
 bounds are given in the text. The stronger central and critical orbit results use
 Section~\ref{sec:remaining} for $4\le n\le48$, independently of
@@ -1692,7 +1694,7 @@ are not formalized.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
-Sections~\ref{sec:edet}--\ref{sec:remaining}, the extended
+Sections~\ref{sec:edet}--\ref{sec:small}, the extended
 computations and Appendix~\ref{app:high} were generated
 by AI. This research draft has not undergone independent peer review.
 

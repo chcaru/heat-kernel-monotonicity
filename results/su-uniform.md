@@ -11,13 +11,14 @@ Both versions use the metric −tr(XY) and heat generator Δ.
 Theorem 1.1 rules out every positive time on every SU(n) for n ≥ 4.
 A rise means strict increase on an open subinterval of a minimizing
 geodesic from the pole before the cut point. The geodesic may depend
-on both n and t.
+on both n and t. The geodesic proof is analytic by cases.
+Every finite inequality needed for it is given in the paper.
 
 | Degree | Argument | Required code |
 | --- | --- | --- |
 | 2, 3 | Strict decrease by Section 3 | None |
 | 4 | Edge test and Appendix A | None |
-| 5–13 | Sections 6–7 and Appendix B | [Interval proof](su-edge.md) |
+| 5–13 | Edge bounds, character sums and four central comparisons in Section 18 | None, optional [arithmetic check](../verify/audit_su_low.py) |
 | 14–48 | Short-time edge test and a central point from Section 17 | None, optional [arithmetic check](../verify/audit_su_middle.py) |
 | ≥ 49 | Short-time edge test and the first central element | None, optional [arithmetic check](../verify/audit_su_analytic.py) |
 
@@ -25,8 +26,43 @@ The central transition starts in degree **five**. The
 [lower-degree verification](su-center.md) treats degrees four through
 48, including the positive time derivative at the first central
 element in degree four. Those computations address a specified point
-and its nearby critical orbits. For the geodesic assertion the
-analytic argument in Section 17 suffices from degree fourteen to 48.
+and its nearby critical orbits. The geodesic proof in Sections 17
+and 18 bypasses those computations. Appendix B independently proves
+a [fixed edge result](su-edge.md) in degrees five through 48.
+
+## The last nine degrees in the analytic proof
+
+In Section 18 write b = nt, m = n−1 and z = 2π²/(mt). For large z
+the determinant expansion along zero-shift rows gives principal
+minors. The row bounds improve with distance from the last row.
+Summing over these distances controls all terms beyond the leading
+lift, even in degree five.
+
+For b ≥ b₀ the sign follows from one finite sum per degree.
+
+| n | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| b₀ | 3.90 | 4.05 | 4.30 | 4.45 | 4.72 | 5.00 | 5.00 | 5.30 | 5.30 |
+
+Retain the representations with 0 < Cλ/n < 4. Their Young diagrams
+have at most three columns. This gives 148 terms up to duality at
+140 distinct spectral levels counted across the nine degrees. The
+partial sums in order of increasing eigenvalue are positive at b₀.
+A free Gaussian bound on the heat trace at (b₀−1/4)/n, minus the
+retained terms and the constant, controls the omitted tail. Partial
+summation propagates the sign to all b ≥ b₀. In degrees five through
+eight the two tests overlap. In degrees nine through thirteen four
+further central comparisons bridge the remaining ranges.
+
+The first optional check uses 192-bit balls and compares the
+Jacobi–Trudi polynomials with interlacing. The second uses rational
+bounds, Dynkin labels and the confluent alternant independently.
+It needs only the Python standard library.
+
+```
+python verify/audit_su_low.py
+python verify/audit_su_low_exact.py
+```
 
 ## A central point without choosing its index
 
@@ -61,8 +97,8 @@ and python-flint 0.9.0.
 python verify/audit_su_middle.py
 ```
 
-The endpoint evaluations use 192-bit balls. The 25 polynomials use
-exact rationals. The code checks the printed inequalities and assumes
+The endpoint evaluations use 192-bit balls. The 45 polynomials in
+Sections 17 and 18 use exact rationals. The code checks the printed inequalities and assumes
 the analytic estimates leading to them.
 
 ## The first central point in the unbounded family

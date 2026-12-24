@@ -13,7 +13,9 @@ There is no claim of priority or independent peer review.
 My first choice for a preprint after independent review. The time
 quantifier is the main point. For every n ≥ 4 and **every** positive
 time, some minimizing geodesic in SU(n) has an interval of increase.
-On SU(2), SU(3), SO(N) and Sp(r) there is strict decrease at all
+The proof is analytic by cases. It includes finite arithmetic in
+small degrees, with every estimate in the paper. On SU(2), SU(3),
+SO(N) and Sp(r) there is strict decrease at all
 times. In particular SU(4) and its quotient SO(6) give opposite
 answers at each time. Theorem 1.3 gives a unique maximum **in time**
 at the first central element exactly for n ≥ 5. In degree four
@@ -25,7 +27,7 @@ critical points on the whole group.
 Submit the combined paper once. The shorter note explains the
 central transition, with the earlier inputs pinned to
 [revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf).
-It shares Sections 8–17 of the combined paper. Keep the winding
+It shares Sections 8–18 of the combined paper. Keep the winding
 number result with its application unless it is developed into a
 substantially broader result. Compare the original winding formula
 of [Liechty and Wang](https://arxiv.org/pdf/1312.7390#page=39) and
@@ -42,10 +44,12 @@ The previous proof used 230 intervals. Section 17 gives a second
 argument for degrees 14–48. Check the second Fourier coefficient,
 the two energy bounds and the [five comparisons](verify/audit_su_middle.py).
 It suffices there to find some central point with a negative time
-derivative. For n = 5 through 13 seek an independent
-implementation of the [full interval proof](results/su-edge.md).
-The [character comparison](verify/audit_su_edge.py) checks one time
-per degree. Section 16 needs a separate review of the
+derivative. In Section 18 review the row bounds and lift count,
+the four further comparisons and the heat trace remainder.
+The [character sums](verify/audit_su_low.py) have a second
+[exact check](verify/audit_su_low_exact.py). Appendix B proves the
+stronger [fixed edge result](results/su-edge.md) by intervals.
+Section 16 needs a separate review of the
 [central derivative and spatial jets](results/su-center.md),
 particularly the error estimates at the thirteen simple zeros.
 The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
@@ -278,9 +282,10 @@ and the interval primitives they import.
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
 - In degree n ≥ 49 can the original SU(n) edge derivative vanish?
-  The central test bypasses that question. Can one eliminate the
-  interval proofs in the lower degrees? What are the time profiles
-  at the other central elements?
+  The central test bypasses that question. Can one give a single
+  argument for all n ≥ 4? Can the first central transition and the
+  fixed edge test each be proved analytically through degree 48?
+  What are the time profiles at the other central elements?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

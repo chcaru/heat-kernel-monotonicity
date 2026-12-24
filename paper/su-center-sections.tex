@@ -1510,3 +1510,404 @@ For the last inequality use $q<0.314$, $a\le6$, $n\ge14$ and
 a geometric tail of ratio below $1/2$. This contradiction
 proves Proposition~\ref{prop:middle}. The optional check
 \texttt{verify/audit\_su\_middle.py} reproduces the arithmetic.
+
+\section{An analytic proof in degrees five through thirteen}\label{sec:small}
+
+We finish the geodesic assertion without interpolation of the heat
+kernel. The proof uses finite arithmetic, including character sums
+with at most nineteen terms up to duality. For this section only,
+use the following $b_0$ in order of increasing $n$ from five to thirteen:
+\[
+ 3.90,\quad4.05,\quad4.30,\quad4.45,\quad4.72,\quad
+ 5.00,\quad5.00,\quad5.30,\quad5.30 .
+\]
+We use the edge for $b=nt\ge b_0$. For $b\le b_0$ we use the
+edge again through degree eight, and an overlapping short-time
+edge test and central test in the remaining five degrees.
+The notation and edge identities in Sections~4, 6 and~7%
+\ifdefined\shortnote\ of \cite{CG}\fi\ are used below.
+
+\subsection{The first lift}
+Put $m=n-1$, $X=2\pi^2/t=mz$, $D_0=1/m$, and
+$\gamma=m^2-m\pi\cot(\pi/m)<3.45$. We prove $F'_t(u_0)<0$
+for $z\ge z_0$ in the following table. All entries are bounds
+in the direction indicated in the headings.
+\begin{center}
+\begin{tabular}{rr|rrr|rr}
+\toprule
+$m$&$z_0$&$A\le$&$\rho\le$&$H_+\le$&$L_0>$&$E_2<$\\
+\midrule
+4&6.32&.027&.496&110&.030&.011\\
+5&5.84&.029&.531&58&.076&.012\\
+6&5.35&.041&.576&35&.096&.029\\
+7&5.06&.049&.610&26&.113&.052\\
+8\text{--}12&6.25&.004&.500&40&.350&.001\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the table $A,\rho,H_+$ are evaluated at $z_0$.
+By (17)--(18) the required sign is that of
+$\mathcal L J(D_0)$, where $\mathcal L=-\partial_D-\gamma$.
+Normalize by dividing by
+\[
+ A=e^{-X/2}\ell_m(X)>0,\quad
+ \rho=\frac{2}{\sqrt z+\sqrt{z-4}},\quad
+ \delta=\frac{\rho}{\sqrt z} .
+\]
+Write $a(y)=\ell_m'(y)/\ell_m(y)$.
+For $X=mz$ we have
+\[
+ \frac1{z-1}\le a(X)\le\delta,\qquad \delta(1-\delta)=1/z .
+\]
+The lower bound uses Jensen's inequality on the roots of
+$\ell_m$, whose mean is $m$ by the leading coefficients.
+The upper bound is proved below.
+
+Use expectation for the density $m(1-v)^{m-1}$ on $[0,1]$ and put
+\[
+ Q(v)=e^{-zv}\ell_m(X+zv)/\ell_m(X),\quad I=\E Q,\quad
+ \lambda(v)=-(\log Q)'=z(1-a(X+zv)).
+\]
+The part with squared length one contributes in our normalization
+\[
+ \gamma a(X)+m\E[v\lambda(v)Q]-\gamma I.
+\]
+Set $Z=z(1-a(X))$, $R=z-m/(m+1)$, so $Z\le\lambda(v)\le R$
+by the root formula. Integration of $(v^k(1-v)^mQ)'$ for
+$k=1,2$ gives
+\[
+ \frac{\E vQ}{I}\ge\frac1K,\qquad
+ K=m+1+R\left(1-\frac{2}{m+2+R}\right).
+\]
+Indeed $\E v^2Q/\E vQ\ge2/(m+2+R)$, and the extra term in
+the denominator for $k=1$ is at most
+$R(1-\E v^2Q/\E vQ)$.
+
+Also $m/(m+z)\le I\le m/(m+\beta Z)$ with
+\[
+ \beta=1-\frac{1}{m+1+0.65 z_0 m/(m+2)} .
+\]
+For the lower bound use $Q\ge(1-v)^z$. For the upper bound
+replace $Q$ by $e^{-Zv}$ and write $I_k=\E[v^k e^{-Zv}]$.
+We have $I_2/I_1\le2/(m+2)$ by decreasing tilt.
+The same integrations give $I_1/I_0\le1/(m+1+Zm/(m+2))$
+and $m=(m+Z)I_0-ZI_1$. Here $Z\ge0.65 z_0$.
+
+Dividing the first-lift contribution by $I$, the bounds give
+at least
+\[
+ (1-a(X))\left(\frac{mz}K-\gamma+
+                        \frac{\gamma\beta z}{m(z-1)}\right).
+\]
+The bracket increases, since $K-zK'\ge m-2$, $K\le m+1+z$ and
+$m(m-2)/(m+1+z)^2>\gamma/(m(z-1)^2)$, checked at $z_0$.
+Thus the normalized contribution is at least $L_0 z_0/z$,
+where
+\[
+ L_0=\left.\frac{m(1-\delta)}{m+z}
+        \left(\frac{mz}K-\gamma+\frac{\gamma\beta z}{m(z-1)}\right)
+        \right|_{z=z_0}.
+\]
+
+\subsection{An entry estimate}
+Use the integral last row after removal of the zero in (15)--(17).
+Scale row $j$ by $\sqrt{j!}X^{-j/2}$ and each column by the
+reciprocal factor. For $0\le j,r\le m$ define
+\[
+ P_{jr}(Y)=\sum_{i=0}^{\min(j,r)}
+       (-1)^i\binom ji\binom ri i!\,Y^{-i}.
+\]
+For $Y>4m$ put $\delta_Y=(1-\sqrt{1-4m/Y})/2$.
+All $P_{jr}$ are positive and
+$P_{jr}/P_{j-1,r}\ge1-\delta_Y$ for $j\ge1$, with the same
+inequality in the other index. Indeed
+\[
+ P_{jr}=P_{j-1,r}-(r/Y)P_{j-1,r-1}.
+\]
+Start at the axes and apply the two inequalities inductively,
+using $m/Y=\delta_Y(1-\delta_Y)$.
+Now $\ell_m(Y)=Y^m P_{mm}(Y)/m!$ and
+$a(Y)=(m/Y)P_{m,m-1}(Y)/P_{mm}(Y)\le\delta_Y$ as claimed.
+
+For a top row with nonzero shift $k$ the absolute entry is
+\[
+ e^{-Y/2}\frac{Y^{(j+r)/2}}{\sqrt{j!r!}}P_{jr}(Y)
+ \le A_k\,\rho^{2m-j-r},
+ \qquad Y=Xk^2,\quad A_k=e^{-Y/2}\ell_m(Y).
+\]
+Indeed decreasing either index costs at most
+$\sqrt{m/Y}/(1-\delta_Y)\le\rho$.
+For the integral last row with shift $k\ne0$ and $w=Dv$,
+replace $(k+s)^r$ by $(k-w+s)^r$ in the coefficient of $s^m$
+and include $e^{Xkw}$. Thus the polynomial factor uses the
+argument $Y'=Xk(k-w)>4m$ throughout $0\le w\le1/m$,
+since $z_0(1-1/m)>4$ in every row of the table.
+The logarithmic derivative in $w$ of the absolute integrand is
+\[
+ Xk-\frac{r}{k-w}\frac{P_{m,r-1}(Y')}{P_{mr}(Y')},
+\]
+with the second term zero for $r=0$. That term has the same
+sign as $k$ when nonzero and modulus at most $X|k|\delta_{Y'}$.
+Hence after applying $\mathcal L$ the last row is bounded by
+$A_k\rho^{m-r}$ times
+\[
+ H_k=\E[(3.45+X|k|v)e^{z\max(k,0)v}].
+\]
+In particular $H_{-1}\le3.45+z$ and
+\[
+ H_+=H_1=\sum_{i\ge0}(3.45+mi)\frac{m! z^i}{(m+i)!}.
+\]
+The table follows by summing through $31$ and adding twice term
+$32$, since the subsequent ratios at $z_0$ are below $1/2$.
+
+\subsection{Summing the other lifts}
+Zero-shift rows are coordinate vectors, with multiplier $-\gamma$
+for the last row. If $p$ top rows have nonzero shifts, expansion
+along the other coordinate vectors leaves a principal minor.
+From the row and column powers of $\rho$ its bound acquires
+a factor $\prod_j\rho^{2(m-j)}$ over the active top rows.
+Summing over positions costs at most
+\[
+ e_p=\frac{\rho^{p(p+1)}}{\prod_{i=1}^p(1-\rho^{2i})}.
+\]
+This follows by summing over strictly increasing positive integers
+$m-j$, using the gaps. The remaining determinant factor is at most
+$d^{d/2}$ by Hadamard, where $d=p$ for last shift zero and
+$d=p+1$ otherwise.
+
+We may evaluate the normalized bounds for these lifts at $z_0$
+and multiply by $z_0/z$. Here are details. We have
+$(\log A)'(z)\le-0.22m$ and $\rho$ decreases. Further, for $|k|\ge2$,
+\[
+ A_k/A\le e^{-X[0.22+0.38(k^2-2)]},
+\]
+by integrating the logarithmic derivative, using $\delta_Y<0.12$
+for $Y\ge2X$. For the corresponding $H_k$ use
+$(3.45+X|k|)e^{z|k|}$. The products of these two majorants
+decrease even after multiplication by $z$. For $k=\pm1$ the
+logarithmic growth rate of $H_k$ is at most $1+1/z$.
+Every term beyond the first lift has at least two nonzero shifts,
+so at least one factor $A$ remains after normalization.
+For lifts with only unit shifts at least two factors remain,
+since their number is odd. For a larger shift on top and a last
+unit shift use also the displayed exponential. These estimates
+give the claimed decrease after multiplication by $z$.
+
+At $z_0$ the sums over $|k|\ge2$ of the bounds for $A_k/A$ and
+$H_k A_k/A$ are less than $10^{-9}$ and $0.001$, respectively.
+For instance the second sum is at most
+$2.01(3.45+2X)e^{-0.98X+2z_0}$ at $X=m z_0$ by the ratio test.
+For $p=2$ and last shift nonzero, with only unit shifts, the
+sum constraint leaves two choices when the last shift is $-1$
+and one when it is $1$. Thus the normalized cost is at most
+\[
+ E_2=3^{3/2} A^2 e_2\big(H_++2(3.45+z_0)\big)
+ \quad\text{at }z=z_0.
+\]
+For $p=1,2$ the remaining terms beyond the first lift must have
+a larger shift. They cost less than $0.001$ in total. Indeed with
+last shift nonzero their bound is the sum over $p=1,2$ of
+\[
+ (p+1)^{(p+1)/2} e_p A^p
+ \big[0.001(2.01)^p+121p(2.01)^{p-1}10^{-9}\big].
+\]
+For last shift zero only $p=2$ remains, costing at most
+$2e_2 A\cdot3.45\cdot 2(2.01)10^{-9}$.
+
+Finally for $p\ge3$ drop the sum constraint. Using $\rho\le0.61$
+and $A\le0.05$ gives
+\[
+ \sum_{p=3}^{12}e_p(2.01 A)^p
+ \left[121(p+1)^{(p+1)/2}+\frac{3.45}A p^{p/2}\right]<0.014 .
+\]
+In each of the two sums the ratio after the first term is below
+$0.02$. In every row $L_0>E_2+0.015$. This proves the edge sign.
+
+\subsection{Four further central comparisons}
+For $9\le n\le13$ we need a central test on the following ranges
+of $a=\pi^2/b$. Use all applicable rows, with $L\le n$.
+\[
+\begin{array}{cc|c}
+l&u&L\\\hline
+1.86&1.97&12\\
+1.97&2.09&10\\
+2.09&2.50&9\\
+2.50&2.90&9
+\end{array}
+\]
+Apply the argument of Section~\ref{sec:middle} from
+\eqref{eq:near} onwards with $\beta=0$ and
+\[
+ A(x)=(L+1)(1-\pi^2/(6a))(1-2e^{-a}).
+\]
+Indeed the bound from the identity still applies with $L+1$ in
+place of $15$, and $q_+<0.19$ here. The final geometric-tail
+contradiction in that section holds already for $n\ge9$.
+The following tables give the same partial-sum test, always using
+$s=(a-l)/(u-l)$. The units for $g,h_*,c$ and the upper and
+lower bounds are $10^{-4}$ and for $A$ they are $10^{-5}$.
+\begin{center}\small
+\begin{tabular}{r|rr|rr|rr|rr}
+\toprule
+$l$&\multicolumn{2}{c|}{$g$}&\multicolumn{2}{c|}{$h_*$}&
+\multicolumn{2}{c|}{$c$}&\multicolumn{2}{c}{$A$}\\ \midrule
+1.86&5000&4440&1840&1440&1160&940&103515&154680\\
+1.97&4310&3830&1340&1040&970&770&130883&176298\\
+2.09&3770&2000&1000&100&800&350&160271&285875\\
+2.50&2400&1700&280&100&550&350&285875&385155\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rr|rrrrrrr}
+\toprule
+$L$&$a$&$V$&$V_1$&$V_2$&$U$&$P$&$q^2$&$Q_+$\\
+\midrule
+12&1.86&17385&20685&24691&1&10001&243&1797\\
+12&1.97&19527&23050&27312&1&10001&195&1623\\
+10&1.97&19527&23837&29273&1&10001&195&1669\\
+10&2.09&21884&26482&32264&1&10001&153&1496\\
+9&2.09&21884&27059&33753&1&10001&153&1525\\
+9&2.50&30020&36257&44288&1&10001&68&1054\\
+9&2.90&38005&45252&54572&1&10001&31&736\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\begin{array}{c|rrrrr}
+ &I&I'&T(0)&T(c)&cJ(c)\\\hline
+1&379&380&2963&778&186\\
+2&353&359&2178&737&176\\
+3&363&382&1680&737&25\\
+4&1490&969&3364&3012&687
+\end{array}
+\]
+In particular there is some nonidentity central element with
+negative time derivative in each of these ranges.
+
+\subsection{A finite character estimate at one time per degree}
+For each $5\le n\le13$ we now prove $F'_t(u_0)<0$ for $b\ge b_0$.
+Put $\eta=1-1/n^2$, $\theta=2\pi/m$, and $\xi=C_\lambda/n$.
+As in Section~7\ifdefined\shortnote\ of \cite{CG}\fi, the sign
+we need is positivity of
+\[
+ \sum_{\lambda\ne0} a_\lambda(b),\qquad
+ a_\lambda(b)=\frac{D_\lambda^2 A_\lambda}{2nm}
+                    e^{-b(\xi-\eta)},\qquad
+ |A_\lambda|\le\frac{\theta}{\sin\theta}\frac{n\xi}{n+1}.
+\]
+Here $A_\lambda$ is the mean of $k\sin(k\theta)/\sin\theta$
+over the edge frequencies with multiplicities. Retain $0<\xi<4$
+and order the terms by increasing $\xi$, combining ties.
+Denote the least nonempty partial sum at $b_0$ by $P_*$ and
+the final sum by $S_*$. For the others use $v=b_0-1/4$ and put
+\[
+ Z=\frac{\sqrt n\,e^{v(n^2-1)/12}(\pi n/v)^{(n^2-1)/2}}
+              {(2\pi)^{n(n-1)/2}\prod_{i=1}^{n-1} i!},
+ \qquad Z_* = 1+\sum_{0<\xi<4}D_\lambda^2 e^{-v\xi}.
+\]
+The free Gaussian at zero in Lemma~\ref{lem:bridge} gives
+$K_{v/n}(e)\le Z$. For clarity, the normalization also follows
+by keeping the zero lattice term in the Poisson formula for the
+identity trace. On the zero-sum hyperplane the weight lattice
+has covolume $1/\sqrt n$, and one divides the Gaussian integral
+of the squared Vandermonde by $n!\,\Vd(\rho)^2$.
+With $t=v/n$, the full-space integral is
+$n!(\pi/t)^{n/2}\prod_{j=0}^{n-1}(j!/(2t)^j)$ by the monic
+Hermite norms.
+Removing the scalar coordinate divides by $\sqrt{\pi/t}$, giving
+$Z$ after the Casimir shift. The leading small-time constant fixes
+the free bound at every time.
+
+Using $\xi e^{-\xi/4}\le4/e$, the omitted terms at $b_0$ cost at most
+\[
+ E_*=\frac{2\theta e^{b_0\eta-1}}{(n^2-1)\sin\theta}\,(Z-Z_*).
+\]
+The bounds below show $P_*>0$ and $S_*>E_*$. For $b>b_0$
+the retained sum is at least $S_*e^{-(b-b_0)(4-\eta)}$ by
+partial summation with decreasing positive weights.
+The error is at most $E_*e^{-(b-b_0)(4-\eta)}$. This accounts
+for the whole half-line.
+\begin{center}\small
+\begin{tabular}{rr|rr|rrr|rr}
+\toprule
+$n$&$b_0$&pairs$^*$&levels&$P_*>$&$S_*>$&$E_*<$&$Z_*>$&$Z<$\\ \midrule
+5&3.90&11&9&.07&.33&.09&4.7957&4.8370\\
+6&4.05&14&14&.11&.56&.33&7.0602&7.2911\\
+7&4.30&16&14&.25&.93&.57&8.1700&8.6192\\
+8&4.45&17&17&.99&1.47&1.23&10.2169&11.3650\\
+9&4.72&17&15&.99&1.84&1.40&9.2828&10.5721\\
+10&5.00&19&18&.99&2.23&1.16&7.8986&8.9082\\
+11&5.00&18&18&.99&3.29&2.65&10.8882&13.7198\\
+12&5.30&19&18&.99&3.29&1.82&8.1091&9.8402\\
+13&5.30&17&17&.99&4.30&3.39&10.4519&14.2575\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here pairs$^*$ counts orbits under duality, including singletons.
+Levels counts distinct $\xi$.
+
+Here are details for checking the finite sums. If $i_1\ge\cdots
+\ge i_s$ are the column heights, then
+\[
+ n^2\xi=n\sum_r i_r(n-i_r)
+         +\sum_{r,l}\min(i_r,i_l)(n-\max(i_r,i_l)).
+\]
+This is at least $n(n-1)s+s^2$, so $s\le3$ suffices.
+For each list let $d=\sum i_r$. Form the polynomial of degree at
+most three given by the dual Jacobi--Trudi identity
+\[
+ \sum_h p_h u^h=\det\left[
+    \binom m{i_r-r+l}+u\binom m{i_r-r+l-1}
+                      \right]_{r,l=1}^s ,
+\]
+where out-of-range binomial coefficients are zero.
+Indeed the elementary symmetric functions on the edge have
+the two terms from using or omitting the last variable.
+Thus $D_\lambda=\sum p_h$ and
+\[
+ D_\lambda A_\lambda=\sum_{h=0}^s
+   p_h(d-nh)\frac{\sin((d-nh)\theta)}{\sin\theta}.
+\]
+For example, a single height $i$ has $p_0=\binom mi$,
+$p_1=\binom m{i-1}$. For $i=1$ this gives $D_\lambda A_\lambda=m$.
+Duality replaces each height by $n-i$ and preserves the summand.
+
+For convenience here are the lists in increasing order of the
+Casimir up to ties. Read a word in reverse for the decreasing
+heights, with A, B, C standing for $10,11,12$. Include the dual
+when distinct. The lists can be obtained by testing single
+columns, pairs and triples in the displayed formula for $\xi$.
+\begin{center}\small
+\begin{tabular}{rl}
+5&\texttt{1 2 14 11 13 12 23 22 114 111 124}\\
+6&\texttt{1 2 3 15 11 14 12 13 115 24 22 23 111 125}\\
+7&\texttt{1 2 3 16 11 15 12 14 13 116 25 111 22 24 23 126}\\
+8&\texttt{1 2 17 3 11 4 16 12 15 117 13 14 26 111 22 127 25}\\
+9&\texttt{1 2 18 11 3 4 17 12 118 16 13 111 15 27 14 22 128}\\
+10&\texttt{1 2 19 11 3 4 5 18 12 119 17 13 111 28 16 14 22 15 129}\\
+11&\texttt{1 2 1A 11 3 4 19 12 5 11A 18 111 13 29 17 22 14 12A}\\
+12&\texttt{1 2 1B 11 3 1A 4 12 5 11B 6 111 19 13 2A 22 18 12B 14}\\
+13&\texttt{1 2 1C 11 3 1B 12 4 11C 5 111 6 1A 13 2B 22 12C}
+\end{tabular}
+\end{center}
+All decimal checks here can use $3.14159265358979323846<\pi<
+3.14159265358979323847$ from Machin's formula. Reduce the sine
+arguments modulo $2\pi$ to $[-\pi,\pi]$ and use Taylor's formula
+through degree 35 with the next absolute remainder bound.
+For exponentials divide the argument by 64, use the series
+through degree 20 with twice the first omitted absolute term
+as error, and take the 64th power. Square roots can be bounded
+by squaring rational endpoints. The optional arithmetic checks
+are \texttt{verify/audit\_su\_low.py} and
+\texttt{verify/audit\_su\_middle.py}. The former also compares
+each polynomial with the interlacing character formula.
+
+\subsection{Coverage}
+For $5\le n\le8$, $b\le b_0$ gives $z=2\pi^2 n/(mb)\ge z_0$.
+For $9\le n\le13$, $a\ge2.90$ implies $z\ge6.25$.
+When $b\le b_0$ and $a\le2.90$, the lower bounds on $a$
+for $n=9$, $n=10,11$ and $n=12,13$ are respectively
+$2.09$, $1.97$ and $1.86$, so the four central comparisons apply.
+Together with the long-time sign this proves the geodesic
+assertion throughout degrees five through thirteen.

@@ -1,4 +1,4 @@
-"""Optional check of the five polynomial comparisons and the spectral endpoints.
+"""Optional check of the nine polynomial comparisons and the spectral endpoints.
 
 Requires Python 3.12 and python-flint 0.9.0. Arb encloses the transcendental
 values. The polynomials use only rational arithmetic on the printed data.
@@ -13,6 +13,13 @@ ctx.prec = 192
 
 # Entries of the upper table, in order V, V1, V2, U, P, q^2, Q+.
 upper = {
+    (12, 186): (17385, 20685, 24691, 1, 10001, 243, 1797),
+    (12, 197): (19527, 23050, 27312, 1, 10001, 195, 1623),
+    (10, 197): (19527, 23837, 29273, 1, 10001, 195, 1669),
+    (10, 209): (21884, 26482, 32264, 1, 10001, 153, 1496),
+    (9, 209): (21884, 27059, 33753, 1, 10001, 153, 1525),
+    (9, 250): (30020, 36257, 44288, 1, 10001, 68, 1054),
+    (9, 290): (38005, 45252, 54572, 1, 10001, 31, 736),
     (24, 116): (5026, 5772, 6626, 33, 10002, 983, 3284),
     (24, 132): (7509, 8471, 9554, 11, 10001, 714, 2817),
     (14, 132): (7509, 9232, 11344, 11, 10001, 714, 2918),
@@ -114,6 +121,78 @@ rows = [
         664,
         172,
     ),
+    (
+        12,
+        186,
+        197,
+        5000,
+        4440,
+        1840,
+        1440,
+        1160,
+        940,
+        103515,
+        154680,
+        379,
+        380,
+        2963,
+        778,
+        186,
+    ),
+    (
+        10,
+        197,
+        209,
+        4310,
+        3830,
+        1340,
+        1040,
+        970,
+        770,
+        130883,
+        176298,
+        353,
+        359,
+        2178,
+        737,
+        176,
+    ),
+    (
+        9,
+        209,
+        250,
+        3770,
+        2000,
+        1000,
+        100,
+        800,
+        350,
+        160271,
+        285875,
+        363,
+        382,
+        1680,
+        737,
+        25,
+    ),
+    (
+        9,
+        250,
+        290,
+        2400,
+        1700,
+        280,
+        100,
+        550,
+        350,
+        285875,
+        385155,
+        1490,
+        969,
+        3364,
+        3012,
+        687,
+    ),
 ]
 
 
@@ -144,7 +223,7 @@ def chord(L, endpoint):
 
 def check(row):
     L, lo, hi, g0, g1, h0, h1, c0, c1, e0, e1, *bounds = row
-    bridge = lo == 180
+    bridge = lo >= 180
     scale = 10**5 if bridge else 10**6
     mid = arb(lo + hi) / 200
     b = arb.pi() ** 2 / mid
@@ -152,7 +231,7 @@ def check(row):
     for k, e in ((lo, e0), (hi, e1)):
         t = arb(k) / 100
         if bridge:
-            value = 15 * (1 - arb.pi() ** 2 / (6 * t)) * (1 - 2 * (-t).exp())
+            value = (L + 1) * (1 - arb.pi() ** 2 / (6 * t)) * (1 - 2 * (-t).exp())
         else:
             value = w * (1 - 2 * w) + (1 - 4 * w) * w * (b - 1) / mid * (t - mid)
         demand(value * scale > e, lo, t, value, e)
