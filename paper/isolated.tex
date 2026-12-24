@@ -1,0 +1,1039 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\partial}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={A compact symmetric space with exactly one time of geodesic heat kernel decrease},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 33C45, 65G30}
+\keywords{Heat kernel, geodesic monotonicity, symmetric space, antipodal quotient, interval arithmetic}
+\date{December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying verification code.
+The results have not undergone independent peer review.}
+\title[Exactly one time of geodesic decrease]{A compact symmetric space with exactly one time\\
+of geodesic heat kernel decrease}
+\begin{document}
+\begin{abstract}
+On the quotient of three identical round spheres by simultaneous
+antipodes the heat kernel decreases along all minimizing geodesics
+from its pole at exactly one positive time, in every sphere dimension
+at least two. At this time the decrease is strict. At each other
+time one of two fixed segments has a rise just before the cut.
+The largest increase in the density vanishes quadratically at the
+unique time, with different coefficients on the two sides.
+For three unit two-spheres the unique time lies between
+$0.432396381318$ and $0.432396381319$. As the sphere dimension
+increases, the time is maximal in dimension four and converges to
+$\frac12\log(1+\sqrt2)$. With four or more identical spheres
+one fixed segment witnesses failure at all times. The proof combines
+an angular cut test, inequalities for spherical heat kernels and
+rigorous interval calculations covering the full regions of time
+and space. We also treat unequal sphere dimensions at common radius.
+\end{abstract}
+\maketitle
+
+\section{An isolated heat time}
+
+For the heat equation with generator $\Delta$, call a time $t>0$
+\emph{good} if the heat kernel from each pole is nonincreasing
+on every minimizing geodesic starting there. All our spaces are
+homogeneous, so one pole suffices. Burchard and Mart\'inez
+\cite{BM} studied this property, in particular along unbounded
+sequences of times. The classification in \cite{C} gives a
+dichotomy for compact connected symmetric spaces. Either every
+time is good or the set of good times is finite. Can the latter
+set be nonempty?
+
+For integers $m\ge2$ and $n\ge1$, write
+\[
+ X_{m,n}=(S^m)^n/\{1,\iota\},\qquad
+ \iota(p_1,\ldots,p_n)=(-p_1,\ldots,-p_n)
+\]
+with unit round metrics and their quotient product metric.
+The point symmetries of the product commute with $\iota$.
+
+\begin{theorem}\label{main}
+The good times on $X_{m,n}$ are precisely
+\[
+\begin{array}{c|c}
+ n & \text{good times}\\ \midrule
+ 1,2 &(0,\infty)\\
+ 3 &\{t_m\}\\
+ n\ge4 &\varnothing .
+\end{array}
+\]
+At every good time the decrease is strict on each nonconstant
+minimizing segment. For $n=3$ there are two fixed segments to a
+common point, one exhibiting a positive outgoing endpoint derivative
+for $0<t<t_m$, the other for $t>t_m$. For $n\ge4$ one fixed
+segment has positive outgoing endpoint derivative for all $t>0$.
+\end{theorem}
+
+\begin{theorem}\label{sequence}
+For sphere dimensions two through five the unique times satisfy
+\[
+\begin{array}{c|cc}
+m&\text{strict lower bound}&\text{strict upper bound}\\\midrule
+2&0.432396381318&0.432396381319\\
+3&0.544680797389&0.544680797390\\
+4&0.565815516546&0.565815516547\\
+5&0.564471167659&0.564471167660
+\end{array}
+\]
+The sequence increases through $m=4$ and then decreases strictly.
+With $\rho=\sqrt2-1$,
+\[
+ \lim_{m\to\infty}
+ \frac{t_m-\frac12\log\frac{m+3}{(m+1)\rho}}{m^2\rho^m}
+ =\frac{\sqrt2-2}{4e^2}.
+\]
+\end{theorem}
+
+Thus any prescribed positive time $T$ can be the only good time
+on a six-dimensional compact symmetric space. Take $X_{2,3}$ with
+common radius $\sqrt{T/t_2}$. Even self-convolution need not preserve
+geodesic decrease, since convolution of the good kernel with itself
+gives heat time $2T$.
+
+The case $n=1$ is real projective space. For $n=2$ see also the
+two-factor order proof of \cite[Section 10]{C}. Appendix~\ref{inputs}
+gives direct proofs of both cases and the spherical inputs. The circle case,
+excluded here, has a different list. The good counts are $1,2,4$
+and every other count fails at every time \cite{X}. The scalar
+test below comes from \cite[Section 8]{X}, which also excludes
+$n\ge5$ using two segments. The movement of the critical orbit
+in \cite[Section 4]{S} implies a return to the test position for
+$n=3$. A return alone gives no global inequality. Indeed on a
+product with unequal radii a cut test can vanish at a time when
+geodesic decrease still fails \cite[Section 6]{Q}.
+
+Sections~\ref{cut}--\ref{space} locate a zero and certify the
+spatial inequality there, independently of the uniqueness proof.
+Sections~\ref{early}--\ref{time} rule out other good times.
+Section~\ref{four} proves the assertion for every $n\ge4$.
+Section~\ref{mixed} completes the classification at common radius.
+Section~\ref{rise} quantifies the loss of monotonicity on either
+side of the unique time.
+We give explicit verification procedures and tail bounds. The
+interval computations are parts of the proof.
+
+\section{Two paths to one cut point}\label{cut}
+
+Use probability volume and put $p_m(r)=f_m(\cos r)$ for the heat
+kernel of $S^m$ at time $t$, suppressing $t$ when fixed.
+Write $x_i\in[0,1]$ for angular distances divided by $\pi$ on a lift
+of the product. Up to a positive constant the quotient kernel is
+\[
+ K(x)=\prod_i p_m(\pi x_i)+\prod_i p_m(\pi(1-x_i)).
+\]
+A lifted product segment of shortest arcs to this point minimizes
+on the quotient if and only if
+$\sum x_i\le n/2$, by comparing the two squared distances.
+Every minimizing segment from the pole is obtained in this way,
+and its outgoing endpoint derivative on the unit parameter interval
+is $\sum_i x_i\dd_{x_i}K$.
+
+We use the following spherical facts. Put $w_m=-\dd_r\log p_m$.
+It is positive and strictly concave on the interior of $[0,\pi]$,
+vanishes at the endpoints and satisfies $w_m>w_{m+2}$ in the
+interior. At each interior angle $w_m$ is nonincreasing in time and
+$tw_m\le r/2$. See Appendix~\ref{inputs} and the stronger
+scaled comparison in \cite[Theorem 5.1]{R}. The dimension shift is
+\[
+ -p_m'(r)=(m+1)e^{-mt}\sin r\,p_{m+2}(r).
+\]
+It follows by differentiating the spherical expansion, or the
+equation in $\cos r$ and normalizing \cite[Section 5]{Q}.
+
+Set $H_m=z_m(1)$ and define, for $0<v\le1$,
+\[
+ z_m(v)=\log\frac{p_m(\pi(1-v)/2)}{p_m(\pi(1+v)/2)},
+ \qquad
+ F_m(v)=H_m-\frac{z_m(v)}{v}+z_m(v)-z_{m+2}(v)
+ .
+\]
+With $z_m(0)=0$ the function $z_m$ is strictly concave since its derivative is
+$\pi/2$ times the sum of $w_m$ at the two indicated angles.
+Also $z_m-z_{m+2}$ increases strictly in $v$. Thus $F_m$ is
+strictly increasing in $v$ at fixed time.
+
+Let $L=n-1\ge2$ and use the two lifts
+\begin{equation}\label{lifts}
+ x=(1,u,\ldots,u),\qquad {\bf1}-x,\qquad u=(1-1/L)/2 .
+\end{equation}
+Both segments minimize. Their outgoing derivatives have signs
+$\operatorname{sgn} F_m(1/L)$ and its negative, respectively.
+Indeed the pole coordinate contributes zero and the remaining
+partials are equal. Using the dimension shift the sign of a free
+partial is that of
+\[
+ f_m(1) f_m(-c)^{L-1} f_{m+2}(-c)
+ -f_m(-1) f_m(c)^{L-1} f_{m+2}(c),
+ \qquad c=\sin(\pi/(2L)).
+\]
+Taking the log ratio gives $F_m(1/L)$. At a zero all partials
+vanish. Our main scalar equation is therefore
+\begin{equation}\label{eq}
+ H_m=z_m(1/2)+z_{m+2}(1/2).
+\end{equation}
+
+
+\section{Locating the candidate}\label{bracket}
+
+We use two normalizations to retain information when the kernel
+is close to constant. Put
+\[
+ q=e^{-t},\qquad b=(m+1)q^m,\qquad
+ a=\frac{m+3}{2(m+1)}q^2,\qquad a_0=\rho/2.
+\]
+The spherical harmonic expansion, with $P_j(1)=1$, is
+\begin{align*}
+ f_m(z)&=\sum_{j\ge0} d_j q^{j(j+m-1)}P_j(z),\qquad
+ d_j=\binom{j+m}m-\binom{j+m-2}m,\\
+ (j+m-1)P_{j+1}&=(2j+m-1)zP_j-jP_{j-1},
+ \qquad P_0=1,\quad P_1=z .
+\end{align*}
+Indeed the eigenvalues and dimensions follow by restricting harmonic
+polynomials. The radial eigenvalue equation gives the normalized
+Gegenbauer polynomial, and the diagonal of the projection has
+constant value $d_j$ by its trace. For $\lambda=(m-1)/2$,
+\[
+ d_jP_j(\cos r)=\left(1+\frac j\lambda\right)
+ \sum_{k=0}^j\frac{(\lambda)_k(\lambda)_{j-k}}{k!(j-k)!}
+                   \cos((j-2k)r)
+\]
+by multiplying the binomial series for $(1-he^{\pm ir})^{-\lambda}$
+and comparing coefficients of $h^j$. The cosine coefficients are
+nonnegative and sum to $d_j\le(m+1)^j$ by the dimension of the
+tensor power. Thus $h$ angular derivatives cost at most $j^h$ in
+this bound.
+
+Separate even and odd degrees by writing
+\[
+ p_m(r)=W(r)+bO(r),\qquad W(r)=1+b^2 E(r).
+\]
+The leading terms of $E,O$ are $a(\cos^2 r-1/(m+1))$ and
+$\cos r$, respectively. For three factors define, in radians,
+\begin{align}
+ P(r)&=\frac{K(r/\pi)/2-1}{b^2}
+       =\frac{W_1 W_2 W_3-1}{b^2}
+           +\sum_{i<j} O_i O_j W_k,\qquad \{i,j,k\}=\{1,2,3\},
+           \label{product}\\
+ D(x)&=-\sum_{i=1}^3 x_i P_{r_i}(\pi x).\label{radial}
+\end{align}
+Subscripts on $W,O$ indicate evaluation at $r_i$.
+The required sign is $D\ge0$. At $V_E=(1,1/4,1/4)$ its sign is
+opposite to that of $F_m(1/2)$. In the model retaining just the
+leading terms of $E,O$ and setting $b^2=0$ after cancellation,
+$D(V_E)=(a-a_0)/2$. This suggests the parameter for the uniform
+calculation.
+
+\begin{lemma}\label{root}
+For $2\le m\le24$ equation \eqref{eq} has a solution in
+$(l_m, l_m+1)10^{-12}$, where the following integers are read
+in increasing dimension across each row.
+\[
+\begin{array}{r|rrrr}
+m &\multicolumn{4}{c}{l_m}\\\midrule
+2\text{--}5&432396381318&544680797389&565815516546&564471167659\\
+6\text{--}9&556742222305&547610657015&538768568561&530758754414\\
+10\text{--}13&523691003407&517512903856&512119305162&507397115288\\
+14\text{--}17&503242538231&499566342187&496294096286&493364523849\\
+18\text{--}21&490727369991&488341359928&486172445855&484192375320\\
+22\text{--}24&482377550070&480708125899&479167304504&
+\end{array}
+\]
+For every $m\ge25$ there is a solution with $|a-a_0|<10^{-6}$.
+All brackets are contained in $t>2/5$.
+\end{lemma}
+
+\begin{proof}
+For the finite list use the cosine expansion through degree twelve.
+Throughout these brackets $q<2/3,\ b<2$. The neglected terms in
+both $E$ and $O$, including any derivative through order three,
+have absolute sum at most
+\[
+ 2\cdot 2^{12}(2/3)^{13\cdot12}13^3.
+\]
+Indeed the majorants $j^3 b^{j-i}q^{j(j-1)}$, $i=2,1$, have ratio
+below $1/2$ starting at thirteen. For $m\ge25$ use $q\le0.65$ and
+$b\le B=26(0.65)^{25}$. Enclose $1/(m+1)$ by $[0,1/26]$ and
+$b^2$ by $[0,B^2]$. Use just the leading terms above. The tail of
+derivative order $h\le3$ is bounded by
+\[
+ 2B^2(0.65)^{j(j-1)} j^h,\qquad
+ j=4\text{ for }E,\quad j=3\text{ for }O,
+\]
+by the same ratio argument. In the first term of \eqref{product}
+cancel $b^2$ from a differentiated $W$ before evaluating.
+
+With these enclosures the routine \texttt{check\_bracket} in
+\texttt{check\_isolated.py} evaluates \eqref{radial} at $V_E$.
+It gives a strictly positive result at the earlier endpoint
+(the larger $a$) and a strictly negative one at the later endpoint
+in every case. Continuity proves the claim.
+\end{proof}
+
+\section{All minimizing segments at the candidate time}\label{space}
+
+\begin{proposition}\label{good}
+At every time in the closed bracket of Lemma~\ref{root},
+$D$ attains its minimum on the ordered minimizing region only at
+vertices. At a solution of \eqref{eq} in this bracket it vanishes
+at all six vertices and is strictly positive elsewhere.
+\end{proposition}
+
+\begin{proof}
+Order the angles as $1\ge x_1\ge x_2\ge x_3\ge0$ and impose
+$\sum x_i\le3/2$. Label the vertices by
+\[
+\begin{array}{lll}
+ V_A=(0,0,0),& V_B=(1,0,0),& V_C=(1,1/2,0),\\
+ V_D=(3/4,3/4,0),& V_E=(1,1/4,1/4),& V_F=(1/2,1/2,1/2).
+\end{array}
+\]
+The tetrahedra $ABCE,ACDE,ADEF$ cover this region. They cone from
+$A$ to the face $x_1=1$ and the two triangles of $\sum x_i=3/2$
+split along $DE$.
+
+At $A,B$ the first partials of the kernel vanish by evenness at
+each pole. At $C,F$ use the simultaneous complement symmetry,
+interchanging the two pole coordinates at $C$. At a root of
+\eqref{eq} use Section~\ref{cut} at $E$, then complementation and
+a permutation at $D$. Thus $D$ vanishes at all six vertices at
+the root. The following directions
+$h$ have exactly zero derivative of $D$ at the indicated vertex.
+\[
+\begin{array}{c|l}
+ A&\text{all}\\
+ B& h_1=0\\
+ D& h_1+h_2=h_3=0\\
+ E& h_1=h_2+h_3=0\\
+ F& h_1+h_2+h_3=0
+\end{array}
+\]
+These follow from \eqref{radial}, evenness in coordinates based at
+zero and permutation symmetry among equal coordinates. The proof
+uses no directional identity at $C$.
+
+Here is the local test used on the subdivision. Choose a center $y$
+which is a vertex of the current tetrahedron or one of the six
+original vertices. Write the tetrahedron vertices as $y+v_i$.
+Use the coordinate box containing them and $y$ to enclose the
+Hessian of $D$ in an interval matrix $\mathcal H$. Write
+$D_0=D(y)$ and $d_i=\nabla D(y)\cdot v_i$. Require
+\begin{align}
+ &D_0\ge0,\qquad 2D_0+d_i\ge0,\nonumber\\
+ &2D_0+d_i+d_j+v_i^T\mathcal H v_j>0
+                 \qquad(v_i,v_j\ne0,\ \text{including }i=j).
+                 \label{local}
+\end{align}
+Indeed if $v=\sum\alpha_i v_i$ with barycentric weights, Taylor's
+formula gives
+\[
+ 2D(y+v)=\sum_{i,j}\alpha_i\alpha_j
+       (2D_0+d_i+d_j+v_i^T H_* v_j),\quad
+ H_*=2\int_0^1(1-u)\nabla^2D(y+uv)\,du.
+\]
+The matrix belongs to $\mathcal H$. If $v\ne0$, some positive weight
+has $v_i\ne0$ and its diagonal term is strictly positive. A center
+other than an original vertex must itself pass $D_0>0$.
+
+For reproducibility the derivatives used are, for $|I|\le2$,
+\[
+ \dd_x^I D=-\pi^{|I|}
+   \left(\sum_j x_j P_{I+e_j}+\frac{|I|}{\pi}P_I\right)
+\]
+with derivatives of $P$ in radians. Use \eqref{product} and the
+bounds of Lemma~\ref{root} for the entire closed bracket in each
+case. At an original vertex $y$ apply the test to $D(x)-D(y)$,
+so the constant term is exactly zero even away from the root.
+The directional identities hold at every time. The program also
+checks that the enclosures of these derivatives and of the original
+vertex values over the bracket contain zero. At any other center
+apply the test directly to $D$. Since $D(V_A)=0$, either test
+proves strict inequality above the vertex minimum except possibly
+at the original center itself.
+
+The routine \texttt{cover} chooses an original vertex when present.
+Otherwise it tries the vertex with smallest estimated $D$ and, if
+positivity there is undecided, uses a nearest original vertex as
+external center. Floating point selection of a center never decides
+a sign. If \eqref{local} fails to certify a tetrahedron, bisect one
+of its longest edges, replace each of the endpoints in turn by the
+midpoint, and test both children. Vertex coordinates are integers
+in units $2^{-25}$, with exact divisibility tested at every split.
+The calculation closes on $13\,341$ tetrahedra over the 24 cases
+with maximum depth 27.
+\end{proof}
+
+Every proper interior point of a nonconstant minimizing segment
+has $\max x_i<1$ and $\sum x_i<3/2$. None of the six zeros is such
+a point. This proves strict decrease along the whole segment by
+integration, including when the endpoint derivative is zero.
+
+\section{Keeping the early sign}\label{early}
+
+For the rest of the proof write $z=z_m(1/2)$ and define
+\[
+ d=z-z_{m+2}(1/2)=\log\frac{w_m(3\pi/4)}{w_m(\pi/4)},
+ \qquad G=2z-H_m,\qquad F_m(1/2)=d-G.
+\]
+The dimension shift gives the second expression for $d$.
+In particular $0<d<\log3$ by dimension comparison and strict
+concavity from the origin. We seek $G>d$. Write $s=mt$.
+
+\begin{lemma}\label{short}
+For $m=2$ and $t\le1/512$, or $3\le m\le24$ and $t\le1/256$,
+we have $G>\log3$.
+\end{lemma}
+\begin{proof}
+Iteration gives $z\ge z_1(1/2)-\lfloor m/2\rfloor\log3$.
+For even $m$ first compare with $m+1$. The periodized Gaussian
+on the circle gives $z_1(1/2)\ge\pi^2/(8t)-0.01$ for $t\le1/256$.
+Keep only the nearest image in the numerator. In the denominator
+at $3\pi/4$, distances start at $3\pi/4,5\pi/4,11\pi/4,\ldots$,
+and successive Gaussian ratios are at most $e^{-\pi^2/(4t)}$.
+
+We need the enhancement at the antipode. If $V_j$ denotes the
+volume of $S^j$, then for $u>0$,
+\[
+ p_m(u,r)\ \ge\ e^{-r^2/(4u)}
+     \max\{p_m(u,0),\,V_m(4\pi u)^{-m/2}\}.
+\]
+For the first bound integrate $uw_m\le r/2$. For the second,
+the displayed Gaussian with Euclidean prefactor is a heat
+subsolution since $r\cot r\le1$ in the radial equation. The
+initial mass in probability volume is one. The boundary flux
+at $\pi$ vanishes since $m>1$, so the inequality holds weakly
+on the whole sphere. Equivalently apply the heat semigroup to the
+subsolution starting at a positive time and let that time tend to
+zero.
+
+Split the heat time in half at the antipode, using the first bound
+on one half and the second on the other. Since $p_m(t/2,0)\ge
+p_m(t,0)$ by the positive spectral coefficients, we obtain
+\begin{align*}
+ e^{\pi^2/(4t)-H_m}
+ &\ge\frac{V_{m-1}}{(2\pi t)^{m/2}}
+  \int_{-\sqrt t}^{\sqrt t}e^{-v^2/t}\cos^{m-1}v\,dv\\
+ &\ge\frac43(1-(m-1)t/2)t^{-1/2}(mt)^{-(m-2)/2}.
+\end{align*}
+Here $v=r-\pi/2$. Use $e^{-v^2/t}\ge1-v^2/t$,
+$\cos v\ge1-v^2/2$, and $\Gamma(m/2)\le(m/2)^{m/2-1}$
+by the gamma recurrence starting at $m=2,3$. The last line exceeds
+$3^{2\lfloor m/2\rfloor+1} e^{0.02}$. It suffices to take the
+largest $t$ in the lemma and round the prefactor down to $1.30$
+for $m=2$, $1.25$ otherwise. The 23 scalar comparisons are included
+in \texttt{check\_isolated\_times.py}. Combining with the lower
+bound for $z$ proves the lemma.
+\end{proof}
+
+\subsection*{Slope, curvature and the antipodal derivative}
+In this section let $P=w_m(\pi/2)$ and $M=-w_m'(\pi)$, with the
+prime indicating an angular derivative. We first show
+\begin{equation}\label{curvature}
+ mM\le\frac{\pi^2}{4t^2},\qquad
+ G\ge \frac{P^2}{1/(2t)+\pi^2/(4mt^2)} .
+\end{equation}
+At the antipode $\dd_t\log p_m(t,\pi)=mM$ by the radial Laplacian.
+Write the kernel by the semigroup at $t/2$. Differentiation and
+integration by parts give $mM$ as a weighted average of
+$w_m(t/2,r) w_m(t/2,\pi-r)$, the weights being proportional to the
+product of the two half-time kernels. The gradients of the two
+distance functions are opposite. The product is at most
+$r(\pi-r)/t^2$, proving the first bound.
+
+For the second use the positive measure $d\mu=-w_m''(r)\,dr$
+and $x=\min(r,\pi-r)$. The Dirichlet Green function on $[0,\pi]$
+gives $P=\int(x/2)\,d\mu$ and $G=\int g\,d\mu$ with
+\[
+ g=\begin{cases}
+ x^2/2& x\le\pi/4,\\
+ \pi^2/16-(x-\pi/2)^2/2& x\ge\pi/4 .
+ \end{cases}
+\]
+Indeed $-g''$ is one on the central half and minus one elsewhere,
+and $g$ vanishes at the ends. Since $g\ge x^2/4$, Cauchy--Schwarz
+gives $P^2\le G(w_m'(0)+M)$. Use $tw_m'(0)\le1/2$.
+
+\subsection*{Power sums at the equator}
+We use just the product part of \cite[Theorem 1.1 and Section 3]{Z},
+recalled in Appendix~\ref{inputs}.
+After the affine change from $(1+z)/2$ to $z$ it reads
+\[
+ f_m(z)/f_m(0)=\prod_i(1+c_i z),\qquad
+ 0<c_i<1,\qquad \sum_i c_i<\infty.
+\]
+In fact a zero $-s_i$ in the old variable gives $c_i=1/(1+2s_i)$.
+Write $P_j=\sum_i c_i^j$ in this section. Thus $P=P_1$,
+$M=\sum c_i/(1-c_i)$. Set $R=P_2/P^2$ and $r_*=P_2/P$.
+We claim
+\begin{equation}\label{powers}
+ P\ge b,\qquad P\le\frac b{1-2b/m}\quad(2b<m),\qquad
+ R\le(e^{4t}-1)/2.
+\end{equation}
+Indeed, substituting the series of $\dd_z\log f_m$ near zero into
+$\dd_t f_m=(1-z^2)f_m''-mz f_m'$ gives
+\begin{align*}
+ \dot P&=-mP-2PP_2+2P_3,\\
+ \dot P_2&=-(2m+2)P_2+2P^2-4PP_3-2P_2^2+6P_4 .
+\end{align*}
+Since $P_3\le PP_2$ and $P_2\le P$, we have
+$-mP-2P^2\le\dot P\le-mP$. Use $P/b\to1$ as $t\to\infty$
+from the spectral series, integrating the inequalities for
+$e^{mt}P$ and $e^{-mt}/P$. Finally
+\[
+ \dot R=2-2R+\frac{-4PP_3+2P_2^2+6P_4}{P^2}
+                     -4R\,P_3/P\le2+4R
+\]
+by $P_2^2\le PP_3$ and $P_4\le P_2$. To see that $R\le1/P\to0$
+as $t\downarrow0$, apply the dimension shift at the equator,
+\[
+ w_m(\pi/2)-w_{m+2}(\pi/2)=P_2/P\le1 .
+\]
+This holds from dimension one onwards by the same product argument.
+By dimension comparison
+$P\ge w_1(\pi/2)-\lfloor m/2\rfloor$. For $t\le1/25$ the
+periodized Gaussian gives $tw_1(\pi/2)>0.78$. Indeed in the
+weighted mean of $(\pi/2+2\pi k)/2$ the total loss from negative
+$k$ relative to $\pi/4$ is at most
+$\pi\sum_{j\ge1}j e^{-j\pi^2/(2t)}$. This proves the limit
+and hence \eqref{powers}.
+
+\begin{lemma}\label{many}
+For $m\ge25,\ s\le1$ and for $m\ge256,\ t\le1/16$, we have $G>d$.
+\end{lemma}
+\begin{proof}
+For $s\le4/5$ and $m\ge25$ the preceding equatorial comparison
+gives $tP>0.78-s/2\ge0.38$. For $4/5\le s\le1$ use
+$tP\ge(1+1/m)s e^{-s}$. Thus by \eqref{curvature}
+\[
+ G\ge \frac{\min\{25(0.38)^2,(26^2/25)(4/5)^2e^{-8/5}\}}
+                {\pi^2/4+1/2}>\log3 .
+\]
+For $m\ge256$ and $1\le s\le3$, use $P\ge b$ in
+\eqref{curvature} to get
+$G\ge m s^2 e^{-2s}/(\pi^2/4+s/2)>\log3$, even at $s=3$.
+
+It remains to cover $s\ge3,\ t\le1/16,\ m\ge256$. Take
+$c=1/\sqrt2$. From the logarithmic derivative of the product,
+\[
+ d=2\atanh\left(c\,\frac{\sum_i c_i^2/(1-c^2c_i^2)}
+                             {\sum_i c_i/(1-c^2c_i^2)}\right)
+       \le 2\atanh(\sqrt2 r_*)
+\]
+whenever $\sqrt2r_*<1$, as will hold below. Also
+\begin{equation}\label{loss}
+ \frac G P\ge 2\sqrt2-2-
+       r_*\log\left(1+\frac{M/P-1}{2r_*}\right).
+\end{equation}
+To see this, a single factor $u=c_i$ contributes to $G$ the amount
+$4\atanh(cu)-2\atanh u$. Its loss below $(2\sqrt2-2)u$ is
+\[
+ \sum_{k\ge1}\frac{2(1-2^{1/2-k})}{2k+1}u^{2k+1}
+ \ \le\ u^2\sum_{k\ge1}\frac{1-2^{-k}}k u^k
+ =u^2\log\left(1+\frac{u}{2(1-u)}\right).
+\]
+The inequality holds termwise. Apply Jensen's inequality with
+weights $c_i^2/P_2$, using $\sum c_i^3/(1-c_i)\le M-P$.
+
+By \eqref{curvature} and \eqref{powers}, $M/P\le
+U(s)=\pi^2 e^s/(4s^2)$. Thus it suffices that
+\begin{equation}\label{budget}
+ r_*\log\left(1+\frac{U-1}{2r_*}\right)+
+ 2R\,\frac{\atanh(\sqrt2r_*)}{r_*}<2\sqrt2-2 .
+\end{equation}
+Each term increases in each of its positive inputs for $U\ge1$.
+For $3\le s\le16$ use
+\[
+ R\le (e^{s/64}-1)/2,\qquad
+ r_*=RP\le\frac{(e^{s/64}-1)257e^{-s}}{2(1-257e^{-s}/128)} .
+\]
+These are \eqref{powers} at the worst dimension 256, since
+$m(e^{4s/m}-1)$ and $(m+1)/m$ decrease in $m$. The last bound
+decreases with $s$ by logarithmic differentiation. On the seven
+intervals with endpoints
+\[
+ 3,\quad 13/4,\quad 7/2,\quad4,\quad5,\quad6,\quad8,\quad16
+\]
+use the left endpoint for $r_*$ and the right for $R,U$.
+In each case $\sqrt2r_*<1$ and \eqref{budget} holds with slack
+greater than $0.02$ (routine \texttt{middle}).
+
+For $s\ge16$, $e^{4t}-1\le4te^{1/4}$ gives $r_*\le3s e^{-s}$
+by \eqref{powers}. Here $R<0.143,\ U\le e^s$. Substituting the
+upper bounds, the first term of \eqref{budget} is at most
+$6s^2 e^{-s}<0.001$ and the second is below $0.41$.
+\end{proof}
+
+\section{Uniqueness and dimension dependence}\label{time}
+
+\begin{proposition}\label{unique}
+For each $m\ge2$ the function $F_m(1/2)$ has just one zero as a
+function of $t$. The zero is simple, with positive time derivative.
+\end{proposition}
+\begin{proof}
+We first fill the remaining bounded early ranges, then analyze the
+late ranges including the candidate.
+
+\subsection*{Endpoint comparisons}
+Check $F_m(1/2)<0$ on the following intervals.
+\[
+\begin{array}{c|c}
+ m & \text{time interval}\\ \midrule
+ 2 &[1/512,2/5]\\
+ 3,\ldots,24 &[1/256,2/5]\\
+ 25,\ldots,255 &[1/m,10/m]
+\end{array}
+\]
+Both $H_m$ and $z_m(1/2)+z_{m+2}(1/2)$ decrease with time by the
+slope inequality in Section~\ref{cut}. On a subinterval $[u,v]$,
+compare the exponential of the former at $u$ with that of the latter
+at $v$. These are ratios of positive densities evaluated at
+$\pm1,\pm1/\sqrt2$ in the cosine variable. If the first ratio
+is strictly smaller, accept. Otherwise bisect.
+
+For clarity, compute the densities by the recurrence of
+Section~\ref{bracket} using rational values of
+$2^{j/2}P_j(1/\sqrt2)$. For sphere dimension $l=m$ or $m+2$
+bound the tail starting at $N$ by $2d_N q^{N(N+l-1)}$ with $d_N$
+in dimension $l$. The program verifies $N\ge2l$ and
+$3q^{2N+l}<1/2$. These suffice since
+$d_{j+1}/d_j\le3$ for $j\ge2l$ by the binomial formula.
+Use increased precision at small times to retain the small
+antipodal values. Require strictly positive denominator bounds
+before division. The routine \texttt{cover\_times} closes the
+table on $14\,167$ intervals with maximum depth 17.
+
+\subsection*{A polynomial expression for the late sign}
+For $L=2,3$ and $c=\sin(\pi/(2L))$ put
+\[
+ T_L=\frac{ f_m(-1) f_m(c)^{L-1} f_{m+2}(c)
+           -f_m(1) f_m(-c)^{L-1} f_{m+2}(-c)}{2b}.
+\]
+The sign is opposite to that of $F_m(1/L)$, also for the
+derivatives at zeros when both are differentiated in the same
+variable. Write the three pairs $f_m(\pm1), f_m(\pm c),
+f_{m+2}(\pm c)$ as $U_i\pm bV_i$, with labels $i=1,c,d$,
+respectively. Use the same $b$ throughout. In particular
+\begin{equation}\label{T}
+ T_2=-V_1U_cU_d+U_1V_cU_d+U_1U_cV_d-b^2V_1V_cV_d .
+\end{equation}
+
+For $2\le m\le24$ take $0\le q\le17/25$, covering $t\ge2/5$.
+Use the spectral polynomials through degree nineteen for $U_i,V_i$
+and their $q$ derivatives, canceling powers of $q$ symbolically.
+A tail bound for each is $10^{-18}$, also valid for the value
+tails after removing a factor $q^2$. Indeed
+\[
+ \sum_{j\ge20}27^j j(j+25)(0.68)^{j^2-3}<10^{-18}
+\]
+by a first-term bound and ratio below $1/2$.
+The routine \texttt{late} bisects in $q$ with three possible
+acceptance tests. Accept if the derivative of \eqref{T} in $q$ is
+strictly positive, if $T_2<0$ strictly below the bracket, or if
+$T_2>0$ strictly above it. Here the bracket is in $q$, reversing
+the time endpoints. The result is 251 intervals at maximum depth
+11. Thus every zero has strictly positive $q$ derivative.
+Two successive such zeros are impossible. The candidate exists
+by Lemma~\ref{root}.
+
+\subsection*{Uniform late estimates}
+Take $25\le m\le255,\ t\ge10/m$, or $m\ge256,\ t\ge1/16$.
+Then $\eta=(m+3)q^m<0.014$. In the three pairs replace
+\begin{equation}\label{leading}
+ (U_1,U_c,U_d)\longmapsto(1,1,1),\qquad
+ (V_1,V_c,V_d)\longmapsto(1,c,2ac).
+\end{equation}
+Each error is bounded by $2\eta^2$ and its time derivative by
+$12m\eta^2$. In fact even terms from $j=2$ are bounded by $\eta^j$,
+odd terms from $j=3$ by $1.08\eta^{j-1}$, and differentiation
+costs at most $mj^2$ for these degrees. For $L=2$ the first three
+products in \eqref{T} with \eqref{leading} give
+$T^0_2=\sqrt2(a-a_0)$. Consequently
+\begin{equation}\label{errors}
+ |T_2-T^0_2|\le30\eta^2,\qquad
+ |\dd_t(T_2-T^0_2)|\le200m\eta^2 .
+\end{equation}
+For instance all individual factors and replacements have modulus
+below $1.1$, with derivative bounded by $2+12m\eta^2$.
+Telescope the differences, using $b^2\le\eta^2$ and
+$|\dd_t b^2|=2mb^2$ for the last term.
+
+At any zero $|a-a_0|\le22\eta^2<0.01$, so $q^2<0.435$.
+Now $200m(m+3)^2(0.435)^m<0.01$ from $m=25$ onwards.
+Hence $\dd_t T_2<0$ there since $\dd_t T^0_2=-2\sqrt2 a$.
+Again all zeros have the same crossing direction. The late ranges
+contain the brackets of Lemma~\ref{root}, and all earlier times
+were covered by Lemmas~\ref{short}, \ref{many} and the endpoint
+comparisons. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sequence}]
+Write $\tau_m=\frac12\log((m+3)/((m+1)\rho))$.
+The brackets compare consecutive times through dimension 25.
+For $m\ge25$, using $q^2<0.435$ once more in $|a-a_0|\le22\eta^2$
+gives $q^2<0.416$ at the root. Taking logarithms gives
+\[
+ |t_m-\tau_m|\le60(m+3)^2(0.416)^m .
+\]
+Twice this bound is smaller than $1/((m+2)(m+3))$ by comparison
+at 25 and decreasing ratio thereafter. This suffices since
+$\tau_m-\tau_{m+1}=\frac12\log(1+2/((m+1)(m+4)))$
+is at least that large.
+
+To extract the first correction evaluate \eqref{T} at $t_m$,
+where $q^2\to\rho$ and $2a\to\rho$. The differences from
+\eqref{leading} divided by $b^2$ have the following limits.
+\[
+\begin{array}{c|ccc}
+ &1&c&d\\\midrule
+ U&\rho/2&\rho/4&\rho^3/4\\
+ V&\rho^3/6&\rho^3 c^3/6&\rho^6 c^3/6
+\end{array}
+\]
+Only degrees two and three contribute, since $\eta/b\le1.08$
+and the remaining terms are $O(b^4)$ before division. For example
+$d_3P_3(z)=(m+1)(m+5)((m+3)z^3-3z)/6$, and the shift to $m+2$
+adds a factor $q^{2j}$ to the spectral power. Thus
+\begin{align*}
+ \lim_{m\to\infty}(T_2-T_2^0)/b^2
+ &=\frac{c^3(\rho^3+\rho^6)-\rho^3}{6}
+          -\frac{c(\rho+\rho^4)}4
+   =\sqrt2-\frac32 .
+\end{align*}
+Here $c(1+\rho)=1$ and $\rho/2$ cancels the contribution
+$\rho c^2$ of the last product. Since $m(t_m-\tau_m)\to0$,
+$b^2/(m^2\rho^m)\to e^{-2}$. Apply the mean value theorem to
+$T_2^0$ between the root and $\tau_m$. Its time derivative tends
+to $-\sqrt2\rho$, giving the stated limit.
+\end{proof}
+
+\section{Four or more factors}\label{four}
+
+For $t\le t_m$, strict increase of $F_m$ in its argument gives
+$F_m(1/3)<F_m(1/2)\le0$. We show $T_3>0$ for $t\ge2/5$,
+which overlaps this range. Here $c=1/2$, $0<q<0.68$, and
+\begin{align*}
+ T_3={}&U_d U_c(2V_cU_1-V_1U_c)+U_1 U_c^2 V_d\\
+       &+b^2(U_1V_c^2V_d-V_1V_c^2U_d-2V_1U_cV_cV_d).
+\end{align*}
+For $2\le m\le24$ set $X_i=(U_i-1)/q^2$ and
+$Y_i=(V_i-v_i)/q^2$, with $(v_1,v_c,v_d)=(1,1/2,0)$.
+Divide by $q^2$ analytically before enclosing. The first
+parenthesis divided by $q^2$ becomes
+$2Y_cU_1+X_1-Y_1U_c-X_c$. The second term uses $V_d/q^2=Y_d$,
+and the last line uses $b^2/q^2=(m+1)^2q^{2m-2}$.
+Using the same tail bound as in Section~\ref{time} and the rational
+recurrence at $1/2$, the routine \texttt{four} certifies positivity
+on $[0,17/25]$ for the extended expression over 75 intervals,
+maximum depth eight.
+
+For $m\ge25$, substitution of \eqref{leading} in the first line
+gives $a$. The error for the full expression is at most $50\eta^2$,
+by telescoping the four products counted with multiplicity, using
+the bounds following \eqref{leading}. Indeed
+$4\cdot4\cdot 2(1.1)^3+4(1.1)^4<50$.
+Since $\eta/q\le28(0.68)^{24}$, this error is below $q^2/2$.
+Thus $F_m(1/3)<0$ for all positive times.
+For every $L\ge3$, $F_m(1/L)\le F_m(1/3)$, so the complementary
+lift in \eqref{lifts} always exhibits a rise. For $L=2$ this lift
+works before $t_m$ and the first lift works after $t_m$, by
+Proposition~\ref{unique}. Together with Proposition~\ref{good}
+this finishes the proof of Theorem~\ref{main}.
+
+\section{Different sphere dimensions}\label{mixed}
+
+\begin{corollary}\label{all}
+Consider any finite product of positive-dimensional round spheres
+of common radius modulo simultaneous antipodes. If two dimensions
+differ, no positive time is good. Thus Theorem~\ref{main} together
+with the circle list in Section 1 exhausts all possibilities, with
+times multiplied by the squared radius.
+\end{corollary}
+\begin{proof}
+Scale to unit radius. For three or more factors this is
+\cite[Theorem 1.2]{Q}. Indeed take angles $\pi,0$ on two factors
+of distinct dimensions and $\pi/2$ elsewhere. The complementary
+lift has the same length. The two product values differ since their
+ratio involves the two unequal $H_m$ by dimension comparison.
+Only equatorial coordinates contribute to the radial derivative,
+and their logarithmic slopes are positive. Thus the two derivatives
+have strictly opposite signs.
+
+For two spheres of dimensions $i,j$ use radian coordinates $r_1,r_2$
+and denote the sum of the two products by $k$. On the minimizing
+edge $r_1+r_2=\pi$, a good time requires $r\cdot\nabla k\le0$.
+At $r_0=(\pi/2,\pi/2)$ the gradient vanishes. The restriction
+of $r\cdot\nabla k$ to the edge therefore has a maximum there.
+Differentiating along $(1,-1)$ gives
+\[
+ 0=r_0^T\nabla^2 k(r_0)(1,-1)^T
+   =\frac\pi2(k_{11}-k_{22})(r_0).
+\]
+But the dimension shift gives
+\[
+ \frac{k_{11}}{k}(r_0)
+ =\frac{f_i''(0)}{f_i(0)}
+ = w_i(\pi/2) w_{i+2}(\pi/2)
+\]
+and similarly with $j$ for the second coordinate. The shift holds
+also from dimension one by the circle Fourier series. Each factor
+decreases strictly with dimension, a contradiction.
+\end{proof}
+
+\section{The size of the rise}\label{rise}
+
+A good time requires the vanishing of two natural measures of
+failure. For $n=3$ let $k_t(x)=K(x)/2$, the density in probability
+volume, and put
+\begin{align*}
+ J_t(x)&=x\cdot\nabla_x k_t(x)=-\pi b^2D(x),\\
+ B(t)&=\max_x J_t(x),\qquad
+ A(t)=\max_{x,\,0\le h\le1}\bigl(k_t(x)-k_t((1-h)x)\bigr).
+\end{align*}
+The maxima range over all minimizing lifts. Thus $B$ uses endpoint
+derivatives with the segments parametrized on $[0,1]$. The quantity
+$A$ measures the largest increase in the density itself between
+any two ordered points of a minimizing segment.
+
+\begin{theorem}\label{rates}
+Let $j(t)=J_t(V_E)$. On the entire closed bracket of
+Lemma~\ref{root},
+\[
+ B(t)=\max\{j(t),-3j(t)\}.
+\]
+Except at $t_m$ the maximizing angular triple is unique up to
+permutation. It is $V_D$ before $t_m$ and $V_E$ after $t_m$.
+Write $\alpha=j'(t_m)>0$ and, with derivatives in $x$, put
+\[
+ p=\dd_{11}k_{t_m}(V_E),\qquad
+ H=(\dd_{22}+\dd_{23})k_{t_m}(V_E).
+\]
+Both are positive. As $\epsilon\downarrow0$,
+\[
+ A(t_m-\epsilon)\sim\frac{4\alpha^2}H\epsilon^2,\qquad
+ A(t_m+\epsilon)\sim\frac{4\alpha^2}{H+8p}\epsilon^2.
+\]
+In particular the earlier rise is larger at equal sufficiently
+small offsets from the unique time.
+\end{theorem}
+\begin{proof}
+Complementation and a permutation carry $V_E$ to $V_D$.
+The pole coordinate has zero partial derivative, and $1/4$
+in each free coordinate is replaced by $3/4$ with the opposite
+partial derivative. Thus $J_t(V_D)=-3j(t)$ for every $t$.
+The other four vertex values are zero. Proposition~\ref{good}
+gives the exact maximum. By the formula in Section~\ref{cut},
+$j$ is a smooth positive multiple of $\exp(F_m(1/2))-1$.
+Proposition~\ref{unique} gives $\alpha>0$ and the claimed switch.
+
+For $p$ the sign is that of
+$f_m'(-1)f_m(c)^2-f_m'(1)f_m(-c)^2$, with $c=1/\sqrt2$.
+At the root $2z_m(1/2)>H_m>H_{m+2}$, which suffices by the
+dimension shift. For $H$ vary the two free angles equally.
+As a function of their common cosine the density is a positive
+linear combination of $f_m(z)^2$ and $f_m(-z)^2$, with strictly
+positive second derivative by the shift applied twice. The first
+derivative vanishes at the root, so the same strict second derivative
+sign holds in the common angle. All mixed entries involving the pole
+coordinate vanish. Consequently for $Q_v=v^T\nabla^2 k_{t_m}(v)v$
+we have
+\[
+ Q_{V_E}=p+H/8,\qquad Q_{V_D}=9H/8 .
+\]
+
+Approach $t_m$ from one side and call the maximizing vertex $v$.
+Any maximizing pair for $A(t)>0$ has an intermediate point with
+$J_t>0$. Such points converge to $v$ in the ordered region.
+Indeed only cells centered at $v$ can allow a positive derivative,
+and their closed union is finite and contains no other zero at
+$t_m$, by the strict local test in Section~\ref{space}.
+As $\sum v_i=3/2$, the endpoint $x$ must also tend to $v$.
+Then $h\to0$ by compactness and strict decrease at $t_m$.
+Taylor expansion gives
+\[
+ k_t(x)-k_t((1-h)x)
+ \le h B(t)-\tfrac12 h^2(Q_v+o(1))
+ \le \frac{B(t)^2}{2(Q_v+o(1))}.
+\]
+Taking $x=v$ and $h=B(t)/Q_v$ attains the same leading term.
+The two formulas follow from the expansion of $j$.
+\end{proof}
+
+\subsection*{Reproduction}
+The two required programs are in the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{verification directory}
+alongside this draft. Run them from the repository root using
+Python 3.10 or later with \texttt{python-flint} 0.9.0.
+\begin{verbatim}
+python verify/check_isolated.py
+python verify/check_isolated_times.py
+\end{verbatim}
+They use Arb real balls with 128-bit working precision except for
+the adaptive endpoint sums. Every subdivision starts on a closed
+region and covers both children, including the shared boundary.
+All strict inequalities require separation of the enclosures.
+Failure of any comparison at the depth or precision limit aborts
+the run. The first program supplies the root brackets and spatial
+proof. The second uses the same list of brackets and the interval
+helpers, and recomputes the time tests from zonal recurrences.
+A separate standard-library
+program \texttt{audit\_isolated.py} verifies the brackets and
+Proposition~\ref{good} with integer interval arithmetic, a different
+triangulation and $9\,947$ terminal cells. It shares the analytic
+reduction and does not recheck the time axis.
+The optional \texttt{diagnose\_isolated.py} compares the correction
+in Theorem~\ref{sequence} numerically via explicit polynomial
+coefficients. It is separate from the proof.
+
+
+\appendix
+\section{Spherical inputs}\label{inputs}
+
+We include the arguments needed for the main theorem to be read
+independently. The concavity calculation specializes \cite[Section 2]{R}
+and the root argument specializes \cite[Sections 2--3]{Z}.
+We only need ordinary time monotonicity of the slope and the
+location of the zeros.
+
+\subsection*{Slope comparison}
+On the unit $m$-sphere, $m\ge1$, set $\beta=(m-1)\cot r$.
+Start the heat equation at a positive multiple of $e^{\kappa\cos r}$.
+For $w=-\dd_r\log p$ and $v=w''$, differentiating gives
+\begin{align*}
+ w_t&=w''+(\beta-2w)w'+\beta'w,\\
+ v_t&=v''+(\beta-2w)v'+(3\beta'-6w')v+3\beta''w'+\beta'''w .
+\end{align*}
+Both vanish at the two poles by evenness. Initially
+$w=\kappa\sin r$ and $v=-w$. The maximum principle gives $w\ge0$
+since $\beta'\le0$. Throughout these comparisons any adverse
+extremum after exponential weighting is interior, and the remaining
+zeroth order terms are bounded above by smoothness on finite time
+intervals.
+
+At a positive spatial maximum $M$ of $v$, reflect $w$ about the
+midpoint if necessary so that $0<r\le\pi/2$. This reflection
+preserves the expression $3\beta'M+3\beta''w'+\beta'''w$.
+Since $w'-w/r=r^{-1}\int_0^r u v(u)\,du\le rM/2$, we have
+\begin{align*}
+ 3\beta'M+3\beta''w'+\beta'''w
+ &\le(m-1)\csc^2 r\left[3(r\cot r-1)M
+      +2(3\cot r/r-1-3\cot^2r)w\right]\le0 .
+\end{align*}
+Indeed $r(1+2\cos^2r)-3\sin r\cos r$ starts at zero with derivative
+$4\sin r(\sin r-r\cos r)\ge0$. A positive maximum of $e^{-Ct}v$
+with $C>6\sup|w'|$ is therefore impossible. This proves concavity.
+
+Normalize to mass one and send $\kappa\to\infty$. Smooth convergence
+at positive times follows by integrating the smooth heat kernel
+against measures concentrating at the pole. The limiting $w$ is
+positive inside, by concavity, zero endpoint values and the nonzero
+first harmonic. Applying the preceding trigonometric estimate with
+$w'\le w/r$ on the left and its reflection on the right gives
+$3\beta''w'+\beta'''w\le0$. The strong maximum principle gives
+$v<0$ inside, since otherwise $w$ would have been affine with zero
+endpoint values at earlier times.
+
+The slope equation preserves order by subtraction. At fixed
+$\kappa$ an increase in $m$ adds a positive multiple of
+$(w\cot r)'$, nonpositive by $w'\le w/r$ on the first half and by
+reflection on the other. This proves dimension comparison after
+passage to the limit. The source is then strictly negative in the
+interior, excluding equality. Also $r/(2t)$ is a supersolution
+since $(r\beta)'\le0$. Start the comparison at a sufficiently
+small positive time for each fixed $\kappa$, using boundedness of
+$w'$ at time zero. Hence $tw_m\le r/2$. Finally for any $h>0$
+choose $\kappa$ so large that $\kappa\sin r\ge w_m(h,r)$ on the
+whole interval. Comparison and passage to the limit give
+$w_m(t,r)\ge w_m(t+h,r)$. This suffices for every endpoint
+comparison in the paper.
+
+\subsection*{The product at the equator}
+Set $x=(1+\cos r)/2$. The generator is
+$x(1-x)\dd_x^2+m(1/2-x)\dd_x$. Evolve the polynomial
+$\prod_{i=1}^N(x+i/N^2)$, normalized to mass one. The degree is
+preserved. While its zeros $-s_i$ are distinct and negative they obey
+\[
+ \dot s_i=m/2+ms_i+2s_i(1+s_i)A_i,\qquad
+ A_i=\sum_{j\ne i}(s_i-s_j)^{-1}.
+\]
+This follows by differentiating at a zero. The logarithmic derivative
+of the positive Vandermonde product is
+\[
+ \sum_i\dot s_i A_i=m\binom N2+2\sum_i s_i(1+s_i)A_i^2\ge0.
+\]
+The leading coefficient stays nonzero and the coefficients remain
+bounded on finite time intervals. Thus no collision occurs, and the
+first contact with zero is impossible by the positive drift there.
+
+The initial measures concentrate at $x=1$ by comparing any two
+separated subintervals. The evolved polynomials converge locally
+uniformly in the complex cosine variable $z$ to $f_m(z)$.
+Indeed their degree $j$ zonal coefficient is the pole coefficient
+times the initial average of $P_j$, bounded in modulus by one
+for this multiplier and tending to one for each $j$. The recurrence
+bounds $|P_j(z)|$ by $(3+3|z|)^j$ by induction. For $m=1$ use
+$\cos(jr)$ with multiplicity two for $j\ge1$. The Gaussian decay
+in $j$ gives the asserted convergence and
+$\log\max_{|z|\le R}|f_m(z)|=O_t(1+\log^2(2+R))$.
+By Hurwitz's theorem all zeros are real and at most $-1$, and
+strict positivity excludes $-1$. Hadamard factorization for order
+zero now gives the product used in Section~\ref{early}.
+
+\subsection*{One and two factors}
+For one factor on $0<r<\pi/2$ the sign follows directly by the
+dimension shift since $p_{m+2}(r)>p_{m+2}(\pi-r)$. For two take
+$0\le r_2\le r_1$ and $r_1+r_2\le\pi$. If $r_1\le\pi/2$ both
+angular partials are nonpositive by the shift. For $r_1>\pi/2$
+write $u=r_2$, $v=\pi-r_1$, so $0\le u\le v<\pi/2$.
+With $p=p_m$ and $g=p_{m+2}$ the negative outgoing derivative
+divided by a positive constant is
+\[
+ r_1\sin v\,A-u\sin u\,B,\qquad
+ \begin{aligned}
+ A&=p(u)g(\pi-v)-p(\pi-u)g(v),\\
+ B&=p(v)g(\pi-u)-p(\pi-v)g(u).
+ \end{aligned}
+\]
+Here $A>0$ since $p(u)/p(\pi-u)\ge p(v)/p(\pi-v)>g(v)/g(\pi-v)$
+by dimension comparison. Also $A\ge B$ by monotonicity of the
+individual factors. This proves the desired sign. Along every
+nonconstant minimizing segment the decrease starts strictly.
+Analyticity along it then excludes any constant subinterval.
+
+\begin{thebibliography}{99}
+\bibitem{BM}A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{C}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/classification.pdf}{\emph{Geodesic heat kernel monotonicity on compact symmetric spaces}},
+revision \texttt{36f13c4} (2026).
+\bibitem{X}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
+revision \texttt{36f13c4} (2026).
+\bibitem{S}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/cold-spots.pdf}{\emph{Critical manifolds and cold spots on simultaneous antipodal quotients}},
+revision \texttt{36f13c4} (2026).
+\bibitem{Q}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{36f13c4} (2026).
+\bibitem{R}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
+revision \texttt{36f13c4} (2026).
+\bibitem{Z}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/36f13c4b6455ebee46b12f09f9ef25a062b9ee8a/paper/moving-zeros.pdf}{\emph{Moving zeros of Jacobi heat kernels and a comparison on the real Grassmannian of two-planes in four-space}},
+revision \texttt{36f13c4} (2026).
+\end{thebibliography}
+\end{document}

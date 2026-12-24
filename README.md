@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Exactly one time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 ## Classification on compact symmetric spaces
 
@@ -29,8 +29,32 @@ flat blocks. Sections 8–10 treat central identifications across factors.
 The proof compares a regular shortest lift with a conjugate shortest
 lift. Sections 11–12 treat the short-time behavior on a singular face.
 Every excluded space has an interval of increase at every positive
-time except possibly a finite set. Whether even one good time can
-occur on an excluded space remains open in general.
+time except possibly a finite set. The paper below exhibits a family
+where that set consists of exactly one time.
+
+## A compact symmetric space with exactly one time of geodesic heat kernel decrease
+
+[Paper](paper/isolated.pdf) · [LaTeX](paper/isolated.tex) · [Verification details](results/isolated.md)
+
+On three identical round spheres of dimension **m ≥ 2** modulo
+simultaneous antipodes, the kernel decreases strictly along every
+minimizing segment from the pole at **exactly one positive time**.
+For unit two-spheres this time lies in
+**(0.432396381318, 0.432396381319)** with generator Δ.
+At all other times one of two paths to the same cut point has a
+rise before the endpoint. The largest density increase vanishes
+quadratically as the time approaches the crossing from either side.
+
+For identical spheres of dimension at least two, one or two factors
+give decrease at all times. With four or more, one fixed path
+exhibits a rise at every time. Unequal dimensions at a common
+radius give no good times. For identical circles the good counts
+are one, two and four, each at all times.
+
+For unit spheres the unique time increases up to dimension four,
+then decreases strictly to log(1 + √2)/2. Scaling the common radius
+by R multiplies the time by R². Thus any prescribed positive time
+can be the only good one on a six-dimensional compact symmetric space.
 
 ## Geodesic decrease at a single heat time on closed flat surfaces
 
@@ -243,6 +267,21 @@ minimum has a positive fourth-order term in two directions.
 
 ## Reproduction
 
+The [isolated-time proof](results/isolated.md) requires the first two
+programs below, tested with Python 3.12 and python-flint 0.9.0.
+The third repeats the spatial calculation with standard-library
+integer intervals. It checks the same analytic reduction using a
+different triangulation and polynomial evaluation. The fourth uses
+mpmath for a numerical comparison with the asymptotic formula.
+
+```
+python -m pip install python-flint==0.9.0 mpmath==1.3.0
+python verify/check_isolated.py
+python verify/check_isolated_times.py
+python verify/audit_isolated.py
+python verify/diagnose_isolated.py
+```
+
 The classification paper gives the finite recurrences in Section 6.
 The first program uses only Python 3.9+ and rational arithmetic. The
 second uses SymPy (tested with 1.14.0) to project the Euclidean E₈ roots,
@@ -432,6 +471,7 @@ pdflatex -halt-on-error moving-zeros.tex
 pdflatex -halt-on-error exceptional.tex
 pdflatex -halt-on-error cold-spots.tex
 pdflatex -halt-on-error classification.tex
+pdflatex -halt-on-error isolated.tex
 ```
 
 ## Exploratory numerical work and correction

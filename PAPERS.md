@@ -6,6 +6,27 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### A compact symmetric space with exactly one time of geodesic heat kernel decrease
+
+[Paper](paper/isolated.pdf) · [Source](paper/isolated.tex) · [Verification details](results/isolated.md)
+
+Prioritize this for a separate preprint alongside the classification.
+The six-dimensional example gives a short way to state the discovery.
+Even the convolution of two copies of a good heat kernel can lose
+geodesic decrease. The paper proves a result in every sphere dimension
+at least two and classifies the simultaneous flip at common radius.
+Theorem 9.1 quantifies how the failure returns on the two sides.
+
+The main theorem can be read independently. Disclose the overlap of
+Appendix A with the rank-one and moving-zeros papers, the scalar cut
+test from Section 8 of the exceptional paper and the interpretation
+of the crossing in the cold-spots paper. Keep the circle result with
+the exceptional paper. Have a numerical analyst check the uniform
+dimension bounds and the time-axis proof in Sections 5–7. Two
+implementations verify the brackets and spatial inequality.
+The second does not repeat the time-axis proof. Archive all four
+programs and the verification note with the manuscript.
+
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [Source](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Second calculation](verify/audit_classification.py)
@@ -176,17 +197,19 @@ and the interval primitives they import.
 
 ## Questions to pursue
 
-- Can a compact symmetric space outside the classification have even
-  one good heat time? For every excluded space the set of such times
-  is finite.
+- Can the set of good heat times on a compact connected symmetric
+  space be finite with at least two elements? Empty sets, singletons
+  and the entire positive axis occur.
+- Can an irreducible compact symmetric space outside the classification
+  have even one good time?
 
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?
 
 - Does the ordered comparison in time hold on the five nongroup spaces
   in the exceptional paper despite the obstruction in Proposition 7.1?
-- What happens for three or four identical spheres of dimension greater
-  than one at a time when the cut test of Section 8 vanishes?
+- Which subgroups of antipodal flips on identical spheres admit a good
+  time when several generators have overlapping supports?
 - Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
   uniform in the degree would supersede most of Appendix B.
 - Is the heat ratio at two distinct ordered sets of principal angles

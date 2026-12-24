@@ -1,0 +1,129 @@
+# Verifying the isolated heat time
+
+[Manuscript](../paper/isolated.pdf) · [LaTeX](../paper/isolated.tex)
+
+Theorem 1.1 concerns the quotient of **n copies of a unit m-sphere**
+by the map taking every coordinate to its antipode. The heat equation
+uses the Laplace–Beltrami operator with no factor of one half. For
+m ≥ 2, exactly three factors give a singleton set of good times.
+Replace the radius by R to multiply all times by R².
+
+## Reproduction
+
+Run the first two programs for the proof. Run the third for a second
+verification of the brackets and spatial inequalities. The last one
+is a numerical check of the asymptotic formula. Tested with Python
+3.12.10, python-flint 0.9.0 and mpmath 1.3.0.
+
+```
+python -m pip install python-flint==0.9.0 mpmath==1.3.0
+python verify/check_isolated.py
+python verify/check_isolated_times.py
+python verify/audit_isolated.py
+python verify/diagnose_isolated.py
+```
+
+| Check | Terminal regions | Greatest depth |
+| --- | ---: | ---: |
+| Spatial, Arb | 13,341 | 27 |
+| Spatial, integer intervals | 9,947 | 26 |
+| Early endpoint comparisons | 14,167 | 17 |
+| Late sign or derivative | 251 | 11 |
+| Four-factor late sign | 75 | 8 |
+
+The scalar estimates for dimensions ≥ 256 also use seven intervals of
+the variable mt between 3 and 16. All remaining unbounded ranges use
+analytic inequalities. The time program recomputes the scalar tests
+using the list of integer bracket endpoints from the spatial program.
+It needs the first file beside it.
+
+## Why this certifies a single time
+
+The equality in equation (2) is necessary because of two shortest
+segments to the same cut point. A sign change brackets a solution.
+At an exact solution both endpoint derivatives vanish. Points sampled
+at a rounded time could miss a small rise near the cut.
+
+Instead the spatial proof works throughout each closed time bracket.
+Its crucial test near an original vertex y applies to D(x) − D(y),
+where D is the negative radial derivative with the normalization of
+equation (4). The constant term is identically zero, so no approximation
+to the actual root is needed. At every other center the test applies
+to D itself and requires a strictly positive constant term. The
+directional zero identities use only symmetry. These checks give the
+minimum over the entire angular domain in terms of vertex values,
+even away from the root. The same argument gives the exact maximum
+endpoint derivative in Theorem 9.1.
+
+## Second spatial implementation
+
+[The audit](../verify/audit_isolated.py) uses the Python standard
+library only. It imports no routines from the primary calculation.
+Both implementations use the spherical expansion, the analytic tail
+bounds, the six vertices and a Taylor inequality. The differences
+are in the arithmetic, angular representation, derivatives, domain
+decomposition and local positivity test.
+
+- Represent each interval by two integers in units of 2⁻⁸⁸. In a
+  product use the minimum and maximum of the four exact products and
+  round down and up, respectively. Division is by positive integers.
+  Bound π by Machin’s identity with alternating arctangent series.
+  At bracket endpoints use the alternating exponential series for
+  exp(−t) through degree 29 with its next-term bound.
+- Tetrahedron vertices have integer coordinates in units of 2⁻³².
+  Each bisection checks exact divisibility. Use half-angle square
+  roots with integer rounding for dyadic cosines, then monotonicity
+  and reflection to enclose sine and cosine on intervals.
+- Use the power coefficients of the Gegenbauer polynomials through
+  degree 13. Expand each coefficient of the normalized even and odd
+  parts with the power of q reduced before evaluation. For a tail
+  starting at j = 14 and derivatives through order three, the common
+  majorant is 2¹⁴ · 14³ · (2/3)¹⁸². For the single case covering every
+  m ≥ 25, the bound b ≤ 3/5000 suffices in Lemma 3.1.
+- Horner differentiation in the cosine variable gives the first
+  three derivatives. Use the chain rule and form the jets of
+  −r f′(r) first, then combine products for πD and its first two
+  derivatives with respect to radians. The primary program instead
+  uses cosine modes and differentiates the density before contracting
+  with the angular coordinates.
+- Cone from F to the faces opposite F. The three tetrahedra are
+  ABDF, BCDF and BCEF, with the quadrilateral ABCD split along BD.
+  Bisect a longest edge whenever the local test is inconclusive.
+
+The local lower bound has the form
+$\sum_{ij} C_{ij}\lambda_i\lambda_j$ for barycentric weights
+$\lambda_i$. The entries are lower bounds on the left side of
+(5), with the additional positive scale π. Multiplying by
+$\sum_k\lambda_k=1$ and symmetrizing gives the cubic coefficients
+$(C_{ij}+C_{ik}+C_{jk})/3$. All must be nonnegative. The pure
+coefficients must be positive for every vertex different from the
+Taylor center. This proves strict positivity except possibly at a
+center whose own value was subtracted. The primary program uses
+the quadratic test directly. In either method the integral Hessian
+in Taylor's formula ranges over the box containing the center and
+all four vertices.
+
+The implementations cover 2,405 and 1,971 cells respectively in
+dimension two alone, and 451 and 330 for the single family m ≥ 25.
+To repeat just these two cases in the second implementation run
+`python verify/audit_isolated.py 2 25`.
+
+## Large-dimension diagnostic
+
+Use the explicit zonal polynomials, unscaled densities and logarithms
+in equation (2), with m + 70 decimal digits and cutoffs of 24 and
+30 terms. Write τₘ for the leading expression in Theorem 1.2 and
+ρ = √2 − 1. The observed values of (tₘ − τₘ)/(m²ρᵐ) are as follows.
+
+| m | Normalized deviation |
+| ---: | ---: |
+| 32 | −0.024042657751995 |
+| 128 | −0.020836428987420 |
+| 512 | −0.020071240015386 |
+| 1024 | −0.019945115901891 |
+| Predicted limit | −0.019819393363101 |
+
+Agreement at two cutoffs gives a diagnostic. The limit itself follows
+from the degree-two and degree-three calculation in Section 6.
+The time-axis proof has one full implementation. Neither the programs
+nor the manuscript have been independently refereed.
