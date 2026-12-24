@@ -1,0 +1,635 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One edge detects heat kernel increase on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[One edge detects heat kernel increase]{One edge detects heat kernel increase on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60B20}
+\keywords{Heat kernel, central element, discrete Gaussian ensemble,
+Brownian bridge, Dirichlet kernel, convexity}
+
+\begin{abstract}
+For every $n\ge4$ and every positive time the heat kernel of
+$\SU(n)$ has a strictly negative derivative at the same distinguished
+point of a cut-locus edge, in the direction away from the first
+nonidentity central element. This proves failure of geodesic decrease
+using one family in all degrees. We prove the missing unbounded
+range using two endpoint estimates for a convex Dirichlet kernel,
+a comparison with a central time derivative and bounds on cubic
+and quartic spectral moments. The proof uses finite numerical
+inequalities and the earlier interval proof in bounded degrees.
+\end{abstract}
+\maketitle
+
+\section{One test in every degree}
+
+Take the metric $-\tr(XY)$, Haar probability and heat generator
+$\Delta$. For $m=n-1$, $z=e^{2\pi i/n}I$ and
+$Y=\diag(1/n,\ldots,1/n,1/n-1)$, put
+\[
+ F(D)=K_t(z\exp(2\pi i D Y)),\qquad D_0=1/m .
+\]
+Here $K_t$ is the density from the identity. Our assertion concerns
+one specified point and derivative at every positive time.
+
+\begin{theorem}\label{thm:edge}
+For every $n\ge4$ and $t>0$,
+\[
+ F'(D_0)<0 .
+\]
+In particular the geodesic increase can always be found using the
+same edge and the same side of its perpendicular foot.
+\end{theorem}
+
+Indeed, with $u=(1+D)/n$ take the diagonal logarithm in turns
+$(u,\ldots,u,u-1,1-mu)$, with $m-1$ initial copies of $u$.
+It is minimizing for $0\le D\le1$ by the spread criterion.
+Averaging the first $m$ velocities over their permutations
+shows that the dilation derivative is $(D-D_0)F'(D)$
+\cite[Lemma~4.2]{CG}. It is positive for $D$ just below $D_0$,
+and stays positive just inside the cut point on each such ray.
+The neighborhood can depend on $n,t$.
+
+The geodesic conclusion is known in every degree from \cite{CG}.
+The stronger sign in Theorem~\ref{thm:edge} was proved there for
+$n=4$ in Appendix~A and for $5\le n\le48$ using Sections~6--7
+and Appendix~B. The latter is a computer-assisted proof.
+Here we treat $n\ge49$. Put
+\[
+ b=nt,\qquad T=\pi^2/t,\qquad u_* =2T/n .
+\]
+For $T\ge6m$ use \cite[Proposition~6.1]{CG}.
+For the remaining times we prove the sign geometrically through
+$b=4.84$ for $49\le n\le76$ and through $b=5.05$ for $n\ge77$.
+We then compare the edge with the center through
+$b=\log n+9/2$. A spectral estimate finishes the proof.
+All references to the previous arguments use the specific version
+in the bibliography.
+
+\section{Convex Dirichlet kernels and a rank-one average}
+
+\begin{lemma}\label{lem:mixed}
+In a bounded open convex subset $\Omega$ of Euclidean space the
+Dirichlet kernel $p_t(X,Z)$ of $\Delta$ satisfies
+\[
+ \nabla_Z^2\log p_t\le-I/(2t),\qquad
+ \|\nabla_X\nabla_Z\log p_t\|_{\rm op}\le1/(2t).
+\]
+\end{lemma}
+\begin{proof}
+First constrain a Gaussian walk to $\Omega$ at intermediate times
+with step $s$. At step one the free kernel satisfies the claims.
+For the passage from step $l$ to $l+1$ integrate the old kernel
+at $(X,W)$ against the free kernel at $(W,Z)$ over $W\in\Omega$.
+The negative logarithm of the conditional density of $W$ has
+Hessian at least $(l+1)I/(2ls)$. Thus a function of Lipschitz constant $c$ has variance
+at most $2ls c^2/(l+1)$ by the Brascamp--Lieb inequality
+\cite{BL,CCL}. The restriction to a convex set follows by adding
+increasing convex penalties outside the closure, for example multiples
+of squared distance, smoothing and passing to the limit. The
+finite-step formulas and their Hessian bounds apply also to free
+endpoints outside the set.
+
+The new $Z$ Hessian of the logarithm is
+$-I/(2s)+\Cov(W)/(4s^2)$, giving the first estimate.
+For unit directions $v,w$ the mixed derivative is the covariance
+of the old $\partial_{X,v}\log p$ and $\langle W,w\rangle/(2s)$.
+Their Lipschitz constants are bounded by $1/(2ls)$ and $1/(2s)$.
+Cauchy--Schwarz gives $1/(2(l+1)s)$, completing the induction.
+Take dyadic time steps with total time $t$. The kernels converge
+at interior endpoints by the Brownian bridge formula. A bridge
+hitting the boundary before its endpoint almost surely leaves the
+closure, by the strong Markov property for Brownian motion, a
+supporting hyperplane and absolute continuity short of the final
+time. Pass the first estimate as concavity after adding $|Z|^2/(4t)$
+to the logarithm, and the second as a bound on rectangular differences
+by the product of the two side lengths divided by $2t$.
+Interior smoothness then gives both derivative statements.
+\end{proof}
+
+We will also use the group form of Hamilton's estimate \cite{Ham},
+\begin{equation}\label{eq:ham}
+ X^2\log K_t\ge-1/(2t)
+\end{equation}
+for any unit left-invariant field $X$. Here is a short verification.
+Write $f=\log K_t$. The field commutes with $\Delta$ and its flow
+preserves the metric. Differentiating $f_t=\Delta f+|\nabla f|^2$
+twice gives
+\[
+ (\partial_t-\Delta-2\nabla f\cdot\nabla)X^2 f
+   =2|\nabla X f|^2\ge 2(X^2 f)^2 .
+\]
+Compare with $-1/(2(t-s))$ starting at $s>0$, and let $s$ decrease
+to zero. Since the differential vanishes at $z$, we get
+$F(D)/F(0)\ge e^{-T mD^2/n}$.
+
+\subsection{Lifting the source, before averaging}
+Use traceless Hermitian coordinates in turns with the trace metric.
+Let $\Omega$ be the domain of eigenvalue spread less than one and
+let $p$ be its Dirichlet kernel at time $t/(4\pi^2)$. Put
+\[
+ j(Z)=\prod_{i<l}\frac{\sin\pi(Z_i-Z_l)}{\pi(Z_i-Z_l)}
+\]
+in terms of eigenvalues. Let $P$ be a fixed rank-one orthogonal
+projector and $X=r(P-I/n)$ with $0<r<1$. The orbital mean
+of $p(X,Z)$ over rotations of $Z$ is proportional, as a function
+of $Z$, to $j(Z)$ times the group heat kernel from
+$\exp(2\pi i X)$ averaged over conjugation, evaluated at
+$\exp(2\pi i Z)$. Indeed the radial intertwining of
+\cite[Lemma~9.1]{CG} applies to any class heat solution, with
+time factor $e^{-t n(n^2-1)/12}$. The product vanishes on the
+boundary. Its initial measure is a positive multiple of uniform
+orbital measure at $X$, by the exponential Jacobian $j^2$ and
+uniqueness of the logarithm of spread less than one. No boundary
+point maps to this orbit since such logarithms are minimizing
+and the interior logarithm is unique. Dirichlet uniqueness gives
+the assertion, including repeated eigenvalues by smooth extension.
+
+Take $Z=-D(Q-I/n)$, with $Q$ a uniformly rotated rank-one
+projector, and $v=\tr(PQ)$. This has density $m(1-v)^{m-1}$
+on $[0,1]$ by normalizing independent complex Gaussians. Write
+\[
+ R_r(D,v)=e^{TmD^2/n}p(X,Z)/p(X,0),\qquad M_r(D)=\E_v R_r(D,v).
+\]
+As $r\uparrow1$, the group source tends to $z^{-1}$. Thus on
+compact subintervals of $|D|<1$, including first derivatives,
+\begin{equation}\label{eq:mean}
+ M_r(D)\longrightarrow M(D)=e^{TmD^2/n}
+     \left(\frac{\sin\pi D}{\pi D}\right)^m\frac{F(D)}{F(0)} .
+\end{equation}
+In particular $M(D_0)\ge s_m=1-1.65/m$ by \eqref{eq:ham} and the
+sine series.
+
+By the stabilizer of $P$, the $Z$ gradient of $\log p(X,Z)$ at
+zero equals $\lambda_r(P-I/n)$. At $X=0$ this gradient vanishes.
+Lemma~\ref{lem:mixed} therefore gives $|\lambda_r|\le2Tr$,
+and $\log R_r$ is concave along $D$. For $D\ge0$ this yields
+\[
+ \partial_D\log R_r(D,v)\le\lambda_r(1/n-v),\qquad
+ R_r(D,v)\le e^{D\lambda_r(1/n-v)}.
+\]
+The first estimate here is on the unaveraged kernel.
+Concavity need not be assumed after taking the orbital mean.
+
+\subsection{A bound for the tilted average}
+Set $y=nv$, $h=u_*/m$, and
+\[
+ G_+(h)=\frac{\E[(3-y)_+e^{h(1-y)}]}{s_m}-2,\qquad
+ G_-(h)=\frac{e^{-h}}{s_m(1-h)^2}-1 .
+\]
+For $T\le6m$ one has $0<h\le1/4$. At $D_0$,
+\begin{equation}\label{eq:cap}
+ \frac{M'}M\le u_* \max(0,G_+(h),G_-(h)).
+\end{equation}
+Indeed if $\lambda_r\ge0$, use $1-y\le(3-y)_+-2$ and
+the upper bound on $R_r$ on the positive part. Its resulting
+expectation increases as the exponential parameter goes from
+zero to $h$, by convexity and nonnegative initial derivative
+(the covariance of two decreasing functions, since $\E y=1$).
+For $\lambda_r<0$ use $y-1$ instead, bounding the $y$ term by
+$\E[y e^{h(y-1)}]\le e^{-h}/(1-h)^2$ since $\E y^l\le l!$.
+Use $|\lambda_r|/n\le u_*$ and take the limit in \eqref{eq:mean}.
+
+Consequently
+\[
+ (\log F)'(D_0)\le\gamma-u_*+
+             u_*\max(0,G_+(h),G_-(h)),\qquad
+ \gamma=m^2-m\pi\cot(\pi/m)<3.292 .
+\]
+The last bound follows from the cotangent partial fractions at $m=48$
+and monotonicity. Both $G$ functions are convex and nondecreasing
+for $0\le h\le1/4$. It suffices to check $u_*(1-G_\pm)>3.292$
+at $u_*=12$ and $u_*=2\pi^2/b_0$, with $b_0=4.84$ for
+$48\le m<76$ and $b_0=5.05$ for $m\ge76$.
+For the first 28 values integrate the degree-six upper Taylor
+polynomial for $e^{-hy}$ on $[0,3]$ against
+$(3-y)(m/n)(1-y/n)^{m-1}$ and multiply by $e^h$.
+For $m\ge76$ use $m=76$ in $h,s_m$ and bound the expectation
+by
+\[
+ e^h\left(\frac3{1+h}-\frac{1-e^{-3(1+h)}}{(1+h)^2}\right).
+\]
+Indeed $y$ is dominated in convex order by a mean-one exponential,
+since $\E(y-a)_+=(1-a/n)_+^n\le e^{-a}$ for $a\ge0$, and
+the integrand is convex. This order follows by integrating positive
+parts against the second derivative measure. The endpoint checks
+are included in the program specified below. This proves the
+geometric range.
+
+
+\section{Spectral comparison at a single displacement}
+Set $\alpha=2\pi/m$. Give each highest weight probability
+proportional to $D_\lambda^2 e^{-t C_\lambda}$, where
+$D_\lambda$ and $C_\lambda$ are dimension and Casimir. Denote
+expectation by $\E_e$ and suppress the subscript on $C_\lambda$.
+Write $e^{i\phi}$ for the action of $z$ on the representation.
+Let $\sigma$ range over its frequencies on $\exp(i sY)$ with
+probabilities proportional to multiplicities and moments $M_i$,
+so its normalized character is the average of $e^{i s\sigma}$.
+Then $M_1=0$ and $M_2=C/(n(n+1))$ by the invariant trace form.
+Put
+\[
+ d_*=\frac{\partial_t K_t(z)}{\partial_t K_t(e)}
+       =\frac{\E_e[C\cos\phi]}{\E_e C}.
+\]
+Taylor expansion of $\sigma\sin(\phi+\alpha\sigma)$ through
+the quadratic term, followed by averaging, gives
+\begin{equation}\label{eq:transfer}
+ \frac{-F'(D_0)}{2\pi\alpha K_t(e)\E_e M_2}
+ \ge d_* - E_1-E_2,\qquad
+ E_1=\frac{\alpha\E_e|M_3|}{2\E_e M_2},\quad
+ E_2=\frac{\alpha^2\E_e M_4}{6\E_e M_2}.
+\end{equation}
+The absolute value on the cubic is taken after averaging within
+the representation. Cauchy--Schwarz also gives $E_1\le\sqrt{1.5E_2}$.
+
+\subsection{The fourth moment}
+Let $\rho_i=(n+1-2i)/2$, $\lambda$ be centered, $\mu=\rho+\lambda$,
+$c=|\rho|^2=n(n^2-1)/12$ and $p_j(x)=\sum x_i^j$.
+For $w$ uniform on the simplex, the confluent character formula
+\cite[Section~2.1]{SP} identifies the law of $-\langle w,\mu\rangle$
+with that of $\sigma-\langle w',\rho\rangle$, using an independent
+simplex variable $w'$. Their moments give
+\begin{align*}
+ M_3&=-\frac{2p_3(\mu)}{n(n+1)(n+2)},\\
+ M_4&=\frac{3C^2+6cC+6(p_4(\mu)-p_4(\rho))}
+                  {n(n+1)(n+2)(n+3)}
+              -\frac{n-1}{2}M_2.
+\end{align*}
+Indeed for a centered vector $x$ the fourth simplex moment has
+numerator $3p_2^2+6p_4$, by the multinomial formula. The terms
+involving $cC$ and the final subtraction together are nonpositive.
+
+Put $L=2\langle\rho,\lambda\rangle$ and $s=|\lambda|^2$, so
+$C=L+s$. For the $i$th fundamental weight $L=i(n-i)$,
+$s=L/n$ and the largest absolute coordinate is at most $L/n$.
+Hence $s\le L^2/(n(n-1))$ by the triangle inequality, and
+$\max|\lambda_i|\le L/n$ by addition. Also
+$4\sum\rho_i^3\lambda_i\le n^2 L/2$ by testing fundamental
+weights. For $i\le n/2$ use $\rho_j^3\le(n/2)^2\rho_j$ on
+the initial $i$ coordinates and for $i>n/2$ use reversal.
+Expanding the fourth powers gives
+\[
+ p_4(\mu)-p_4(\rho)
+ \le n^2 L/2+1.5 n^2 s+2Ls+s^2
+ \le n^2 C/2+\frac n{n-1}C^2 .
+\]
+It follows for $n\ge49$ that
+\begin{equation}\label{eq:four}
+ E_2\le\frac{\alpha^2}6(3+9.13\,\beta n),
+ \qquad
+ \beta=\begin{cases}
+ .055& b\ge4.84,\\
+ .046& b\ge5.05\quad\text{(improved bound)} .
+ \end{cases}
+\end{equation}
+We justify the mean bound $\E_e C^2/\E_e C\le\beta n^3$
+used here. It suffices to check each starting value $b_0$ since
+the quotient decreases by a variance. For
+$Z(b)=\sum D_\lambda^2 C e^{-b C/n}$ convexity of $\log Z$ gives
+\[
+ \frac{\E_e C^2}{n^3\E_e C}\Big|_{b=b_0}
+ \le\frac{\log Z(4)-\log Z(b_0)}{(b_0-4)n^2}.
+\]
+The bridge inequality at the identity \cite[Lemma~9.1]{CG}
+and $K_t(e)\ge1$ give
+\begin{equation}\label{eq:lower}
+ \E_e C\ge n(n^2-1)(1/(2b)-1/12),
+ \qquad Z(b_0)>.015 n^3 .
+\end{equation}
+By \eqref{eq:ham}, $Z(4)\le (n^3/8)K_{4/n}(e)$.
+The free trace bound of \cite[Section~18]{CG} yields
+\[
+ \log K_{4/n}(e)
+ \le\log\frac{\sqrt n\,e^{(n^2-1)/3}(\pi n/4)^{(n^2-1)/2}}
+ {(2\pi)^{n(n-1)/2}\prod_{j=1}^{n-1}j!}<.045n^2 .
+\]
+For the last inequality sum the lower Stirling bounds, using
+the trapezoid upper estimate for the integral of $x\log x$
+on $[1,n]$. This bounds the log of the factorial product below by
+\[
+ (n^2/2-1/4)\log n-3n^2/4+(n/2-1/4)\log(2\pi)+1/4 .
+\]
+Substitution gives \eqref{eq:four}.
+
+\subsection{The cubic on the shorter range}
+For $4.84\le b\le5.55$ we prove
+\begin{equation}\label{eq:cubic}
+ E_1\le\frac{.26\alpha}
+ {(n+2)(1-1/n^2)(1/(2b)-1/12)} .
+\end{equation}
+Use the discrete Gaussian ensemble of \cite[Section~10]{CG}
+on the fixed lattice $\Z+(n-1)/2$. At size $n$ its law on
+decreasing lists $x$ is proportional to $\Vd(x)^2e^{-tQ}$
+with $Q=\sum x_i^2$. Put $S=\sum x_i$, $R=\Var S$ and denote
+expectation by $\E_0$. The centered list is $\mu$,
+so $C=Q-S^2/n-c$. At sizes $n\pm1,n\pm2$ on this same lattice
+denote the corresponding variances by $R_\pm,R_{\pm\pm}$.
+We use
+\[
+ R\le .104 n^2,\qquad R_\pm\le .26(n\pm1)^2\le .271 n^2,
+ \qquad R_{\pm\pm}\le .108 n^2 .
+\]
+For even offsets this follows from the symmetric variance bound
+\cite[Proposition~13.1]{CG}. For odd offsets use the half-shift
+proof of \cite[Lemma~12.1]{CG} with $b_j\ge4.74$.
+The nearest pair contributes at most $1/4$ to the normalized
+second moment. For a translate with nearest point $0\le v\le1/2$,
+the two first omitted terms after division by the weight of $v$
+cost at most $e^{-b_j}$ and $4e^{-2b_j}$ as there. The successive
+ratios of the weighted squares in either tail are below
+$4e^{-3b_j}$, so the excess is less than $.01$.
+
+For every nonnegative function $U$ of the centered list,
+$\E_e U\le2.06\,\E_0 U$. Indeed $\E_e$ is obtained by reweighting
+with $1/\Theta(S/n)$, where
+$\Theta(y)=\sum_{\ell\in\Z}e^{-b(\ell+y)^2}$ cancels common
+translations. The ratio of maximum to minimum is at most
+$(1+2.01 e^{-4.84})e^{5.55/4}/2<2.06$ by the theta product.
+The bound works in either direction. In particular
+\[
+ c\le\E_0 Q\le c+2.06(.055)n^3+R/n .
+\]
+We will use a closer upper bound. By the orthogonal polynomial
+calculation in \cite[Section~4.2]{SP},
+$\sqrt{\Var_0 C}\le(1+1/n)\sqrt{R(R_++R_-)}<.25 n^2$.
+Since the reweighting factor can be rescaled to $[1,2.06]$,
+Cauchy--Schwarz gives $|\E_0 C-\E_e C|<.14 n^2$.
+Thus $\E_0 Q<.142 n^3$ using \eqref{eq:four}'s mean estimate.
+
+Here is the exact third moment calculation. With
+$A=(1+2/n^2)(R_-+R+R_+)-3(\E_0 Q+R_+-R_-)/n$,
+\begin{align*}
+ \E_0 p_3(\mu)^2=R\big[ A^2
+ &+(1-3/n+2/n^2)^2 R_+R_{++}
+   +(-1+4/n^2)^2 R_-R_+\\
+ &+(1+3/n+2/n^2)^2 R_-R_{--}\big].
+\end{align*}
+To see this use the determinant of monic orthogonal polynomials
+of degrees $0,\ldots,n-1$. Multiplication by $p_j(x)$ acts by
+multiplying one polynomial by $x^j$ and summing over its position.
+On this symmetric lattice the three-term rule is
+$xP_i=P_{i+1}+R_i P_{i-1}$, where $R_i$ is the size $i$
+variance, by the squared norm identity. Sort the resulting
+degrees, keeping the signs and omitting repetitions. Label a
+determinant by its degree increases in descending order. The
+coefficients are
+\[
+\begin{array}{c|c|rrr}
+ & (1)&(3)&(2,1)&(1,1,1)\\\hline
+ p_3(x)&R_-+R+R_+&1&-1&1\\
+ SQ&\E_0 Q+R_+-R_-&1&0&-1\\
+ S^3&R_-+R+R_+&1&2&1
+\end{array}
+\]
+For example $Q$ gives the original coefficient $\E_0 Q$ and
+the two increases $(2),(1,1)$ with coefficients $1,-1$.
+Multiplication by $S$ lowers these back to $(1)$ with the
+indicated norm ratios. Use $p_3(\mu)=p_3(x)-3SQ/n+2S^3/n^2$.
+The squared norm ratios of the four orthogonal determinants are
+$R$ times $1,R_+R_{++},R_-R_+,R_-R_{--}$.
+
+Now $|A|\le.4n^2$. For the upper bound use
+$R_-+R_+\le.52(n^2+1)$ and $\E_0 Q\ge c$.
+For the lower bound use $R_\pm\ge(n\pm1)/(2t)$ from the
+minimum at the half shift in \cite[Section~12]{CG}. Consequently
+\[
+ \frac{\E_e|p_3(\mu)|}{n^3}
+ \le\sqrt{2.06\cdot.104\left(.4^2+1.07^2
+                  (2\cdot.271\cdot.108+.271^2)\right)}<.26 .
+\]
+Combining the formula for $M_3$ with \eqref{eq:lower} proves
+\eqref{eq:cubic}.
+
+
+\section{The central derivative with a margin}
+
+\subsection{Fourier bounds}
+For $b_0\le b\le\min(17,\log n+9/2)$ use $a_n=\pi^2/b$,
+$q_n=e^{-a_n}$ and
+\[
+ \mathcal M=\E_0[C S^2]/(n^2\E_0 C),\qquad P_*=1-2b\mathcal M .
+\]
+Use the notation of \cite[Sections~10--14]{CG} for
+$a_j=\pi^2/(jt)$, $q_j=e^{-a_j}$, $x_j=c_{j,1}$ and $r_n=2bR/n^2$.
+In particular the first coefficient $d_1$ of the normalized
+Casimir-weighted determinant there equals $q_n d_*$. The Fourier
+identity in the proof of \cite[Proposition~12.4]{CG} reads
+\[
+ P_*=\frac{4a_n\sum_{k\ge1} k^2 d_k}{1+2\sum_{k\ge1}d_k},
+ \qquad |d_k|\le q_n^{k^2}.
+\]
+This identity holds for all $b>0$. The denominator is positive.
+Suppose $b\in[l,u]$, $a=\pi^2/u$, $A=\pi^2/l$ and $q=e^{-a}$.
+For $0<p\le P_*\le1$, $q<.56$, it follows that
+\begin{equation}\label{eq:lowerd}
+ d_*\ge \frac{(1+2q^4)p-4A(4q^4+10q^9)}{(4A-2p)q}
+\end{equation}
+whenever the numerator is positive. Indeed for $k\ge2$ bound
+$(4a_n k^2-2p)d_k$ from above termwise, retaining the subtraction
+for $k=2$. The tail from three is bounded by a geometric series.
+
+Here are the explicit comparisons giving $p$. They are included
+to specify the finite part of the proof. Assume $L\le n\le H$,
+allowing $H=\infty$. At each offset $i$ bound $a_{n+i}$ by
+$a_i^-\le a_{n+i}\le a_i^+$, using the two extremes of $n$
+in $a/(1+i/n)$ and $A/(1+i/n)$. Define
+\begin{align*}
+ U(s)&=(32s-2)e^{-8s}+80s e^{-18s},&
+ P(s)&=1+2.1e^{-8s},\\
+ V(s)&=2(s-1)+2(9s-1)e^{-4s}+52s e^{-11s},\\
+ U_i&=U(a_i^-),\quad P_i=P(a_i^-),&
+ V_i&=\max(V(a_i^-),V(a_i^+)),\quad M_i^*=8a_i^+-2 .
+\end{align*}
+Here $a_i^->.54$ inside the comparison, so $U,P$ decrease
+and $V$ is convex by \cite[Section~14]{CG}. For the offsets just
+outside we require only $q_{n+i}<.63$.
+Use the offsets $-5,\ldots,14$ for $u\le5.55$ and
+$-6,\ldots,6$ for $l\ge5.55$, placing a zero just outside each
+end. Take $0<X_i<.63$ on the inside with
+\begin{equation}\label{eq:sites}
+ (1-U_i-M_i^*X_i^2)(X_{i-1}+X_{i+1})
+ > V_i X_i(P_i+2X_{i-1}X_{i+1}).
+\end{equation}
+The comparison principle of \cite[Section~14]{CG} gives
+$x_{n+i}>X_i$ on all these sites. Its proof is local.
+At a minimum ratio $x_{n+i}/X_i\le1$, the neighboring product
+identity gives
+\[
+ \frac{V_i x_{n+i}}{1-U_i-M_i^* x_{n+i}^2}
+ \ge\frac{x_{n+i-1}+x_{n+i+1}}{P_i+2x_{n+i-1}x_{n+i+1}} .
+\]
+The right side increases in each neighbor below $.63$.
+Replacing both by the minimum ratio times their proposed values
+contradicts \eqref{eq:sites}. Here $P_i$ bounds the denominator
+tail by convexity of the reciprocal, as in that proof.
+
+Write $(y,x,z')=(X_{-1},X_0,X_1)$. For $u\le5.55$ take
+\[
+ S_*=(L+1)(1-u/6)(1-2q),\qquad
+ p=\frac{4ax}{1+2x}\left(1-\frac{V_0P_0}{S_*}\right).
+\]
+Indeed the three-size estimate in \cite[Section~17]{CG} gives
+$P_*\ge(1-r_n)(1-\max(0,\Gamma)/S_0)$, where
+$\Gamma\le V(a_n)P(a_n)$ and $1-r_n\ge4a_n x_n/(1+2x_n)$.
+These estimates there use $1.16\le a_n\le6$ and
+$q_{n+1}<.34$, true here. The identity bridge bound used there
+gives $S_0\ge (n+1)(1-b/6)(1-2q_n)$ throughout this range. The identity mean is at least \eqref{eq:lower} and the normalized
+common translation multiplier is at least $1-2q_n$.
+The numerical lower bound $a_n\ge1.8$ in one application in
+that section is unnecessary for this step, which requires only
+$b<6$ and $q_n<1/2$.
+
+For $l\ge5.55$ put $Q_+=\exp(-a/(1+1/L))$ and take
+\begin{align*}
+ R_*&=\frac{1-(8a-2)x^2}{(1+2x)^2}
+       (1-2y+2.1q^4)(1-2z'+2.1Q_+^4),\\
+ W_*&=.9\max(Le^{-u},e^{-9/2})-R_* /(2lL),\\
+ v&=\max\left(0,\frac{4a(y-4.1q^4)}{1-2y+2.1q^4}\right),\\
+ D_*&=.266-.499(1+v)/u,\qquad
+ p=1-R_*(1+D_*/W_*).
+\end{align*}
+These are the variance and energy bounds of \cite[Section~14]{CG},
+using separate upper bounds for the two neighboring $q_j$.
+In detail $R_*$ bounds $r_n$ from above by the constant Fourier
+coefficient of the neighboring product and the two half-shift
+values. Then $W_*$ bounds $\E_0 C/n^2$ from below by the lattice
+move estimate and $v$ bounds the left half-shift excess
+$2tR_-/(n-1)-1$ from below by its alternating series.
+The covariance estimate of \cite[Lemma~12.3]{CG} gives the
+stated lower bound for $P_*$.
+
+\subsection{Arithmetic record}
+In the following table the first two columns delimit the range of
+$b$, in steps of the indicated length, shortening the final step
+when necessary. Intersect each with $b\le\log n+9/2$.
+For $b\ge14$ this already implies $n\ge400$.
+The final column is a strict lower bound on the right side of
+\eqref{eq:lowerd} minus the upper estimates for $E_1+E_2$.
+Use \eqref{eq:four} with the smaller $\beta$ when $l\ge5.05$,
+and \eqref{eq:cubic} with $b=u$ when $u\le5.55$.
+Otherwise use $E_1\le\sqrt{1.5 E_2}$. These upper bounds decrease
+with $n$, so use $n=L$.
+\begin{center}
+\begin{tabular}{rrr|rr|r}
+\toprule
+from & to & step & $L$ & $H$ & margin\\\midrule
+4.84&5.05&.02&49&52&.0041\\
+4.84&5.05&.02&53&60&.0074\\
+4.84&5.05&.02&61&76&.0106\\
+5.05&5.55&.05&49&98&.0150\\
+5.05&5.55&.05&98&$\infty$&.1270\\
+5.55&6&.05&49&$\infty$&.0314\\
+6&9&.10&49&$\infty$&.1993\\
+9&14&.10&49&$\infty$&.4274\\
+14&17&.10&400&$\infty$&.5831\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof program is \texttt{verify/check\_su\_fixed.py}
+in the \href{https://github.com/chcaru/heat-kernel-monotonicity}{repository}.
+It uses Python 3.12 with python-flint 0.9.0. To generate a
+candidate vector, start the inside entries at $1/2$ and perform
+210 sweeps in increasing order. At a site put
+\[
+ w=\frac{X_{i-1}+X_{i+1}}{P_i+2X_{i-1}X_{i+1}},\qquad
+ X_i\leftarrow\frac{2(1-U_i)w}
+     {V_i+\sqrt{V_i^2+4M_i^*(1-U_i)w^2}} .
+\]
+Multiply the final entries by $.99$ and round to multiples of
+$10^{-10}$. This search uses ordinary floating point. No convergence
+claim is needed. The resulting rational vectors are checked anew
+with 192-bit balls for all strict inequalities in \eqref{eq:sites},
+as are the bounds $0<p<1$, $D_*,W_*>0$ where applicable and the
+stated lower bounds on the final margins. Thus \eqref{eq:transfer} proves the sign
+in the table. No heat kernel values are interpolated in this step.
+
+\subsection{Beyond the table}
+If $17\le b\le\log n+9/2$, use the translation cancellation
+of \cite[Section~13]{CG}. It gives
+\[
+ d_*=\frac{\E_0[C\cos(2\pi S/n)\Theta(0)/\Theta(S/n)]}
+                {\E_0[C\Theta(0)/\Theta(S/n)]},\qquad
+ 9 e^{b/4}\mathcal M\le9\cdot28\cdot.26 e^{-.33b}<.25 .
+\]
+The numerator divided by $\E_0 C$ is at least $1-9e^{b/4}\mathcal M$
+by the cosine bound there. The corresponding denominator is at
+most $1+9e^{b/4}\mathcal M$. Indeed for $|y|\le1/4$ use
+$\Theta(0)/\Theta(y)\le e^{by^2}\le1+b e^{b/16}y^2$ by
+pairing opposite translations, and otherwise use
+$\Theta(0)/\Theta(y)\le.505 e^{b/4}$.
+Thus $d_*>.6$ while \eqref{eq:four} and Cauchy--Schwarz give
+$E_1+E_2<.39$ already at $n=49$.
+
+Finally at $b=\log n+9/2$ use the tensor degree $d$ and the
+normalized derivative sum of \cite[Section~7]{CG}. The leading
+pair contributes $2nm e^{-b(1-1/n^2)}$ to the sum with the
+desired sign. All terms of degree at most $m/4$ are nonnegative.
+For the rest the tilted sum of \cite[Section~8]{CG} is bounded by
+$\exp(n/6+.4)$ with tilt $e^d$. By the frequency bound there
+and decrease of $(d+d^2/n)e^{-d}$ on this tail, the cost is at most
+\[
+ \frac{1.01\cdot5n}{16}e^{-n/12+.65}< 2nm e^{-b}.
+\]
+Here $\alpha/\sin\alpha<1.01$ and the extra $.25$ in the
+exponent uses $m$ in the cutoff. The ratio is below $.47$ at
+49 and decreases. Relative to the leading pair every tail term
+decreases further with time. This proves Theorem~\ref{thm:edge}.
+
+\section*{Scope and disclosure}
+The conclusion uses the same point in every degree. The proof still
+has separate ranges and finite checks. The independent diagnostics
+in \texttt{verify/audit\_su\_fixed.py} test the character moments
+by branching and the cubic norm by direct enumeration on symmetric
+finite lattices. They do not certify the estimates between times.
+Artificial intelligence contributed substantially to the proofs,
+checks and writing, including generation of this draft and the code.
+The results have not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler
+theorems, including inequalities for log concave functions, and
+with an application to the diffusion equation},
+J. Functional Analysis \textbf{22} (1976), 366--389.
+\bibitem{CCL}
+E.~A.~Carlen, D.~Cordero-Erausquin and E.~H.~Lieb,
+\emph{Asymmetric covariance estimates of Brascamp--Lieb type and
+related inequalities for log-concave measures}, \arxiv{1106.0709}.
+\bibitem{CG}
+C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact
+classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/eb6ae12237edbbde03768df9e9f4336c7365d864/paper/su-n-heat-kernel.pdf}{revision \texttt{eb6ae12}}.
+\bibitem{SP}
+C.~Caruso, \emph{Successive central heat peaks on $\SU(n)$},
+research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a7e9c2bbdfd7e3b769afedb3e74abca26e3834f4/paper/su-peaks.pdf}{revision \texttt{a7e9c2b}}.
+\bibitem{Ham}
+R.~S.~Hamilton, \emph{A matrix Harnack estimate for the heat equation},
+Comm. Anal. Geom. \textbf{1} (1993), 113--126.
+\end{thebibliography}
+\end{document}

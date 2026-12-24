@@ -65,6 +65,24 @@ The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob
 and [original addendum](paper/higher-su.pdf) remain useful as
 independent calculations in lower degrees. Both are superseded.
 
+#### One edge detects heat kernel increase on SU(n)
+
+[Paper](paper/su-fixed.pdf) · [Source](paper/su-fixed.tex) · [Proof and checks](results/su-fixed.md)
+
+I would include this result with the classical groups paper, either
+as an appendix or a companion supplement. It resolves the derivative
+question in degrees n ≥ 49. Together with the earlier bounded degrees
+this gives one edge, one specified point and the same strict sign at
+every positive time for every n ≥ 4. The actual rising ray may depend
+on time. Keep the independent analytic geodesic proof in the paper.
+
+Review the lift before the orbital average in Section 2, the signed
+cubic moment in Section 3 and the comparison between a time derivative
+at the center and a spatial derivative on the edge. Check the range of
+each imported estimate in Section 4. For a self-contained submission
+move the two short moment calculations used here from the central
+peaks paper into the supplement.
+
 ### Successive central heat peaks on SU(n)
 
 [Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Checks and scope](results/su-peaks.md)
@@ -311,10 +329,9 @@ and the interval primitives they import.
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
-- In degree n ≥ 49 can the original SU(n) edge derivative vanish?
-  The central test bypasses that question. Can one give a single
-  argument for all n ≥ 4? Can the first central transition and the
-  fixed edge test each be proved analytically in degrees 5–48?
+- Can a single structural proof give the fixed edge sign on SU(n)
+  for all n ≥ 4 without degree ranges or interval computations?
+  Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
 - Is the heat ratio at two distinct ordered sets of principal angles

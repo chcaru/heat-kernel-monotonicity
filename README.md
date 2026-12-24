@@ -12,6 +12,18 @@ as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
+### One edge detects a rise in every degree
+
+[Paper](paper/su-fixed.pdf) · [Source](paper/su-fixed.tex) · [Proof and checks](results/su-fixed.md)
+
+On SU(n) for **every n ≥ 4 and every t > 0**, the heat kernel
+has strictly negative slope along the edge from z₁ to z₂ at the
+fraction D = 1/(n−1) of its length. Just to the z₁ side, the
+outward radial derivative is positive. This gives the same way of
+finding a rise in every degree. The proof of the stronger sign
+uses interval estimates. The analytic proof of the existence of
+a rise above remains independent of them.
+
 ### Successive central heat peaks
 
 [Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Scope and checks](results/su-peaks.md)
@@ -237,8 +249,8 @@ and its spatial Hessian is always positive definite.
 - **A fixed central point.** For n ≥ 49 the edge argument covers
   t ≤ 3π²/n². At every t > τₙ the Hessian at z₁ is negative definite.
   Every minimizing geodesic to this point then has a rise just before
-  the endpoint. The two ranges overlap. Whether that original edge
-  derivative is always nonzero in these degrees is a stronger question.
+  the endpoint. The two ranges overlap. The [new edge paper](paper/su-fixed.pdf)
+  also settles the original derivative throughout this range.
 - **Winding numbers.** Theorem 11.1 locates all zeros of a shifted
   discrete Gaussian determinant. Corollary 11.2 factors the circular
   Brownian bridge winding distribution into differences of independent
@@ -611,6 +623,15 @@ including a separate spectral tail bound. The truncated series, using
 expansion on nine examples. These last two commands are diagnostics.
 They do not independently verify the full interval proof.
 
+For the [fixed edge in all degrees](results/su-fixed.md), the first
+command below checks the new inequalities for n ≥ 49. The second is
+an independent diagnostic for the two moment formulas.
+
+```
+python verify/check_su_fixed.py
+python verify/audit_su_fixed.py
+```
+
 For the previous Appendix B covering SU(5) through SU(10), run the following with
 Python 3.10 or later. Each takes an optional list of degrees, e.g.
 `python verify/check_extended.py 8 9`. The first command alone covers
@@ -686,6 +707,8 @@ The combined paper and the shorter uniform note both load `su-center-sections.te
 ```
 pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error su-uniform.tex
+pdflatex -halt-on-error su-fixed.tex
+pdflatex -halt-on-error su-peaks.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
 pdflatex -halt-on-error rank-one.tex

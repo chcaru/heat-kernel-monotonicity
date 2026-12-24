@@ -31,6 +31,10 @@ a direct argument by integration by parts. For degrees 5–48 the
 computations address a specified point and its nearby critical orbits. The geodesic proof in Sections 17
 and 18 bypasses those computations. Appendix B independently proves
 a [fixed edge result](su-edge.md) in degrees five through 48.
+The [new edge argument](su-fixed.md) covers the same derivative
+for every n ≥ 49. Together with Appendix A in degree four this gives
+one geometric construction at every time in all degrees n ≥ 4.
+The additional sign uses computer assistance.
 
 ## The last nine degrees in the analytic proof
 
@@ -121,8 +125,8 @@ For **t > τₙ** every minimizing segment to z₁ has a rise just before
 its endpoint. For **t ≤ 3π²/n²** Lemma 4.2 and Proposition 6.1
 give a rise on a ray found by moving the endpoint on an edge. Since
 τₙ < 3π²/n² these two arguments overlap, including coverage at τₙ
-itself. No assumption on an intermediate zero of the original edge
-derivative is needed.
+itself. The analytic proof does not need the additional result
+that the original edge derivative stays strictly negative.
 
 ## A hand-checkable comparison for n ≥ 49
 
