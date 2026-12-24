@@ -16,7 +16,8 @@ abstract: >-
   element for n at least five, a permanent local minimum in degree four,
   unique peaks on a positive fraction of the center, inverse-time
   log concavity with a cut locus correction, successive peaks for
-  growing indices, winding probability
+  growing indices, strict temporal order of all central heat ratios,
+  winding probability
   bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,

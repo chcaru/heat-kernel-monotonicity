@@ -128,6 +128,19 @@ repeated factor in Lemma 9.2 and the marked extension in Theorem
 10.1 together with the winding paper. Do not count the same geodesic theorem
 as a separate alphaXiv result.
 
+### Heat kernel ratios on the center of SU(n)
+
+[Paper](paper/su-central-order.pdf) · [Source](paper/su-central-order.tex) · [Proof and checks](results/su-central-order.md)
+
+A candidate for a separate paper together with the winding zero
+theorem. Its main result orders all central ratios strictly in
+time. Review the gap comparison on the half-line, the folding of
+the totally positive matrix and the constant term calculation
+for the energy. Consider moving the last section into the
+noncentral edge paper if the mean comparison is settled.
+Check the literature on heat-kernel ratios and integrable
+systems before claiming priority.
+
 ### Heat peaks on the center of SU(n)
 
 [Positive fraction](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)

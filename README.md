@@ -70,6 +70,17 @@ an expected index and the target index. The location of the mean
 remains the open step. The law has a logistic convolution limit at
 long heat times. At short times its two tails change order.
 
+### Heat kernel ratios on the center of SU(n)
+
+[Paper](paper/su-central-order.pdf) · [Source](paper/su-central-order.tex) · [Proof and checks](results/su-central-order.md)
+
+For any two central distances, the nearer heat-kernel value divided
+by the farther one **decreases strictly with heat time**. This holds
+in every degree and at every positive time. The proof orders the gaps
+between the zeros of a winding determinant and transfers a comparison
+of their velocities to the central heat values. The same equations
+give an energy formula for the noncentral mixed derivative.
+
 ### Heat peaks on a positive fraction of the center
 
 [Paper](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)

@@ -1,0 +1,687 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat kernel ratios on the center of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat kernel ratios on the center]{Heat kernel ratios on the center of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
+\keywords{Heat kernel, central element, total positivity, winding number,
+Calogero--Moser system}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\ord}{\mathcal C}
+
+\begin{abstract}
+At every positive time the heat kernel on $\SU(n)$ decreases
+strictly as one moves through the distinct distances in the center.
+In fact the ratio of any nearer value to any farther value has
+strictly negative time derivative. Equivalently, the eigenvalue
+of the logarithmic Hessian increases strictly with central distance.
+We derive a second order equation for the logarithms of the
+negative zeros of a winding determinant. A convexity argument
+orders the gaps between the zeros. Strict total positivity on
+the line then transfers a velocity comparison to coefficients
+on the circle. For general end configurations we obtain two
+bounds on the inverse-time derivative of each logarithmic
+Tur\'an ratio, and an energy formula for the
+mixed derivative on a noncentral edge.
+\end{abstract}
+
+\maketitle
+
+\section{Heat on the center}
+
+Let $K_t$ be the heat kernel from the identity of $\SU(n)$,
+$n\ge2$, with metric $-\tr(XY)$, heat generator $\Delta$ and
+Haar probability. Write $z=e^{2\pi i/n}I$ and $T=\pi^2/t$.
+The distances of $z^j$ from the identity are $2\pi\sqrt{j(n-j)/n}$
+for $0\le j\le n$. Indeed a shortest traceless logarithm in turns
+has $j$ entries $j/n-1$ and $n-j$ entries $j/n$.
+
+\begin{theorem}\label{thm:main}
+For $0\le j<k\le\lfloor n/2\rfloor$ and $0<t<\infty$,
+\[
+ K_t(z^j)>K_t(z^k),\qquad
+ \partial_t\log\frac{K_t(z^j)}{K_t(z^k)}<0 .
+\]
+In particular, if $\nabla^2\log K_t(z^j)=\lambda_j(t)\,g$
+for the Riemannian metric $g$, then
+$\lambda_0(t)<\cdots<\lambda_{\lfloor n/2\rfloor}(t)$.
+\end{theorem}
+
+The Hessian is scalar by conjugation invariance and simplicity.
+The gradient at a central point vanishes, so
+$(n^2-1)\lambda_j=\partial_t\log K_t(z^j)$.
+Thus at any fixed time the central points with negative definite
+Hessian form an initial segment in distance, the ones with
+positive definite Hessian form a final segment, and at most one
+central distance has vanishing Hessian. This order holds even
+when some shortest geodesics have intervals of increase.
+
+We use the negative zeros of the winding determinant of
+\cite{W}. Their real logarithms form an ordered array with period
+$2T$ in space. Its equation is a Calogero--Moser equation with
+all the periodic images included. The local pole calculation
+is classical in the theory of integrable equations
+\cite{Kri}. Here its boundary conditions come from the two
+limits of the heat kernel. The proof has three ingredients.
+We order the gaps within one period, compare the velocity
+with that of a scalar heat deformation, and prove that passing
+from zeros to coefficients preserves the comparison after folding
+by the period.
+
+\section{A moving array of zeros}\label{sec:array}
+
+Fix real turns $y_0\le\cdots\le y_{n-1}<y_0+1$, write
+$S=\sum_a y_a$, $\delta(y)=\prod_{a<b}\sin\pi(y_b-y_a)$,
+and define the determinant and its coefficients by
+\begin{equation}\label{eq:P}
+ P(w)=\frac{1}{\delta(y)}
+ \det\left[\sum_{k\in\Z}((-1)^{n-1}w)^k
+   (k+y_a)^b e^{-T(k+y_a)^2}\right]_{0\le a,b<n},
+ \qquad C_j=\coef j P .
+\end{equation}
+At equal arguments take limits, equivalently use consecutive
+derivative rows with the corresponding constant normalization.
+Up to a positive scalar depending on $n,T$, this is the determinant
+of \cite[Section~2]{W} with common start zero. Indeed stripping
+lower powers from the Gaussian jets leaves the displayed powers.
+In particular for a scalar $\Gamma_n(T)>0$,
+\begin{equation}\label{eq:group}
+ C_j=\Gamma_n(T)e^{-T(j+S)^2/n}
+ K_t\left(z^{-j}\diag(e^{2\pi i(y_a-S/n)})\right)>0.
+\end{equation}
+
+By the zero theorem and product formula of
+\cite[Sections~2--4]{W}, all zeros of $P$ in $\C^\times$
+are simple and negative. Write them as $-e^{x_i}$, with
+\begin{align}
+ x_i<x_{i+1},\qquad x_{i+n}&=x_i+2T,\qquad
+ \sum_{i=0}^{n-1}x_i=(n+2S)T ,\label{eq:sum}\\
+ P(w)&=c_0\prod_{i\ge0}(1+w e^{-x_i})
+              \prod_{i<0}(1+e^{x_i}/w),\qquad c_0>0 .\label{eq:prod}
+\end{align}
+The sum fixes the indexing with no monomial in the product.
+All derivatives below with a dot are in $T$ at fixed endpoints.
+The $x_i$ are real analytic by simplicity.
+
+\begin{theorem}\label{thm:newton}
+Put $f(a)=\cosh(a/2)/\sinh^3(a/2)$ for $a>0$.
+Then
+\begin{equation}\label{eq:newton}
+ \ddot x_i=\sum_{r\ge1}\big(f(x_{i+r}-x_i)-f(x_i-x_{i-r})\big).
+\end{equation}
+The boundary values are
+\begin{equation}\label{eq:ends}
+ \lim_{T\downarrow0}\dot x_i=\frac{2i+1+2S}{n},
+ \qquad
+ \lim_{T\to\infty}x_i/T=1+2y_i\quad(0\le i<n).
+\end{equation}
+For distinct turns the second limit also holds for $\dot x_i$.
+\end{theorem}
+
+\begin{proof}
+Write $W(z)=e^{Sz}P(-e^z)$. Up to a constant it is the Wronskian
+in $z$ of the $n$ functions
+\[
+ g_a(z)=\sum_{k\in\Z}(-1)^{nk}
+                 e^{(k+y_a)z-T(k+y_a)^2}.
+\]
+Each solves $\dot g=-g_{zz}$, as do confluent rows. Append one
+more function of this form at a new turn, keeping the sign
+$(-1)^{nk}$. Let $U$ be the quotient of the enlarged Wronskian
+by $W$. At $z=x_i$ the numerator is nonzero since its winding
+argument for size $n+1$ is positive. The Wronskian transform gives
+\begin{equation}\label{eq:wave}
+ \dot U=-U_{zz}-2(\log W)_{zz}U .
+\end{equation}
+For example one step with a solution $g$ of
+$\dot g=-g_{zz}-Vg$ applies $\partial_z-g_z/g$ to the remaining
+solutions and adds $2(\log g)_{zz}$ to $V$. This follows by
+differentiation, and the transformed Wronskian is the old one
+divided by $g$. Iteration proves \eqref{eq:wave} by continuation
+from regular points.
+
+For $\xi=z-x_i$ write $U=a/\xi+b+c\xi+\cdots$ and
+$(\log W)_{zz}=-1/\xi^2+A+B\xi+\cdots$. The three coefficients
+starting at order $-2$ in \eqref{eq:wave} give
+\[
+ a\dot x_i=2b,\qquad \dot a=2c-2Aa,\qquad
+ \dot b-c\dot x_i=-2Ab-2Ba.
+\]
+They imply $\ddot x_i=-4B$. Each factor in \eqref{eq:prod}
+contributes $-\frac14\csch^2((z-x_k)/2)$ to $(\log W)_{zz}$.
+The singular term is even, so the other terms give precisely
+\eqref{eq:newton}. All image sums converge locally normally
+away from the poles.
+
+For the first limit set $z=2T v$. Poisson summation gives
+\[
+ g_a(z)=\sqrt{\pi/T}\sum_{r\in\Z+n/2}
+        e^{2\pi i r y_a}\exp((z-2\pi i r)^2/(4T)).
+\]
+Expand the Wronskian by distinct sets of $n$ frequencies.
+After common factors, each set carries a Vandermonde in the
+frequencies, the determinant of the exponentials in $y$, and
+the factor $\exp(-\pi^2\sum r^2/T-2\pi i v\sum r)$.
+There are two minimizing sets, $-n/2,\ldots,n/2-1$ and
+its translate by one. Their Vandermondes agree and their
+exponential determinants differ by $e^{2\pi i S}$. Each
+determinant divided by $\delta(y)$ is nonzero, also in the
+confluent limit. Thus after division by the first leading term
+we have $1+e^{2\pi i(S-nv)}+O(e^{-c/T})$ locally in $v$
+for some $c>0$. The same estimate, decreasing $c$ if necessary,
+holds for the first derivatives of the error by Gaussian decay.
+The simple leading zeros and \eqref{eq:sum} prove the first limit.
+
+For distinct $y_a$, in coefficient $C_j$ the least squared norm
+among lifts of sum $j$ is obtained, for $0\le j\le n$, by adding
+one to the first $j$ entries. A pair at distance greater than one
+could be brought closer, and the stated choice is the unique
+one with spread less than one. Its Vandermonde is nonzero.
+At $z=(1+2y_i)T+v$ the terms of $P(-e^z)$ of indices $i,i+1$
+are the two leading ones. Indeed each coordinate chooses the
+nearest integer shift to the center $(1+2y_i)/2$, with a tie
+only at $i$. After removing the first term the limit is
+$1-b_i e^v$ for $b_i>0$, with exponentially small error and
+first derivatives on compact sets. This proves both assertions
+at infinity for distinct turns, with the indices fixed by the sum.
+For repeated turns approximate by distinct ones. Moving all
+endpoints by $\epsilon$ shifts the $x_i$ by $2T\epsilon$, and
+the zeros increase in each endpoint by \cite[Theorem~2.1]{W}.
+This bounds the error in $x_i/T$ by twice the maximum endpoint
+error.
+\end{proof}
+
+\subsection{Velocity order for all endpoints}
+We use a comparison on a convex set. If $b(T)$ lies in a
+finite-dimensional Euclidean space, $C$ is closed and convex and
+$\Pi$ is the projection onto $C$, assume
+\[
+ (b-\Pi b)\cdot\ddot b\ge0\qquad(b\notin C).
+\]
+Then $d(T)=\dist(b(T),C)$ is convex on every component where it
+is positive. Indeed the supporting affine function for distance
+at $b(T)$ has unit gradient $(b-\Pi b)/d$. Apply it at $T\pm h$
+to get a nonnegative lower second symmetric derivative for $d$.
+This implies convexity by adding $\epsilon T^2$ and excluding an
+interior positive maximum above any chord. In particular if
+$d(0+)=0$ and $d(T)=o(T)$ at infinity then $b(T)\in C$ throughout.
+One way to verify the hypothesis for $\ddot b=F(T,b)$ is to
+have a monotone map $F(T,\cdot)$, in the sense of a nonnegative
+difference pairing, with $-F(T,\Pi b)$ tangent to $C$ at $\Pi b$.
+
+\begin{lemma}\label{lem:velocity}
+For all the endpoints in Section~\ref{sec:array},
+$\dot x_i<\dot x_{i+1}$ for all $i$ and $T>0$.
+\end{lemma}
+\begin{proof}
+Put $v_i=\dot x_i$ and extend by $v_{i+n}=v_i+2$. Differentiating
+\eqref{eq:newton} gives
+\[
+ \ddot v_i=(L v)_i=\sum_{k\ne i}
+     (-f'(|x_k-x_i|))(v_i-v_k).
+\]
+On one period this affine map is monotone since differences of
+inputs are periodic and pairing gives a sum of squares. Take
+the closed convex set specified by $v_i\le v_{i+1}$ including
+the last inequality across the period. At a tie, $(-Lv)_{i+1}$
+is strictly greater than $(-Lv)_i$ for any ordered input.
+Indeed the common value is pulled more strongly toward larger
+entries on the right at index $i+1$ and toward smaller entries
+on the left at $i$, since $-f'$ strictly decreases. The array
+cannot be constant. Thus $-L$ points inward. For distinct turns
+\eqref{eq:ends} gives the required boundary behavior, so order
+holds. Pass to collisions by continuity. At an interior tie the
+gap would have a minimum with strictly negative second derivative.
+\end{proof}
+
+\section{Gap order for the central array}\label{sec:gaps}
+
+Now take $y_a=0$ throughout. We have $x_{-1-i}=-x_i$ by inversion.
+Write
+\[
+ u_i=x_i-\frac{2i+1}{n}T,\qquad d_i=x_i-x_{i-1}.
+\]
+We show that the gaps decrease strictly in either direction
+from the gap containing the origin.
+
+\begin{theorem}\label{thm:gaps}
+For every $T>0$,
+\begin{equation}\label{eq:gap}
+ d_0>d_1>\cdots>d_{\lfloor n/2\rfloor},
+ \qquad d_{-i}=d_i .
+\end{equation}
+For $0\le i<(n-1)/2$ one has
+\begin{equation}\label{eq:vel}
+ \ddot x_i>0,\qquad
+ \dot x_i>x_i/T>(2i+1)/n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the space of periodic vectors with $u_{-1-i}=-u_i$ and
+the closed convex cone given by $2u_i-u_{i-1}-u_{i+1}\ge0$
+for $0\le i<(n-1)/2$. These inequalities are \eqref{eq:gap}.
+The right side $F$ of \eqref{eq:newton} is monotone on the
+ordered region. Indeed for an increment $h$ its derivative
+paired against $h$ is
+\[
+ \sum_{i=0}^{n-1}\sum_{r\ge1}
+  (-f'(x_{i+r}-x_i))(h_{i+r}-h_i)^2\ge0 .
+\]
+For the projection argument one may need values outside this
+region. At each fixed $T$ extend $f$ below a positive number
+smaller than the least actual gap by its quadratic Taylor
+polynomial there, using signed differences as in
+\eqref{eq:newton}. This preserves $f'<0$ and $f''$ nonnegative
+and nonincreasing, since $f(a)=4\sum_{r\ge1}r^2e^{-ra}$
+for $a>0$. The resulting map preserves the symmetry and is
+monotone on the whole space.
+
+For an array in the cone put
+$A_r=x_i-x_{i-r}$ and $B_r=x_{i+r}-x_i$ for a first-half index
+$i$ as above. We have $A_r\ge B_r$ for all $r$. For
+$1\le r\le n/2$ compare the terms $d_{i+1-k}$ and $d_{i+k}$
+for $1\le k\le r$. The first index is no farther from zero
+modulo $n$. The remaining comparisons follow from
+$A_{n-r}-B_{n-r}=A_r-B_r$ and periodicity of the difference.
+
+At a face with $d_i=d_{i+1}=a$, summing the forces at the three
+successive sites gives
+\[
+ F_{i-1}+F_{i+1}-2F_i
+  =\sum_{r\ge2}\big(\Delta_a^2 f(B_r)-\Delta_a^2 f(A_r)\big)
+  \ge0,\qquad
+ \Delta_a^2 f(b)=f(b+a)+f(b-a)-2f(b).
+\]
+The two immediate neighbors cancel. Each remaining term has the
+indicated sign because the second difference averages $f''$
+with a triangular weight. This proves tangency of $-F$ even
+for the extension. The distance argument now applies to $u$.
+Indeed $u(0+)=0$ and $u_i/T\to1-(2i+1)/n$ on one period, a
+vector in the cone. This proves the weak form of \eqref{eq:gap}.
+
+For the actual positive gaps $A_r\ge B_r$ implies $F_i\ge0$.
+Thus $u_i$ is convex from value and slope zero. It cannot vanish
+at a positive time since this would force equality on an interval
+and then everywhere by analyticity, contrary to the limit at infinity.
+At any fixed $T$, equality of all the $A_r,B_r$ for one such $i$
+would make $d$ invariant under reflection about $i+1/2$ as well
+as about zero. It would then have a period dividing both $2i+1$
+and $n$, strictly smaller than $n$. An even array decreasing with
+cyclic distance and having such a period is constant. Indeed the
+first positive period is at most $n/2$ and all gaps up to it
+must be $d_0$. This contradicts $u_i>0$. Thus one summand in
+$F_i$ is strictly positive, which proves \eqref{eq:vel}. Finally if
+$d_i=d_{i+1}>0$ then some $A_r>B_r$ with $r\ge2$.
+The strict decrease of $f''$ makes
+$F_{i-1}+F_{i+1}-2F_i>0$. This contradicts the nonnegative
+second derivative at the minimum of $d_i-d_{i+1}$.
+\end{proof}
+
+\section{Passing from zeros to coefficients}\label{sec:fold}
+
+These arguments apply to any product \eqref{eq:prod} with
+strictly increasing $x_i$ of period increment $2T$. Write
+\begin{equation}\label{eq:B}
+ p_{ji}=\frac{\coef j(P(w)w/(w+e^{x_i}))}{C_j},
+ \qquad B_{ji}=p_{j+1,i}-p_{ji},\qquad R_j=\log(C_j/C_{j+1}).
+\end{equation}
+These are conditional probabilities and their differences.
+Use independent Bernoulli variables for the factors, counting
+a left factor as the variable minus one. Then $p_{ji}$ is
+the probability of a one given total $j$. The $p_{ji}$ tend
+exponentially to one on the left and zero on the right.
+In particular $\sum_i B_{ji}=1$, by differencing the conditional
+means. Differentiating the product gives
+\begin{equation}\label{eq:diff}
+ \dot R_j=\sum_i B_{ji}\dot x_i.
+\end{equation}
+A constant term in the logarithmic derivative cancels. The
+exponential tails allow velocities of at most linear growth.
+
+\begin{lemma}\label{lem:TP}
+Every finite minor of $B$ on strictly increasing row and column
+indices is strictly positive.
+\end{lemma}
+\begin{proof}
+Choose $k$ columns and write $a_1>\cdots>a_k>0$ for the corresponding
+$e^{-x_i}$. Divide out the $k$ factors $1+a_\nu w$ and denote
+the remaining Laurent series by $D(w)$. Its Toeplitz matrix has
+all finite ordered minors strictly positive. For completeness,
+each remaining two-term factor has nonnegative Toeplitz minors,
+so Cauchy--Binet and limits give nonnegativity. A monomial merely
+shifts indices. To realize a given minor, connect its increasing
+column indices to its increasing row indices by unit moves, keeping
+them distinct. First move down to the coordinatewise minimum in
+increasing order of indices and then up in decreasing order.
+Use a separate factor for every move and keep unused steps fixed.
+A sufficiently large finite truncation therefore gives a positive
+minor. Make it large enough that the product of omitted tails
+has positive principal minor at the target, since the tails
+converge to one. The positive term persists by Cauchy--Binet.
+
+In the matrix of the chosen $p$ columns prepend a constant
+column of ones and take any $k+1$ rows. Multiply row $j$ by
+$C_j$. The matrix factors into the indicated Toeplitz rows
+of $D$ on columns $0,\ldots,k$ and the coefficient matrix of
+\[
+ \prod_\nu(1+a_\nu w),\qquad
+ a_\mu w\prod_{\nu\ne\mu}(1+a_\nu w)\quad(1\le\mu\le k).
+\]
+The second determinant is
+$\prod_\nu a_\nu\prod_{\mu<\nu}(a_\mu-a_\nu)>0$, by removing
+the constant row and evaluating at $-1/a_\nu$. On consecutive
+rows, differencing from the bottom gives the desired positivity
+for $B$ on consecutive rows and arbitrary columns.
+
+To pass to arbitrary rows, use induction on the order for any
+matrix with the last property. Restrict to the chosen columns,
+divide rows by the first column, then difference consecutive
+rows and drop the constant column. All consecutive-row minors
+of the result are positive by adjoining the constant column
+before differencing. The induction hypothesis applies. Finally
+subtract successive selected rows of the normalized original
+matrix from bottom to top. The resulting differences are sums
+over disjoint, ordered row intervals. Multilinearity proves
+strict positivity.
+\end{proof}
+
+\begin{lemma}\label{lem:fold}
+Suppose $x_{-1-i}=-x_i$. On periodic vectors $b$ with
+$b_{-1-i}=-b_i$, the map $b\mapsto Bb$ preserves strict positivity
+on $0\le i<(n-1)/2$.
+\end{lemma}
+\begin{proof}
+The product gives $B_{j+n,i+n}=B_{ji}$ and
+$B_{-1-j,-1-i}=B_{ji}$, so the stated space is invariant.
+The action on all periodic vectors is invertible. In fact
+perturb $x_i$ at rates $b_i$. If $Bb=0$, all $C_j$ have equal
+logarithmic derivatives by \eqref{eq:diff}. Hence $\dot P/P$
+is constant, so none of the simple zeros moves.
+
+A strictly totally positive matrix cannot increase the number
+of sign changes of a finitely supported input, ignoring zeros.
+To see this, group the nonzero entries into $k$ successive
+constant-sign blocks. Replace the columns in each block by
+their positive combination with the absolute input weights.
+Any $k$ rows of the resulting matrix have positive determinant
+by multilinearity. On $k+1$ rows the alternating signed maximal
+minors give a left null vector. An output alternating strictly
+on those rows would contradict this relation.
+
+A periodic input as in the lemma has two sign changes per period.
+Its output has at most two. Indeed a pattern with more changes
+would persist on arbitrarily many periods when the input is
+truncated to those periods with a fixed number of extra ones at
+both ends. This follows from the exponential tails and simultaneous
+periodicity, using only nonzero entries of the output. The count
+would violate the finite statement. By odd symmetry and
+invertibility the first half of the output has one weak sign
+and is nonzero. In fact an internal sign change in that half
+would give one in the other half and two more across the joins. The sign is strict at every such index by
+openness of the invertible map on the odd subspace, since a
+zero coordinate could otherwise be perturbed to the opposite sign.
+
+The sign cannot change by continuity. Deform the symmetric
+array linearly to $x_i=(2i+1)T/n$ and then let $T\to\infty$.
+For this last family the map tends to the identity. Indeed,
+at tilt $w=e^{2Tj/n}$ the total equals $j$ with probability
+tending to one, with the bits occupied exactly for $i<j$ up
+to a total error $O(e^{-T/n})$ by geometric summation. The
+same holds conditionally given total $j$. Differencing gives
+the assertion and fixes the positive sign.
+\end{proof}
+
+\subsection{A reference velocity}
+Put $E=w\partial_w$ and
+\[
+ g_i=\frac{(E^2 P)(-e^{x_i})}{2(EP)(-e^{x_i})}
+ = i+\tfrac12+\sum_{r\ge1}
+ \left(\frac{1}{e^{x_i-x_{i-r}}-1}
+             -\frac{1}{e^{x_{i+r}-x_i}-1}\right).
+\]
+The sum follows by taking out the vanishing factor in
+\eqref{eq:prod}, written with splitting index $i$. We have
+\begin{equation}\label{eq:ref}
+ \sum_i B_{ji}g_i=j+\tfrac12.
+\end{equation}
+Indeed deform $C_j$ to $e^{-h j^2}C_j$. At $h=0$ each logarithmic
+zero has velocity $2g_i$ by implicit differentiation, whereas
+$R_j$ has velocity $2j+1$. Formula \eqref{eq:diff} applies.
+To justify it for this deformation, near $h=0$ the series
+converges normally by the Gaussian decay from the period rule.
+The coefficient shift $j\mapsto j+n$ gives a dilation of period
+increment $2(T+nh)$ for the zeros. The $n$ simple zeros on
+one period persist, with no others by the argument principle
+on an annulus with moving outer boundary. The product holds
+since division by its zero factors gives a holomorphic function
+on $\C^\times$ with constant dilation multiplier, hence a single
+Laurent monomial. Its degree is locally constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the central array. In the first half $A_r\ge B_r$ in the
+notation of the gap proof gives $g_i\le i+1/2$. Thus
+\[
+ b_i=\dot x_i-2g_i/n>0\qquad(0\le i<(n-1)/2)
+\]
+by \eqref{eq:vel}. This vector is periodic and odd under
+$i\mapsto-1-i$. Equations \eqref{eq:group}, \eqref{eq:diff}
+and \eqref{eq:ref} give
+\[
+ \partial_T\log\frac{K_t(z^j)}{K_t(z^{j+1})}=(Bb)_j>0
+ \qquad(0\le j<(n-1)/2)
+\]
+by Lemma~\ref{lem:fold} and inversion of the heat kernel. Sum
+adjacent comparisons and use $T=\pi^2/t$. The ratios tend to
+one as $t\to\infty$, proving the value comparison too.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+For the general endpoints in Section~\ref{sec:array} and every
+integer $j$,
+\[
+ 0<\partial_T\log\frac{C_j^2}{C_{j-1}C_{j+1}}<2 .
+\]
+\end{theorem}
+\begin{proof}
+The first assertion follows from \eqref{eq:diff},
+Lemma~\ref{lem:velocity} and Lemma~\ref{lem:TP}. Consecutive
+probability rows of $B$ have strictly increasing likelihood ratio,
+so the mean of any strictly increasing function of at most linear
+growth strictly increases.
+
+For the second, omit one endpoint $y_a$ and denote the smaller
+determinant in its own sign convention by $H$.
+Put $h(x)=\partial_x\log H(e^x)$, a strictly increasing function
+since its derivative is a winding variance. The Wronskian
+quotient in \eqref{eq:wave} can also be taken with $W$ in the
+numerator and $e^{(S-y_a)z}H(e^z)$ in the denominator.
+Evaluate at its simple zero $z=x_i$. Implicit differentiation
+then gives
+\[
+ \dot x_i=2(g_i+y_a-h(x_i)).
+\]
+First use distinct endpoints and then take limits. Hence
+$\dot R_j=2j+1+2y_a-2\sum_i B_{ji}h(x_i)$ by
+\eqref{eq:ref}. The last mean is strictly increasing as before.
+\end{proof}
+
+\section{An energy formula on a noncentral edge}\label{sec:energy}
+
+We give a second way to obtain the inverse-time derivative.
+It uses the positions and velocities from \eqref{eq:newton},
+and it includes the additive constant that drops out of
+\eqref{eq:diff}. Use
+\begin{align}
+ D_k&=\sum_{i=k}^{k+n-1}\left(\frac{\dot x_i-1}{2}\right)^2
+ -\frac12\sum_{i=0}^{n-1}\sum_{r\ge1}
+     \csch^2\left(\frac{x_{i+r}-x_i}{2}\right),\label{eq:energy}\\
+ \pi_{jk}&=p_{j,k-1}-p_{j,k}.\notag
+\end{align}
+
+\begin{proposition}\label{prop:energy}
+For each $j$, the $\pi_{jk}$ form a strictly positive probability
+distribution on $\Z$ with mean $j$, and
+\begin{equation}\label{eq:average}
+ -\partial_T\log C_j=\sum_{k\in\Z}\pi_{jk}D_k .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Given the state of the other bits and exactly one occupancy in
+a pair, the smaller $x_i$ has strictly higher probability of
+occupancy. The event has positive probability at every prescribed
+total. This proves strict decrease of $p_{ji}$ in $i$. The tails
+give normalization and the mean is
+$\sum_i(p_{ji}-\one_{\{i<0\}})=j$.
+
+Write \eqref{eq:prod} with split at $k$, namely
+$P=c_k w^k\prod_{i<k}(1+e^{x_i}/w)
+             \prod_{i\ge k}(1+w e^{-x_i})$.
+We claim that $-\partial_T\log c_k=D_k$. First we show
+\begin{equation}\label{eq:flux}
+ -\partial_T^2\log c_k
+   =\sum_{l<k\le i}f(x_i-x_l).
+\end{equation}
+For $W(z)$ as in Section~\ref{sec:array} use an auxiliary
+derivation $\partial_b$ on its Wronskian, replacing each
+underlying function by its third spatial derivative in turn.
+Only first order in $b$ is needed. Put $L=\log W$ locally.
+The bilinear KP identity here is
+\[
+ L_{zzzz}+6 L_{zz}^2+3 L_{TT}-4L_{zb}=0 .
+\]
+For completeness write $W_\lambda$ for the determinant with
+column orders $a+\lambda_{n-a}$ for $0\le a<n$, using a partition
+padded by zeros and setting determinants with too many parts to
+zero. Advancing columns gives $W_z=W_1$,
+$W_{zz}=W_2+W_{11}$, $W_T=W_{11}-W_2$,
+$W_{zzz}-W_b=3W_{21}$ and
+$W_{zzzz}+3W_{TT}-4W_{zb}=12W_{22}$.
+For the last equality the coefficients on the five partitions
+$4,31,22,211,1111$ before combination are
+$(1,3,2,3,1)$, $(1,-1,2,-1,1)$ and $(1,0,-1,0,1)$,
+respectively. Thus multiplying the identity by $W^2/12$
+reduces it to the two-row Pl\"ucker relation
+$WW_{22}-W_1W_{21}+W_2W_{11}=0$.
+
+On $x_{k-1}<\Re z<x_k$ take the constant Fourier term in
+$\Im z$. The first and last derivatives in $z$ have zero
+constant term by periodicity of $L_{zzz}$ and $W_b/W$.
+The constant term of $L_{TT}$ is $\partial_T^2\log c_k$ by
+the split product, while that of $L_{zz}^2$ is
+\[
+ 2\sum_{l<k\le i}\sum_{a\ge1} a^2 e^{-a(x_i-x_l)}.
+\]
+This proves \eqref{eq:flux}.
+
+Directly, $\dot D_k$ is the same sum. To see the cancellation,
+set $v_i=(\dot x_i-1)/2$, so $v_{i+n}=v_i+1$.
+Take $k\le l<k+n$ and $i>l$, and let $q$ be the unique integer
+with $k\le i-qn<k+n$. For this pair \eqref{eq:newton} gives
+$(v_l-v_i+q)f(x_i-x_l)$ in the derivative of the first sum,
+and the second contributes $(v_i-v_l)f(x_i-x_l)$.
+Exactly $q$ translates of the pair straddle the cut $k$.
+Absolute convergence permits the grouping.
+
+For distinct endpoints the large $T$ limit of $D_k$ is the least
+lift norm squared for winding $k$ by \eqref{eq:ends}. The same
+is true of $-\partial_T\log c_k$. Indeed the coefficient $C_k$
+has this limit for its negative logarithmic derivative by the
+unique leading lift. At the split $k$ each nonconstant choice
+contributing to $C_k/c_k$ occupies as many right bits as it
+empties left bits. The gap at the cut grows at least linearly
+in $T$, and the tails over periods are geometric. Thus
+$C_k/c_k=1+O(e^{-cT})$ with the same error for its derivative
+for some $c>0$. One may use a circle halfway across the gap
+in logarithmic radius in the split product. The equal limits
+and \eqref{eq:flux} give the claim, which extends to all endpoints
+by continuity.
+
+Finally $D_{k+1}-D_k=\dot x_k$. Differentiating the product at
+split zero gives
+\[
+ -\partial_T\log C_j
+   = D_0+\sum_i(p_{ji}-\one_{\{i<0\}})\dot x_i .
+\]
+Since $\sum_{k>i}\pi_{jk}=p_{ji}$, this is \eqref{eq:average}.
+\end{proof}
+
+\subsection{The first foot}
+For $m=n-1$ and $y=(0,\ldots,0,D)$, $0<D<1$, write
+\[
+ F_j(D)=K_t\big(z^j\exp(2\pi iD\diag(1/n,\ldots,1/n,-m/n))\big).
+\]
+Inversion in \eqref{eq:group} identifies the group factor with
+$F_j(D)$. Let $L_j$ be the integer random variable of
+\cite[Theorem~9.1]{N}. At $D=1/m$ we have
+\begin{equation}\label{eq:target}
+ 1-\E L_1=-\tfrac12\partial_D\partial_T\log F_1
+ =\frac12\partial_D\left(\sum_k\pi_{1k}D_k
+                                   -\frac{(1+D)^2}{n}\right).
+\end{equation}
+This formula involves a single array and its linearization.
+In more detail put $s_i=\partial_D x_i$, $v_i=(\dot x_i-1)/2$,
+and let $I_i$ be the zero-or-one occupancy at $i$. Then
+\begin{align*}
+ 2(1-\E L_1)={}&\sum_k\pi_{1k}
+ \sum_{i=k}^{k+n-1}\left(v_i\dot s_i-\frac12 s_i\ddot x_i\right)
+ -\frac{2}{m}\\
+ &-\Cov\left(\sum_i s_i I_i,\ \sum_i\dot x_i I_i
+                 \ \middle|\ \text{total}=1\right).
+\end{align*}
+In the covariance subtract the default occupancy $\one_{\{i<0\}}$
+in each sum. The resulting sums are square integrable by the
+exponential tails. The formula follows by differentiating
+\eqref{eq:energy} using \eqref{eq:newton}, then differentiating
+the conditional occupancies in the last display of the proof.
+The covariance records the variation of the weights. The
+central symmetry used in Lemma~\ref{lem:fold} does not hold for
+this displaced array. The sign of \eqref{eq:target} in every
+degree and at every positive time requires a further argument.
+
+\section*{Checks and disclosure}
+The accompanying numerical checks test the equation of motion,
+the energy identity and the ordering of the central ratios.
+They play no role in the proofs. AI generated the arguments,
+writing and checks for this research draft. The work has not
+undergone independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-neighbors.pdf}{revision \texttt{5189052}}.
+\bibitem{Kri} I.~Krichever, \emph{Integrable linear equations and the
+Riemann--Schottky problem}, \arxiv{math/0504192}.
+\end{thebibliography}
+\end{document}
