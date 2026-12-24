@@ -66,6 +66,26 @@ def check(n, time, nodes, weights):
     def eval_series(values, z):
         return mp.fsum(v*z**j0 for j0, v in values.items())
 
+    # The two angles may vary independently. Use logarithms of the
+    # individual factors to avoid a branch choice for the full product.
+    def phase(arr, theta):
+        z = mp.expj(theta)
+        forward = mp.fsum(mp.arg(1+z*mp.exp(c-arr(i))) for i in range(1, K+1))
+        backward = mp.fsum(mp.arg(1+z*mp.exp(arr(1-i)-c)) for i in range(1, K+1))
+        return forward-backward
+
+    bound = (2*D-(velocity(0)+velocity(1))/2)/(2*mp.cosh(X(1)-c))
+    assert bound < 0
+    angles = [mp.pi*s/13 for s in (1, 3, 6, 8, 11, 12)]
+    high = [phase(Y, t) for t in angles]
+    low = [phase(X, t) for t in angles]
+    for t, u in zip(angles, high):
+        assert -t < u < 0 and abs(mp.arg(eval_series(H, mp.expj(t)))-u) < tol
+        for phi, v0 in zip(angles, low):
+            assert v0 > -tol and u/mp.sin(t)+v0/mp.sin(phi) <= bound+tol
+    for t, v0 in zip(angles, low):
+        assert abs(mp.arg(eval_series(A, mp.expj(t)))-v0) < tol
+
     H1 = {j0: v*j0 for j0, v in H.items()}
     V1 = {j0: v*j0 for j0, v in V.items()}
     eta = hmass = vmass = mp.mpf(0)

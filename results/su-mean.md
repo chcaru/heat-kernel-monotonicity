@@ -25,10 +25,10 @@ In degree three symmetry gives equality in the mean comparison.
 1. Remove a linear term from the values being averaged over the
    zeros of the winding determinant. The deficit splits into two
    conditional means and the weighted sum of a periodic sequence.
-2. Put the phases of two neighboring determinants on opposite
-   edges of a rectangle. A negative path between the edges separates
-   the evaluation points from the positive boundary data. This
-   gives strict signs for both conditional means.
+2. Express each phase through a signed count of reflected intervals.
+   A comparison of periodic kernels controls both phases by the
+   strictly positive excess of the first center’s speed. Likelihood
+   ratios and sine orthogonality give the two conditional mean signs.
 3. Use the real level curve of a primitive to represent the weights
    as a positive integral. The curve continues from a vertical
    segment at uniform spacing. A comparison of arguments on the
@@ -66,7 +66,7 @@ gives the identity
 The ratio is strictly increasing and strictly concave on (−1,1].
 Consequently its maximum over angles occurs at θ = 0.
 
-An independent [real-variable comparison](../lean/FirstFoot/PhaseBound.lean)
+The [real-variable phase comparison](../lean/FirstFoot/PhaseBound.lean)
 controls both unwrapped phases. Write H₀(θ) = Φ_H(c,θ) − θ and
 A₀(φ) = Φ_A(c,φ) − φ, with c the first center and a the half-gap.
 For any 0 < θ,φ < π the proof gives A₀(φ) ≥ 0 and
@@ -80,6 +80,23 @@ gives the [two signs](../lean/FirstFoot/PhaseSigns.lean) used for the
 conditional means. The formal passage from these phase signs to the
 mean signs is still open.
 
+## Reflected translates
+
+Proposition 4.2 proves strict total positivity of all orders for
+the sum of two reflected translates of the periodization of
+`(2/(1 + cosh x))^ν`, for every real ν > 0. The differential
+recurrence propagates a pattern of alternating signs from ν to
+ν + 1 while controlling its size. At high powers each sign must
+be supported by its own site. A minor identity then rules out
+equality. Lean checks the weak order-two statement for positive
+integer powers, which suffices for the phase comparison.
+
+Run `python verify/check_reflected_kernels.py` to reproduce the
+[finite example checks](../verify/check_reflected_kernels.py).
+They bound all discarded images with geometric series and enclose
+11,076 minors of sizes one through six using real balls. The tests
+use three periods and powers 1/2, 1, 7/3 and 4.
+
 ## Reproduction and status
 
 Run `python verify/audit_su_mean.py` from the repository root
@@ -90,7 +107,9 @@ It compares the distribution tails, direct differentiation of
 a coefficient and the decomposition in Proposition 2.1. It also
 compares the weights obtained by Laurent expansion with numerical
 integration on the real contour, and tests the adverse ordering
-at the right endpoint in degree four. These are consistency checks
+at the right endpoint in degree four. It checks the two-angle bound
+on 288 pairs and compares the factor phases with Fourier sums.
+These are consistency checks
 with truncated sums and numerical differentiation.
 
 From `paper/` run `pdflatex -no-shell-escape su-mean.tex` twice.
