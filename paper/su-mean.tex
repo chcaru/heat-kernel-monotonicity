@@ -547,84 +547,168 @@ Their sum is the negative of $K_V-1$ under the constraint.
 \end{proof}
 
 \section{A periodic kernel}\label{sec:kernel}
-We will average the $b_i$ against translates of
+The measure in the next section will average the $b_i$ against
+translates of
 \[
  k_\theta(x)=\frac1{\cosh x+\cos\theta},\qquad
  \kk_\theta(x)=\sum_{j\in\Z}k_\theta(x+2jT),
  \qquad 0\le\theta<\pi .
 \]
-The following estimate controls the change in the kernel across
-two adjacent intervals. It is useful when a comparison of
-distances by itself would not suffice.
+We need to compare changes across two adjacent intervals even
+when a comparison of distances alone does not suffice.
 
 \begin{lemma}\label{lem:kernel}
-The periodizations of $k_\theta$ and $k_\theta^2$ are
-nonincreasing on $[0,T]$, strictly so for $k_\theta$. For
-$0\le a<b<c\le T$,
+The periodizations of $k_\theta$ and $k_\theta^2$ are strictly
+decreasing on $[0,T]$. For $0\le a<b<c\le T$,
 \begin{equation}\label{eq:kratio}
+ R(\cos\theta):=
  \frac{\kk_\theta(b)-\kk_\theta(c)}
       {\kk_\theta(a)-\kk_\theta(b)}
- \le
+ <
  \frac{k_0(b)-k_0(c)}{k_0(a)-k_0(b)} .
 \end{equation}
+Moreover $R$ is strictly increasing and strictly concave on
+$(-1,1]$. Its logarithmic derivative at $u=\cos\theta$ is
+$\kk_\theta(a)-\kk_\theta(c)$, independent of $b$.
 \end{lemma}
 
 \begin{proof}
-First, $\cosh\sqrt{v}+\cos\theta$, divided by its value at
-zero, is a product of $1+v/d_j^2$ with $d_j>0$. This follows
-from the Euler product for $\cosh$ applied to
-$2\cosh((\sqrt v+i\theta)/2)\cosh((\sqrt v-i\theta)/2)$,
-pairing the lengths $(2j+1)\pi\pm\theta$ for $j\ge0$.
-The reciprocals of finite products, and their squares, are
-positive mixtures of $e^{-sv}$, by integrating each factor
-against an exponential density. With $v=x^2$ the periodization of
-each Gaussian decreases on $[0,T]$. For instance, it is a
-multiple of the circle heat kernel. Evolve smooth even decreasing
-approximations to a point mass, and apply the maximum principle
-to their spatial derivatives with zero data at $0,T$. Passing
-to the limit gives the assertion. For the products one can pass
-to the limit under periodization by domination by the first
-reciprocal factor. Analyticity and the poles exclude a constant
-interval.
+We use a real addition identity and descend from large periods
+by halving. Write
+\[
+ f_u(x)=(\cosh x+u)^{-1},\qquad h_u(x)=\sinh x\, f_u(x),
+\]
+\[
+ U_u(x)=\sum_j f_u(x+2jT),\qquad
+ V_u(x)=\sum_j f_u(x+2jT)^2 .
+\]
+All parameters $u$ here lie in $(-1,1]$. Use a tilde for a sum
+with $T$ replaced by $2T$. Let $\delta$ denote the difference
+of values at any two points $x,y$.
 
-We next compare derivatives. The function $\kk_0(z)$ is even
-and elliptic with periods $2T,2\pi i$, with just one double
-pole, at $\pi i$ modulo the periods. Thus $\kk_0'$ has exactly
-the three simple zeros $0,T,T+\pi i$ by oddness and the pole
-count. For $0<\theta<\pi$ put $z_*=i(\pi-\theta)$ and
-$B=\kk_0(z_*)$. Then $B>\kk_0(0)$, since $\kk_0$ is real
-along the imaginary axis and increases from its value at zero
-to $+\infty$ without a critical point on the open segment.
-The functions $\kk_\theta$ and $1/(\kk_0-B)$ have the same
-two simple poles at $\pm z_*$ and are even. Cancellation of
-their residues gives
-\[
- \kk_\theta=C_1+\frac{C_2}{\kk_0-B}.
-\]
-Consequently $\kk_\theta'/\kk_0'$ is positive and decreasing
-on $(0,T)$.
+\smallskip\noindent\emph{Products of periodizations.}
+For $d=2mT$, $A_m=\cosh d$ and
+$D_m=u^2+v^2-2A_muv+A_m^2-1$, the addition formulas give
+\begin{align*}
+ D_m f_u(x)f_v(x+d)
+ &=\sinh d\, (h_v(x+d)-h_u(x))\\
+ &\quad +(u-A_m v)f_v(x+d)+(v-A_m u)f_u(x).
+\end{align*}
+Sum products by the difference $m$ of their indices. Apply
+$\delta$ before summing in $j$ with $x$ shifted by $2jT$.
+The sums of differences of the $h$ terms are absolutely
+convergent since $h_u(x)=\pm1+O(e^{-|x|})$ at the two ends.
+They are independent of the index shift, so the terms multiplied
+by $\sinh d$ cancel upon averaging $m$ with $-m$. The product
+series itself is absolutely convergent.
 
-For the remaining comparison let $u=e^{-2T}$, $w=e^z$, and
+Taking $u=1$, $v<1$ gives $D_m=(A_m-v)^2$. Hence
+$\delta(U_1 U_v)=B_v\delta U_v-b_v\delta U_1$, or
 \[
- \Theta(w)=(1-w)\prod_{j\ge1}(1-u^jw)(1-u^j/w).
+ (B_v-U_1)(U_v+b_v)=\text{constant},\qquad
+ B_v=\sum_{m\in\Z}\frac{1-A_m v}{(A_m-v)^2},
+ \qquad b_v=U_{-v}(0).
 \]
-Since $\Theta(uw)=-\Theta(w)/w$, the function
+Taking $u=v$ gives $D_m=(A_m-1)(A_m+1-2u^2)$.
+Separate the diagonal $m=0$ to obtain
 \[
- w\frac{\Theta(w)\Theta(\sqrt{u}\, w)\Theta(-\sqrt{u}\, w)}
-        {\Theta(-w)^3}
+ \delta V_u=\delta(U_u^2)+\lambda_u\delta U_u,\qquad
+ \lambda_u=4u\sum_{m\ge1}\frac1{A_m+1-2u^2}.
 \]
-is elliptic in $z$ and has the zeros and poles of $\kk_0'$,
-including multiplicities. Their quotient is constant. Divide
-by $k_0'(x)=2w(1-w)/(1+w)^3$ for $w=e^x$, $0<x<T$.
-It follows that $\kk_0'/k_0'$ is a positive constant times
+In particular
 \[
- \prod_{j\ge1}
- \frac{1-2u^j\cosh x+u^{2j}}{(1+2u^j\cosh x+u^{2j})^3}
- \big(1-2u^{2j-1}\cosh(2x)+u^{4j-2}\big) .
+ \delta(U_0^2)=\delta V_0=2\delta\big(\widetilde U_1(2\,\cdot)\big),
+ \qquad B_0=2\widetilde U_1(0),
 \]
-All factors are positive and decreasing. Thus
-$\kk_\theta'/k_0'$ decreases. Compare its weighted averages
-with weight $-k_0'$ on $[b,c]$ and $[a,b]$.
+since $f_0(x)^2=2 f_1(2x)$.
+
+\smallskip\noindent\emph{Initialization.}
+We show that $U_1$ is strictly decreasing on $[0,T]$ and that
+its secants relative to $f_1$ satisfy
+\[
+ S_T(x,y)=\frac{U_1(x)-U_1(y)}{f_1(x)-f_1(y)},\qquad
+ S_T(y,z)<S_T(x,y)\quad(0\le x<y<z\le T).
+\]
+For $T\ge20$ the secant comparison holds even up to $3T/2$.
+Indeed the central term contributes $1$ to both secants.
+For $m\ge1$ the paired contribution to $U_1$ at $x$, with
+$s=f_1(x)$ and $d=A_m-1$, is
+\[
+ \frac{2(A_m\cosh x+1)}{(A_m+\cosh x)^2}
+   =\frac{2s(d+1-ds)}{(1+ds)^2}.
+\]
+Write $t=f_1(y)$, $w=f_1(z)$ and $r_s=1/(1+ds)$, and
+similarly for $r_t,r_w$. The secant of the last rational
+function at $s,t$ is $-2r_s r_t(d+3-(d+2)(r_s+r_t))$.
+Subtracting its secant at $t,w$ gives
+\[
+ 2r_t(r_w-r_s)\big(d+3-(d+2)(r_s+r_t+r_w)\big)>0 .
+\]
+In fact $A_m\ge\cosh(T/2)\cosh z\ge5\cosh z$, so $dw\ge2$
+and each $r$ is at most $1/3$. Summing proves the comparison.
+For $T/2\le x<T$, use the triple $x,T,2T-x$. The two outer
+values of $U_1$ are equal, whence $S_T(x,T)>0$.
+For $x<y<T$ insert $v$ between $\max(y,T/2)$ and $T$.
+Then $S_T(x,y)>S_T(y,v)>S_T(v,T)>0$. For $y=T$ and $x<T/2$
+split the interval at $T/2$.
+
+\smallskip\noindent\emph{Halving the period.}
+Assume both conclusions with $2T$ in place of $T$. Then
+\[
+ B_0-U_1(0)=\widetilde U_1(0)-\widetilde U_1(2T)>0
+\]
+by separating even and odd images. Write $C>0$ for the
+constant $(B_0-U_1)(U_0+b_0)$. Taking differences and using
+$f_1=f_0/(1+f_0)$ and the two doubling identities gives
+\[
+ S_T(x,y)=C S_{2T}(2x,2y)
+   \frac{f_0(x)+f_0(y)}{U_0(x)+U_0(y)}
+   \prod_{\xi=x,y}\frac{1+f_0(\xi)}{b_0+U_0(\xi)} .
+\]
+All factors are positive. To compare the last three factors
+on consecutive intervals, both $U_0/f_0$ and
+$(b_0+U_0)/(1+f_0)$ are nondecreasing. Their central terms
+are $1$. With $v=\cosh x$, the $m$th pairs contribute respectively
+\[
+ \frac{2A_m v^2}{A_m^2-1+v^2},\qquad
+ \frac2{A_m}\left(1+\frac{(v-1)(A_m^2-1)}{A_m^2-1+v^2}\right).
+\]
+Both increase for $1\le v\le A_m$. Thus the factor involving
+sums at $x,y$ is at least $f_0(y)/U_0(y)$, which in turn
+bounds the factor at $y,z$ from above. The remaining product
+also decreases weakly. This proves both conclusions at $T$.
+Starting at $2^j T\ge20$ and iterating proves them for every $T$.
+
+\smallskip\noindent\emph{Variation with the angle.}
+Fix $0\le x<y\le T$. If $U_v(x)=U_v(y)$ for some $v<1$,
+the constant product and $U_v+b_v>0$ imply $U_1(x)=U_1(y)$,
+a contradiction. The sums are continuous in $v$ by geometric
+domination on compact subintervals of $(-1,1]$, so all $U_v$
+are strictly decreasing in space. Also $\lambda_u>-2U_u(T)$.
+For $u<0$ this follows term by term from
+\[
+ \frac{-u}{A_m+1-2u^2}<
+ \frac1{\cosh((2m-1)T)+u},\qquad m\ge1,
+\]
+since $1-2u^2\ge u$, and for $u\ge0$ it is immediate.
+Thus for $\delta$ taken at $x<y$,
+\[
+ \delta V_u=\delta U_u\,(U_u(x)+U_u(y)+\lambda_u)
+     >(\delta U_u)^2 .
+\]
+Differentiate in $u$, so $\partial_u U_u=-V_u$ by the same
+domination. Then
+\[
+ \frac{\dd}{\dd u}\log(U_u(x)-U_u(y))
+   =-U_u(x)-U_u(y)-\lambda_u .
+\]
+Subtract at the two intervals to get $R'/R=U_u(a)-U_u(c)>0$.
+The square bound gives
+\[
+ R''/R=(U_u(a)-U_u(c))^2-(V_u(a)-V_u(c))<0 .
+\]
+Finally $R(u)\le R(1)$, and the strict secant comparison at
+$u=1$ gives \eqref{eq:kratio}.
 \end{proof}
 
 \section{A real contour for the weights}\label{sec:arc}
@@ -1074,7 +1158,7 @@ by squaring. Since $k=(3+2v^2)/(2v^4)$, this gives
 \[
  \sqrt{k/12}\sinh S
  \ \ge\ \frac{16}{25\sqrt2}\coth(S/2)
- \ >\ \frac{51}{128}\coth(S/2)\ \ge\ \frac{17}{8}B .
+ \ >\ \frac{51}{128}\coth(S/2)\ \ge\ \frac{17}{8}B .\qedhere
 \]
 \end{proof}
 
@@ -1085,7 +1169,7 @@ $a,S+a,L-a$ in strictly increasing order, all below $T$.
 Lemma~\ref{lem:kernel} gives
 \begin{align*}
  \frac{A_2^*-A_0^*}{A_1^*-A_2^*}
- &\le\frac{k_0(S+a)-k_0(L-a)}{k_0(a)-k_0(S+a)}\\
+ &<\frac{k_0(S+a)-k_0(L-a)}{k_0(a)-k_0(S+a)}\\
  &=\frac{\sinh((L+S)/2)\sinh(w/2-a)\cosh^2(a/2)}
  {\sinh(S/2+a)\sinh(S/2)\cosh^2((L-a)/2)} .
 \end{align*}
@@ -1115,12 +1199,13 @@ term in \eqref{eq:split} is strictly positive, proving
 The determinant and zero formulas, the probability identity,
 the equations of motion and the adjacent-size bound used here
 are results from earlier drafts of this project.
-A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f0c0678bb863ee482a808428e49505307b4ac3ae/lean/README.md}{Lean formalization}
+A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6ff491608c05970c2a15be2da5d9fb016122819a/lean/README.md}{Lean formalization}
 verifies the reflection theorem from the force law and endpoint
-data, the block and quantitative estimates, and the reduction
-to analytic hypotheses. It leaves open the formal construction
-of those data for the heat determinant, including the phase
-signs and the contour and kernel results. The accompanying
+data, Lemma~\ref{lem:kernel} including strict concavity,
+the block and quantitative estimates, and the reduction
+to analytic hypotheses. The formal construction of those data
+for the heat determinant remains open, including the phase
+signs and the contour representation of the individual weights. The accompanying
 computations compare the sum of the distribution tails, the mixed
 derivative and \eqref{eq:split}. They also compute the folded weights
 by both Laurent extraction and quadrature on the arc. The proof
