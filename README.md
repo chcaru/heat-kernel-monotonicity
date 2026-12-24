@@ -31,8 +31,11 @@ the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
 from the adjacent minor and constructs the law from the
 [differentiated Stein tail](lean/FirstFoot/WindingDerivative.lean).
-It [constructs the graph](lean/FirstFoot/ContourData.lean) and
-[measure](lean/FirstFoot/ContourCoefficient.lean) from phase data. Its conclusion is
+From an interlacing product it proves the
+[directional phase inequalities](lean/FirstFoot/RayDirection.lean) and
+[side bounds](lean/FirstFoot/RayData.lean), then constructs the
+[graph](lean/FirstFoot/ContourData.lean) and
+[measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
 The link from those hypotheses to the heat determinant remains
 outside the formalization.

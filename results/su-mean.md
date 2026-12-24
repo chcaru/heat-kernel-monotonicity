@@ -130,9 +130,13 @@ The central graph supplies the measure in Theorem 6.1.
 Lean [constructs the measure](../lean/FirstFoot/ContourMeasure.lean)
 and proves its [coefficient identity](../lean/FirstFoot/ContourCoefficient.lean)
 for the real graph. It [constructs and confines that graph](../lean/FirstFoot/ContourData.lean)
-from directional crossing inequalities and boundary data on the
-phase of the derivative. Proving those inputs for the determinant
-remains open in Lean.
+from an [interlacing product identity](../lean/FirstFoot/RayProduct.lean)
+for the derivative. The [directional inequalities](../lean/FirstFoot/RayDirection.lean)
+are proved for every band, including passage from the truncations
+to the infinite product. The [normalized left bound](../lean/FirstFoot/RayBound.lean)
+also gives a positive lower bound for its increments.
+Deriving the interlacing product from the heat determinant remains
+open in Lean.
 
 ## Reflected translates
 

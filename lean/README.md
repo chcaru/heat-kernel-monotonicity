@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_rays`.
+complete list of hypotheses for `mean_lt_one_of_interlacing`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -49,6 +49,9 @@ nor the order of the reflected centers is assumed.
 | [Series at the two signs](FirstFoot/LaurentSigns.lean), [logarithmic derivative](FirstFoot/LaurentLog.lean), [reciprocal](FirstFoot/LaurentInverse.lean) | The signed product times its geometric reciprocal has just one coefficient, strictly positive. This proves division in the chosen annulus. |
 | [Changes of tilt](FirstFoot/LaurentTilt.lean), [negative arguments](FirstFoot/LaurentAt.lean), [pinning](FirstFoot/LaurentZero.lean) | Tilting the arrays before or after passing to the infinite convolution gives the same normalized law. The smaller product vanishes at each of its stated zeros. |
 | [Parameter derivative](FirstFoot/Deformation.lean), [Stein tail](FirstFoot/SteinTail.lean), [CDF](FirstFoot/WindingDerivative.lean) | Termwise differentiation, the derivative of the tilted mean at each pinned site and both forms of the differentiated tail. |
+| [Alternating signs](FirstFoot/RayVariation.lean), [winding](FirstFoot/RayWinding.lean), [projection](FirstFoot/RayProjection.lean), [finite expansions](FirstFoot/RayLaurent.lean) | A Descartes bound by the mean value theorem, with no reverse crossing for each level jπ+u where the absolute value of u is less than θ. |
+| [Product laws](FirstFoot/RayBits.lean), [signs](FirstFoot/RayWindow.lean), [truncation](FirstFoot/RayDirection.lean), [boundary data](FirstFoot/RayProduct.lean) | Passage to the infinite lift, its range and the two regular boundary sectors next to the selected zero. |
+| [Interlacing](FirstFoot/RayOrder.lean), [mass](FirstFoot/RayMass.lean), [left](FirstFoot/RayBound.lean), [right](FirstFoot/RayRight.lean), [assembly](FirstFoot/RayData.lean) | Both normalized phase inequalities from the trajectory and the ordering of the two sets of radii. |
 | [Ray cuts](FirstFoot/ContourRay.lean), [minimum](FirstFoot/ContourMinimum.lean), [increase](FirstFoot/ContourIncrease.lean), [band](FirstFoot/ContourBand.lean) | A phase inequality forces unique continuous cuts. Their primitive values have opposite signs. The central real level meets each horizontal line once. |
 | [Upper endpoint](FirstFoot/ContourAnchor.lean), [side crossings](FirstFoot/ContourExit.lean), [lower endpoint](FirstFoot/ContourClosed.lean), [single factor](FirstFoot/ContourSides.lean), [assembly](FirstFoot/ContourData.lean) | Confinement, both endpoint limits and construction of the continuous graph. |
 | [Analytic series](FirstFoot/ContourAnalytic.lean), [potential](FirstFoot/ContourPotential.lean), [implicit differentiation](FirstFoot/ContourImplicit.lean) | The deformation coefficients determine the entire function and its primitive. A continuous regular graph on the real level is differentiable. |
@@ -183,6 +186,39 @@ the truncated sum of Section 1 of the paper, in centered coordinates.
 The theorem supplies the pinning derivative, the cumulative mixture
 and all three auxiliary mean comparisons.
 
+### From a product identity to directed rays
+
+Write Uᵢ for a logarithmic radius between Xᵢ₋₁ and Xᵢ.
+There is no periodicity requirement on U. Let p be the law at
+tilt c of the sum of the two Bernoulli tails with those radii.
+The input [`Splits`](FirstFoot/RayProduct.lean) specifies, up to
+a positive scalar, the following Laurent coefficients of F = J′
+in the variable exp(z−c).
+
+```
+p(k) − (p(0)/p(1)) p(k+1)
+```
+
+This ratio forces the central coefficient to vanish. The same
+normalization on each truncation gives opposite coefficient signs
+on the two sides of zero by two-row minors. Lean proves the
+[variation bound](FirstFoot/RayVariation.lean) for exponential sums
+by induction on the number of sign changes. It applies that bound
+to rotated projections of each truncated product. At every height
+0 < θ < π there can be no downward crossing of a level jπ+u with
+−θ < u < θ. The statement [passes to the infinite lift](FirstFoot/RayDirection.lean)
+for every integer j. This proof only requires a pointwise limit.
+
+At the left side q = (X₋₁ + X₀)/2, the integral of the signed count
+over [0,T] is at most −T/(n−1). The [pair envelope](FirstFoot/RayCenters.lean)
+proves this without assuming the sum of the radii. The excess of
+θ/2 over the argument of A at q, divided by sin θ, is at least
+T K(T)/(2(n−1)), where K is the periodic kernel for that angle.
+The [same bound on increments](FirstFoot/RayBound.lean) uses the
+difference of the two kernels. At X₁ each reflected pair has the
+required sign. Strict interlacing then gives the two side inequalities
+for the derivative.
+
 ### Constructing the graph and the measure
 
 Write F = J′. With the sign convention for B above, F on the
@@ -196,7 +232,7 @@ X₀ < x(π) < X₁ and, throughout the interior,
 (X₋₁ + X₀)/2 ≤ x(θ) ≤ X₁,    Im J(z) = 0,    Im F(z) > 0,    z = x(θ) + iθ.
 ```
 
-The [phase data](FirstFoot/ContourData.lean) for F give a continuous
+The [derived phase data](FirstFoot/RayData.lean) for F give a continuous
 lift of its argument with values below zero and above π on each
 horizontal line. The directional inequalities exclude downward
 crossings of u and π+u for |u| < θ. The remaining data locate the
@@ -225,8 +261,8 @@ following mathematics from the papers.
   identities and identify the products with the winding determinants.
 * Supply the normalized coefficient deformation of the determinant,
   its local derivative bounds and the bilinear adjacent-minor equation.
-* Derive the phase data for F, including the two families of
-  crossing inequalities, endpoint information and side bounds.
+* Prove the [interlacing product identity](FirstFoot/RayProduct.lean)
+  for F. The contour and its phase estimates are derived from it.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -299,7 +335,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 237 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 280 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
