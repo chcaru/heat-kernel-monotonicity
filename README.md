@@ -31,7 +31,8 @@ the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
 from the adjacent minor and constructs the law from the
 [differentiated Stein tail](lean/FirstFoot/WindingDerivative.lean).
-From an interlacing product it proves the
+It [derives the interlacing product](lean/FirstFoot/SampleMotion.lean)
+from the same coefficient equation, proves the
 [directional phase inequalities](lean/FirstFoot/RayDirection.lean) and
 [side bounds](lean/FirstFoot/RayData.lean), then constructs the
 [graph](lean/FirstFoot/ContourData.lean) and

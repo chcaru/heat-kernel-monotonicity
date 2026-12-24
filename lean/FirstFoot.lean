@@ -4,6 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
+import FirstFoot.SampleMotion
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -211,5 +212,20 @@ theorem mean_lt_one_of_interlacing {n m r : ℕ} (M : Motion n)
     ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
       p.Full ∧ p.mean < 1 := by
   exact mean_lt_one_of_rays M Y Z ht hm hy hz A hg hd hb hw (hf.phase_data M ht hu)
+
+/-- The adjacent coefficient equation gives the interlacing, all phase
+information and the contour without any of them as hypotheses. -/
+theorem mean_lt_one_of_adjacent_minor {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
+    (hn : m+r = 2*n) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
+      p.Full ∧ p.mean < 1 := by
+  obtain ⟨U,hu,hf⟩ := Sampling.interlacing M Y Z ht hn A hb hw
+  exact mean_lt_one_of_interlacing M Y Z ht hm hy hz A hg hd hb hw hu hf
 
 end HeatKernel.FirstFoot

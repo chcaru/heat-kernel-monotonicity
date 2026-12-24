@@ -126,6 +126,14 @@ where R is a positive canonical product with exactly one logarithmic
 radius in each gap of X. The threshold is sharp. Replacing little o
 by big O allows two real zeros of F in logarithmic coordinates.
 
+The [formal sampling theorem](../lean/FirstFoot/SampleTheorem.lean)
+only needs the growth test on the two trisection lines of the
+first gap and all their period translates. It uses
+[lower bounds](../lean/FirstFoot/SampleBound.lean) for Bernoulli
+products with one distinguished factor and identifies the
+[two remaining modes](../lean/FirstFoot/SampleModes.lean)
+by integration over vertical periods.
+
 For the derivative J′ in this paper, the undivided adjacent minor
 gives both the signs and the growth bound. The fact that the
 neighboring degrees sum to 2n forces the quotient J′/P to change
@@ -155,8 +163,11 @@ for the derivative. The [directional inequalities](../lean/FirstFoot/RayDirectio
 are proved for every band, including passage from the truncations
 to the infinite product. The [normalized left bound](../lean/FirstFoot/RayBound.lean)
 also gives a positive lower bound for its increments.
-Deriving the interlacing product from the heat determinant remains
-open in Lean.
+Lean [derives interlacing](../lean/FirstFoot/SampleMotion.lean)
+from the coefficient equation, including the growth bound via the
+[constant drift](../lean/FirstFoot/SampleDrift.lean). It remains
+to verify the determinant data in the
+[remaining inputs](../lean/README.md#remaining-inputs).
 
 ## Reflected translates
 

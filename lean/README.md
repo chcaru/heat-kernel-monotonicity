@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_interlacing`.
+complete list of hypotheses for `mean_lt_one_of_adjacent_minor`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -49,6 +49,10 @@ nor the order of the reflected centers is assumed.
 | [Series at the two signs](FirstFoot/LaurentSigns.lean), [logarithmic derivative](FirstFoot/LaurentLog.lean), [reciprocal](FirstFoot/LaurentInverse.lean) | The signed product times its geometric reciprocal has just one coefficient, strictly positive. This proves division in the chosen annulus. |
 | [Changes of tilt](FirstFoot/LaurentTilt.lean), [negative arguments](FirstFoot/LaurentAt.lean), [pinning](FirstFoot/LaurentZero.lean) | Tilting the arrays before or after passing to the infinite convolution gives the same normalized law. The smaller product vanishes at each of its stated zeros. |
 | [Parameter derivative](FirstFoot/Deformation.lean), [Stein tail](FirstFoot/SteinTail.lean), [CDF](FirstFoot/WindingDerivative.lean) | Termwise differentiation, the derivative of the tilted mean at each pinned site and both forms of the differentiated tail. |
+| [Products](FirstFoot/SampleEntire.lean), [lower bounds](FirstFoot/SampleBound.lean), [zeros](FirstFoot/SampleZeros.lean), [simple zeros](FirstFoot/SampleSimple.lean) | The bilateral Bernoulli series is entire in logarithmic coordinates. It vanishes simply at the prescribed negative radii and nowhere else. |
+| [Division](FirstFoot/SampleDivide.lean), [vertical integrals](FirstFoot/SampleVertical.lean), [two modes](FirstFoot/SampleModes.lean), [normalization](FirstFoot/SampleNormalize.lean) | Filling simple zeros by the derivative ratio gives an entire periodic quotient. The two remaining modes and the missing constant coefficient determine the required product. |
+| [Real comparison](FirstFoot/SampleCompare.lean), [test lines](FirstFoot/SampleLines.lean), [growth](FirstFoot/SampleGrowth.lean), [sampling](FirstFoot/SampleTheorem.lean) | Two families of vertical lines suffice for the growth test. The sample signs yield an interlacing array and the exact coefficient identity. |
+| [Multiplier](FirstFoot/SamplePeriod.lean), [drift](FirstFoot/SampleDrift.lean), [linear growth](FirstFoot/SampleLinear.lean), [coefficient equation](FirstFoot/SampleCoefficient.lean), [assembly](FirstFoot/SampleMotion.lean) | When the two adjacent sizes sum to twice the central size, the bilinear equation gives the signs and growth needed for sampling. |
 | [Alternating signs](FirstFoot/RayVariation.lean), [winding](FirstFoot/RayWinding.lean), [projection](FirstFoot/RayProjection.lean), [finite expansions](FirstFoot/RayLaurent.lean) | A Descartes bound by the mean value theorem, with no reverse crossing for each level jπ+u where the absolute value of u is less than θ. |
 | [Product laws](FirstFoot/RayBits.lean), [signs](FirstFoot/RayWindow.lean), [truncation](FirstFoot/RayDirection.lean), [boundary data](FirstFoot/RayProduct.lean) | Passage to the infinite lift, its range and the two regular boundary sectors next to the selected zero. |
 | [Interlacing](FirstFoot/RayOrder.lean), [mass](FirstFoot/RayMass.lean), [left](FirstFoot/RayBound.lean), [right](FirstFoot/RayRight.lean), [assembly](FirstFoot/RayData.lean) | Both normalized phase inequalities from the trajectory and the ordering of the two sets of radii. |
@@ -186,12 +190,46 @@ the truncated sum of Section 1 of the paper, in centered coordinates.
 The theorem supplies the pinning derivative, the cumulative mixture
 and all three auxiliary mean comparisons.
 
+### From the bilinear identity to interlacing
+
+[`Sampling.interlacing`](FirstFoot/SampleMotion.lean) takes the
+coefficient identity, its positive scalar, the normalized
+deformation and the degree relation m+r = 2n. It supplies the
+second array and the product identity for F = J′.
+
+For the [general sampling theorem](FirstFoot/SampleTheorem.lean),
+suppose F is entire and periodic in the imaginary direction, real
+on both horizontal boundaries, with zero constant coefficient.
+Write P for the positive product of X, normalized at c. Require
+F P′ > 0 at each zero of P on the upper boundary. It suffices
+to test the little-o growth condition of Proposition 6.2 on
+the two trisection lines of the first gap and all their translates
+by the real period.
+
+The product P F crosses upwards at both ends of every gap.
+Select a zero of F inside each one. The [product of these zeros](FirstFoot/SampleSimple.lean)
+has only simple zeros. Divide it out and integrate each mode
+over an imaginary period. The integral is independent of the
+vertical line. At least one trisection line per gap stays uniformly
+away from all selected zeros. Comparing logarithmic derivatives
+on the real axis by [occupation means](FirstFoot/SampleMean.lean)
+and estimating on these lines eliminates every mode except 0
+and −1. The missing constant coefficient of F and the initial
+sample give the exact normalization.
+
+In the application the [adjacent equation](FirstFoot/SampleBilinear.lean)
+also proves the growth bound. The change in the quotient over
+a real period is affine after accounting for its multiplier.
+Its imaginary periodicity makes the slope vanish, and the
+resulting constant drift gives a linear bound in the number
+of periods.
+
 ### From a product identity to directed rays
 
 Write Uᵢ for a logarithmic radius between Xᵢ₋₁ and Xᵢ.
 There is no periodicity requirement on U. Let p be the law at
 tilt c of the sum of the two Bernoulli tails with those radii.
-The input [`Splits`](FirstFoot/RayProduct.lean) specifies, up to
+The derived identity [`Splits`](FirstFoot/RayProduct.lean) specifies, up to
 a positive scalar, the following Laurent coefficients of F = J′
 in the variable exp(z−c).
 
@@ -261,8 +299,9 @@ following mathematics from the papers.
   identities and identify the products with the winding determinants.
 * Supply the normalized coefficient deformation of the determinant,
   its local derivative bounds and the bilinear adjacent-minor equation.
-* Prove the [interlacing product identity](FirstFoot/RayProduct.lean)
-  for F. The contour and its phase estimates are derived from it.
+
+The interlacing, phase estimates and contour are all consequences
+of these data.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -335,7 +374,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 280 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 404 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
