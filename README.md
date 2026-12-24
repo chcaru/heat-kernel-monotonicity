@@ -151,7 +151,7 @@ of the rank-one spaces considered here.
 
 ## Geodesic monotonicity on compact classical groups
 
-[Revised paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Exact checks](verify/check_extended.py) · [Second calculation](verify/audit_extended.py)
+[Revised paper](paper/su-n-heat-kernel.pdf) · [LaTeX](paper/su-n-heat-kernel.tex) · [Interval proof](verify/check_su_edge.py) · [Character comparison](verify/audit_su_edge.py)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
@@ -163,11 +163,11 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 | SO(N), N ≥ 2, and Sp(r), r ≥ 1 | Strict decrease at every positive time |
 | SU(2) and SU(3) | Strict decrease at every positive time |
 | SU(4) | A rise before the cut point at **every** positive time |
-| SU(5) through SU(10) | A rise at **every** positive time by a computer-assisted proof |
-| Each fixed SU(n), n ≥ 11 | A rise for all positive times outside a possibly empty finite set, including all sufficiently small and sufficiently large times |
+| SU(5) through SU(48) | A rise at **every** positive time by a computer-assisted proof |
+| Each fixed SU(n), n ≥ 49 | A rise outside a finite set of possible exceptions contained in π²/(6(n−1)) < t < (log n + 11/2)/n |
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
-positive time. No exceptional time is known for n ≥ 11.
+positive time. No exceptional time is known for n ≥ 49.
 
 ### How the group proofs work
 
@@ -189,16 +189,23 @@ positive time. No exceptional time is known for n ≥ 11.
   possible exceptions. Appendix A eliminates all of them for SU(4)
   by bounding the Gaussian sum for t ≤ 1 and the character sum for t ≥ 1.
 
-**The proof through Appendix A can be checked by hand.** Section 5 derives the Gaussian
-formula from the character expansion by Poisson summation, including
-the normalization and the sign at the cut locus.
+**As the degree grows**, any fixed value of nt strictly between zero
+and π²/2 gives a rise in all sufficiently large degrees. Theorem 6.2
+gives the logarithmic profile with three spatial derivatives near a
+central element. Corollary 6.3 identifies its next term and Corollary 6.4 locates the largest
+endpoint derivative among rays ending on a specified part of the edge. The value
+π²/2 here is a limit of the proved range. Whether a rise persists
+at every time in every higher degree remains open.
 
-**Appendix B** proves the derivative sign for six more groups.
-It uses exact arithmetic for a finite collection of inequalities and
-analytic estimates for the omitted terms. The two time ranges meet at
-t = 2/5 in degrees five through nine and t = 1/3 in degree ten.
-No proof samples a time grid. The [earlier addendum](paper/higher-su.pdf)
-has a different finite check for degrees five through seven.
+**Proof methods.** Parts (1), (2) and (4) of Theorem 1.1 are analytic.
+Section 6 expresses the edge kernel by one Laurent coefficient of a
+determinant and uses a Laguerre polynomial to control short times.
+Section 7 groups characters by tensor degree to handle long times.
+For part (3), a scalar inequality in Section 7 and the middle
+intervals in Appendix B require computation. The latter encloses the
+error of polynomial interpolation throughout each closed interval.
+The [previous Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+uses exact rational inequalities in degrees five through ten.
 
 ## Heat profiles and angular order
 
@@ -471,7 +478,30 @@ python verify/check_reversal.py
 python verify/audit_reversal.py
 ```
 
-For Appendix B of the classical groups paper, run the following with
+For Section 7 and Appendix B of the classical groups paper, use Python
+3.12 with python-flint 0.9.0. The first command covers the finite
+proof. It accepts individual degrees, for example
+`python verify/check_su_edge.py 5 11 24`. The largest degrees take
+several minutes each on the test machine. Each row lists the degree,
+then the image cutoff, polynomial degree, twice the ellipse parameter
+and number of terminal intervals for each time interval, then seconds.
+
+```
+python verify/check_su_edge.py
+python verify/audit_su_edge.py
+python verify/audit_su_edge.py --profile
+```
+
+The [proof run](results/su-edge.md) covers **194** time intervals using **15,714** node
+values and **6,995** terminal intervals. The second command compares
+the Gaussian determinant with the earlier character code at T = n,
+including a separate spectral tail bound. The truncated series, using
+47,973 highest weights in total, agree to relative error below
+2 × 10⁻¹² in all 44 comparisons. The final command checks the slope
+expansion on nine examples. These last two commands are diagnostics.
+They do not independently verify the full interval proof.
+
+For the previous Appendix B covering SU(5) through SU(10), run the following with
 Python 3.10 or later. Each takes an optional list of degrees, e.g.
 `python verify/check_extended.py 8 9`. The first command alone covers
 the finite part of the proof. Both use the standard library and

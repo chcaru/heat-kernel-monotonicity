@@ -138,14 +138,24 @@ for the antipodal paper. Keep the two papers cross-referenced.
 
 [Revised paper](paper/su-n-heat-kernel.pdf) · [Source](paper/su-n-heat-kernel.tex)
 
-Use the combined 17-page version as a single submission. Lead with the
-contrast between SU(4) and SO(6). The first theorem now gives the
-all-time conclusion through SU(10). Appendix A retains the analytic
-argument for SU(4). Appendix B gives the exact computation for degrees
-five through ten. The [earlier addendum](paper/higher-su.pdf) is superseded
-and should be kept only for reproducibility of its separate calculation.
-[Revision 6c9c117](https://github.com/chcaru/heat-kernel-monotonicity/tree/6c9c117546455f2e9aa0c6ba0e23c907f70884ea)
-fixes the numbering used in the follow-ups.
+Keep this as one submission. SU(4) and its quotient SO(6) give
+opposite answers at every positive time. The proof rules out
+every time for SU(4) through SU(48) and confines any possible exceptions
+in higher degrees to an explicit interval. Sections 6 and 7 are
+especially worth independent review. Theorem 6.2 and Corollary 6.3
+give a two-term logarithmic profile near a central element as the
+degree grows. Corollary 6.4 locates the largest endpoint derivative
+on a specified subsegment. The asymptotic exclusion reaches every fixed scale
+nt below π²/2. There is no claim of a change of sign there.
+
+The [interval proof](verify/check_su_edge.py) ([run details](results/su-edge.md)) uses a determinant,
+an analytic bound on a complex ellipse and a subdivision test for
+polynomials. The [character comparison](verify/audit_su_edge.py)
+checks the normalization at T = n. Seek a separate implementation
+for the entire intermediate interval. The
+[earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+and [original addendum](paper/higher-su.pdf) remain useful as
+independent calculations in lower degrees. Both are superseded.
 
 ### Heat profiles, critical manifolds and angular order on classical groups and Grassmannians
 
@@ -244,8 +254,9 @@ and the interval primitives they import.
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
-- Does any exceptional time exist on SU(n) for n ≥ 11? A single argument
-  uniform in the degree would supersede most of Appendix B.
+- Does any exceptional time exist on SU(n) for n ≥ 49? The open range
+  includes nt near π²/2. A zero of the edge derivative would
+  still require a test on other minimizing segments.
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

@@ -3,7 +3,8 @@ message: "If you use this software or the accompanying results, please cite the 
 title: "Heat kernel monotonicity — verification code"
 abstract: >-
   Checks of the short-time expansion and spectral bounds, an alternative
-  integer certificate for SU(4), exact checks for SU(5) through SU(10),
+  integer certificate for SU(4), interval proofs for SU(5) through SU(48),
+  a separate exact calculation through SU(10), a large-degree edge profile,
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact
   rank one, antipodal quotients, flat surfaces, entropy comparisons in

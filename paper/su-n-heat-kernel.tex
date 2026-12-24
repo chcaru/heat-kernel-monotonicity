@@ -1,4 +1,4 @@
-% Compile twice with pdflatex. See verify/check_extended.py for Appendix B.
+% Compile twice with pdflatex. See verify/check_su_edge.py for Appendix B.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,tikz,booktabs}
@@ -42,9 +42,12 @@ Riemannian double cover $\SU(4)$, at each such time some minimizing
 geodesic contains an interval of increase. More generally, for the
 standard bi-invariant metrics we prove strict decrease at all positive
 times on $\SO(N)$, $\Sp(r)$, $\SU(2)$ and $\SU(3)$. On each $\SU(n)$
-with $5\le n\le10$ we prove failure at every positive time by exact
-computation and analytic tail estimates. For each $n\ge11$ we prove
-failure outside a possibly empty finite set of times. A weighted energy estimate controls the angular derivatives in
+with $5\le n\le48$ we prove failure at every positive time by
+interval computation and analytic bounds. For each $n\ge49$ we
+prove failure outside a possibly empty finite set of times. We
+locate all possible exceptions in an explicit interval and obtain
+a limiting profile on the cut locus as the degree grows.
+A weighted energy estimate controls the angular derivatives in
 the positive cases, where we also determine the critical points.
 In the negative cases the radial derivative factors on an edge of
 the cut locus. Estimates for the wrapped Gaussian and character
@@ -86,11 +89,15 @@ $\SU(3)$ the heat kernel is strictly geodesically decreasing for every
 $t>0$.
 \item On $\SU(4)$, for each $t>0$ there is a minimizing geodesic along
 which the heat kernel increases on an open subinterval before the cut point.
-\item For $5\le n\le10$ the same failure occurs at every $t>0$
+\item For $5\le n\le48$ the same failure occurs at every $t>0$
 by a computer-assisted proof.
-\item For each $n\ge11$ the same failure occurs for all $t>0$ outside a
-finite set $E_n$. In particular it occurs for all sufficiently small and
-all sufficiently large positive times.
+\item For each $n\ge49$ the same failure occurs for all $t>0$ outside
+a finite set $E_n$ satisfying
+\[
+ E_n\subset\left(\frac{\pi^2}{6(n-1)},\frac{\log n+11/2}{n}\right).
+\]
+For every $\epsilon>0$, all $t\in E_n$ satisfy $nt>\pi^2/2-\epsilon$
+for all sufficiently large $n$.
 \end{enumerate}
 \end{theorem}
 
@@ -99,9 +106,22 @@ and $\SU(3)$ have the property at every positive time. The argument
 for this classification uses only Sections~\ref{sec:positive}
 and~\ref{sec:negative} after the preliminaries. The stronger assertion
 that \emph{no single time} works for $\SU(4)$ uses the explicit bounds
-in Appendix~\ref{app:four}. Appendix~\ref{app:high} proves the analogous
-assertion in degrees five through ten by finite rational inequalities.
-We do not know whether any exceptional time exists for $n\ge11$. On the positive side, the critical set at each time
+in Appendix~\ref{app:four}. For degrees five through 48 a determinant
+of one-variable Gaussian sums makes a different proof feasible.
+Sections~\ref{sec:edet} and~\ref{sec:late} deal with short and long
+times, and Appendix~\ref{app:high} certifies the entire interval
+between them. We do not know whether any exceptional time exists
+for $n\ge49$.
+
+The large-degree restriction in part (4) follows from a local
+limit on the edge joining two neighboring central elements.
+Theorem~\ref{thm:layer} gives the limiting logarithmic profile with
+three derivatives. Corollaries~\ref{cor:amplitude} and~\ref{cor:best}
+give its next term and locate the ray with the largest endpoint
+derivative on a specified subsegment. These results and part (4)
+are analytic.
+
+On the positive side, the critical set at each time
 is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
 For $\SU(3)$ it consists of the center and a single conjugacy class of
 saddles, as shown in Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}.
@@ -712,12 +732,15 @@ for $m\ge4$ from $1-\cos z\le z^2/2$ and $\pi^2/2<16/3\le m^2/(m-1)$.
 Since $E'(u_0)=0$, the sign follows.
 \end{proof}
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of the finite-set assertion of Theorem~\ref{thm:main}]
 For each fixed $n\ge4$ the zero set of $F_t'(u_0)$ lies in a compact
 subinterval of $(0,\infty)$ by Proposition~\ref{prop:short} and
 \eqref{eq:long}. Analyticity makes this set finite.
-Lemma~\ref{lem:edge} and \eqref{eq:radial} give part (3), taking $E_n$
-to be this zero set. A zero is only a necessary condition for decrease.
+Lemma~\ref{lem:edge} and \eqref{eq:radial} give the finite-set assertion in
+part (4), taking $E_n$ to be this zero set. A zero is only a necessary
+condition for decrease. The stated bounds on $E_n$ follow from
+Propositions~\ref{prop:uniform} and~\ref{prop:late} and the consequence
+of Theorem~\ref{thm:layer} below.
 For $n=4$, Appendix~\ref{app:four} proves strict negativity of
 $F_t'(1/3)$ throughout $(0,\infty)$, giving part (2).
 \end{proof}
@@ -739,6 +762,456 @@ Thus one can find a rise at distance of order $t$ from $x(u_0)$ on the
 edge, even though for a fixed nonzero regular interior point the shortest
 Gaussian gives a negative radial derivative for all sufficiently small
 times. This distinction matters when sampling the angles numerically.
+
+\section{A determinant on the edge and uniform short times}\label{sec:edet}
+
+The fixed-degree expansion loses useful information when $T$ is
+comparable with $m$. We retain a whole polynomial from each lift.
+Put $X=2T$, $z=X/m$, $D_0=1/m$, and $E_0=E-1$. To avoid summing
+over vectors of lifts, use a Laurent variable $q$. Form a square
+matrix with columns $r=0,\ldots,m$ and rows given by
+\begin{align}
+ &\sum_{k\in\Z}q^k e^{-Tk^2}[s^j](k+s)^r e^{-Xks},
+       &&0\le j<m,\label{eq:top}\\
+ &\sum_{h\in\Z}q^h e^{-Th^2+XhD}(h-D)^r.
+       &&\text{last row}\label{eq:last}
+\end{align}
+Let $B(D)$ denote $[q^{-1}]$ of its determinant. The dependence on
+$T$ will usually be implicit. Then
+\begin{equation}\label{eq:det}
+ F_t(u)=A(t)\pi^{-d}e^{-TE_0(u)}
+                  \frac{B(D)}{\sin^m(\pi D)},\qquad d=\binom m2 .
+\end{equation}
+Indeed, use the perturbation of Section~\ref{sec:short}. Translate
+all variables in the Vandermonde by $-u$ and use ascending powers.
+The lift constraint gives the common exponential $e^{-TE_0}$.
+The first nonzero possible degree in the perturbations selects
+the powers $0,\ldots,m-1$ in their determinant. The two ascending
+Vandermondes contribute $(-1)^{p+d}=(-1)^m$, canceling the sign
+in \eqref{eq:wrapped}. All series converge normally on compact
+annuli for $\Re T>0$. Removable quotients are interpreted by continuity.
+
+\subsection{Removing a zero of order at least \texorpdfstring{$m$}{m}}
+Subtract the sum of the first $m$ rows weighted by $(-D)^j$ from
+the last row. Taylor's formula with integral remainder replaces
+the last row by $(-D)^m\sum_h q^h e^{-Th^2}C(h,D)$, where
+\[
+ C_r(h,D)=\mathbb E\big\{ e^{XhDv}
+ [s^m](h-Dv+s)^r e^{-Xhs}\big\},\qquad
+ d\mathbb P(v)=m(1-v)^{m-1}\,dv\quad(0<v<1).
+\]
+In particular $C(0,D)$ is the last coordinate vector. Write
+$J(D)=B(D)/D^m$ and
+\[
+ H=m\pi\cot(\pi/m),\quad \gamma=m^2-H,\quad
+ \mathcal L=-\partial_D-\gamma .
+\]
+Since $E_0'(u_0)=0$, the sign of $-F_t'(u_0)$ is the sign of
+$\mathcal L J(D_0)$.
+
+Expand by rows. For indices $k_0,\ldots,k_{m-1},h$ of sum $-1$,
+put $s_0=\sum_j k_j^2+h^2$. This is odd. Let
+$\ell_m(X)=(-1)^m L_m(X)$, where
+$L_m(X)=\sum_{j=0}^m\binom mj(-X)^j/j!$. The part of $e^T J(D)$
+with $s_0=1$ is
+\begin{equation}\label{eq:one}
+ J_1(D)=-\ell_m'(X)+
+ \mathbb E\{e^{-XDv}\ell_m(X(1+Dv))\}.
+\end{equation}
+For a single $k_j=-1$ the diagonal entries sum to
+$\sum_{j<m}L_j(X)=-L_m'(X)$ before the factor $(-1)^m$.
+For $h=-1$ take the last entry of $C(-1,D)$. This retains the
+unit lift omitted in the leading term of \eqref{eq:short}. At $D=0$,
+$J_1(0)=(-1)^m L_m^{(1)}(X)$ by the binomial formula. Generalized
+Laguerre polynomials with the same parameter and Gaussian weight
+already occur in the large-degree analysis of Gross and Matytsin
+\cite[eqs.~(2.31)--(2.33)]{GM}. Here the dependence on the
+displacement $D$ is essential for the radial test.
+
+\begin{proposition}\label{prop:uniform}
+For $m\ge10$ and $z\ge12$ one has $F_t'(u_0)<0$.
+For $4\le m\le9$ the same holds when $z\ge48$.
+\end{proposition}
+\begin{proof}
+The roots of $L_m$ lie in $(0,4m)$. Indeed $m!\ell_m$ is the
+characteristic polynomial of the tridiagonal matrix with diagonal
+$2j+1$ ($0\le j<m$) and off-diagonal $j+1$ between $j$ and $j+1$,
+by expansion of the last row and the binomial formula. This is $UU^t$
+for the lower bidiagonal matrix with diagonal $\sqrt{j+1}$ and
+subdiagonal $\sqrt j$ in row $j$. Use the absolute row sums for
+the upper bound. Hence for $y\ge X>4m$,
+\[
+ 0<\ell_m'(y)/\ell_m(y)\le 1/(z-4).
+\]
+Write $Q(v)=e^{-zv}\ell_m(X(1+v/m))$, $I=\mathbb E Q$.
+Integrating $(v(1-v)^m Q)'$ and using $Q'\ge-zQ$ gives
+$\mathbb E(vQ)\ge I/(m+1+z)$. Also $e^{-zv}\ge(1-v)^z$.
+Consequently
+\begin{align*}
+ \mathcal L J_1(D_0)
+ &\ge\left(\frac{mz(1-1/(z-4))}{m+1+z}-\gamma\right) I,\\
+ I&\ge\frac m{m+z}\frac{(X-4m)^m}{m!}.
+\end{align*}
+Here $0<\gamma\le16-4\pi<3.45$ by the cotangent partial fraction
+$\gamma=2\sum_{j\ge1}(j^2-m^{-2})^{-1}$. The bracket increases
+after replacing $\gamma$ by $3.45$ and increasing either variable.
+At the two lower corners $(m,z)=(10,12),(4,48)$ the resulting bounds
+exceed $1/2$ and $1/20$, respectively. Denote these constants by $c$.
+
+For the remaining rows use Cauchy's formula on $|s|=1/(z|k|)$
+when $k\ne0$. Suppress the Gaussian weights. Each nonzero-index
+top row has Euclidean norm at most $A_1 |k|^{2m}$, and the bottom
+row after $\mathcal L$ for $h\ne0$ has norm at most
+$A_1 B_1 |h|^{2m+1}e^{z|h|}$, where
+\[
+ A_1=\sqrt{m+1}(a e z)^m,\qquad B_1=4+m+X .
+\]
+Take $a=1.2$ in the first range and $1.3$ in the second. Indeed
+$1+1/m+1/z\le a$ and $|e^{-Xks}|\le e^m$. Differentiating
+the integrand costs at most $m+X|h|$ in this majorant.
+Zero-index rows have norm one on top and $\gamma$ below.
+
+By Hadamard's inequality multiply these bounds by $e^{-X(s_0-1)/2}$
+for the contribution to $e^T\mathcal L J$. Each product with
+$s_0\ge3$ decreases as $X$ grows, since its logarithmic derivative
+is at most
+\[
+ (ms_0+1)/X+s_0/m-(s_0-1)/2<0.
+\]
+The stated lower bound on $c I$ increases. It suffices to compare
+at $z=12$ or $48$. Put $Y=\log(m A_1)<X/2$. Replace the exponential
+by $e^{-X+3Y}e^{-Ys_0}$ and drop the sum constraint. For $b=0,z$,
+\[
+ 2\sum_{j\ge1}j^{2m+1}e^{-Yj^2+bj}\le3e^{-Y+b},
+\]
+since the ratio is at most $2^{2m+1}e^{-3Y+z}<1/3$ (use
+$Y>3m$ for $z=12$ and $Y>5m$ for $z=48$).
+The $m$ top rows cost at most $(1+3/m)^m$. The resulting comparison is
+\begin{equation}\label{eq:cost}
+ e^{3-X}(m A_1)^3 B_1(1+3e^z/m)
+ < c\,\frac{m}{m+z}\left(\frac{2m(z-4)}{m+1}\right)^m
+ \le c I .
+\end{equation}
+For clarity, the first ratio of left to right is below $1/100$ at
+both lower corners (use $2.718<e<2.719$). It decreases thereafter
+at fixed $z$. Indeed $(a z)^3 e^{3-z}<1/2$, the polynomial factors
+grow by at most $(1+1/m)^{11/2}$ per step, and the base of the
+power on the right is increasing and exceeds $14$. The last
+inequality uses the arithmetic-geometric mean on $m!$.
+\end{proof}
+
+\subsection{The edge profile as the degree grows}\label{sec:limit}
+
+For the next result the Gaussian estimates must retain cancellation
+within a row. Write $f(D)=F_t((1+D)/n)$ and put
+\[
+ \eta_m=(32\log(m)/m)^{2/3},\qquad
+ P_z(D)=\log\frac{\pi D}{\sin(\pi D)}-\frac z2 D^2 .
+\]
+
+\begin{theorem}\label{thm:layer}
+Uniformly for $4+\eta_m\le z\le12$, as $m\to\infty$,
+\begin{equation}\label{eq:profile}
+ \frac1m\log\frac{f(D)}{f(0)}
+      =P_z(D)+O(m^{-1}) \quad\text{in } C^3[0,1/64].
+\end{equation}
+In particular for bounded $w\ge0$, $u=(1+w/m)/n$,
+\begin{equation}\label{eq:boundedge}
+ \frac{R_t(x(u))}{F_t(u)}
+ =\frac{w(1-w)}m\left(z-\frac{\pi^2}3\right)+O(m^{-2}).
+\end{equation}
+Thus one fixed choice $w=1/2$ detects failure throughout this
+range once $m$ is large enough.
+\end{theorem}
+
+\begin{proof}
+Rescale row $j$ by $\sqrt{j!}\,X^{-j/2}$, including the bottom
+row at $j=m$, and column $r$ by the reciprocal factor for $r$.
+This preserves the determinant. For a shift $k\ne0$ and $y=Xk^2$
+the entries including their Gaussian weights, up to signs, are
+$e^{-y/2}a_{jr}(y)$ with
+\[
+ a_{jr}(y)=\sqrt{j!/r!}\,[s^j](\sqrt y-s)^r e^{\sqrt y s}.
+\]
+The generating function in two variables is
+$\exp(\sqrt y(s+t)-st)$ with denominators $\sqrt{j!r!}$.
+Thus the array is symmetric and
+\[
+ \sqrt{j+1}\,a_{j+1,r}=\sqrt y\,a_{jr}-\sqrt r\,a_{j,r-1}.
+\]
+For $y\ge4m$ and $0\le j,r\le m$ all entries are positive.
+Each step increasing one index multiplies the entry by at least
+$p_y=(\sqrt{y/m}+\sqrt{y/m-4})/2$. Indeed induct on the sum of
+the indices from $a_{00}=1$, using $\sqrt{y/m}-1/p_y=p_y$.
+The largest entry is $a_{mm}=\ell_m(y)$. Differentiating the
+generating function gives
+\[
+ \frac{\ell'_m(y)}{\ell_m(y)}
+ =\sqrt{m/y}\,\frac{a_{m-1,m}}{a_{mm}}
+ \le\frac{1-\sqrt{1-4m/y}}2 .
+\]
+
+For any $y\ge0$ the rows with entries $e^{-y/2}a_{jr}(y)$ have
+norm at most one upon finite truncation. Indeed the monomials
+$s^r/\sqrt{r!}$ are orthonormal for the complex Gaussian measure
+$\pi^{-1}e^{-|s|^2}\,d^2s$, and
+$g(s)\mapsto e^{-y/2+\sqrt y s}g(\sqrt y-s)$ is an isometry by
+a change of variable. Apply Bessel's inequality. Consequently
+$W(y)=e^{-y/2}\ell_m(y)$ satisfies $W(4m)\le1$. Integrating the
+logarithmic bound gives, with $W=W(X)$,
+\[
+ 0<W\le\exp\left(-\frac{m(z-4)^{3/2}}{3\sqrt{12}}\right)\le m^{-3}.
+\]
+On $y\ge 8m$ the logarithmic derivative of $W(y)$ is at most
+$-1/3$. Thus $W(Xk^2)\le W e^{-m k^2/2}$ for $|k|\ge2$.
+
+Here are details of uniformity for the last row. After scaling,
+translation of the power $(h+s)^r$ by $-Dv$ gives in column $r$
+a sum of the unshifted columns $r-l$ with factors
+$\sqrt{r!/(r-l)!}(-\sqrt X Dv)^l/l!$. Include $e^{XhDv}$
+and differentiate $i=0,1,2,3$ times in $D$. For $h\ne0$ an entry
+in modulus is at most
+\[
+ W(Xh^2)\,\mathbb E\big[(b_h v)^i e^{b_h Dv}\big],
+       \qquad b_h=X|h|+\sqrt{mX}\le16m|h|.
+\]
+For $|h|=1$ the expectation is bounded independently of $m$ since
+$(1-v)^{m-1}\le e^{-(m-1)v}$ and $b_hD\le m/4$.
+For $|h|\ge2$ use $(16m|h|)^i e^{m|h|/4}$, absorbed by the
+quadratic exponential. The zero-index rows give the identity.
+
+To see the determinant error explicitly, sum the row norms over
+nonzero shifts. Each sum is $O(\sqrt m\,W)$, also for the last
+row derivatives, and the part with absolute shift at least two is
+$O(\sqrt m\,W e^{-m/2})$ for large $m$. With at least three shifted
+rows, Hadamard's inequality and the binomial expansion give total
+$O((m^{3/2}W)^3)$. Two shifts summing to $-1$ require one with
+absolute value at least two, giving $O(m^3 W^2 e^{-m/2})$.
+One shift gives exactly $e^{-T}J_1$. Therefore
+\[
+ J/W=J_1/\ell_m(X)+O(m^{-3/2})\quad\text{in }C^3.
+\]
+The right-hand main term has bounded derivatives by the last-row
+estimate and is at least $(1+zD)^{-1}-1/2>1/3$, by
+\eqref{eq:one} and the same integral bound as before.
+It follows that $\log(J/W)$ is bounded in $C^3$.
+
+Now $E_0(u)-E_0(1/n)=(mD^2-2D)/n$. Substitution in
+\eqref{eq:det} gives \eqref{eq:profile}. At $D=0$ the group element
+is central and the first derivative vanishes exactly by permutation
+symmetry. Integrate the second derivative from zero and use
+$P_z''(0)=\pi^2/3-z$ and $R_t/F_t=(D-1/m)(\log f)'$.
+This gives \eqref{eq:boundedge}.
+\end{proof}
+
+
+\begin{corollary}\label{cor:amplitude}
+In the range of Theorem~\ref{thm:layer} let
+$\sigma=(1-\sqrt{1-4/z})/2$, $\tau=z-4$ and
+$\delta_m=1/(m\tau^{3/2})$. Then uniformly in $C^2[0,1/64]$,
+\begin{equation}\label{eq:amp}
+ \log\frac{f(D)}{f(0)}=mP_z(D)+
+ z(D+D^2/2)+\log\frac{1-z\sigma D}{1+z(1-\sigma)D}
+ +O(\delta_m).
+\end{equation}
+In particular the unscaled remainder tends to zero even at the
+lower end of the moving range. At the perpendicular foot,
+\[
+ \frac{F_t'(u_0)}{n F_t(u_0)}
+ =\frac{\pi^2}3-z+\frac{z+z^2\sqrt{1-4/z}}m+O(\delta_m/m).
+\]
+\end{corollary}
+
+\begin{proof}
+Set $R(y)=\ell_m'(y)/\ell_m(y)$ for $y\ge X$.
+The roots give $|R'(y)|\le R(y)/(X-4m)\le1/(2m\tau)$.
+The binomial formula gives the Laguerre equation
+$y\ell_m''+(1-y)\ell_m'+m\ell_m=0$, hence
+\[
+ (R(X)-\sigma)(R(X)-1+\sigma)=-R'(X)-R(X)/X .
+\]
+Since $R(X)\le\sigma$ and $1-2\sigma=\sqrt{\tau/z}$,
+$R(X)=\sigma+O(\delta_m)$. Thus for $a\ge0$,
+$g(a)=e^{-a}\ell_m(X+a)/\ell_m(X)$ differs from
+$e^{-(1-\sigma)a}$ by $O(\delta_m(1+a)^2)$, also for its first
+two derivatives. Indeed the logarithms have slopes differing by
+$O(\delta_m(1+a))$ and both slopes are at most $-1/2$.
+Use the derivative bound on $R$ for the second derivatives.
+
+In \eqref{eq:one} take $a=zDmv$. If $Y$ has the mean-one
+exponential law, we can set $v=1-e^{-Y/m}$, so
+$0\le Y-mv\le Y^2/(2m)$. Substitution and the finite moments of
+$Y$ give
+\[
+ \frac{J_1(D)}{\ell_m(X)}
+  =-\sigma+\mathbb E e^{-zD(1-\sigma)Y}+O(\delta_m)
+  =\frac1{1+zD(1-\sigma)}-\sigma+O(\delta_m)
+\]
+with two $D$ derivatives. For example each derivative of order
+$i\le2$ introduces $(zmv)^i$, bounded by $(12Y)^i$, and replacing
+$mv$ by $Y$ in the exponential and these factors costs $O(m^{-1})$
+after integration. Use the determinant error from the theorem,
+divide by the value at zero and use $z\sigma(1-\sigma)=1$.
+The quadratic exponential in \eqref{eq:det} contributes
+$-mz D^2/2+z(m/n)(D+D^2/2)$. This gives \eqref{eq:amp}.
+The approximation has zero slope at zero, as does the exact
+logarithm. Integrating the second derivative error
+over $[0,1/m]$ and expanding the smooth terms gives the last claim.
+\end{proof}
+
+\begin{corollary}\label{cor:best}
+For $m$ sufficiently large in the same range of $z$, set
+$c=z-\pi^2/3$ and $a=z+z^2\sqrt{1-4/z}$.
+Among the minimizing rays ending on $0\le D\le1/m$, the endpoint
+radial derivative has a unique maximizing parameter $w=mD$.
+Writing $\mathcal R(w)=R_t(x((1+w/m)/n))/f(0)$, one has
+\[
+ w_{\max}=\frac12-\frac{c}{16m}+O(\delta_m/m),\qquad
+ \max_{0\le w\le1}\mathcal R(w)
+ =\frac{c}{4m}-\frac{a/4+c^2/32}{m^2}+O(\delta_m/m^2).
+\]
+Every $0<w<1$ gives a positive endpoint derivative.
+\end{corollary}
+\begin{proof}
+Put $L(w)=\log(f(w/m)/f(0))$. Equation~\eqref{eq:amp} and the
+exact zero slope give, in $C^2[0,1]$,
+\[
+ L(w)=-\frac{cw^2}{2m}+\frac{aw^2}{2m^2}+O(\delta_m/m^2).
+\]
+Here $P_z'''(0)=0$, so its quartic remainder costs $O(m^{-3})$.
+By \eqref{eq:profile} with three derivatives $L'''=O(m^{-2})$.
+Consequently $\mathcal R=(w-1)L'e^L$ has second derivative
+$-2c/m+O(m^{-2})<0$ and vanishes at both ends. In $C^1$ we have
+\[
+ \mathcal R(w)=w(1-w)
+ \left(\frac c m-\frac{a+c^2w^2/2}{m^2}\right)+O(\delta_m/m^2).
+\]
+Its derivative at $1/2$ is $-c^2/(8m^2)+O(\delta_m/m^2)$.
+Apply the mean value theorem to this derivative and use
+$\inf c\ge4-\pi^2/3>0$. Substitution gives the maximum.
+\end{proof}
+
+In particular for any $\epsilon>0$ all times with
+$0<nt\le\pi^2/2-\epsilon$ fail in sufficiently high degrees,
+by Theorem~\ref{thm:layer} and Proposition~\ref{prop:uniform}.
+For comparison, the $\mathrm U(n)$ bridge in \cite[Theorem~1.1]{LM}
+uses the metric multiplied by $n$ and half the Laplacian. Its
+lifetime parameter is $2nt$ in our units and the limiting free
+energy has its singularity at $\pi^2$. Our estimate concerns a
+spatial derivative on $\SU(n)$. It leaves the behavior of this
+derivative at the limiting scale itself undecided.
+
+\section{A logarithmic upper bound on exceptional times}\label{sec:late}
+
+\begin{proposition}\label{prop:late}
+For $n\ge5$ and $nt\ge\log n+11/2$ one has $F_t'(u_0)<0$.
+For $n\ge49$ the proof is analytic. The smaller degrees use one
+scalar inequality per degree.
+\end{proposition}
+\begin{proof}
+Write $\lambda=\sum_{i=1}^m a_i\omega_i$ and set $r_i=\min(i,n-i)$.
+Use $d_+$ for the sum of $r_i a_i$ over $i\le n/2$ and $d_-$ for
+the remaining sum. In this section $d=d_++d_-$.
+Realize the representation in a tensor product of exterior powers of
+the defining module and its dual by taking a highest weight vector.
+The frequencies of the edge character, measured in turns, thus have
+the form
+\[
+ k=d_+-d_--nj,\qquad -d_-\le j\le d_+ .
+\]
+Take expectation with multiplicities divided by dimension. Then
+$\mathbb E k=0$ by tracelessness and
+$\mathbb E k^2=nm C_\lambda/(n^2-1)$. Indeed the invariant trace
+form is proportional to the metric by simplicity. Sum over an
+orthonormal basis to get the Casimir and use squared speed $nm$
+without the factor $2\pi$.
+
+Put $\theta=2\pi/m$ and $A_\lambda=\mathbb E[k\sin(k\theta)]/\sin\theta$.
+As $n=m+1$, periodicity gives
+\[
+ \sin(k\theta)=\sin\big(\theta(d_+-d_--j)\big)
+             =\sin\big(\theta(m(d_+-d_-)+k)/n\big).
+\]
+For $d\le m/4$ this is increasing as a function of $k$ on its
+support, so $A_\lambda\ge0$ by covariance. For all $d$, subtract
+its value at $k=0$ in the last expression. The Lipschitz bound gives
+\begin{equation}\label{eq:cov}
+ |A_\lambda|\le \frac{\theta}{\sin\theta}\frac{C_\lambda}{n+1}
+ \le\frac{\theta}{\sin\theta}\frac{n}{n+1}(d+d^2/n).
+\end{equation}
+Indeed $2\langle\lambda,\rho\rangle=\sum r_i(n-r_i)a_i\le nd$,
+and the triangle inequality gives $|\lambda|\le d$.
+
+By \eqref{eq:PW}, $-F_t'(u_0)/(2\pi\sin\theta)$ is the sum of
+$D_\lambda^2 e^{-t C_\lambda} A_\lambda$. The pair with $d=1$
+contributes $2nm e^{-t C_*}$. Bound the absolute contributions
+from $d>m/4$, omitting $d=1$, at $t=b/n$, $b=\log n+11/2$.
+Their ratio to the leading pair can only decrease thereafter.
+
+\subsection*{Degrees at least 49}
+We claim
+\begin{equation}\label{eq:tilt}
+ \sum_\lambda D_\lambda^2\exp(d-b C_\lambda/n)
+ \le e^{n/16+2}.
+\end{equation}
+Separate the columns $r_i\le n/b$ from the larger ones.
+Dimensions are submultiplicative under addition of highest weights
+by the tensor construction, and $C_\lambda\ge\sum_i r_i(n-r_i)a_i$.
+For the small columns the exponential is bounded by $e^{(2-b)d}$.
+Extend both partitions, for the defining module and its dual, to
+all partitions of length at most $n$. Each contributes at most
+$(1-e^{2-b})^{-n^2}$ by the Cauchy identity
+$\sum_\mu s_\mu(1^n)^2 x^{|\mu|}=(1-x)^{-n^2}$ for Schur
+polynomials. This identity also follows by expanding
+$\det[(1-u_i v_j)^{-1}]$ by geometric series and Cauchy--Binet,
+dividing the Cauchy determinant formula by the two Vandermondes
+and setting $u_i=v_j=\sqrt x$ by continuity.
+The two factors together cost at most $e^{n/16}$ since
+$e^{2-b}=e^{-7/2}/n$.
+
+For a large column of height $r$ put $y=n/r\in[2,b]$. The log of
+its cost divided by $r$ is at most
+$3+2\log y-b(1-1/y)$ by $\binom nr\le(en/r)^r$.
+The maximum is at an endpoint and both endpoints are below $-0.3$
+for $b\ge\log49+11/2$. Since $n/b>5$, the total log cost is at most
+\[
+ -2\sum_{r\ge6}\log(1-e^{-0.3r})
+ \le\frac{2e^{-1.8}}{(1-e^{-0.3})(1-e^{-1.8})}<2.
+\]
+This proves \eqref{eq:tilt}. For the tail $d\ge n/4$ and
+$(d+d^2/n)e^{-d}$ decreases. As $\theta/\sin\theta<2$,
+the tail is bounded by
+\[
+ (5n/8)\,e^{-3n/16+2}<2nm e^{-b},
+\]
+which proves the assertion in these degrees.
+
+\subsection*{Degrees five through 48}
+A short finite test suffices. Set
+\[
+ p_i=\binom ni^2 e^{-b i(n-i)(n+1)/n^2},\quad L=2p_1,\quad
+ Z=\prod_i(1-p_i)^{-1},
+\]
+\[
+ U=\sum_i\frac{r_i p_i}{1-p_i},\quad V=\sum_i\frac{r_i^2p_i}{(1-p_i)^2}.
+\]
+All $p_i<1$. Positivity of the fundamental weight inner products
+gives $D_\lambda^2 e^{-b C_\lambda/n}\le\prod_i p_i^{a_i}$.
+Summing $d+d^2/n$ against this geometric product gives
+$Z(U+(U^2+V)/n)$, by its mean and variance after normalization.
+Remove the terms of degree one and, when $m\ge8$, of degree two.
+The bound on the ratio of the remaining absolute sum to the leading
+pair, by \eqref{eq:cov}, is
+\begin{equation}\label{eq:smallrank}
+ \frac{\theta}{\sin\theta}\frac{n^2}{n^2-1}
+ \frac{Z(U+(U^2+V)/n)-(1+1/n)L-
+ {\bf1}_{m\ge8}(2+4/n)(3p_1^2+2p_2)}{L}<\frac9{10}.
+\end{equation}
+The three products of two outer columns and the two single
+columns of height two explain the last subtraction. The inequalities
+on $p_i$ and \eqref{eq:smallrank} are verified by the function
+\texttt{late} in Appendix~\ref{app:high} at 192-bit precision.
+\end{proof}
 
 \appendix
 \section{Excluding exceptional times on \texorpdfstring{$\SU(4)$}{SU(4)}}
@@ -919,289 +1392,206 @@ All numerical inequalities here follow by substitution of $39/50$ for
 $q$. The absolute tail is at most $4M_3/3<8/3$, proving
 \eqref{eq:series}. This completes the proof for $\SU(4)$.
 
-\section{Exact inequalities for degrees five through ten}\label{app:high}
+\section{Certifying the sign between the two time ranges}\label{app:high}
 
-For each $n\in\{5,6,7,8,9,10\}$ we prove $F_t'(u_0)<0$
-for every $t>0$, with $m=n-1$ and $u_0=1/m$ as in
-Lemma~\ref{lem:edge}. The sign implies a rise on an interval before
-the cut point by taking $u$ just below $u_0$. The proof is
-computer-assisted. A wrapped expansion handles $0<t\le t_*$, and
-a character expansion handles $t\ge t_*$. Each is reduced to finitely
-many rational inequalities. There is no discretization of time.
+\begin{proposition}\label{prop:between}
+For $5\le n\le48$ and $n\le T\le 6m$ one has $F_t'(u_0)<0$.
+For $5\le n\le10$ this holds up to $T=24m$.
+\end{proposition}
 
-The shell cutoff is $L$ and the spectral cutoff is $J$. The last two
-columns count highest weights including the trivial label, and the
-coefficients of the transformed polynomial, respectively.
-\begin{center}
-\begin{tabular}{rrrrrrrr}
-\toprule
-$n$ & $t_*$ & $T_0$ & $L$ & Lifts & $J$ & Weights & Coefficients\\
-\midrule
-5 & $2/5$ &24&6&35&1200&3839&1177\\
-6 & $2/5$ &24&10&91&1900&20331&1866\\
-7 & $2/5$ &24&16&364&2850&101145&2803\\
-8 & $2/5$ &24&24&2192&2500&75386&2438\\
-9 & $2/5$ &24&37&13059&3300&213181&3221\\
-10& $1/3$ &29&45&42580&5350&1698538&5252\\
-\bottomrule
-\end{tabular}
-\end{center}
+This is the computer-assisted step. With Proposition~\ref{prop:uniform}
+and the inequality $\log48+11/2<\pi^2$ in Proposition~\ref{prop:late},
+it gives part (3) of Theorem~\ref{thm:main}. The proof encloses a
+polynomial on each of several intervals and bounds the difference
+from the exact function on the whole interval.
 
-\subsection{Wrapped expansion}
-Write $T=\pi^2/t$, $d=\binom m2$, $p=\binom n2$ and
-$\Vd(z)=\prod_{i<j}(z_i-z_j)$. Set $w_i=m+1-2i$ for $i\le m$,
-$w_n=0$, and
+\begin{proof}
+Keep the notation of Section~\ref{sec:edet} and define
+\begin{equation}\label{eq:normG}
+ G(T)=m^m e^{-T/m^2}(HB-B')(D_0)
+ =\frac{-F_t'(u_0)\pi^d (m\sin(\pi/m))^m}
+              {n A(t)}\,e^{-T(1/m+1/m^2)} .
+\end{equation}
+Here $d=\binom m2$, $B'$ differentiates in $D$ and $E_0(u_0)=-1/m$.
+The first formula gives the values, the second gives a complex bound.
+
+\subsection*{Real evaluations}
+Use \eqref{eq:top} and replace the summands of \eqref{eq:last} by
 \[
- y=(u,\ldots,u,1-mu),\qquad
- P=mn\pi\cot(\pi/m).
+ q^h e^{-T(h-D_0)^2}
+ \left((H-2Th)(h-D_0)^r+r(h-D_0)^{r-1}\right).
 \]
-For $k\in\Z^n$ with $\sum k_i=-1$, define
+The $[q^{-1}]$ coefficient times $m^m$ is $G(T)$. Retain absolute
+indices at most $K$. The determinant has powers from $-nK$ to $nK$,
+so averaging $q$ times the determinant over the $(nK+2)$-th roots
+of unity gives the desired coefficient exactly for this truncation.
+
+Here are bounds for a real interval $l\le T\le u$ with $l\ge m$.
+Use the row and column scalings from Theorem~\ref{thm:layer}.
+For $h=K+1\ge3$, $y=2lh^2$ put
 \begin{align*}
- \ell(k)&=\tfrac m2(|k|^2-1)-k_n,\\
- C_k(u)&=[h^d]\Vd(y+hw+k)\exp(-2Th\langle w,k\rangle).
+ U&=4n\,y^m e^{-y/2+m^2/y}/m!,&
+ C&=n(m^2+m+2u),\\
+ V&=4C(h+1)^{m+1}e^{-l(h-D_0)^2},&
+ W&=2K+1+U,\\
+ L&=C(2K+1)(K+1)^{m+1}+V .
 \end{align*}
-Here $|k|^2$ is odd. If it is one then $k_n\le0$,
-and otherwise $m(|k|^2-1)/2>|k|$. Thus $\ell$ is a nonnegative integer. At $u_0$,
-$|y+k|^2=(m-1+2\ell)/m$ and $\partial_u|y+k|^2=-2nk_n$.
-The following polynomials use values at $u=u_0$.
+The omitted top and bottom row norms are bounded by $U,V$ respectively
+on $|q|=1$. Indeed a top entry for shift $k$ and $Y=2Tk^2\ge y$ is
+bounded using the two-variable generating function by
 \[
- A_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell} C_k,\qquad
- B_\ell=(-1)^{m+1}\sum_{\ell(k)=\ell}(C_k'+2nTk_n C_k).
+ \frac{Y^{(j+r)/2}}{\sqrt{j!r!}} e^{-Y/2}
+ \sum_{a=0}^{\min(j,r)}\frac{(jr/Y)^a}{a!}
+ \le\frac{Y^m}{m!}e^{-Y/2+m^2/Y}.
 \]
-By the wrapped formula \eqref{eq:wrapped}, $-F_t'(u_0)$ has the sign of
-\begin{equation}\label{poly}
- \sum_{\ell\ge0}e^{-2\ell T/m}(B_\ell(T)-P A_\ell(T)).
+This decreases with $Y$. In the last row the scaling factor
+$\sqrt{m!/r!}(2T)^{(r-m)/2}$ is at most one, giving the majorant
+$C(|k|+1)^{m+1}e^{-l(|k|-D_0)^2}$. In both tails consecutive
+majorants have ratio below $1/2$, by
+$(1+1/h)^{2m+1}e^{-l(2h+1-2D_0)}<1/2$. This accounts for both
+signs in $U,V$. Each retained top shift has norm at most one by
+the Gaussian isometry. Telescoping in rows and applying Hadamard's
+inequality on the unit circle bounds the coefficient error in $G$ by
+\begin{equation}\label{eq:tailG}
+ m^m W^{m-1}(mUL+WV).
 \end{equation}
-Indeed the denominator's first nonzero coefficient is
-$\pi^d\Vd(w_1,\ldots,w_m)\sin^m(\pi(nu-1))$ at order $d$.
-It is positive at $u_0$ and has logarithmic derivative $P$ there.
-The alternating numerator has no lower powers in $h$. Its common
-Gaussian in $h^2$ can therefore be dropped. Its overall sign before
-differentiation is $(-1)^m$, accounting for the sign above.
 
-\subsubsection*{Finite shells}
-For $0<t\le t_*$ we have $T\ge T_0$. Set
-$E=\sum_{j=0}^{40}(2T_0/m)^j/j!<e^{2T_0/m}$ and use the rational
-interval $[P_-,P_+]$ for $P$ specified below.
+\subsection*{A complex bound}
+We first record the real estimate $K_s(e)\le A(s)\pi^{-p}$ for
+$s>0$, $p=\binom n2$. To see it, consider Dirichlet heat kernels
+on the open trace-zero chamber $x_1>\cdots>x_n$ and its subdomain
+$x_1-x_n<2\pi$. In the chamber take the alternating sum of Euclidean
+Gaussians over permutations of the source $w$. For the subdomain
+also sum over translations $2\pi Q_n$ of those sources. Reflection
+pairs cancel on each boundary wall. Both sums have the required
+unit point mass in their domains at initial time, since only the
+original source is inside. Equivalently these are the images under
+the ordinary and affine Weyl groups. Uniqueness and domain comparison
+bound the latter kernel above by the former.
 
-For $A_0,B_0$ both degrees are at most $m-1$, by the nearest-lift
-calculation of Proposition~\ref{prop:short}. Define
-\[
- U=\min_{\substack{0\le i\le m-1\\P'\in\{P_-,P_+\}}}
- \frac{[x^i]\big(B_0(T_0+x)-P'A_0(T_0+x)\big)}
-      {\binom{m-1}{i}T_0^{m-1-i}}.
-\]
-By coefficient comparison $B_0-PA_0\ge U T^{m-1}$. For the other
-finite shells set
-\[
- V=\sum_{\ell=1}^{L-1}\sum_{i=0}^{d+1}
-   E^{-\ell}T_0^{i-m+1}\max_{P'\in\{P_-,P_+\}}
-   \big|[T^i](B_\ell-P'A_\ell)\big|.
-\]
-For every nonzero term the calculation checks $m(i-m+1)\le2\ell T_0$.
-Hence $T^{i-m+1}e^{-2\ell T/m}$ decreases on this range and $V T^{m-1}$
-bounds the absolute contribution of these shells.
+Divide by $\Vd(w)$ and let $w$ tend to zero along an interior ray.
+The first nonzero alternating term of the exponential determinant
+gives the same positive constant times
+$\Vd(x)e^{-|x|^2/(4s)}$ in the chamber and its translate sum in
+the alcove. Indeed the selected powers are $0,\ldots,n-1$, and the
+Gaussian ensures local uniform convergence with derivatives.
+Divide by $\prod_{i<j}\sin((x_i-x_j)/2)$, use the trace-zero version
+of \eqref{eq:wrapped} with $y=x/(2\pi)$ and let $x$ approach zero.
+This gives the asserted bound, with the common factor $(2\pi)^{-p}$
+for the Vandermonde in turns.
 
-\subsubsection*{An infinite tail bound}
-For $\ell\ge L$ put $r^2=(m-1+2\ell)/m$ and
-$W=1+\lfloor|w|\rfloor$. The listed cutoffs give $r\ge3/2$ and $m^2\le T_0 r$.
-In the complex polydisc $|h|\le1/(WTr)$,
-$|u-u_0|\le1/(nTr)$, the vector $z=y+hw+k$ satisfies
-$|z|\le r+2/(Tr)<1.05r$. Thus
+For complex $T$ with $\Re T>0$, take $s=\Re(\pi^2/T)$,
+$\epsilon=1/n^2$ and $\nu=(n^2-1)/2$. Each edge frequency satisfies
+$|k|\le\sqrt{nm C_\lambda}$ since the negative square of the infinitesimal generator
+in a unit direction is bounded above by the Casimir, a sum of such
+operators. Thus by \eqref{eq:PW},
 \[
- |\Vd(z)|\le\big(\sqrt{2/m}\,|z|\big)^p\le r^p
+ |F_t'(u_0)|\le 2\pi\sqrt{nm}(\epsilon s)^{-1/2}
+                     K_{(1-\epsilon)s}(e).
 \]
-by the arithmetic-geometric mean inequality applied to the squared
-moduli of the pair differences, whose sum is $n|z|^2$.
-The exponential in $C_k$ has modulus at most $e^2<8$ since
-$\langle w,k\rangle=\langle w,y(u_0)+k\rangle$.
-Cauchy's estimates give
+Together with \eqref{eq:normG}, $d+m=p$, and $m\sin(\pi/m)\le\pi$,
+this gives
 \[
- |C_k|\le 8r^p(WTr)^d,\qquad
- |C_k'|\le 8r^p(WTr)^d nTr .
+ |G(T)|\le \frac{2\pi}{\sqrt{\epsilon s}}
+       \left(\frac{|T|}{(1-\epsilon)\Re T}\right)^\nu .
 \]
-As $|k_n|\le r$ and $P<n m^2\le nTr$, the combined absolute bound
-per lift before the shell exponential is
-$32nW^dT^{d+1}r^{p+d+1}$. At most $(3r)^m$ choices occur in a shell,
-since the first $m$ coordinates determine the last one.
+In the ellipse with foci $l,u$, center $c$, half focal distance
+$d_0$ and semiaxes $a=d_0(\rho+\rho^{-1})/2$,
+$b_0=d_0(\rho-\rho^{-1})/2$ for $\rho>1$, require $a<c$.
+Use $s\ge\pi^2(c-a)/(c+a)^2$ and
+$|T|/\Re T\le\sqrt{1+b_0^2/(c^2-a^2)}$, obtained by maximizing
+$b_0^2(1-v^2)/(c+av)^2$ over $[-1,1]$. Call the resulting bound $M$.
 
-Here $p+d+1+m=2p+1$, so we may bound the resulting power by
-$r^{2p+2}$. Also $m(d+2-m)\le2LT_0$. After division by $T^{m-1}$
-one can therefore use $T_0$ for all remaining terms. With
+\subsection*{Interpolation and sign}
+On the interval write $T=c+d_0 v$. The degree $N$ interpolant at
+$v_j=\cos(j\pi/N)$, $0\le j\le N$, has uniform error at most
 \[
- R=E^{-1}\left(1+\frac{2}{m-1+2L}\right)^{p+1}<1
+ \frac{4M\rho^{-N}}{\rho-1}.
 \]
-bounding the ratio of successive majorants, the normalized tail is at most
+Indeed on substituting $v=(w+w^{-1})/2$, Laurent coefficient bounds
+on $|w|=\rho$ give Chebyshev coefficients at most $2M\rho^{-j}$
+for positive $j$. Each higher cosine agrees on the nodes with one
+of degree at most $N$, by reduction modulo $2N$ and reflection.
+Both have norm at most one on the interval. Sum twice the omitted
+coefficient bounds.
+
+Enclose the node values with \eqref{eq:tailG} added to arithmetic
+error. Compute coefficients by the cosine sum
+$(2/N)\sum_{j=0}^N{}'' G(c+d_0 v_j)\cos(ij\pi/N)$ with half
+weight at $j=0,N$, then halve the coefficients $i=0,N$.
+Take their midpoints and add the sum of their radii to the uniform
+error, obtaining a total allowance $\delta$. Convert the midpoint
+polynomial $P$ to powers by the Chebyshev recurrence. Check
 \[
- Z=\frac{32n\,3^m W^d T_0^{d+2-m}}{E^L(1-R)}
-       \left(\frac{m-1+2L}{m}\right)^{p+1}.
+ [v^0]P>\delta+\sum_{j\ge1}|[v^j]P|.
 \]
-The finite tests yield the following outward bounds.
+If necessary, repeat on both halves by substituting $(v\pm1)/2$.
+A pass covers the closed interval including both ends.
+
+\subsection*{Reproduction}
+Use \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/main/verify/check_su_edge.py}{\texttt{verify/check\_su\_edge.py}}
+with Python 3.12 and python-flint 0.9.0. Run without arguments
+for every degree. The code uses real and complex balls with
+$192+8n$ bits and adds $4N$ bits for polynomial conversion and
+subdivision. All decisions needed for positivity are strict interval
+comparisons. The initial choice of parameters affects efficiency only.
+
+The endpoints are $n,2m,3m,4m,6m$, extended by $10m,16m,24m$
+for $n\le10$. Try $K\ge2$ and degrees $N=16,24,\ldots$ with
+$2\rho=3,\ldots,22$, aiming to make each analytic error less
+than a millionth of the smaller endpoint magnitude estimated with
+$K=4$. For each interval the program prints $K,N,2\rho$ and the
+number of terminal intervals. The following totals include both
+endpoints in each interpolant.
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{rrrrr}
 \toprule
-$n$ & $U$ exceeds & $V$ below & $Z$ below\\
+$n$ & Intervals & Largest $N$ & Node values & Terminal intervals\\
 \midrule
-5 & 33 & $10^{-3}$ & $10^{-10}$\\
-6 & 670 & $6\cdot10^{-2}$ & $10^{-7}$\\
-7 & 64000 & 64 & $10^{-3}$\\
-8 & $42\cdot10^6$ & $52\cdot10^4$ & $10^4$\\
-9 & $19\cdot10^{10}$ & $48\cdot10^9$ & $42\cdot10^7$\\
-10 & $43\cdot10^{15}$ & $37\cdot10^{14}$ & $21\cdot10^{13}$\\
+5--10 & 42 & 112 & 1778 & 861 \\
+11--20 & 40 & 80 & 1760 & 619 \\
+21--32 & 48 & 160 & 3688 & 1521 \\
+33--48 & 64 & 320 & 8488 & 3994 \\
 \bottomrule
 \end{tabular}
 \end{center}
-In each row $U>V+Z$, proving positivity in \eqref{poly}.
+Every terminal comparison is strict. This proves $G>0$ on the
+claimed ranges and finishes the proof.
+\end{proof}
 
-\subsection{Character expansion}
-Take $t\ge t_*$ and put $q=e^{-t/n}\le q_0=(1+t_*/n)^{-1}$.
-Let $x_1>\cdots>x_n=0$ be integers, $\lambda_i=x_i-n+i$,
-$S=\sum x_i$, $b_n=\prod_{i=1}^{n-1}i!$, and
-\[
- c=\frac{n^2(n^2-1)}{12},\quad
- j=n\sum_i x_i^2-S^2-c,\quad D_\lambda=\frac{\Vd(x)}{b_n}.
-\]
-These give $j=nC_\lambda$ and the dimension of the representation.
-Write $r_{\lambda,k}$ for the multiplicity at frequency $k$ on
-$\diag(zI_m,z^{-m})$, $z=e^{2\pi i u}$. Put
-\[
- a_j=\sum_{\lambda:\,nC_\lambda=j}D_\lambda\sum_k r_{\lambda,k}
-       k\frac{\sin(2\pi k/m)}{\sin(2\pi/m)} .
-\]
-Since the first nontrivial representation and its dual have $j_0=n^2-1$,
-the character series gives
-\begin{equation}\label{eq:spec}
- -\frac{F_t'(u_0)}{2\pi\sin(2\pi/m)\,q^{j_0}}
- =\sum_{j\ge j_0} a_j q^{j-j_0},\qquad a_{j_0}=2nm .
-\end{equation}
+\subsection*{Checks on the formulas}
+The companion \texttt{audit\_su\_edge.py} compares the determinant
+at $T=n$ with a character sum through $C_\lambda\le10n$ in each
+degree. The calculation uses the frequency code of the previous
+Appendix B and 47,973 highest weights in total. The largest observed
+relative difference is less than $2\cdot10^{-12}$. For the
+omitted part of $-F'_t(u_0)/(2\pi)$ use \eqref{eq:cov} and bound
+$(C_\lambda/n)\exp(-(\pi^2-7)C_\lambda/n)$ by its value at
+$C_\lambda/n=10$. Multiply by $\theta K_{7/n}(e)$. The program
+majorizes the latter heat trace by the product of the individual
+fundamental-weight ray sums, as in Section~\ref{sec:late}.
+On ray $i$ the dimension ratio from $h\omega_i$ to $(h+1)\omega_i$
+is $\prod_{j=0}^{i-1}(h+n-j)/(h+i-j)$ by the Weyl formula, and
+the Casimir is $i(n-i)h(h+n)/n$. Thus the term ratios decrease,
+allowing a geometric bound from $h=40$. All comparison errors lie
+within the calculated tails.
 
-\subsubsection*{Computing frequencies}
-Write $|\lambda|=\sum\lambda_i$. In the branching rule
-\cite[Theorem 1]{RS} each $(n-1)$-tuple
-$x_{i+1}\le y_i<x_i$ contributes $\Vd(y)/b_m$ at frequency
-\[
- k=n\left(\sum_{i=1}^m y_i-\binom m2\right)-m|\lambda|.
-\]
-Alternatively, putting $v=z^{-n}$, the character is
-\[
- \frac{z^{|\lambda|}}{(1-v)^m}
-   \sum_{i=1}^n(-1)^{n+i}\frac{\Vd(x_{\widehat i})}{b_m}v^{x_i}.
-\]
-This follows by expanding the last row in the Weyl alternant at
-$(1,\ldots,1,v)$ and taking the confluent limit in the first $m$
-rows. Each minor divided by their Vandermonde is a dimension in
-$m$ variables. The last variable has degree at most $\lambda_1$ by
-interlacing, so expanding $(1-v)^{-m}$ only through that degree
-suffices. The program collects the integer sums of $D_\lambda r_{\lambda,k}k$
-by $j$ and residue $k\bmod m$ before applying the sine quotients.
-
-\subsubsection*{Bounding the omitted terms}
-Projection of the centered $x$ onto $e_1-e_n$ gives
-$x_1\le X_j=\sqrt{2(j+c)/n}$. Thus at most $X_j^m/m!$ labels occur.
-For the dimension, using \emph{all} the pairwise differences gives
-a substantially smaller tail than bounding each one by $X_j$.
-Indeed $\sum_{i<k}(x_i-x_k)^2=j+c$, so by the arithmetic-geometric
-mean inequality
-\[
- D_\lambda^2\le \frac{1}{b_n^2}\left(\frac{j+c}{p}\right)^p .
-\]
-The degree in the last variable is between zero and $\lambda_1$,
-and $\lambda_1\le|\lambda|\le m\lambda_1$. Consequently $|k|\le mX_j$.
-The sine quotients have modulus below two for $4\le m\le9$, and
-$\sum_k r_{\lambda,k}=D_\lambda$. Setting $a=\lceil n/2\rceil$
-gives for $j>J$
-\[
- |a_j|\le H_j=\frac{2m}{m!\,b_n^2}\left(\frac{2(j+c)}n\right)^a
-                       \left(\frac{j+c}{p}\right)^p .
-\]
-Here $X_j^{m+1}=X_j^n$ was rounded up to an even power.
-For each cutoff exact rational evaluation gives
-\[
- r_*=q_0\left(1+\frac1{J+1+c}\right)^{a+p}<1,\qquad
- \frac{H_{J+1}q_0^{J+1-j_0}}{1-r_*}<10^{-6}.
-\]
-This bounds the absolute tail in \eqref{eq:spec}.
-
-\subsection{Certifying the polynomial and the inputs}
-Use closed rational intervals to enclose $\pi$, $P$ and the sine
-quotients. In Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$
-bound each arctangent by the first 60 and 61 terms of its alternating
-series. Enclose the resulting interval for $\pi$ in one grid cell of
-width $10^{-60}$. For $\sin(\beta\pi)$ or $\cos(\beta\pi)$ take the
-Taylor polynomial of degree 119 at zero evaluated at
-$x=\beta\pi_-$, where $\pi_\pm$ are the grid endpoints. All multipliers
-$\beta$ used here are nonnegative. Allow error
-$x^{120}/120!+\beta(\pi_+-\pi_-)$ by the Taylor remainder and the
-Lipschitz bound. Round the ends outward on the same grid. Use the
-extrema over endpoint pairs for divisions, checking the denominators
-are positive. This gives the interval for $P$ and for each sine
-quotient. Round the latter outward to multiples of $1/M$ with
-$M=10^{44}$. For an upper endpoint one may always use the next
-grid point above its floor.
-
-Write $N=J-j_0$, $q_0=A/B$ in lowest terms, and take $c_i/M$ as a
-lower bound on $a_{i+j_0}$ for $0\le i\le N$. To get $c_i$, multiply
-the exact integer sum in each residue class by the lower integer
-endpoint of the scaled sine quotient if the sum is nonnegative, and
-by the upper one otherwise, then add. Every coefficient of
-\begin{equation}\label{eq:integer}
- B^N(1+X)^N\left[10^6\sum_{i=0}^N c_i
-        \left(\frac{AX}{B(1+X)}\right)^i-M\right]
-\end{equation}
-is a strictly positive integer in each case. Since nonnegative $X$
-covers $0\le q<q_0$ and the leading coefficient tests the endpoint,
-the truncated series exceeds $10^{-6}$ everywhere on this interval.
-Together with the tail bound this proves the sign in \eqref{eq:spec}.
-
-\subsection{Reproduction}
-The two programs in the
-\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{\texttt{verify/} directory}
-use Python 3.10 or later and only its standard library.
-Run \texttt{python verify/check\_extended.py} for the finite
-inequalities. The shell routine in \texttt{check\_higher.py} enumerates
-lifts by bounding $\sum_{i\le m}(1+mk_i)^2+(mk_n)^2$ by
-$m(m-1+2(L-1))$. It multiplies differences through degree $d$ in $h$,
-differentiating in $u$ by the product rule. For the spectral cutoff,
-build the nonnegative Dynkin coordinates $\alpha_i=\lambda_i-\lambda_{i+1}$
-one at a time. When $\alpha_i=k$ is added to a prefix with
-$S_i=\sum_{l<i}l\alpha_l$, the increment to $j$ is
-\[
- (n-i)k(ik+in+2S_i)
-\]
-by expansion of the squared pair differences. Later increments are
-nonnegative, allowing a cutoff as soon as $j>J$.
-For \eqref{eq:integer} initialize entries $10^6c_i A^i B^{N-i}$,
-subtract $MB^N$ at index zero, then for $j=0,\ldots,N-1$ add entry
-$i$ to entry $i+1$ for $i=j,j-1,\ldots,0$. This multiplies the
-current prefix by $1+X$ before adjoining the next monomial.
-
-For a separate calculation run \texttt{python verify/audit\_extended.py}.
-It changes the splitting direction $w$, recovers polynomial coefficients
-as balanced digits after integer substitution and compares after
-division by the change in the Vandermonde of the first $m$ entries.
-It enumerates the spectral labels from the smallest entry of $x$
-and differentiates the Weyl quotient before reducing powers modulo $m$.
-In detail, write the character as $N(z)/(1-z^{-n})^m$ with Laurent
-numerator $N(z)$. Each numerator monomial $c z^k$ contributes
-\[
- c z^k\big(k-(k+mn)z^{-n}\big)
-\]
-to $(1-z^{-n})^{m+1}z\,d\chi/dz$. Compare this formula with the
-residue-class sums in the first calculation modulo $z^m-1$.
-The multiplying factor is nonzero at all nonidentity $m$-th roots
-since $n=m+1$, and the unmultiplied sum at one is zero by the trace
-of the infinitesimal generator. This checks all the integer sums used
-in the comparison. The second program shares the interval and final
-positivity calculations with the first. Neither verifies the
-analytic reduction.
+For Corollary~\ref{cor:amplitude}, the option \texttt{--profile}
+evaluates the logarithmic slope for $n=12,24,48$ and $z=5,8,12$.
+At $z=5$ the absolute errors after the correction are approximately
+$0.566,0.163,0.0444$. At $n=12$, $z=12$ the correction makes the
+estimate worse. This is a large-degree expansion. These checks
+are diagnostics and play no role in the sign proof.
 
 \section*{Checks and disclosure}
 An earlier exploratory search suggested a transition near $t=0.736$
 on $\SU(4)$. It perturbed repeated angles and maximized over a finite
 sample. The edge identity and Appendix~\ref{app:four} rule out that
-transition. The proofs through Appendix~\ref{app:four} are analytic.
-Only the all-time conclusion in degrees five through ten requires the
-finite calculations in Appendix~\ref{app:high}.
+transition. Only part (3) of Theorem~\ref{thm:main} uses
+computer-assisted inequalities. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
+gave a separate proof for degrees five through ten by exact
+rational inequalities. The present method replaces that calculation.
 
 The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a6e41fbaa26948642603c128bd957a5ca42d6c94/lean/HeatKernel.lean}{Lean~4 source (commit \texttt{a6e41fb})}
 checks the zero sum, lattice inequalities, sign and padding in
@@ -1212,7 +1602,8 @@ are not formalized.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
-The extended computation and Appendix~\ref{app:high} were generated
+Sections~\ref{sec:edet} and~\ref{sec:late}, the extended
+computation and Appendix~\ref{app:high} were generated
 by AI. This research draft has not undergone independent peer review.
 
 \begin{thebibliography}{9}
@@ -1238,6 +1629,16 @@ D.~Garc\'ia-Garc\'ia and M.~Tierz,
 \emph{Matrix models for classical groups and Toeplitz$\pm$Hankel minors
 with applications to Chern--Simons theory and fermionic models},
 \arxiv{1901.08922v2} (2020).
+
+\bibitem{GM}
+D.~J.~Gross and A.~Matytsin, \emph{Instanton induced large $N$
+phase transitions in two and four dimensional QCD},
+Nucl. Phys. B \textbf{429} (1994), 50--74.
+\arxiv{hep-th/9404004}.
+
+\bibitem{LM}
+T.~L\'evy and M.~Maida, \emph{On the Douglas--Kazakov phase
+transition}, \arxiv{1503.00502} (2015).
 
 \bibitem{Maher}
 D.~G.~Maher, \emph{Wrapping Brownian motion and heat kernels I:
