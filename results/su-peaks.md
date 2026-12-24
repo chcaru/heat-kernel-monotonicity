@@ -16,8 +16,8 @@ The last row covers every fixed positive index eventually. Neither
 The first row gives no upper bound on the number of peaks.
 
 The [positive fraction paper](su-linear.md) now gives uniqueness
-for 1 ≤ k ≤ εn with a possibly different constant. The ordering,
-higher precision expansion and description at the degenerate
+for 1 ≤ k ≤ εn with a possibly different constant and ordering
+through c₀√n. The higher precision expansion and description at the degenerate
 Hessian here retain the smaller range in the table.
 
 ## Argument

@@ -89,15 +89,17 @@ peaks paper into the supplement.
 
 Combine the two central peak drafts as **one** independent follow-up
 to the classical groups paper. Lead with uniqueness for 1 ≤ k ≤ εn
-and the inverse-time inequality at the cut locus. Use the second
-draft for the finer expansion, ordering and the spatial transition
+and the uniform cosine law on the whole center. Include the
+ordering up to c₀√n and the inverse-time inequality at the cut
+locus. Use the second draft for the finer expansion and the spatial transition
 at the peak in its smaller range. Retain the short uniform proof
 as supporting material for the classical groups paper.
 
 Review the slope variable and the limiting power in Theorem 2.2.
 In the positive fraction paper check the passage from four parity
 factors to the strip estimate, the averaged bound in Lemma 4.1,
-the cancellation at real zeros in Lemma 5.1 and the return to an
+the cancellation at real zeros in Lemma 5.1, the normalization
+at zero tilt in Lemma 5.2 and the return to an
 individual Fourier coefficient in Section 6. Both drafts use
 analytic inputs from the classical groups paper.
 

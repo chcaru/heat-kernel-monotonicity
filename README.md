@@ -31,8 +31,13 @@ a rise above remains independent of them.
 On SU(n) let zₖ = exp(2πik/n) I. For some absolute ε > 0 and
 **every 1 ≤ k ≤ εn**, the density at zₖ has just one critical
 time, a nondegenerate maximum. For k = o(n) the peak time is
-asymptotic to 2π²k/n². The proof is analytic. It leaves the
-constant ε unspecified.
+asymptotic to 2π²k/n², with relative error O(k/n). The peaks
+occur in increasing order through c₀√n. The proof is analytic.
+The constants ε and c₀ are unspecified.
+
+On the entire center, the logarithm of the density and its time
+derivative have uniform cosine profiles as nt grows. The estimate
+in Theorem 1.2 applies even before the density is close to one.
 
 Theorem 2.2 proves log concavity in inverse time after an explicit
 normalization, including at cut points, for every simply connected
@@ -43,8 +48,8 @@ it gives an early uniqueness test starting in degree eight.
 
 [Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Scope and checks](results/su-peaks.md)
 
-For all sufficiently large n, each of the first ε(log n)¹ᐟ⁴ central points has a unique peak in
-time. The peaks occur in increasing order of k, at times asymptotic
+For all sufficiently large n, each of the first ε(log n)¹ᐟ⁴
+central points has a unique peak in time. The peaks occur in increasing order of k, at times asymptotic
 to 2π²k/n². The paper gives two correction terms and describes the
 spatial transition at each peak. The proof is analytic and gives
 no explicit value for ε or the first applicable degree.

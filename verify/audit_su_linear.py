@@ -148,6 +148,37 @@ def slope_test():
     print("Normalized inverse-time slope samples", count)
 
 
+def profile(n, b):
+    t = arb(b) / n
+    gap = n - arb(1) / n
+    scale = n * n * (-gap * t).exp()
+    value_error = slope_error = arb(0)
+    for k, (v, dv) in enumerate(transformed(n, arb.pi() ** 2 / t, 5)):
+        check(v > 0, n, b, k, v)
+        target = 2 * (arb(2 * k) / n).cos_pi()
+        value_error = value_error.max(abs(v.log() / scale - target))
+        slope_error = slope_error.max(abs(-dv / (v * gap * scale) - target))
+        check((dv < 0 if 4 * k < n else dv > 0), n, b, k, dv)
+    print(
+        "n, b, scaled log and derivative errors",
+        n,
+        b,
+        value_error.str(5),
+        slope_error.str(5),
+    )
+    return value_error, slope_error
+
+
+def profile_checks():
+    for n in (8, 12, 20, 32):
+        before = None
+        for b in (8, 10, 12, 18, 24):
+            residuals = profile(n, b)
+            if before:
+                check(all(x < y for x, y in zip(residuals, before, strict=True)))
+            before = residuals
+
+
 def main():
     identities()
     ctx.prec = 1280
@@ -159,6 +190,8 @@ def main():
             if before:
                 check(all(x < y for x, y in zip(residuals, before, strict=True)))
             before = residuals
+    ctx.prec = 1536
+    profile_checks()
 
 
 if __name__ == "__main__":
