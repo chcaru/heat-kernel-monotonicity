@@ -39,6 +39,23 @@ For every 1 ≤ k ≤ n/2, the time derivative at zₖ is eventually
 negative exactly when 4k < n. This last test holds in every degree.
 A classification over the entire time axis for arbitrary k remains open.
 
+### Where rises occur at short times
+
+[Paper](paper/short-rises.pdf) · [Source](paper/short-rises.tex) · [Checks and scope](results/short-rises.md)
+
+On any simply connected compact symmetric space, **each fixed
+minimizing segment** has strict decrease for all sufficiently short
+times. The time bound can depend on the segment. In particular, on
+SU(n) with n ≥ 4 even a finite set of paths misses all rises when
+the time is small enough.
+
+The paper reduces the small-time sign on the whole space to a
+finite set of tangent gradients on a maximal flat. On SU(n) it gives
+the sharp leading constants for two different maxima. The largest
+logarithmic dilation derivative is of order t. The largest increase
+in log density along a shortest path is of order t⁴, over a terminal
+interval of order t³. These estimates hold at fixed degree n ≥ 4.
+
 ## Classification on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [LaTeX](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Independent calculation](verify/audit_classification.py)
@@ -708,6 +725,7 @@ The combined paper and the shorter uniform note both load `su-center-sections.te
 pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error su-uniform.tex
 pdflatex -halt-on-error su-fixed.tex
+pdflatex -halt-on-error short-rises.tex
 pdflatex -halt-on-error su-peaks.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex

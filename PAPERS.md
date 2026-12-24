@@ -185,6 +185,25 @@ the companion for the time comparison, critical manifolds and
 single-time results. Keep the stronger individual-time failures on
 special unitary groups in the classical paper.
 
+### Where the heat kernel can increase at short times on compact symmetric spaces
+
+[Paper](paper/short-rises.pdf) · [Source](paper/short-rises.tex) · [Diagnostics](results/short-rises.md)
+
+I would circulate this separately for geometric analysis review.
+It proves a finite criterion in the simply connected case and
+explains why every fixed segment can have short-time decrease even
+when the space fails the test at every time. It derives the leading
+face amplitude independently. The classification paper still needs
+its first correction when the leading tangent derivative vanishes.
+
+Check the constancy of midpoint orbit volume, the uniform passage
+to the tilted velocity covariance in Lemma 2.1, the cone estimate at
+intersections of walls and the exclusion of earlier rises on the
+same ray. Compare [Seco and Patrão](https://arxiv.org/abs/2204.11984)
+for the geometry and [Neel](https://arxiv.org/abs/math/0605700)
+for the midpoint method. Section 5 takes the short-time limit
+before the large-degree limit. A joint estimate would be stronger.
+
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 
 [Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex)

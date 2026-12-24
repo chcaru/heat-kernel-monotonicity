@@ -1,0 +1,547 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Where the heat kernel can increase at short times},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Short-time rises on symmetric spaces]{Where the heat kernel can increase at short times on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C35, 22E30}
+\keywords{Heat kernel, minimizing geodesic, compact symmetric space,
+cut locus, midpoint, restricted roots}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+
+\begin{abstract}
+On a simply connected compact Riemannian symmetric space the heat
+kernel decreases strictly along each fixed minimizing segment from
+the pole at all sufficiently small times. The time bound can depend
+on the segment. On a maximal flat we locate every short-time rise
+near one of finitely many points and give a necessary and sufficient
+test there. Displacements along a face are of order at most $t$,
+and those normal to it are of order at most $t^3$. We determine
+the sharp leading terms of the largest logarithmic radial derivative
+and the largest logarithmic gain. On $\SU(n)$ for $n\ge4$ these
+have orders $t$ and $t^4$. In high degree the two extrema select
+different faces.
+\end{abstract}
+\maketitle
+
+\section{The two time quantifiers}
+
+Write $K_t(o,y)$ for the heat kernel of $\Delta$, with pole $o$.
+We consider decrease of this function along shortest geodesics
+starting at $o$, as in \cite{BM}. All symmetric spaces $M$ below are
+compact, simply connected, and of positive dimension. We allow
+Riemannian products with arbitrary factor scales.
+
+\begin{theorem}\label{thm:fixed}
+For every fixed nonconstant minimizing segment $\gamma$ from $o$
+there exists $t_\gamma>0$ such that for $0<t<t_\gamma$ the
+derivative of $K_t(o,\gamma(r))$ is strictly negative at every
+interior point of the segment. The segment may end on the cut locus.
+\end{theorem}
+
+This precludes even a finite list of fixed paths witnessing failures
+down to time zero. Nevertheless, on $\SU(n)$ with $n\ge4$ there
+are failures at every positive time \cite{CG}. We determine
+where all small-time failures lie and how large they can be.
+The proof below is independent of that all-time result.
+
+\subsection{A finite test}
+Use the tangent space $V$ of a maximal flat at $o$ and identify
+linear forms with vectors using the metric. Normalize the restricted
+roots so that the Jacobi factors are $\sin\alpha(x)/\alpha(x)$.
+The closed minimizing polytope is
+\[
+ \cP=\{x\in V:\alpha(x)\le\pi\text{ for every restricted root }\alpha\}.
+\]
+Every minimizing segment is represented up to isotropy by
+$r\mapsto\exp_o(rx)$, $0\le r\le1$, $x\in\cP$.
+For each proper face, project the origin orthogonally onto its
+affine hull. Keep the foot $q$ if it lies in the relative interior
+of that face. Denote this finite set by $\cF$. For $q\in\cF$ let
+$N$ be the span of the active roots $\alpha(q)=\pi$ and
+$T=N^\perp$ the direction space of the face. Put
+\[
+ G_t(x)=\log K_t(o,\exp_o x),\qquad
+ R_t(x)=\ip{x}{\nabla G_t(x)},\qquad b_q(t)=\nabla_T G_t(q).
+\]
+Thus $R_t$ is the derivative with respect to dilation at scale one.
+
+\begin{theorem}\label{thm:test}
+For every sufficiently small $t>0$, geodesic decrease at that time
+is equivalent to $b_q(t)=0$ for all $q\in\cF$. If this holds,
+the derivative on every nonconstant segment is strictly negative
+at interior parameters. For every $t>0$ the vanishing is necessary.
+
+As $t\downarrow0$, all $x\in\cP$ with $R_t(x)>0$ have the form
+\[
+ x=q+a+z,\qquad q\in\cF,\quad a\in T,\quad z\in N,\qquad
+ |a|\le C t|b_q(t)|,\qquad |z|\le C t^3|b_q(t)|^2 .
+\]
+If the maximum of $R_t$ is positive, every maximizer has $z=0$. The vectors $b_q(t)$
+are bounded and have the limits
+\begin{equation}\label{eq:B}
+ B_q=\nabla_T\log A_q(q),\qquad
+ A_q(x)=\prod_{\alpha>0,\ |\alpha(q)|<\pi}
+ \left(\frac{\alpha(x)}{\sin\alpha(x)}\right)^{m_\alpha/2},
+\end{equation}
+where $m_\alpha$ is the root multiplicity and the value at zero is
+taken by continuity. All constants can depend on the space.
+\end{theorem}
+
+Define the largest logarithmic derivative and the largest rise in
+the logarithm along any minimizing segment by
+\[
+ M_t=\max_{x\in\cP}R_t(x),\qquad
+ L_t=\max_{x\in\cP,\ 0\le r\le1}\big(G_t(x)-G_t(rx)\big).
+\]
+For $q\in\cF$, let $v_q$ be the terminal velocity of $r\mapsto\exp_o(rq)$.
+Let $U_q$ be the random terminal velocity obtained by rotating this
+segment by Haar probability on the compact isotropy fixing both
+endpoints. Define
+\[
+ \kappa_q=\tfrac14\Var\ip{U_q}{v_q}.
+\]
+\begin{theorem}\label{thm:size}
+Each $\kappa_q$ is positive. For small times, a maximal minimizing
+ray with a rise has exactly one interior critical point, a minimum,
+followed by a terminal interval of increase. Moreover
+\begin{align*}
+ M_t&=(1+O(t))\,\frac t2\max_{q\in\cF}|b_q(t)|^2,\\
+ L_t&=(1+o(1))\,\frac{t^4}{8}\max_{q\in\cF}
+                         \frac{|b_q(t)|^4}{\kappa_q}.
+\end{align*}
+The formulas include zero values. When some $B_q\ne0$, the limits
+$B_q$ suffice for the leading terms.
+\end{theorem}
+
+A maximal minimizing ray here is stopped at its first cut point.
+The use of the actual derivatives in the estimates allows exact
+cancellations of the first amplitude, as in \cite{CL}.
+For the edge considered in \cite{CG}, the earlier short-time
+calculation detects one rising endpoint. Theorems~\ref{thm:test}
+and \ref{thm:size} control the whole minimizing region.
+
+\section{Heat near an open face}
+
+For now $q$ is any boundary point, and $N,T$ refer to its active
+roots as above. Write $q=q_N+q_T$. For small $a\in T$, the point
+$p=q+a$ stays on the same open face, with exactly the same active
+roots. The heat kernel on $V$ is invariant under the affine
+reflections in $\alpha(x)=\pi$, by Weyl invariance and periodicity
+under the coroot translations. Hence $\nabla_N G_t(p)=0$.
+
+\subsection{The midpoint orbit}
+We recall the geometric facts we need. For a simply connected
+irreducible factor the lattice in the flat is generated by
+$2\pi\alpha/|\alpha|^2$. Its closed Dirichlet region is $\cP$.
+All minimizing vectors to $\exp_o p$ form one connected orbit of
+the isotropy fixing both endpoints. Indeed in the flat the minimal
+representatives are one orbit under the Weyl stabilizer modulo
+the lattice. The full inverse image of the exponential is the union
+of the corresponding isotropy orbits. See Seco and Patr\~ao
+\cite[Theorems C, 2.6 and 4.1, Lemma 6.1]{SP}. The assertions pass
+to products by taking the product of the orbits. We may use the
+connected transvection groups for this description.
+
+The midpoint orbit is a compact submanifold of dimension $d=\sum_{\alpha(q)=\pi}m_\alpha$. We detail the dependence
+on $a$. In the isotropy Lie algebra take the root spaces
+$\mathfrak k_\alpha$ for active roots and let $H$ be the closed
+subgroup generated by their one-parameter subgroups.
+Each such subgroup fixes $\exp_o p$ and
+fixes $a$ in the tangent representation. Indeed its infinitesimal
+action at a vector $x$ of the flat is $\alpha(x)$ times the
+corresponding tangent root vector, and at $\exp_o x$ it is
+$\sin\alpha(x)$ times its parallel translate. The latter follows
+from the Jacobi equation with curvature eigenvalue $\alpha(x)^2$.
+At $\exp_o(p/2)$ these fields give $d$ independent directions.
+The orbit of all midpoints has dimension $d$ by the same
+calculation, or by the nullity of the exponential at $p$.
+Consequently the $H$ orbit is open and closed in that connected
+orbit and equals it.
+
+In tangent coordinates the orbit of $p/2$ is just the orbit of
+$q/2$ translated by $a/2$. The exponential is a diffeomorphism
+on a neighborhood of these orbits onto its image, since the
+half lengths are off the cut. These orbits therefore vary smoothly.
+Their induced volumes are constant. At the base midpoint the
+inner products of the generating fields are independent of $a$,
+since $\sin\alpha(p/2)=1$ for every active root. The translated
+identification is $H$-equivariant, so the same holds everywhere.
+
+\subsection{Three estimates from the midpoint integral}
+Write $y(x)=\exp_o x$ and use parallel translation along flat
+geodesics to identify $V$ with the tangent space of the flat at
+$y(x)$. Let $U_p$ be the terminal velocity of an invariant random
+minimizing segment to $y(p)$, parametrized on $[0,1]$. Its law
+is the pushforward of normalized midpoint volume. For $w\in V$ set
+$Z_p(w)=\ip{U_p}{w}$ using this identification.
+
+\begin{lemma}\label{lem:mid}
+As $t\downarrow0$, uniformly for $a$ in a sufficiently small
+closed ball in $T$,
+\begin{align}
+ G_t(p)&=c(t)-|p|^2/(4t)+\log A_q(p)+O_{C^2(a)}(t),
+                                                   \label{eq:face}\\
+ G_t(p+tw)-G_t(p)&\ \longrightarrow\
+            \log \E e^{-Z_p(w)/2} .                \label{eq:blow}
+\end{align}
+In \eqref{eq:blow} the difference from the indicated function
+tends to zero with two derivatives in $w$ on bounded sets.
+In a full neighborhood of $q$ on $V$ one also has
+\begin{equation}\label{eq:semiconvex}
+ |\nabla G_t|\le C/t,\qquad -C I/t\le\nabla^2 G_t\le C I/t^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the heat semigroup at two equal times as in Neel \cite{N}.
+The phase in the midpoint variable $u$ is
+\[
+ E_x(u)=\tfrac12\big(d(o,u)^2+d(u,y(x))^2\big).
+\]
+Its minimum is $d(o,y(x))^2/4$ and equality requires a minimizing
+midpoint. Use a fixed nonnegative cutoff equal to one near the
+midpoints at $q$, supported where both halves are off the cut
+for $x$ near $q$. On this support the integrand, apart from a
+constant times $t^{-\dim M}$, is
+$e^{-E_x(u)/t}$ times a smooth positive amplitude with a full
+differentiated expansion. On the discarded region the phase gap is uniform by compactness
+and continuity. The Gaussian derivative bounds of Ludewig
+\cite[Theorems 1.1 and 3.5]{L} show that the error with any fixed
+number of derivatives is exponentially small relative to the
+integral. For the relative comparison one can integrate over
+a ball of radius $t$ at a minimum, losing at most a power of $t$.
+The log Hessian of the localized integral is the average log
+Hessian of its integrand plus the covariance of its log gradient,
+all derivatives being in $x$. The first term is $O(1/t)$ and
+the second is positive semidefinite and $O(1/t^2)$. This proves
+\eqref{eq:semiconvex}, including the gradient estimate.
+
+At the base midpoint for $p$, the Hessian of $E_p$ is $2I$ on
+flat directions and $\alpha(p)\cot(\alpha(p)/2)$ on each tangent
+root space, with limit 2 at zero. This follows by summing the two
+half-distance Hessians from the Jacobi equation.
+The kernel consists exactly of the active directions, tangent to
+the midpoint orbit. The normal Hessian is uniformly positive.
+Laplace expansion in the normal directions thus applies with
+parameters. More explicitly, in smooth local normal coordinates
+the phase minus its minimum is a quadratic form with smooth
+positive matrix depending also on the normal variable, by Taylor's
+formula with integral remainder. Its positive square root gives a
+smooth change to a fixed Gaussian. Taylor expansion of the remaining
+density, with the odd terms integrating to zero, gives the stated
+error with two parameter derivatives using a finite partition
+of unity.
+
+The two half-kernel leading factors together give
+$\prod_{\alpha>0}((\alpha(p)/2)/\sin(\alpha(p)/2))^{m_\alpha}$
+at the base midpoint by the exponential Jacobian. Divide by
+the square root of the normal Hessian determinant. For inactive
+roots the identity
+\[
+ \frac{u/2}{\sin(u/2)}
+ \left(\frac{u}{2}\cot\frac{u}{2}\right)^{-1/2}
+ =\left(\frac{u}{\sin u}\right)^{1/2}
+\]
+gives exactly the variable part in \eqref{eq:face}.
+The active factors and the orbit volume are constant. The leading
+density is invariant along the orbit, proving \eqref{eq:face}.
+Finally for $x=p+tw$ insert
+$\exp(-(E_{p+tw}-E_p)/t)$ as a smooth factor. At a midpoint
+the limiting exponent is $-Z_p(w)/2$ by first variation of the
+second half. The amplitude ratio tends to one. The same Gaussian
+calculation with two $w$ derivatives proves \eqref{eq:blow}.
+\end{proof}
+
+For each nonzero $w\in N$, $Z_p(w)$ is nonconstant. The possible
+flat terminal velocities include $p$ and its reflections in
+$\alpha(x)=0$ for all active roots, since these give the same
+endpoint and length. Their differences span $N$. The invariant
+probability has full support. Thus the Hessian of the right side
+of \eqref{eq:blow} is strictly positive on $N$, being one fourth
+of the covariance under an everywhere positive tilt. By compactness
+\begin{equation}\label{eq:stiff}
+ \nabla_N^2 G_t(p+z)\ge c I/t^2,\qquad z\in N,\quad |z|\le t .
+\end{equation}
+At a foot $q\in\cF$ we have $q\in N$, so this also proves
+$\kappa_q>0$. In particular whenever $p\to q$ along the face and
+$z=o(t)$, $t^2\nabla^2 G_t(p+z)[q,q]\to\kappa_q$.
+
+\section{Reduction to finitely many feet}
+
+\subsection{A root cone}
+At a boundary point $q$, let $I=\{\alpha:\alpha(q)=\pi\}$ and
+$C_N=\{z\in N:\alpha(z)\le0\text{ for }\alpha\in I\}$.
+For small $a\in T$ and $z\in N$, membership of $p+z$ in $\cP$
+is exactly $z\in C_N$. We claim
+\begin{equation}\label{eq:cone}
+ \ip{q_N}{z}\le-c|z|\quad(z\in C_N).
+\end{equation}
+Work first in an irreducible factor with active roots and choose
+a chamber containing $q$. The highest root $\theta$ is active.
+For each $\alpha\in I$, $\theta-\alpha$ is a linear combination
+of simple roots vanishing at $q$, by dominance and nonnegativity
+on the chamber. Write $E$ for their span. Reflections in those
+simple roots permute $I$. Both $q_N$ and the sum of the active
+roots are thus fixed by these reflections and belong to
+$(\R\theta+E)\cap E^\perp$, a line. Both have positive pairing
+with $q$. Hence $q_N$ is a positive multiple of that sum.
+In a product this argument applies in each active factor.
+All coefficients are positive, and the active roots span $N$.
+Compactness on the unit sphere gives \eqref{eq:cone}.
+
+\begin{lemma}\label{lem:loss}
+For all sufficiently small $t$ and all $p+z$ near $q$ as above
+with $z\in C_N$, one has
+\[
+ \ip{q_N+z}{\nabla_N G_t(p+z)}
+ \le-c\min(|z|/t^2,1/t).
+\]
+\end{lemma}
+\begin{proof}
+The function $g(z)=G_t(p+z)+C|z|^2/(2t)$ is convex in a fixed
+small ball by \eqref{eq:semiconvex}. It is invariant under the
+linear reflections in the active roots, by the affine symmetries
+at $p$. Convexity on each reflection line and evenness show
+$\nabla g(z)\in C_N$ when $z\in C_N$. Also $\nabla g(0)=0$.
+Integrating \eqref{eq:stiff} out to radius $t$ and then using
+convexity gives
+$|\nabla g(z)|\ge c\min(|z|/t^2,1/t)$.
+By \eqref{eq:cone}, pairing with $q_N+z$ costs at least a fixed
+multiple of this norm in a small enough ball. Removing the
+quadratic adds at most $C'|z|/t$ to the upper bound. It is
+absorbed by first shrinking the ball and then the time bound.
+\end{proof}
+
+\subsection{Exclusion away from the feet}
+Observe that $q$ is a retained foot exactly when $q_T=0$.
+If $q_T\ne0$, the tangential contribution is strictly negative
+throughout a neighborhood for all small $t$. In fact
+\[
+ t\nabla_T G_t(x)\longrightarrow -q_T/2
+ \qquad\text{as }(x,t)\longrightarrow(q,0),\quad t>0 .
+\]
+For the localized midpoint integral, $t\nabla_T G_t$ is the
+average of $-\nabla_T E_x$ up to $O(t)$. Its probability measures
+concentrate on the midpoint set at $q$ by the same phase gap.
+At every such midpoint $u$, the derivative $\nabla_T E_q(u)$
+equals $q_T/2$. Indeed $E_{q+a}(u)\ge |q+a|^2/4$ with equality at
+$a=0$, and $a$ varies in both directions on the face. Thus
+$t\ip{q_T+a}{\nabla_T G_t(p+z)}$ tends to $-|q_T|^2/2$.
+Combine this with Lemma~\ref{lem:loss}.
+
+Compact subsets of the open minimizing region away from zero have
+strictly negative $R_t$ for small times by the off-cut expansion.
+Near zero use $\nabla G_t(0)=0$ by geodesic symmetry and
+$\nabla^2G_t=-I/(2t)+O(1)$. By compactness only arbitrarily small
+neighborhoods of the finitely many feet can remain.
+
+\subsection{At a foot}
+Now $q=q_N$. By both bounds in \eqref{eq:semiconvex},
+\[
+ |\nabla_T G_t(p+z)-\nabla_T G_t(p)|
+      \le C\min(|z|/t^2,1/t).
+\]
+After pairing with $a$, shrink the neighborhood to absorb this
+term into Lemma~\ref{lem:loss}. Since $\nabla_N G_t(p)=0$,
+\begin{align}
+ R_t(p+z)&\le R_t(p)-c\min(|z|/t^2,1/t),\label{eq:cost}\\
+ R_t(p)&=\ip{a}{b_q(t)}-|a|^2/(2t)+O(|a|^2). \label{eq:quadratic}
+\end{align}
+The second formula follows from \eqref{eq:face}, which also gives
+$b_q(t)=B_q+O(t)$. At every time $R_t(q)=0$. If $b_q(t)\ne0$,
+taking $a$ a small positive multiple of it gives a rise by smoothness
+at that time. For small $t$ the two bounds imply the localization
+of Theorem~\ref{thm:test} even with $R_t\ge0$ and $x\ne0$.
+When every $b_q(t)$ vanishes, only the feet and zero can have
+$R_t=0$. This proves Theorem~\ref{thm:test}. Completing the square
+in \eqref{eq:quadratic} and testing $a=t b_q(t)$ proves the
+formula for $M_t$.
+
+Every fixed ray from zero meets the boundary in one point.
+Unless this is a foot, the ray outside a neighborhood of zero
+misses all the shrinking neighborhoods for small $t$. If it is
+a foot $q$, the ray near it has $a=0$ and $z=(r-1)q$.
+Equation \eqref{eq:cost} gives strict negativity before the endpoint.
+This proves Theorem~\ref{thm:fixed}.
+
+\section{The length and gain of a rise}
+
+Suppose $y\in\partial\cP$ and $0<r\le1$ with $R_t(ry)\ge0$.
+Write $ry=q+a+z$ using the localization above. Then $|a|=O(t)$,
+$|z|=O(t^3)$. For any active root, $\alpha(ry)=\pi+O(t^3)$
+while $\alpha(y)\le\pi$, so $1-r=O(t^3)$. Consequently $y$ is
+near the same $q$ and the entire portion with $1-r=O(t^3)$
+stays within normal distance $O(t^3)$ of its face. For
+$f(r)=G_t(ry)$ we obtain, uniformly in this portion for any
+fixed implied constant,
+\begin{equation}\label{eq:accel}
+ t^2 f''(r)=\kappa_q+o(1).
+\end{equation}
+Indeed use \eqref{eq:blow} with base point the orthogonal projection
+onto the face, and $y=q+O(t)$. Thus $f'$ is strictly increasing
+there. It is negative earlier, since $rf'(r)=R_t(ry)$ and all
+nonnegative values have been localized. In particular any rise
+ends at the cut, and has a single preceding minimum at $r_*$.
+
+In particular, if $y=q+t\xi$ with fixed $\xi\in T$, then
+uniformly for bounded $s\ge0$,
+\[
+ \frac{f'(1-t^3s)}{t}\longrightarrow
+ \ip{\xi}{B_q}-|\xi|^2/2-\kappa_q s .
+\]
+This follows from \eqref{eq:quadratic} and \eqref{eq:accel}.
+The limiting slope at the endpoint is positive precisely inside
+the ball of center $B_q$ and radius $|B_q|$ in $T$.
+
+For $R_t(y)>0$, integration of \eqref{eq:accel} gives
+\begin{equation}\label{eq:gain}
+ 1-r_*=(1+o(1))\frac{t^2 R_t(y)}{\kappa_q},
+ \qquad f(1)-f(r_*)=(1+o(1))\frac{t^2R_t(y)^2}{2\kappa_q}.
+\end{equation}
+The errors are relative even when $R_t(y)$ is very small,
+by integrating upper and lower constant bounds on $f''$.
+Each maximal positive gain on a ray is attained by this pair.
+Equations \eqref{eq:cost}--\eqref{eq:quadratic} bound $R_t(y)$
+above by $(1+O(t))t|b_q(t)|^2/2$ near $q$, attained to leading
+order on taking $y=q+t b_q(t)$. This proves Theorem~\ref{thm:size}.
+
+\section{The sharp constants on \texorpdfstring{$\SU(n)$}{SU(n)}}
+
+Take $-\tr(XY)$ and write the eigenangles in radians, with zero
+sum. Define
+\[
+ h(x)=\pi\cot(\pi x)-1/x+1/(1-x),\qquad h_m=h(1/m).
+\]
+Here $h(0+)=1$, $h(1/2)=0$ and $h$ decreases strictly on
+$(0,1/2)$, since $\pi^2\csc^2(\pi x)=\sum_{j\in\Z}(x-j)^{-2}$
+and the two removed terms are only part of the series.
+
+\begin{theorem}\label{thm:su}
+For every fixed $n\ge4$, as $t\downarrow0$,
+\begin{align}
+ M_t&\sim \frac{nt}{8\pi^2}
+       \max_{3\le m<n}m(n-m)h_m^2,\label{eq:m}\\
+ L_t&\sim\frac{n^2t^4}{512\pi^8}\max_{3\le m<n}
+       m^4(n-m)^2\frac{m+1}{m-1}h_m^4 .\label{eq:l}
+\end{align}
+Here $m$ counts the eigenangles at the two extremes of a face,
+with one at one extreme and $m-1$ at the other. In the limit
+$n\to\infty$ the maximizing fractions $m/n$ for the two leading
+coefficients tend respectively to $1/2$ and $2/3$. Thus the
+coefficients of $t$ and $t^4$ are asymptotic to $n^3/(32\pi^2)$
+and $n^8/(23328\pi^8)$, respectively. These are successive limits.
+\end{theorem}
+\begin{proof}
+The minimizing condition is spread at most $2\pi$. Up to sign and
+permutation a proper face has $p$ entries at the top and $s$ at
+the bottom, $p\ge s\ge1$, $m=p+s\le n$. At the foot they are
+$2\pi s/m$ and $-2\pi p/m$, respectively. The remaining $j=n-m$
+coordinates vanish. This point is in the relative interior.
+Tangent variations shift the extreme coordinates together by $u$,
+the other coordinates individually by $v_i$, with $mu+\sum v_i=0$.
+
+In \eqref{eq:B} the positive roots are pairwise differences with
+multiplicity two. For each middle coordinate the derivative of
+$\log A_q$ in such a variation is
+\[
+ \left[\frac{m}{2\pi}(p/s-s/p)-\frac m2\cot(\pi s/m)\right](u-v_i)
+       =-\frac m{2\pi}h(s/m)(u-v_i).
+\]
+Pairs coinciding at the foot have zero derivative. Summing and
+using the trace metric gives
+\begin{equation}\label{eq:constants}
+ |B_q|^2=\frac{nmj}{4\pi^2}h(s/m)^2,\qquad
+ \kappa_q=\frac{4\pi^4}{m^2-1}(ps/m)^2.
+\end{equation}
+For the second identity translate the terminal velocities to the
+identity. They form the conjugation orbit of the traceless extreme
+block of $q$ under $\SU(m)$, with the other entries zero. Indeed
+the two extremes have the same exponential and are distinct from
+the middle eigenvalue. This random block has mean zero and scalar
+covariance on the $m^2-1$ dimensional algebra by simplicity.
+Its squared norm is $4\pi^2 ps/m$, giving the formula.
+
+For fixed $m$ both maxima allow $s=1$, since $h(s/m)$ decreases
+and $ps$ increases up to $s=m/2$. The cases $m=n$ and $m=2$
+contribute zero to the leading terms. Substitution in
+Theorem~\ref{thm:size} gives \eqref{eq:m}--\eqref{eq:l}.
+After rescaling the maximands by $n^2$ and $n^6$, any subsequence
+with $m/n\to x$ gives limits $x(1-x)$ and $x^4(1-x)^2$,
+also at the two endpoints since $h_m$ is bounded. Their respective
+unique maxima are $1/4$ and $16/729$, proving the last assertions.
+\end{proof}
+
+\subsection{A common short-time construction}
+In particular $p=2,s=1$ works for every $n\ge4$ and gives
+a positive leading coefficient for the slope and gain. More generally choose any
+$p=m-1$, $s=1$, $3\le m<n$ and take $y=q+tB_q$.
+The first $m$ angles shift by $-t(n-m)h_m/(2\pi)$ and
+each other angle shifts by $tm h_m/(2\pi)$. For small $t$ the entire segment is
+minimizing and its single minimum satisfies
+\[
+ 1-r_*\sim\frac{t^3|B_q|^2}{2\kappa_q},\qquad
+ \log\frac{K_t(o,\exp_o y)}{K_t(o,\exp_o(r_* y))}
+       \sim\frac{t^4|B_q|^4}{8\kappa_q}.
+\]
+This explains why a mesh of fixed directions misses the effect
+at sufficiently short times. The case $m=n-1$ is the edge from
+the first to the second nonidentity central element studied in
+\cite{CG,FE}. That edge works at every positive time with a
+suitable displacement. Restricting to this edge loses a factor
+of order $n$ in the best short-time logarithmic derivative as
+$n$ increases.
+
+\section*{Scope and disclosure}
+The finite test is a small-time result. No time cutoff uniform in
+degree is asserted. The connected midpoint orbit is essential to
+the argument as given. Quotients can have several competing orbits.
+The estimates are analytic. Artificial intelligence contributed
+substantially to the proofs, verification and writing, including
+generation of this draft. The results have not undergone independent
+peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\arxiv{2502.08212}.
+\bibitem{CG} C.~Caruso, \emph{Geodesic monotonicity of heat kernels
+on compact classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/eb6ae12237edbbde03768df9e9f4336c7365d864/paper/su-n-heat-kernel.pdf}{revision \texttt{eb6ae12}}.
+\bibitem{CL} C.~Caruso, \emph{Geodesic heat kernel monotonicity
+on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b6a42a82a2771e2506e9dccdb2977d60144c462b/paper/classification.pdf}{revision \texttt{b6a42a8}}.
+\bibitem{FE} C.~Caruso, \emph{One edge detects heat kernel increase
+on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b6a42a82a2771e2506e9dccdb2977d60144c462b/paper/su-fixed.pdf}{revision \texttt{b6a42a8}}.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}, \arxiv{1607.05152}.
+\bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat
+kernel at the cut locus}, \arxiv{math/0605700}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\end{thebibliography}
+\end{document}
