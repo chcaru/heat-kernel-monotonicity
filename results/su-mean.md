@@ -118,8 +118,11 @@ probability. The [differentiation theorem](../lean/FirstFoot/WindingDerivative.l
 identifies the constructed CDF with the negative derivative of the
 Stein tail. This uses a differentiable family of normalized series
 and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
-The formal proof still needs the Gaussian sums, zero paths, product
-factorizations, terminal slopes and coefficient deformation.
+The [Gaussian expansion](../lean/FirstFoot/GaussExpand.lean) now
+gives this family with [local bounds](../lean/FirstFoot/GaussNormal.lean).
+Its [identification with the determinant tail](../lean/FirstFoot/GaussData.lean)
+includes the moving tilted mean. The ordered zero paths, the
+ordinary-ray products and the terminal slopes remain inputs.
 
 ## An interlacing criterion
 

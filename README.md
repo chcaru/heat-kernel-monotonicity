@@ -24,7 +24,9 @@ the fixed slope sign at all positive times, including degree four.
 It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
 
-[Lean](lean/FirstFoot.lean) derives the [adjacent bilinear equation](lean/FirstFoot/WrBilinear.lean)
+[Lean](lean/FirstFoot.lean) constructs the [Gaussian determinant coefficients](lean/FirstFoot/GaussCoeff.lean)
+and the [normalized winding tail](lean/FirstFoot/GaussDeform.lean).
+It derives the [adjacent bilinear equation](lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient equation](lean/FirstFoot/WrBracket.lean)
 from the turn variation. The real product values then give the
 [force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force).
@@ -44,8 +46,8 @@ from the same coefficient equation, proves the
 [graph](lean/FirstFoot/ContourData.lean) and
 [measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
-The link from those hypotheses to the heat determinant remains
-outside the formalization.
+The outstanding steps concern its ordered zeros, their canonical
+products and the terminal slopes.
 
 ### Contraction and classification for the zeros of circle heat determinants
 

@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_wronskians`.
+complete list of hypotheses for `mean_lt_one_of_gaussian_products`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,9 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Gaussian moments](FirstFoot/GaussBound.lean), [time and space](FirstFoot/GaussTime.lean), [turn](FirstFoot/GaussTurn.lean), [confluence](FirstFoot/GaussTrace.lean) | Construct the two scalar heat banks, including all endpoint derivatives and the column replacement at the middle size. |
+| [Elimination](FirstFoot/GaussLower.lean), [Laplace expansion](FirstFoot/GaussExpand.lean), [coefficients](FirstFoot/GaussCoeff.lean) | Both ray signs of a single Laurent series, uniqueness of each coefficient and its dependence on the turn. |
+| [Normalization](FirstFoot/GaussNormal.lean), [Stein tail](FirstFoot/GaussDeform.lean), [assembly](FirstFoot/GaussData.lean) | Construct the deformation with summable local derivative bounds and eliminate the arbitrary working tilt. |
 | [Cramer](FirstFoot/WrTable.lean), [Plücker](FirstFoot/WrPlucker.lean), [Jacobi](FirstFoot/WrJacobi.lean) | Two polynomial identities, including at singular matrices. |
 | [Moving points](FirstFoot/WrMoving.lean), [sheets](FirstFoot/WrSheet.lean), [row rules](FirstFoot/WrRules.lean), [bilinear equation](FirstFoot/WrBilinear.lean) | Spatial and time derivatives for arbitrary lists of orders. Consecutive lists yield both orientations of the bilinear equation. |
 | [Turn](FirstFoot/WrTurn.lean), [bracket](FirstFoot/WrBracket.lean), [products](FirstFoot/WrProducts.lean), [assembly](FirstFoot/WrData.lean) | The three determinants give the full coefficient equation and a strictly positive multiplier. |
@@ -297,6 +300,36 @@ slope or integral identity is assumed. In particular, the proof
 of integrability uses the nonnegative derivative of a continuous
 primitive on the closed interval.
 
+### The Gaussian determinant and the winding origin
+
+For each sign σ the scalar columns are obtained by taking endpoint
+derivatives of the moments
+
+    ∑ⱼ (−1)^(σj) (j+y)^k exp(−T(j+y)²+(j+y)x).
+
+The [Gaussian bound](FirstFoot/GaussBound.lean) controls all moments
+locally uniformly. A joint derivative in time and space gives the
+equation even along a path differentiable at only the chosen time.
+Raising the endpoint derivative replaces Mₖ by
+k Mₖ₋₁ − 2T Mₖ₊₁ + x Mₖ. The x term contributes only lower columns
+of the same confluent block and drops out of the determinant.
+
+Take m copies at zero and r copies at the moving endpoint D. With
+[coefficients](FirstFoot/GaussCoeff.lean) C and tilt c = 0 the raw
+determinant has the expansion
+
+    exp((rD+1)x) ∑ⱼ Cⱼ(D) exp(jx).
+
+The proof identifies the coefficients uniquely by the real values.
+It uses no sine denominator. For the middle size r = 1 and σ = m,
+Cⱼ is proportional to Aⱼ₊₁ in the paper. The omitted scalar cancels
+in the ratio at every nearby D. The [defining tail](FirstFoot/GaussDeform.lean)
+uses the weights Cⱼ exp(jx)/C₀ at a fixed zero position x
+of the smaller row. The cutoff is j ≤ 0. The derivative
+is taken with respect to the displacement from D = 1/m. The
+[identification](FirstFoot/GaussData.lean) is an equality of functions
+before differentiation, so it also tracks the moving tilted mean.
+
 ### From scalar heat solutions to both determinant identities
 
 [Wronskians.Data](FirstFoot/WrData.lean) uses two lists of m+2
@@ -401,14 +434,11 @@ therefore supplies all the initial data of the middle row.
 The transfer to the particular heat determinant still requires the
 following mathematics from the papers.
 
-* Construct both lists of scalar heat solutions from the Gaussian
-  sums, with the required derivatives at repeated turns.
-* Construct the ordered zero paths and prove the canonical product
-  identities on both real rays with their scalar normalizations.
+* Construct the ordered zero paths and identify the ordinary-ray
+  [Gaussian coefficients](FirstFoot/GaussProduct.lean) with positive
+  multiples of the canonical product coefficients at all three sizes.
+  The opposite ray follows by changing the sign character.
 * Verify the terminal slopes of the smaller and middle rows.
-* Supply the normalized coefficient deformation of the determinant,
-  its local derivative bounds and the identification of its turn
-  derivative with the determinant having one column replaced.
 
 The force laws, velocity identities, interlacing, phase estimates
 and contour are all consequences of these data.
@@ -484,7 +514,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 569 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 608 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.WrData
+import FirstFoot.GaussData
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -257,5 +257,14 @@ theorem mean_lt_one_of_wronskians {m : ℕ} (h : Wronskians.Data m) {T : ℝ} (h
       (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 := by
   obtain ⟨b,hb,hw⟩ := h.neighboring ht A ha
   exact mean_lt_one_of_terminal h.cooling ht A hb hw
+
+/-- The differentiated tail now uses the Gaussian determinant
+coefficients, with no freely chosen deformation or scalar heat data. -/
+theorem mean_lt_one_of_gaussian_products {m : ℕ} (h : Gaussian.Data m) {T : ℝ} (ht : 0 < T) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tau m ht (h.Y.X T j))
+      (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 := by
+  obtain ⟨A,ha,he⟩ := h.inputs ht
+  obtain ⟨p,hp,hf,hm⟩ := mean_lt_one_of_wronskians h.wr ht A ha
+  exact ⟨p,fun j => by rw [← he]; exact hp j,hf,hm⟩
 
 end HeatKernel.FirstFoot
