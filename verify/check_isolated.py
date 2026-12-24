@@ -156,7 +156,16 @@ def tangent(a, h):
 
 
 def cover(m, data):
-    evaluate = functions(data)
+    return cover_tetrahedra(m if m < 25 else ">=25", functions(data))
+
+
+def cover_tetrahedra(label, evaluate):
+    """Verify the vertex bound for a symmetric radial test.
+
+    The caller supplies the angular value and derivatives, in the
+    units used by functions() above, and proves the identities in
+    tangent(). The same polytope occurs for the adjoint C3 group.
+    """
     @lru_cache(None)
     def vertex(v):
         d, g = evaluate([(x, x) for x in v], 0)
@@ -204,7 +213,7 @@ def cover(m, data):
             leaves += 1
             depth = max(level, depth)
             continue
-        require(level < 55, ("depth", m, simplex, [vertex(v)[0] for v in simplex]))
+        require(level < 55, ("depth", label, simplex, [vertex(v)[0] for v in simplex]))
         i, j = max(EDGES, key=lambda ij: sum(x*x for x in diff(simplex[ij[0]], simplex[ij[1]])))
         w = tuple(u+v for u, v in zip(simplex[i], simplex[j]))
         require(all(not x%2 for x in w), "midpoint")
@@ -212,7 +221,7 @@ def cover(m, data):
         for a in (i, j):
             stack.append((simplex[:a]+(mid,)+simplex[a+1:], level+1))
     vertex.cache_clear()
-    print("m", m if m < 25 else ">=25", "leaves", leaves, "depth", depth, flush=True)
+    print("m", label, "leaves", leaves, "depth", depth, flush=True)
     return leaves, depth
 
 

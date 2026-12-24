@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Exactly one time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Simple group with one good time](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 ## Classification on compact symmetric spaces
 
@@ -29,8 +29,28 @@ flat blocks. Sections 8–10 treat central identifications across factors.
 The proof compares a regular shortest lift with a conjugate shortest
 lift. Sections 11–12 treat the short-time behavior on a singular face.
 Every excluded space has an interval of increase at every positive
-time except possibly a finite set. The paper below exhibits a family
+time except possibly a finite set. The next two papers give examples
 where that set consists of exactly one time.
+
+## An isolated time of geodesic heat kernel decrease on the simple group PSp(3)
+
+[Paper](paper/psp3.pdf) · [LaTeX](paper/psp3.tex) · [Verification](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py)
+
+An irreducible compact symmetric space can have **exactly one good
+time**. On Sp(3) the heat kernel decreases along all shortest paths
+from its pole for every positive time. On the central quotient
+**PSp(3) = Sp(3)/{±I}** this happens only once, at a time in
+**(0.3720387024543639, 0.3720387024543640)**. The generator is Δ
+and the metric is −tr(XY)/2 in the defining complex representation
+of the cover.
+
+At every other time there is a rise before the endpoint on one of
+two fixed shortest paths to the same point. At the crossing there
+are exactly five critical conjugacy classes. One saddle passes
+through the cut. For nearby times the largest increase in density
+ends at the same cut point up to conjugacy. As equal time offsets
+shrink to zero, the ratio of the earlier increase to the later one
+tends to a number between 12.4 and 12.5.
 
 ## A compact symmetric space with exactly one time of geodesic heat kernel decrease
 
@@ -278,6 +298,24 @@ minimum has a positive fourth-order term in two directions.
 
 ## Reproduction
 
+The PSp(3) proof uses Python 3.12. The two programs import the
+subdivision procedures from the sphere calculations in this directory.
+Section 8 of the paper explains both implementations.
+
+```
+python -m pip install python-flint==0.9.0
+python verify/check_psp3.py
+python verify/audit_psp3.py
+```
+
+The first verifies all 1,788 Bernstein signs with real balls, compares
+the bracket signs with a Gaussian expansion and covers space with
+1,011 tetrahedra. The second uses only the standard library. It
+checks the coefficients over ℤ[√2], divides Laurent polynomials
+for the characters and covers space with 747 tetrahedra. Both
+verify the critical values and curvature bounds. They share the
+geometric argument and the analytic tail estimates.
+
 The [isolated-time proof](results/isolated.md) requires the first three
 programs below, tested with Python 3.12 and python-flint 0.9.0.
 The next two repeat the spatial calculation and the low-dimensional
@@ -484,6 +522,7 @@ pdflatex -halt-on-error exceptional.tex
 pdflatex -halt-on-error cold-spots.tex
 pdflatex -halt-on-error classification.tex
 pdflatex -halt-on-error isolated.tex
+pdflatex -halt-on-error psp3.tex
 ```
 
 ## Exploratory numerical work and correction

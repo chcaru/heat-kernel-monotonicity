@@ -219,7 +219,11 @@ def verify(m):
     for s in (-1, 1):
         a, b = kernel(m, s)(rectangle([E]), FIRST[:1])[0]
         demand(a > 0 if s == -1 else b < 0, m, s, a, b)
-    calc = kernel(m, 0)
+    return integer_cover(m if m < 25 else ">=25", kernel(m, 0))
+
+
+def integer_cover(label, calc):
+    """Apply the cubic test in the common ordered angular domain."""
 
     @lru_cache(None)
     def point(y):
@@ -271,16 +275,16 @@ def verify(m):
             leaves += 1
             deepest = max(deepest, level)
             continue
-        demand(level < 65, m, level, cell)
+        demand(level < 65, label, level, cell)
         _, i, j = max((norm(vector(cell[i],cell[j])), i, j)
                       for i,j in combinations(range(4), 2))
         midpoint = []
         for a, b in zip(cell[i], cell[j]):
-            demand((a+b)%2 == 0, m, "grid")
+            demand((a+b)%2 == 0, label, "grid")
             midpoint.append((a+b)//2)
         for k in (i,j):
             pending.append((cell[:k]+(tuple(midpoint),)+cell[k+1:], level+1))
-    print("Dimension", m if m < 25 else ">=25", "cells", leaves,
+    print("Dimension", label, "cells", leaves,
           "depth", deepest, flush=True)
     return leaves
 

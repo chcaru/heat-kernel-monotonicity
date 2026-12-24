@@ -6,6 +6,27 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### An isolated time of geodesic heat kernel decrease on the simple group PSp(3)
+
+[Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Verification](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py)
+
+Prioritize this short paper for review alongside the sphere quotient
+paper. It shows that a singleton can occur on an irreducible space,
+even a compact simple group. The geometric conclusion in Theorem 7.1
+locates the exact maximizing endpoint for the increase in density
+near the crossing. The group proof uses a singular Weyl quotient
+and a Gaussian expansion. Keep it separate from the sphere theorem
+if submitting both, with the shared angular calculation and its
+code clearly acknowledged.
+
+Have a Lie theorist check the metric, parity and the two derivatives
+on the singular edge in Section 3, then the centralizer argument in
+Theorem 6.2. Ask a numerical analyst to audit the Bernstein margin
+with the infinite tail, the strict barycentric test and the two
+Hessian calculations. The programs import the two subdivision
+procedures from the sphere paper. Archive all four files. The
+shared geometry and analytic estimates still need independent review.
+
 ### A compact symmetric space with exactly one time of geodesic heat kernel decrease
 
 [Paper](paper/isolated.pdf) · [Source](paper/isolated.tex) · [Verification details](results/isolated.md)
@@ -205,9 +226,9 @@ and the interval primitives they import.
 - Can the set of good heat times on a compact connected symmetric
   space be finite with at least two elements? Empty sets, singletons
   and the entire positive axis occur.
-- Can an irreducible compact symmetric space outside the classification
-  have even one good time?
-
+- Which other irreducible spaces have an isolated good time?
+  In particular, do the other rank-three spaces of restricted type
+  C with the same angular domain as PSp(3) exhibit a singleton?
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?
 

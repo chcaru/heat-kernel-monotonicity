@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\partial}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\spa}{\mathfrak{sp}}
+\newcommand{\un}{\mathfrak u}
+\newcommand{\one}{\mathbf 1}
+\hypersetup{pdftitle={An isolated time of geodesic heat kernel decrease on the simple group PSp(3)},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 22E30, 58E05, 65G30}
+\keywords{Heat kernel, geodesic monotonicity, compact simple Lie group, cut locus, Morse--Bott function, interval arithmetic}
+\date{December 2026}
+\thanks{Research draft. AI generated the arguments, text and accompanying verification code.
+The results have not undergone independent peer review.}
+\title[An isolated time on the simple group $\PSp(3)$]{An isolated time of geodesic heat kernel decrease\\
+on the simple group $\PSp(3)$}
+\begin{document}
+\begin{abstract}
+On the compact simple Lie group $\Sp(3)/\{\pm I\}$ there is exactly
+one positive time at which the heat kernel decreases along every
+minimizing geodesic from its pole. At every other time one of two
+fixed paths to a common cut point has a rise just before the endpoint.
+Thus an isolated time can occur on an irreducible symmetric space.
+The proof isolates a simple zero of a character sum and certifies a
+spatial inequality throughout the closed domain of shortest logarithms.
+At the exceptional time the heat kernel is Morse--Bott with five
+critical conjugacy classes. A saddle crosses the cut there. For nearby
+times the largest density increase ends at the crossing point up to
+conjugacy. Its leading quadratic coefficient drops by a factor between
+$12.4$ and $12.5$ as the maximizing path switches.
+\end{abstract}
+\maketitle
+
+\section{A single time on an irreducible space}
+
+Call $t>0$ \emph{good} if the heat kernel from each pole is
+nonincreasing on every minimizing geodesic starting there.
+Burchard and Mart\'inez \cite{BM} studied this property, including
+its consequences along unbounded sequences of times. The classification
+in \cite{C} gives two possibilities for a compact connected symmetric
+space. Either every time is good or at most finitely many are.
+In \cite{I} the quotient of three identical round spheres of dimension
+at least two by simultaneous antipodes has exactly one good time.
+Its universal cover is a product. Does an isolated time require
+such a splitting?
+
+Take the quaternionic unitary group $\Sp(3)\subset\mathrm U(6)$ and set
+\[
+ G=\PSp(3)=\Sp(3)/\{\pm I\},\qquad
+ \langle X,Y\rangle=-\tfrac12\operatorname{tr}_{\mathbb C^6}(XY).
+\]
+Use the bi-invariant metric, generator $\Delta$ and Haar probability
+measure. This compact symmetric space has rank three and dimension
+$21$. It is irreducible since the isotropy acts by the adjoint
+representation of a simple Lie algebra. Write $K_t$ for the density
+from the identity. Translations give the other poles.
+
+\begin{theorem}\label{main}
+On $G$ there is exactly one good time $t_*$. It satisfies
+\begin{equation}\label{bracket}
+ 0.3720387024543639<t_*<0.3720387024543640 .
+\end{equation}
+At $t_*$ the derivative along every nonconstant minimizing segment
+is strictly negative at every interior point. Two fixed minimizing
+segments end at the same cut point. The first has a strictly positive
+endpoint derivative for every $0<t<t_*$ and the second for every
+$t>t_*$.
+\end{theorem}
+
+In particular the strictly decreasing central density $K_{t_*}$
+has a convolution square $K_{2t_*}$ with an interval of increase
+on a minimizing segment. Multiplying the metric by a constant
+multiplies the unique time by the same constant. The simply connected
+cover $\Sp(3)$ has strict decrease at every time \cite[Theorem 1.1]{L}.
+For the quotient the large-time obstruction already occurs in
+\cite[Section 5]{C}. The proof here is independent of these results.
+
+The two paths test a single scalar derivative. At short times three
+Gaussian terms determine its sign. At the remaining times a change
+of polynomial basis exposes one sign change with a margin for the
+infinite tail. The resulting zero is only a candidate until the
+spatial test of Section~\ref{space}. We use the same angular polytope
+and subdivision method as in \cite[Section 4]{I}, now with coupled
+type $C_3$ characters. Two programs verify the finite inequalities.
+Sections~\ref{crit} and \ref{rise} describe the motion of a critical
+class and locate the largest rise in the density.
+
+\section{Minimizing logarithms and the two paths}\label{paths}
+
+Write $r=\pi x$ and use $K_t(r)$ also for the restriction to the
+maximal torus with eigenvalues $e^{\pm i r_j}$ in the defining
+representation of the cover. Its metric is $|dr|^2$. The function
+is even and $2\pi$-periodic in each coordinate, invariant under
+permutations, and invariant under $r\mapsto\pi\one-r$. The last
+symmetry comes from the central quotient. Every geodesic from the
+identity lifts to a one-parameter subgroup. Conjugate its generator
+into the torus. For a shortest logarithm of a given lift one must
+reduce each angle to $[-\pi,\pi]$, and the absolute values so obtained
+are fixed up to permutation by the eigenvalues. The other lift
+replaces these absolute values by their complements in $\pi$.
+Comparing the two squared norms gives precisely the closed region
+\[
+ \Omega=\{1\ge x_1\ge x_2\ge x_3\ge0,\quad
+                   x_1+x_2+x_3\le3/2\}.
+\]
+Every $x\in\Omega$ gives a minimizing segment $s\mapsto s\pi x$,
+$0\le s\le1$, in angular notation. Intersecting the ordered simplex
+with the last half-space gives the vertices
+\[
+\begin{array}{lll}
+ A=(0,0,0), & B=(1,0,0),& C=(1,1/2,0),\\
+ D=(3/4,3/4,0), & E=(1,1/4,1/4),& F=(1/2,1/2,1/2).
+\end{array}
+\]
+
+Define the endpoint derivative and a scalar function of time by
+\[
+ J_t(x)=\left.\frac{d}{ds}K_t(s\pi x)\right|_{s=1},\qquad
+ S(t)=\left.\frac{d}{d\theta}K_t(\pi,\theta,\theta)
+                 \right|_{\theta=\pi/4}.
+\]
+A time is good precisely when $J_t\le0$ on $\Omega$, since
+every initial subsegment is minimizing. The angular gradient
+vanishes at $A,B,C,F$ by the stated symmetries. In particular
+at $C$ evenness at $0,\pi$ kills two partials and complementation
+followed by the transposition of $1,3$ kills the third. Put
+\begin{equation}\label{ratio}
+ j(t)=J_t(E)=\tfrac{\pi}{4}S(t),\qquad J_t(D)=-3j(t).
+\end{equation}
+Indeed the two free partials at $E$ are equal. Complementation
+reverses their signs and changes each free angle from $\pi/4$
+to $3\pi/4$. The paths with angular velocities $\pi E$ and
+$\pi(E-\one)$ have the same endpoint in $G$ and the latter has
+ordered absolute angles $\pi D$. Both are shortest, and their
+distinct terminal velocities make the point a cut point.
+Thus $S(t)=0$ is necessary. A positive endpoint derivative gives
+a rise on an open subinterval before the cut.
+
+\section{A short-time sign at a singular point}\label{short}
+
+Let $\rho=(3,2,1)$, let $n_1>n_2>n_3\ge1$ be integers with even
+sum, and put
+\[
+ \lambda=n-\rho,\quad
+ \mathcal D(v)=v_1v_2v_3\prod_{i<j}(v_i^2-v_j^2),\quad
+ d_n=\mathcal D(n)/720,\quad c_n=|n|^2-14.
+\]
+The character expansion is
+\begin{equation}\label{weyl}
+ K_t(r)=\sum_n d_n e^{-tc_n}\chi_n(r),\qquad
+ \chi_n(r)=\frac{\det[\sin(n_i r_j)]}{\det[\sin(\rho_i r_j)]}.
+\end{equation}
+The quotients at singular angles are understood by continuity.
+Indeed $\lambda$ runs through the dominant integral weights of
+$\Sp(3)$ on which $-I$ acts trivially, since the central sign is
+$(-1)^{\sum\lambda_i}$. The positive roots are $2e_i$ and
+$e_i\pm e_j$ for $i<j$ in the latter pair. The Weyl character
+and dimension formulas give the displayed quotient and $d_n$,
+as $\mathcal D(\rho)=720$. The Casimir in the Euclidean angular
+metric gives $c_n$. Equivalently the radial Laplacian is conjugate
+by the sine denominator to the flat Laplacian plus $|\rho|^2$.
+Peter--Weyl now gives \eqref{weyl}. For the character and
+Gaussian descriptions of compact group heat kernels see also
+Maher \cite{M}, with Brownian time $2t$ for our generator.
+
+\begin{lemma}\label{early}
+For $0<t\le 3/50$ one has $S(t)<0$.
+\end{lemma}
+
+\begin{proof}
+Put $z=\pi^2/(4t)$ and set
+\[
+ \Lambda=2\mathbb Z^3\cup(\one+2\mathbb Z^3),\qquad
+ W(x)=\prod_i\sin(\pi x_i)
+       \prod_{i<j}(\cos(\pi x_j)-\cos(\pi x_i)).
+\]
+With $C(t)=e^{14t}(\pi/t)^{3/2}(\pi/(2t))^9/92160$ one has
+\begin{equation}\label{gauss}
+ K_t(\pi x)=\frac{C(t)}{W(x)}
+   \sum_{\ell\in\Lambda}\mathcal D(x+\ell)e^{-z|x+\ell|^2}.
+\end{equation}
+To see the sign, the sine denominator in \eqref{weyl} is $-8W$.
+Summing $\mathcal D(n)e^{i n\cdot r}$ over the signed permutation
+orbit gives $\mathcal D(n)(2i)^3\det[\sin(n_i r_j)]$.
+The other integral points on the reflection walls contribute zero.
+Poisson summation on the even-sum lattice gives the translates
+in \eqref{gauss}. The polynomial $\mathcal D$ is harmonic, since
+its Laplacian is alternating of lower degree and every alternating
+polynomial is divisible by $\mathcal D$. Thus applying
+$\mathcal D(\dd_v)$ to $e^{-z|v|^2}$ gives
+$(-2z)^9\mathcal D(v)e^{-z|v|^2}$, all trace terms vanishing.
+The phase $i^{-9}(-1)^9=i$ from the Fourier differentiation
+cancels the phase in $(2i)^3(-8)$. The factor $92160=2\cdot720\cdot64$ includes the index two
+of the summation lattice.
+The sums with any fixed number of derivatives converge locally
+uniformly for $t>0$.
+
+On the line $(1,a,a)$ near $E$ the two simple factors vanishing
+in $W$ are proportional to $x_1-1$ and $x_2-x_3$. By
+\eqref{gauss} the numerator has the same factors. Apply
+$\dd_1\dd_2$ to both before restricting. The denominator becomes
+\[
+ W_{12}(1,a,a)=-\pi^2\sin^3(\pi a)(1+\cos(\pi a))^2,\qquad
+ H=\left.\frac{d}{da}\log|W_{12}(1,a,a)|\right|_{a=1/4}
+    =(5-2\sqrt2)\pi .
+\]
+With $L_i=\dd_{v_i}-2zv_i$ and
+$G_z=(L_2+L_3-H)L_1L_2\mathcal D$, the sign of $S(t)$ is
+therefore opposite to that of
+\begin{equation}\label{images}
+ \sum_{v\in E+\Lambda} G_z(v)e^{-z(|v|^2-9/8)} .
+\end{equation}
+The three shortest vectors are $(\pm1,1/4,1/4)$ and
+$(0,-3/4,-3/4)$. Substitution gives their combined contribution
+\begin{equation}\label{nearest}
+ \frac{900z^2+(900H-18771)z+47348-183H}{8192}.
+\end{equation}
+For $z\ge40$ this exceeds $z^2/20$, even using $0<H<7$ and
+dropping the positive linear term $900Hz$.
+
+All other squared lengths exceed $9/8$ by at least one, by
+checking the next absolute coordinate in each coset. In the shell
+$m-1<\|v\|_\infty\le m$, $m\ge2$, there are at most $(2m+1)^3$
+points, since $\Lambda\subset\mathbb Z^3$. The sum of absolute
+coefficients weighted by $m$ to the monomial degree starts at most
+$8m^9$ for $\mathcal D$. Each of the first two operators costs
+at most $3zm$ and the last at most $6zm$, since the intermediate
+degrees are at most $11$. Thus $|G_z(v)|\le432 z^3 m^{12}$.
+For $m=2$ use gap one, and for $m\ge3$ use
+$\delta_m=(m-1)^2-9/8$. Each $z^3e^{-z\delta}$ decreases
+for $z\ge40$ and $\delta\ge1$. At $z=40$ the bounds for $m\ge3$
+have successive ratio at most
+$(4/3)^{12}(9/7)^3e^{-200}<1/2$.
+The total omitted magnitude is bounded by
+\[
+ 432\cdot40^3\big(2^{12}5^3 e^{-40}
+       +2\cdot3^{12}7^3 e^{-115}\big)<10^{-3},
+\]
+using even $e>27/10$. This proves positivity in \eqref{images}
+since $t\le3/50$ implies $z\ge40$.
+\end{proof}
+
+\section{Just one crossing}\label{time}
+
+Use $u=e^{-2t}$ and $T(u)=e^{12t}S(t)$. The first nonzero
+eigenvalue in \eqref{weyl} is $12$, from $n=(4,3,1)$.
+For $\theta=\pi/4$ define two determinants by giving their rows,
+\[
+ \begin{split}
+ A_n&=\det\big[(-1)^{n_i+1}n_i,\ \sin(n_i\theta),\
+                                      n_i\cos(n_i\theta)\big]_{i=1}^3,\\
+ B_n&=\det\big[(-1)^{n_i+1}n_i,\ \sin(n_i\theta),\
+                                  -n_i^2\sin(n_i\theta)\big]_{i=1}^3 .
+ \end{split}
+\]
+Dividing each sine determinant by $\sin r_1$ and $r_3-r_2$
+before taking limits gives $A_n$ at $\pi E$. The derivative in
+the common angle is $B_n$, since differentiating column two
+duplicates column three. In particular $A_\rho=4+3\sqrt2$.
+Thus
+\begin{equation}\label{power}
+ T(u)=\sum_{n\ne\rho}d_n\,
+ \frac{B_n A_\rho-A_n B_\rho}{A_\rho^2}\,
+ u^{(|n|^2-26)/2}.
+\end{equation}
+The exponents are nonnegative integers. We need only
+$0\le u\le b=9/10$ since $e^{-2(3/50)}<b$.
+
+\begin{lemma}\label{bern}
+Write $T=P+R$ by retaining $|n|^2\le3600$ in $P$. On $[0,b]$,
+$|R|,|R'|<10^{-37}$. Set $N=1787$ and write
+\[
+ P(u)=\sum_{i=0}^N a_i u^i,\qquad
+ b_j=\sum_{i=0}^j a_i b^i\binom ji\bigg/\binom Ni.
+\]
+Then $b_j>10^{-11}$ for $0\le j\le942$ and $b_j<-10^{-11}$
+for $943\le j\le N$. At the left and right endpoints of
+\eqref{bracket}, respectively, $P(e^{-2t})$ is below $-10^{-28}$
+and above $10^{-28}$.
+\end{lemma}
+
+\begin{proof}
+A character is a sum of $d_n$ weight exponentials counting
+multiplicity. Each coordinate of a weight has modulus at most
+$\lambda_1=n_1-3$, by the convex hull of the Weyl orbit.
+The derivative in the two common angles is thus bounded by
+$2\lambda_1 d_n$. For $m\le |n|<m+1$ there are at most $(m+1)^3$
+terms, $d_n\le(m+1)^9$ and the exponent costs at most $(m+1)^2$
+upon differentiation. Both tails are bounded by
+\[
+ \sum_{m\ge60}2(m+1)^{24} b^{(m^2-28)/2}
+ \le 16\cdot61^{24} b^{1786}<10^{-37}.
+\]
+The ratio of successive majorants is at most
+$(62/61)^{24} b^{60}<1/2$.
+
+Here and below the finite inequalities are computer assisted.
+In \texttt{check\_psp3.py}, \texttt{cut\_poly} loops over the
+$8597$ nonconstant triples in the truncation, using the eight
+sine values modulo $8$ in \eqref{power}. For each $j$ start
+with factor $1$ and multiply successively by $(j-i+1)/(N-i+1)$
+to form the binomial ratio at $i=1,\ldots,j$. In real balls
+at $144$ bits the smallest $|b_j|$ exceeds $2.61\cdot10^{-11}$.
+Horner evaluation at the two rational times gives intervals inside
+$(-4.52,-4.51)\cdot10^{-15}$ and $(1.70,1.71)\cdot10^{-16}$.
+Only the weaker margins in the statement are needed.
+Section~\ref{audit} gives a second calculation, including an
+integer check of every coefficient inequality.
+\end{proof}
+
+\begin{proposition}\label{unique}
+$S$ has a unique positive zero $t_*$, with $S'(t_*)>0$.
+It lies in \eqref{bracket}. The sign is negative before this
+time and positive after it.
+\end{proposition}
+
+\begin{proof}
+The two endpoint signs prove existence. Put $p=u/b$ and
+$w_j(p)=\binom Nj p^j(1-p)^{N-j}$. The binomial theorem gives
+$P(bp)=\sum b_j w_j(p)$. At a zero with $0<p<1$ freeze the
+tail at $r=R(bp)$. Since $\sum(b_j+r)w_j(p)=0$, we obtain
+\[
+ \frac{d}{dp} P(bp)
+ =\frac{\sum_j(j-942.5)(b_j+r) w_j(p)}{p(1-p)}
+ \le-\frac{10^{-11}-10^{-37}}{2p(1-p)}.
+\]
+Indeed $w_j'=(j-Np)w_j/(p(1-p))$, and one may replace $Np$
+by any constant at this zero. The tail derivative cannot reverse
+the strict sign. Every zero is therefore simple and downward in
+$u$. There can be only one, as the endpoint values are nonzero
+and two downward crossings would require another kind of zero
+between them. Reverse the time variable and apply Lemma~\ref{early}.
+\end{proof}
+
+\section{The inequality over all shortest logarithms}\label{space}
+
+Denote the closed time bracket in \eqref{bracket} by $I$.
+For $t\in I$ let $f_t(r)$ be $e^{12t}K_t(r)/56$ with its entire
+constant Fourier coefficient on the torus removed. Define
+\[
+ V_t(x)=-\sum_i x_i(\dd_{r_i} f_t)(\pi x)
+       =-\frac{e^{12t}}{56\pi}J_t(x).
+\]
+
+\begin{proposition}\label{cover}
+Throughout $I$, the minimum of $V_t$ on $\Omega$ can occur only
+at a vertex. At $t=t_*$ it is zero at all six vertices and
+strictly positive everywhere else.
+\end{proposition}
+
+\begin{proof}
+We give the series bounds, construction of the finite sum and the
+local test used to prove the inequality on the continuum.
+
+\subsection*{Uniform bounds}
+For an angular multi-index $\beta$ with $|\beta|\le2$,
+\begin{equation}\label{jets}
+ \pi^{-|\beta|}\dd_x^\beta V_t(x)=
+ -\sum_i x_i(\dd_r^{\beta+e_i}f_t)(\pi x)
+ -\frac{|\beta|}{\pi}(\dd_r^\beta f_t)(\pi x).
+\end{equation}
+Retain the modes coming from $c_n\le120$. For the value and
+every angular derivative of $f_t$ through order three the tail
+is bounded by
+\begin{equation}\label{tail}
+ \sum_{\substack{c_n>120\\n_1\le30}}
+ \frac{d_n^2}{56}(n_1-3)^3 e^{-(c_n-12)t}
+ + 2\cdot31^{23}(7/10)^{31^2-26}
+ <4.1\cdot10^{-9}.
+\end{equation}
+This uses the weight bound of Lemma~\ref{bern}. Removing the
+zero frequency only decreases the sum of absolute coefficients.
+For $n_1=m\ge31$ use $d_n\le m^9$, at most $m^2$ choices of
+the two other indices and $e^{-t}<7/10$. The successive ratio
+is bounded by $(32/31)^{23}(7/10)^{63}<1/2$.
+The finite sum in \eqref{tail} is evaluated on the whole of $I$.
+
+\subsection*{Reflection strings}
+To avoid evaluating a quotient near its singular walls, expand
+$\chi_n$ in the orbit averages
+\[
+ M_\mu(r)=\tfrac16\sum_{\sigma\in S_3}
+                      \prod_{i=1}^3\cos(\mu_{\sigma(i)}r_i),
+ \qquad \mu_1\ge\mu_2\ge\mu_3\ge0.
+\]
+Start with coefficient equal to the signed permutation orbit
+size at $\mu=\lambda$ and zero elsewhere. Process weights in
+decreasing squared norm. From the current coefficient $a_\mu$,
+for each positive root $\alpha$ and integer
+$0<h<2\langle\mu,\alpha\rangle/|\alpha|^2$, add to $a_\nu$ the quantity
+\begin{equation}\label{strings}
+ \frac{a_\mu\langle\mu,\alpha\rangle}
+ {c_n-(|\nu|^2+2\langle\rho,\nu\rangle)},\qquad
+ \nu=\operatorname{sort}_{\downarrow}|\mu-h\alpha|,
+\end{equation}
+where absolute values in the sorting operation are coordinatewise.
+
+For verification, the radial Laplacian is
+$\Delta_r+\sum_{\alpha>0}\cot(\langle\alpha,r\rangle/2)\dd_\alpha$,
+where $\dd_\alpha$ is the directional derivative. Pair the
+exponentials at $\eta$ and its reflection, taking
+$k=2\langle\eta,\alpha\rangle/|\alpha|^2>0$. With
+$w=e^{-i\langle\alpha,r\rangle}$ the root term on this pair equals
+\[
+ -\langle\eta,\alpha\rangle e^{i\langle\eta,r\rangle}
+ \left(1+w^k+2\sum_{h=1}^{k-1}w^h\right).
+\]
+The interior terms may be counted once from each end. Averaging
+over signed permutations and summing over the unoriented root
+lines gives diagonal $-(|\mu|^2+2\langle\rho,\mu\rangle)$ and
+lower terms $-\langle\mu,\alpha\rangle M_\nu$ for each interior
+step. Such a step strictly lowers norm and stays in the convex
+hull of the preceding orbit. Thus the denominator in
+\eqref{strings} is positive, since $\langle\rho,\nu\rangle$
+cannot increase. The eigenfunction equation and highest weight
+multiplicity one give the recursion. It uses exact fractions, and
+each character is checked to have value $d_n$ at the identity.
+Collecting terms gives $176$ nonconstant cosine products.
+
+\subsection*{A local lower bound}
+Suppress $t$. For a tetrahedron with vertices $x_i$, $1\le i\le4$,
+choose a center $y$ among its vertices or the six original vertices.
+If $y$ is original, test $U(x)=V(x)-V(y)$. Otherwise test $U=V$
+and require $V(y)>0$. Put $v_i=x_i-y$,
+$l_i=\nabla V(y)\cdot v_i$. Let $\mathcal H$ enclose the Hessian
+in $x$ on the coordinate box containing the tetrahedron and $y$.
+For all pairs test
+\begin{equation}\label{test}
+ 2U(y)+l_i+l_j+v_i^T\mathcal H v_j\ge0,
+\end{equation}
+with strict inequality whenever both displacements are nonzero.
+Indeed at $x=\sum_i \beta_i x_i$ in barycentric coordinates,
+Taylor's formula writes $2U(x)$ as the sum of these expressions
+weighted by $\beta_i\beta_j$, with the true matrix
+$2\int_0^1(1-s)\nabla^2V(y+s(x-y))\,ds\in\mathcal H$.
+Strictness follows from a diagonal term unless $x=y$.
+At an original center it is the \emph{difference} that vanishes
+identically over $I$, even when $V(y)$ itself varies in sign.
+
+Some linear terms vanish exactly. The following are all substitutions
+used for $\nabla V(y)\cdot h=0$.
+\[
+\begin{array}{c|ccccc}
+ y&A&B&D&E&F\\ \hline
+ h&\text{all}&h_1=0&h_1+h_2=h_3=0&h_1=h_2+h_3=0&
+                         h_1+h_2+h_3=0
+\end{array}
+\]
+At $A$ use evenness, at $B$ evenness in coordinates two and
+three, and at $D,E,F$ permutation of equal angles. The unused
+third component at $D$ is also even. No substitution is made
+at $C$.
+
+\subsection*{Cover}
+Cone from $A$ to the faces $x_1=1$ and $\sum x_i=3/2$, splitting
+the latter along $DE$. This gives $ABCE,ACDE,ADEF$. In
+\texttt{cover\_tetrahedra} of \texttt{check\_isolated.py}, a failed
+test splits a longest edge at its midpoint and keeps both children.
+All vertices are held in integer units of $2^{-25}$, with exact
+midpoint divisibility checked. The choice of center is heuristic.
+All inequalities use outward enclosures, with \eqref{jets}
+evaluated by \texttt{evaluator} in \texttt{check\_psp3.py}.
+For each box use the interval sine and cosine of each frequency
+times its angular interval, differentiate the products, and include
+\eqref{tail} in every partial. Only a passed test closes a cell.
+The calculation closes $1011$ tetrahedra at maximum depth $21$.
+
+Consequently every nonvertex has $V>0$ or $V$ strictly above
+the value at an original vertex. Since $V(A)=0$, this proves the
+minimum assertion. At $t_*$ all six values vanish by
+\eqref{ratio} and the symmetries of Section~\ref{paths}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At $t_*$ every nonzero point interior to a minimizing segment
+has ordered coordinates different from the vertices, since every
+nonzero vertex meets $x_1=1$ or $\sum x_i=3/2$.
+The strict sign follows from Proposition~\ref{cover}. At all
+other times use Proposition~\ref{unique} and \eqref{ratio}.
+\end{proof}
+
+\section{Five critical classes and a moving saddle}\label{crit}
+
+The same spatial calculation determines the critical set. We
+give the numerical enclosures explicitly to specify the strength
+of the sign information used.
+
+\begin{lemma}\label{data}
+Let $t\in I$, and evaluate $f=f_t$ and its Hessian in radians
+at $\pi x$. Each displayed number is within $0.001$ of the
+indicated quantity. Unlisted mixed derivatives are zero.
+\[
+\begin{array}{c|rrrrl}
+ x& f& f_{11}& f_{22}& f_{33}&\text{mixed entries}\\ \hline
+ A& 6.287&-5.799&-5.799&-5.799&\\
+ B&-1.038& 1.882&-0.410&-0.410&\\
+ C&-1.243& 0.588& 0.408& 0.588&\\
+ E&-1.161& 1.081& 0.241& 0.241& f_{23}=0.514\\
+ F&-0.622& 0.726& 0.726& 0.726& f_{12}=f_{13}=f_{23}=1.380
+\end{array}
+\]
+Also, in the $x$ coordinates, with the same error bound,
+\[
+ \pi^{-2}(V_{22}-V_{23})(E)\simeq0.144,\qquad
+ \pi^{-2}(V_{11}-V_{12})(D)\simeq0.262 .
+\]
+\end{lemma}
+\begin{proof}
+The zero mixed entries follow by reflection at a pole angle.
+Use the same cosine products and bound \eqref{tail} as in
+Proposition~\ref{cover}. At $x_i=m_i/4$ the factor for derivative
+order $a$ and frequency $k$ is
+$k^a\cos(\pi(km_i+2a)/4)$, with $0^0=1$.
+The tests are in \texttt{critical\_data} and \texttt{spatial}.
+For the last two signs use \eqref{jets} at the indicated points.
+Section~\ref{audit} repeats the tests with integer intervals.
+\end{proof}
+
+\begin{theorem}\label{morse}
+At $t_*$ the critical set of $K_{t_*}$ consists of five
+Morse--Bott conjugacy classes. Their normal dimensions and
+indices, with index counting negative directions, are as follows.
+\[
+\begin{array}{c|lrr}
+ \text{representative}&\text{centralizer Lie algebra}
+       &\text{normal dimension}&\text{index}\\ \hline
+ A&\spa(3)&21&21\\
+ B&\spa(1)\oplus\spa(2)&13&10\\
+ C&\spa(1)\oplus\un(1)\oplus\spa(1)&7&0\\
+ E\sim D&\spa(1)\oplus\un(2)&7&3\\
+ F&\un(3)&9&8
+\end{array}
+\]
+The minimum set is exactly the farthest-point set. The five
+classes persist for all sufficiently nearby times, with the same
+indices. Only the class represented by $E$ moves. Its distance
+from the pole has a strict local maximum with unequal one-sided
+derivatives at $t_*$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{cover} a critical point must be conjugate
+to a vertex. At $t_*$ all angular partials vanish there, using
+$S(t_*)=0$ for $E,D$. This suffices for criticality. In fact
+under left translation the normal space of the conjugacy orbit
+is the kernel of $\operatorname{Ad}(g)-1$ at a representative $g$.
+It is the Lie algebra of the centralizer, and every vector there
+is conjugate into the torus by its identity component. The
+differential vanishes on the orbit by invariance. At a critical
+point that invariance also puts the orbit tangent space in
+the Hessian kernel.
+
+The algebras in the table follow by grouping equal eigenangles.
+A block of size $k$ at $0$ or $\pi$ has algebra $\spa(k)$.
+At an interior angle it has algebra $\un(k)$, since commuting
+with the block requires preservation of its complex structure.
+A central quotient does not change these Lie algebras. On the normal
+space the Hessian is invariant under the connected centralizer,
+so it is scalar on each simple summand, with no cross terms
+between distinct summands or with the center. Each center here has
+dimension at most one. Read the signs on the diagonal torus from
+Lemma~\ref{data}. At $E$ the common variation of the two free
+angles gives the positive central direction, and their difference
+gives the negative traceless summand of dimension three. At $F$
+the common variation is positive and the traceless summand has
+eight negative directions. The other rows follow directly.
+The levels in Lemma~\ref{data} put the minimum at $C$.
+Strict convexity of $|x|^2$ and comparison at the vertices give
+the unique maximizing triple $C$ for distance as well.
+
+The angular Hessians are invertible. The implicit function theorem
+on the full torus gives a unique critical branch near each angular
+representative. The finite symmetries account for all copies, and
+compactness excludes additional ones near this time. The classes
+at $A,B,C,F$ stay fixed by symmetry. Near $\pi E$ reflection in
+the first angle and transposition of the other two force the
+branch to be
+\[
+ (\pi,a(t),a(t)),\qquad a(t_*)=\pi/4.
+\]
+Write $k=K_{t_*}$ in radians and put
+\[
+ p=k_{11}(\pi E),\qquad H_0=(k_{22}+k_{23})(\pi E).
+\]
+Both are positive. Differentiating the critical equation gives
+$a'(t_*)=-S'(t_*)/(2H_0)<0$.
+The two candidate squared distances of this class are
+$\pi^2+2a(t)^2$ and $2(\pi-a(t))^2$. Their minimum switches
+from the second to the first at the crossing. The claimed
+one-sided behavior follows. The multiplicity blocks stay the
+same, and the normal signs persist by continuity.
+\end{proof}
+
+\section{Where the largest rise ends}\label{rise}
+
+For $k_t(x)=K_t(\pi x)$ put
+\[
+ B(t)=\max_{x\in\Omega}J_t(x),\qquad
+ L(t)=\max_{\substack{x\in\Omega\\0\le h\le1}}
+        \{k_t(x)-k_t((1-h)x)\}.
+\]
+The first quantity uses segments parametrized on $[0,1]$.
+The second allows any pair of ordered points on a minimizing segment,
+by shortening the segment to the second point. The distinction
+matters when comparing the two sides of $t_*$.
+
+\begin{theorem}\label{maxrise}
+On $I$ one has $B(t)=\max\{j(t),-3j(t)\}$. For all sufficiently
+small $\epsilon>0$, the maximizing endpoint for $L(t_*-\epsilon)$
+is exactly $D$ and that for $L(t_*+\epsilon)$ is exactly $E$ in
+ordered coordinates. In both cases the maximizing $h$ is unique.
+On the earlier side the starting point of the maximal rise belongs
+to the moving saddle class of Theorem~\ref{morse}.
+
+With $\alpha=j'(t_*)>0$ and $p,H_0$ as in the preceding proof,
+\[
+ L(t_*-\epsilon)\sim\frac{4\alpha^2}{\pi^2 H_0}\epsilon^2,
+ \qquad
+ L(t_*+\epsilon)\sim\frac{4\alpha^2}{\pi^2(H_0+8p)}\epsilon^2 .
+\]
+Hence the limiting ratio of the earlier rise to the later one
+is $1+8p/H_0\in(12.4,12.5)$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{cover} and \eqref{ratio} give the assertion
+about $B$. We refine the localization argument of
+\cite[Section 9]{I} to obtain an exact endpoint.
+
+Approach $t_*$ from one side, writing $v=D$ on the earlier side
+and $v=E$ on the later one. Points with $J_t>0$ must converge to
+$v$. Indeed the finite cover in Proposition~\ref{cover} holds on
+the entire bracket. Only a cell comparing to $v$ can contain such
+points. In each of these closed cells $v$ is the only possible
+zero at $t_*$, by the strict test away from the center. Every
+maximizing pair for $L(t)>0$ contains a point with $J_t>0$ between
+its endpoints. Since $\sum v_i=3/2$, its endpoint $x$ must also
+tend to $v$. Then $h\to0$ by compactness and strict decrease at
+$t_*$.
+
+Extend the following function smoothly to $h=0$ by integration
+of the derivative.
+\[
+ U(t,h,x)=\frac{k_t(x)-k_t((1-h)x)}h,\qquad U(t,0,x)=J_t(x).
+\]
+At $(t_*,0,E)$ the gradient in $x$ is
+$\pi^2(p,H_0/4,H_0/4)$. At $(t_*,0,D)$ it is
+$\pi^2(3H_0/4,3H_0/4,0)$. Here $p>H_0/4>0$ by
+Lemma~\ref{data}. At either vertex the second derivative of $U$
+in the direction splitting the equal pair is strictly negative
+by the last two bounds of that lemma. These strict inequalities
+persist in a neighborhood. Averaging the two entries of a nearby
+$x$ that coincide at the vertex preserves feasibility and increases
+$U$ strictly unless the pair is already equal, by permutation
+symmetry and strict concavity in their difference.
+
+On this equal-coordinate slice near $E$, put
+$u=1-x_1\ge0$, $w=3/2-\sum x_i\ge0$. The two derivatives of $U$
+in $u,w$ at the limiting point are
+$\pi^2(-p+H_0/4,-H_0/4)$. Near $D$ use $u=x_3\ge0$ and the same
+$w$. Both derivatives there are $-3\pi^2 H_0/4$.
+They remain negative nearby. Thus for fixed small positive $h$
+the unique local maximizer in this neighborhood is the vertex
+itself, throughout a neighborhood of $t_*$. The localization
+already proved forces this endpoint for every maximizer of $L$.
+
+For $Q_v=v^T\nabla_x^2 k_{t_*}(v)v$ one has
+\[
+ Q_E=\pi^2(p+H_0/8),\qquad Q_D=9\pi^2 H_0/8 .
+\]
+The function $h\mapsto k_t(v)-k_t((1-h)v)$ has derivative
+$B(t)>0$ at zero and second derivative tending to $-Q_v<0$
+as $(t,h)\to(t_*,0)$. Its unique nearby maximum is at
+$h\sim B(t)/Q_v$ and has value asymptotic to $B(t)^2/(2Q_v)$.
+On the $D$ ray the critical equation for this starting point
+is exactly the common-angle equation of Theorem~\ref{morse}
+after complementation. Finally $B(t_*-\epsilon)\sim3\alpha\epsilon$
+and $B(t_*+\epsilon)\sim\alpha\epsilon$. Substitution and
+Lemma~\ref{data} give both formulas and the claimed ratio.
+\end{proof}
+
+\section{A second calculation and reproduction}\label{audit}
+
+The finite checks are included with this draft in the
+\href{https://github.com/chcaru/heat-kernel-monotonicity}{companion repository}.
+Run from its root with Python 3.12 and \texttt{python-flint} 0.9.0
+for the first command. The second uses only the standard library.
+\begin{verbatim}
+python verify/check_psp3.py
+python verify/audit_psp3.py
+\end{verbatim}
+The programs import \texttt{check\_isolated.py} and
+\texttt{audit\_isolated.py}, respectively, for the two subdivision
+procedures of \cite{I}. The first uses Arb balls at $144$ bits
+with an imported enclosure of $\pi$ at $128$ bits. The second
+uses integers and rational bounds. Both share the geometry,
+analytic reductions and truncation estimates. We describe a check using a third expression for
+the endpoint signs, then the second program.
+
+\subsection*{An additional check of the normalization}
+At both endpoints of \eqref{bracket} the first program also
+computes $T$ directly from \eqref{gauss}. For each parity
+$\delta=0,1$, form the column vector
+\[
+ M(x)=\left(\sum_{v\in x+\delta+2\mathbb Z} v^p e^{-zv^2}
+                                 \right)_{p=5,3,1}.
+\]
+Multilinearity gives the mixed derivative for this parity and
+its derivative along $a$ as
+\[
+ \det[M'(1),M'(a),M(a)]\qquad\text{and}\qquad
+ \det[M'(1),M''(a),M(a)] .
+\]
+Here $6<z<7$. For each entry through derivative order two
+the omitted $|v|\ge5$ costs at most
+$1600\cdot6^7e^{-150}$. Indeed the polynomial factor has degree
+at most seven and coefficient sum in absolute value below $400$,
+and there are at most two terms per shell $m\le |v|<m+1$.
+The majorants $800(m+1)^7e^{-6m^2}$ have consecutive
+ratios below $1/2$. Including the factor $e^{12t}C(t)$, the division
+by $W_{12}$ and the change from $a$ to radians, the results agree
+with the truncated character sum to absolute error below $10^{-30}$.
+
+\subsection*{Short times and coefficients}
+Expand $\mathcal D$ as the alternating determinant of powers
+$5,3,1$. Polynomial arithmetic with formal $z,H$ checks
+\eqref{nearest} and the rational Gaussian bounds.
+For \eqref{power}, cancel the sines using
+$U_{n-1}(\cos r)=\sin(nr)/\sin r$. With $c=1/\sqrt2$ form the
+determinant with columns
+\[
+ U_{n_i-1}(-1),\quad U_{n_i-1}(c),\quad U_{n_i-1}'(c).
+\]
+The derivative with respect to $c$ replaces the last column by
+the second derivative. Differentiate the quotient and multiply
+by $-1/\sqrt2$ to obtain the angular derivative. Using the
+Chebyshev recurrence, all calculations up to a common positive
+denominator $d$ take place in $\mathbb Z[\sqrt2]$.
+The coefficient of $v^j$ in
+\[
+ d\,10^N(1+v)^N P\left(\frac{9v}{10(1+v)}\right)
+\]
+is $d\,10^N\binom Nj b_j$. Build the coefficients by repeated
+multiplication by $1+v$ and additions of monomials. The margins
+in Lemma~\ref{bern} can then be checked by integer sign tests,
+squaring only between quantities of known sign.
+The bracket endpoints are checked independently by interval
+Horner evaluation before division by $0<d<10^9$, with unsigned
+lower bound $10^{-19}$ on the numerator magnitude.
+
+\subsection*{Spatial test}
+Divide the signed Laurent alternant for $n$ by the one for $\rho$
+in descending lexicographic order. The finite quotient is guaranteed
+by the Weyl character formula. Group the frequencies by coordinatewise
+absolute value to obtain cosine products. Use $c_n\le90$, bound
+the finite tail through $n_1=20$ with $e^{-t}<69/100$ and start
+the geometric tail of \eqref{tail} at $21$ instead of $31$.
+This gives $103$ products and error below $3\cdot10^{-5}$
+per derivative. Intervals have integer endpoints in units $2^{-88}$.
+Cosines at dyadic endpoints use successive half angles and integer
+square roots. Include all extrema within each interval. The integer program
+uses the alternating series for $e^{-s}$ through degree $29$
+for $0<s<1$ and Machin's formula for $\pi$.
+
+Cone from $F$ to give $ABDF,BCDF,BCEF$. Use the equivalent test
+on $\pi V$, with derivatives in radians and dyadic coordinates
+in units $2^{-32}$. If $q_{ij}$ denotes a lower bound in
+\eqref{test}, require the strict diagonal tests away from the
+center and $q_{ij}+q_{ik}+q_{jk}\ge0$ for all triples with
+repetitions. This follows as a sufficient condition by multiplying
+the quadratic form by $\sum\beta_i=1$ and symmetrizing. A positive
+diagonal term contributes a strictly positive pure cube.
+The second cover closes $747$ cells at depth at most $23$.
+It also checks the level and curvature enclosures in
+Lemma~\ref{data}.
+
+\subsection*{Scope}
+The two paths exclude all but one time here because the scalar
+derivative has just one zero. A space with two isolated good
+times would need all analogous necessary tests to vanish together
+at two times and the spatial inequalities to hold at both.
+Whether a compact connected symmetric space can have a finite
+set of good times of size greater than one remains open in this work.
+
+\begin{thebibliography}{99}
+\bibitem{BM}A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{C}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/classification.pdf}{\emph{Geodesic heat kernel monotonicity on compact symmetric spaces}},
+revision \texttt{242e0a7} (2026).
+\bibitem{I}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/isolated.pdf}{\emph{A compact symmetric space with exactly one time of geodesic heat kernel decrease}},
+revision \texttt{242e0a7} (2026).
+\bibitem{L}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/su-n-heat-kernel.pdf}{\emph{Geodesic monotonicity of heat kernels on compact classical groups}},
+revision \texttt{242e0a7} (2026).
+\bibitem{M}D.~G. Maher,
+\emph{Wrapping Brownian motion and heat kernels I: compact Lie groups},
+\href{https://arxiv.org/abs/1005.4746}{arXiv:1005.4746}.
+\end{thebibliography}
+\end{document}
