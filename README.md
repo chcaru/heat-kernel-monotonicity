@@ -24,7 +24,9 @@ the fixed slope sign at all positive times, including degree four.
 It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
 
-[Lean](lean/FirstFoot.lean) checks the dynamical comparison, the
+[Lean](lean/FirstFoot.lean) derives the [force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force)
+from real product values and the adjacent bilinear heat equations.
+It checks the dynamical comparison, the
 quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/CircleComparison.lean),
 the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 [conditional mean inequalities](lean/FirstFoot/ConditionalMeans.lean)

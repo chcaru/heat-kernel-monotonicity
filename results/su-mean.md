@@ -49,6 +49,9 @@ rules out stochastic domination by reflection.
 
 The [Lean proof](../lean/FirstFoot.lean) is conditional on the
 analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
+It derives the [zero dynamics](../lean/README.md#from-the-bilinear-equation-to-the-force)
+from the product values and the adjacent heat equations by
+[eliminating mixed derivatives](../lean/FirstFoot/JetHirota.lean).
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
 formula from the cumulative probabilities and folds the individual integrals

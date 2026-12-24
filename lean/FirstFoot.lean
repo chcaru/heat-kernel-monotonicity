@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.SampleMotion
+import FirstFoot.JetTriple
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -227,5 +227,15 @@ theorem mean_lt_one_of_adjacent_minor {n m r : ℕ} (M : Motion n)
       p.Full ∧ p.mean < 1 := by
   obtain ⟨U,hu,hf⟩ := Sampling.interlacing M Y Z ht hn A hb hw
   exact mean_lt_one_of_interlacing M Y Z ht hm hy hz A hg hd hb hw hu hf
+
+/-- The three bilinear equations with canonical products generate the
+full dynamical input, at every positive time. -/
+theorem mean_lt_one_of_bilinear {m : ℕ} (h : Jets.Triple m) {T b : ℝ} (ht : 0 < T)
+    (A : Laurent.Deformation (h.motion.P ht)) (hb : 0 < b)
+    (hw : h.motion.AdjacentMinor h.lower h.upper ht A.B b) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (h.motion.steinAt h.lower ht A j) (-p.cdf j) 0) ∧
+      p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_adjacent_minor h.motion h.lower h.upper ht h.degree h.flat h.adjacent
+    A (Jets.field (h.X.tail ht)) (h.speed ht) hb hw (by omega)
 
 end HeatKernel.FirstFoot

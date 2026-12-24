@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_adjacent_minor`.
+complete list of hypotheses for `mean_lt_one_of_bilinear`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,9 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Jets](FirstFoot/Jet.lean), [elimination](FirstFoot/JetHirota.lean), [acceleration](FirstFoot/JetMotion.lean) | The adjacent bilinear heat equation gives both zero laws by two spatial differentiations and elimination of the mixed derivatives. |
+| [Single factor](FirstFoot/JetAtom.lean), [truncations](FirstFoot/JetWindow.lean), [moments](FirstFoot/JetRoot.lean), [fields](FirstFoot/JetFields.lean) | The first and third logarithmic derivatives at a zero after removing its linear factor give the correction and the full force. |
+| [Product values](FirstFoot/JetExpansion.lean), [equation](FirstFoot/JetSheet.lean), [adjacent pairs](FirstFoot/JetNeighbors.lean), [triple](FirstFoot/JetTriple.lean) | Derive the three trajectories and the two velocity comparisons. |
 | [Largest violation](FirstFoot/FamilyBarrier.lean), [reflected forces](FirstFoot/FoldForce.lean), [folds](FirstFoot/AllFolds.lean) | An order violation of largest size has nonnegative acceleration. A maximum principle on the half line rules it out. One formula covers every reflection center from −1/2 through (n−2)/2. |
 | [Periodization](FirstFoot/Periodize.lean), [block cancellation](FirstFoot/FieldBlocks.lean), [residual](FirstFoot/Ordered.lean) | Regrouping by residue class, cancellation of internal forces, the two families of block signs and the outer-gap order. |
 | [Tails](FirstFoot/ForceTail.lean), [acceleration](FirstFoot/Acceleration.lean), [gap bounds](FirstFoot/GapLength.lean) | A telescoping bound of 13 n f(L)/40 for the exterior forces. L > S forces n = 4. In degree four L ≤ 9S/8 and L ≤ S + log(13/9). |
@@ -289,19 +292,59 @@ slope or integral identity is assumed. In particular, the proof
 of integrability uses the nonnegative derivative of a continuous
 primitive on the closed interval.
 
+### From the bilinear equation to the force
+
+The input [triple](FirstFoot/JetTriple.lean) has sizes m, m+1 and m+2.
+Each [path](FirstFoot/JetPath.lean) is a differentiable ordered array
+with period 2T, continuous with positions zero at T = 0. The
+[representations](FirstFoot/JetNeighbors.lean) are real functions
+on the two rays with the canonical products and exponential factor
+exp((S+1)x). The centered products have the monomial of degree one
+removed. The scalar multiplying each product may vary with time.
+The functions used in each bilinear equation must retain their
+relative normalization in time.
+
+Write P for the member vanishing at the chosen label and Q for
+its nonvanishing partner. Take σ = 1 when P is the larger determinant
+and σ = −1 when it is smaller. With primes denoting spatial
+derivatives, the [heat equation](FirstFoot/JetSheet.lean) is
+
+    P_T Q − P Q_T + σ (P″ Q − 2P′ Q′ + P Q″) = 0.
+
+Lean differentiates this identity twice in space. At the simple zero,
+write u = P″/(2P′) and r = Q′/Q. The [elimination](FirstFoot/JetHirota.lean)
+gives the speed 2σ(u−r). Subtracting 2(u+r) times the first derivative
+of the equation from the second gives
+
+    2 d(u−r)/dT = σ (4u P‴/P′ − 8u³ − P⁗/P′).
+
+Here the time derivative follows the zero. The expression in parentheses
+is additive under multiplication by a nonvanishing factor, whose
+contribution is −4 times the third logarithmic derivative. The
+[marked Bernoulli factor](FirstFoot/JetWindow.lean) handles the zero
+itself. An [envelope for the partial laws](FirstFoot/JetLimit.lean)
+justifies all four [moment limits](FirstFoot/JetRoot.lean).
+This gives the full bilateral force, the signed correction and the
+[adjacent velocity identity](FirstFoot/JetPath.lean) without
+differentiating any infinite sum of forces. The
+[uniqueness argument](FirstFoot/JetExpansion.lean) only needs
+the values of the products on real rays.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
 following mathematics from the papers.
 
-* Identify its zeros with a `Motion` and the correction term with
-  the signed logarithmic field. Establish the two adjacent velocity
-  identities and identify the products with the winding determinants.
+* Construct the ordered zero paths and prove the canonical product
+  identities for the smooth determinant functions on the real rays.
+  Verify the adjacent bilinear heat equations at the indicated signs.
+* Verify the initial velocities of the middle row and the terminal
+  slopes of the smaller and middle rows.
 * Supply the normalized coefficient deformation of the determinant,
   its local derivative bounds and the bilinear adjacent-minor equation.
 
-The interlacing, phase estimates and contour are all consequences
-of these data.
+The force laws, velocity identities, interlacing, phase estimates
+and contour are all consequences of these data.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -374,7 +417,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 404 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 456 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
