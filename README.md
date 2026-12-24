@@ -31,8 +31,8 @@ the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
 from the adjacent minor and constructs the law from the
 [differentiated Stein tail](lean/FirstFoot/WindingDerivative.lean).
-It [constructs the measure](lean/FirstFoot/ContourCoefficient.lean)
-from a continuous graph of the real level. Its conclusion is
+It [constructs the graph](lean/FirstFoot/ContourData.lean) and
+[measure](lean/FirstFoot/ContourCoefficient.lean) from phase data. Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
 The link from those hypotheses to the heat determinant remains
 outside the formalization.

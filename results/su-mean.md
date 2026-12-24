@@ -129,8 +129,10 @@ The central graph supplies the measure in Theorem 6.1.
 
 Lean [constructs the measure](../lean/FirstFoot/ContourMeasure.lean)
 and proves its [coefficient identity](../lean/FirstFoot/ContourCoefficient.lean)
-from a continuous regular graph of the prescribed primitive.
-Existence and confinement of the graph are still open in Lean.
+for the real graph. It [constructs and confines that graph](../lean/FirstFoot/ContourData.lean)
+from directional crossing inequalities and boundary data on the
+phase of the derivative. Proving those inputs for the determinant
+remains open in Lean.
 
 ## Reflected translates
 

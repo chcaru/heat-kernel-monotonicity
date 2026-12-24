@@ -2,6 +2,7 @@
 Conditional formalization for su-mean.tex. Read the hypotheses below
 and the scope statement in README.md before citing this result.
 -/
+import FirstFoot.ContourData
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -177,5 +178,22 @@ theorem mean_lt_one_of_graph {n m r : ℕ} (M : Motion n)
     A.summable.1 A.zero (Contour.central _ _) htop
   exact mean_lt_one_of_derivative M Y Z ht hm hy hz A hg hd hb hw
     ((Contour.interior _ _).mono hx) hwts
+
+/-- The only new information about F is a lift with directional
+inequalities, real boundary data and the two normalized phase
+bounds. The real curve and its bounds are proved from them. -/
+theorem mean_lt_one_of_rays {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
+    {a : ℝ → ℝ → ℝ} {ρ β : ℝ}
+    (hphase : Contour.PhaseData (M.X T) (Contour.field (M.first T) A.B) a ρ β) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
+      p.Full ∧ p.mean < 1 := by
+  obtain ⟨x,hc,htop,hx,hl,hu⟩ := hphase.curve (M.row T ht)
+  exact mean_lt_one_of_graph M Y Z ht hm hy hz A hg hd hb hw hc htop hx hl hu
 
 end HeatKernel.FirstFoot
