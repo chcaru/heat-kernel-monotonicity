@@ -55,6 +55,19 @@ There is also a positive projection that preserves all foot slopes.
 Obtaining displacement from these comparisons in one argument
 for every degree and time remains open.
 
+### Neighboring determinants and a comparison at two heat times
+
+[Paper](paper/su-neighbors.pdf) · [Source](paper/su-neighbors.tex) · [Proof and checks](results/su-neighbors.md)
+
+The spatial derivative on an edge is a weighted average over the
+zeros of a circle determinant, with explicit elementary corrections.
+Two rotations in a complex plane give a geometric bound for every
+positive time. Comparing the tests at the center and on the edges
+gives an analytic proof of geodesic increase for **all n ≥ 10**
+without degree tables. It uses different estimates across time.
+Section 8 identifies the remaining sign question for a single
+edge argument in all degrees.
+
 ### Heat peaks on a positive fraction of the center
 
 [Paper](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)

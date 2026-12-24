@@ -112,6 +112,20 @@ the first correction to each minimum and the projection in Section 9.
 The note has a single argument for the ordering of the corrected
 minima. It has no such proof of displacement in the middle time range.
 
+#### Neighboring circle heat determinants and a spatial derivative on SU(n)
+
+[Paper](paper/su-neighbors.pdf) · [Source](paper/su-neighbors.tex) · [Proof and checks](results/su-neighbors.md)
+
+Review this with the preceding winding paper. Keep them as companions
+to the classical groups paper for now. Theorem 7.1 offers a replacement
+for part of the geodesic proof if the dependencies can be shortened.
+It covers n ≥ 10 with the same hypotheses and constants and permits
+the witness to change. The fixed-point statement still needs the
+other arguments. Review the two determinant identities, the projection
+onto ordered eigenvalues, the rotations in Section 6 and the comparison
+at two heat times in Lemma 7.2. Do not count the same geodesic theorem
+as a separate alphaXiv result.
+
 ### Heat peaks on the center of SU(n)
 
 [Positive fraction](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)
@@ -398,6 +412,8 @@ and the interval primitives they import.
   for all n ≥ 4 without degree ranges or interval computations?
   Can one prove that the masses in Theorem 9.1 of the [winding
   note](paper/su-winding.pdf) are nonuniform by a direct inequality?
+  At a putative first zero of the slope, does the strict inequality
+  in [Section 8](paper/su-neighbors.pdf) follow from the tilted means?
   Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact

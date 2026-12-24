@@ -1,0 +1,1227 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Neighboring circle heat determinants and a spatial derivative on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Neighboring circle heat determinants]{Neighboring circle heat determinants\\ and a spatial derivative on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60B20}
+\keywords{Heat kernel, winding number, Darboux transformation,
+Bernoulli variables, special unitary group}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Orb}{\mathcal K}
+\newcommand{\Cof}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\coef}[2]{[w^{#1}]#2}
+\newcommand{\oneof}[1]{\mathbf1_{\{#1\}}}
+\begin{abstract}
+For circle heat determinants of sizes $n$ and $n-1$ we obtain
+two identities from the zeros of the smaller and larger
+determinants, respectively. At each of a distinguished set of
+positive tilts the sum of the mean winding and the displacement
+of a moving endpoint stays constant. The edge derivative on
+$\SU(n)$ can be recovered by averaging smaller-size winding means
+against a probability distribution on the larger-size zeros.
+We also give an evolution equation in inverse time. It uses
+positive off-diagonal coefficients. We prove strict convexity of
+adjusted inverse-time derivatives in the winding index, derive a
+scalar test for failure of geodesic decrease, and isolate a signed
+comparison for the full time axis. A separate geometric argument
+with two complex rotations gives an explicit bound by a tilted
+beta mean. It proves the short-time sign from degree five up
+without a lattice expansion. Combining center and edge tests
+with a comparison at a later heat time gives a proof of geodesic
+increase for all degrees at least ten without degree tables.
+\end{abstract}
+\maketitle
+
+\section{A derivative and two neighboring sizes}
+Let $n\ge2$, $m=n-1$, $t>0$, $T=\pi^2/t$, and let $K_t$
+denote the heat density from the identity on $\SU(n)$ with
+metric $-\tr(XY)$, generator $\Delta$ and Haar probability.
+Use turns, put $z=e^{2\pi i/n}I$, and consider
+\begin{equation}\label{eq:edge}
+ F_j(D)=K_t\left(z^j\exp(2\pi iD\,\diag(1/n,\ldots,1/n,-m/n))\right),
+ \qquad j\in\Z,\quad 0<D<1 .
+\end{equation}
+A prime denotes the $D$ derivative.
+If $F'_j(j/m)\ne0$ at any $1\le j<m$, some minimizing
+geodesic from the identity has an open interval of increase.
+Indeed, for $a=(j+D)/n$ a minimizing logarithm in turns has $m-j$
+copies of $a$, $j$ copies of $a-1$ and one entry $j-ma$.
+The first $m$ velocities can be averaged by permutation symmetry
+at the endpoint. The dilation derivative is then
+$(D-j/m)F'_j(D)$, positive on one side of the foot, and by
+continuity positive just inside the minimizing ray
+\cite[Section~4]{CG}. For $n\ge4$ the fixed sign $F'_1(1/m)<0$
+is known by estimates in separate ranges \cite{FX}.
+
+We derive formulas valid without restrictions on degree or time.
+Theorem~\ref{thm:ten} gives another proof of failure of geodesic
+decrease for all $n\ge10$ by bounding the same spectral mean
+from two sides. It allows the witness to vary. A uniform sign
+argument for a single derivative in all degrees remains open.
+
+\subsection{Notation}
+For $r\ge1$ put $u=1/(4T)$ and let
+\[
+ f_r(s;w)=\sum_{k\in\Z}((-1)^{r-1}w)^k
+     (4\pi u)^{-1/2}e^{-(s+k)^2/(4u)},\quad
+ H_r(w)=(-1)^{\binom r2}
+  \det[f_r^{(a+b)}(0;w)]_{0\le a,b<r}.
+\]
+Superscripts denote spatial derivatives. Write $N=H_n$, $H=H_m$,
+$f=f_n$ and $E=w\,\partial_w$. Let $A(D,w)$ be the determinant
+defining $N$ with the last row replaced by
+$[f^{(b)}(D;w)]_{0\le b\le m}$, keeping the same overall sign.
+Use $N_j=\coef j N$ and $A_j(D)=\coef j A(D,w)$.
+For a positive factor independent of $j,D$ we have
+\begin{equation}\label{eq:group}
+ A_j(D)=c_{n,T}\sin^m(\pi D)\,e^{-T(j+D)^2/n} F_j(D).
+\end{equation}
+This is the confluent formula \cite[Section~2]{W}. Each
+differentiated source column contributes the sign $(-1)^b$
+relative to a spatial derivative, giving the sign above.
+In particular $A_j,N_j$ and the coefficients of $H$ are positive.
+
+We use the simple negative zeros, product representation and
+endpoint interlacing of \cite[Theorem~2.1 and Section~4]{W}.
+Write
+\[
+ N(-a_l)=0,\quad a_l=e^{2T r_l},\qquad
+ H(-b_i)=0,\quad b_i=e^{2T s_i},\qquad i,l\in\Z
+\]
+in strictly increasing order, with $0<r_0<\cdots<r_{n-1}<1$,
+$0<s_0<\cdots<s_{m-1}<1$. These choices are possible since
+$H_r(-1)>0$ follows by expanding the periodic or antiperiodic
+Gaussian in Fourier modes at this argument. The normalized
+determinant is a positive Gram determinant on the corresponding
+lattice. We have $r_{l+n}=r_l+1$, $s_{i+m}=s_i+1$. Corresponding
+zeros of $A(D,\cdot)$ lie strictly between $-a_{l+1}$ and $-a_l$.
+Useful identities, obtained by shifting the summation variables, are
+\begin{align}
+ H_r(e^{2T}w)&=e^{rT} w^r H_r(w),&
+ A(D,e^{2T}w)&=e^{nT-2TD}w^n A(D,w).\label{eq:shifts}
+\end{align}
+All series of Gaussian derivatives used below converge locally
+normally on $\C^\times$.
+
+\subsection{The two identities}
+Define two arrays of ordinary tilted winding means
+\[
+ v_i=E\log N(b_i),\qquad h_l=E\log H(a_l),
+\]
+where $E\log L(w)$ means $(EL)(w)/L(w)$ evaluated at the
+indicated argument. Put
+\[
+ P^i_j(D)=\frac{A_j(D)b_i^j}{A(D,b_i)},\qquad
+ N^{[l]}(w)=\frac{N(w)}{1+w/a_l},\qquad
+ c_l(D)=-\frac{A(D,-a_l)}{(EN)(-a_l)}.
+\]
+Thus $N^{[l]}$ removes one zero. By the product representation it
+deletes one Bernoulli factor, with a monomial adjustment when the
+factor is written in $w^{-1}$. Its Laurent coefficients are positive.
+
+\begin{theorem}\label{thm:two}
+For every $0<D<1$ the following hold.
+\begin{enumerate}
+\item Under $P^i(D)$ the mean of $j+D$ is $v_i$, independent
+of $D$. One can couple the winding at $0$ and at $D$ so that it
+drops by one with probability $D$ and otherwise stays put.
+\item The weights
+\[
+ \mu_{jl}(D)=\frac{c_l(D)\,[w^j] N^{[l]}(w)}{A_j(D)}
+\]
+are positive and sum to one over $l$. The logarithmic derivative
+is
+\begin{equation}\label{eq:mean}
+ \frac{F'_j(D)}{F_j(D)}
+ =2T\left(\sum_l\mu_{jl}(D)h_l-\frac m n(j+D)\right)
+      -m\pi\cot(\pi D).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular at $D=j/m$ a negative derivative is equivalent to
+\begin{equation}\label{eq:goal}
+ \sum_l\mu_{jl}(j/m)h_l<j+\frac{m\pi}{2T}\cot(\pi j/m).
+\end{equation}
+The two inputs $h_l$ and $v_i$ exchange the roles of the two sizes.
+
+\section{Proof by moving rows of the determinant}
+
+Translate all spatial arguments in a determinant by $s$. For $A$
+this replaces the arguments $0,D$ by $s,s+D$. Call the result
+$A(s,D,w)$, reserving $A(D,w)$ for $s=0$. Use the same convention
+for $H_r(s,w)$. Translation changes the Gaussian jets by triangular
+column and row operations, giving
+\begin{equation}\label{eq:translate}
+ A(s,D,w)=e^{-T(ns^2+2Ds)}A(D,e^{-2Ts}w),
+ \qquad H_r(s,w)=e^{-Trs^2}H_r(e^{-2Ts}w).
+\end{equation}
+For example the row operations at zero remove derivatives of
+$e^{-2Ts x}$ in the shifted Gaussian as a function of $x$.
+
+\subsection{At a zero of the smaller determinant}
+The upper left $m$ by $m$ block of $A$ has determinant
+$\pm H(-w)$ because the two twists have opposite signs. At
+$w=b_i$ this block has rank $m-1$. Translating the entire
+determinant and differentiating in $s$ replaces only the last
+column by its derivative, the earlier replacements having
+duplicate columns. At $b_i$ the cofactor of the bottom entry
+of that column is zero. In both the original and the differentiated
+determinant, expansion along the last row therefore gives a
+linear form in the first $m$ entries of that row. Its coefficient
+vector lies in the right null space of the block, since a duplicate
+row gives zero. As the block has nullity one, the differentiated
+form is proportional to the original. The original form is
+nonzero since $A(D,b_i)>0$.
+
+The proportionality is independent of $D$. Use as last row
+the original row of $N$ to identify the ratio with the translated
+logarithmic derivative of $N$. By \eqref{eq:translate},
+\begin{equation}\label{eq:pin}
+ D+E\log A(D,b_i)=E\log N(b_i)=v_i .
+\end{equation}
+For the coupling, \cite[Theorem~2.1]{W} gives strict decrease in
+$D$ of $A_{j+1}/A_j$. Thus the law at $D$ is stochastically
+between the endpoint laws, by the single crossing of likelihood
+ratios. At $0$ the limiting law is the tilt of $N_j$, and at $1$
+it is the same law shifted down by one by \eqref{eq:group}.
+Using the same uniform quantile for all three laws gives the
+assertion by \eqref{eq:pin}.
+
+\subsection{At a zero of the larger determinant}
+For $w=-a_l$ the first block is nonsingular. Regard its entries as
+moments $\mathcal L_s(X^k)=f^{(k)}(s;w)$ in a formal variable $X$.
+Locally in $s$ let $p_s$ be the unique monic polynomial of degree
+$m$ orthogonal to $1,X,\ldots,X^{m-1}$ for this functional.
+No positivity is needed. At $s=0$ it is also orthogonal to $X^m$,
+since $N(-a_l)=0$. Differentiating the orthogonality relations
+and using $\partial_s\mathcal L_s(P)=\mathcal L_s(XP)$ for
+fixed $P$ gives $\partial_s p_s|_{s=0}=0$ by nonsingularity.
+Elimination of the first $m$ columns now gives
+\[
+ A(s,D,w)=(-1)^m H_m(s,-w)\,p_s(\partial_D)f(s+D;w).
+\]
+Consequently $\partial_s A|_{s=0}=\partial_D A-2T h_l A$
+at $w=-a_l$. Combined with \eqref{eq:translate}, this says
+\begin{equation}\label{eq:pole}
+ \left.(\partial_D+2T(E+D))A(D,w)\right|_{w=-a_l}
+ =2T h_l A(D,-a_l).
+\end{equation}
+
+\subsection{Reconstruction}
+First,
+\begin{equation}\label{eq:recon}
+ \frac{A(D,w)}{N(w)}=\sum_{l\in\Z}\frac{c_l(D)}{1+w/a_l}.
+\end{equation}
+The signs $c_l>0$ follow by strict interlacing, or by
+continuation from small $D$: Taylor expansion at $0$ gives
+\[
+ A(D,w)=\frac{D^m}{m!}
+ \left(N(w)-\frac{2TD}{n}(EN)(w)+O(D^2)\right)
+\]
+since replacing the last row by its derivative gives the
+common shift derivative of $N$. Interlacing excludes vanishing
+of these residues in $0<D<1$. By \eqref{eq:shifts} we have
+$c_{l+n}=e^{-2TD}c_l$. Hence the series converges locally
+normally off its poles and has the same dilation multiplier as
+$A/N$. The poles cancel in the difference. A holomorphic function
+on $\C^\times$ with multiplier $e^{-2TD}$ must vanish by its
+Laurent expansion since $-D$ is not an integer.
+
+Next put $U=(\partial_D+2T(E+D))A$. We claim
+\begin{equation}\label{eq:recon2}
+ \frac{U(D,w)}{N(w)}=2T\sum_l\frac{h_l c_l(D)}{1+w/a_l}.
+\end{equation}
+The poles match by \eqref{eq:pole}. Dilation sends $U/N$ to
+$e^{-2TD}(U/N+2Tm A/N)$, by differentiating \eqref{eq:shifts}.
+Exactly the same extra term occurs on the right by
+$h_{l+n}=h_l+m$ and \eqref{eq:recon}. The difference therefore
+vanishes as before. Extract coefficients after multiplication by
+$N$ in the two identities, using normal convergence on a circle
+avoiding all poles. This proves the weight and derivative formulas
+of Theorem~\ref{thm:two} by \eqref{eq:group}.
+
+\section{Evolution in inverse time}
+For the rest of the paper $v_i,b_i$ and all coefficients vary with
+$T$. A dot denotes $\partial_T$ with $D$ fixed. Put
+\[
+ \tau_{ji}=\frac{\displaystyle\sum_{k\le j}(v_i-D-k)P^i_k}{P^i_j}
+          =\frac{\displaystyle\sum_{k>j}(k+D-v_i)P^i_k}{P^i_j}.
+\]
+The equality follows from \eqref{eq:pin}. Both expressions are
+positive, by using the first for $v_i\ge j+D$ and the second
+otherwise. Define for $k\ne j$
+\begin{equation}\label{eq:jump}
+ L_{jk}=
+ \begin{cases}
+  2\displaystyle\sum_{b_i:\,v_i\ge j+D}
+    (v_i-D-k)b_i^{k-j},& k<j,\\[4pt]
+  2\displaystyle\sum_{b_i:\,v_i<j+D}
+    (k+D-v_i)b_i^{k-j},& k>j .
+ \end{cases}
+\end{equation}
+Each sum is strictly positive. As functions of $i$, both $b_i$
+and $v_i$ increase, the latter by strict positivity of the winding
+variance. We have $v_{i+m}=v_i+n$ and $v_{-1-i}=-v_i$.
+
+\begin{theorem}\label{thm:time}
+There is a scalar $C(T)$ independent of $D,j$ such that
+\begin{equation}\label{eq:time}
+ \partial_T\log F_j=C(T)-\frac{m}{n}(j+D)^2+
+ 2\sum_{i\in\Z}\big(\tau_{ji}+(j+D-v_i)\oneof{i\ge0}\big).
+\end{equation}
+Equivalently, with $x=j+D$,
+\begin{align}
+ \dot F_j={}&\left(C(T)-\frac mn x^2+
+    2\sum_i(x-v_i)(\oneof{i\ge0}-\oneof{v_i\ge x})\right)F_j
+ \notag\\
+ &+\sum_{k\ne j} L_{jk}\,e^{-T((k+D)^2-x^2)/n}F_k .
+ \label{eq:evo}
+\end{align}
+At a tie either convention at the cut in \eqref{eq:jump} gives
+the same evolution with the matching diagonal convention.
+\end{theorem}
+
+The equation is linear in the edge values. Their coefficients
+come entirely from the central determinants of the two sizes.
+Since $F_{j+n}=F_j$, for fixed $D$ it is a system on $n$ values
+after summing the translates. The sums in \eqref{eq:time}
+converge with their $D$ derivatives locally uniformly. Indeed for
+large positive $i$ cancel the $k=j$ term of the first expression
+for $\tau$ against $j+D-v_i$. The remaining terms start with
+$b_i^{-1}$ times at most a linear factor in $i$. For large
+negative $i$ use the second expression starting at $b_i$.
+The Gaussian and periodic factors in \eqref{eq:group} control
+the $k$ tails and derivatives.
+
+\subsection{A heat identity for determinants}
+We give the short Darboux calculation to fix its signs.
+If $g_1,\ldots,g_m,h$ solve the scalar heat equation with time $u$,
+write $W=W(g_1,\ldots,g_m)$ for the Wronskian of the first $m$ functions in $s$, and $V=W(g_1,\ldots,g_m,h)$. Then
+\begin{equation}\label{eq:bilinear}
+ V_u W-V W_u=V_{ss}W-2V_s W_s+VW_{ss}.
+\end{equation}
+Indeed for solutions of $(\partial_u-\partial_s^2-Q)g=0$
+the operator $\partial_s-g_{1,s}/g_1$ takes solutions to solutions
+with potential $Q+2\partial_s^2\log g_1$ by differentiation.
+The Wronskian of the transformed remaining functions is the old
+Wronskian divided by $g_1$, by taking out $g_1$ from each function
+and expanding along the constant. Iterating from $Q=0$ gives
+potential $2\partial_s^2\log W$ for $V/W$, which expands to
+\eqref{eq:bilinear}. The computation is local away from zeros.
+For the Gaussian jets here the intermediate Wronskians at $s=0$
+are nonzero for generic $w$ by the zero theorem, so the identity
+holds everywhere by continuation.
+
+Take the spatial jets $g_a=f^{(a-1)}(s;w)$ and the translated
+function $h=f(s+D;w)$. Thus $V$ agrees with $A(s,D,w)$ up to
+sign and $W$ agrees with $H_m(s,-w)$ up to sign. Put $B(w)=H(-w)$ and
+\[
+ R=\frac{EB}B,\qquad V_0=\frac{E^2 B-\dot B}B .
+\]
+At $s=0$, \eqref{eq:translate} and $\partial_u=-4T^2\partial_T$
+in \eqref{eq:bilinear} give
+\begin{equation}\label{eq:AE}
+ -\dot A=(E+D)^2 A-\frac{n+m}{2T}A
+              -2R(E+D)A+V_0 A .
+\end{equation}
+
+\subsection{Expanding the two coefficients}
+For $d_i(w)=\oneof{i\ge0}-(1-w/b_i)^{-1}$, we have
+\begin{equation}\label{eq:RV}
+ R=\sum_i d_i,\qquad V_0=C_0(T)+2\sum_i v_i d_i .
+\end{equation}
+The first identity follows from the product for $H$ paired by
+inversion. For the second, at each pole $b_i$ of $R$ the residue
+of $V_0$ is $2v_i$ times that of $R$ by \eqref{eq:AE},
+\eqref{eq:pin} and $A(D,b_i)>0$. The indicated sums converge
+normally off their poles since $v_i$ grows at most linearly.
+From $B(e^{2T}w)=e^{mT}w^m B(w)$ we get
+\[
+ V_0(e^{2T}w)=V_0(w)+2nR(w)+nm.
+\]
+The same increment holds for the sum in \eqref{eq:RV} since
+$d_i(e^{2T}w)=d_{i-m}(w)+\oneof{0\le i<m}$ and
+$\sum_{i=0}^{m-1}v_i=mn/2$ by symmetry. The difference is
+holomorphic and dilation invariant, hence constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:time}]
+For each $i$ divide $(E+D-v_i)A$ by $1-w/b_i$.
+There is no pole by \eqref{eq:pin}. The coefficient at $j$
+is $-A_j\tau_{ji}$ by expansion on either side of $b_i$.
+Thus \eqref{eq:AE} and \eqref{eq:RV} give \eqref{eq:time}
+after removing the common normalization and Gaussian in
+\eqref{eq:group}. To obtain \eqref{eq:evo} choose the first
+expression for $\tau_{ji}$ when $v_i\ge j+D$, removing its
+diagonal term, and the second otherwise.
+\end{proof}
+\section{Strict order for inverse-time derivatives}
+Fix $D$ and write the negative zeros of $A(D,\cdot)$ as
+$-\alpha_l$, indexed so that $a_l<\alpha_l<a_{l+1}$.
+Define
+\[
+ p_{jl}=\frac{[w^j]\big(A(D,w)w/(w+\alpha_l)\big)}{A_j},
+ \qquad B_{jl}=p_{j+1,l}-p_{jl}.
+\]
+Here we keep every index, without grouping by period. The product
+of \cite[Section~4]{W} also applies to $A$. Thus $p_{jl}$ is the
+conditional occupancy of bit $l$ given total $j$, counting a
+negative Bernoulli contribution as the occupancy minus one.
+A monomial in the product adds a fixed integer to the total.
+
+\begin{lemma}\label{lem:order}
+Each row of $B_{jl}$ is a probability distribution with exponential
+tails. The matrix has strictly positive entries and strictly positive
+ordered two-by-two minors.
+\end{lemma}
+\begin{proof}
+The row sums, signs and tails are as in \cite[Lemma~4.1]{W}:
+the difference of the two conditional means is one, the factors
+have geometric tails on both sides and the coefficient sequence
+with one factor removed is strictly log concave. We give the
+minor argument.
+
+Fix $l<k$, put $u=1/\alpha_l>v=1/\alpha_k$ and let $d_j$
+be the coefficients after dividing $A$ by $(1+uw)(1+vw)$.
+The Toeplitz matrix $[d_{a-b}]$ has strictly positive minors of
+each fixed order. To see this use the product into positive
+two-term factors, with any monomial shift absorbed into the rows.
+Finite products have nonnegative minors by Cauchy--Binet, and
+the normalized infinite tails do also by taking limits. For a
+specified minor take sufficiently many positive and negative
+steps to connect its increasing row indices to its increasing
+column indices by unit moves without coincidences. Such moves
+can be made first to the componentwise minimum, in increasing
+order, and then to the target in decreasing order. The factors
+commute, so either order of the signs is available. Unused steps
+stay fixed. The corresponding finite minor is positive. Extend
+the truncation until the remaining normalized tail has positive
+principal minor at the target indices, since it converges to the
+identity. Cauchy--Binet retains a positive term.
+
+Write
+\[
+ D_j^*=d_j^2-d_{j-1}d_{j+1},\quad
+ L_j^*=d_jd_{j-1}-d_{j-2}d_{j+1},\quad
+ U_j(a)=D_j^*+a L_j^*+a^2 D_{j-1}^* .
+\]
+Direct expansion gives
+\[
+ B_{jl}=\frac{u U_j(v)}{A_j A_{j+1}},\qquad
+ B_{jk}=\frac{v U_j(u)}{A_j A_{j+1}}.
+\]
+The matrix with consecutive rows $(D_j^*,L_j^*,D_{j-1}^*)$
+has positive ordered two-by-two minors. Indeed these three
+entries are the two-row minors from rows $j,j+1$ and pairs
+of columns of $0,1,2$ in the Toeplitz matrix. For consecutive
+row pairs, the determinant of any two such columns of minors
+equals the three-row determinant times the common entry of the
+two row and column pairs, by expansion. For nonconsecutive pairs
+use transitivity of positive ratios. Since $0<v<u$, multiplication
+by the two columns $(1,v,v^2)^t,(1,u,u^2)^t$ proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:strict}
+For every $T>0$, $0<D<1$, set
+\[
+ J_j=\partial_T\log F_j(D)+\frac mn(j+D)^2,\qquad
+ h(w)=(E\log H)(w).
+\]
+Then
+\begin{equation}\label{eq:convex}
+ J_{j+1}-J_j=2\sum_l B_{jl}\,h(\alpha_l),
+ \qquad J_{j+1}-2J_j+J_{j-1}>0 .
+\end{equation}
+Both statements extend to $D=0,1$ with the corresponding limiting
+zeros and conditional probabilities.
+\end{theorem}
+
+\begin{proof}
+At the tilt $b_i$ the unconditioned occupancy is
+$p_l^i=b_i/(b_i+\alpha_l)$. For independent Bernoulli bits,
+\begin{equation}\label{eq:stein}
+ \tau_{ji}=\sum_l p_l^i(1-p_{jl}).
+\end{equation}
+Indeed in $\E[(K-\E K)\oneof{K>j}]$ for total $K$,
+the contribution of bit $l$ is $p_l^i(1-p_l^i)$ times
+the chance that the total without its zero-or-one part is $j$.
+Divide by $P^i_j$. Summability of the nondefault probabilities
+justifies this computation for the infinite product.
+Subtract \eqref{eq:time} at $j$ from its version at $j+1$.
+Since $\sum_l B_{jl}=1$, \eqref{eq:stein} gives
+\[
+ \frac{J_{j+1}-J_j}{2}=
+ \sum_l B_{jl}\sum_i(\oneof{i\ge0}-p_l^i).
+\]
+The inner sum is $h(\alpha_l)$ by \eqref{eq:RV} at $w=-\alpha_l$.
+Its absolute sum is $O(1+|l|)$ by the geometric spacing over
+periods, so the exchange is justified. Since $h$ is strictly
+increasing on the positive axis by positivity of the variance,
+Lemma~\ref{lem:order} gives strictly increasing expectations:
+the ratio of consecutive probability rows is strictly increasing
+in $l$. At $D=0,1$ divide out the common zero in \eqref{eq:group}
+and use the same argument with the limiting product. The tails are
+locally uniform there by the period rule for the zeros.
+\end{proof}
+
+\begin{corollary}
+For each positive integer $j$, the following is strictly increasing
+in $T>0$:
+\[
+ e^{T m j^2/n}\frac{K_{\pi^2/T}(z^j)}{K_{\pi^2/T}(I)} .
+\]
+\end{corollary}
+\begin{proof}
+At $D=0$ inversion makes $J_j$ even. Strict convexity on $\Z$
+gives $J_j>J_0$. The difference is the logarithmic derivative of the
+displayed expression.
+\end{proof}
+
+\section{A scalar test for geodesic increase}
+There is an exact variance identity at every sampling point $a_l$
+in Theorem~\ref{thm:two}. In this section put $b=nt$, and let
+$x=N_1/N_0$. Write $y_+=\max(y,0)$.
+
+\begin{theorem}\label{thm:central}
+One has
+\begin{align}
+ (E^2\log H)(a_l)&=\frac{m}{2T}\qquad(l\in\Z),\label{eq:var}\\
+ \partial_T\log\frac{K_t(z)}{K_t(I)}
+ &>-\frac mn+\frac mT(1-4x^2)_+ .\label{eq:quant}
+\end{align}
+In particular a single sufficient condition for failure of geodesic
+decrease is
+\begin{equation}\label{eq:central}
+ (n+1)b(6-b)/12+b(1-4e^{-2\pi^2/b})_+\ \ge\ \pi^2 .
+\end{equation}
+It holds, for example, for all $n\ge8$ and $10/3\le b\le4$,
+and for all $n\ge12$ and $2\le b\le5$.
+\end{theorem}
+
+\begin{proof}
+In the spatial Hankel determinant $H_m(s,w)$, one differentiation
+in $s$ can be made on the last row, the next on the last column.
+The identity for complementary minors of the matrix one size
+larger gives
+\[
+ H_m(s,w)\,\partial_s^2 H_m(s,w)-(\partial_s H_m(s,w))^2
+       =-H_{m-1}(s,-w) H_{m+1}(s,-w)
+\]
+with $H_0=1$. At $s=0,w=a_l$ the right side vanishes. Equation
+\eqref{eq:translate} gives \eqref{eq:var}.
+
+For $v>0$ pair the factors of $H(e^v)$ reciprocal to each other.
+If their zero parameters are $e^{\pm u}$ with $u>0$, their
+contribution to $h(e^v)$ is
+\[
+ d_u=\frac{\sinh v}{\cosh u+\cosh v},\qquad
+ \partial_v d_u=d_u\coth v-d_u^2.
+\]
+Consequently
+\begin{equation}\label{eq:h}
+ h(a_l)>\frac{m}{2T}\tanh(\log a_l)\quad(l\ge0).
+\end{equation}
+
+Use the matrix $B$ of Lemma~\ref{lem:order} at $D=0$.
+By inversion $B_{-1,l}=B_{0,-1-l}$. Thus
+$B_{0,l}-B_{-1,l}>0$ for $l\ge0$ by the strict minor on
+rows $-1,0$ and columns $-1-l,l$. Since $h(a_{-1-l})=-h(a_l)$,
+\begin{equation}\label{eq:paired}
+ J_1-J_0=2\sum_{l\ge0}(B_{0,l}-B_{-1,l})h(a_l)>0 .
+\end{equation}
+
+To quantify this inequality let $u_l=1/a_l$ for $l\ge0$ and
+$P=\sum_{l\ge0}p_{0l}$. This is the mean number of occupied
+right factors conditional on total zero. Let $e_k$ be the
+elementary symmetric functions of these $u_l$, $e_0=1$. The
+product formula for $N$ gives $x=\sum_{k\ge0}e_ke_{k+1}/\sum e_k^2$
+and $P=\sum k e_k^2/\sum e_k^2$. Also
+$p_{0l}\le x u_l$ by deleting the factor $1+w u_l$ in the
+coefficient at $-1$. Hence
+\[
+ P\le x e_1,\qquad x\ge e_1(1-P).
+\]
+Suppose $x<1/2$. Then $e_1<1$. To see this, $x$ is the mean
+of $\cos\theta$ under the density proportional to
+$\prod_{l\ge0}(1+2u_l\cos\theta+u_l^2)$ on the circle. This mean
+increases with each $u_l\in(0,1)$ by the increasing likelihood
+ratio in $\cos\theta$. If $e_1\ge1$, scale the $u_l$ down until
+$e_1=1$. Then $e_{k+1}\le e_k/(k+1)$, so the resulting ratio
+is at least $\sum_{k\ge1}e_k^2/\sum_{k\ge0}e_k^2\ge1/2$.
+This proves the claim. Thus $P<1/2$ and $P(1-P)\le x^2$, giving
+$P\le(1-\sqrt{1-4x^2})/2$. Now
+\[
+ \sum_{l\ge0}(B_{0,l}-B_{-1,l})\ge1-2P\ge\sqrt{1-4x^2},
+ \qquad u_0\le e_1\le\frac{2x}{1+\sqrt{1-4x^2}} .
+\]
+Thus $\tanh(\log a_l)\ge\sqrt{1-4x^2}$ for $l\ge0$.
+Equations \eqref{eq:h} and \eqref{eq:paired} give the bound in
+\eqref{eq:quant} when $x<1/2$. For $x\ge1/2$ use
+\eqref{eq:paired} alone.
+
+At the identity, the convex-domain bridge bound
+\cite[Section~9]{CG} gives
+\[
+ \partial_T\log K_t(I)
+ \ \ge\ \frac{t^2}{\pi^2}(n^2-1)
+                  \left(\frac1{2t}-\frac n{12}\right)
+ =\frac mn\frac{(n+1)b(6-b)}{12\pi^2}.
+\]
+Combining the estimates with $x\le e^{-T/n}$ by the group formula
+and the maximum of $K_t$ at $I$ gives $\partial_T K_t(z)>0$ under
+\eqref{eq:central}. This is $\partial_t K_t(z)<0$ in forward
+time. The Hessian at $z$ is an invariant quadratic form on the
+simple Lie algebra, hence is negative definite by the heat
+equation. The endpoint of a shortest segment to $z$ is therefore
+a strict local maximum.
+
+For the two indicated intervals the positive part is unnecessary.
+The left side is concave in $b$ since $b e^{-c/b}$ is convex
+for $c>0$. Substitute the smaller degree at each pair of endpoints,
+using $9.86<\pi^2<9.87$ and the first sixteen Taylor terms of the
+exponential as a lower bound on $e^{2\pi^2/b}$.
+\end{proof}
+
+\section{An angular estimate for all times}\label{sec:angle}
+
+A different bound on \eqref{eq:mean} is available from geometry.
+It works directly with a continuous angle between subspaces. It
+gives a short-time sign without any lattice estimates.
+
+\begin{theorem}\label{thm:angle}
+For $1\le j\le n-1$, put
+\[
+ \beta=2TD,\quad
+ a_j(\beta)=
+ \frac{\int_0^1 v^{j}(1-v)^{n-j-1}e^{-\beta v}\dd v}
+      {\int_0^1 v^{j-1}(1-v)^{n-j-1}e^{-\beta v}\dd v},
+ \qquad \gamma(D)=m(1/D-\pi\cot\pi D).
+\]
+Then on $0<D<1$,
+\begin{equation}\label{eq:beta}
+ \frac{F'_j(D)}{F_j(D)}
+ \le\gamma(D)-\frac{2T}n(mD-j)-2T a_j(\beta),
+ \qquad a_j(\beta)>\frac{j}{n+\beta}.
+\end{equation}
+In particular, with $\gamma_m=m^2-m\pi\cot(\pi/m)$,
+\begin{equation}\label{eq:window}
+ nt\le 2\pi^2\left(\frac1{\gamma_m}-\frac1m\right)
+ \quad\Longrightarrow\quad F'_1(1/m)<0 .
+\end{equation}
+The right side of the time bound is positive for every $n\ge5$,
+increases with $n$ and tends to $6$.
+\end{theorem}
+
+\subsection{An order property of the Euclidean kernel}
+Let $\Omega$ consist of traceless Hermitian matrices with spectral
+spread less than one, in the trace metric. Write $p(X,Z)$ for
+the Euclidean Dirichlet heat kernel at time $t/(4\pi^2)$. In the
+next lemma the time can be any positive number.
+
+\begin{lemma}\label{lem:matrix}
+The matrix $\nabla_Z p(X,0)$ is diagonal in any ordered eigenbasis
+of $X$, and its diagonal is in the same weak order as that of $X$.
+\end{lemma}
+\begin{proof}
+Fix descending order. Consider the componentwise Dirichlet heat
+evolution $U(X)$ from $X\varphi(|X|)$ with $\varphi$ smooth,
+nonnegative, radial and compactly supported in a small ball.
+It is equivariant under conjugation. Write $u_i(x)$ for its diagonal
+entries on ordered diagonal matrices $x$. Equivariance makes the
+entries equal at ties. With $C=\{u_1\ge\cdots\ge u_n\}$ and
+orthogonal projection $\Pi$ onto $C$, set $d=u-\Pi u$.
+We show that the integral over $\Omega$ of $|d|^2$ cannot increase.
+
+At a simple spectrum define $L_x$ by
+\[
+ (L_x u)_i=2\sum_{k\ne i}\frac{u_k-u_i}{(x_i-x_k)^2}.
+\]
+This symmetric negative semidefinite matrix points into the
+tangent cone of $C$ at every $u\in C$. Indeed at $u_i=u_{i+1}$
+the difference $(L_xu)_i-(L_xu)_{i+1}$ is nonnegative. Each index above
+the pair is closer to $x_i$ and has weakly larger $u$ value.
+Below the pair both comparisons reverse. Thus $d\cdot L_x\Pi u\le0$ by the projection inequality,
+and $d\cdot L_xu\le0$.
+
+Lift $d$ back to a matrix field in the eigenbasis of $X$. In
+the energy identity, half the time derivative of the integral
+equals $-\int_\Omega\langle\nabla d,\nabla U\rangle$. The diagonal
+directions have nonnegative gradient pairing, since $I-\Pi$ is
+monotone. The sum of the off-diagonal pairings is
+\[
+ 2\sum_{i<k}\frac{(d_i-d_k)(u_i-u_k)}{(x_i-x_k)^2}
+ =-d\cdot L_xu\ge0.
+\]
+Indeed, differentiating a conjugation multiplies a unit
+off-diagonal variation in the $i,k$ plane by
+$(u_i-u_k)/(x_i-x_k)$, with two real directions per pair.
+
+For clarity, this test is valid across collisions. Projection
+averages consecutive blocks. When $x_i=x_k$ the entries from $i$ to $k$ agree by
+equivariance, and projecting keeps that block constant, since
+averaging over it preserves order and reduces squared error.
+On compact subsets the lifted test is locally Lipschitz:
+on the simple locus the diagonal derivative is bounded by that
+of $U$ by nonexpansiveness of $I-\Pi$. For adjacent indices
+the projected gap is either zero or at most the original gap,
+since at a strict break the last entry of the left block is
+at least its average and the first of the right block at most
+its average. Thus $|d_i-d_k|$ is at most the sum of the absolute
+adjacent $u$ gaps between $i,k$. Those gaps are bounded by a local
+derivative bound times the corresponding $x$ gaps. The lifted test
+is continuous at ties and these bounds extend along line segments
+by approximation with segments meeting the repeated spectrum set
+only finitely often. For the global energy bound,
+\[
+ \frac{|d_i-d_k|}{x_i-x_k}
+ \le\max_{i\le a<k}\frac{|u_a-u_{a+1}|}{x_a-x_{a+1}},\qquad i<k .
+\]
+Hence the test has square integrable gradient by the energy
+bound for $U$, and has zero trace since $|d|\le|U|$ on the
+bounded convex domain.
+
+The integral therefore stays zero by continuity from the initial
+data. Finally shrink the initial bump to zero, normalized so that
+$\int X\otimes X\,\varphi(|X|)\dd X$ is the identity operator.
+Taylor expansion of $p(X,Z)$ at $Z=0$ in the integral for $U$
+gives the desired gradient, retaining the order.
+\end{proof}
+
+\subsection{Two imaginary rotations}
+Let $P$ have rank $j$ and $Q$ rank one, both orthogonal projectors.
+Write $P_0=P-jI/n$, $Q_0=Q-I/n$ and
+\[
+ X=rP_0,\quad Z=-D Q_0,\quad 0<r<1,\qquad v=\tr(PQ).
+\]
+The kernel at these arguments depends only on $r,D,v$. We use
+the Euclidean bounds \cite[Lemma~2.1]{FX}
+\[
+ \nabla_Z^2\log p\le-2T I,\qquad
+ \|\nabla_X\nabla_Z\log p\|_{\rm op}\le2T.
+\]
+By Lemma~\ref{lem:matrix} and the stabilizer of $P$,
+$\nabla_Z\log p(X,0)=\lambda P_0$ with $\lambda\ge0$. At $X=0$
+the gradient vanishes, so the mixed bound gives $\lambda\le2Tr$.
+
+The same mixed bound gives the uniform angular estimate
+\begin{equation}\label{eq:ang}
+ \left|\partial_v\log p(X,Z)\right|\le 2TrD .
+\end{equation}
+Indeed choose a two-plane with $P$ projecting onto $e_1$ there
+and $Q$ onto $q=c e_1+s e_2$, $c^2=v$, $s^2=1-v$, $c,s>0$.
+Replace the two defining unit vectors in the plane by
+\[
+ e_1\cos a+i e_2\sin a,\qquad
+ q\cos b+i(-s e_1+c e_2)\sin b .
+\]
+At zero the first derivatives of their squared overlap vanish
+and the mixed derivative is $2(c^2+s^2)=2$. The tangent lengths
+in the two matrix arguments are $\sqrt2 r,\sqrt2 D$, respectively.
+This proves \eqref{eq:ang} with no loss near $v=0,1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:angle}]
+Set $R=e^{TmD^2/n}p(X,Z)/p(X,0)$. The pure Hessian estimate
+gives $\partial_D\log R\le\lambda(j/n-v)$ by concavity and the
+derivative at $D=0$. Under uniform rotation of $Q$, $v$ has the
+beta law with parameters $j,n-j$, by normalizing a complex Gaussian
+vector. Weight that law by $R$. Its new mean is at least
+$a_j(\beta)$ since $R e^{\beta v}$ is nondecreasing by
+\eqref{eq:ang}. Also $a_j(\beta)\le j/n$. Hence
+\[
+ \partial_D\log\E_Q R\le \lambda(j/n-a_j(\beta))
+                  \le 2T(j/n-a_j(\beta)).
+\]
+The orbital heat identity of \cite[Section~2]{FX} gives
+\[
+ \lim_{r\uparrow1}\E_Q R=e^{TmD^2/n}
+ \left(\frac{\sin\pi D}{\pi D}\right)^m\frac{F_j(D)}{F_j(0)}
+\]
+with first derivatives on compact subintervals. Indeed for
+interior $X$ the radial intertwining contributes the displayed
+sine factor at $Z$, and the source tends to $z^{-j}$ independently
+of its orientation. Taking logarithmic derivatives proves the
+first bound. Under the exponential tilt defining $a_j$, integration
+of the derivative of $v^j(1-v)^{n-j}e^{-\beta v}$ gives
+$j=n a_j+\beta\E[v(1-v)]<(n+\beta)a_j$.
+Now set $j=1$, $D=1/m$ to obtain \eqref{eq:window}. Finally
+$\gamma_m=2\sum_{k\ge1}(k^2-m^{-2})^{-1}$ by the cotangent
+expansion, so it decreases to $\pi^2/3$ and $\gamma_4=16-4\pi<4$.
+\end{proof}
+
+\section{A uniform obstruction from degree ten}\label{sec:ten}
+
+We now combine the bounds with the simultaneous stationarity test.
+Here and below geodesic decrease means nonincrease from the
+identity along every minimizing geodesic.
+
+\begin{theorem}\label{thm:ten}
+For all $n\ge10$ and all $t>0$, at least one of the following holds:
+\[
+ \partial_t K_t(z)<0,\qquad
+ F'_j(j/m)\ne0\quad\text{for some }1\le j<m .
+\]
+In particular there is a minimizing geodesic with an open interval
+of increase.
+\end{theorem}
+
+The conclusion is known even from degree four \cite{CG,FX}.
+The point here is the argument. It has no degree tables or
+interpolation of the kernel. We impose both necessary conditions
+at once and use them to bound the same scalar in opposite directions.
+The argument still uses different estimates in different time ranges.
+
+Write $b=nt$, $Z(t)=K_t(I)$, and introduce the mean Casimir
+$\mathcal E=-Z'(t)/Z(t)$, with the prime here denoting time.
+Use the reciprocal scale
+\[
+ B=\frac{nm}{\mathcal E},\qquad X=n^2e^{-b},\qquad
+ h_m=\sum_{r=1}^{m}1/r .
+\]
+Throughout the proof suppose that $\partial_t K_t(z)\ge0$ and
+all the indicated slopes vanish.
+
+\subsection{What simultaneous stationarity costs}
+There is a useful comparison between two different heat times.
+
+\begin{lemma}\label{lem:cost}
+For $s>0$ one has
+\begin{align}
+ B\left(1-\frac{Z(t+s)}{Z(t)}\right)
+ &\le\frac n{n+1}\sum_{r=1}^{m}
+       \frac{1-e^{-s c_r}}{r(n-r)/n},\qquad
+ c_r=\frac{n+1}{n}r(n-r),\label{eq:cost}\\
+ B&\le 2\log n+1.16+\left(\frac{1}{.99X}-1\right)_+ .
+ \label{eq:harm}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a character $\chi_\lambda$, write $a_\ell$ for the weight
+multiplicities on $\diag(e^{i\theta} I_m,e^{-im\theta})$. Put
+\[
+ b_\ell=\sum_{q\ge0}(\ell+nq)a_{\ell+nq},\qquad
+ M_r(\lambda)=\sum_{\ell\equiv r\bmod m} b_\ell .
+\]
+By \cite[Section~9]{W}, these masses are nonnegative and sum
+over $r$ to $C_\lambda d_\lambda/(n+1)$ for Casimir $C_\lambda$
+and dimension $d_\lambda$. A positive mass requires
+$C_\lambda\ge c_r$. Also the heat sums
+$M_r=\sum_\lambda d_\lambda e^{-tC_\lambda}M_r(\lambda)$
+are all equal to $M=\mathcal E Z/(n^2-1)$ by stationarity.
+For clarity, the threshold follows by writing the highest weight
+as a sum of fundamental weights with indices $k_i$ and setting
+$d=\sum_i\min(k_i,n-k_i)$. Realization inside the tensor product
+of the corresponding exterior powers gives
+$d\ge\min(r,n-r)$ whenever $M_r(\lambda)>0$
+\cite[Proposition~9.2]{W}. Positivity of fundamental inner products
+gives $C_\lambda\ge\sum_i c_{k_i}\ge c_r$.
+
+Distribute $C_\lambda d_\lambda^2 e^{-tC_\lambda}$ among the
+residues by those masses with factor $(n+1)d_\lambda e^{-tC_\lambda}$.
+The function $(1-e^{-s u})/u$ decreases with $u>0$.
+Thus $Z(t)-Z(t+s)\le (n+1)M\sum_r(1-e^{-s c_r})/c_r$,
+proving \eqref{eq:cost}.
+
+For $s\to\infty$ the last inequality gives $Z-1\le2h_m M$.
+Retain the slack for the adjoint representation. Its nonzero
+circle frequencies are $\pm n$, each with multiplicity $m$,
+so its masses are $nm$ at $r=1,m$ and zero elsewhere.
+Its Casimir is $2n$ and dimension $n^2-1$. The excess on the
+right is therefore at least
+$(2n/c_1-1)(n^2-1)^2 e^{-2b}=(1-n^{-4})X^2$.
+The defining and adjoint terms at $r=1$ give
+\[
+ M\ge nm e^{-t c_1}+nm(n^2-1)e^{-2b}
+ \ge .99X(1+.99X).
+\]
+Use $B=\frac n{n+1}Z/M$, $1-n^{-4}>.99^2$ and
+$h_m<\log n+.58$ to obtain \eqref{eq:harm}. Here $h_m-\log(m+1)$ increases
+to Euler's constant, which is less than $.58$.
+\end{proof}
+
+\subsection{An upper bound on time from the same masses}
+\begin{lemma}\label{lem:late}
+One has $X>1/5$.
+\end{lemma}
+\begin{proof}
+Take $b_*=2\log n+\log5$. The defining term alone implies that
+the total of the masses with $2\le r\le m-1$ is at least
+$(n-3)nm e^{-t c_1}$. All these masses must come from $d\ge2$
+in the notation of Lemma~\ref{lem:cost}. Relative to the defining
+term their total decreases as $b$ increases, so it suffices to
+bound their sum at $b_*$.
+
+A column of height $k$ or $n-k$, $1\le k\le n/2$, costs
+\[
+ w_k=\binom nk^2 e^{-b_* c_k/n}.
+\]
+For a multiset of columns, $d_\lambda$ is at most the product of
+their dimensions. As $u e^{-b_*u/n}$ decreases for $u\ge c_1$,
+the total mass from that representation is bounded by
+$d\prod w_k$, using $\sum c_{k_i}/(n+1)\le d$.
+We record the elementary bounds
+\[
+ w_1\le .215,\qquad w_2^{1/2}\le .20,\qquad
+ w_3^{1/3}\le .21,\qquad w_k^{1/k}\le .32\quad(k\ge4).
+\]
+For the first three, use
+\[
+ \log(w_k^{1/k})=-\log5-\tfrac2k\log(k!)
+ +b_*\left(\frac{k-1}n+\frac{k}{n^2}\right)
+ +\frac2k\sum_{i=1}^{k-1}\log(1-i/n).
+\]
+The right side decreases for real $n\ge10$: the last derivative
+is at most $1.25(k-1)/n^2$, which is absorbed by that of the
+preceding term. Substitute $n=10$.
+For the remaining heights $\log(w_k^{1/k})$ is convex in real
+$k$ up to $n/2$ using the gamma extension. Indeed for
+$g(k)=\log\binom nk$ one has $g'''\ge0$ on this interval by the
+series $ (\log\Gamma)'''(x)=-2\sum_{a\ge0}(a+x)^{-3}$.
+Thus $g(k)/k=\int_0^1 g'(vk)\dd v$ is convex. At the other
+endpoint the duplication formula and log convexity of $\Gamma$
+give $\binom n{n/2}\le 2^n/\sqrt{\pi n/2}$. The logarithmic
+bound there is
+\[
+ 4\log2-\frac2n\log(\pi n/2)-\frac{1+1/n}{2}b_* .
+\]
+It decreases from a value below $\log(.32)$ at $n=10$, as
+$2\log(\pi n/2)+b_*/2-3<n$ for $n\ge10$.
+
+Set $u_1=.215,u_2=.20^2,u_3=.21^3$ and $u_k=.32^k$ thereafter.
+Allow both choices of column for every $k$, even beyond the
+middle. With $P(y)=\prod_{k\ge1}(1-u_k y^k)^{-2}$ the total
+from $d\ge2$ is at most $P'(1)-2u_1<1.26$.
+For verification, with $w=.32$,
+\begin{align*}
+ P(1)&\le\prod_{k=1}^3(1-u_k)^{-2}
+ \exp\left(\frac{2w^4}{(1-w)(1-w^4)}\right),\\
+ \frac{P'(1)}{2P(1)}
+ &\le\sum_{k=1}^3\frac{k u_k}{1-u_k}
+ +\frac{w^4(4-3w)}{(1-w)^2(1-w^4)} .
+\end{align*}
+But at $b_*$ the required contribution is at least
+$(n-3)(1-1/n)/5\ge1.26$. This proves the lemma.
+\end{proof}
+
+\subsection{The lower bound from the first center}
+\begin{lemma}\label{lem:lower}
+Under the two necessary conditions one has $b>5.12$ and
+\[
+ B>L(b)=
+ \begin{cases}
+  4b-14,& 5.12\le b\le 5.875,\\
+  b+29/8,&5.875\le b\le13,\\
+  b^2/9.87,&b>13 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:window} we have $b>3.5$ since $m\ge9$.
+Condition \eqref{eq:central} holds up to $4.7$ on this interval
+by concavity and substitution at $n=10$ and the endpoints.
+The first center condition and the bridge estimate used in
+Theorem~\ref{thm:central} give
+\begin{align}
+ \frac{b^2}{\pi^2 B}
+ &\le 1-\frac{n}{m}(J_1-J_0) ,\qquad (D=0),\label{eq:cenbound}\\
+ B &\le \frac{12 b}{(n+1)(6-b)}\qquad (b<6).\label{eq:bridgeB}
+\end{align}
+Indeed $\partial_T\log K_t(I)=(m/n)b^2/(\pi^2 B)$.
+For $b\ge7$, \eqref{eq:quant} gives
+\[
+ B>\frac{b^2}{\pi^2-b(1-4e^{-2\pi^2/b})_+}.
+\]
+This proves the required bound for $b>13$. For $7\le b\le13$
+use $e^{-2\pi^2/b}\le .06+.0275(b-7)$ by the global derivative
+bound $2e^{-2}/\pi^2$. Then
+\[
+ b^2-(b+29/8)\big[9.87-b+4b(.06+.0275(b-7))\big]>0
+\]
+by concavity and the two endpoints.
+
+For $4.7\le b\le7$, we strengthen the estimate from the paired
+terms in \eqref{eq:paired}. Put $a=\pi^2/b$, $\sigma=m/n$,
+$A=a/\sigma$, $q=e^{-a}$, $Q=e^{-A}$, and $y=[w]H/[w^0]H$.
+Recall $x=N_1/N_0\le q<1/4$. We have
+\begin{equation}\label{eq:strong}
+ J_1-J_0\ge \frac{2(1-4q^2)}{1+x/y}.
+\end{equation}
+Indeed $h(a_0)$ is a tilted mean. Retain only $0,\pm1$, giving
+the lower bound $y(a_0-a_0^{-1})/(1+y(a_0+a_0^{-1}))$,
+since each further pair at $\pm k$ has mean
+$k\tanh(k\log a_0)>\tanh(\log a_0)$. We proved
+$a_0+a_0^{-1}\ge1/x$ and
+$\tanh(\log a_0)\ge\sqrt{1-4x^2}$ in Theorem~\ref{thm:central}.
+The bound for the sum of the paired weights there proves
+\eqref{eq:strong}.
+
+To bound $z_*=x/y$, write $c_k=[w^k]H/[w^0]H$.
+The complementary minor identity used for \eqref{eq:var} gives
+\begin{align*}
+ D_*&=1-2\sum_{k\ge1}(4Ak^2-1)c_k^2,\\
+ N_*&=2\sum_{k\ge0}\big(A(2k+1)^2-1\big)c_k c_{k+1},\\
+ \frac{N_*}{D_*}
+ &=\frac{[w](H_{m-1}N)}{[w^0](H_{m-1}N)}\ge x .
+\end{align*}
+In detail, use \eqref{eq:translate} in that identity at zero
+shift and replace $w$ by $-w$. After division by $2Tm([w^0]H)^2$, the product has summands
+$(-1)^{k+l}(1-A(k-l)^2)c_k c_l w^{k+l}$. This gives the two
+displayed coefficients, both positive. The inequality follows
+on pairing opposite indices of $H_{m-1}$, since
+$N_{k-1}+N_{k+1}\ge2x N_k$ for $k\ge1$ by log concavity
+and $x<1/4$.
+
+Using $c_k\le Q^{k^2}$ and $c_k/y\le Q^{k(k-1)}$ for $k\ge1$
+by log concavity and the group formula, we get
+\[
+ D_*\ge1-33 A Q^8-(8A-2)y^2,\qquad
+ N_*\le y\big[2(A-1)+18 A Q^4+52 A Q^{11}\big].
+\]
+For the $D_*$ tail the first majorant at $k=2$ is $32 A Q^8$
+and the successive ratios are at most $(3/2)^2 Q^{10}$.
+For $N_*/y$ from $k=2$ the first is $50 A Q^{11}$ with
+ratios at most $(7/5)^2 Q^{11}$. Thus
+\begin{equation}\label{eq:quad}
+ (1-33 A Q^8) z_*^2
+ \le [2(A-1)+18 A Q^4+52 A Q^{11}]z_*+(8A-2)q^2 .
+\end{equation}
+
+We include the short polynomial comparison to make the numerical
+constants reproducible. Extend $L=4b-14$ down to $4.7$. Put
+\[
+ \begin{gathered}
+ P=9.87,\quad u=b-5.25,\quad R=.0234+.0167u+.0033u^2,\\
+ D_1=PL-b^2,\qquad Y=2(1-4R)PL-\sigma D_1.
+ \end{gathered}
+\]
+Here $D_1>0$ on both subintervals by concavity. Also $q^2\le R$.
+Indeed at $b=5.25$ the value of $e^{-2\pi^2/b}$ is below $.02330$
+and its derivative lies in $(.01667,.01669)$. Its second
+derivative is bounded above by $.0066$, by maximizing
+$v^3(v-2)e^{-v}/(4\pi^4)$ at $v=3+\sqrt3$ for $v\ge2$.
+These inequalities and the decimal comparisons below can also
+be checked using $9.86960<\pi^2<9.86961$ and the Taylor sum for
+$e^x$ through degree 32 with a geometric bound for the remainder
+for $0\le x\le 8$.
+
+Since $A Q^k\le a q^k$ for $k\ge4$, multiplying
+\eqref{eq:quad} by $b\sigma^2$ shows that $\sigma z_*$ is at
+most the positive root of
+\[
+ (b-33P R^4)v^2
+ -[2(P-\sigma b)+\sigma P(18R^2+52R^5)]v
+ -(8P\sigma-2\sigma^2 b)R .
+\]
+The leading coefficient is positive since $0<R<.07$.
+The value at $v=Y/D_1$ is positive. To check this, multiply by
+$D_1^2$ and call the polynomial $G$. It is concave in $\sigma$
+since its quadratic coefficient divided by $D_1^2$ is
+$b(2R-1)+P(18R^2+52R^5-33R^4)<0$.
+It suffices to use $\sigma=.9,1$. On each interval $[l,r]$
+with consecutive endpoints $4.7,5.875,7$, direct expansion gives
+\[
+ (1+w)^d f\left(\frac{l+rw}{1+w}\right)
+ \quad\text{with all coefficients positive}
+ \quad\text{for }(f,d)=(Y,3),(G,15).
+\]
+For an arithmetic check, if $f=\sum_i f_i b^i$, the coefficient
+at $w^k$ is $\sum_{i,j} f_i\binom ij l^{i-j}r^j\binom{d-i}{k-j}$.
+Every coefficient exceeds $60$ for $Y$ and $900$ for $G$.
+Thus $\sigma z_*<Y/D_1$. Equations \eqref{eq:strong} and
+\eqref{eq:cenbound} give $B>L$ throughout $[4.7,7]$.
+Finally for $4.7\le b\le5.12$ one has
+$(4b-14)(6-b)>12 b/11$ by concavity, contrary to
+\eqref{eq:bridgeB}. This proves the lemma.
+\end{proof}
+
+\subsection{Using the later time}
+For large $X$ the full harmonic sum in \eqref{eq:harm} loses too
+much. The time increment in \eqref{eq:cost} lets us avoid this loss.
+
+\begin{lemma}\label{lem:delta}
+If $X\ge11.5$, then $.984 B<b+3.15$.
+\end{lemma}
+\begin{proof}
+We first need $\mathcal E\ge .9 n^3 e^{-b}$ for all $b\ge5.12$,
+without any stationarity assumption. We give the lattice argument
+of \cite[Section~2]{Lin} with the constants needed here.
+Sample a highest weight with law $d_\lambda^2 e^{-t C_\lambda}/Z$.
+In descending centered coordinates $x=\lambda+\rho$ the gaps are
+positive integers, $d_\lambda$ is proportional to the Vandermonde,
+and $C_\lambda=|x|^2-|\rho|^2$. Mark index $i$ with probability
+$n^{-1}\prod_{k\ne i}(1+1/(x_i-x_k))$.
+Partial fractions of $\prod_k(1+1/(w-x_k))$ at infinity through
+$w^{-3}$ give total mass one and conditional first two moments of
+$x_i$ equal to $m/2,m^2/4+C_\lambda/n$. Add one to $x_i$, recenter,
+negate and reverse, carrying the mark along. This involution negates
+$Y=x_i+m/(2n)$ and multiplies the joint weight by $e^{-2tY}$
+by the Vandermonde formula. Collisions have zero mark probability.
+With $h=(n^2-1)/(2n)$ and $v=\sqrt{1+\mathcal E/(nh^2)}$,
+\[
+ h=\E[|Y|\tanh(t|Y|)]\le hv\tanh(thv)
+\]
+by concavity of $\sqrt u\tanh(t\sqrt u)$, immediate from its
+decreasing derivative. Hence $v-1>2e^{-bv}$. If
+$\mathcal E<.9 n^3 e^{-b}$ then $v-1<1.84e^{-b}$, which is
+impossible since $2e^{-b(v-1)}\ge 2(1-1.84 b e^{-b})>1.84$.
+
+Take $s=6/(nX)$. Integrating the bound for $\mathcal E$ gives
+\[
+ \log\frac{Z(t)}{Z(t+s)}\ge .9X(1-e^{-6/X})>4.2 .
+\]
+Put $q=(n+1)s$. The right side of \eqref{eq:cost} is bounded by
+\[
+ 2\sum_{k=1}^{m}\frac{1-e^{-qk}}k
+ \le 2\int_0^q \min(m,1/u)\dd u
+ \le 2+2\log(6n/X) .
+\]
+Here we paired $r,n-r$, used $c_r\le(n+1)r$, and
+$1<m q<6n/X$ since $b>5.12$ and $n\ge10$.
+The last bound is $b+2+2\log6-\log X<b+3.15$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ten}]
+If $5.12<b\le5.875$, then \eqref{eq:bridgeB} and
+Lemma~\ref{lem:lower} imply
+\[
+ 10\le n< V(b)=\frac{12 b}{(6-b)(4b-14)} .
+\]
+By \eqref{eq:harm},
+\[
+ B\le 1.16+\max\{2\log V(b),\,2\log10+e^b/99-1\}.
+\]
+For the second term we used that $2\log n+e^b/(.99n^2)-1$
+is decreasing where $X<1/.99$. Both branches including $1.16$
+are below $4b-14$ at both endpoints, and convex in $b$
+on the interval. This contradicts Lemma~\ref{lem:lower}.
+
+For $b\ge5.875$, first suppose $X\le11.5$.
+Lemmas~\ref{lem:cost} and \ref{lem:late} give
+\[
+ B\le b+1.16+\max_{1/5\le x\le11.5}
+    \big\{\log x+(1/(.99x)-1)_+\big\}<b+29/8,
+\]
+since the maximum is at an endpoint. For $X>11.5$ use
+Lemma~\ref{lem:delta}. For $5.875\le b\le13$ one has
+$.984(b+29/8)>b+3.15$. For $b>13$,
+$b^2/9.87>b+29/8$ and $.984 b^2/9.87>b+3.15$.
+This again contradicts the lower bound. Theorem~\ref{thm:ten}
+follows by the edge argument in Section~1 and the central Hessian
+argument in Theorem~\ref{thm:central}.
+\end{proof}
+
+\section{A signed comparison at the foot}
+We give the exact remaining comparison in terms of the evolution.
+Write $P_k^i=P_k^i(D)$ as before and put
+\[
+ G_k=\partial_D\log A_k(D).
+\]
+Only differences will be used. In particular
+$G_k-G_j=F'_k/F_k-F'_j/F_j-2T(k-j)/n$ and
+$G_k>G_{k+1}$ by \cite[Theorem~2.1]{W}. For each $j$ let
+\begin{align*}
+ U_j^-&=\sum_{i<j}\ \sum_{k>j}
+  \frac{P_k^i}{P_j^i}\big[(k+D-v_i)(G_j-G_k)-1\big],\\
+ U_j^+&=\sum_{i\ge j}\ \sum_{k<j}
+  \frac{P_k^i}{P_j^i}\big[(v_i-D-k)(G_k-G_j)-1\big].
+\end{align*}
+
+\begin{proposition}\label{prop:diff}
+At the foot $D=j/m$ with $1\le j<m$,
+\begin{equation}\label{eq:diff}
+ \partial_T\left(\frac{F'_j}{F_j}\right)=2(U_j^+-U_j^-).
+\end{equation}
+For $1\le j<m/2$ one has $U_j^+<U_j^-$ at both ends of
+the time axis for each fixed degree.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:time} replace the cutoff $i\ge0$ by $i\ge j$
+and add $2\sum_{i=0}^{j-1}(j+D-v_i)$ outside the sum.
+After differentiation the elementary terms contribute
+$2(j-mD)/n$, zero at the foot. For $i<j$ differentiate the
+upper tail in $\tau_{ji}$. For $i\ge j$ differentiate the lower
+tail after canceling $k=j$. This proves \eqref{eq:diff}.
+
+At large $T$, the corrected profile
+$e^{Tm(D-j/m)^2/n} F_j(D)$, up to a positive factor independent
+of $D$, has the expansion \cite[Section~6]{W}
+\[
+ \frac{D^{m-j}(1-D)^j}{\sin^m(\pi D)}
+ \left[1-\frac{j(m-j)}{2T}
+       \left(m+\frac1{D(1-D)}\right)+O(T^{-2})\right].
+\]
+This expansion comes from a polynomial and an exponentially small
+tail on compact subintervals, so one may differentiate. The
+logarithmic slope of the correction vanishes at $p=j/m$, giving
+\[
+ 2(U_j^+-U_j^-)=-\frac{j(m-j)(1-2p)}{2T^2p^2(1-p)^2}
+                    +O(T^{-3}).
+\]
+At small $T$, the defining representation and its dual give
+\[
+ \frac{F'_j(p)}{F_j(p)}=-4\pi m\sin(2\pi p)
+             e^{-c\pi^2/T}+O(e^{-(c+\eta)\pi^2/T}),
+ \qquad c=n-1/n
+\]
+for some $\eta>0$, with the corresponding differentiated bound
+by spectral convergence \cite[Section~4]{CG}. This again gives
+strict negativity in \eqref{eq:diff}.
+\end{proof}
+
+One sufficient condition is $U_1^->U_1^+$ whenever
+$F'_1(1/m)=0$. Indeed the logarithmic derivative starts strictly
+negative for small positive $T$, so at a first zero its derivative
+in $T$ must be nonnegative. This criterion is weaker than requiring
+strict ordering of the two sums at every time. The two-by-two
+minor argument proves the strict order in \eqref{eq:convex}.
+It does not by itself compare $U_j^-$ and $U_j^+$, where
+differentiation also acts on the probability weights.
+
+\section*{Checks and disclosure}
+The accompanying script compares the formulas with direct
+differentiation of truncated Gaussian determinants. A second
+script reproduces the polynomial comparison by rational arithmetic.
+The determinant experiments do not enter the proofs. AI generated the arguments, writing and
+code for this research draft. The results have not undergone
+independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{CG} C.~Caruso, \emph{Geodesic monotonicity of heat kernels
+on compact classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ea872174e4535086f85f1e6215d298c99ad724ab/paper/su-n-heat-kernel.pdf}{revision \texttt{ea87217}}.
+\bibitem{FX} C.~Caruso, \emph{One edge detects heat kernel increase on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ea872174e4535086f85f1e6215d298c99ad724ab/paper/su-fixed.pdf}{revision \texttt{ea87217}}.
+\bibitem{Lin} C.~Caruso, \emph{Heat peaks on a positive fraction
+of the center of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/871e6a3f3221341a1ccd5d7e784f2dfc80509b74/paper/su-linear.pdf}{revision \texttt{871e6a3}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/871e6a3f3221341a1ccd5d7e784f2dfc80509b74/paper/su-winding.pdf}{revision \texttt{871e6a3}}.
+\end{thebibliography}
+\end{document}
