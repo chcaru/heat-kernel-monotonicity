@@ -1,0 +1,574 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict minors of doubly infinite Hurwitz matrices},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Strict minors of Hurwitz matrices]{Strict minors of doubly infinite Hurwitz matrices}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 15B48. Secondary 15A15, 30D15}
+\keywords{Hurwitz matrix, strict total positivity, interlacing,
+Laurent series, Toeplitz matrix}
+\begin{abstract}
+For a pair of Laurent series given by a common Edrei factor and
+two strictly interlacing products, we determine exactly which
+minors of the doubly infinite Hurwitz matrix are positive.
+Three systems of integer inequalities suffice. They separate
+linear dependence of the selected rows from two constraints on
+how far columns can move. We also compute the largest order
+through which all minors are positive. In particular, strict
+interlacing with zeros accumulating at both ends of the negative
+axis gives strict total positivity of every order. This applies
+to a pair of products in the first-foot problem for the heat
+kernel on the special unitary group.
+\end{abstract}
+\maketitle
+
+\section{The test}
+
+Write $p_j=[z^j]p(z)$ for a Laurent coefficient. For $i,j\in\Z$ put
+\[
+ H(p,q)_{2i,j}=p_{j-i},\qquad H(p,q)_{2i+1,j}=q_{j-i},\qquad
+ T(p)_{i,j}=p_{j-i}.
+\]
+All minors use increasing indices. We call a matrix totally
+nonnegative (TN) if every finite minor is nonnegative and
+strictly totally positive if every such minor is positive.
+
+Dyachenko \cite[Lemma 2 and Theorem 3]{D} characterized total
+nonnegativity of doubly infinite Hurwitz-type matrices under
+nondegeneracy hypotheses. We start with the associated product
+data. Our question concerns a specified minor, which can vanish
+even if its entire submatrix is positive. For instance, common
+factors can fill in both tails of two proportional series while
+leaving a row dependence intact. At the other extreme a single
+geometric tail can force a minor to vanish on independent rows.
+
+The reduced polynomial case is closely tied to Kemperman's
+positive-diagonal criterion for stable polynomials
+\cite{K,AGT}. The one-sided rational Toeplitz factors are also
+familiar from skew supersymmetric Schur functions, with the
+geometric and linear factors giving the two types of variables
+\cite{GG}. We give direct proofs to handle two-sided limits and
+to eliminate all intermediate index sets from the final test.
+
+\subsection{Input data}
+Let $p=g A$, $q=g B$, where
+\begin{equation}\label{eq:g}
+ g(z)=C z^d G_+(z) G_-(1/z),\qquad
+ G_\pm(w)=e^{\gamma_\pm w}
+ \frac{\prod_\ell(1+a^\pm_\ell w)}{\prod_\ell(1-b^\pm_\ell w)} .
+\end{equation}
+Here $C>0$, $d\in\Z$, $\gamma_\pm\ge0$, and the four lists
+of parameters are positive and summable, possibly empty. We use
+the Taylor expansions of both $G_\pm$ and assume their indicated
+substitutions converge on a common open annulus. Put
+\[
+ v_\pm=\#\{b^\pm_\ell\},\qquad
+ u_\pm=\begin{cases}\#\{a^\pm_\ell\}&\gamma_\pm=0,\\
+                     \infty&\gamma_\pm>0.\end{cases}
+\]
+Count factors with multiplicity, allowing infinite counts.
+
+The reduced pair $A,B$ has one of the following forms, up to
+individual positive constants.
+\begin{enumerate}
+\item \emph{Ordinary.} $A$ and $B$ are products with respective
+zero lists $-\alpha_i$ and $-\beta_i$ in the order
+\begin{equation}\label{eq:chain}
+ 0\le\beta_1<\alpha_1<\beta_2<\alpha_2<\cdots .
+\end{equation}
+Use $1+z/t$ for a positive parameter $t$ and $z$ for a zero
+parameter. The lists have lengths $r,s$ with $r\le s\le r+1$
+or both infinite, and the reciprocals of the positive parameters
+are summable. This includes two constant products.
+\item \emph{Reversed.} The pair $B(1/z),A(1/z)$ is ordinary.
+\item \emph{Bilateral.} For positive increasing sequences indexed by
+$\Z$, with $\alpha_{i-1}<\beta_i<\alpha_i$, put
+\[
+ A(z)=\prod_{i\le0}(1+\alpha_i/z)
+      \prod_{i\ge1}(1+z/\alpha_i),
+ \qquad
+ B(z)=\prod_{i\le0}(1+\beta_i/z)
+      \prod_{i\ge1}(1+z/\beta_i).
+\]
+Assume the parameters on the first half and their reciprocals
+on the second half are summable for each list.
+\end{enumerate}
+These conventions put all shared nonzero roots into $g$ to their
+common multiplicity. Moving a common monomial into $g$ shifts
+the supports below by the opposite amount. No decision about a
+formal series outside its annulus of convergence is needed.
+
+For rows $m_1<\cdots<m_k$ let $[L_i,U_i]\cap\Z$ be the support
+of row $m_i$ of the \emph{reduced} matrix $H(A,B)$. Both endpoints
+are nondecreasing. For example, in the ordinary case row $2h$
+has support $[h,h+r]$ and row $2h+1$ has support $[h+e,h+s]$,
+where $e$ is the order of $B$ at zero.
+
+\begin{theorem}\label{thm:test}
+The matrix $H(p,q)$ is TN. Its minor on these rows and
+$j_1<\cdots<j_k$ is positive if and only if
+\begin{align}
+ L_a+b-a&\le U_b &&(1\le a\le b\le k),\label{eq:rows}\\
+ j_i&\le U_{i+v_+}+d+u_+-v_+ &&(1\le i\le k-v_+),\label{eq:right}\\
+ j_i&\ge L_{i-v_-}+d-u_-+v_- &&(v_-<i\le k).\label{eq:left}
+\end{align}
+Omit a directional test if either count in that direction is
+infinite. Infinite endpoints impose no constraint. Condition
+\eqref{eq:rows} alone characterizes independence of the selected
+rows on the whole matrix.
+\end{theorem}
+
+Let $\sigma$ be the largest order through which \emph{all} minors
+are positive, taking the values $0$ and $\infty$ when appropriate.
+Define $d_+=v_+$ if the reduced supports are bounded on the
+right and $u_+<\infty$, and $d_+=\infty$ otherwise. Define
+$d_-$ symmetrically using the left endpoints. Put
+\[
+ s_0=1+\#\{\text{zeros and poles of } q/p \text{ in }\C\setminus\{0\}\},
+\]
+counting the reduced meromorphic quotient. This number is infinite
+exactly when the quotient is nonrational.
+
+\begin{corollary}\label{cor:order}
+One has $\sigma=\min(s_0,d_+,d_-)$. In particular, every
+bilateral reduced pair gives a strictly totally positive matrix
+even after multiplication by any common factor \eqref{eq:g}.
+\end{corollary}
+
+\subsection{An example with no zero entries}
+Take
+\[
+ A=1+z/2,\quad B=1+z,\quad
+ g=(1-z/3)^{-2}(1-1/(5z))^{-4}.
+\]
+All entries are positive. The three orders in the corollary are
+$3,2,4$, respectively. On rows $0,1,2$ the reduced supports are
+$[0,1],[0,1],[1,2]$. For these rows the entire test reduces
+to $j_1\le0$, with no other restriction on how widely separated
+the columns may be. Adding row $3$ forces a zero determinant for
+every choice of four columns since the four reduced rows use
+only three columns.
+
+\section{The reduced matrix}
+
+\begin{lemma}\label{lem:rank}
+Let $M$ be TN and select a finite row set $I$ and $k$ columns $J$.
+Suppose the rows strictly above $I$, restricted to $J$, span
+$\R^k$, and likewise for the rows strictly below $I$. Then
+\[
+ \operatorname{rank}M_{I,J}
+ =\min(k,\operatorname{rank}M_{I,*}).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose the left side is $l$ and the right side is larger.
+Take $l$ rows in $I$ giving a basis on $J$ and one more in
+$I$ independent of them on the full column set. Retain $l+1$
+columns in $J$ preserving rank $l$. Subtract a fixed linear
+combination of the basis rows from the extra row to annihilate
+these columns.
+
+For any other column $y$, form two minors of order $l+2$
+by adjoining that column and one exterior row. Choose the exterior
+row above in the first minor and below in the second. In each
+case choose it so that the complementary determinant on the
+retained columns, after deleting the extra row, is nonzero.
+The spanning hypotheses permit this, and both complementary
+determinants are positive. Expansion along the modified row gives
+opposite cofactor signs since its position shifts by one.
+Both minors are nonnegative, so the modified entry at $y$
+vanishes. This contradicts independence.
+\end{proof}
+
+The argument is related to the propagation of a vanishing minor
+to its shadows in the de Boor--Pinkus result recorded in
+\cite[Proposition 2.1]{P}. Here the exterior rank hypothesis
+allows arbitrary gaps in the selected rows and columns.
+
+\begin{proposition}\label{prop:reduced}
+$H(A,B)$ is TN. A minor on rows $m_i$ and columns $h_i$ is
+positive if and only if
+\begin{equation}\label{eq:diagonal}
+ L_i\le h_i\le U_i\qquad(1\le i\le k).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A failed inequality forces a zero determinant. For example, if
+$h_i>U_i$, the first $i$ rows have at most $i-1$ usable columns.
+We prove the converse and TN together.
+
+\smallskip
+\noindent\emph{Ordinary polynomials.}
+For $A,B$ of degrees $r,s$ perform the step
+\begin{equation}\label{eq:step}
+ c=B(0)/A(0),\qquad D=(B-cA)/z,\qquad
+ H(A,B)=M_c H(D,A).
+\end{equation}
+Row $m$ of $M_c$ has entry $1$ at $m+1$ and, for odd $m$ only,
+entry $c$ at $m$. This bidiagonal matrix is TN. At each stage
+the selected indices can all advance by one, or some odd indices
+can wait when $c>0$, provided the new indices remain distinct.
+Each such step gives a positive minor of $M_c$ since only the
+diagonal permutation can contribute.
+
+When $s>0$, the new pair $D,A$ is ordinary with $D(0)>0$ and
+$\deg D=s-1$. Indeed, if $r>0$ then $D(-\alpha_i)$ has sign
+$(-1)^{i-1}$. This gives $r-1$ intervening roots and, when
+$s=r+1$, one more beyond $-\alpha_r$ toward $-\infty$ by
+the leading term. These exhaust the degree bound, and the sign
+at $-\alpha_1$ gives positivity at zero. For $r=0,s=1$ the
+conclusion is immediate. Only the initial $c$ can vanish.
+After $r+s$ reductions both entries are constants. One last
+step gives zero even rows and a positive singleton in column
+$h$ of each odd row $2h+1$. This final matrix is TN.
+
+Put $N=r+s+1$. The support test \eqref{eq:diagonal} says precisely
+\[
+ m_i\le 2h_i+1\le m_i+N,\qquad
+ m_i<2h_i+1\quad\text{if the initial }c=0.
+\]
+In the successive Cauchy--Binet expansions choose at time $t$
+the indices
+\begin{equation}\label{eq:path}
+ \min(m_i+t,2h_i+1),\qquad 0\le t\le N .
+\end{equation}
+They are strictly increasing, and every wait is allowed. This
+gives a positive term ending on the prescribed singletons.
+The expansions here are finite because each step is bidiagonal.
+
+\smallskip
+\noindent\emph{Ordinary infinite products.}
+Truncate both lists to the same length. The preceding proof
+gives TN, which passes to the coefficientwise limit. To keep
+strictness we show that any fixed number of steps
+\eqref{eq:step} survives with positive constant terms after
+the first step.
+
+Initially $S=B/A$ is nonrational by the uncancelled roots.
+At any stage where $A(0)>0$, convergence of the truncated pairs
+locally uniformly near zero implies that $S$ has nonnegative
+imaginary part in an upper half-disk. Indeed each finite ratio
+has negative residues at its simple poles by interlacing and
+a polynomial part of degree at most one with nonnegative slope.
+For a nonconstant real analytic germ this implies $S'(0)>0$.
+A first nonconstant Taylor term of degree at least two would
+take imaginary parts of both signs on sufficiently small upper
+semicircles. Thus $D(0)=A(0)S'(0)>0$. Division of $B-cA$ by
+$z$ preserves locally uniform convergence near zero, and the
+new ratio $z/(S-c)$ remains nonrational. This proves the assertion
+by induction. Each remaining matrix is TN by the finite limits.
+
+Take at least one step and enough steps for every path
+\eqref{eq:path} to reach its odd target. The last minor, on
+these targets and columns $h_i$, is upper triangular with positive
+diagonal since the series have no negative powers. This gives
+strict positivity. Reversal follows from
+\[
+ H(B(1/z),A(1/z))_{m,j}=H(A,B)_{1-m,-j},
+\]
+which reverses both index orders.
+
+\smallskip
+\noindent\emph{Bilateral products.}
+Keep the same finite block of indices in both lists, increasing
+to $\Z$. Removal of a common monomial gives ordinary interlacing
+polynomials, so TN follows by locally uniform convergence on
+compact subannuli and hence convergence of Laurent coefficients.
+
+Any finite set of rows is independent. A dependence would give
+$U A+V B=0$ for Laurent polynomials $U,V$, forcing $B/A$ to
+be rational. Also any finite set $J$ of columns is independent
+on each exterior row tail. In fact a dependence even on all
+sufficiently large even rows would make
+\[
+ A(z)\sum_{j\in J} c_j z^{-j}
+\]
+have zero coefficients at all sufficiently negative indices.
+This would give a meromorphic extension at zero, impossible for
+a nonzero function with zeros tending to zero. On all sufficiently
+negative even rows the same argument uses infinity. Now
+Lemma~\ref{lem:rank} gives strict positivity on every square
+submatrix.
+\end{proof}
+
+\section{The common factor}
+
+We use Cauchy--Binet for products of TN matrices with convergent
+entries. Truncating the intermediate integer index to finite
+intervals gives finite sums of nonnegative terms. The determinants
+converge by entrywise convergence, so the limiting determinant is
+positive exactly when at least one intermediate tuple works. For
+the series products below, absolute convergence at any common
+positive radius justifies each coefficient convolution.
+
+\begin{lemma}\label{lem:toeplitz}
+$T(g)$ is TN. Its minor on rows $h_i$ and columns $j_i$ is
+positive exactly when
+\begin{align*}
+ j_i &\le h_{i+v_+}+d+u_+-v_+ &&(i+v_+\le k),\\
+ j_i &\ge h_{i-v_-}+d-u_-+v_- &&(i>v_-),
+\end{align*}
+with the conventions of Theorem~\ref{thm:test}.
+\end{lemma}
+
+\begin{proof}
+First take $G_+$ alone. A linear factor $1+az$ moves each
+index zero or one unit to the right while preserving strict
+order. For $u$ factors the exact test is $h_i\le j_i\le h_i+u$,
+by the paths $\min(h_i+t,j_i)$. A geometric factor
+$(1-bz)^{-1}$ reduces by positive scalings to the matrix
+$\mathbf 1_{\{j\ge h\}}$. Its minors are zero or one by row
+subtraction. Positivity requires and suffices that
+$h_i\le j_i<h_{i+1}$, with the final upper bound omitted.
+Thus both types are TN.
+
+For $v$ geometric factors, the test becomes
+\begin{equation}\label{eq:poles}
+ h_i\le j_i,\qquad j_i\le h_{i+v}-v\quad(i+v\le k).
+\end{equation}
+Necessity follows by composition. For sufficiency when $v\ge1$,
+take $t_i=\min(j_i,h_{i+1}-1)$ in the first step, with $t_k=j_k$.
+The $t_i$ are strictly increasing. When $i+v-1\le k$ one has
+$t_{i+v-1}\ge j_i+v-1$ by \eqref{eq:poles} and strict order
+of the $j_i$. This proves the induction, with $v=0$ giving
+the identity matrix.
+
+Taking the poles first and then the $u$ linear factors yields
+\begin{equation}\label{eq:oneway}
+ h_i\le j_i,\qquad j_i\le h_{i+v}+u-v\quad(i+v\le k).
+\end{equation}
+For sufficiency take the intermediate indices
+$\max(h_i,j_i-u)$ and apply \eqref{eq:poles}. If either list is
+infinite, TN passes to the limit and any $j_i\ge h_i$ is
+reachable by a finite prefix. The remaining factor contributes
+a unit triangular minor.
+
+For $e^{az}$ with $a>0$, approximate by $(1+az/N)^N$.
+If $h_i\le j_i$ set $D=\sum_i(j_i-h_i)$. Move one index per
+active step, finishing the rightmost index first and proceeding
+to the left. The $\binom ND$ choices of active steps contribute
+at least $\binom ND(a/N)^D$ for $N\ge D$, which tends to
+$a^D/D!>0$. Thus a positive exponential also removes the upper
+bound. The residual one-sided factors preserve this conclusion.
+
+Transpose for the left-moving factors. Temporarily absorb $d$
+by replacing $j_i$ with $j_i-d$. In a right step followed by
+a left step the intermediate indices must be at least
+$\max(h_i,j_i-d)$. The two asserted bounds are necessary by
+\eqref{eq:oneway} and its transpose. They suffice since this
+minimum choice itself works. Restoring the shift proves the
+lemma.
+\end{proof}
+
+\section{Eliminating intermediate indices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+Use the factorization $H(p,q)=H(A,B)T(g)$.
+Proposition~\ref{prop:reduced} and Lemma~\ref{lem:toeplitz}
+give TN. A positive term in Cauchy--Binet requires strictly
+increasing integers $h_i$ in $[L_i,U_i]$ satisfying also
+\begin{align*}
+ h_a&\ge j_{a-v_+}-d-u_++v_+ &&(a>v_+),\\
+ h_b&\le j_{b+v_-}-d+u_--v_- &&(b+v_-\le k).
+\end{align*}
+As before, infinite counts suppress the corresponding bound.
+
+For any such integer intervals, existence is equivalent to every
+lower bound at $a$ plus $b-a$ being at most every upper bound
+at $b$, whenever $a\le b$. Indeed, choose successive indices
+as small as possible, starting sufficiently far to the left
+if necessary. Equivalently, after subtracting $i$ from each
+bound at $i$, use the running maximum of the lower bounds,
+with an arbitrarily low finite floor.
+
+The original bounds give \eqref{eq:rows}. Pairing the new lower
+bound with $U_b$ is most restrictive at $a=b$ since $j_i-i$
+is nondecreasing. This gives \eqref{eq:right}. Pairing $L_a$
+with the new upper bound similarly gives \eqref{eq:left}.
+The two new bounds are automatically compatible because
+$j_{b+v_-}-j_{a-v_+}\ge b-a+v_-+v_+$. This proves the test.
+
+Condition \eqref{eq:rows} alone is equivalent to existence
+of a positive minor on the given rows of $H(A,B)$ by the same
+interval argument. A row relation is a Laurent polynomial
+identity, and multiplying by the nonzero common factor $g$
+neither creates nor destroys such an identity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}]
+Each directional test is vacuous through the corresponding
+order $d_\pm$. If that order is finite, at the next order one
+can force failure by choosing the whole column tuple sufficiently
+far in that direction.
+
+For a nonrational quotient all finite row sets are independent.
+For a rational quotient use reversal if needed and take the reduced
+ordinary polynomials of degrees $r,s$. Here $s_0=1+r+s-e$ with
+$e=\operatorname{ord}_0 B$. The identity $B p-A q=0$ uses
+exactly $s_0+1$ rows. Every nontrivial identity $U p+V q=0$
+has, after a common shift, $U=B W$, $V=-A W$ with $W$ a
+nonzero polynomial by coprimality. Descartes' rule of signs
+applied after changing $z$ to $-z$ requires at least $s-e+1$
+nonzero terms of $U$ and $r+1$ of $V$, by the distinct negative
+roots of $B$ and $A$. The even and odd rows are counted
+separately. Hence no shorter relation exists.
+\end{proof}
+
+\section{Signed rows and circle heat determinants}
+
+For a Laurent series $p$, denote the row $(p_{j-i})_{j\in\Z}$
+by $p[i]$. The next observation allows for rows of changing sign.
+
+\begin{lemma}\label{lem:sign}
+Suppose $H(p,q)$ is strictly totally positive. Keep any finite
+collection of rows $p[i]$ in order, and immediately after some of these
+insert
+\begin{equation}\label{eq:insert}
+ c_i p[i]+a_i q[i]-b_i q[i-1],\qquad
+ c_i\in\R,\quad a_i>0,\quad b_i\ge0 .
+\end{equation}
+Every determinant on these rows and any equally many columns
+is positive. More precisely, as a polynomial in $a_i,b_i$ it
+has nonnegative coefficients and a positive coefficient of
+$\prod_i a_i$ over the insertions.
+\end{lemma}
+
+\begin{proof}
+Subtract the $p[i]$ terms and expand multilinearly. Repeated
+$q$ rows contribute zero. Each choice of $q[i-1]$ crosses
+exactly $p[i]$ when the remaining distinct rows are put back
+in order. This cancels its minus sign. Choosing all $q[i]$
+gives a strictly positive minor.
+\end{proof}
+
+For $T>0$, $n\ge1$ and real $n$-tuples $x,y$ write
+$\delta(x)=\prod_{i<j}\sin\pi(x_j-x_i)$ and
+\[
+ G(x,y;w)=
+ \frac{\det\left[\displaystyle\sum_{k\in\Z}
+       ((-1)^{n-1}w)^k e^{-T(y_i-x_j+k)^2}\right]_{i,j=1}^n}
+      {\delta(x)\delta(y)}
+ =\sum_{j\in\Z} C_j w^j.
+\]
+At collisions take the analytic extension. The following
+consequence uses the zero motion and sampling results in
+\cite{W,M}. It places no condition on $T$ beyond positivity.
+
+\begin{theorem}\label{thm:heat}
+For a partial turn $0<h<1$ in one target coordinate, put
+$p=G(x,y+h e_l;\cdot)$ and $q=G(x,y;\cdot)$. Then $H(p,q)$
+is strictly totally positive.
+
+For the differential version take $p=G(x,y;\cdot)$ and let
+$\partial$ be any nonzero nonnegative linear combination of the
+operators $\partial_{y_l}$ and $-\partial_{x_l}$. Select any
+finite set of rows $p[i]$ in increasing order. Immediately after
+each of any subset of them insert the row
+\[
+                    (-\partial C_{j-i})_{j\in\Z}.
+\]
+Every minor using all the selected and inserted rows is positive.
+\end{theorem}
+
+\begin{proof}
+By \cite[Theorem 2.1 and Section 3]{W}, $C_j>0$ and the zeros
+are simple, at $-e^{X_i}$ where $X_{i+n}=X_i+2T$ and
+$\partial X_i>0$. Increasing one target coordinate by one
+shifts this labeling by one place. In the product of
+\cite[Section 3]{W} the additional monomial has locally constant
+exponent, which can be absorbed by shifting the labels together.
+Indeed advancing the labels by one multiplies the bilateral
+product by a positive constant times $w^{-1}$. For a partial
+turn the old and new lists satisfy
+$X_{i-1}^{\rm new}<X_i^{\rm old}<X_i^{\rm new}$.
+Corollary~\ref{cor:order} applies with the new list first.
+
+For the differential assertion put $P(z)=p(e^z)/C_0$ and
+$F(z)=-\partial P(z)$. Then $F$ has constant Laurent coefficient
+zero. At $z_i=X_i+i\pi$, differentiation of the moving zero yields
+\[
+             F(z_i)P'(z_i)=(\partial X_i)P'(z_i)^2>0 .
+\]
+The dilation rule $P(z+2T)=c e^{nz}P(z)$, $c>0$, gives
+\[
+ F(z+2T)=c e^{nz}\big(F(z)-(\partial\log c)P(z)\big).
+\]
+Iteration in either direction, using $|P(x'+iy')|\le P(x')$
+for real $x',y'$, gives $\max_{y'}|F(x'+iy')|/P(x')=
+O(1+|x'|)$. By \cite[Proposition 6.2]{M} we therefore have
+\[
+ F(z)=(1-b e^{-z})q(e^z),\qquad b>0,
+\]
+for a positive multiple $q$ of a bilateral product with
+parameters strictly between successive parameters of $p$,
+in the order of Section~1. Thus $H(p,q)$ is strictly totally
+positive. Since
+$-\partial p(w)=C_0(1-b/w)q(w)-(\partial\log C_0)p(w)$,
+Lemma~\ref{lem:sign} finishes the proof.
+\end{proof}
+
+For one pair of rows this recovers strict decrease of
+$\partial\log C_j$ in $j$. Already with two pairs, for any
+$i<l$ and $j_1<j_2<j_3<j_4$, it gives
+\[
+ \det\begin{bmatrix}
+ C_{j_s-i}\\ -\partial C_{j_s-i}\\
+ C_{j_s-l}\\ -\partial C_{j_s-l}
+ \end{bmatrix}_{s=1}^4>0,
+\]
+where $s$ indexes columns. The requirement that an inserted
+derivative have its matching value row matters. After normalizing
+by $C_0$, the negative derivative alone has opposite signs on
+opposite sides of index zero.
+
+\section*{Checks and scope}
+The accompanying scripts test the criterion on 486,180 exact
+minors of twenty rational examples and check sixty prescribed
+zeros separately. For the differential statement they test
+26,024 minors of orders two through eight using directly
+differentiated Gaussian sums at two truncation sizes.
+Ball arithmetic in the latter check covers each finite sum
+only. Neither computation is used in the proofs.
+
+AI generated the arguments, writing and checks in this research
+draft. The work has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{AGT} M.~Adm, J.~Garloff and M.~Tyaglov,
+\href{https://www.sciencedirect.com/science/article/pii/S0022247X18305663}{\emph{Total nonnegativity of finite Hurwitz matrices and root location of polynomials}},
+J. Math. Anal. Appl. \textbf{467} (2018), 148--170.
+\bibitem{M} C.~Caruso, \emph{A strict mixed derivative of the heat kernel on
+$\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/41d86b093650d78ddd6e49730b97fcd066288f6f/paper/su-mean.pdf}{revision \texttt{41d86b0}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{D} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
+\href{https://arxiv.org/abs/1608.04440}{arXiv:1608.04440}.
+\bibitem{GG} I.~Goulden and C.~Greene,
+\href{https://uwaterloo.ca/math/sites/default/files/uploads/documents/greegjalg1994.pdf}{\emph{A new tableau representation for supersymmetric Schur functions}},
+J. Algebra \textbf{170} (1994), 687--703.
+\bibitem{K} J.~H.~B.~Kemperman,
+\href{https://doi.org/10.1137/0513025}{\emph{A Hurwitz matrix is totally positive}},
+SIAM J. Math. Anal. \textbf{13} (1982), 331--341.
+\bibitem{P} A.~Pinkus,
+\href{https://pinkus.net.technion.ac.il/files/2021/02/ejla08.pdf}{\emph{Zero minors of totally positive matrices}},
+Electron. J. Linear Algebra \textbf{17} (2008), 532--542.
+\end{thebibliography}
+\end{document}

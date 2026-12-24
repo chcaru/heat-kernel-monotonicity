@@ -40,6 +40,16 @@ conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inpu
 The link from those hypotheses to the heat determinant remains
 outside the formalization.
 
+### Strict minors of doubly infinite Hurwitz matrices
+
+[Paper](paper/strict-hurwitz.pdf) · [Source](paper/strict-hurwitz.tex) · [Proof and checks](results/strict-hurwitz.md)
+
+A test with integer inequalities gives the exact zero pattern of
+the minors for two interlacing products with a common Edrei factor.
+For the circle heat determinant it gives strict positivity in
+every order after a partial turn. It also applies to a moving
+endpoint when each derivative row follows its value row.
+
 ### Brownian cutoff profiles on compact classical groups
 
 [Paper](paper/cutoff.pdf) · [Source](paper/cutoff.tex) · [Proof and checks](results/cutoff.md)

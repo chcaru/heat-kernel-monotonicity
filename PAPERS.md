@@ -147,6 +147,25 @@ repeated factor in Lemma 9.2 and the marked extension in Theorem
 10.1 together with the winding paper. Do not count the same geodesic theorem
 as a separate alphaXiv result.
 
+### Strict minors of doubly infinite Hurwitz matrices
+
+[Paper](paper/strict-hurwitz.pdf) · [Source](paper/strict-hurwitz.tex) · [Proof and checks](results/strict-hurwitz.md)
+
+A candidate for a separate matrix analysis paper. The main result
+decides strictness of any individual minor from the reduced supports
+and the numbers of common factors. The winding application covers
+arbitrary circle endpoints, partial turns and pairs of value and
+derivative rows. It depends on the zero motion in the winding draft
+and Proposition 6.2 of the mixed derivative draft.
+
+Before submission check the bilateral criterion against the
+literature on Toeplitz minors and almost totally positive matrices.
+The finite positive-diagonal test for stable polynomials has a
+precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
+[Dyachenko](https://arxiv.org/abs/1608.04440) for the product
+classification. Review the passage to strictness for infinite
+products and the orientation of the partial turn independently.
+
 ### Heat kernel ratios on the center of SU(n)
 
 [Paper](paper/su-central-order.pdf) · [Source](paper/su-central-order.tex) · [Proof and checks](results/su-central-order.md)
