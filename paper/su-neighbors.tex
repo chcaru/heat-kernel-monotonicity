@@ -57,7 +57,9 @@ with a comparison at a later heat time gives a proof of geodesic
 increase for all degrees at least ten without degree tables.
 Finally we represent a mixed derivative by the mean of a
 probability law on the integers. The construction extends to
-individually marked sources and targets.
+individually marked sources and targets. We show a reversal of
+tail order at short heat times and a limit given by the sum of
+two independent logistic variables at long heat times.
 \end{abstract}
 \maketitle
 
@@ -1521,6 +1523,148 @@ The sum of the source derivatives of $\log P$ equals
 $2T(\sum_a(y_a-x_a)+E\log P)$. Hence the pair law specializes
 to the law of Theorem~\ref{thm:distribution} for the endpoint
 configuration of this paper.
+
+\section{The two limits of the probability law}\label{sec:limits}
+
+The direction of the mean at a foot cannot be obtained by
+stochastic domination of the right tail by the reflected left
+tail. This fails even at arbitrarily short heat times. At the
+other end of time the two tails have the same continuous limit.
+
+Write $r^{\underline k}=r(r-1)\cdots(r-k+1)$ and
+$r^{\overline k}=r(r+1)\cdots(r+k-1)$.
+\begin{theorem}\label{thm:tails}
+Fix $n$, $0<D<1$ and $1\le j<m$. Put $X=2T$.
+As $T\to\infty$,
+\begin{align}
+ \Pr(L_j\le j-k)
+ &\sim X^{-2k} j^{\underline k}(m-j)^{\overline k}
+             \big(1+k/D^2\big),&&1\le k\le j,\label{eq:lefttail}\\
+ \Pr(L_j\ge j+k)
+ &\sim X^{-2k}(m-j)^{\underline k}j^{\overline k}
+             \big(1+k/(1-D)^2\big),&&1\le k\le m-j.\label{eq:righttail}
+\end{align}
+Also $\Pr(L_j\le -1)=O(X^{2m}e^{-2T})$.
+In particular for $j<m/2$ at $D=j/m$, the left tail is strictly
+larger at distance one and the right tail is strictly larger at
+distance $j+1$, for all sufficiently large $T$.
+
+As $T\downarrow0$,
+\[
+ \frac{2T}m(L_j-j)\ \longrightarrow\ Z_1+Z_2
+\]
+in distribution and in moments of all orders, where $Z_1,Z_2$ are
+independent standard logistic variables with distribution function
+$(1+e^{-x})^{-1}$. In particular $U_j^-\sim U_j^+\sim m/(2T)$.
+\end{theorem}
+
+\begin{proof}
+Write $B_{r,a}=\prod_{s=0}^{a-1}s!/(r-a+s)!$ for $0\le a\le r$.
+The shortest lift calculation of \cite[Section~6]{W} gives
+\begin{align*}
+ [w^a]H_r/[w^0]H_r
+ &\sim B_{r,a} X^{a(r-a)}e^{-Ta}\qquad(0\le a\le r),\\
+ A_a/A_0
+ &\sim B_{m,a} X^{a(m-a)}e^{-Ta}
+                \big((1-D)/D\big)^a\qquad(0\le a\le m).
+\end{align*}
+For the first formula, split the coincident endpoints with
+distinct infinitesimal displacements. The lifts of least cost
+have $a$ ones and $r-a$ zeros. After the two within-block
+Vandermondes, the top power is $X^{a(r-a)}$ with coefficient
+$\det[1/(r-a+l-s)!]_{0\le l,s<a}=B_{r,a}$ relative to the
+full Vandermonde. This follows by multiplying rows by
+$(r-a+l)!$ and taking the Vandermonde of the falling factorials,
+with reciprocal factorials at negative integers set to zero.
+The tagged row in the second calculation contributes the indicated
+power of $(1-D)/D$ in absolute value. Positivity fixes the signs.
+The two formulas have relative errors $O(X^{-1})$ from the
+remaining powers and exponentially small tails. In the second
+one the relative error has the same bound after a $D$ derivative.
+In particular $G_a-G_{a+1}\to1/(D(1-D))$ for $0\le a<m$.
+
+For $0\le i<m$ these estimates give
+\[
+ b_i\sim e^T X^{2i+1-m}\frac{(m-i-1)!}{i!},\qquad
+ v_i\longrightarrow i+1.
+\]
+Indeed at minus the displayed scale times a variable in a compact
+positive interval, divide $H$ by its term of index $i$. Only
+indices $i,i+1$ survive, giving one minus the variable in the
+limit. The resulting $m$ sign changes exhaust the zeros between
+$1$ and $e^{2T}$ in absolute value. At the positive tilt $b_i$
+the size $n$ series has a single leading term at $i+1$.
+For both limits the translates outside $0,\ldots,r$ are
+exponentially suppressed by \eqref{eq:shifts}. In fact for
+$a=a_0+r l$, $0\le a_0<r$, the additional exponent after
+the tilt on this scale is $-T(rl(l-1)+2a_0 l)$, apart from
+powers of $X$ growing at most exponentially in $|l|$.
+
+Use the inner sum defining $U_j^-$ at $i=j-k$.
+For $1\le s\le m-j$ the ratio $P^i_{j+s}/P^i_j$ is of order
+$X^{-2ks-s(s-1)}$. The first term dominates, with
+\[
+ P^i_{j+1}/P^i_j
+ \sim X^{-2k} j^{\underline k}(m-j)^{\overline k}(1-D)/D.
+\]
+Its bracket tends to $(k+D)/(D(1-D))-1$. This gives
+\eqref{eq:lefttail}. For the right tail use $1-r_{j,j+k-1}$
+and the term $j-1$ in the other inner sum. The corresponding
+ratio is asymptotic to
+$X^{-2k}(m-j)^{\underline k}j^{\overline k}D/(1-D)$
+and the bracket tends to $(k+1-D)/(D(1-D))-1$.
+The higher steps have the same extra powers as on the left.
+Terms outside $0,\ldots,m$ on both sides are exponentially small:
+the additional exponent for the tag has the same form as above
+with $r=n$ and $a_0$ replaced by $a_0+D$. The bracket grows
+at most quadratically in the translate index times $O(1+T)$.
+Finally at $i=-1$, $b_{-1}=1/b_0$ and $v_{-1}=-v_0$.
+The upper tail starts with
+$P^{\smash{-1}}_{j+1}/P^{\smash{-1}}_j=O(X^{2m-2j-2}e^{-2T})$ with bounded
+bracket. Subsequent steps are smaller by geometric decay, by
+log concavity of $A_a$ and the linear growth of $G_a$ in each
+period. This gives the claimed bound and the reversal.
+
+For the other time limit take $x>0$ and $i$ with
+$2T(i-j)/m\to x$. By periodicity and ordering,
+$\log b_i=2Ti/m+O(T)$ and $v_i=ni/m+O(1)$.
+The second estimate follows also by $0<v_0<\cdots<v_{m-1}<n$
+using inversion. The group heat kernels tend uniformly to one
+with exponentially small first derivatives. Thus for each $s\ge1$
+\[
+ P^i_{j-s}/P^i_j\to e^{-sx},\qquad
+ G_{j-s}-G_j=2Ts/n+O(e^{-c\pi^2/T}),\qquad c=n-1/n .
+\]
+Substitute in $1-r_{ji}$ to get
+\begin{equation}\label{eq:logistic}
+ \sum_{s\ge1}e^{-sx}(sx-1)=
+ \frac{(x-1)e^x+1}{(e^x-1)^2}.
+\end{equation}
+For the left tail take $2T(j-i)/m\to x$ and use $r_{ji}$
+instead. The same limit results. To justify the limits and
+moments, let $y=2T|i-j|/m\ge\epsilon>0$. On either side the
+absolute summands are bounded by
+$C(1+y)(1+s)^2 e^{-sy/2}$ for sufficiently small $T$.
+Indeed the ratio has the factor $e^{-sy+O(Ts)-Ts^2/n}$ by
+\eqref{eq:group}, and the difference of $G$ values is
+$O(T(1+s))$. This proves domination and a uniform exponential
+tail bound for the rescaled variable.
+
+The expression in \eqref{eq:logistic} equals
+$\int_0^1 u/(u+e^x(1-u))\dd u$, the survival function of the
+sum of two independent standard logistic variables by conditioning
+on the first. Its integral over the positive half-line is one
+since it is $-\partial_x(x/(e^x-1))$. Symmetry and convergence
+of first absolute moments give the claimed equivalents for
+$U_j^\pm$.
+\end{proof}
+
+For example, when $n\ge4$ at the first foot, the mean is below
+one for all sufficiently large $T$ by Proposition~\ref{prop:diff},
+yet $\Pr(L_1\ge3)>\Pr(L_1\le-1)$. For $T$ near zero each expected
+distance diverges while their difference tends to zero
+exponentially in $1/T$ up to a power of $T$. Both features
+matter in trying to deduce a uniform sign from the mixture.
 
 \section*{Checks and disclosure}
 The accompanying script compares the formulas with direct

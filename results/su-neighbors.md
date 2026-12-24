@@ -50,6 +50,11 @@ to the location of the mean of an integer-valued random variable.
   logarithmic derivatives of a fixed winding coefficient are
   strictly positive. Dividing the matrix by twice the inverse time
   gives row and column sums one.
+- **Theorem 11.1** gives the limiting distribution at long heat times.
+  After rescaling it is the sum of two independent standard logistic
+  variables. At short heat times the nearest left tail is larger at
+  the first foot, while the second right tail is larger. A comparison
+  of every tail with its reflection would fail in every n ≥ 4.
 
 ## What would complete the fixed slope argument
 
@@ -79,7 +84,8 @@ The second uses Python 3.12 and mpmath 1.3.0. It compares the identities
 with finite differences of a truncated Laurent determinant, including a
 point away from the feet. It checks the probability mixture against
 the mixed derivative and tests the marked pair identity with both
-separate and coincident endpoints. It also uses discrete Fourier extraction
+separate and coincident endpoints. It tests the first and second tails
+at short heat times and the logistic limit at long heat times. It uses discrete Fourier extraction
 from determinants on the unit circle to check the angular inequality
 in degrees 5, 8, 10 and 12. The numerical tests have no rigorous
 truncation or roundoff bounds and do not certify unsampled parameters.

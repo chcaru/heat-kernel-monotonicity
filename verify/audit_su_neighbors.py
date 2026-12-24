@@ -315,7 +315,57 @@ def check_pair(collision):
           "CDF", [mp.nstr(x, 6) for x in cdf])
 
 
+def check_tails(scale, cutoff):
+    """Test the first and second tails in degree four by differencing tau."""
+    n, m, j = 4, 3, 1
+    T = mp.mpf(scale)
+    D = mp.mpf(1)/m
+    h = mp.mpf("1e-13")
+    x = [mp.mpf(0)]*n
+    H = polynomial(x[:-1], x[:-1], T, cutoff)
+    S = zeros(H, T, m)
+    A = [polynomial(x, x[:-1]+[d], T, cutoff) for d in (D-h, D+h)]
+
+    def tail(i):
+        q, a = divmod(i, m)
+        b = mp.exp(2*T*(q+S[a]))
+
+        def kernel(c):
+            prob = {k: c[k]*b**(k-j)/c[j] for k in c}
+            mu = mp.fsum(k*p for k, p in prob.items())/mp.fsum(prob.values())
+            if i < j:
+                return mp.fsum((k-mu)*p for k, p in prob.items() if k > j)
+            # Omit k=j in the lower expression, so the derivative
+            # gives the complementary probability without cancellation.
+            return mp.fsum((mu-k)*p for k, p in prob.items() if k < j)
+
+        return (kernel(A[0])-kernel(A[1]))/(2*h)*(1 if i < j else -1)
+
+    if T > 10:
+        a, b, c, d = [tail(i) for i in (-1, 0, 1, 2)]
+        check(b > c > d > a > 0, "tail reversal", scale, a, b, c, d)
+        # Leading coefficients in X=2T are 20, 13/2 and 22.
+        ratios = [b*(2*T)**2/20, c*(2*T)**2/(mp.mpf(13)/2),
+                  d*(2*T)**4/22]
+        check(max(abs(v-1) for v in ratios) < mp.mpf("0.4"), "tails", ratios)
+        print("short heat time, T", scale, "distance two", mp.nstr(a, 4),
+              mp.nstr(d, 4), "ratios", [mp.nstr(v, 5) for v in ratios])
+    else:
+        # Scale the integer threshold toward x=2.
+        step = int(mp.nint(m/T))
+        limit = (mp.exp(2)+1)/(mp.exp(2)-1)**2
+        estimates = [tail(j-step), tail(j+step-1)]
+        check(max(abs(v-limit) for v in estimates) < mp.mpf("0.08"),
+              "logistic limit", estimates)
+        print("long heat time, T", scale, "tails", [mp.nstr(v, 6) for v in estimates],
+              "limit", mp.nstr(limit, 6))
+
+
 if __name__ == "__main__":
+    with mp.workdps(105):
+        for scale, cutoff in [("50", 3), ("150", 3), ("1", 11),
+                              ("0.5", 17), ("0.25", 25)]:
+            check_tails(scale, cutoff)
     check_pair(False)
     check_pair(True)
     for n, T, j in [(3, 8, 1), (4, 6, 1), (4, 12, 1), (5, 10, 1)]:

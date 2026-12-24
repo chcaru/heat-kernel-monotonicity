@@ -416,7 +416,8 @@ and the interval primitives they import.
   note](paper/su-winding.pdf) are nonuniform by a direct inequality?
   Is E[L₁] < 1 at D = 1/(n−1) for every n ≥ 4 in
   [Theorem 9.1](paper/su-neighbors.pdf), or at least at a hypothetical
-  first zero of the slope?
+  first zero of the slope? Theorem 11.1 rules out comparing every
+  tail separately with its reflection.
   Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
