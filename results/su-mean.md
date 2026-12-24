@@ -49,7 +49,10 @@ rules out stochastic domination by reflection.
 
 The [Lean proof](../lean/FirstFoot.lean) is conditional on the
 analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
-It derives the [zero dynamics](../lean/README.md#from-the-bilinear-equation-to-the-force)
+It derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
+from scalar heat solutions and the [coefficient identity](../lean/FirstFoot/WrBracket.lean)
+from the turn variation by Jacobi's identity. It derives the
+[zero dynamics](../lean/README.md#from-the-bilinear-equation-to-the-force)
 from the product values and the adjacent heat equations by
 [eliminating mixed derivatives](../lean/FirstFoot/JetHirota.lean).
 It recovers the [initial velocities](../lean/FirstFoot/CoolInitial.lean)
@@ -115,7 +118,8 @@ probability. The [differentiation theorem](../lean/FirstFoot/WindingDerivative.l
 identifies the constructed CDF with the negative derivative of the
 Stein tail. This uses a differentiable family of normalized series
 and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
-The heat determinant realization of those inputs remains open in Lean.
+The formal proof still needs the Gaussian sums, zero paths, product
+factorizations, terminal slopes and coefficient deformation.
 
 ## An interlacing criterion
 

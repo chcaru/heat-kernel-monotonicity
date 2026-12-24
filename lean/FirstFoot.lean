@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.CoolUnique
+import FirstFoot.WrData
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -246,5 +246,16 @@ theorem mean_lt_one_of_terminal {m : ℕ} (h : Cooling.Data m) {T b : ℝ} (ht :
     ∃ p : IntegerLaw, (∀ j, HasDerivAt (h.triple.motion.steinAt h.triple.lower ht A j)
       (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 :=
   mean_lt_one_of_bilinear h.triple ht A hb hw
+
+/-- Two banks of scalar backward heat solutions, their real product
+factorizations, terminal positions and the local turn variation suffice.
+Both determinant identities are consequences. -/
+theorem mean_lt_one_of_wronskians {m : ℕ} (h : Wronskians.Data m) {T : ℝ} (ht : 0 < T)
+    (A : Laurent.Deformation (h.M.P ht))
+    (ha : Wronskians.Turn h.f T (foot (m+1)) (h.M.first T) A) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (h.M.steinAt h.cooling.triple.lower ht A j)
+      (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 := by
+  obtain ⟨b,hb,hw⟩ := h.neighboring ht A ha
+  exact mean_lt_one_of_terminal h.cooling ht A hb hw
 
 end HeatKernel.FirstFoot

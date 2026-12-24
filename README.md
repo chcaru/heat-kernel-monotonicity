@@ -24,8 +24,10 @@ the fixed slope sign at all positive times, including degree four.
 It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
 
-[Lean](lean/FirstFoot.lean) derives the [force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force)
-from real product values and the adjacent bilinear heat equations.
+[Lean](lean/FirstFoot.lean) derives the [adjacent bilinear equation](lean/FirstFoot/WrBilinear.lean)
+from scalar heat solutions and the [coefficient equation](lean/FirstFoot/WrBracket.lean)
+from the turn variation. The real product values then give the
+[force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force).
 A [quantitative majorization theorem](lean/README.md#comparison-of-two-rows)
 for two arbitrary ordered solutions supplies the initial velocities
 from the terminal slopes. Lean checks the dynamical comparison, the

@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_terminal`.
+complete list of hypotheses for `mean_lt_one_of_wronskians`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,9 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Cramer](FirstFoot/WrTable.lean), [Plücker](FirstFoot/WrPlucker.lean), [Jacobi](FirstFoot/WrJacobi.lean) | Two polynomial identities, including at singular matrices. |
+| [Moving points](FirstFoot/WrMoving.lean), [sheets](FirstFoot/WrSheet.lean), [row rules](FirstFoot/WrRules.lean), [bilinear equation](FirstFoot/WrBilinear.lean) | Spatial and time derivatives for arbitrary lists of orders. Consecutive lists yield both orientations of the bilinear equation. |
+| [Turn](FirstFoot/WrTurn.lean), [bracket](FirstFoot/WrBracket.lean), [products](FirstFoot/WrProducts.lean), [assembly](FirstFoot/WrData.lean) | The three determinants give the full coefficient equation and a strictly positive multiplier. |
 | [Paired stiffness](FirstFoot/CoolStiff.lean), [comparison](FirstFoot/CoolCompare.lean), [majorization](FirstFoot/CoolMajor.lean), [terminal data](FirstFoot/CoolUnique.lean) | Quantitative comparison of any two ordered trajectories, for every subset size and any two positive times. Equal terminal data give identical rows. |
 | [Equal spacing](FirstFoot/CoolLine.lean), [displacement](FirstFoot/CoolCenter.lean), [velocity](FirstFoot/CoolInitial.lean), [assembly](FirstFoot/CoolData.lean) | Derive the initial velocities and their continuity from the terminal slopes. |
 | [Jets](FirstFoot/Jet.lean), [elimination](FirstFoot/JetHirota.lean), [acceleration](FirstFoot/JetMotion.lean) | The adjacent bilinear heat equation gives both zero laws by two spatial differentiations and elimination of the mixed derivatives. |
@@ -171,7 +174,7 @@ The [main theorem](FirstFoot.lean) takes a differentiable
 increment in D, with the coefficient tilt c held fixed. The constant
 term stays one. At every fixed real tilt there is a summable local
 bound for the coefficient derivatives and their first moments.
-B is the derivative at increment zero. At this point the input
+B is the derivative at increment zero. The intermediate result
 [`Motion.AdjacentMinor`](FirstFoot/Wronskian.lean) is the equation
 
 ```
@@ -294,6 +297,37 @@ slope or integral identity is assumed. In particular, the proof
 of integrability uses the nonnegative derivative of a continuous
 primitive on the closed interval.
 
+### From scalar heat solutions to both determinant identities
+
+[Wronskians.Data](FirstFoot/WrData.lean) uses two lists of m+2
+scalar backward heat solutions. The lists correspond to the two
+real rays. The last m columns are common to the three sizes.
+The column before those m is the turn column and the first one
+its derivative. Derivative orders also run in reverse, so reversing
+both lists leaves the determinant unchanged.
+
+For any minor let Sⱼ denote the sum over increasing one row order
+by j. [Multilinear differentiation](FirstFoot/WrOrders.lean)
+along a moving point of speed v gives −S₂ + v S₁. The two operators
+commute. The proof builds spatial derivatives through order four,
+then uses the duplicate rows of consecutive lists to reduce the
+bilinear equation to a three-term Plücker identity.
+
+On the ray with H and V positive, write A for the middle determinant
+and R for the determinant with the turn column replaced by its
+derivative. [Jacobi's identity](FirstFoot/WrMinor.lean) gives
+
+    A R′ − A′ R = H V.
+
+A prime denotes a spatial derivative. In the coordinates of the
+normalized series, A = a exp((D+1)x) P. The derivative of a cancels
+in this expression and the derivative of the exponential gives
+the P² term. The positive multiplier is the product of the two
+ordinary ray scalars divided by a². Equality on the real line gives
+[equality of every coefficient](FirstFoot/WrScores.lean) by analytic
+continuation and Fourier orthogonality. No division by a minor
+is used at any of its zeros.
+
 ### From the bilinear equation to the force
 
 The input [triple](FirstFoot/JetTriple.lean) has sizes m, m+1 and m+2.
@@ -367,12 +401,14 @@ therefore supplies all the initial data of the middle row.
 The transfer to the particular heat determinant still requires the
 following mathematics from the papers.
 
+* Construct both lists of scalar heat solutions from the Gaussian
+  sums, with the required derivatives at repeated turns.
 * Construct the ordered zero paths and prove the canonical product
-  identities for the smooth determinant functions on the real rays.
-  Verify the adjacent bilinear heat equations at the indicated signs.
+  identities on both real rays with their scalar normalizations.
 * Verify the terminal slopes of the smaller and middle rows.
 * Supply the normalized coefficient deformation of the determinant,
-  its local derivative bounds and the bilinear adjacent-minor equation.
+  its local derivative bounds and the identification of its turn
+  derivative with the determinant having one column replaced.
 
 The force laws, velocity identities, interlacing, phase estimates
 and contour are all consequences of these data.
@@ -448,7 +484,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 536 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 569 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
