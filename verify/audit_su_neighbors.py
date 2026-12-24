@@ -34,6 +34,59 @@ def without(c, j, a):
     return -mp.fsum(v*(-a)**(l-j) for l, v in c.items() if l > j)
 
 
+def check_law(A, Ad, AR, H, T, j, n, targets, mixed, D):
+    """Test the annulus, the repeated factor and the CDF mixture."""
+    m = n-1
+    rho = mp.exp(T*(AR[j-1]+AR[j]))
+    errors = []
+    atoms = []
+    for l, r in enumerate(AR):
+        a = mp.exp(2*T*r)
+        mean = evaluate(H, a, 1)/evaluate(H, a)
+        for q in range(-10, 11):
+            z = a*mp.exp(2*T*q)
+            # Expand according to the position of the moving pole.
+            if z > rho:
+                row = [(k, (-z)**(k-j)) for k in A if k <= j]
+                double = mp.fsum(A[k]*v*(j-k+1) for k, v in row)
+            else:
+                row = [(k, -(-z)**(k-j)) for k in A if k > j]
+                double = mp.fsum(A[k]*v*(j-k+1) for k, v in row)
+            one = mp.fsum(A[k]*v for k, v in row)/A[j]
+            check(one**2-double/A[j] > -mp.mpf("1e-45"), "repeat", q, l)
+            weight = mp.fsum((Ad[j]/A[j]*A[k]-Ad[k])*v
+                             for k, v in row)/A[j]
+            check(weight > 0, "weight", q, l)
+            atoms.append((weight, z, mean+m*q))
+
+    # Extract W/A on the annulus by circular quadrature. At a contour
+    # node, form E log H before multiplying by the coefficient weight.
+    base = moment = 0
+    sample = {i: mp.mpf(0) for i in targets}
+    count = 160
+    for k in range(count//2):
+        w = rho*mp.exp(2*mp.j*mp.pi*(k+mp.mpf("0.5"))/count)
+        f = evaluate(A, w)
+        num = f+evaluate(Ad, w, 1)-evaluate(Ad, w)*evaluate(A, w, 1)/f
+        val = num/(w**j*A[j]) * (mp.mpf(2)/count)
+        base += mp.re(val)
+        moment += mp.re(val*evaluate(H, -w, 1)/evaluate(H, -w))
+        for i, (b, _) in targets.items():
+            sample[i] += mp.re(val/(1-w/b))
+
+    check(0 < base < 1, "base")
+    errors.append(abs(base+mp.fsum(wt for wt, _, _ in atoms)-1))
+    avg = moment+mp.fsum(wt*h for wt, _, h in atoms)
+    errors.append(abs(avg-mixed/2-m*(j+D)/n))
+    for i, (b, cdf) in targets.items():
+        check(0 < sample[i] < base, "coefficient ratio", i)
+        estimate = sample[i]+mp.fsum(wt*b/(b+z) for wt, z, _ in atoms)
+        errors.append(abs(estimate-cdf))
+    check(max(errors) < mp.mpf("1e-18"), "law", errors)
+    print("  distribution mean", mp.nstr(avg, 10),
+          "mixture error", mp.nstr(max(errors), 4))
+
+
 def compare(n, T, D, j):
     m = n-1
     x = [mp.mpf(0)]*n
@@ -91,23 +144,34 @@ def compare(n, T, D, j):
     mixed = (slope(T+h)-slope(T-h))/(2*h)
     G = [(Aplus[k]-Aminus[k])/(2*h*A[k]) for k in range(n)]
     plus = minus = 0
+    targets = {}
     for i in range(j-12*m, j+12*m):
         q, l = divmod(i, m)
         s, v = S[l]+q, means[l]+n*q
+        tail = mp.mpf(0)
         for k in (range(j-22, j) if i >= j else range(j+1, j+23)):
             b, a = divmod(k, n)
             delta = G[a]-2*T*b-G[j]
             ratio = A[a]/A[j]*mp.exp(-T*(n*b*b+2*b*(a+D))+2*T*s*(k-j))
             term = ratio*((v-D-k)*delta-1)
+            tail += term
             if i >= j:
                 plus += term
             else:
                 minus += term
+        if j-3 <= i <= j+2:
+            cdf = 1-tail if i >= j else tail
+            check(0 < cdf < 1, "CDF", i)
+            if i-1 in targets:
+                check(targets[i-1][1] < cdf, "CDF order", i)
+            targets[i] = (mp.exp(2*T*s), cdf)
     residuals.append(abs(mixed-2*(plus-minus+(j-m*D)/n)))
 
     # Moving zeros with separated endpoints. Check the coefficient
     # ratio derivative by a second, independent differentiation in T.
     AR = zeros(A, T, n, R[0])
+    Ad = {k: (Aplus[k]-Aminus[k])/(2*h) for k in A}
+    check_law(A, Ad, AR, H, T, j, n, targets, mixed, D)
     Ahi, Alo = value(D, T+h), value(D, T-h)
     rates = []
     columns = []
@@ -184,7 +248,76 @@ def check_angles(n, b):
           "upper bound", mp.nstr(bound, 8))
 
 
+def check_pair(collision):
+    """Compare marked mixed derivatives with deletion and duplication."""
+    x = [mp.mpf(k)/100 for k in ([5, 5, 41] if collision else [5, 22, 41])]
+    y = [mp.mpf(k)/100 for k in ([8, 31, 31] if collision else [8, 31, 53])]
+    T = mp.mpf(9)
+    h = mp.mpf("1e-11")
+    n = len(x)
+
+    def sine(u):
+        a = mp.mpf(1)
+        for i, z in enumerate(u):
+            a *= mp.factorial(u[:i].count(z))
+            for v in u[:i]:
+                a *= mp.pi if v == z else mp.sin(mp.pi*(z-v))
+        return a
+
+    def norm(u, v):
+        scale = sine(u)*sine(v)
+        return {j: z/scale for j, z in polynomial(u, v, T).items()}
+
+    P = norm(x, y)
+    M = mp.matrix(n, n)
+    errors = []
+    w = mp.mpf("1.4")
+    for p in range(n):
+        for q in range(n):
+            def move(i, k):
+                u, v = x.copy(), y.copy()
+                u[p] += h*i
+                v[q] += h*k
+                return norm(u, v)
+
+            pp, pm, mp0, mm = [move(i, k) for i in [1, -1] for k in [1, -1]]
+            M[p, q] = mp.log(pp[0]*mm[0]/(mp0[0]*pm[0]))/(4*h*h)
+            check(M[p, q] > 0, "mixed coefficient", p, q)
+            if (p, q) != (0, 1):
+                continue
+            small = norm(x[:p]+x[p+1:], y[:q]+y[q+1:])
+            large = norm(x+[x[p]], y+[y[q]])
+            cross = mp.log(evaluate(pp, w)*evaluate(mm, w)
+                           /(evaluate(pm, w)*evaluate(mp0, w)))/(4*h*h)
+            ratio = (mp.pi**2*evaluate(small, -w)*evaluate(large, -w)
+                     / evaluate(P, w)**2)
+            errors.append(abs(cross-ratio))
+
+            def quotient(b, a, c):
+                f = {k: (a[k]-c[k])/(2*h) for k in a}
+                A = {k: (a[k]+c[k])/2 for k in a}
+                rate = evaluate(f, b)/evaluate(A, b)
+                return mp.fsum((rate*A[k]-f[k])*b**k
+                               for k in A if k <= 0)/A[0]
+
+            cdf = []
+            for r in zeros(small, T, n-1):
+                b = mp.exp(2*T*r)
+                cdf.append((quotient(b, pm, mm)-quotient(b, pp, mp0))
+                           /(2*h*M[p, q]))
+            check(0 < cdf[0] < cdf[1] < 1, "marked CDF", cdf)
+    for p in range(n):
+        errors.append(abs(mp.fsum(M[p, :])-2*T))
+        errors.append(abs(mp.fsum(M[:, p])-2*T))
+    check(max(errors) < mp.mpf("1e-17"), "pair", errors)
+    print("marked pair", "coincident" if collision else "distinct",
+          "max error", mp.nstr(max(errors), 4),
+          "CDF", [mp.nstr(x, 6) for x in cdf])
+
+
 if __name__ == "__main__":
+    check_pair(False)
+    check_pair(True)
     for n, T, j in [(3, 8, 1), (4, 6, 1), (4, 12, 1), (5, 10, 1)]:
         compare(n, mp.mpf(T), mp.mpf(j)/(n-1), j)
     compare(4, mp.mpf(8), mp.mpf("0.41"), 2)

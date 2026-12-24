@@ -65,8 +65,9 @@ Two rotations in a complex plane give a geometric bound for every
 positive time. Comparing the tests at the center and on the edges
 gives an analytic proof of geodesic increase for **all n ≥ 10**
 without degree tables. It uses different estimates across time.
-Section 8 identifies the remaining sign question for a single
-edge argument in all degrees.
+Sections 8–10 express a mixed derivative as the difference between
+an expected winding index and the target index. The location of
+the mean remains the open step in this approach.
 
 ### Heat peaks on a positive fraction of the center
 

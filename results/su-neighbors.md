@@ -13,8 +13,8 @@ The overall geodesic conclusion was already known from degree four.
 
 The proof does not give the same witness at all times. The proof of
 the fixed first slope for all n ≥ 4 still uses separate ranges.
-The two sums in Proposition 8.1 give a concrete test for a proof
-using one differential inequality throughout.
+Theorem 9.1 reduces a possible proof by one differential inequality
+to the location of the mean of an integer-valued random variable.
 
 ## How the proof works
 
@@ -40,6 +40,26 @@ using one differential inequality throughout.
   gives a lower bound on the mean. Lemma 7.2 keeps a finite
   time increment in that comparison. It prevents loss in the
   harmonic sum when the degree is large. The bounds are incompatible.
+- **Theorem 9.1** proves that the two sums in Proposition 8.1 are
+  expectations of the positive and negative parts of the same
+  difference Lⱼ − j. An annulus chosen according to the extracted
+  coefficient gives a positive mixture. The argument also handles
+  a repeated division by the same linear factor.
+- **Theorem 10.1** extends the law to an individually marked source
+  and target with arbitrary surrounding configurations. The mixed
+  logarithmic derivatives of a fixed winding coefficient are
+  strictly positive. Dividing the matrix by twice the inverse time
+  gives row and column sums one.
+
+## What would complete the fixed slope argument
+
+Let T = π²/t. At D = 1/(n−1), half the T derivative of the logarithmic
+edge slope equals E[L₁] − 1. Showing E[L₁] < 1 would suffice, even if
+one only proves it at a hypothetical first zero of the slope as T
+increases. The sign is known at both ends of the time axis. Strict
+increase of the distribution function in its integer argument does
+not locate the mean relative to one. In degree three symmetry gives
+equality. This is a useful check on any proposed strict inequality.
 
 ## Reproduction
 
@@ -57,7 +77,9 @@ coefficients across the four endpoint comparisons have integer parts
 
 The second uses Python 3.12 and mpmath 1.3.0. It compares the identities
 with finite differences of a truncated Laurent determinant, including a
-point away from the feet. It also uses discrete Fourier extraction
+point away from the feet. It checks the probability mixture against
+the mixed derivative and tests the marked pair identity with both
+separate and coincident endpoints. It also uses discrete Fourier extraction
 from determinants on the unit circle to check the angular inequality
 in degrees 5, 8, 10 and 12. The numerical tests have no rigorous
 truncation or roundoff bounds and do not certify unsampled parameters.

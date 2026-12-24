@@ -55,6 +55,9 @@ beta mean. It proves the short-time sign from degree five up
 without a lattice expansion. Combining center and edge tests
 with a comparison at a later heat time gives a proof of geodesic
 increase for all degrees at least ten without degree tables.
+Finally we represent a mixed derivative by the mean of a
+probability law on the integers. The construction extends to
+individually marked sources and targets.
 \end{abstract}
 \maketitle
 
@@ -80,6 +83,9 @@ continuity positive just inside the minimizing ray
 is known by estimates in separate ranges \cite{FX}.
 
 We derive formulas valid without restrictions on degree or time.
+Theorem~\ref{thm:distribution} converts the mixed derivative
+of the edge logarithm into an expectation. Its proof requires
+a coefficient inequality for division by a repeated factor.
 Theorem~\ref{thm:ten} gives another proof of failure of geodesic
 decrease for all $n\ge10$ by bounding the same spectral mean
 from two sides. It allows the witness to vary. A uniform sign
@@ -1203,9 +1209,323 @@ minor argument proves the strict order in \eqref{eq:convex}.
 It does not by itself compare $U_j^-$ and $U_j^+$, where
 differentiation also acts on the probability weights.
 
+\section{A probability law for the mixed derivative}\label{sec:law}
+We prove that each inner sum over $k$ in Section~8 is strictly
+positive. The resulting comparison concerns the mean of a
+single integer-valued random variable.
+
+\begin{theorem}\label{thm:distribution}
+Fix $j\in\Z$, $T>0$, $0<D<1$. As a function of $i\in\Z$,
+\[
+ r_{ji}=-\partial_D\tau_{ji}
+\]
+is strictly increasing from zero to one. Write $L_j$ for an
+integer-valued variable with $\Pr(L_j\le i)=r_{ji}$, suppressing
+$D,T$. It has exponentially decreasing tails and
+\begin{align}
+ U_j^-&=\E(j-L_j)_+,\qquad U_j^+=\E(L_j-j)_+,\\
+ \tfrac12\partial_T\partial_D\log F_j(D)
+    &=\E L_j-\frac mn(j+D).\label{eq:pressure}
+\end{align}
+Thus at $D=j/m$ the sign in \eqref{eq:diff} is the sign of
+$\E L_j-j$.
+\end{theorem}
+
+The proof uses an annulus determined by the \emph{coefficient}
+being extracted. On this annulus a reciprocal determinant has
+coefficients of one sign after reflection. The same choice of
+annulus also controls what happens when one factor is divided out
+twice.
+
+\subsection{A coefficient inequality with a repeated factor}
+Use $\alpha_l$ from Section~4 and define the functional
+\[
+ \mathcal L_j(g)=\frac{[w^j](A g)}{A_j}
+ \quad\text{on }\alpha_{j-1}<|w|<\alpha_j,\qquad
+ \phi_l(w)=\frac1{1+w/\alpha_l}.
+\]
+The product of $A$ takes the form
+\[
+ A=C\prod_{l\ge0}(1+w/\alpha_l)
+     \prod_{l<0}(1+\alpha_l/w),\qquad C>0 .
+\]
+Indeed for $D=0$ after normalization this holds by inversion for
+$N$, with no monomial. The integer monomial exponent is locally
+constant by continuity of the products after dividing out the
+common zero at zero displacement, hence stays zero with the
+chosen indices.
+
+\begin{lemma}\label{lem:repeat}
+For all $k,l$,
+\[
+ C_{lk}=\mathcal L_j(\phi_l)\mathcal L_j(\phi_k)
+              -\mathcal L_j(\phi_l\phi_k)\ge0,
+\]
+strictly for $l\ne k$.
+\end{lemma}
+\begin{proof}
+For distinct factors, in the notation of Lemma~\ref{lem:order},
+$A_j^2 C_{lk}=uv(d_{j-1}^2-d_j d_{j-2})>0$.
+For a repeated factor take finite truncations. After shifting
+the monomial, suppose the polynomial is
+$P(w)=\prod_{a=1}^M(1+\lambda_a w)$ with
+$\lambda_1>\cdots>\lambda_M>0$. Extract at degree $h$ on the
+annulus with exactly $h$ poles inside. The index shift agrees with
+this count: retaining $-p\le l<q$ gives $h=p+j$.
+
+First let the repeated division use a pole outside the circle,
+with $\lambda$ the corresponding parameter. Write $t_k$ for the
+Taylor coefficients of $P/(1+\lambda w)^2$, zero for $k<0$.
+The required difference times $([w^h]P)^2$ is
+$\lambda^2(t_{h-1}^2-t_ht_{h-2})$ by expansion.
+After one cancellation there are at least $h$ factors with
+parameters larger than $\lambda$. We claim that division by
+$1+\lambda w$ leaves a nonnegative, log concave sequence through
+degree $h$.
+
+To see this, start with exactly $h$ such factors, writing
+$\lambda_a=\lambda+\delta_a$ and using the elementary symmetric
+functions $e_i$ of the $h$ positive differences. The quotient is
+\[
+ \sum_{i=0}^{h} e_i w^i(1+\lambda w)^{h-i-1}.
+\]
+It has positive coefficients through $h$. For $h\ge2$ its last
+three in that range, in descending order, are
+\[
+ e_h,\qquad \sum_{r=1}^h e_{h-r}\lambda^{r-1},\qquad
+ \sum_{s=2}^h(s-1)e_{h-s}\lambda^{s-2}.
+\]
+The middle square dominates the product of the other two
+coefficientwise in $\lambda$. Indeed for $2\le s\le h$ the square
+has $s-1$ terms at power $s-2$, each at least $e_h e_{h-s}$ by
+log concavity of the elementary symmetric functions. The earlier
+inequalities follow by induction on $h$, multiplying the previous
+quotient by the last linear factor. The assertion is immediate
+for $h=0,1$. Multiplication by each further positive linear factor
+preserves log concavity through $h$ by the two-row minor formula
+for convolution, or by direct expansion.
+
+For a pole inside the circle reverse the polynomial and replace
+$w$ by $1/w$. The functional now extracts at $M-h$ and the
+factor $\phi_l$ is replaced by one minus the new factor. This
+does not change the difference since $\mathcal L_j(1)=1$.
+Finally take limits on any fixed circle in the given annulus.
+\end{proof}
+
+\subsection{A third determinant}
+Write $V(D,w)$ for the determinant of size $n+1$ with the same
+confluent start and with end rows at $0$ of orders $0,\ldots,m-1$
+followed by the rows at $D$ of orders $0,1$. Use the twist and
+overall sign belonging to size $n+1$. Its Laurent coefficients
+are strictly positive by the group formula \cite[Section~2]{W}.
+Write $G=\partial_D\log A$ and put
+\[
+ W=A^2(1+EG).
+\]
+Then the complementary minors identity gives
+\begin{equation}\label{eq:three}
+ W(w)=\frac{H(-w)V(D,-w)}{2T}.
+\end{equation}
+Indeed in the translated determinant $A(s,D,w)$ the $s$
+derivative advances only the last column, and the $D$ derivative
+advances only the last row. Thus
+$A^2\partial_s\partial_D\log A(s,D,w)|_{s=0}=-H(-w)V(D,-w)$.
+The sign comes from the two adjacent determinant sizes.
+Translation by \eqref{eq:translate} gives the left side as $-2TW$.
+
+For our fixed $j$ put
+\[
+ \mathcal Q(w)=(-1)^j\frac{W(-w)}{A(D,-w)},\qquad
+ \eta=\frac{[w^j]\mathcal Q}{A_j}.
+\]
+On the chosen annulus every Laurent coefficient of $\mathcal Q$
+is strictly positive. This remains true after deleting a factor
+$1+w/b_i$ from $H(w)$. Indeed in the reciprocal of $A(D,-w)$
+write each factor in the variable $w$ or $1/w$ that gives a
+convergent geometric series. Moving the splitting index in the
+product from $0$ to $j$ leaves a monomial of sign $(-1)^j$.
+The other factors in \eqref{eq:three} have positive coefficients.
+In particular $\eta>0$. Define
+\[
+ e_{ji}=\frac{[w^j](\mathcal Q/(1+w/b_i))}{[w^j]\mathcal Q}.
+\]
+These numbers lie strictly between zero and one and increase with
+$i$. Subtract the two fractions \emph{before} extracting, to get
+a positive multiple of $w$ times the product with both factors
+deleted. They tend to zero and one at the two ends by uniform
+convergence on a circle inside the annulus, choosing a radius
+different from every $b_i$.
+
+\subsection{The mixture formula}
+Write $s_l=\partial_D\log\alpha_l>0$ and $d_l=\sum_k s_k C_{lk}$.
+Then
+\begin{equation}\label{eq:mix}
+ r_{ji}=\eta e_{ji}+\sum_l d_l\frac{b_i}{b_i+\alpha_l},
+ \qquad \eta+\sum_l d_l=1 .
+\end{equation}
+All the weights are strictly positive.
+\begin{proof}[Proof of \eqref{eq:mix} and Theorem~\ref{thm:distribution}]
+Set
+\[
+ g_i(w)=\frac{v_i-D-E\log A(w)}{1-w/b_i}
+     =\sum_l\frac{b_i}{b_i+\alpha_l}\phi_l(w).
+\]
+For the equality use \eqref{eq:pin} and subtract logarithmic
+derivatives of the product at $b_i,w$.
+We have $\mathcal L_j(g_i)=\tau_{ji}$ by coefficient extraction
+and
+\[
+ \partial_D g_i=-\frac{W(w)}{(1-w/b_i)A(w)^2}.
+\]
+The product for $A$ gives
+$G=\partial_D\log C+\sum_l s_l(\phi_l-\oneof{l\ge0})$.
+Consequently
+\begin{align*}
+ -\partial_D\tau_{ji}
+ &=-\mathcal L_j(\partial_D g_i)
+   +\mathcal L_j(G)\mathcal L_j(g_i)-\mathcal L_j(Gg_i)\\
+ &=\eta e_{ji}+\sum_l d_l\,b_i/(b_i+\alpha_l).
+\end{align*}
+All differentiations can use the same circle locally in $D$.
+The $s_l$ are periodic and strictly positive by
+\cite[Theorem~2.1]{W}. The centered functions
+$\phi_l-\oneof{l\ge0}$ decay geometrically in both tails on
+this circle. Constants cancel in each argument of $C_{lk}$,
+giving absolute summability of the double series and geometric
+tails for $d_l$. Positivity follows from Lemma~\ref{lem:repeat}.
+
+By the lower-tail formula for $\tau_{ji}$ its negative derivative
+tends to one as $i\to+\infty$: the diagonal term is $v_i-D-j$
+and all other terms and their derivatives tend to zero.
+At $-\infty$ use the upper tail to get zero. Both errors are
+exponentially small as in Section~3. Taking the first limit in
+the mixture proves normalization, and strict increase now follows
+term by term. In Section~8 the inner sum at $i<j$ equals $r_{ji}$,
+and that at $i\ge j$ equals $1-r_{ji}$ by differentiation.
+Summing the tails gives the two expected distances. Keeping the
+elementary term $(j-mD)/n$ in the proof of
+Proposition~\ref{prop:diff} gives \eqref{eq:pressure}.
+\end{proof}
+
+There is a direct formula for the mean in this theorem:
+\begin{equation}\label{eq:moment}
+ \E L_j=\eta\frac{[w^j](\mathcal Q\,E\log H)}{[w^j]\mathcal Q}
+                +\sum_l d_l h(\alpha_l).
+\end{equation}
+Indeed sum $\oneof{i\ge0}-r_{ji}$ over $i$ in \eqref{eq:mix}.
+The logarithmic derivative of $H$ gives both terms by its
+product, and the exponential tails justify summation. The
+coefficient quotient is the conditional mean of the winding
+from $H$ in the positive product defining $\mathcal Q$, given
+total $j$. One may normalize all factors at any positive tilt
+inside the annulus.
+
+Thus a single sufficient inequality for all degrees $n\ge4$
+would be $\E L_1<1$ at $D=1/m$, even just at a putative first
+zero in $T$ of the edge slope. The mixture proves strict order
+of the distribution function in its integer argument. The
+location of its mean relative to $1$ still needs a comparison.
+
+\section{A marked pair at arbitrary endpoints}\label{sec:general}
+
+The mechanism behind Theorem~\ref{thm:distribution} also resolves
+the mixed derivatives with respect to individual endpoints. For
+this section use the normalized determinant
+\[
+ P(w)=\frac{\det\big[\sum_{k\in\Z}((-1)^{n-1}w)^k
+ e^{-T(y_a-x_b+k)^2}\big]_{a,b=1}^n}{\delta(x)\delta(y)},\qquad
+ \delta(x)=\prod_{a<b}\sin\pi(x_b-x_a),
+\]
+for any $x,y\in\R^n$ with removable collisions. Here $P_j=[w^j]P$
+and $n\ge2$. Distinguish the coordinates $\xi=x_p$, $\zeta=y_q$.
+Use $P^-$ for the normalized size $n-1$ determinant omitting the
+two marked coordinates, and $P^+$ for the size $n+1$ determinant
+duplicating both. As usual each size takes its own twist. Write
+$-b_i$ for the ordered zeros of $P^-$, and put $f=\partial_\xi\log P$.
+
+\begin{theorem}\label{thm:pair}
+For all endpoints and integers $j$, the mixed derivative
+$M_{pq}=\partial_\xi\partial_\zeta\log P_j$ is strictly positive.
+The matrix $M/(2T)$ is doubly stochastic. Moreover, as $i$ increases,
+\[
+ -\frac1{M_{pq}}\partial_\zeta
+ \left(\frac{[w^j]\left(P(w)\dfrac{f(b_i)-f(w)}{1-w/b_i}\right)}{P_j}
+ \right)
+\]
+strictly increases from zero to one. This is a distribution
+function for each marked pair, with a mixture as in \eqref{eq:mix}.
+\end{theorem}
+
+\begin{proof}
+The mixed identity with the present normalization is
+\begin{equation}\label{eq:mark}
+ P^2\partial_\xi\partial_\zeta\log P
+       =\pi^2 P^-(-w)P^+(-w).
+\end{equation}
+First take distinct points modulo one in each list. In the
+unnormalized matrix append the derivatives of the marked column
+and row and their mixed derivative at the new corner.
+Complementary minors give its determinant times the determinant
+with the marked row and column removed, with sign $(-1)^{p+q}$.
+This is the mixed logarithmic derivative times the square of
+the original determinant, since normalization has zero mixed
+logarithmic derivative. The sine products from omission and
+appending an infinitesimally displaced copy, divided by the
+original sine product squared and by the infinitesimal, give
+$(-1)^{n-p}\pi$ for the sources and $(-1)^{n-q}\pi$ for the
+targets. This gives \eqref{eq:mark}, also at collisions by
+continuity of the normalized determinants. In particular
+$\partial_\zeta f(b_i)=0$ and the $b_i$ themselves are independent
+of the marked pair.
+
+Order the zeros $-\alpha_l$ of $P$ by choosing the product
+splitting index so there is no monomial, which is always possible
+by shifting the index. Use $\mathcal L_j,\phi_l,C_{lk}$ from
+Section~9 with $P$ in place of $A$. Lemma~\ref{lem:repeat}
+applies without change. Put
+\[
+ t_l=-\partial_\xi\log\alpha_l>0,\qquad
+ s_l=\partial_\zeta\log\alpha_l>0
+\]
+by \cite[Theorem~2.1]{W}. In the product expansion $f$ has
+coefficients $-t_l$ on $\phi_l-\oneof{l\ge0}$ up to a constant,
+whereas $\partial_\zeta\log P$ has coefficients $s_l$.
+Consequently the difference quotient in the theorem, before
+multiplication by $P$, equals
+$\sum_l t_l b_i\phi_l/(b_i+\alpha_l)$.
+Repeat the calculation of \eqref{eq:mix} using
+\[
+ \mathcal Q(w)=(-1)^j\pi^2 P^-(w)P^+(w)/P(-w),\qquad
+ \eta=[w^j]\mathcal Q/P_j,\qquad d_l=t_l\sum_k s_k C_{lk}.
+\]
+The negative derivative in the statement, before division by
+$M_{pq}$, is
+$\eta e_{ji}+\sum_l d_l b_i/(b_i+\alpha_l)$ with $e_{ji}$
+defined using this $\mathcal Q$.
+The positivity, strict increase and convergence arguments of
+Section~9 still apply. The total mass is exactly
+\[
+ M_{pq}=\mathcal L_j(\partial_\zeta f)+
+       \mathcal L_j(f\,\partial_\zeta\log P)
+       -\mathcal L_j(f)\mathcal L_j(\partial_\zeta\log P)
+       =\eta+\sum_l d_l>0
+\]
+by \eqref{eq:mark}. Finally adding $s$ to all $y_a$ multiplies
+$P_j$ by $\exp(-Tns^2-2Ts(j+\sum_a(y_a-x_a)))$.
+Differentiate in $s$ and in $\xi$ to get the row sum $2T$.
+Shifting all sources gives the column sum.
+\end{proof}
+
+With a common source, symmetry gives $M_{pq}=2T/n$.
+The sum of the source derivatives of $\log P$ equals
+$2T(\sum_a(y_a-x_a)+E\log P)$. Hence the pair law specializes
+to the law of Theorem~\ref{thm:distribution} for the endpoint
+configuration of this paper.
+
 \section*{Checks and disclosure}
 The accompanying script compares the formulas with direct
-differentiation of truncated Gaussian determinants. A second
+differentiation of truncated Gaussian determinants. It also tests the
+marked identity with separate and coincident endpoints. A second
 script reproduces the polynomial comparison by rational arithmetic.
 The determinant experiments do not enter the proofs. AI generated the arguments, writing and
 code for this research draft. The results have not undergone

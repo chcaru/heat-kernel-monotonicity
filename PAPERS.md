@@ -123,7 +123,9 @@ It covers n ≥ 10 with the same hypotheses and constants and permits
 the witness to change. The fixed-point statement still needs the
 other arguments. Review the two determinant identities, the projection
 onto ordered eigenvalues, the rotations in Section 6 and the comparison
-at two heat times in Lemma 7.2. Do not count the same geodesic theorem
+at two heat times in Lemma 7.2. Check the annulus used for the
+repeated factor in Lemma 9.2 and the marked extension in Theorem
+10.1 together with the winding paper. Do not count the same geodesic theorem
 as a separate alphaXiv result.
 
 ### Heat peaks on the center of SU(n)
@@ -412,8 +414,9 @@ and the interval primitives they import.
   for all n ≥ 4 without degree ranges or interval computations?
   Can one prove that the masses in Theorem 9.1 of the [winding
   note](paper/su-winding.pdf) are nonuniform by a direct inequality?
-  At a putative first zero of the slope, does the strict inequality
-  in [Section 8](paper/su-neighbors.pdf) follow from the tilted means?
+  Is E[L₁] < 1 at D = 1/(n−1) for every n ≥ 4 in
+  [Theorem 9.1](paper/su-neighbors.pdf), or at least at a hypothetical
+  first zero of the slope?
   Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
