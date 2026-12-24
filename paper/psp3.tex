@@ -16,7 +16,7 @@
 \newcommand{\spa}{\mathfrak{sp}}
 \newcommand{\un}{\mathfrak u}
 \newcommand{\one}{\mathbf 1}
-\hypersetup{pdftitle={An isolated time of geodesic heat kernel decrease on the simple group PSp(3)},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={Isolated times of geodesic heat kernel decrease in type C3},pdfauthor={Chris Caruso}}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
@@ -25,10 +25,13 @@
 \date{December 2026}
 \thanks{Research draft. AI generated the arguments, text and accompanying verification code.
 The results have not undergone independent peer review.}
-\title[An isolated time on the simple group $\PSp(3)$]{An isolated time of geodesic heat kernel decrease\\
-on the simple group $\PSp(3)$}
+\title[Isolated times of geodesic heat kernel decrease]{Isolated times of geodesic heat kernel decrease\\
+in type $C_3$}
 \begin{document}
 \begin{abstract}
+Each of the six irreducible adjoint compact symmetric spaces of
+restricted type $C_3$ has an isolated time of strict geodesic
+heat kernel decrease. We locate the last such time in each case.
 On the compact simple Lie group $\Sp(3)/\{\pm I\}$ there is exactly
 one positive time at which the heat kernel decreases along every
 minimizing geodesic from its pole. At every other time one of two
@@ -88,15 +91,20 @@ cover $\Sp(3)$ has strict decrease at every time \cite[Theorem 1.1]{L}.
 For the quotient the large-time obstruction already occurs in
 \cite[Section 5]{C}. The proof here is independent of these results.
 
-The two paths test a single scalar derivative. At short times three
+For the group, two paths test a single scalar derivative. At short times three
 Gaussian terms determine its sign. At the remaining times a change
 of polynomial basis exposes one sign change with a margin for the
 infinite tail. The resulting zero is only a candidate until the
 spatial test of Section~\ref{space}. We use the same angular polytope
 and subdivision method as in \cite[Section 4]{I}, now with coupled
-type $C_3$ characters. Two programs verify the finite inequalities.
+type $C_3$ characters. Two programs check the group inequalities.
 Sections~\ref{crit} and \ref{rise} describe the motion of a critical
 class and locate the largest rise in the density.
+Theorem~\ref{adj} extends the crossing and the five critical
+orbits to every adjoint space of restricted type $C_3$, including
+the exceptional space of type EVII. For these five additional
+spaces the proof determines the last good time and leaves open
+the possibility of earlier ones.
 
 \section{Minimizing logarithms and the two paths}\label{paths}
 
@@ -787,15 +795,321 @@ The second cover closes $747$ cells at depth at most $23$.
 It also checks the level and curvature enclosures in
 Lemma~\ref{data}.
 
+\section{An isolated time in every adjoint case of type \texorpdfstring{$C_3$}{C3}}\label{allC}
+
+The angular domain also leads to a result beyond groups.
+Consider an irreducible compact symmetric space of restricted type
+$C_3$ in its adjoint form, i.e.\ with the full coweight period lattice.
+Use angular coordinates with metric $|dr|^2$, restricted roots
+$\alpha/2$ for $\alpha$ in Section~\ref{short}, and multiplicities
+$m$ on $e_i\pm e_j$ and $\ell$ on $2e_i$ before this common rescaling.
+The polar density is $w$ up to normalization, and the radial
+generator is $\mathcal L$, where
+\[
+ w(r)=\prod_i|\sin r_i|^\ell\prod_{i<j}|\cos r_i-\cos r_j|^m,
+ \qquad \mathcal L=\Delta_r+\nabla\log w\cdot\nabla .
+\]
+This fixes the time scale, including for the nongroup spaces.
+The Cartan list gives the six possibilities below. For the
+covering types see \cite{Hel} and \cite[Tables 8.1--8.2]{Y}.
+The nongroup multiplicities are also tabulated for the noncompact
+duals in \cite[Appendix]{GH}. In these coordinates the simply connected
+period lattice is $2\pi\mathbb Z^3$ and the full one is
+$\pi\Lambda$ with $\Lambda$ as in Section~\ref{short}.
+Indeed these are $2\pi$ times the coroot and coweight lattices
+of the unscaled root system. The affine Weyl alcove in $x=r/\pi$
+on the cover is the ordered unit cube. The nontrivial covering
+translation adds $\pi\one$, or complements every angle after folding.
+Thus the shortest radial representatives on the quotient are
+precisely $\Omega$ by the same norm comparison as in
+Section~\ref{paths}. See \cite[Section 2]{C} for the general reduction.
+Isotropy moves every geodesic from the pole into a fixed
+maximal flat. In the order of the table, the simply connected
+covers have local models
+\[
+ \Sp(3)/\mathrm U(3),\quad
+ \operatorname{Gr}_3(\mathbb C^6),\quad \Sp(3),\quad
+ \mathrm{SO}(12)/\mathrm U(6),\quad
+ \operatorname{Gr}_3(\mathbb H^6),\quad E_7/(E_6\cdot\mathrm U(1)).
+\]
+For example, on either Grassmannian the adjoint form identifies
+a three-plane with its orthogonal complement.
+
+\begin{theorem}\label{adj}
+Each adjoint space in the table has a last good time $\tau$.
+It is the only good time in $[1/8,\infty)$ and satisfies
+$L<\tau<L+10^{-14}$ for the indicated $L$.
+\[
+\begin{array}{lrrrr}
+ \text{local type}&m&\ell&\dim&L\\ \hline
+ \mathrm{CI}&1&1&12&0.34312699828628\\
+ \mathrm{AIII}&2&1&18&0.28483637843474\\
+ \text{group}&2&2&21&0.37203870245436\\
+ \mathrm{DIII}&4&1&30&0.21277627172794\\
+ \mathrm{CII}&4&3&36&0.30951317063628\\
+ \mathrm{EVII}&8&1&54&0.14050464852273
+\end{array}
+\]
+At $\tau$ there is strict decrease in the interior of every
+nonconstant minimizing segment. The heat kernel has five
+Morse--Bott critical isotropy orbits, with the following normal
+dimensions and indices.
+\[
+ \begin{array}{c|cc}
+       &\text{normal dimension}&\text{index}\\ \hline
+ A & 3+6m+3\ell & 3+6m+3\ell\\
+ B & 3+2m+3\ell & 2+2m+2\ell\\
+ C & 3+2\ell & 0\\
+ E\sim D & 3+m+\ell &1+m\\
+ F & 3+3m & 2+3m
+ \end{array}
+\]
+The minimum set is the farthest-point set. The moving saddle and
+the conclusions of Theorem~\ref{maxrise} persist, using the
+corresponding closed bracket $[L,L+10^{-14}]$, isotropy in place
+of conjugation and the interval $(12.39,12.70)$ for the limiting ratio.
+\end{theorem}
+
+For the group, Theorem~\ref{main} treats all earlier times as well.
+The short-time Gaussian sign proof uses the group multiplicities.
+For the other five cases we leave open the number of good times
+below $1/8$. Together with strict decrease on the simply connected
+forms \cite[Sections 2--3]{C}, the theorem gives existence of a
+good time on every irreducible compact symmetric space of restricted
+type $C_3$, with the times rescaled for other metric conventions.
+
+\subsection*{The expansion with multiplicities}
+Let $\lambda_1\ge\lambda_2\ge\lambda_3\ge0$ be integers of even
+sum and set
+\[
+ \rho_m=(2m+\ell,m+\ell,\ell),\qquad
+ c_\lambda=|\lambda|^2+\langle\rho_m,\lambda\rangle,\qquad
+ K_t(r)=\sum_\lambda d_\lambda e^{-tc_\lambda}R_\lambda(r).
+\]
+Here $R_\lambda$ is the radial eigenpolynomial with leading
+orbit $\lambda$, normalized to $R_\lambda(0)=1$, and
+$d_\lambda=\|R_\lambda\|^{-2}$ in probability measure.
+For each positive root $\alpha$ with multiplicity $M$ put
+\[
+ x_\alpha=\langle\rho_m,\alpha\rangle/|\alpha|^2,\qquad
+ h_\alpha=2\langle\lambda,\alpha\rangle/|\alpha|^2 .
+\]
+The mass is
+\begin{equation}\label{mass}
+ d_\lambda=\prod_{\alpha>0}
+ \left[\left(1+\frac{h_\alpha}{x_\alpha}\right)
+ \prod_{j=1}^{M-1}
+ \left(1+\frac{h_\alpha}{x_\alpha+j-M/2}\right)\right].
+\end{equation}
+Indeed in the convention of Remling and R\"osler \cite{RR} take
+the variable $r/2$ and the weight $2\lambda$. Their eigenvalue
+is divided by four in our variables. Projection to the quotient
+retains precisely the even sums since all frequencies of a polynomial
+differ by roots in our coordinates. Orthogonality and the heat
+expansion are given in \cite[Sections 2--3]{RR}. The inverse
+squared norm at a root is proportional, by their formula for the
+$c$-function and Remark 2.7, to
+\[
+ y\frac{\Gamma(y+M/2)}{\Gamma(y+1-M/2)},\qquad y=x_\alpha+h_\alpha .
+\]
+Taking the ratio at $\lambda$ and $0$ gives \eqref{mass} since
+the gamma quotient is a product of $M-1$ factors.
+
+To compute $R_\lambda$ start with $M_\lambda$ in the notation
+of Section~\ref{space}. Use \eqref{strings} with denominator
+$c_\lambda-c_\nu$ and multiply the numerator by $M/2$ for each
+root. Divide by the sum of the resulting coefficients.
+This follows from the reflection calculation there, since the root
+term of $\mathcal L$ is now $(M/2)\cot(\langle\alpha,r\rangle/2)
+\dd_\alpha$. In particular the coefficients are nonnegative and
+all component frequencies have absolute value at most $\lambda_1$.
+
+\subsection*{Time and space bounds}
+Use $\lambda^0=(1,1,0)$, $c_0=c_{\lambda^0}=2+3m+2\ell$
+and $d_0=d_{\lambda^0}$ for the rest of the section. This is the first
+nonconstant level, since the only competing minimal coordinate
+choice is $(2,0,0)$ and its cost exceeds $c_0$ by $2+m$.
+As in Section~\ref{paths}, test the common-angle derivative at
+$\pi E$. This time use
+\[
+ q=e^{-t},\quad b=e^{-1/8},\qquad
+ T(q)=e^{c_0t}S(t)/d_0,\quad
+ V_t(x)=-e^{c_0t}J_t(x)/(\pi d_0).
+\]
+For the temporal test truncate at $c_\lambda\le C_0$.
+The table gives the number of nonconstant weights $n$, the index
+$j_0$ of the first negative Bernstein coefficient in degree
+$C_0-c_0$ on $[0,b]$ and the spatial subdivision statistics.
+\[
+\begin{array}{cc|rrr|rr}
+ m&\ell&C_0&n&j_0&\text{cells}&\text{depth}\\ \hline
+ 1&1&420&380&331&2360&21\\
+ 2&1&500&432&416&3315&22\\
+ 2&2&520&422&397&887&17\\
+ 4&1&580&430&516&6796&25\\
+ 4&3&600&390&483&731&16\\
+ 8&1&800&489&760&38595&30
+\end{array}
+\]
+
+Here are the bounds used in \texttt{check\_c3.py}. Put
+$k=c_\lambda-c_0$, $a=\lambda_1$ and $d=d_\lambda/d_0$.
+For each omitted weight use
+\[
+ \begin{array}{ll}
+ 2adk b^k &\text{for $T(bs)$ and its $s$ derivative on $[0,1]$,}\\
+ 2ad e^{-kL} &\text{for $T$ on the time bracket,}\\
+ a^3 d e^{-kL} &\text{for angular derivatives of order at most three}\\
+                 &\text{of the normalized kernel on the bracket.}
+ \end{array}
+\]
+The last bound concerns $e^{c_0t}K_t/d_0$ with constant frequency
+removed. Through $a=74$ evaluate the sums directly.
+For $a\ge75$, \eqref{mass} gives $d\le(1+4a)^{51}$ since
+each denominator in the individual fractions is at least $1/2$,
+$h_\alpha\le2a$ and $6m+3\ell\le51$. Use at most $4a^2$
+weights per shell and $a^2-28\le k\le4a^2$. The remainder in
+each bound is then at most
+\[
+ 64\cdot75^5\cdot301^{51}\exp\big(-0.12(75^2-28)\big).
+\]
+Indeed the shell bound with prefactor $32$ has successive ratio
+at most $(76/75)^{56}e^{-0.12\cdot151}<1/2$.
+
+The first two total errors are below $10^{-10}$ and $10^{-20}$,
+respectively. For a cosine product with frequencies $(i,j,h)$
+the common-angle derivative uses
+$-2(-1)^i j\sin(j\pi/4)\cos(h\pi/4)$ after summing symmetrically
+in $j,h$. The finite polynomial is negative at the earlier
+time and positive at the later one, with absolute margins
+above $10^{-16}$. The Bernstein coefficients are all greater than
+$10^{-6}$ before $j_0$ and all less than $-10^{-6}$ from $j_0$
+on. The frozen-tail argument of Proposition~\ref{unique}, replacing
+$942.5$ by $j_0-1/2$, proves uniqueness and positive time
+derivative at the zero for $t\ge1/8$.
+
+For space, collect the cosine products on the closed time bracket.
+For each product with coefficient $w_\nu$ and frequency $\nu$
+for which $w_\nu\|\nu\|_\infty^3<10^{-13}$ is certified, move
+that upper bound to the spatial error. The total is below $10^{-11}$.
+Use \eqref{jets} and test \eqref{test} over the initial
+tetrahedra as in Section~\ref{space}. To reduce overestimates in
+the Hessian test, let $g$ denote any needed partial of the
+\emph{retained} trigonometric sum, of order at most three.
+On an angular box $Q$ centered at $y$ use the enclosure
+\[
+ g(y)+\sum_i(Q_i-y_i)\,\dd_i g(Q).
+\]
+The fourth derivatives here act only on the finite sum. Its products
+are evaluated by successive matrix multiplications along the third,
+second and first axes using Arb enclosures. Then add the accumulated
+error through order three to the bound for $g$. The cell counts
+above certify the conclusion of Proposition~\ref{cover} at every
+listed bracket. Thus each zero gives strict decrease.
+
+\subsection*{Critical sets}
+Evaluate the normalized kernel with constant frequency removed as
+in Lemma~\ref{data}, now with factor $e^{c_0t}/d_0$. In every case
+the values at $C,E,B,F,A$ are strictly increasing in that order.
+For its angular Hessian $H$ the tests in \texttt{vertices} give
+\[
+\begin{array}{c|l}
+ A&H_{11}<0\\
+ B&H_{11}>0>H_{22}\\
+ C&H_{11},H_{22},H_{33}>0\\
+ E&H_{11}>(H_{22}+H_{23})/4>0,\quad H_{22}-H_{23}<0\\
+ F&H_{11}+2H_{23}>0>H_{11}-H_{23}.
+\end{array}
+\]
+The two splitting quantities in Lemma~\ref{data}, using the present
+$V_t$, exceed $0.015$. The tested value of
+$1+8H_{11}/(H_{22}+H_{23})$ at $E$ lies in $(12.39,12.70)$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{adj}]
+It remains to translate the angular Hessians to the spaces.
+At regular points the gradient of an invariant function is tangent
+to the flat. By continuity, criticality is equivalent to vanishing
+of the flat gradient even on the walls. The normal space of an
+isotropy orbit consists of the flat directions and the restricted
+positive root directions for which $\alpha\cdot r\in2\pi\mathbb Z$.
+At a critical point each such positive root adds $M$ copies of the Hessian eigenvalue in its
+flat normal direction $\alpha/|\alpha|$.
+
+For clarity, along a flat geodesic the Jacobi fields induced by
+isotropy in root direction $\alpha$ are parallel fields times
+a constant multiple of $\sin(\alpha\cdot r/2)$, by the curvature
+operator on the restricted root space \cite{Hel}. Hence at regular
+points the orbit metric in these frames has blocks proportional
+to $\sin^2(\alpha\cdot r/2)$. Its logarithmic length derivative
+in the gradient direction gives the orbit Hessian eigenvalue
+$\tfrac12\cot(\alpha\cdot r/2)\dd_\alpha K_t$. There are no
+mixed flat-orbit entries, since the flat is totally geodesic.
+At a wall, reflection symmetry gives zero normal derivative
+on the wall, so this eigenvalue tends to
+$\dd_\alpha^2 K_t/|\alpha|^2$. Equivalently take a regular
+straight-line approach in the flat and a convergent orthonormal
+frame along a subsequence. The nonvanishing Jacobi fields span
+the orbit tangent directions at the limit, and the remaining
+directions give the stated normal blocks.
+
+At $B$ the singular roots are all $2e_i$ and $e_2\pm e_3$.
+At $C$ they are $2e_1,2e_3$, at $E$ they are $2e_1,e_2-e_3$,
+and at $F$ they are the three differences. This yields exactly
+the normal dimensions and indices in the theorem. The arguments
+of Sections~\ref{crit} and \ref{rise} now apply without further
+spectral information. In particular the moving branch at
+$(\pi,a(t),a(t))$ keeps the two singular roots of $E$.
+\end{proof}
+
+\subsection*{Reproducing the extension}
+Use the same Python and \texttt{python-flint} versions as in
+Section~\ref{audit}. The first command proves the finite inequalities
+for all six cases. The second checks the exact spherical inputs
+by another method.
+\begin{verbatim}
+python verify/check_c3.py
+python verify/audit_c3.py
+\end{verbatim}
+
+Specifically, put $y_i=\cos r_i$. On symmetric polynomials
+the generator becomes
+\[
+ \sum_i\big((1-y_i^2)\dd_{ii}-(1+\ell)y_i\dd_i\big)
+ +m\sum_{i<j}
+ \frac{(1-y_i^2)\dd_i-(1-y_j^2)\dd_j}{y_i-y_j}.
+\]
+Use the permutation average $N_\lambda$ of the monomial $y^\lambda$.
+Pair exchanged exponents to cancel each difference in the denominator.
+The resulting matrix is triangular in total degree and then
+lexicographic order. Indeed, terms of the same degree other than
+the original orbit move exponents strictly inward between a pair,
+while the degree-lowering terms reduce total degree by two.
+All terms lie below the leading weight in dominance order, also
+seen by expanding powers of cosines and using the root strings.
+
+Recompute the eigenpolynomial $P=N_\lambda+\text{lower terms}$
+in this basis. Recover all required moments from
+$\int1=1$ and $\int\mathcal L N_\mu=0$, using the nonzero
+diagonal for $\mu\ne0$. By orthogonality to lower terms,
+$\int P^2=\int P N_\lambda$. Thus the exact contribution
+$P(\one)P/\int P^2$ uses no norm product formula.
+Expand by the binomial theorem and compare with
+$d_\lambda R_\lambda$ in the cosine basis, including the constant
+term. All $2543$ nonconstant weights agree. This second test
+checks the eigenpolynomials, costs and masses. The general
+time and space inequalities use the first program, with the
+separate checks in Section~\ref{audit} for the group case.
+
 \subsection*{Scope}
-The two paths exclude all but one time here because the scalar
-derivative has just one zero. A space with two isolated good
+On the group the two paths exclude all but one time because
+the scalar derivative has just one zero. A space with two isolated good
 times would need all analogous necessary tests to vanish together
 at two times and the spatial inequalities to hold at both.
 Whether a compact connected symmetric space can have a finite
 set of good times of size greater than one remains open in this work.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem{BM}A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
 \href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
@@ -811,5 +1125,17 @@ revision \texttt{242e0a7} (2026).
 \bibitem{M}D.~G. Maher,
 \emph{Wrapping Brownian motion and heat kernels I: compact Lie groups},
 \href{https://arxiv.org/abs/1005.4746}{arXiv:1005.4746}.
+\bibitem{GH}S.~K. Gupta and K.~E. Hare,
+\emph{The smoothness of orbital measures on noncompact symmetric spaces},
+\href{https://arxiv.org/abs/2009.13976}{arXiv:2009.13976}.
+\bibitem{Hel}S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+\bibitem{RR}H.~Remling and M.~R\"osler,
+\emph{The heat semigroup in the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\href{https://arxiv.org/abs/1003.2992}{arXiv:1003.2992}.
+\bibitem{Y}L.~Yang,
+\emph{Injectivity radius for non-simply connected symmetric spaces via Cartan polyhedron},
+\href{https://arxiv.org/abs/math/0703521}{arXiv:math/0703521}.
 \end{thebibliography}
 \end{document}

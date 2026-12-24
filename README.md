@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Simple group with one good time](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 ## Classification on compact symmetric spaces
 
@@ -32,9 +32,9 @@ Every excluded space has an interval of increase at every positive
 time except possibly a finite set. The next two papers give examples
 where that set consists of exactly one time.
 
-## An isolated time of geodesic heat kernel decrease on the simple group PSp(3)
+## Isolated times of geodesic heat kernel decrease in type C₃
 
-[Paper](paper/psp3.pdf) · [LaTeX](paper/psp3.tex) · [Verification](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py)
+[Paper](paper/psp3.pdf) · [LaTeX](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial calculation](verify/audit_c3.py)
 
 An irreducible compact symmetric space can have **exactly one good
 time**. On Sp(3) the heat kernel decreases along all shortest paths
@@ -51,6 +51,26 @@ through the cut. For nearby times the largest increase in density
 ends at the same cut point up to conjugacy. As equal time offsets
 shrink to zero, the ratio of the earlier increase to the later one
 tends to a number between 12.4 and 12.5.
+
+Theorem 9.1 gives an isolated time in **every irreducible adjoint
+compact symmetric space of restricted type C₃**. The table lists
+the last good time to six decimal places, with angular metric and
+generator as in Section 9. The paper gives brackets of width 10⁻¹⁴.
+
+| Local type | Dimension | Last good time, rounded |
+| --- | ---: | ---: |
+| CI | 12 | 0.343127 |
+| AIII | 18 | 0.284836 |
+| Group | 21 | 0.372039 |
+| DIII | 30 | 0.212776 |
+| CII | 36 | 0.309513 |
+| EVII | 54 | 0.140505 |
+
+Each has exactly one good time on **[1/8, ∞)** in these units.
+The group proof covers all earlier times too. For the other five
+the possible presence of earlier good times remains open. At each
+listed crossing the paper determines the five critical isotropy
+orbits, their indices and the two paths maximizing the rise nearby.
 
 ## A compact symmetric space with exactly one time of geodesic heat kernel decrease
 
@@ -315,6 +335,19 @@ checks the coefficients over ℤ[√2], divides Laurent polynomials
 for the characters and covers space with 747 tetrahedra. Both
 verify the critical values and curvature bounds. They share the
 geometric argument and the analytic tail estimates.
+
+For Theorem 9.1, run both commands below in the same environment.
+
+```
+python verify/check_c3.py
+python verify/audit_c3.py
+```
+
+The first checks the time and space inequalities for all six cases,
+including 52,684 tetrahedra. The second independently constructs all
+2,543 retained spherical polynomials and their spectral weights using
+exact polynomial integration. The second check covers the spectral
+inputs only.
 
 The [isolated-time proof](results/isolated.md) requires the first three
 programs below, tested with Python 3.12 and python-flint 0.9.0.
