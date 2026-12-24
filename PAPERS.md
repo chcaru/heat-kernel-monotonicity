@@ -83,16 +83,27 @@ each imported estimate in Section 4. For a self-contained submission
 move the two short moment calculations used here from the central
 peaks paper into the supplement.
 
-### Successive central heat peaks on SU(n)
+### Heat peaks on the center of SU(n)
+
+[Positive fraction](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)
+
+Combine the two central peak drafts as **one** independent follow-up
+to the classical groups paper. Lead with uniqueness for 1 ≤ k ≤ εn
+and the inverse-time inequality at the cut locus. Use the second
+draft for the finer expansion, ordering and the spatial transition
+at the peak in its smaller range. Retain the short uniform proof
+as supporting material for the classical groups paper.
+
+Review the slope variable and the limiting power in Theorem 2.2.
+In the positive fraction paper check the passage from four parity
+factors to the strip estimate, the averaged bound in Lemma 4.1,
+the cancellation at real zeros in Lemma 5.1 and the return to an
+individual Fourier coefficient in Section 6. Both drafts use
+analytic inputs from the classical groups paper.
+
+#### Successive central heat peaks
 
 [Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Checks and scope](results/su-peaks.md)
-
-A candidate for a separate follow-up after the classical groups paper.
-It uses that paper's analytic estimates and local orbit argument.
-Its main contributions are a growing range of central indices, a
-two-block Gaussian integral, and a lower bound on moving winding
-probabilities. Submit the short uniform note only as supporting
-material for the classical groups paper.
 
 Check the contour shift and the relative error after the oscillatory
 Gaussian integral in Proposition 2.1. Review the geometric mean
@@ -353,6 +364,7 @@ and the interval primitives they import.
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
+  Does the order of the peaks persist for 1 ≤ k ≤ εn?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

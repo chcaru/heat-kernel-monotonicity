@@ -1,0 +1,867 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat peaks on a positive fraction of the center of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat peaks on a positive fraction of the center]{Heat peaks on a positive fraction of the center of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60B20}
+\keywords{Heat kernel, inverse time, cut locus, winding number,
+discrete Gaussian ensemble, orthogonal polynomials}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dd}{\partial}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\begin{abstract}
+For some absolute $\epsilon>0$, at every central element
+$e^{2\pi i k/n}I$ of $\SU(n)$ with $1\le k\le\epsilon n$
+the heat kernel has exactly one critical time, a nondegenerate
+maximum. Its time is asymptotic to $2\pi^2 k/n^2$ for $k=o(n)$.
+An expanding-domain representation gives log concavity in inverse
+time after normalization, including the extra power at the cut
+locus. At later times we estimate a Casimir-weighted winding
+coefficient by tilting the discrete Gaussian determinant, averaging
+over neighboring sizes and returning to the specified size by a
+one-sided identity. The proof is analytic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $K_t$ denote the heat density from the identity for the
+generator $\Delta$ and Haar probability. On $\SU(n)$ take
+the metric $-\tr(XY)$ and put $z_k=e^{2\pi i k/n}I$.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute $\epsilon>0$ such that for all integers
+$n\ge2$ and $1\le k\le\epsilon n$ there is a time $\tau_{n,k}$
+with
+\[
+ \partial_t K_t(z_k)>0\quad(0<t<\tau_{n,k}),\qquad
+ \partial_t K_t(z_k)<0\quad(t>\tau_{n,k}),\qquad
+ \partial_t^2 K_t(z_k)|_{t=\tau_{n,k}}<0 .
+\]
+Uniformly in this range,
+\[
+ \tau_{n,k}=\frac{2\pi^2 k}{n^2}
+       \left(1+O\left(\frac{k}{n}\log\frac{en}{k}\right)\right).
+\]
+\end{theorem}
+
+Inversion gives the same assertion for $z_{n-k}$. At a central
+element the spatial differential vanishes and the Hessian is
+scalar by conjugation invariance and simplicity. Its trace is the
+time derivative. Thus the point is a strict local minimum before
+the peak and a strict local maximum afterwards. In particular
+every minimizing segment from the pole to it has a rise just
+before the endpoint after the peak.
+
+The case $k=1$ for every $n\ge5$ was treated in \cite{CG}.
+The growing range $k\le c(\log n)^{1/4}$ in \cite{PK} also has
+a finer expansion, ordering and a description at the degenerate
+spatial Hessian. Those refinements are not claimed here in the
+linear range. For $1\le k\le n/2$ the eventual derivative is
+negative precisely for $4k<n$ by the first two spectral levels
+\cite[Proposition 1.2]{PK}. The optimal range for uniqueness
+remains open. The constant in Theorem~\ref{thm:main} is not
+evaluated. The formulation for all $n$ uses the freedom to shrink
+$\epsilon$ to exclude bounded degrees.
+
+There are two main steps. First we obtain an inverse-time
+inequality for simply connected compact Lie groups. The correction
+at a cut point counts the roots reaching the outer wall.
+It gives an explicit initial test even in finite degree.
+Second, for large $nt$ we prove positivity of a growing set of
+Fourier coefficients after inserting the Casimir into a discrete
+Gaussian determinant. For the connection with winding numbers
+see Liechty and Wang \cite{LW}. A main issue is that a probability
+can be exponentially small even where its energy-weighted version
+has the desired sign. We compare them under a real tilt, chosen
+to put the specified coefficient at the mean. We use the
+factorization proved in \cite[Theorem 11.1]{CG}. No numerical
+inequality from the interval proofs is needed.
+
+\section{A bridge with moving walls}
+
+\begin{lemma}\label{lem:persp}
+Let $\Omega$ be a bounded convex open set in Euclidean space.
+For $a>0$, $x\in\Omega$ and $v\in a\Omega$ let $S(a,x,v)$
+be the Dirichlet heat kernel at time $1/a$ from $x$ to $v/a$
+divided by the free kernel at the same arguments. Then $S$ is
+jointly log concave in its three variables, and
+\[
+ S(a+h,x,v+h q)\ \ge\ S(a,x,v)
+ \quad(h\ge0,\ q\in\overline\Omega).
+\]
+\end{lemma}
+\begin{proof}
+For standard Brownian motion $W$, the process
+\[
+ (x+u v+\sqrt 2 W_u)/(1+a u),\qquad s=u/(1+a u),
+\]
+has the bridge law at time $s$, by its mean and covariance.
+The survival event is therefore
+\[
+ x+u v+\sqrt 2 W_u\in (1+a u)\Omega\quad (u\ge0).
+\]
+Inclusion gives the second assertion. At finitely many times the
+closed constraints describe a convex set jointly in the Brownian
+values and all parameters, by convexity of the cone over the set.
+Integrate their indicator against the Gaussian law using
+Pr\'ekopa's theorem \cite[Theorem 6]{Pr}. Take an increasing
+sequence of finite sets with dense union. By continuity this
+tests staying in the closure. A path hitting the boundary before
+its terminal time almost surely exits the closure, by a supporting
+hyperplane, the strong Markov property for Brownian motion and
+absolute continuity of a bridge before its endpoint. The endpoints
+are interior. This proves the result.
+\end{proof}
+
+There is related work on conditioned space-time Brownian motion
+in affine chambers \cite{De}. Here the useful variables are the
+slope $v$ and the expansion rate $a$ separately.
+
+\begin{theorem}\label{thm:inverse}
+Let $G$ be a simply connected compact semisimple Lie group of
+positive dimension $N$ with a bi-invariant metric. Use real roots
+so the eigenvalues of $\operatorname{ad}X$ are $i\alpha(X)$
+and zero. For a shortest logarithm $X$ in a closed dominant
+chamber put
+\[
+ c=|\rho|^2,\quad \rho=\tfrac12\sum_{\alpha>0}\alpha,\quad
+ d=\#\{\alpha>0:\alpha(X)=2\pi\},\qquad A=N/2+d,\quad L=|X|^2/4 .
+\]
+Then for $a>0$
+\begin{equation}\label{eq:inverse}
+ g_X(a)=\log K_{1/a}(\exp X)-c/a-A\log a+La
+\end{equation}
+is concave and strictly increasing. In particular
+\begin{align}
+ \partial_t\log K_t(\exp X)&<c-A/t+L/t^2,\label{eq:time}\\
+ \partial_a^2\log K_{1/a}(\exp X)&\le 2c/a^3-A/a^2 . \label{eq:curve}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+In the Lie algebra take the convex open set
+$\Omega=\{Y:\|\operatorname{ad}Y\|_{\rm op}<2\pi\}$ and the
+positive square root of the exponential Jacobian
+\[
+ j(Y)=\prod_{\alpha>0}
+        \frac{\sin(\alpha(Y)/2)}{\alpha(Y)/2}
+\]
+on a maximal torus, extended by conjugation. The closure of $\Omega$ consists
+of minimizing vectors by the simply connected alcove description
+\cite[Theorems 2.6 and 4.1]{Se}, with the factor of two for group
+roots. The interior has no other logarithm of the identity and
+the boundary maps to the cut locus.
+
+The Euclidean Dirichlet kernel from zero in $\Omega$ equals
+a constant times $e^{-ct}j(Y)K_t(\exp Y)$. Indeed on regular
+torus vectors the radial operators conjugate to the flat Laplacian
+and to that Laplacian plus $c$ by multiplication respectively by
+the product of positive roots and the Weyl denominator. The former
+is harmonic by alternation, the latter a sum of plane waves of
+squared frequency $c$. The quotient of the multipliers is $j$ up
+to a constant. This proves the equation by smooth extension. The
+boundary values vanish and the initial measure is a multiple of
+the point mass by normal coordinates. Dirichlet uniqueness gives
+the assertion. Compare the wrapping formula \cite{Ma} and the
+special unitary argument in \cite[Lemma 9.1]{CG}.
+
+For $\eta>0$ use Lemma~\ref{lem:persp} at $x=0$,
+$v=(a-\eta)X$, $a>\eta$. Along this line $S$ is log concave
+and nondecreasing. As $\eta\downarrow0$,
+\[
+ \eta^{-d} j((1-\eta/a)X)
+ \longrightarrow a^{-d}\!
+ \prod_{\substack{\alpha>0\\\alpha(X)<2\pi}}
+        \frac{\sin(\alpha(X)/2)}{\alpha(X)/2}.
+\]
+Divide by the free kernel and pass to the pointwise limit of
+$\eta^{-d} S$. It is a positive constant times $\exp g_X(a)$.
+The scaling of the inward displacement is what yields the full
+additional power $d$. If the derivative of $g_X$ vanished, it
+would be constant thereafter by concavity. Real analyticity
+would make it constant everywhere, impossible at $a\downarrow0$
+since $K_{1/a}\to1$ and $c>0$. Differentiation proves the bounds.
+\end{proof}
+
+\subsection{The first maximum}
+From now on let $G=\SU(n)$. For $1\le k\le n/2$ put
+\[
+ N=n^2-1,\quad c=nN/12,\quad d=k(n-k),\quad
+ A=N/2+d,\quad L=\pi^2d/n,\quad b=nt,\quad a=1/t .
+\]
+Indeed a shortest logarithm of $z_k$ has angles $2\pi k/n$ and
+$2\pi(k/n-1)$ with multiplicities $n-k$ and $k$.
+
+\begin{corollary}\label{cor:early}
+Write $u=3+6d/N$. If $u^2\ge12\pi^2d/N$, set
+\[
+ b_\pm=u\pm\sqrt{u^2-12\pi^2d/N}.
+\]
+There is a unique stationary time on $0<nt\le b_+$.
+It is a nondegenerate maximum with $n\tau_{n,k}<b_-$.
+For $k=1$ the hypothesis holds for every $n\ge8$.
+\end{corollary}
+\begin{proof}
+The right side of \eqref{eq:time} is nonpositive between the two
+roots. On $nt<u$ the logarithm is strictly concave in $a$
+by \eqref{eq:curve}. It tends to $-\infty$ as $a\to\infty$ by
+off-diagonal heat decay. Thus it has a unique maximum in the
+stated range, with strict second derivative. For $k=1$ the
+test becomes $9(n+3)^2\ge12\pi^2(n+1)$, true at eight and
+preserved thereafter since $(n+3)^2/(n+1)$ is increasing.
+\end{proof}
+
+We record two elementary comparisons. Put $Z(a)=C_n a^{N/2}e^{c/a}$
+with the constant such that $K_{1/a}(e)/Z(a)$ equals the survival
+probability at the origin. First,
+\begin{equation}\label{eq:ham}
+ K_{1/a}(e)e^{-La}\le K_{1/a}(z_k)\le K_{1/a}(e).
+\end{equation}
+The upper inequality follows by Cauchy--Schwarz in the semigroup
+formula. For the lower one use the matrix heat inequality
+\cite{Ha} along a minimizing segment. On a compact group this follows
+directly for $f=\log K_t$ and a unit left-invariant field $D$.
+The field generates isometries, so
+\[
+ (\partial_t-\Delta-2\nabla f\cdot\nabla)D^2 f
+       =2|\nabla Df|^2\ge2(D^2 f)^2 .
+\]
+Comparison with $-1/(2(t-s))$ from $s>0$, then $s\downarrow0$,
+gives $D^2 f\ge-1/(2t)$. The differential vanishes at both central
+endpoints. Applying the same estimate from $z_k$ toward the identity
+over a fraction $\delta\le1/2$ of the segment, and the free
+Gaussian upper bound at the resulting point, gives
+\begin{equation}\label{eq:inward}
+ K_{1/a}(z_k)\le Z(a)(2/\delta)^d e^{-La+2La\delta}.
+\end{equation}
+Here $\sin(\pi\delta)/(\pi(1-\delta))\ge\delta/2$.
+
+For $a\ge C n$ with $C$ sufficiently large, $K_{1/a}(e)\ge Z(a)/2$.
+Indeed a standard traceless Hermitian bridge on the unit interval
+has operator norm at most $C'\sqrt n$ throughout with probability
+at least $1/2$. For a unit vector $v$ its quadratic form is a
+real bridge of variance parameter at most one, with supremum in
+modulus having tail at most $2e^{-2r^2}$ by reflection. Use a
+$1/4$-net of size at most $9^{2n}$ by volume packing and twice
+the largest absolute quadratic form on the net. Multiplication by
+$\sqrt{2/a}$ then keeps the eigenvalue spread below $2\pi$.
+
+For $a\asymp n^2/k$ and $k/n$ sufficiently small take
+$\delta=k/n$ in \eqref{eq:inward}. Apply \eqref{eq:ham} at $a/2$.
+Concavity of \eqref{eq:inverse} gives
+\[
+ 0\le a g_X'(a)\le 2(g_X(a)-g_X(a/2))
+       =O(d\log(en/k)).
+\]
+Thus the logarithmic derivative with respect to $\log a$ equals
+$A-La-c/a+O(d\log(en/k))$. Its signs at $a=n^2/(4\pi^2 k)$
+and $a=n^2/(\pi^2 k)$ are opposite, positive at the first, for
+a small enough absolute fraction. At the zero
+$La=N/2+O(d\log(en/k))$, proving the time estimate in
+Theorem~\ref{thm:main}.
+
+\subsection{All bounded scaled times after the peak}
+Fix any large constant $B$. For sufficiently small $k/n$ we have
+$b_+>5$ and claim strict temporal decrease for $5\le b\le B$.
+First, under the identity spectral weights proportional to
+$D_\lambda^2 e^{-t C_\lambda}$, with dimension $D_\lambda$ and
+Casimir $C_\lambda$, one has
+\begin{equation}\label{eq:compact}
+ \E C_\lambda\ge c_B n^3\qquad(0<b\le B).
+\end{equation}
+Here is a proof by a centered lattice move. Write
+$x=\lambda+\rho$ in decreasing, centered coordinates, so
+$C_\lambda=|x|^2-c$ and $D_\lambda=\Vd(x)/\Vd(\rho)$ with
+$\Vd(x)=\prod_{i<j}(x_i-x_j)$. Given $x$ choose $i$ with
+probability
+\[
+ n^{-1}\prod_{j\ne i}(1+1/(x_i-x_j)).
+\]
+The factors are nonnegative. Expanding
+$\prod_j(1+1/(w-x_j))$ in partial fractions and then at infinity
+gives total mass one, conditional mean $(n-1)/2$ of $x_i$ and
+conditional second moment $(n-1)^2/4+C_\lambda/n$.
+Increment $x_i$ by one, recenter, negate and reverse order,
+carrying the mark along. Collisions have zero weight. This
+involution negates $Y=x_i+(n-1)/(2n)$ and multiplies the joint
+weight by $e^{-2tY}$ since the dimension factors cancel.
+Thus with $h=(n^2-1)/(2n)$,
+\[
+ h=\E Y=\E[|Y|\tanh(t|Y|)]\le
+ \sqrt{h^2+\E C_\lambda/n}\tanh(t\sqrt{h^2+\E C_\lambda/n}).
+\]
+The inequality is Jensen's, since the derivative of
+$\sqrt v\tanh(t\sqrt v)$ is decreasing. As $th\le B/2$, the
+square root divided by $h$ exceeds one by a fixed amount depending
+on $B$. This proves \eqref{eq:compact}.
+
+Let $f(a)=\log K_{1/a}(z_k)$. On $[a,2a]$ with $5\le b\le B$,
+$f''\le C_B$ by \eqref{eq:curve}. On that interval the identity
+logarithm has derivative at least $c'_B n$ by \eqref{eq:compact}.
+Taking $h=\eta n\le a$ in \eqref{eq:ham} and using the upper
+curvature bound gives
+\[
+ f'(a)\ge \frac{f(a+h)-f(a)}h-C_B h/2
+         \ge c'_B n-\frac{(a+h)L}{h}-C_B h/2>0
+\]
+on first choosing $\eta>0$ small, then $k/n$ small. This proves
+the claim. Only the range of unbounded $b$ remains.
+
+\section{Gaussian determinants under arbitrary real tilts}
+
+Take $t>0$ fixed and vary the size $j$. For $b_j=jt$ put
+$B_j=b_j/(2\pi^2)$ and $s=z/(2\pi i)$. Define
+\[
+ Z_j(z)=\sum_{x_1>\cdots>x_j\in\Z+(j-1)/2+s}
+       \Vd(x)^2 e^{-tQ},\qquad C=Q-S^2/j-j(j^2-1)/12 ,
+\]
+where $Q=\sum_i x_i^2$ and $S=\sum_i x_i$.
+All coordinates use the indicated lattice, and for complex shifts
+the ordering refers to the unshifted integers. Write $Z_j^C$
+for the same sum with factor $C$, and $J_j=Z_j^C/Z_j$.
+Both sums are entire and $2\pi i$-periodic in $z$.
+Brackets $[k]$ denote the Laurent coefficient of $e^{kz}$.
+Grouping common translations and applying one-dimensional Poisson
+summation gives, with $c_j=j(j^2-1)/12$,
+\begin{align}
+ [k]Z_j&=P_j e^{-\pi^2 k^2/b_j} K_t^{(j)}(e^{2\pi i k/j}I),\notag\\
+ [k]Z_j^C&=P_j e^{-\pi^2 k^2/b_j}
+        (-\partial_t K_t^{(j)})(e^{2\pi i k/j}I),\label{eq:coeff}\\
+ P_j&=\sqrt{\pi/b_j}\,\Vd(\rho_j)^2 e^{-tc_j}.\notag
+\end{align}
+Here $\rho_j$ is the half sum of the positive roots in size $j$.
+Indeed each centered list corresponds to a highest weight as in
+\eqref{eq:compact}. The translation sum is a shifted Gaussian
+theta function whose shift modulo one is the number of boxes
+divided by $j$, giving precisely the central character.
+In particular every Laurent coefficient of $Z_j$ is positive.
+
+For real $y$ let $\ell_j(y)=\log Z_j(y)$, $\mu_j=\ell_j'$ and
+$V_j=\ell_j''$. These are the mean and variance of the integer
+with weights $([k]Z_j)e^{ky}$ after normalization. Write
+\[
+ F_j(y)=\ell_j(y)-B_j y^2/2,\qquad
+ p_j(y)=Z_j(y+i\pi)/Z_j(y).
+\]
+The function $F_j$ is periodic of period $2\pi^2/t$ by shifting
+$k$ by $j$ in \eqref{eq:coeff}, as is $J_j$. The parity ratio
+$p_j$ is real. We use two identities, with $Z_0=1$.
+First \cite[Theorem 11.1]{CG} gives
+\begin{equation}\label{eq:zeros}
+ \frac{Z_j(z)}{Z_j(0)}
+ =\prod_l\frac{(1+\alpha_l e^z)(1+\alpha_l e^{-z})}{(1+\alpha_l)^2},
+ \qquad 0<\alpha_l<1,\quad \sum_l\alpha_l<\infty .
+\end{equation}
+This is the analytic zero theorem for the winding determinant, proved
+there by counting the sign changes of projected heat solutions.
+Second, with primes denoting $z$ derivatives,
+\begin{equation}\label{eq:toda}
+ Z_j^2-B_j^{-1}(Z_j Z_j''-(Z_j')^2)
+     =\frac{2t}j Z_{j-1}(z+i\pi)Z_{j+1}(z+i\pi).
+\end{equation}
+In fact differentiating in $s$ gives
+\[
+ R_j(z):=\Var S=\frac{\pi^2}{t^2}(B_j-\ell_j''(z))
+       =\frac{Z_{j-1}(z+i\pi)Z_{j+1}(z+i\pi)}{Z_j(z)^2}.
+\]
+The second equality comes from the squared norms of the monic
+orthogonal polynomials on the same lattice, as detailed below.
+The shift by $i\pi$ keeps this lattice fixed when size changes
+by one. Identities first obtained at real lattice shifts continue
+meromorphically, with variance denoting the algebraic second
+cumulant without conjugation.
+
+\subsection{Uniform estimates}
+All constants below are absolute. Statements for large size and
+large $b_j$ mean $j\ge j_0$, $b_j\ge B_0$ for some absolute
+constants. One may increase the thresholds at each step, since
+any fixed number of neighbors then satisfy the preceding estimates.
+Define
+\[
+ T_j(y)=\frac{2t}j\frac{Z_{j-1}(y)Z_{j+1}(y)}{Z_j(y)^2}.
+\]
+\begin{lemma}\label{lem:tilt}
+Uniformly over all real $y$, for large $j,b_j$,
+\begin{align}
+ |F_j''(y)|&\le C b_j^2 e^{-b_j}, \label{eq:sharp}\\
+ T_j(y)&=2b_j e^{-b_j/2}(1+O(e^{-c_* b_j})),\label{eq:T}\\
+ p_j(y)&=e^{-b_j/4}\left(2\cos(\pi\mu_j(y))
+                     +O(e^{-c_* b_j})\right).\label{eq:p}
+\end{align}
+Here $c_*>0$ is an absolute constant. The error inside the
+parentheses in \eqref{eq:p} can be differentiated up to three
+times, at cost $O(b_j)$ per derivative.
+\end{lemma}
+
+\begin{proof}
+Evaluating \eqref{eq:toda} at $y$ and at $y+i\pi$, respectively,
+and dividing by $Z_j(y)^2$ gives
+\begin{align}
+ 1-V_j/B_j&=T_j p_{j-1}p_{j+1},\label{eq:pair}\\
+ 0<T_j&=\E[(-1)^{X+X'}(1-(X-X')^2/(2B_j))]
+        \le1+V_j/B_j,\label{eq:unsigned}
+\end{align}
+where $X,X'$ are independent with the tilted integer law.
+By \eqref{eq:zeros} the law is a sum of independent signed
+Bernoulli variables. If their individual variances are $v_l$
+(indexing both signs), then
+\[
+ V_j=\sum_l v_l,\qquad |p_j|=\prod_l\sqrt{1-4v_l}\le e^{-2V_j}.
+\]
+The products and differentiations converge locally normally.
+
+First $V_j>B_j/2$ uniformly for large $j,b_j$. Otherwise
+\eqref{eq:pair}--\eqref{eq:unsigned} give
+$V_{j-1}+V_{j+1}\le 2 V_j/B_j$, using
+$\tfrac12\log((1+x)/(1-x))\le2x$ on $[0,1/2]$.
+Thus the same smallness assumption holds at $j+1$, and applying
+the bound back gives $V_j\le4V_j/(B_jB_{j+1})$, impossible.
+Now the same identities give $V_j/B_j=1+O(e^{-2B_j})$.
+Substitution once more yields $1+O(e^{-4B_j})$.
+
+For the improvement needed below, $V_j^{(4)}=O(b_j)$ since
+the first four derivatives of a Bernoulli variance in its log
+odds are bounded by a constant times that variance. Taking a
+symmetric difference with step $e^{-B_j}$ gives
+$V_j''=O(b_j e^{-2B_j})$. But $V_j''=V_j-6\sum v_l^2$,
+so $\sum v_l^2/V_j>0.15$ for large $b_j$. By convexity and
+monotonicity of $f(v)=-\log(1-4v)/(4v)$ with $f(0)=1$,
+\[
+ |p_j|\le\exp(-2V_j f(0.15)).
+\]
+This also holds at a zero. Omitting at most two factors has
+the same bound up to a constant, since the remaining weighted
+mean still exceeds $0.15$ and the omitted variance is at most
+$1/2$. Each signed Bernoulli parity factor in the product for
+$p_j$ has first and second derivatives bounded by twice its
+variance. Differentiating the product therefore gives
+\[
+ |p_j^{(r)}|\le C(1+b_j)^r e^{-2V_j f(0.15)},\qquad r=0,1,2.
+\]
+To gain the other two parity factors, write the second evaluation
+of \eqref{eq:toda} using $Z_j(y+i\pi)=p_j(y)Z_j(y)$. Then
+\[
+ T_j=(1-V_j/B_j)p_j^2+(p_j'^2-p_jp_j'')/B_j .
+\]
+Thus $T_j\le C(1+b_j)^2 e^{-4V_j f(0.15)}$. Since
+$4 f(0.15)/\pi^2>0.61$, \eqref{eq:pair} gives the preliminary bound
+\begin{equation}\label{eq:prelim}
+ |F_j''|\le C b_j e^{-0.60 b_j}.
+\end{equation}
+
+We give the complex interpolation step explicitly. Temporarily
+suppress $j$, write $b=b_j$, $B=B_j$, $\mu=\mu_j(y)$, and set
+\[
+ G(z)=\frac{Z_j(y+z)}{Z_j(y)}\exp(-\mu z-Bz^2/2),\qquad
+ P(z)=e^{-2\pi i\mu-b-2\pi i B z}.
+\]
+For real $u$, \eqref{eq:prelim} gives
+$|\log G(u)|\le C b e^{-0.60b} u^2$.
+Periodicity gives $G(u+2\pi i)=P(u+2\pi i)G(u)$ and
+$|P(u+2\pi i)|=e^b$. Apply the three-lines theorem to
+$e^{-z^2}(G(z)-1-P(z))$ on $0\le\Im z\le2\pi$.
+Its two boundary suprema are at most $Ce^{-0.58b}$ and
+$Ce^{0.42b}$, respectively. It is bounded throughout by positivity
+of the Laurent coefficients and the real estimate, for each $b$.
+Consequently
+\begin{equation}\label{eq:two}
+ G(z)=1+P(z)+O(e^{-0.07 b})
+ \qquad (|z-i\pi|\le 2/b)
+\end{equation}
+for sufficiently large $b$. Cauchy estimates give the differentiated
+version with a factor $O(b)$ per derivative. Also $G(z)=1+O(e^{-0.5b})$
+for $|z|\le 2/b$ by the same argument and reflection.
+
+At $i\pi$ this gives \eqref{eq:p}. For clarity about differentiation
+in $y$, on $|u|\le1/b$ we have
+\[
+ p_j(y+u)= e^{-b/4+i\pi\mu+i\pi B u} G(u+i\pi)/G(u),
+ \qquad
+ \mu_j(y+u)=\mu+B u+G'(u)/G(u).
+\]
+This proves the error assertion by Cauchy's formula.
+For $T_j$, apply the left side of \eqref{eq:toda} at $y+i\pi$
+and divide by $Z_j(y)^2$. Removing the Gaussian leaves
+\[
+ T_j=e^{-b/2+2\pi i\mu}\,
+       (G'^2-GG'')(i\pi)/B.
+\]
+For $1+P$ the indicated derivative combination is
+$4\pi^2 B^2 P(i\pi)$, giving \eqref{eq:T}. Finally
+\eqref{eq:pair} gives \eqref{eq:sharp}.
+\end{proof}
+
+\section{Controlling a mixed difference}
+
+The two estimates \eqref{eq:sharp}--\eqref{eq:T} bound pure second
+derivatives in the real tilt and pure second differences in the
+size. We need a mixed difference. We include the elementary local
+estimate which avoids a logarithmic loss after averaging.
+
+\begin{lemma}\label{lem:mixed}
+Let $U_j(x)$ be twice continuously differentiable in $x$ and even.
+Throughout $|j-n|\le n/3$, $x\in\R$, suppose
+\[
+ |U_j''|,\quad |U_{j+1}+U_{j-1}-2U_j|\le D.
+\]
+Put $W_j=U_{j+1}-U_j$. For $|x|\le 30 n$, $|j-n|\le n/8$,
+\[
+ |W_j'(x)|\le C D\log(2n).
+\]
+If $1\le l\le n/100$ is an integer, then
+\begin{equation}\label{eq:l2}
+ \sum_{j=n-1}^{n+l+1}\int_0^n |W_j'(x)|^2\,dx
+ \le C n l D^2 (1+\log(n/l))^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use rectangles with side lengths $h$ in both variables, $h$
+an integer. Divide the alternating sum at their four corners
+by $h^2$. Comparing a forward rectangle with side $h$ to one
+with the same base corner and side $2h$ costs $O(D)$. Indeed
+at each of the other two coordinates the error in replacing a
+first secant by a twice longer one is at most $Dh$ by the
+corresponding pure bound. At $h$ comparable to $n/32$ the mixed
+quotient is $O(D)$ by $|U_j'(x)|\le D|x|$. Dyadic comparison
+down to unit scale, then $|W_j''|\le2D$, proves the first assertion.
+The estimates apply with slightly enlarged interior ranges.
+
+For the second assertion cover $[0,n]$ by intervals of length $l$.
+On the rectangle over one such interval enlarge each side by $2l$
+at each end. There is an affine function of $j,x$ whose subtraction
+leaves a remainder bounded by $C l^2 D(1+\log(n/l))$ on the enlarged
+rectangle. In fact interpolate its four corner values bilinearly,
+using a square of side $8l$ containing the rectangle, starting at
+$j=n-3l$ and $x$ the left endpoint minus $3l$. The error is $O(Dl^2)$
+by one-dimensional interpolation twice. Drop the mixed term of
+the interpolant in coordinates relative to the base corner, using
+the dyadic estimate just proved at scale $8l$ (a direct large-scale
+bound if $8l\ge n/32$).
+
+On the region at distance at least $l$ from the sides of the square,
+the first derivatives and first differences of the remainder are
+$O(lD(1+\log(n/l)))$ by taking secants of length $l$ and using the
+pure second bounds. Multiply by a smooth cutoff equal to one on
+the target rectangle, including one extra index to the right,
+supported inside that region, with derivatives of orders one and
+two bounded by $C/l$ and $C/l^2$. Denote the result, extended by
+zero, by $v$. For bounded $l$ the desired estimate follows directly
+from the first assertion, so we may take $l\ge4$. Both pure second
+bounds for $v$ are $O(D(1+\log(n/l)))$ by the product rule.
+Summation by parts and integration by parts give
+\[
+ \sum_j\int |v_{j+1}'-v_j'|^2
+     =\sum_j\int (v_{j-1}+v_{j+1}-2v_j)v_j'' .
+\]
+The last expression is bounded by $C l^2 D^2(1+\log(n/l))^2$.
+On the target the affine subtraction has zero mixed derivative.
+Sum over at most $2n/l$ intervals.
+\end{proof}
+
+Now fix $b=nt$ sufficiently large and $n$ large. Throughout
+$|j-n|\le n/3$ take
+\[
+ U_j(x)=F_j(x/b)-F_j(0).
+\]
+By \eqref{eq:sharp} and \eqref{eq:T} we may take $D=C e^{-c_1 b}$
+for some $c_1>0$. For the second difference use the exact identity
+\[
+ U_{j+1}(x)+U_{j-1}(x)-2U_j(x)
+       =\log T_j(x/b)-\log T_j(0)
+\]
+since $B_j$ is linear in $j$. Also $U_j'(0)=0$ by evenness.
+The following useful consequence holds for all real $y$ and
+$|j-n|\le n/8$:
+\begin{equation}\label{eq:second}
+ |\mu_{j+1}(y)+\mu_{j-1}(y)-2\mu_j(y)|\le C b.
+\end{equation}
+Indeed the second difference of $U$ and its second $x$ derivative
+are bounded, hence so is its first derivative by a unit secant.
+
+\section{The energy at the tilted mean}
+
+\subsection{Identities on a fixed lattice}
+Here and below all expectations at a complex shift are ratios
+of sums. For a list of size $j$ set
+\[
+ m_j=\E S=-\frac{i\pi}{t}\ell_j',\qquad R_j=\Var S .
+\]
+In identities involving several sizes on the same lattice,
+an odd offset requires evaluating at $z+i\pi$.
+In this subsection only we suppress these shifts and use $m_0=R_0=0$.
+With $a_l=m_{l+1}-m_l$, the monic orthogonal polynomials obey
+\[
+ xP_l=P_{l+1}+a_l P_l+R_l P_{l-1}.
+\]
+Indeed the products of the first $j$ squared norms equal $Z_j$
+by the moment determinant. Multiplication by $S$ in the determinant
+of $P_0,\ldots,P_{j-1}$ retains the sum of the diagonal coefficients
+and one raised determinant with final degree $j$. Its squared norm
+ratio is that of the last two polynomial norms. This proves the
+recurrence coefficients and the identity for $R_j$ used in
+\eqref{eq:toda}. Applying the recurrence twice likewise gives
+\begin{align}
+ \E Q&=\sum_{l=0}^{j-1}(a_l^2+R_l+R_{l+1}),\label{eq:Q}\\
+ \Cov(Q,S)&=R_j(a_{j-1}+a_j),\qquad
+ \Cov(S^2,S)=R_j(a_j-a_{j-1}+2m_j).\notag
+\end{align}
+Indeed in the once raised determinant the diagonal sum changes
+by $a_j-a_{j-1}$, and the coefficient of the raised determinant
+under $Q$ is the coefficient of $P_j$ in $x^2P_{j-1}$.
+This uses real orthogonality first, then meromorphic continuation.
+
+\subsection{Variation in tilt}
+Restore the shifts. Since $C$ is unchanged by a common translation,
+differentiating its mean in $s$ gives $-2t\Cov(C,S)$.
+Since $ds/dy=1/(2\pi i)$ along the real tilt, for $y$ real this yields
+\begin{equation}\label{eq:J}
+ J_j'(y)=R_j(y)
+ \left[(1-1/j)\ell_{j+1}'(y+i\pi)
+       -(1+1/j)\ell_{j-1}'(y+i\pi)\right].
+\end{equation}
+At a zero use continuation. In detail substitute
+$\ell_h'(y+i\pi)=\mu_h(y)+p_h'(y)/p_h(y)$ and
+$R_j=(j/(2t))T_j p_{j+1}p_{j-1}$. The two parity denominators
+cancel. For $x=b y$ with $|x|\le30n$, Lemma~\ref{lem:tilt} gives
+\begin{equation}\label{eq:grad}
+ |J_j'(y)|\le C j^2 b e^{-b_j}
+   \big(1+|W_j'(x)|+|W_{j-1}'(x)|\big),\qquad |j-n|\le n/9 .
+\end{equation}
+Here the terms $B_{j\pm1}y$ in $\mu_{j\pm1}$ cancel exactly.
+The other terms are $b U_{j\pm1}'(x)$, whose difference is bounded
+by the two mixed differences times $b$. Their sum divided by $j$
+is $O(b)$ by the pure bounds and evenness.
+
+\subsection{Returning to one size}
+We need a one-sided bound uniform in the real tilt.
+\begin{lemma}\label{lem:oneside}
+For $|j-n|\le n/9$ and real $y$ one has
+\[
+ J_{j+2}(y)-J_j(y)\le C n^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use the same lattice, denoting quantities at the middle size
+$j+1$ and argument $y+i\pi$ by a star. Subtract \eqref{eq:Q}
+at the two sizes, remembering that $\E S^2=m^2+R$. The three
+terms from the means of the outer sizes combine as
+\[
+ \tfrac12(m_{j+2}-m_j)^2-\frac{m_{j+2}^2}{j+2}+\frac{m_j^2}{j}
+ =\frac{j}{2(j+2)}
+       \left(m_{j+2}-(1+2/j)m_j\right)^2\le0,
+\]
+since the means are purely imaginary. The constant subtracted in
+the Casimir increases. The two outer variances with their factors
+$1+1/j,1-1/(j+2)$ are $O(n^2)$ by \eqref{eq:sharp}. It remains
+to bound
+\[
+ R_*+\left(m_*-\tfrac12(m_j+m_{j+2})\right)^2 .
+\]
+Put $h=j+1$, $p=p_h$, $v=\mu_h-(\mu_j+\mu_{j+2})/2$.
+After multiplication by $t^2/\pi^2$ the last display equals
+\begin{equation}\label{eq:removal}
+ B_h-V_h-v^2-\frac{p''+2v p'}{p}.
+\end{equation}
+Here $|v|\le C b$ by \eqref{eq:second} and $|v'|\le C b$
+by \eqref{eq:sharp}. The quotient is $O(b^2)$ even at small
+$p$. To verify this write $P=e^{b_h/4}p$. By \eqref{eq:p},
+$|P^{(r)}|\le C b^r$ for $0\le r\le3$, using also the bounds
+on the derivatives of the Bernoulli variances. Where $|P|<1/2$,
+$|P'|\ge c b$ since $V_h\sim B_h$ and the sine is bounded
+away from zero. Each such component contains a zero $y_0$ by
+strict monotonicity, the derivative bound and boundedness.
+There $P''+2vP'=0$ because the exact difference of the two
+outer energies and every other term are regular. Its derivative
+is $O(b^3)$ and $|P(y)|\ge c b|y-y_0|$. Elsewhere division
+is direct. This proves the bound in \eqref{eq:removal} and the
+lemma since $b/t=n$.
+\end{proof}
+
+\begin{proposition}\label{prop:tilted}
+There are absolute $c_2,\eta>0$ such that whenever $n$ is
+sufficiently large and $B_0\le b\le 3\log n$, with $B_0$ a
+sufficiently large absolute constant,
+\begin{equation}\label{eq:positive}
+ J_n(y)\ge c_2 n^3 e^{-b}\qquad (|b y|\le\eta n).
+\end{equation}
+Moreover for all real $y$,
+\begin{equation}\label{eq:lipschitz}
+ |J_n'(y)|\le C n^2 b e^{-b}\log(2n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The second estimate follows from \eqref{eq:grad} and
+Lemma~\ref{lem:mixed}, using periodicity with $b$ times the
+period equal to $2\pi^2 n$.
+At zero we have $J_j(0)\ge c_3 j^3 e^{-b_j}$.
+Indeed repeat the lattice move in \eqref{eq:compact} without
+recentering, using the symmetric lattice. The mark is now
+$Y=x_i+1/2$ with mean $j/2$ and
+\[
+ \E Y^2=j^2/4+J_j(0)/j+R_j(0)/j^2.
+\]
+These follow by the same partial fractions, with the odd terms
+vanishing on averaging. The weight ratio is $e^{-2tY}$.
+Writing $M=2\sqrt{\E Y^2}/j$ gives
+$1\le M\tanh(b_j M/2)$, so $M-1>2e^{-b_j M}$.
+This implies $M-1\ge e^{-b_j}$ for large $b_j$ by substitution
+if the inequality failed. Since $R_j(0)=O(j^2 e^{-b_j})$ by
+\eqref{eq:sharp}, the claim follows.
+
+Fix a small absolute $\delta>0$ and let
+$l=\lfloor\delta n e^{-b}\rfloor$. If $l<4$ then
+$D\log(2n)=O_\delta(1)$ for the pure bounds above, so
+\eqref{eq:grad} and the pointwise part of Lemma~\ref{lem:mixed}
+give \eqref{eq:positive} by integration for small $\eta$.
+Otherwise use the indices $j=n,n+2,\ldots\le n+l$. On these sites
+$0\le b_j-b\le\delta b e^{-b}$, so their initial energies are
+at least $c_4 n^3 e^{-b}$ for an absolute $c_4>0$.
+Average \eqref{eq:grad} over these indices and integrate from
+zero to $y$ with $0\le by\le\eta n$, changing to $x=b y$.
+By Cauchy--Schwarz and \eqref{eq:l2}, the average absolute change
+is at most
+\[
+ C n^3 e^{-b}\left(\eta+
+     \sqrt\eta\,D(1+\log(n/l))\right)
+ \le C_\delta n^3 e^{-b}\sqrt\eta .
+\]
+Here $D\le C e^{-c_1 b}$ and $\log(n/l)\le b+\log(2/\delta)$.
+By Lemma~\ref{lem:oneside} the value at $n$ is at least this
+average of the energies at $y$ minus $C l n^2$.
+Choose $\delta$ small enough to absorb the latter cost, then
+$\eta$ small enough to absorb the change. Evenness covers $y<0$.
+\end{proof}
+
+\section{Returning to individual central elements}
+
+Take $B_0\le b\le3\log n$ and choose $y$ so that $\mu_n(y)=k$.
+This is possible with $0\le b y\le\eta n$ for
+$1\le k\le\epsilon n$, by \eqref{eq:sharp}, $\mu_n(0)=0$ and
+a sufficiently small choice of $\epsilon$. Put $B=b/(2\pi^2)$.
+Define the entire functions
+\[
+ G(z)=\frac{Z_n(y+z)}{Z_n(y)}e^{-kz-Bz^2/2},\quad
+ E(z)=\frac{Z_n^C(y+z)-J_n(y) Z_n(y+z)}
+                {J_n(y) Z_n(y)}e^{-kz-Bz^2/2}.
+\]
+For $u\in\R$ we have
+\[
+ |\log G(u)|\le C b^2 e^{-b}u^2,\qquad
+ |E(u)|\le C b\log(2n)|u| G(u)/n
+\]
+by \eqref{eq:sharp}, \eqref{eq:positive} and \eqref{eq:lipschitz}.
+Hence $e^{-z^2}E(z)$ is bounded by $C b\log(2n)/n$ on the real
+axis and by $e^b$ times that bound on $\Im z=2\pi$.
+It is bounded inside the strip for fixed parameters. Indeed
+\eqref{eq:coeff} and the character bound by dimension dominate
+the absolute Laurent coefficients of each determinant by a
+constant times $e^{-k'^2/(2B)}$ at index $k'$. Completing the
+square leaves at most exponential growth in $|\Re z|$ before
+the extra Gaussian damping. The three-lines theorem and reflection
+therefore give
+\[
+ \sup_{|\theta|\le\pi}e^{-B\theta^2/2}|E(i\theta)|
+ \le \frac{C b\log(2n)}n
+       \max_{0\le v\le1/2} e^{b(v-v^2)}
+ \le \frac{C b\log(2n)}n e^{b/4}=o(b^{-1/2}).
+\]
+The last bound uses $b\le3\log n$.
+
+On the other hand
+\[
+ \frac{e^{k y}[k]Z_n}{Z_n(y)}
+    =\frac1{2\pi}\int_{-\pi}^{\pi} e^{-B\theta^2/2}G(i\theta)
+       \,d\theta\ \ge\ c b^{-1/2}.
+\]
+To see this, on $0\le\theta\le\pi$ the same three-lines
+argument as in \eqref{eq:two} gives
+$G(i\theta)=1+e^{-b+2\pi B\theta}+O(e^{-0.07b})$,
+since the mean $k$ is integral. Use reflection on the other
+half. Integrating the estimate for $E$ gives
+\[
+ [k]Z_n^C=J_n(y)[k]Z_n(1+o(1))>0 ,
+\]
+where the error tends uniformly to zero as $n\to\infty$.
+Equation \eqref{eq:coeff} proves strict temporal decrease.
+
+\subsection{The tail}
+For completeness take $b=3\log n$.
+For column heights $i$ write $r=\min(i,n-i)$ and let $d_\lambda$
+be the sum of the $r$'s of a highest weight. The dimension is
+bounded above by the product of $\binom nr$ by the Cartan product.
+The Casimir lies between $\sum r(n-r)$ and $n d_\lambda+d_\lambda^2$
+by adding fundamental weights. For a single column the weight
+with an extra factor $e^r$ is at most
+\[
+ \binom nr^2 e^{r-b r(1-r/n)} .
+\]
+At $r=1$ this is $O(n^{-1})$ and the sum for $r\ge2$ is
+$o(n^{-1})$. Indeed up to $n/12$ use $n^{2r}$ for the binomial
+square to get $(e n^{-3/4})^r$. Thereafter use $(12e)^{2r}$
+and $1-r/n\ge1/2$. Summing geometric series for both sides
+gives $\sum_{d_\lambda\ge2}D_\lambda^2 e^{d_\lambda-tC_\lambda}
+=o(n^{-1})$. Thus their total absolute contribution to the time
+derivative is $o(1)$. The leading pair in $-\partial_t K_t(z_k)$
+contributes
+$2n^2(n-1/n)e^{-b(1-1/n^2)}\cos(2\pi k/n)$, bounded below by
+a positive constant. All remaining nonconstant terms decay faster.
+Together with Section~2 and Proposition~\ref{prop:tilted} this
+proves Theorem~\ref{thm:main}, using $B=B_0$ for the compact
+time interval in Section~2.
+
+\section*{Scope and disclosure}
+The result extends the range of unique temporal peaks. The early
+criterion applies in every degree satisfying its stated inequality,
+while the late-time argument uses sufficiently large degree. This
+leaves open a single analytic argument without degree ranges for
+the all-time spatial failure on every $\SU(n)$ from degree four.
+The supplementary numerical tests are diagnostics only.
+Artificial intelligence contributed substantially to the arguments,
+writing and code, including generation of this draft. The results
+have not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{CG} C.~Caruso, \emph{Geodesic monotonicity of heat kernels
+on compact classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/eb6ae12237edbbde03768df9e9f4336c7365d864/paper/su-n-heat-kernel.pdf}{revision \texttt{eb6ae12}}.
+\bibitem{PK} C.~Caruso, \emph{Successive central heat peaks on
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a7e9c2bbdfd7e3b769afedb3e74abca26e3834f4/paper/su-peaks.pdf}{revision \texttt{a7e9c2b}}.
+\bibitem{De} M.~Defosseux, \emph{Affine Lie algebras and a conditioned
+space-time Brownian motion in an affine Weyl chamber}, \arxiv{1410.7229}.
+\bibitem{Ha} R.~S.~Hamilton, \emph{A matrix Harnack estimate for the heat
+equation}, Comm. Anal. Geom. \textbf{1} (1993), 113--126.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian
+motions on the unit circle}, \arxiv{1312.7390}.
+\bibitem{Ma} D.~Maher, \emph{Wrapping Brownian motion and heat kernels
+I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{Pr} A.~Pr\'ekopa, \emph{On logarithmic concave measures and
+functions}, Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+\bibitem{Se} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\end{thebibliography}
+\end{document}

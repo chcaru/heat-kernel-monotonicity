@@ -6,6 +6,10 @@ In the normalization −tr(XY), generator Δ, put z₁ = exp(2πi/n) I,
 T = π²/t and b = nt. Section numbers below refer to the combined paper.
 The sign of G in Section 16 is **opposite** to that of ∂ₜ Kₜ(z₁).
 
+[Corollary 2.3 of the positive fraction paper](su-linear.md)
+gives another analytic proof of uniqueness on the initial time
+interval 0 < b ≤ b₊ for n ≥ 8. It leaves later times to be checked.
+
 | Degree | T ≤ n | Middle range in T | Later values of T |
 | --- | --- | --- | --- |
 | 4 | G < 0 | G < 0 on [n,11n] | G < 0 by Section 8 |

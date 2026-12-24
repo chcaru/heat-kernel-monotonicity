@@ -15,6 +15,11 @@ The last row covers every fixed positive index eventually. Neither
 ε nor the onset n₀ is explicit. The second and third rows overlap.
 The first row gives no upper bound on the number of peaks.
 
+The [positive fraction paper](su-linear.md) now gives uniqueness
+for 1 ≤ k ≤ εn with a possibly different constant. The ordering,
+higher precision expansion and description at the degenerate
+Hessian here retain the smaller range in the table.
+
 ## Argument
 
 - At T = π²/t ≥ n²/(4k) the shortest vectors in Poisson summation

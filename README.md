@@ -24,12 +24,26 @@ finding a rise in every degree. The proof of the stronger sign
 uses interval estimates. The analytic proof of the existence of
 a rise above remains independent of them.
 
+### Heat peaks on a positive fraction of the center
+
+[Paper](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)
+
+On SU(n) let zₖ = exp(2πik/n) I. For some absolute ε > 0 and
+**every 1 ≤ k ≤ εn**, the density at zₖ has just one critical
+time, a nondegenerate maximum. For k = o(n) the peak time is
+asymptotic to 2π²k/n². The proof is analytic. It leaves the
+constant ε unspecified.
+
+Theorem 2.2 proves log concavity in inverse time after an explicit
+normalization, including at cut points, for every simply connected
+compact semisimple Lie group with a bi-invariant metric. At z₁
+it gives an early uniqueness test starting in degree eight.
+
 ### Successive central heat peaks
 
 [Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Scope and checks](results/su-peaks.md)
 
-On SU(n) let zₖ = exp(2πik/n) I. For all sufficiently large n,
-each of the first ε(log n)¹ᐟ⁴ central points has a unique peak in
+For all sufficiently large n, each of the first ε(log n)¹ᐟ⁴ central points has a unique peak in
 time. The peaks occur in increasing order of k, at times asymptotic
 to 2π²k/n². The paper gives two correction terms and describes the
 spatial transition at each peak. The proof is analytic and gives
@@ -578,6 +592,14 @@ the shortest-term asymptotic. Use Python 3.12 with python-flint 0.9.0.
 python verify/audit_su_peaks.py
 ```
 
+For the larger range of central peaks, the optional checks cover
+the finite lattice identities, normalized derivative and tilted
+Fourier series. Use the same environment.
+
+```
+python verify/audit_su_linear.py
+```
+
 For Section 16 of the classical groups paper, run the following
 with Python 3.12 and python-flint 0.9.0. The first command verifies
 the signs and the brackets. The second compares two formulas at
@@ -726,6 +748,7 @@ pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error su-uniform.tex
 pdflatex -halt-on-error su-fixed.tex
 pdflatex -halt-on-error short-rises.tex
+pdflatex -halt-on-error su-linear.tex
 pdflatex -halt-on-error su-peaks.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex
