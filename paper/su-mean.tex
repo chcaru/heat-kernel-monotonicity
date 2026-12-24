@@ -215,7 +215,8 @@ geometric tails. The product also gives
  s_i=\partial_D X_i>0,\qquad s_{i+n}=s_i .
 \end{equation}
 Strict positivity of $s_i$ is the zero motion theorem
-of \cite[Theorem 2.1]{W}.
+of \cite[Theorem 2.1]{W}. The adjacent minor gives it directly
+as well, as we will see in Section~\ref{sec:arc}.
 
 Dots denote differentiation in $T$ at fixed $D$. Introduce
 \begin{align}
@@ -431,10 +432,11 @@ decreasing, all the centers about $1/2$ would coincide there.
 The simple zeros depend real analytically on $T>0$ by
 \eqref{eq:det}, so the centers would coincide everywhere,
 contrary to their limits.
-For the bound on $q$, all centers about $-1/2$ are positive by
-comparison with the reciprocal array at $D=0$ using
-$\partial_D X_i>0$. Their weighted sum is $2DT$ and the first
-has weight two.
+For the bound on $q$, use $\ddot q\ge0$ from the first pair
+about $-1/2$. The quotient $q/T$ is nondecreasing, with
+limit $D$. In fact every center about $-1/2$ lies between
+zero and $DT$. The last one has nonpositive acceleration
+and terminal ratio zero.
 
 \section{A periodic kernel}\label{sec:kernel}
 The measure in Section~\ref{sec:arc} will average the $b_i$ against
@@ -937,56 +939,142 @@ on this oriented arc,
 \end{equation}
 \end{theorem}
 
-\subsection{Critical points}
-Put $\alpha_i=e^{X_i}$. Each $\mathcal L(\phi_i)$ lies in $(0,1)$
-by deleting a factor. On the positive axis $G-G_1$ strictly
-decreases, and its unique zero $e^\rho$ satisfies
-\begin{equation}\label{eq:rho}
- \log(A_0/A_1)<\rho<\log(A_1/A_2).
+\subsection{Critical points from signs at the zeros}
+For a real sequence $u$ with summable tails
+$\sum_{i\le0}e^{u_i}+\sum_{i\ge1}e^{-u_i}<\infty$ put
+\[
+ C_u(z)=\prod_{i\le0}(1+e^{u_i-z})\prod_{i\ge1}(1+e^{z-u_i}).
+\]
+Thus $P$ is a positive multiple of $C_X$. These products are
+entire and $2\pi i$-periodic. Below, coefficients are always in
+$w=e^z$. For context, interlacing pairs of two-sided products
+occur in Dyachenko's characterization of totally nonnegative
+Hurwitz matrices \cite[Theorem 3]{Dy}. Here the problem is to
+obtain a second product from samples on the first set of zeros.
+
+\begin{proposition}\label{prop:sample}
+Let $X$ be any strictly increasing array with
+$X_{j+n}=X_j+2T$, $n\ge1$, $T>0$, and $P$ a positive multiple
+of $C_X$. Let $F$ be entire and $2\pi i$-periodic with real
+Laurent coefficients and $\CT F=0$. Suppose
+\begin{equation}\label{eq:sample}
+ F(z_j)P'(z_j)>0,\qquad z_j=X_j+i\pi,\qquad
+ \max_y |F(x+iy)|/P(x)=o(e^{|x|})\quad (|x|\to\infty),
 \end{equation}
-Indeed the zero of $\phi_i-\mathcal L(\phi_i)$ is $B_0/B_1$
-for $B=A\phi_i$. Strict log concavity of $B_j=\coef j B$
-places this ratio strictly between the indicated unlogged ratios
-by $A_j=B_j+B_{j-1}/\alpha_i$. Strict log concavity follows
-by convolution as in Section~\ref{sec:phase}, retaining a positive
-two-row minor of a finite product and a positive principal minor
-of its tails. On the negative axis $G(-e^x)-G_1$ increases
-from $-\infty$ to $+\infty$ in each gap $(X_i,X_{i+1})$ by
-\eqref{eq:G}. Denote its simple zero there by $\beta_i$.
-These and $\rho$ are the only critical points of $J$ on the
-closed strip, with the $\beta_i$ on the top. Indeed $G$ has
-strictly negative imaginary part in the upper half of the
-$w$-plane, and its poles give nonzero regular values of $J'$.
+for all $j\in\Z$. Then there is precisely one zero
+$u_j+i\pi$ of $F$ in each open gap on the upper boundary,
+$X_{j-1}<u_j<X_j$, and
+\begin{equation}\label{eq:R}
+ F(z)=(1-e^{\rho-z})R(z),\qquad R=b C_u,\quad b>0,\qquad
+ e^\rho=\frac{\coef0 C_u}{\coef1 C_u}.
+\end{equation}
+These zeros and $\rho$, modulo $2\pi i$, are simple and exhaust
+the zero set. The growth condition cannot in general be relaxed
+to a big $O$ bound with the same exponent.
+\end{proposition}
+
+\begin{proof}
+The signs of $P'$ at its zeros alternate. Choose one zero of
+$F$ in each gap and form $C_u$. The choice is provisional.
+Interlacing gives convergence of the tails, and
+$F/C_u$ is entire. We prove that its only possible modes are
+$0$ and $-1$.
+
+First, $P(x)/C_u(x)\le C\max(1,e^{-x})$ for real $x$.
+Indeed normalize each product to equal one at zero. The ratio
+of the factors at $x$ and at zero is
+\[
+ \frac{1+e^{x-v}}{1+e^{-v}}
+\]
+for a label on the right, with an additional factor $e^{-x}$
+on the left. This ratio decreases in $v$ for $x\ge0$, and
+increases for $x\le0$. Compare $u_j$ with $X_j$ in the first
+case and $X_{j-1}$ in the second. Shifting all labels by one
+in the latter product changes its normalized value by $e^x$.
+
+Next, there are vertical lines tending to both ends on which
+$|C_u(x+iy)|\ge b_* C_u(x)$ uniformly in $y$, for some $b_*>0$.
+In each translate of the gap $(X_0,X_1)$ by $2kT$, choose the
+trisection point farther from the one selected zero there.
+Its distance from all $u_j$ is at least $(X_1-X_0)/6$. The
+ratio of moduli for each factor is at least
+$\tanh(|x-u_j|/2)$. The sum of $e^{-|x-u_j|}$ is uniformly
+bounded by interlacing and periodicity of $X$, so the product
+of the lower bounds stays positive.
+
+On these lines $F/C_u$ is $o(e^x)$ at $+\infty$ and
+$o(e^{-2x})$ at $-\infty$. Laurent coefficient extraction
+therefore gives $F/C_u=b+d e^{-z}$. The zero constant
+coefficient of $F$ gives $d=-b e^\rho$. The first sign in
+\eqref{eq:sample} at $X_0$ gives $b>0$, since both
+$P'(X_0+i\pi)$ and $C_u(X_0+i\pi)$ are positive. This
+also proves uniqueness of the provisional choices.
+
+For sharpness set $\gamma=\coef{-1}P/\coef0 P$ and take
+\[
+                   F=P'+a(\gamma-e^z)P .
+\]
+This preserves the samples of $P'$ and the zero constant term.
+Reindexing the product gives $P(z+2T)=b_0 e^{nz}P(z)$ with
+$b_0>0$. Hence $P'/P$ on the real line is linear up to a
+bounded periodic term, and $|P'(x+iy)|/P(x)=O(1+|x|)$ by
+iteration of the differentiated identity. The big $O$ bound
+holds. For $a>0$ large, $F/P$ is positive at any one fixed
+$x<\log\gamma$ and negative at both ends of the real line.
+It has at least two real zeros.
+\end{proof}
+
+In our application $F=J'$. The adjacent minor gives
+\begin{equation}\label{eq:Wr}
+ \mathcal W=P^2-PF'+P'F
+       =\frac{\kappa H(-w)V(-w)}{w^2 A_1^2}.
+\end{equation}
+At $z_j=X_j+i\pi$ this is strictly positive, giving the samples.
+In fact the growth estimate follows from the same identity.
+The products have real-period multipliers
+\[
+ P(z+2T)=b_0 e^{nz}P(z),\qquad
+ \mathcal W(z+2T)=b_1 e^{2nz}\mathcal W(z),
+\]
+since the two neighboring degrees sum to $2n$. Put $L=F/P$.
+Then $L'=1-\mathcal W/P^2$. Consequently
+$L(z+2T)-(b_1/b_0^2)L(z)$ has constant derivative
+$1-b_1/b_0^2$. The difference has no poles since its derivative
+has none. Its imaginary period forces this derivative to vanish.
+Hence $L(z+2T)=L(z)+\delta$ for a constant $\delta$. In particular
+\[
+  \frac{|F(z+2kT)|}{P(x+2kT)}
+  =\frac{|F(z)+k\delta P(z)|}{P(x)}
+  \le \frac{|F(z)|}{P(x)}+|k\delta|,\qquad x=\re z,\quad k\in\Z .
+\]
+Starting on a compact period rectangle gives
+$|F(x+iy)|\le C(1+|x|)P(x)$, including at the zeros of $P$.
+Proposition~\ref{prop:sample} applies. Write $\beta_j=u_{j+1}$.
+
+The residues of $L$ are
+$\mathcal W(z_j)/P'(z_j)^2>0$. By differentiating the simple
+zeros of $P$, these are precisely $s_j$ in \eqref{eq:G}. Their sum in one period equals
+$\delta$ by integrating $L$ on a period rectangle with regular
+boundary. Here $\delta=2T$, also seen by differentiating the
+multiplier $b_0=\exp((n-2-2D)T)$ of $P$ in $D$.
 
 \subsection{Phase bounds at the two sides}
-Subtract the value of $G$ at $e^\rho$ before multiplying in
-\eqref{eq:J}. This gives
-\begin{equation}\label{eq:R}
- J'(z)=(1-e^{\rho-z})R(z),\qquad
- R(z)=\frac{A(w)}{A_1}
-       \sum_i \frac{s_i\alpha_i}{(\alpha_i+e^\rho)(\alpha_i+w)} .
-\end{equation}
-Write $\Phi_R=\arg R$ on the strip with value zero on the
-bottom. For each $x$ both
+Write $\Phi_R=\arg R$ with value zero on the bottom.
+For each $x$ both
 \begin{equation}\label{eq:arg}
  \frac{\Phi_A-\Phi_R}{\sin\theta},\qquad
  \frac{\theta+\Phi_R-\Phi_A}{\sin\theta}
 \end{equation}
-are nonnegative and nondecreasing in $\theta$.
-In fact a finite sum of the positive fractions in \eqref{eq:R}
-has simple negative zeros interlacing its poles by strict
-monotonicity between poles and degree. The negative of its
-argument equals the sum of the arguments of the denominator
-factors minus those of the numerator factors. Since
+are positive and increasing in $\theta$. Indeed
 \[
  \arg(1+e^{x-y+i\theta})
-     =\frac{\sin\theta}{2}\int_y^\infty k_\theta(x-u)\dd u ,
+     =\frac{\sin\theta}{2}\int_y^\infty k_\theta(x-v)\dd v .
 \]
-this is an integral over disjoint intervals from a logarithmic
-pole radius to the next logarithmic zero radius, the last interval
-extending to infinity. The complement gives the difference from
-$\theta$. Divide by $\sin\theta$ and use that $k_\theta$ is
-increasing in $\theta$, then pass to the limit.
+The first difference of phases uses the disjoint intervals
+$(X_{j-1},u_j)$ and the second uses $(u_j,X_j)$. This follows
+by subtracting the two product arguments, shifting the cutoff by
+one label in the first case. The integrand after division by
+$\sin\theta$ increases strictly.
 
 We claim that the following two functions of $\theta$ are also
 nonnegative and nondecreasing.
@@ -1017,29 +1105,36 @@ two cutoffs in the products differ by $2a+1$ labels.
 
 At $x=r$, $a=1$, every interval has nonnegative sign. At $x=q$,
 $a=0$, the signs on $[0,T]$ run from nonpositive to nonnegative,
-by the reflected order as in \eqref{eq:step}. The unweighted
-integral over a period is strictly negative, equal to
-$2n(q-(1+2D)T/n)$. The integral stays strictly negative against
-any strictly positive even weight nonincreasing on $[0,T]$,
-by comparison with its value at the change of sign. Both
-$\kk_\theta$ and $\partial_\theta\kk_\theta$ have this property
-by Lemma~\ref{lem:kernel}, since the latter is $\sin\theta$
-times the periodization of $k_\theta^2$. This proves
-\eqref{eq:delta}.
-
-It follows that $q<\rho<r$. To check the lower bound, use
-\eqref{eq:phaseint} about $-1/2$ to obtain $\Phi_A(q,\theta)\ge0$.
-Thus $\im(e^{-i\theta/2}A(e^{q+i\theta}))<0$. Integrating
-against $\sin(\theta/2)$ on $[0,\pi]$ gives $e^q A_1<A_0$
-by orthogonality. At $r=X_1$ we have $A_2 e^r\ge A_1$.
-To see this, tilt $A/w$ at $e^r$. The bit at $X_1$ is fair,
-and each positive bit for $1+l$ has odds at least those of
-the matched negative bit for $1-l$, $l\ge1$, by the maximum
-center about label one. Equating these parameters gives equal
-masses at zero and one. Raising the positive parameters can
-only increase the ratio of the mass at one to that at zero
-by log concavity of the remaining sum, or the corresponding
-two-row minor. Now apply \eqref{eq:rho}.
+by the reflected order as in \eqref{eq:step}. There is a quantitative
+bound for this side. Put
+\[
+ \Delta(\theta)=\frac{\theta/2-\Phi_A(q,\theta)}{\sin\theta}.
+\]
+Then
+\begin{equation}\label{eq:margin}
+ \Delta(\theta)-\frac{DT}{2}\kk_\theta(T)
+ \quad\text{is nonnegative and nondecreasing.}
+\end{equation}
+In fact the integral of $S_{0,q}$ on $[0,T]$ is at most $-DT$.
+To see this without the exact sum of the zeros, group the labels
+by residue modulo $n$ and unfold each signed interval. Evenness
+and telescoping give
+\[
+ \int_0^T S_{0,q}(v)\dd v
+ =nq-\frac12\sum_{j=0}^{n-1}(X_j+X_{-j})
+ =nq-T-\frac12\sum_{j=0}^{n-1}(X_j+X_{-1-j}).
+\]
+All the centers in the last sum are nonnegative and two of
+them equal $q$. Thus the right side is at most
+$(n-2)q-T\le-DT$.
+For any nonnegative weight decreasing on $[0,T]$,
+compare with its value at the sign change. The weighted integral
+is at most $-DT$ times the value at $T$. This applies both
+to $\kk_\theta$ and to $\kk_\theta-\kk_\varphi$ for
+$0<\varphi<\theta<\pi$. Indeed $\partial_\theta\kk_\theta$
+is $\sin\theta$ times the periodization of $k_\theta^2$, so
+Lemma~\ref{lem:kernel} applies. This proves \eqref{eq:margin}
+and both assertions in \eqref{eq:delta}.
 
 \subsection{A count of horizontal crossings}
 In the open strip use the following real lift of the argument
@@ -1099,15 +1194,12 @@ $e^{Mx}$, leaves no other positive roots. In particular, for $x<y$,
 \end{equation}
 This strict configuration is excluded also at ties by continuity.
 
-Truncate \eqref{eq:R} to the same labels $1-M\le i\le N$ in
-both the product and the sum. Cancellation and the interlacing
-above give exactly the form $R_*$. These functions converge
-locally uniformly on $\C\setminus\{0\}$, by the product estimates
-and geometric tails away from the poles and by the maximum
-principle across each cancelled pole. Their coefficient ratios
-tend to $e^\rho$ since $\CT J'=0$. The lifts converge in the
-strip by their normalization at the bottom. Thus
-\eqref{eq:nodown} holds for $\lambda$. Its limits at fixed
+Truncate the product for $R$ to the labels $2-M\le j\le N$
+and let $M,N$ tend to infinity. The products converge locally
+uniformly on $\C\setminus\{0\}$ in $w$ by their geometric tails.
+Their coefficient ratios tend to $e^\rho$ by \eqref{eq:R}.
+The lifts converge in the strip by summation of the factor
+arguments. Thus \eqref{eq:nodown} holds for $\lambda$. Its limits at fixed
 $\theta$ are now $-\infty,+\infty$, since $\Phi_A$ increases by
 $n\theta$ under $x\mapsto x+2T$ and \eqref{eq:arg} bounds the
 difference. Wherever $|\lambda-j\pi|<\theta$, varying $u$ in
@@ -1119,7 +1211,8 @@ This proves the first assertion.
 Write $\xi_j(\theta)$ for the crossing at $u=0$. For fixed $j$
 these smooth curves stay bounded near $\theta=\pi$. Indeed the
 limiting phase on the top between $\beta_{l-1}$ and $\beta_l$
-is $l\pi$, by the product and the sign of the sum in \eqref{eq:R}.
+is $l\pi$, by the product for $R$ and the positive value of
+$1-e^{\rho-z}$ on the top.
 Use two such intervals with levels on opposite sides of $j\pi$.
 At the crossing $\partial_x V_0=0$, so
 \[
@@ -1155,23 +1248,43 @@ and approach from below. Uniqueness in $\mathcal B_0$ identifies
 both local graphs with the selected one.
 
 On the line $x=q$, \eqref{eq:arg} and \eqref{eq:delta}
-show that $(\theta/2-\Phi_R)/\sin\theta$ is nonnegative and
-nondecreasing. The positive arctangent term in \eqref{eq:lambda}
-divided by $\sin\theta$ strictly decreases. In fact, with
-$t=\cot(\theta/2)$ and $0<h<1$,
+show that $(\theta/2-\Phi_R)/\sin\theta$ is positive and
+nondecreasing. At $x=r$ this holds for
+$(\Phi_R-\theta/2)/\sin\theta$. Write the arctangent term in
+\eqref{eq:lambda} as $O_\theta(\rho-x)$. It is odd in its
+argument, with $|O_\theta|<\pi/2$. For $u>0$,
 \[
- \frac{\arctan(ht)}{\sin\theta}
-   =\frac12\int_0^h\frac{1+t^2}{1+v^2t^2}\dd v .
+ \frac{O_\theta(u)}{\sin\theta}
+   =\frac12\int_0^u k_{\pi-\theta}(v)\dd v
 \]
-If $\lambda(q,\theta_*)\ge\pi/2$, then
+strictly decreases in $\theta$. This follows by differentiation
+in $u$ and evaluation at zero.
+
+If $\lambda(q,\theta_*)\ge\pi/2$, then necessarily $\rho>q$.
+The comparisons just proved give
 $\pi/2<\lambda(q,\theta)<\pi$ for every $0<\theta<\theta_*$.
 As $\partial_\theta V_0=\re J'$, this gives $V_0(q,\theta_*)<0$.
-On $x=r$ the signs reverse, using $(\Phi_R-\theta/2)/\sin\theta$
-and the negative arctangent. Hence any contact of the graph with
+On $x=r$ the signs reverse. Hence any contact of the graph with
 $q$ would have $x'<0$ by \eqref{eq:graph}, and any contact with
-$r$ would have $x'>0$. Both would be exits. The endpoints are
-strictly inside by $q<\rho<r$ and $X_0<\beta_0<X_1$, so neither
-contact occurs.
+$r$ would have $x'>0$. Both would be exits. Its upper endpoint
+$\beta_0$ is strictly inside, so neither contact occurs.
+This already gives $q\le\rho\le r$. If $\rho=q$, then for all
+small positive $\theta$ one has $0<\lambda(q,\theta)<\pi/2$.
+Thus $V_0(q,\theta)>0$, forcing the graph to the left of $q$.
+The other equality is excluded symmetrically.
+
+For comparison, one can locate the lower endpoint more precisely
+using \eqref{eq:G}, which gives
+\[
+            \log(A_0/A_1)<\rho<\log(A_1/A_2).
+\]
+Indeed the zero of $\phi_i-\mathcal L(\phi_i)$ is $B_0/B_1$
+for $B=A\phi_i$. Strict log concavity of $B_j=\coef j B$
+places this ratio strictly between the indicated unlogged ratios
+by $A_j=B_j+B_{j-1}/e^{X_i}$. Strictness follows by convolution
+as in Section~\ref{sec:phase}, retaining a positive two-row minor
+of a finite product and a positive principal minor of its tails.
+All $s_i$ in \eqref{eq:G} are positive.
 
 \subsection{Integration}
 Finally $d_i=\CT(J'\phi_i)$. Move the positive half of the
@@ -1425,26 +1538,32 @@ term in \eqref{eq:split} is strictly positive, proving
 \eqref{eq:main}.
 \end{proof}
 
+\clearpage
 \section*{Scope and checks}
 The determinant and zero formulas, the probability identity and
 the equations of motion are results from earlier drafts of this
-project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b17c7510f756fa60bfbef855c9aa9b87c15761cb/lean/README.md}{Lean formalization}
+project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/aa2a07372131a0ceccbfc53e8a4b808dd79f1adf/lean/README.md}{Lean formalization}
 verifies the reduction from the analytic data to the strict mean
 inequality. It includes the partial fractions and constant terms
 in Proposition~\ref{prop:split}, the reflection theorem, the
 periodic kernel comparison with strict concavity, the two-angle
 bound, both conditional mean signs, the block estimates and the
-construction of the law from the differentiated tails. For
+construction of the law from the differentiated tails. Given
+the interlacing product \eqref{eq:R}, it proves the directional
+inequalities for every band, the side estimates including
+\eqref{eq:margin}, existence and confinement of the central
+real curve, and the contour representation of the weights.
+It does not formalize the full univalence statement. For
 Proposition~\ref{prop:foldkernel} it proves the nonnegative minors
 of order two for positive integer powers. Identifying the formal
 inputs with the heat determinants remains open, including the
-construction of the trajectories, the determinant identities
-and the contour representation of the weights.
+trajectories, the determinant identities and \eqref{eq:R}.
 
 The accompanying computations compare the cumulative probabilities,
 seven coefficients of the adjacent minor, the mixed derivative
 and \eqref{eq:split}. They test the phase bound at independent
-angles and compute the folded weights by Laurent extraction and
+angles, check the residues and the drift of $J'/P$, and compute
+the folded weights by Laurent extraction and
 quadrature on the arc. The proof uses none of these computations.
 The conclusion concerns the first foot. It does not assert
 a sign for the entire edge or for every foot.
@@ -1468,6 +1587,8 @@ $\SU(n)$}, research draft (2026),
 \bibitem{P} C.~Caruso, \emph{An angular inequality for neighboring
 heat determinants}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a0f7b7a09e7d30d4ea8ec633b15b8f29f9633658/paper/su-phase.pdf}{revision \texttt{a0f7b7a}}.
+\bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
+\arxiv{1608.04440}.
 \bibitem{PS} G.~P\'olya and I.~J.~Schoenberg,
 \href{https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-s.pdf}{\emph{Remarks on de la Vall\'ee Poussin means and convex conformal maps of the circle}},
 Pacific J. Math. \textbf{8} (1958), 295--334.

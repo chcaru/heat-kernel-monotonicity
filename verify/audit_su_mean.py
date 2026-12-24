@@ -86,6 +86,44 @@ def check(n, time, nodes, weights):
     for t, v0 in zip(angles, low):
         assert abs(mp.arg(eval_series(A, mp.expj(t)))-v0) < tol
 
+    # Use the kernel at the far endpoint for both the value and
+    # the increment of the left-side normalized phase deficit.
+    previous_gap = previous_right = mp.mpf(0)
+    for t in angles:
+        floor = D*T/2*mp.fsum(1/(mp.cosh((2*j+1)*T)+mp.cos(t))
+                              for j in range(-K, K))
+        gap = (-phase(X, t, q)-t/2)/mp.sin(t)-floor
+        right = (phase(X, t, upper)-t/2)/mp.sin(t)
+        assert gap >= previous_gap-tol and right >= previous_right-tol
+        previous_gap, previous_right = gap, right
+
+    # Test the real-period multiplier and additive drift away from
+    # the poles. Jp is J' and P is centered at coefficient one.
+    def P(z):
+        return eval_series(A, z)/A[0]
+
+    drift_error = mp.mpf(0)
+    for t in angles:
+        z = mp.expj(t)
+        zp = z*mp.exp(2*T)
+        z0 = z*mp.exp(-2*T)
+        for u, v in ((z0, z), (z, zp)):
+            delta = eval_series(Jp, v)/P(v)-eval_series(Jp, u)/P(u)
+            drift_error = max(drift_error, abs(delta-2*T))
+    assert drift_error < tol, (n, time, drift_error)
+
+    # Evaluate the undivided minor at each pole of J'/P. The
+    # residues are positive and add up to the real-period drift.
+    residues = []
+    for i in range(n):
+        z = -mp.exp(X(i)-c)
+        pd = eval_series({j: j*u for j, u in A.items()}, z)/A[0]
+        fr = eval_series(Jp, z)
+        assert pd*fr > 0
+        assert abs(pd*fr/(eval_series(H, -z)*eval_series(V, -z)/A[0]**2)-1) < tol
+        residues.append(fr/pd)
+    assert abs(mp.fsum(residues)-2*T) < tol
+
     H1 = {j0: v*j0 for j0, v in H.items()}
     V1 = {j0: v*j0 for j0, v in V.items()}
     eta = hmass = vmass = mp.mpf(0)
@@ -176,7 +214,7 @@ def check(n, time, nodes, weights):
     assert abs(direct-split) < tol, (direct, split)
 
     # Independent integration on the real contour. Use the graph from
-    # Lemma 6.2 and check both the phase band and the side bounds.
+    # Lemma 6.3 and check both the phase band and the side bounds.
     sampled = [mp.mpf(0)]*n
     J = {j0: v/j0 for j0, v in Jp.items() if abs(v) > mp.mpf('1e-52')}
     Jsmall = {j0: Jp[j0] for j0 in J}
@@ -231,6 +269,7 @@ def check(n, time, nodes, weights):
           "periodic", mp.nstr(periodic, 8), "law error", mp.nstr(abs(law-direct), 3),
           "contour error", mp.nstr(error, 3), "CDF error", mp.nstr(cdf_error, 3),
           "minor error", mp.nstr(coefficient_error, 3),
+          "drift error", mp.nstr(drift_error, 3),
           "auxiliary CDF difference at 1", mp.nstr(discrepancy, 5), flush=True)
 
 

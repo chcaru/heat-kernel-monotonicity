@@ -111,9 +111,29 @@ Stein tail. This uses a differentiable family of normalized series
 and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
 The heat determinant realization of those inputs remains open in Lean.
 
+## An interlacing criterion
+
+Proposition 6.2 concerns any periodic array of simple logarithmic
+radii X and its centered canonical product P. Let F be a real
+Laurent series on the punctured plane, expressed in z = log w.
+Assume its constant coefficient vanishes and F has the sign of P′
+at every zero of P. If the maximum modulus of F on Re z = x,
+divided by P(x), is o(exp(|x|)) at both ends, then
+
+    F(z) = (1 − exp(ρ−z)) R(z)
+
+where R is a positive canonical product with exactly one logarithmic
+radius in each gap of X. The threshold is sharp. Replacing little o
+by big O allows two real zeros of F in logarithmic coordinates.
+
+For the derivative J′ in this paper, the undivided adjacent minor
+gives both the signs and the growth bound. The fact that the
+neighboring degrees sum to 2n forces the quotient J′/P to change
+by a constant when z advances by one real period.
+
 ## A real graph in every phase band
 
-Lemma 6.2 gives a geometric result beyond what the integral needs.
+Lemma 6.3 gives a geometric result beyond what the integral needs.
 Let λ be the continuous argument of J′ used in the paper. On every
 horizontal line of height θ in (0, π), the equation λ = jπ + u
 has exactly one solution for each integer j and |u| < θ.
@@ -171,7 +191,9 @@ It compares the cumulative mixture with the differentiated
 Stein kernel at five labels and tests that the auxiliary mixture
 can give a different cumulative probability. It checks seven Laurent
 coefficients of the adjacent minor equation, the regular-part sum
-and every adjacent pair center in one period. At 512 quadrature
+and every adjacent pair center in one period. The checks also cover
+the drift on 96 pairs of complex arguments, positive residues and
+their sum, and the new phase margin and its increments. At 512 quadrature
 points the code also reconstructs the phase lift from individual
 factors and a quotient in the upper half-plane. It tests the sign
 of the phase derivative at the 256 points above half height.
