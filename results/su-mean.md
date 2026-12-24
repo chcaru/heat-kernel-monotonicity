@@ -104,8 +104,11 @@ to [conditional moments](../lean/FirstFoot/TripleBalance.lean).
 The [coefficient construction](../lean/FirstFoot/PinnedLaw.lean)
 derives the cumulative mixture and constructs the integrable
 probability law. In particular every integer has strictly positive
-probability. The remaining analytic work includes identifying the
-pinned coefficients with the derivative in the definition of L₁.
+probability. The [differentiation theorem](../lean/FirstFoot/WindingDerivative.lean)
+identifies the constructed CDF with the negative derivative of the
+Stein tail. This uses a differentiable family of normalized series
+and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
+The heat determinant realization of those inputs remains open in Lean.
 
 ## Reflected translates
 

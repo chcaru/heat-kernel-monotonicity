@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_minor`.
+complete list of hypotheses for `mean_lt_one_of_derivative`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -46,6 +46,9 @@ nor the order of the reflected centers is assumed.
 | [Marked factors](FirstFoot/LaurentMarked.lean), [zero total](FirstFoot/TripleBalance.lean), [adjacent minor](FirstFoot/MinorIdentity.lean) | Exact evaluation of the signed Bernoulli and geometric terms. The scalar η is positive and the two expressions for the total weight agree. |
 | [Division](FirstFoot/LaurentCut.lean), [vacancy](FirstFoot/LaurentVacancy.lean), [pinned coefficients](FirstFoot/Pinned.lean) | The bounded coefficient test uses opposite series on the two sides of the annulus and applies also at radius one. It recovers the cumulative mixture from the adjacent minor. |
 | [Two deletions](FirstFoot/TwoFactors.lean), [strict order](FirstFoot/PinnedOrder.lean), [first moment](FirstFoot/TiltCost.lean), [construction](FirstFoot/PinnedLaw.lean) | A comparison after deleting two factors makes the CDF strictly increasing. Summability of the centered tails produces a probability law with a finite first absolute moment and positive mass at every integer. |
+| [Series at the two signs](FirstFoot/LaurentSigns.lean), [logarithmic derivative](FirstFoot/LaurentLog.lean), [reciprocal](FirstFoot/LaurentInverse.lean) | The signed product times its geometric reciprocal has just one coefficient, strictly positive. This proves division in the chosen annulus. |
+| [Changes of tilt](FirstFoot/LaurentTilt.lean), [negative arguments](FirstFoot/LaurentAt.lean), [pinning](FirstFoot/LaurentZero.lean) | Tilting the arrays before or after passing to the infinite convolution gives the same normalized law. The smaller product vanishes at each of its stated zeros. |
+| [Parameter derivative](FirstFoot/Deformation.lean), [Stein tail](FirstFoot/SteinTail.lean), [CDF](FirstFoot/WindingDerivative.lean) | Termwise differentiation, the derivative of the tilted mean at each pinned site and both forms of the differentiated tail. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Scope of the phase theorem
@@ -144,6 +147,37 @@ constant coefficient of the series. This recovers the single-site
 formula above, proves strict increase and constructs the law
 without assuming either the CDF or the existence of a random variable.
 
+### From the bilinear identity to the defining derivative
+
+The [main theorem](FirstFoot.lean) takes a differentiable
+[deformation](FirstFoot/Deformation.lean) of P. Its parameter is the
+increment in D, with the coefficient tilt c held fixed. The constant
+term stays one. At every fixed real tilt there is a summable local
+bound for the coefficient derivatives and their first moments.
+B is the derivative at increment zero. At this point the input
+[`Motion.AdjacentMinor`](FirstFoot/Wronskian.lean) is the equation
+
+```
+P² + P (E B) − (E P) B = b H V,       b > 0.
+```
+
+Products denote bilateral convolution. H and V here are the
+centered laws at the positive tilt. The proof derives the divided
+equation for Q above. It evaluates the undivided equation at the
+negative zeros of H to show that the spatially tilted mean of
+P has derivative −1 there. It then proves the existence of a
+law p with **positive mass at every integer** and
+
+```
+HasDerivAt (M.steinAt Y ht A j) (−p.cdf j) 0     for every j
+p.mean < 1.
+```
+
+[`stein_formula`](FirstFoot/SteinTail.lean) expands the Stein tail into
+the truncated sum of Section 1 of the paper, in centered coordinates.
+The theorem supplies the pinning derivative, the cumulative mixture
+and all three auxiliary mean comparisons.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -152,9 +186,8 @@ following mathematics from the papers.
 * Identify its zeros with a `Motion` and the correction term with
   the signed logarithmic field. Establish the two adjacent velocity
   identities and identify the products with the winding determinants.
-* Supply the sequence B and the positive scale from the determinant,
-  prove the adjacent minor equation and identify the constructed
-  cumulative probabilities with the differentiated tail defining L₁.
+* Supply the normalized coefficient deformation of the determinant,
+  its local derivative bounds and the bilinear adjacent-minor equation.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
   at each site with its coefficient.
@@ -230,7 +263,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 176 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 200 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

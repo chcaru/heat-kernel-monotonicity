@@ -29,7 +29,9 @@ quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/C
 the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 [conditional mean inequalities](lean/FirstFoot/ConditionalMeans.lean)
 for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
-from the adjacent minor. Its conclusion is conditional on the
+from the adjacent minor and constructs the law from the
+[differentiated Stein tail](lean/FirstFoot/WindingDerivative.lean).
+Its conclusion is conditional on the
 remaining [analytic hypotheses](lean/README.md#remaining-inputs).
 The link from those hypotheses to the heat determinant remains
 outside the formalization.

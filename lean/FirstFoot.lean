@@ -5,7 +5,7 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
-import FirstFoot.PinnedLaw
+import FirstFoot.WindingDerivative
 import FirstFoot.Vacancy
 import FirstFoot.CumulativeMix
 
@@ -123,5 +123,25 @@ theorem mean_lt_one_of_minor {n m r : ℕ} (M : Motion n)
   refine mean_lt_one_of_coefficients M Y Z ht hm hy hz hg hd hw ?_ hx ha
   rw [hw.recover]
   exact hw.cdf
+
+/-- The defining differentiated-tail version. The only assumptions on the
+deformation are local differentiability, a summable derivative bound at
+every real tilt, normalization and the bilinear adjacent-minor equation.
+The trajectories, their adjacent velocities and the arc are still inputs. -/
+theorem mean_lt_one_of_derivative {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
+    (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
+    (ha : ArcWeights (M.X T) (M.weights T A.B) μ x θ) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
+      p.Full ∧ p.mean < 1 := by
+  have he := M.minor Y Z ht hb A.zero A.summable.1 A.summable.2 hw
+  obtain ⟨p,hp,hf,hl⟩ := mean_lt_one_of_minor M Y Z ht hm hy hz hg hd he hx ha
+  exact ⟨p,fun j => by rw [hp]; exact hw.derivative j,hf,hl⟩
 
 end HeatKernel.FirstFoot
