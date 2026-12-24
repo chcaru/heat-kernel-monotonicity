@@ -52,6 +52,9 @@ analytic inputs listed in the [scope statement](../lean/README.md#first-foot-ine
 It derives the [zero dynamics](../lean/README.md#from-the-bilinear-equation-to-the-force)
 from the product values and the adjacent heat equations by
 [eliminating mixed derivatives](../lean/FirstFoot/JetHirota.lean).
+It recovers the [initial velocities](../lean/FirstFoot/CoolInitial.lean)
+from the terminal slopes using a [majorization inequality](../lean/FirstFoot/CoolMajor.lean)
+for the differences of two trajectories.
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
 formula from the cumulative probabilities and folds the individual integrals

@@ -26,7 +26,9 @@ positive integral on a contour. It needs no numerical certificates.
 
 [Lean](lean/FirstFoot.lean) derives the [force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force)
 from real product values and the adjacent bilinear heat equations.
-It checks the dynamical comparison, the
+A [quantitative majorization theorem](lean/README.md#comparison-of-two-rows)
+for two arbitrary ordered solutions supplies the initial velocities
+from the terminal slopes. Lean checks the dynamical comparison, the
 quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/CircleComparison.lean),
 the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 [conditional mean inequalities](lean/FirstFoot/ConditionalMeans.lean)

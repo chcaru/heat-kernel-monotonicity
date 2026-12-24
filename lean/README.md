@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_bilinear`.
+complete list of hypotheses for `mean_lt_one_of_terminal`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,8 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Paired stiffness](FirstFoot/CoolStiff.lean), [comparison](FirstFoot/CoolCompare.lean), [majorization](FirstFoot/CoolMajor.lean), [terminal data](FirstFoot/CoolUnique.lean) | Quantitative comparison of any two ordered trajectories, for every subset size and any two positive times. Equal terminal data give identical rows. |
+| [Equal spacing](FirstFoot/CoolLine.lean), [displacement](FirstFoot/CoolCenter.lean), [velocity](FirstFoot/CoolInitial.lean), [assembly](FirstFoot/CoolData.lean) | Derive the initial velocities and their continuity from the terminal slopes. |
 | [Jets](FirstFoot/Jet.lean), [elimination](FirstFoot/JetHirota.lean), [acceleration](FirstFoot/JetMotion.lean) | The adjacent bilinear heat equation gives both zero laws by two spatial differentiations and elimination of the mixed derivatives. |
 | [Single factor](FirstFoot/JetAtom.lean), [truncations](FirstFoot/JetWindow.lean), [moments](FirstFoot/JetRoot.lean), [fields](FirstFoot/JetFields.lean) | The first and third logarithmic derivatives at a zero after removing its linear factor give the correction and the full force. |
 | [Product values](FirstFoot/JetExpansion.lean), [equation](FirstFoot/JetSheet.lean), [adjacent pairs](FirstFoot/JetNeighbors.lean), [triple](FirstFoot/JetTriple.lean) | Derive the three trajectories and the two velocity comparisons. |
@@ -330,6 +332,36 @@ differentiating any infinite sum of forces. The
 [uniqueness argument](FirstFoot/JetExpansion.lean) only needs
 the values of the products on real rays.
 
+### Comparison of two rows
+
+[Cooling.majorization](FirstFoot/CoolMajor.lean) applies to any
+two ordered solutions of the force equation with common degree n.
+For each T take the coordinate differences divided by T and
+subtract their mean. For 0 < s ≤ T, the sum over any k labels at
+s is bounded by the sum over some k labels at T multiplied by
+
+    exp(−2 √(3n) (coth(s/2) − coth(T/2))).
+
+The indexing is over one period. No global ordering of the
+coordinate differences is required. [Paired images](FirstFoot/CoolImages.lean)
+give a lower bound of twice the stiffness at T for the modulus
+of the periodic force. In a currently maximizing subset all
+crossing interactions have the same sign. The [internal interactions](FirstFoot/CoolCross.lean)
+cancel. The maximum principle compares the resulting sum with
+[T times an exponential](FirstFoot/CoolModel.lean).
+[Cooling.End.majorization](FirstFoot/CoolUnique.lean) passes to
+prescribed terminal slopes and proves uniqueness for those data.
+
+Comparing with equally spaced sites gives a bound of order T⁵
+for each displacement from its affine part at zero. The
+[force bound](FirstFoot/CoolForce.lean) is of order T⁻³.
+Two applications of the [mean value theorem](FirstFoot/CoolVelocity.lean)
+on intervals of length T⁴ then control the velocity error by
+a constant times T. The [sum of the positions](FirstFoot/CoolTotal.lean)
+is linear and determined by the terminal slopes. The
+[continuous velocity extension](FirstFoot/CoolInitial.lean)
+therefore supplies all the initial data of the middle row.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -338,8 +370,7 @@ following mathematics from the papers.
 * Construct the ordered zero paths and prove the canonical product
   identities for the smooth determinant functions on the real rays.
   Verify the adjacent bilinear heat equations at the indicated signs.
-* Verify the initial velocities of the middle row and the terminal
-  slopes of the smaller and middle rows.
+* Verify the terminal slopes of the smaller and middle rows.
 * Supply the normalized coefficient deformation of the determinant,
   its local derivative bounds and the bilinear adjacent-minor equation.
 
@@ -417,7 +448,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 456 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 536 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

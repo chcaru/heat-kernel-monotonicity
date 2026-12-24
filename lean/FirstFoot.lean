@@ -4,7 +4,7 @@ and the scope statement in README.md before citing this result.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.JetTriple
+import FirstFoot.CoolUnique
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -237,5 +237,14 @@ theorem mean_lt_one_of_bilinear {m : ℕ} (h : Jets.Triple m) {T b : ℝ} (ht : 
       p.Full ∧ p.mean < 1 :=
   mean_lt_one_of_adjacent_minor h.motion h.lower h.upper ht h.degree h.flat h.adjacent
     A (Jets.field (h.X.tail ht)) (h.speed ht) hb hw (by omega)
+
+/-- Terminal slopes now suffice. The force law and the initial
+velocities follow from the products and the bilinear equations. -/
+theorem mean_lt_one_of_terminal {m : ℕ} (h : Cooling.Data m) {T b : ℝ} (ht : 0 < T)
+    (A : Laurent.Deformation (h.triple.motion.P ht)) (hb : 0 < b)
+    (hw : h.triple.motion.AdjacentMinor h.triple.lower h.triple.upper ht A.B b) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (h.triple.motion.steinAt h.triple.lower ht A j)
+      (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_bilinear h.triple ht A hb hw
 
 end HeatKernel.FirstFoot
