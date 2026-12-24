@@ -1,0 +1,927 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros of circle heat determinants and the edges of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Circle heat determinants and the edges of $\SU(n)$]{Zeros of circle heat determinants\\ and the edges of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60B20}
+\keywords{Winding number, circle heat kernel, nonintersecting paths,
+total positivity, special unitary group, cut locus}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Orb}{\mathcal K}
+\newcommand{\Cof}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+
+\begin{abstract}
+For the circle heat determinant with arbitrary starting and ending
+positions, including collisions, we prove that every zero in the
+winding variable is simple and negative. Moving one endpoint around
+the circle moves each logarithmic zero strictly to the next one.
+The Jacobian of their positions is positive and doubly stochastic.
+The same is true of consecutive logarithmic coefficient ratios,
+whose Jacobian factors through the first one. On $\SU(n)$ this
+strictly orders the minima of a family of Gaussian-corrected edge
+profiles at every positive time. We compute the first motion of every
+interior minimum at short and long times. We identify the spacing
+condition on these minima needed for geodesic decrease and give
+a limitation of the comparison argument. Within the real span of the
+real parts of exterior-power characters and constants we classify
+the functions stationary on the grid. Heat flow breaks their
+stationarity at every positive time in degrees at least four,
+except for constants. A positive projection preserves all these
+derivatives for general real character sums with nonnegative
+coefficients.
+\end{abstract}
+\maketitle
+
+\section{An ordered family of minima}\label{sec:edges}
+Use heat generator $\Delta$, metric $-\tr(XY)$ and Haar probability
+on $\SU(n)$, with $n\ge2$. Write $K_t$ for the heat kernel from the
+identity. Let $t>0$, $T=\pi^2/t$, $m=n-1$, $z=e^{2\pi i/n}I$ and
+$Y=\diag(1/n,\ldots,1/n,-m/n)$. In turns, consider the edges
+\[
+ F_j(D)=K_t(z^j\exp(2\pi i D Y)),\qquad j\in\Z,\quad D\in\R .
+\]
+We usually take $0\le D\le1$. Define
+\begin{equation}\label{eq:profiles}
+ L_j(D)=e^{-T(j+D)^2/n}F_j(D),\qquad
+ A_j(D)=D+\frac{1}{2T}(\log L_j)'(D)
+       =\frac{mD-j}{n}+\frac{1}{2T}(\log F_j)'(D).
+\end{equation}
+
+\begin{theorem}\label{thm:edge}
+For every real $D$,
+\[
+ A'_j(D)>0,\qquad A_j(D)>A_{j+1}(D),\qquad A_{j+n}(D)=A_j(D)-1 .
+\]
+In particular the functions
+\[
+ D\longmapsto e^{(Tm/n)(D-j/m)^2}F_j(D)
+\]
+have unique minima on the line, at points $d_j=d_j(t)$ with
+\[
+ 0=d_0<d_1<\cdots<d_{m-1}<d_m=1,\qquad d_{m-j}=1-d_j .
+\]
+These points are real analytic in time. If heat is geodesically
+decreasing at time $t$, then
+\begin{equation}\label{eq:grid}
+ d_j=j/m \quad(0\le j\le m).
+\end{equation}
+\end{theorem}
+
+The minimum has a direct meaning. With $u=(j+D)/n$ a minimizing
+logarithm in turns is
+\[
+  (u^{[m-j]},(u-1)^{[j]},j-mu),\qquad 0\le j\le m,\quad 0\le D\le1 ,
+\]
+where brackets denote repetitions. Its squared norm equals
+$j(m-j)/m+(m/n)(D-j/m)^2$. The spread is at most one, which
+is the minimizing criterion \cite[Section~2]{CG}. Permuting the
+first $m$ entries preserves the differential at the endpoint.
+Averaging the velocities therefore gives the dilation derivative
+$(D-j/m)F'_j(D)$. Since $2T A_j$ is the logarithmic derivative
+of the corrected profile, a displaced minimum gives a nonzero
+$F'_j(j/m)$. On the side of $j/m$ \emph{away} from $d_j$,
+arbitrarily close to $j/m$, the dilation derivative is positive.
+It stays positive just inside the corresponding minimizing ray.
+
+In particular $d_1>1/m$ is equivalent to the fixed sign established
+by separate estimates in \cite{FX}. The geodesic dichotomy itself
+has an analytic proof by ranges in \cite{CG}. Our purpose is to give
+a structural comparison with no degree or time cutoffs. The strict
+ordering alone does not exclude \eqref{eq:grid} when $n\ge4$.
+We return to this issue in Section~\ref{sec:obstruction}.
+
+\section{The winding determinant}
+For $x,y\in\R^n$, put $S=\sum_i(y_i-x_i)$,
+$\delta(x)=\prod_{i<j}\sin\pi(x_j-x_i)$ and $\epsilon=(-1)^{n-1}$.
+Consider the Laurent series on $\C^\times$
+\begin{equation}\label{eq:G}
+ G(x,y;w)=
+ \frac{\det\left[\displaystyle\sum_{k\in\Z}(\epsilon w)^k
+                 e^{-T(y_i-x_j+k)^2}\right]_{i,j=1}^n}
+      {\delta(x)\delta(y)}
+ =\sum_{j\in\Z} C_j(x,y)w^j.
+\end{equation}
+All collisions are removable. Indeed, within an interval of length
+less than one use alternation and Taylor expansion. Moving a single
+$y_i$ up by one multiplies $G$ by $w^{-1}$, and moving an $x_i$
+up by one multiplies it by $w$. These rules extend the assertion
+to collisions modulo one. All series and derivatives converge normally
+on compact subsets. We allow $n=1$ in this and the next two sections.
+
+\begin{theorem}\label{thm:main}
+For any real endpoints all $C_j$ are positive. All zeros of $G$
+are simple and have the form
+\[
+ -e^{2T\rho_k},\qquad k\in\Z,\qquad \rho_k<\rho_{k+1},
+ \qquad \rho_{k+n}=\rho_k+1 .
+\]
+For any consecutive $n$ indices $k$ and, separately, any consecutive
+$n$ indices $j$, the four matrices
+\begin{equation}\label{eq:four}
+ (\partial_{y_i}\rho_k),\quad (-\partial_{x_i}\rho_k),\quad
+ (\partial_{y_i}R_j),\quad (-\partial_{x_i}R_j),
+ \qquad R_j=\frac{1}{2T}\log\frac{C_j}{C_{j+1}}
+\end{equation}
+have strictly positive entries and every row and column sums to one.
+Increasing one $y_i$ by one sends each $\rho_k$ to $\rho_{k+1}$.
+A partial turn therefore gives strict interlacing.
+\end{theorem}
+
+For common starting and ending points the negative-zero assertion
+is \cite[Section~11]{CG}, in the setting of the winding distribution
+studied by Liechty and Wang \cite{LW}. The sign-count argument below
+allows several source and target knots. The proof of simplicity and
+the endpoint comparisons use the freedom to move the knots.
+
+\subsection{Positivity and the group interpretation}
+Put $\bar x=x-(\sum_i x_i)\one/n$, and similarly for $y$.
+Write $g(v)=\diag(e^{2\pi i v_l})$ and
+\[
+ \Orb_t(a,b)=\int_{\SU(n)} K_t(a^{-1}hbh^{-1})\dd h .
+\]
+For a constant $c_{n,t}>0$ independent of $j,x,y$ one has
+\begin{equation}\label{eq:orb}
+ C_j(x,y)=c_{n,t}e^{-T(j+S)^2/n}
+ \Orb_t(g(\bar x),z^{-j}g(\bar y)).
+\end{equation}
+For $n=1$ use $\Orb_t=1$. To verify the formula first expand the
+determinant off the walls. The term of winding $j$ sums the signed
+Gaussians for permutations of the source and translations of the
+target by integral vectors of sum $j$, with an extra $\epsilon^j$.
+Projecting to the trace-zero plane extracts the displayed Gaussian.
+The translations there form $v_j+Q$, where
+$v_j=je_1-j\one/n$ and $Q=\{a\in\Z^n:\sum a_i=0\}$.
+The extra sign is absorbed by $\delta(\bar y+v_j)=\epsilon^j\delta(y)$.
+
+For clarity, Poisson summation over $Q$ gives frequencies
+$\mu\in Q^*$ with Gaussian factor $e^{-t|\mu|^2}$. Alternating in
+the source kills singular frequencies. Grouping the rest into
+permutation orbits gives the conjugate source alternant times the
+target alternant, one term for each strictly dominant $\mu$.
+Write $\mu=\lambda+\rho$ with $\rho$ the Weyl vector. Dividing
+by the two sine products gives, up to a common positive constant,
+$\overline{\chi_\lambda(g(\bar x))}\chi_\lambda(z^{-j}g(\bar y))$
+by the Weyl formula. Removing $e^{-t|\rho|^2}$ and using Schur
+orthogonality gives \eqref{eq:orb}. Continuity and strict heat
+positivity finish the argument.
+
+Three immediate identities will be useful:
+\begin{align}
+ G(x,y+a\one;w)&=e^{-T(na^2+2aS)}G(x,y;e^{-2Ta}w),\label{eq:shift}\\
+ G(x,y;e^{-2T}w)&=e^{T(n+2S)}w^{-n}G(x,y;w),\label{eq:dilation}\\
+ R_{j+n}&=R_j+1.\label{eq:per}
+\end{align}
+The second follows from the first at $a=1$, the last from
+\eqref{eq:orb}.
+
+\section{An interpolation argument on the line}
+
+\begin{lemma}\label{lem:count}
+Suppose $G(x,y;w)=0$. Move lifts and permute so that the distinct
+sources $a_l$ are increasing in $[0,1)$ with multiplicities $r_l$.
+Use $b_h,s_h$ for the analogous target data. Put
+$\omega=(\epsilon w)^{-1}$ and $u_0=1/(4T)$. Then $w<0$.
+The confluent matrix in \eqref{eq:G} has nullity one.
+A right null vector gives a combination
+\[
+ U(v,u)=\sum_l\sum_{q=0}^{r_l-1} A_{lq}
+   \sum_{k\in\Z}\omega^k\partial_v^q
+     \frac{e^{-(v-a_l-k)^2/(4u)}}{\sqrt{4\pi u}}
+\]
+with $A_{l,r_l-1}\ne0$ for every $l$. At time $u_0$ it vanishes at
+each $b_h$ to order exactly $s_h$. The analogous assertions hold
+for a left null vector with sources and targets interchanged.
+\end{lemma}
+
+\begin{proof}
+Up to invertible scalings, the rows at a repeated target are
+successive derivatives of orders $0,\ldots,s_h-1$, and likewise
+for the columns at a source. Thus the right null vector gives
+the displayed heat solution with spatial orders $d_h\ge s_h$.
+They are finite. Indeed $U(v+1,u)=\omega U(v,u)$, and after
+removing this multiplier by an exponential, Fourier expansion
+shows injectivity of the evolution. Each frequency of the initial
+distribution is multiplied by a nonzero Gaussian with a fixed
+complex shift. The initial distribution is nonzero since the jets
+are at distinct sites.
+
+At each active source let $q_l$ denote the highest order actually
+used. We bound real sign changes after averaging the projection
+$\Re(e^{i\phi}U)$ over uniform $\phi$. Write $p_l$ for the
+probability of a sign change from the last sign at site $l$ to
+the first at the next active site, under the following rule.
+The initial signs at $a_l+k$ are those of the projection of
+$\omega^k A_{lq_l}$ up to a fixed sign depending on $q_l$,
+and there are $q_l$ alternating changes there. Include the wrap
+to the next period in this convention. Then
+\begin{equation}\label{eq:count}
+ n\le\sum_h d_h\le\sum_{l\ {\rm active}}(q_l+p_l)
+ \le \sum_l r_l=n .
+\end{equation}
+
+Here are details for the middle inequality. At $b_h+k$ the leading
+Taylor coefficient at time $u_0$ is $\omega^k B_h$ with $B_h\ne0$.
+By the heat equation, at $v=b_h+k+\sqrt{\eta}\,z$, time $u_0-\eta$,
+division by $\omega^k B_h\eta^{d_h/2}$ gives in the limit
+\[
+ \sum_{a=0}^{\lfloor d_h/2\rfloor}
+   \frac{(-1)^a d_h!}{a!(d_h-2a)!}z^{d_h-2a}.
+\]
+This rescaled Hermite polynomial has $d_h$ simple real zeros by
+Gaussian orthogonality. Fix test points with alternating signs.
+For any $\delta>0$, choose $\eta$ small enough that the projected
+test gives $d_h$ changes whenever
+$|\Re(e^{i\phi}\omega^kB_h)|\ge\delta|\omega^kB_h|$. The test
+neighborhoods can be taken disjoint. Truncate the source periods
+to $|k|\le M$. All the tests in $|k|\le M-L$ persist for fixed
+large $L$ independent of $M$: after division by the multiplier
+the omitted tails are bounded by differentiated Gaussian tails
+times a fixed exponential.
+
+For the upper bound replace each derivative at a retained source
+by finite differences on $q_l+1$ consecutive points, using lower
+orders on initial subsets. As the mesh tends to zero, for almost
+every projection the top difference fixes all signs and gives
+exactly the rule above. Convolution with a real Gaussian cannot
+increase the number of changes of finite signed point data.
+After removal of a positive factor the result is a real exponential
+sum with ordered exponents. Its sign rule follows by dividing by
+the first exponential and differentiating. Rolle's theorem loses
+at most one zero, and if the first two coefficients agree in sign,
+the derivative has an additional zero before the first zero by
+the behavior at $-\infty$. This proves the rule by induction.
+Passing to the mesh limit preserves strict signs at the test points.
+Taking expectations, dividing by $2M+1$, and then letting
+$M\to\infty$ and $\delta\downarrow0$ proves \eqref{eq:count}.
+
+Equality uses every top jet and forces every $p_l=1$. Going once
+around the period gives $n$ sign changes, so almost every real
+projection of the leading coefficient at a fixed site has its
+sign multiplied by $(-1)^n$ in the next period. Thus
+$\omega/|\omega|=(-1)^n$, which means $w<0$. Two independent
+null vectors would allow cancellation of a top jet. Transposition
+and $w\mapsto w^{-1}$ give the left-vector assertion.
+\end{proof}
+
+\begin{proof}[Simplicity and motion of the zeros]
+At a zero, the adjugate of the confluent matrix is a nonzero
+multiple of the right null vector times the left null row.
+Move all $s_h$ copies of $b_h$ together. In differentiating
+the determinant only the last row of this block contributes,
+as each earlier derivative duplicates the next row. Its contraction
+with the right null vector is nonzero by the exact order in
+Lemma~\ref{lem:count}. The corresponding entry of the left vector
+is nonzero by the top-jet assertion. Smooth nonvanishing factors
+from the confluent quotient do not affect this conclusion.
+By symmetry each of the $s_h$ separate partials is $1/s_h$ of
+the block derivative. Thus every $\partial_{y_i}G$ is nonzero
+at the root. The same holds for $\partial_{x_i}G$.
+
+If the order in $w$ were $r\ge2$, varying one $y_i$ by $h$ and
+rescaling $w-w_0=|h|^{1/r}v$ would give, after division by $|h|$,
+a limiting polynomial $a v^r\pm b$ with nonzero real $a,b$.
+For one sign this has a nonreal simple zero, impossible by local
+uniform convergence and Lemma~\ref{lem:count}. Thus the roots
+are simple. The argument principle on an annulus of radius ratio
+$e^{2T}$ avoiding boundary zeros gives exactly $n$ roots by
+\eqref{eq:dilation}.
+
+Label them in increasing logarithmic order, with any initial index.
+They continue analytically along endpoint paths. For instance,
+locally choose a fundamental annulus with zero-free boundaries
+and continue all $n$ roots there, extending by dilation. Every
+endpoint partial of every $\rho_k$ is nonzero. The row sums in
+\eqref{eq:four} for these roots follow from \eqref{eq:shift} and
+the corresponding shift of $x$. At $x=y=0$ the entries are
+$1/n$ by symmetry, hence are positive everywhere by continuation.
+\end{proof}
+
+\section{Two stochastic matrices}
+
+Set $q=e^{-2T}$. Locally fix the labeling and define
+\[
+ P(w)=\prod_{k=1}^n\prod_{\ell\ge0}
+    (1+w q^{\rho_k+\ell})(1+w^{-1}q^{1-\rho_k+\ell}).
+\]
+It has exactly the zeros of $G$, and
+$P(qw)/P(w)=w^{-n}e^{2T\sum_{k=1}^n\rho_k}$.
+The holomorphic quotient $G/P$ on $\C^\times$ is multiplied by
+a constant under dilation. Its Laurent expansion therefore consists
+of a single term $c w^r$, with $c>0$ and $r\in\Z$. In particular
+\begin{equation}\label{eq:trace}
+ \sum_{k=1}^n\rho_k=n/2+S+r .
+\end{equation}
+The integer is locally constant. This proves the column sums for
+the zero matrices. If just one $y_i$ increases by one, the zero
+set returns to itself in order, with some index shift. By
+\eqref{eq:trace} the sum increases by one. Since
+$\rho_{k+n}=\rho_k+1$, this is exactly one index step.
+
+For each $k\in\Z$ let
+\[
+ p_{jk}=\frac{[w^j]\big(G(w)w/(w+e^{2T\rho_k})\big)}{C_j}.
+\]
+In probabilistic terms, at $w=1$ normalize the factors of $P$
+to the generating functions of independent Bernoulli variables
+on the right and negatives of Bernoulli variables on the left.
+Include the integer offset $r$. Given total $j$, $p_{jk}$ is
+the chance of a one for a right factor or of a zero for a left
+factor. The unconditioned chances of a nonzero Bernoulli contribution
+are summable.
+For fixed $j$, $p_{jk}$ tends exponentially to zero as $k\to+\infty$
+and to one as $k\to-\infty$.
+
+\begin{lemma}\label{lem:mark}
+For every $j,k$ one has $p_{j+1,k}>p_{jk}$. The matrix
+\[
+ B_{jk}=\sum_{\ell\in\Z}(p_{j+1,k+\ell n}-p_{j,k+\ell n}),
+ \qquad 1\le k\le n
+\]
+is strictly positive and doubly stochastic on any $n$ consecutive
+rows.
+\end{lemma}
+\begin{proof}
+Put $a=e^{2T\rho_k}$ and $G/(w+a)=\sum_j b_jw^j$.
+Then $p_{jk}=b_{j-1}/(b_{j-1}+a b_j)$. The sequence $b$ is
+strictly log concave. To see this, its product representation,
+up to scale and shift, retains all but one of the Bernoulli
+factors. Finite such products have nonnegative Toeplitz minors
+by the bidiagonal factors and Cauchy--Binet. This passes to the
+limit. For strictness split off a finite product with a positive
+adjacent minor at the desired index after a shift. A finite product
+has strict log concavity throughout its support by Newton's
+inequalities. Take the split sufficiently large on both sides
+that the remaining normalized product has a positive adjacent
+minor at zero, since it tends to the unit mass there.
+The corresponding term in Cauchy--Binet is strictly positive.
+This proves the strict comparison.
+
+The row sums follow by conditioning the total on $j+1$ and on
+$j$ and subtracting. The offset and the default states cancel.
+For columns, \eqref{eq:dilation} gives $p_{j+n,k+n}=p_{jk}$
+by coefficient comparison. Summing $n$ rows first therefore leaves
+a telescoping sum with value one by the two tails.
+\end{proof}
+
+Differentiating the product, with $v$ any endpoint coordinate,
+gives the factorization
+\begin{equation}\label{eq:factor}
+ \partial_v R_j=\sum_{k=1}^n B_{jk}\partial_v\rho_k .
+\end{equation}
+Indeed the logarithmic derivative of a right factor with respect
+to its $\rho_k$ contributes $-2T p_{jk}$ to $\partial\log C_j$.
+A left factor contributes $-2T(p_{jk}-1)$. The scalar prefactor
+drops out of the ratio. Geometric tails justify all differentiations.
+This finishes Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:contract}
+With $x$ fixed, on any segment from $y$ to $y+h$, both the change
+of the ordered logarithmic zeros and the change of the consecutive
+logarithmic ratios are strictly majorized by $h$ unless $h$ is
+constant. In particular their Euclidean lengths are then strictly
+less than $|h|$.
+\end{corollary}
+\begin{proof}
+For either map the displacement is the average Jacobian times
+$h$. The average is positive and doubly stochastic. Any proper
+sum of $k$ output entries is a weighted sum of the inputs with
+weights strictly between zero and one adding to $k$. For nonconstant
+input it is strictly below the sum of the $k$ largest inputs.
+Strict convexity of the square gives the length assertion.
+\end{proof}
+
+\section{Back to the edges}\label{sec:limit}
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Take $x=0$ and $y=(0,\ldots,0,D)$. Inversion invariance in
+\eqref{eq:orb} gives $C_j=c_{n,t}L_j(D)$. Thus
+\begin{equation}\label{eq:gaps}
+ A_j(D)-A_{j+1}(D)=\partial_{y_n}R_j>0 .
+\end{equation}
+The periodicity in $j$ is immediate.
+
+For strict increase in $D$, we include a short form of Hamilton's
+estimate \cite{Ha}. On the group let $f=\log K_t$ and take a unit
+left-invariant field $X$. Its isometric flow commutes with heat, so
+for $v=X^2 f$,
+\[
+ (\partial_t-\Delta-2\nabla f\cdot\nabla)v
+   =2|\nabla X f|^2\ge 2v^2 .
+\]
+Compare with $-1/(2(t-s))$ for $t>s>0$ and send $s$ to zero.
+In fact $v>-1/(2t)$: equality at an interior time forces the
+nonnegative difference to vanish everywhere at earlier positive
+times by the strong maximum principle, using the bounded zeroth-order
+coefficient on compact time intervals away from zero. This contradicts
+$\int v=0$. Since $|2\pi iY|^2=4\pi^2m/n$, \eqref{eq:profiles}
+gives $A'_j>0$.
+
+The gradient at any central point vanishes by conjugation symmetry.
+Thus $A_j(0)=-j/n$ and $A_j(1)=(m-j)/n$. Strict increase gives
+the unique zeros in $[0,1]$ for $0\le j\le m$, which are the
+minima in the statement. The linear term in \eqref{eq:profiles}
+also ensures a unique zero on the line for every other $j$.
+Equation~\eqref{eq:gaps} orders the zeros, and inversion gives
+$A_{m-j}(1-D)=-A_j(D)$. Analyticity follows from the character
+series at positive time and the implicit function theorem.
+The dilation argument of Section~\ref{sec:edges} proves
+\eqref{eq:grid}.
+\end{proof}
+
+For example, \eqref{eq:factor} gives the following exact target for
+an argument using only one displacement:
+\begin{equation}\label{eq:target}
+ d_1>1/m
+ \quad\Longleftrightarrow\quad
+ \left.\sum_{k=1}^n B_{0k}\,\partial_{y_n}\rho_k\right|_{D=1/m}
+  > A_0(1/m).
+\end{equation}
+Both sides are positive. The comparison becomes especially delicate
+at long times, when both sides tend to $1/n$.
+
+\section{How the minima move at the two ends of time}\label{sec:motion}
+
+The first correction at short time has the same direction on
+every edge up to reflection. The estimates in this section are
+for fixed degree. Write $p=j/m$ and
+\[
+ B(D)=\frac{D^{m-j}(1-D)^j}{\sin^m(\pi D)},\qquad
+ H(D)=(\log B)''(D),\qquad b=j(m-j).
+\]
+
+\begin{theorem}\label{thm:motion}
+For $1\le j<m/2$ let $\xi$ be the unique solution in $(0,1)$ of
+\[
+ 1-\xi-\pi\xi(1-\xi)\cot(\pi\xi)=p .
+\]
+Then $p<\xi<1/2$, and as $t\downarrow0$,
+\begin{equation}\label{eq:short}
+ d_j(t)=\xi-
+ \frac{b(1-2\xi)}{2\pi^2\xi^2(1-\xi)^2 H(\xi)}t+O(t^2).
+\end{equation}
+At the other end, with $c=n-1/n$ and some $\eta>0$,
+\begin{equation}\label{eq:late}
+ d_j(t)=p+\frac{2nt}{\pi}e^{-ct}\sin(2\pi p)
+            +O(e^{-(c+\eta)t}) .
+\end{equation}
+Both expansions can be differentiated once, with an $O(t)$
+remainder in \eqref{eq:short} and the same exponential bound in
+\eqref{eq:late}. In particular $d_j>p$ and $d'_j<0$ for all
+sufficiently short and all sufficiently long times. Any exceptions
+to strict displacement, and any turning points, are confined to
+a compact time interval. There are only finitely many equalities
+$d_j=p$ or $d'_j=0$.
+\end{theorem}
+
+\begin{proof}
+The partial fractions for $\pi^2\csc^2(\pi D)$ show
+\[
+ H(D)=m\pi^2\csc^2(\pi D)-\frac{m-j}{D^2}
+                  -\frac{j}{(1-D)^2}>0 .
+\]
+The displayed equation defining $\xi$ is $(\log B)'(\xi)=0$.
+At $D=1/2$ that derivative is positive. At $D=p$ it is negative
+because
+\[
+ \pi\cot(\pi p)-\frac1p+\frac1{1-p}
+ =\sum_{a\ge1}\left(\frac1{a+p}-\frac1{a+1-p}\right)>0 .
+\]
+
+We compute the first two powers of $T$ from the shortest lifts.
+Take the confluent source $x=0$ in \eqref{eq:G}. Differentiating
+the Gaussian at the source gives polynomials with increasing degrees
+and nonzero leading coefficients. Hence, up to factors independent
+of $D$, $C_j$ is the sum over $k\in\Z^n$ of sum $j$ of
+\[
+ \frac{\prod_{i<l}(y_l+k_l-y_i-k_i)}{\delta(y)}
+             e^{-T|y+k|^2},
+ \qquad y=(h w_1,\ldots,h w_m,D),
+\]
+in the limit $h\to0$, with distinct $w_i$ of sum zero.
+Here $C_j$ denotes the coefficient at the limiting target.
+The first nonzero denominator term has degree
+$d=\binom m2$ in $h$ and contains $\sin^m(\pi D)$. The summed
+numerator is alternating in the first $m$ coordinates, so we take
+the degree-$d$ coefficient there as well.
+
+At $h=0$ shortest lifts put a one on a subset $R$ of $j$ of the first
+$m$ indices and zeros elsewhere. Indeed the excess over $j+D^2$
+is $\sum_i k_i(k_i-1)+2D k_n$, which is nonnegative and vanishes
+exactly as asserted for $0<D<1$. On any compact interior interval
+the other lifts have a uniform gap, growing quadratically in the
+tail. After extraction of $e^{-T(j+D^2)}$ these terms are
+exponentially small even after any fixed number of $D,T$ derivatives.
+The extraction is precisely the correction from $C_j$ to the
+profile in Theorem~\ref{thm:edge}, up to a factor independent of $D$,
+by \eqref{eq:profiles}.
+
+Let $L$ be the complement of $R$ among the first $m$ indices,
+$W_R=\sum_{i\in R}w_i$, and $V_L,V_R$ their ascending Vandermondes.
+After taking out $h^{d-b}V_LV_R$, the sign of the shuffle $(L,R)$,
+and $D^{m-j}(D-1)^j$, the remaining Vandermonde factors give
+\[
+ 1+hW_R\left(m+\frac1D+\frac1{1-D}\right)+O(h^2).
+\]
+Indeed the cross terms contribute
+$\sum_{i\in R,l\in L}(w_i-w_l)=mW_R$ and the last coordinate gives
+the two fractions. The remaining exponential is $e^{-2ThW_R}$
+after discarding the common factor $e^{-Th^2|w|^2}$ before
+coefficient extraction. Thus the highest powers $T^b,T^{b-1}$
+both involve the same sum
+$\sum_R\operatorname{sgn}(L,R)V_LV_R W_R^b$.
+
+For nonvanishing, expand the determinant with rows indexed by $i$
+and columns $w_i^a$ for $0\le a<m-j$, followed by
+$e^{u w_i}w_i^a$ for $0\le a<j$. The coefficient of $u^b$ is
+the indicated sum divided by $b!$. It is the full Vandermonde
+times the determinant of $[1/(m-j+l-a)!]_{0\le l,a<j}$,
+since the least possible new distinct degrees are $m-j,\ldots,m-1$.
+Here a negative factorial in the denominator gives zero. Multiplying
+row $l$ by $(m-j+l)!$ gives falling factorials of increasing degree,
+so the determinant is nonzero.
+
+Consequently, up to a positive scalar independent of $D$, the
+corrected profile is
+\[
+ B(D)\left[1-\frac b{2T}\left(m+\frac1{D(1-D)}\right)
+                    +O(T^{-2})\right].
+\]
+The expansion comes from a finite polynomial and an exponentially
+small remainder, so the required differentiations are valid.
+The implicit function theorem at $\xi$ now gives \eqref{eq:short}.
+The ordered minimum theorem identifies this local solution globally.
+
+For large $t$ the defining representation and its dual give
+\[
+ F_j(D)=1+2n e^{-ct}
+  \left[m\cos\frac{2\pi(j+D)}n+\cos\frac{2\pi(j-mD)}n\right]
+      +O(e^{-(c+\eta_0)t})
+\]
+for some $\eta_0>0$, with fixed derivatives, by the spectral
+gap above this pair \cite[Section~4]{CG}. At $D=p$ the second
+sine in the differentiated expression vanishes. Substitution in
+$A_j(d_j)=0$ gives \eqref{eq:late}, taking
+$0<\eta<\min(\eta_0,c)$ to absorb polynomial factors. Implicit
+differentiation gives the derivative bound. Analyticity and the
+strict signs at both ends finish the proof.
+\end{proof}
+
+\section{An obstruction to inferring displacement from order}\label{sec:obstruction}
+Even the full conclusion of Theorem~\ref{thm:main} at a fixed $T$,
+together with strict increase of $A_j$ and character positivity,
+does not force displacement. Here we mean the properties of the
+zeros and coefficients in that theorem, without requiring the
+Gaussian determinant representation itself.
+
+\begin{proposition}\label{prop:model}
+Fix $n\ge2$ and $T>0$. There is a nonconstant, real analytic, strictly
+positive class density with nonnegative character coefficients which,
+in place of $K_t$ in \eqref{eq:orb}, gives all the comparisons of
+Theorem~\ref{thm:main}. Its corrected profiles satisfy
+$A'_j>0$ and $d_j=j/m$ for every $0\le j\le m$. Its uncorrected
+profiles pass every dilation test of Section~\ref{sec:edges}.
+\end{proposition}
+\begin{proof}
+Let $e_k$ denote the character of the $k$th exterior power and set
+\[
+ Q_n(g)=\sum_{k=1}^{n-1}\frac{e_k(g)}{2k\binom{n-1}{k}},
+ \qquad K^{(\eta)}(g)=1+\eta Q_n(g).
+\]
+The coefficients for $k$ and $n-k$ agree. For small $\eta>0$ this
+is a positive density, since the nontrivial characters have integral
+zero. On $g=\diag(e^{i\theta}I_m,e^{-im\theta})$, expanding each
+exterior power gives
+\[
+ Q_n(g)=\sum_{k=1}^{m}\frac{\cos(k\theta)}{k},\qquad
+ \frac{\dd}{\dd\theta} Q_n(g)=
+ -\frac{\sin(n\theta/2)\sin(m\theta/2)}{\sin(\theta/2)} .
+\]
+At $\theta=2\pi(j+D)/n$ and $0<D<1$, the sign of the derivative
+is the sign of $j-mD$ for $0\le j\le m$. Hence every tested
+dilation derivative is nonpositive. The derivatives $A'_j$
+are uniformly close to $m/n$ for small $\eta$, proving the
+assertions about minima.
+
+For the coefficient and zero assertions use \eqref{eq:orb} with
+the indicated density and $c_{n,t}=1$. At $\eta=0$ the series is
+$\sum_j e^{-T(j+S)^2/n}w^j$. It has simple negative zeros at
+$\rho_k=(k+1/2+S)/n$, by the one-particle case of the theorem at
+parameter $T/n$ (pair terms at a putative zero and use the count).
+All four matrices have entries $1/n$. The identities
+\eqref{eq:shift}--\eqref{eq:per} persist. By integer shifts of
+individual endpoints we may restrict $x,y$ to a compact cube,
+up to reindexing of the coefficients. The series and its first
+endpoint derivatives converge to the unperturbed ones uniformly
+on compact annuli there. Around each parameter point choose a
+fundamental annulus with zero-free boundaries. The simple real
+roots persist locally by the implicit function theorem and
+conjugation symmetry, with no extra roots by the argument principle.
+A finite subcover gives positivity of every entry for all sufficiently
+small $\eta$, using periodicity for the indices. Row and column
+sums and the turn rule follow from the same shift and product
+identities as before.
+\end{proof}
+
+The polynomial is compatible across degrees. If $g\in\SU(n)$,
+\[
+ Q_n(g)-Q_n(I)
+ =\frac12\int_0^1
+ \frac{\det((1-s)I+sg)-1}{s(1-s)}\dd s .
+\]
+Indeed the coefficient of $e_k(g)$ for $0<k<n$ follows by the
+beta integral. Appending an eigenvalue one leaves the integral
+unchanged. Thus the example also passes the corresponding tests
+inside smaller blocks. We make no assertion of geodesic decrease
+in every direction for this density. Its role is to separate
+the order theorem from the additional heat-specific input needed
+to exclude exact spacing in a single argument.
+
+\section{What heat flow does to the exceptional polynomial}
+The example above is rigid in one natural finite-dimensional space.
+Let $\mathcal E_n$ be the real span of the constant and the real
+parts of the exterior-power characters. For a class function $V$
+write $V_j(D)=V(z^j\exp(2\pi i D Y))$.
+
+\begin{theorem}\label{thm:exterior}
+The functions $V\in\mathcal E_n$ satisfying $V'_j(j/m)=0$
+for every $0\le j\le m$ are precisely $a+bQ_n$.
+For $n\ge4$, every $s>0$ and $1\le j<m/2$,
+\[
+ (e^{s\Delta}Q_n)'_j(j/m)<0 .
+\]
+The reflected derivatives are positive. Thus for $n\ge4$ every nonconstant member
+of $\mathcal E_n$ can pass all these stationarity tests at most once
+under heat flow. In particular the density in Proposition~\ref{prop:model}
+develops a geodesic increase at every positive heat time.
+\end{theorem}
+\begin{proof}
+Write $V=a+\sum_{k=1}^m a_k e_k$ with real
+$a_k=a_{n-k}$. On the circle of Proposition~\ref{prop:model} its
+negative angular derivative is
+\[
+ \sum_{k=1}^{m} c_k\sin(k\theta),\qquad
+ c_k=2k\binom{m}{k}a_k=c_{n-k}.
+\]
+If this vanishes on the $m$-grid then finite Fourier inversion gives
+$c_k=c_{m-k}$ for $1\le k<m$. The two symmetries imply
+$c_k=c_{k+1}$ for every such $k$. Conversely constant $c_k$
+give the vanishing already proved.
+
+For $Q_n$ the initial $c_k$ are one. The $k$th fundamental
+weight has squared norm $k(n-k)/n$ and inner product $k(n-k)/2$
+with the Weyl vector, so the new coefficients are
+$e^{-a_s k(n-k)}$ where $a_s=s(n+1)/n$. Let $h$ be a centered
+real Gaussian of variance $2a_s$ and $x=e^h$. Then
+\[
+ e^{-a_s k(n-k)}=e^{-a_s n^2/4}\E x^{k-n/2}.
+\]
+At $\theta=2\pi j/m$ the geometric series gives
+\[
+ \sum_{k=1}^m x^{k-n/2}\sin(k\theta)
+ =\frac{x^{-n/2}(1-x^m)\sin\theta}{x+x^{-1}-2\cos\theta}.
+\]
+Adding the same expression with $x$ replaced by $1/x$ multiplies
+the right side by $1-x$ since $n-m=1$. It is now strictly
+positive for $x\ne1$ and $0<\theta<\pi$. Symmetry of $h$ gives
+the asserted sign since $\dd\theta/\dd D=2\pi/n$. Inversion
+gives the reflected signs. The heat multipliers are all nonzero,
+so a nonconstant initial function remains nonconstant. Applying
+the first assertion at any time of stationarity finishes the proof.
+\end{proof}
+
+This last step uses only the two consecutive moduli and a Gaussian
+average. It applies to heat started from the displayed polynomial.
+The heat kernel from a point mass also involves higher weights,
+and the proof supplies no sign for their combined contribution.
+
+\section{A positive projection preserving all foot derivatives}
+The full heat kernel admits an exact reduction to $\mathcal E_n$
+for the simultaneous stationarity question. This projection is
+taken \emph{after} heat flow. It need not commute with heat flow.
+
+Let $V$ be a smooth real class function with nonnegative character
+coefficients. Write
+\[
+ f(\theta)=V(\diag(e^{i\theta} I_m,e^{-im\theta}))
+          =\sum_{\ell\in\Z} a_\ell e^{i\ell\theta}.
+\]
+Here $a_\ell=a_{-\ell}\ge0$. Define
+\begin{equation}\label{eq:fold}
+ b_\ell=\sum_{q\ge0}(\ell+nq)a_{\ell+nq},
+ \qquad M_r=\sum_{\ell\equiv r\bmod m} b_\ell,\qquad r\in\Z/m\Z .
+\end{equation}
+
+\begin{theorem}\label{thm:fold}
+The $b_\ell$ are nonnegative and $b_\ell=b_{n-\ell}$.
+The map
+\[
+ \mathcal P V= \int_{\SU(n)}V(g)\dd g
+       +\sum_{k=1}^{m}\frac{M_k}{k\binom mk}e_k
+\]
+preserves nonnegative character coefficients, fixes $\mathcal E_n$
+and preserves $V'_j(j/m)$ for every $j$. In particular
+\[
+ V'_j(j/m)=0\text{ for all }j
+ \quad\Longleftrightarrow\quad M_1=M_2=\cdots=M_m .
+\]
+For heat from a point mass these $M_r$ are strictly positive.
+\end{theorem}
+
+\begin{proof}
+At the $n$th roots of unity the argument of $V$ is central, so
+$f'$ vanishes there. Fourier inversion gives
+$\sum_{\ell\equiv r\bmod n}\ell a_\ell=0$ for every $r$.
+Thus $b_\ell=-\sum_{q<0}(\ell+nq)a_{\ell+nq}=b_{n-\ell}$,
+proving positivity in the weak sense by use of the positive tail.
+Rapid decay at both ends follows as well. This step uses the
+$n$-grid. Folding on the $m$-grid instead gives
+\begin{equation}\label{eq:diff}
+ M_r-M_{r+1}=\sum_{\ell\equiv r\bmod m}\ell a_\ell
+   =-\frac1m\sum_{j=0}^{m-1} f'(2\pi j/m)\sin(2\pi jr/m)
+\end{equation}
+because $b_\ell-b_{\ell+n}=\ell a_\ell$ and $n=m+1$.
+The second equality uses evenness of $f$.
+
+We have $M_r=M_{n-r}$. By the exterior-power calculation,
+the negative angular derivative of $\mathcal P V$ is
+$2\sum_{k=1}^m M_k\sin(k\theta)$. On the $m$-grid this is
+$\sum_{k=1}^m(M_k-M_{k+1})\sin(k\theta)$ by symmetry,
+which equals $-f'(\theta)$ by \eqref{eq:diff}. The slope in $D$
+has the common factor $2\pi/n$. For a single $e_k$ the only
+frequencies are $k$ and $k-n$, and the only nonzero $b_\ell$
+is $b_k=k\binom mk$. This proves the projection assertion by
+linearity, including for signed members of $\mathcal E_n$.
+For the heat kernel each exterior power occurs with positive
+weight. All remaining characters contribute nonnegatively, by
+the same central derivative and tail argument on each representation
+(using the upper or lower tail according to the sign of $\ell$).
+\end{proof}
+
+There is also a direct operator interpretation. In a unitary
+representation with complexified differential $\pi$, put
+$U_i=\pi(E_{in})$ for $i\le m$, with $E_{ab}$ the matrix units.
+On the circle weight space $W_\ell$ one has
+\[
+ b_\ell=\sum_{i=1}^m\tr_{W_\ell}(U_i U_i^*)
+\]
+for its character. Indeed $U_i$ raises weight by $n$, and
+$\sum_i[U_i,U_i^*]=\pi(\diag(1,\ldots,1,-m))$.
+Tracing on $W_\ell$ gives the recurrence for $b_\ell$ with zero
+upper tail. Thus the question is whether the heat-weighted squared
+norms of these maps can be equally distributed modulo $m$.
+
+\begin{proposition}\label{prop:tails}
+For heat from the identity, fixed $n\ge4$, and $1\le r<m/2$,
+\[
+ M_r>M_{r+1}
+\]
+at all sufficiently short and all sufficiently long times.
+More precisely, for $1\le r\le m$, as $t\to\infty$,
+\[
+ M_r\sim\binom nr r\binom mr
+          \exp\left(-\frac{n+1}n r(n-r)t\right).
+\]
+\end{proposition}
+\begin{proof}
+At short times the terms $j=1,m-1$ dominate \eqref{eq:diff}.
+Indeed Section~\ref{sec:motion} gives at the foot a common
+positive factor times a power of $T$ and the exponential
+$e^{-Tj(m-j)/m}$, with nonzero leading angular derivative for
+$j\ne m/2$, $1\le j<m$. The common factor here is the Gaussian
+and confluent normalization in \eqref{eq:G} and \eqref{eq:orb},
+independent of $j$. At the foot the derivative of the extracted
+squared distance vanishes. The two leading terms have the desired
+sign by Theorem~\ref{thm:motion} and inversion.
+
+For the other end take a nontrivial highest weight written as
+a sum of $d$ fundamental weights of indices $c_i$, with repetitions.
+Its representation occurs in the tensor product of these exterior
+powers. Write $s_i=\min(c_i,n-c_i)$, $S_*=\sum_i s_i$ and
+$L=\sum_i c_i$. Circle weights lie among $L-an$ for $0\le a\le d$.
+Only $0\le a<d$ can contribute to $b_\ell$ since the full signed
+first moment vanishes. If $M_r$ receives a contribution then
+$r\equiv L-a\bmod m$. With $h$ indices $c_i>n/2$, a representative
+of this residue is
+\[
+ u=\sum_{c_i\le n/2}s_i-\sum_{c_i>n/2}s_i+h-a.
+\]
+It lies between $1-S_*$ and $S_*$, using $s_i\ge1$ and $a\le d-1$.
+Thus $S_*\ge k=\min(r,n-r)$.
+
+All fundamental weights have positive pairwise inner products.
+The Casimir is therefore at least
+$(n+1)\sum_i s_i(n-s_i)/n$, strictly so if $d>1$.
+The sum is at least $k(n-k)$: if some $s_i\ge k$ use monotonicity
+up to $n/2$, and otherwise use $n-s_i>n-k$.
+Among single columns only $e_r$ contributes to $M_r$, giving the
+stated leading term by the heat expansion. Discreteness and
+absolute convergence at any fixed positive time control the rest.
+This proves the strict ordering in the claimed range.
+\end{proof}
+
+The positive projection gives a test for a structural proof in the
+intervening range. Any single strict inequality among the $M_r$
+would suffice for geodesic failure. The preceding arguments do not
+establish their strict ordering throughout that range.
+
+\subsection{Normalization and products}
+Let $\nu_r(V)=\sum_{\ell\equiv r\bmod m} a_\ell$.
+With convolution on $\Z/m\Z$ the following identities hold:
+\begin{align}
+ \sum_r M_r(V)&=-\frac{f''(0)}n,\qquad
+ \sum_r M_r(K_t)=-\frac{\partial_t K_t(I)}{n+1},\label{eq:mass}\\
+ M(VW)&=M(V)*\nu(W)+\nu(V)*M(W).\label{eq:rule}
+\end{align}
+Indeed multiply $b_\ell-b_{\ell+n}=\ell a_\ell$ by $\ell$
+and sum. For heat use the invariant Hessian at $I$, dimension
+$n^2-1$ and circle speed squared $mn$. For the product write
+$A(z)=\sum_\ell a_\ell z^\ell$ and $B(z)=\sum_\ell b_\ell z^\ell$
+on $|z|=1$. Then $(1-z^{-n})B=z\,\partial_z A$ in Fourier
+notation. The product rule, continuity at the $n$th roots and
+reduction modulo $m$ give \eqref{eq:rule}.
+
+\begin{corollary}
+For $n\ge4$ there are positive analytic class densities with
+\emph{every} character coefficient strictly positive that tend
+weakly to the point mass at the identity and pass all the foot
+tests. For each density in this family the first heat derivative
+of every noncentral, nonmidpoint foot slope is nonzero.
+\end{corollary}
+\begin{proof}
+Normalize $\exp(\lambda Q_n)$ to integral one, $\lambda>0$.
+All its character coefficients are strictly positive since tensor
+products of exterior powers contain every highest weight and the
+exponential has positive coefficients in all degrees. The defining
+representation and its dual already give a strict maximum at the
+identity, and each real part of a character is at most its dimension.
+Thus the densities concentrate there as $\lambda\to\infty$.
+The chain rule gives the same signs of the dilation tests as for
+$Q_n$, and \eqref{eq:rule} also gives uniform $M$.
+
+At a foot $Q_n$ has zero full gradient: the gradient is fixed by
+the stabilizer and for a noncentral foot this fixed space is the
+edge line. Consequently at that point
+\[
+ \nabla\Delta e^{\lambda Q_n}
+     =\lambda e^{\lambda Q_n}\nabla\Delta Q_n .
+\]
+For $0<\theta=2\pi j/m<\pi$ the Gaussian calculation in
+Theorem~\ref{thm:exterior} gives
+\[
+ \left.\partial_s\sum_{k=1}^m
+   e^{-s(n+1)k(n-k)/n}\sin(k\theta)\right|_{s=0}
+  =\frac{m(n+1)\sin\theta}{2n(1-\cos\theta)}>0 .
+\]
+Indeed in the symmetrized geometric sum the factor
+$(1-x)(1-x^m)$ starts with $mh^2$. This proves the claim,
+including the reflected indices by inversion.
+\end{proof}
+
+This family shows why concentration at the pole and even strict
+positivity of every spectral coefficient are insufficient as
+static tests. The infinitesimal statement is for fixed $\lambda$.
+To pass a sign through the point-mass limit at a prescribed
+positive time one would need additional control.
+
+\section*{Checks and disclosure}
+The proofs are analytic. The accompanying finite checks compare
+independent formulas for small sizes and illustrate the spacing
+condition. They are not used in the proofs. AI generated the
+arguments, text and checks for this research draft. The results
+have not undergone independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{CG} C.~Caruso, \emph{Geodesic monotonicity of heat kernels
+on compact classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ea872174e4535086f85f1e6215d298c99ad724ab/paper/su-n-heat-kernel.pdf}{revision \texttt{ea87217}}.
+\bibitem{FX} C.~Caruso, \emph{One edge detects heat kernel increase on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ea872174e4535086f85f1e6215d298c99ad724ab/paper/su-fixed.pdf}{revision \texttt{ea87217}}.
+\bibitem{Ha} R.~S.~Hamilton, \emph{A matrix Harnack estimate for the heat
+equation}, Comm. Anal. Geom. \textbf{1} (1993), 113--126.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian
+motions on the unit circle}, \arxiv{1312.7390}.
+\end{thebibliography}
+\end{document}

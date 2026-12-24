@@ -20,6 +20,8 @@ abstract: >-
   bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
+  zero motion for arbitrary circle endpoints, ordered minima for corrected
+  special unitary edge profiles and a projection preserving their foot slopes,
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact
   rank one, antipodal quotients, flat surfaces, entropy comparisons in

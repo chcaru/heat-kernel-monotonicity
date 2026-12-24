@@ -42,6 +42,19 @@ finding a rise in every degree. The proof of the stronger sign
 uses interval estimates. The analytic proof of the existence of
 a rise above remains independent of them.
 
+### Ordered edge minima and winding numbers
+
+[Paper](paper/su-winding.pdf) · [Source](paper/su-winding.tex) · [Proof and checks](results/su-winding.md)
+
+At any positive time, removing the shortest Gaussian on each edge
+of SU(n) gives minima in strict order. A displaced minimum detects
+geodesic increase. We compute their first motion at short and long
+times. The proof uses the motion of the zeros of the winding
+determinant for arbitrary starting and ending configurations.
+There is also a positive projection that preserves all foot slopes.
+Obtaining displacement from these comparisons in one argument
+for every degree and time remains open.
+
 ### Heat peaks on a positive fraction of the center
 
 [Paper](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)

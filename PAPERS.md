@@ -99,6 +99,19 @@ each imported estimate in Section 4. For a self-contained submission
 move the two short moment calculations used here from the central
 peaks paper into the supplement.
 
+#### Zeros of circle heat determinants and the edges of SU(n)
+
+[Paper](paper/su-winding.pdf) · [Source](paper/su-winding.tex) · [Proof and checks](results/su-winding.md)
+
+Keep this as a companion to the classical groups paper during review.
+Theorem 2.1 could anchor a separate probability paper if a literature
+comparison with cylindrical path determinants supports that choice.
+Count the work with classical groups for now. Check the projection
+argument at confluent knots, the derivative of each logarithmic zero,
+the first correction to each minimum and the projection in Section 9.
+The note has a single argument for the ordering of the corrected
+minima. It has no such proof of displacement in the middle time range.
+
 ### Heat peaks on the center of SU(n)
 
 [Positive fraction](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)
@@ -383,6 +396,9 @@ and the interval primitives they import.
   profile before the uniform density window?
 - Can a single structural proof give the fixed edge sign on SU(n)
   for all n ≥ 4 without degree ranges or interval computations?
+  Can one prove that the masses in Theorem 9.1 of the [winding
+  note](paper/su-winding.pdf) are nonuniform by a direct inequality?
+  Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
