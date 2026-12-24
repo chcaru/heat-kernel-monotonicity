@@ -38,7 +38,9 @@ $\frac12\log(1+\sqrt2)$. With four or more identical spheres
 one fixed segment witnesses failure at all times. The proof combines
 an angular cut test, inequalities for spherical heat kernels and
 rigorous interval calculations covering the full regions of time
-and space. We also treat unequal sphere dimensions at common radius.
+and space. For any number of spheres of the same dimension at
+least two, a good time forces all radii to coincide. At common
+radius it forces all dimensions to coincide.
 \end{abstract}
 \maketitle
 
@@ -108,7 +110,7 @@ gives heat time $2T$.
 The case $n=1$ is real projective space. For $n=2$ see also the
 two-factor order proof of \cite[Section 10]{C}. Appendix~\ref{inputs}
 gives direct proofs of both cases and the spherical inputs. The circle case,
-excluded here, has a different list. The good counts are $1,2,4$
+excluded here, has a different list. The counts giving decrease are $1,2,4$
 and every other count fails at every time \cite{X}. The scalar
 test below comes from \cite[Section 8]{X}, which also excludes
 $n\ge5$ using two segments. The movement of the critical orbit
@@ -123,8 +125,10 @@ Sections~\ref{early}--\ref{time} rule out other good times.
 Section~\ref{four} proves the assertion for every $n\ge4$.
 Section~\ref{mixed} completes the classification at common radius.
 Section~\ref{rise} quantifies the loss of monotonicity on either
-side of the unique time.
-We give explicit verification procedures and tail bounds. The
+side of the unique time. Sections~\ref{radii}--\ref{rLate}
+show that any unequal choice of radii at fixed dimension $m\ge2$
+destroys every good time. We give explicit verification procedures
+and tail bounds. The
 interval computations are parts of the proof.
 
 \section{Two paths to one cut point}\label{cut}
@@ -872,17 +876,377 @@ Taking $x=v$ and $h=B(t)/Q_v$ attains the same leading term.
 The two formulas follow from the expansion of $j$.
 \end{proof}
 
-\subsection*{Reproduction}
-The two required programs are in the
+\section{Changing the radii}\label{radii}
+
+The unique time is rigid under changes of the individual radii.
+There is no restriction on how far the radii may be from equality.
+
+\begin{theorem}\label{unequal}
+Let $n\ge2$ and $m\ge2$. On
+\[
+ \left(\prod_{i=1}^n S^m(R_i)\right)/\{1,\iota\}
+\]
+with simultaneous antipodes, a good time requires all radii equal.
+Thus the full list at fixed dimension is Theorem~\ref{main} scaled
+by the common squared radius. For $n\ge3$ and unequal radii, at
+every time there are minimizing segments exhibiting a rise with
+endpoints arbitrarily close to the all-equatorial orbit.
+\end{theorem}
+
+In particular this settles the single-time question for the entire
+family of two equal-dimensional spheres in \cite[Sections 5--6]{Q},
+including times when the endpoint test there vanishes. The
+equatorial test by itself will suffice for three or more factors.
+We first give a time estimate used to compare its entries.
+
+\subsection*{An exponential strengthening of the slope comparison}
+Write $w=w_m(t,r)$, $\beta=(m-1)\cot r$ and
+$c_m=2(m-1)/3$. For clarity, primes on $w$ in this subsection
+denote angular derivatives.
+
+\begin{proposition}\label{expbound}
+For $m\ge2$ and $0<r<\pi$,
+\[
+ -\frac{\dd_t w_m(t,r)}{w_m(t,r)}
+       \ge\frac{c_m}{1-e^{-c_m t}} .
+\]
+Thus $(e^{c_m t}-1)w_m(t,r)$ is nonincreasing in $t$.
+\end{proposition}
+\begin{proof}
+We adapt the shifted-time comparison of \cite[Section 5]{R}.
+Set $\lambda(t)=w'(t,0)>0$, $c=c_m$, $a(t)=(e^{ct}-1)/c$.
+Expanding the slope equation in Appendix~\ref{inputs} at zero gives
+\[
+ \dot\lambda=\frac{m+2}{3}w'''(t,0)-2\lambda^2-c\lambda
+       \le -2\lambda^2-c\lambda
+\]
+since $w''(t,0)=0$ and $w''<0$ inside. Integrating the inequality
+for $1/\lambda$ gives $2a\lambda\le1$. Equality at a positive time
+forces equality on the entire preceding interval by the integrating
+factor $e^{-ct}$. This is impossible by real analyticity in time
+and $\lambda\sim(m+1)e^{-mt}$ at infinity.
+
+For $V=aw$ we have $2V'<1$ by concavity and
+\[
+ V_t=V''+\beta V'+(\beta'+c)V+\frac{V(1-2V')}{a(t)} .
+\]
+Hence $V(t+h,r)$ is a subsolution for every fixed $h>0$.
+At each fixed interior angle $V(t,r)\to r/2$ as $t\downarrow0$.
+Indeed the circle formula gives that limit, while the product in
+Appendix~\ref{inputs} and the dimension shift give, at $z=\cos r$,
+\[
+ 0<w_m-w_{m+2}=\sin r\,
+   \frac{\sum_i(c_i/(1+c_i z))^2}{\sum_i c_i/(1+c_i z)}
+ \le \frac{\sin r}{1+\cos r}.
+\]
+Use dimension comparison for the intermediate indices.
+
+To start comparison uniformly up to the endpoints, bound
+$V(t+h,r)$ for $0\le t\le1$ by $\min\{\delta r,C(\pi-r)\}$
+with $\delta<1/2$, using the strict pole bound and smoothness.
+Choose $r_0<\pi$ close enough to $\pi$ that $r_0/2>C(\pi-r_0)$.
+For all sufficiently small $t$, $V(t,r_0)$ dominates both bounds
+at $r_0$. The chords to the two endpoints then give
+$V(t,r)\ge V(t+h,r)$ throughout. Continue by the maximum principle
+on finite time intervals away from zero. After subtraction the
+zeroth order coefficient is bounded above since $\beta'\le0$,
+and the difference vanishes at both ends. This proves the claim.
+\end{proof}
+
+\subsection*{Necessary tests}
+Use the following functions of unit-sphere time $u$ at common
+dimension $m$. We now use $D$ for a slope difference and $P$ for a slope.
+\begin{align*}
+ P(u)&=w_m(u,\pi/2),& Q(u)&=w_{m+2}(u,\pi/2),\\
+ L(u)&=uP(u),& N(u)&=uQ(u),& D(u)&=P(u)-Q(u),\\
+ \alpha(u)&=-uP'(u)/P(u),&\gamma(u)&=-uQ'(u)/Q(u).
+\end{align*}
+Here and below primes on these functions denote time derivatives.
+The bounds used repeatedly are
+\begin{align}
+ &0<D(u)\le2/\pi,\qquad L,N\ \text{strictly decreasing},\nonumber\\
+ &\alpha(u)\ge\max\{mu,1+(m-1)u/3\},\qquad
+ \gamma(u)\ge\max\{(m+2)u,1+(m+1)u/3\}.\label{ab}
+\end{align}
+Indeed the dimension shift gives
+$P D=\dd_r w_m(u,\pi/2)\le 2P/\pi$ by concavity.
+Use Proposition~\ref{expbound} and $v/(1-e^{-v})\ge1+v/2$.
+For the spectral bounds, the heat equation at cosine zero and
+the dimension shift give
+\begin{equation}\label{alpha}
+ \alpha(u)=u\{m+Q(u)[P(u)-w_{m+4}(u,\pi/2)]\}
+\end{equation}
+and likewise for $\gamma$ shifted by two dimensions.
+
+For the product write $u_i=t/R_i^2$, $P_i=P(u_i)$, $Q_i=Q(u_i)$.
+The cut hyperplane in radians is
+$\sum R_i^2(r_i-\pi/2)=0$. At the all-equatorial point
+$r_i=\pi/2$ all partials vanish by complementation. At a good
+time the outgoing derivative $r\cdot\nabla \kappa$ of the quotient
+density must therefore have a maximum on this hyperplane at that
+point. The Hessian of $\kappa$ divided by $\kappa$ there has diagonal
+$P_i Q_i$ by the dimension shift and off-diagonal entries $P_i P_j$.
+Differentiating tangentially, the row sums must be proportional to
+the squared radii. Thus
+\begin{equation}\label{rows}
+ L(u_i)\left(Q_i+\sum_{j\ne i}P_j\right)
+        \quad\text{is independent of }i.
+\end{equation}
+Failure of this condition gives positive outgoing derivatives
+arbitrarily close to the all-equatorial point, by taking one sign
+of a tangent vector.
+
+Suppose the radii differ and put
+\[
+ x=\min u_i,\qquad y=\max u_i,\qquad k=y/x>1,\qquad
+ h=1-1/k,\qquad s=my,\qquad d=1+2/m .
+\]
+For $n=2$ the difference in \eqref{rows}, smallest time minus
+largest, divided by $L(y)P(y)$ is
+\begin{equation}\label{two}
+ E_2=\frac{Q(x)}{kP(y)}-h-\frac{Q(y)}{P(x)}
+     =r-h-\frac{Q(y)}{P(x)},\qquad r=\frac{N(x)}{L(y)} .
+\end{equation}
+For $n\ge3$ this normalized difference is at least
+\begin{equation}\label{three}
+ E_3=E_2+\frac{L(x)-L(y)}{L(y)}\,\frac{P(y)}{P(x)}
+     =r+1-2h-\frac{P(y)+Q(y)}{P(x)} .
+\end{equation}
+Each additional $P_i$ is at least $P(y)$. For two factors a
+second condition comes from taking angle $\pi$ on the smaller
+sphere and $\pi(1-1/k)/2$ on the larger. The two complementary
+lifts minimize. Only the free partial can contribute, so it must
+vanish. By the shift this gives, showing times explicitly,
+\[
+ H_m(y)=z_{m+2}(x,1/k).
+\]
+But $H_m(y)>2P(y)$ by $\atanh c_i>c_i$ in the product formula,
+and concavity bounds the right side by $\pi Q(x)/k$.
+Consequently a good time for two factors requires
+\begin{equation}\label{ratio}
+                     r>2/\pi .
+\end{equation}
+It remains to show $E_3>0$ always and $E_2>0$ whenever
+\eqref{ratio} holds.
+
+\section{The early and intermediate ranges for unequal radii}\label{rEarly}
+
+We prove $E_2>0$, hence $E_3>0$, up to $s=9/4$ for $m\ge6$
+and up to $s=2$ for $2\le m\le5$. We shall use
+\begin{equation}\label{diffN}
+ L(y)E_2=N(x)-N(y)-(y-x)D(y)
+              +(L(x)-L(y))Q(y)/P(x).
+\end{equation}
+In particular either $N(x)\ge L(y)$ or $-N'(u)\ge2/\pi$ for
+$x\le u\le y$ suffices, by \eqref{ab}.
+
+\subsection*{Large dimensions}
+For $u\le1/10$ the circle estimate in Section~\ref{early} still
+gives $u w_1(u,\pi/2)>0.78$ by the same geometric sum.
+By dimension comparison and $D\le2/\pi$ iterated from dimension
+one we get
+\[
+ N(u)\ge 0.78-(m+2)u/\pi,\qquad
+ -N'(u)=Q(u)(\gamma(u)-1)\ge (m+1)N(u)/3 .
+\]
+For $m\ge6$ and $v=mu\le1/2$ this gives $-N'(u)>2/\pi$.
+For $1/2\le v\le3/2$ use $Q(u)\ge(m+3)e^{-dv}$ by
+\eqref{powers}. Then
+\[
+ -N'(u)\ge \frac{(m+3)(m+1)}{3m}v e^{-dv}
+     \ge \tfrac72 v e^{-4v/3}>2/\pi,
+\]
+checking the two endpoints. Finally for $3/2\le v\le9/4$ we have
+$3/2\le dv\le3$, and
+$-N'(u)\ge9(dv-1)e^{-dv}>2/\pi$.
+
+\subsection*{Four low dimensions}
+For $2\le m\le5$ the same circle estimate works through $v=1/5$,
+since $N(u)\ge0.78-2/(5\pi)>2/\pi$. The remaining finite checks
+are in \texttt{check\_radii.py}. They give
+\begin{align}
+ -N'(u)&>2/\pi &&(1/5\le mu\le4/5),\nonumber\\
+ N(1/(10m))&>L(4/(5m)),\label{sep}\\
+ \frac{N(x)\alpha(y)}{L(y)}
+       +\frac{(\gamma(y)-1)Q(y)}{P(x)}
+   &>1 &&(1/10\le mx\le my\le2).\label{der}
+\end{align}
+These checks suffice. For $mx<1/10$ use \eqref{diffN} with
+the derivative bound if $my\le4/5$ and \eqref{sep} otherwise.
+For $mx\ge1/10$ hold $x$ fixed and vary $k$ from one to $y/x$.
+The derivative of $k E_2$ is exactly the left side of \eqref{der}
+minus one, and $E_2$ starts at zero.
+
+Here is the verification of the inequalities. Use 288-bit Arb
+arithmetic and the dimension shift to express $w_l(u,\pi/2)$ as
+$(l+1)e^{-lu} f_{l+2}(0)/f_l(0)$ for $l=m,m+2,m+4,m+6$.
+The cosine-zero coefficients in dimension $l$ are zero in odd
+degree and $(1+2j/\lambda)(-1)^j(\lambda)_j/j!$ in degree $2j$,
+$\lambda=(l-1)/2$. Use degrees below 160. The absolute tail is
+bounded by
+$2\binom{160+l}l e^{-160(159+l)u}$
+by the same ratio check as Section~\ref{time}. This gives
+\eqref{sep} directly.
+
+On each subinterval in $my$ bound the slopes in \eqref{alpha}
+and its shift by monotonicity at the endpoints, checking positivity
+of the differences before using the product lower bounds. Use the
+lower endpoint of $y$ for its explicit factor. For \eqref{der}
+use the left value for the upper bound of $L(y)$ and the right
+for the lower bound of $Q(y)$. Divide $mx$ from $1/10$ to 2 in
+geometric steps of ratio $11/10$, truncating the last step.
+Of the 32 intervals, retain those whose left endpoint is at most
+the current upper bound on $my$. Use the right value of $N(x)$ and
+the left value of $P(x)$ in the displayed lower estimate.
+Bisect the $my$ interval on failure. The derivative check for $N$
+closes on 460 intervals of depth at most 10. The check of
+\eqref{der} closes on $2\,180$ intervals of depth at most 15.
+
+\section{Completing the comparison for unequal radii}\label{rLate}
+
+Assume $s\ge2$ for $2\le m\le5$ and $s\ge9/4$ for $m\ge6$.
+The following estimate holds for all $k\ge1$,
+\begin{equation}\label{rminor}
+ r\ge \frac{B_m}{k}\,\frac{m+3}{m+1}
+          \exp(s(1-d/k)),\qquad
+ B_m=\begin{cases}0.93&2\le m\le5,\\0.75&m\ge6.\end{cases}
+\end{equation}
+Indeed $Q(x)\ge(m+3)e^{-(m+2)x}$ and
+$P(y)\le(m+1)e^{-s}/B_m$. For $m\ge6$ this last bound is
+\eqref{powers}, using $1-(7/3)e^{-9/4}>0.75$. For $m\le5$,
+\eqref{alpha} gives $-P'/P\le m+P^2$. Integrating the resulting
+inequality for $e^{-2mu}/P(u)^2$ from $y$ to infinity gives
+\[
+ P(y)\le \frac{(m+1)e^{-s}}{\sqrt{1-(m+1)^2 e^{-2s}/m}}.
+\]
+The denominator exceeds $0.93$ since $(m+1)^2/m\le36/5$ here.
+
+\subsection*{Ratios of squared radii at least two}
+Recall that $r$ increases in $k$ at fixed $y$, since $N$ decreases.
+For $m\ge6$ use \eqref{rminor} at $k=2$ to get
+$r\ge(3/4)(9/14)e^{3/4}>1$. The bound is smallest at $s=9/4$
+and $m=6$ by logarithmic differentiation. Hence $E_2>0$ by
+\eqref{diffN}. For $m=2,3,4,5$ substitution of $s=2$ in
+\eqref{rminor} gives $r>0.77$ at $k=2$ and $r>1$ at $k=3$.
+The exponents are nonnegative at these two ratios. This settles
+$k\ge3$ also for the lower dimensions.
+
+To handle $2\le k\le3$ for $2\le m\le5$, \eqref{ab} gives
+\[
+ \frac{Q(y)}{P(x)}=kr\frac{Q(y)}{Q(x)}\frac{P(y)}{P(x)}
+      \le kr\,e^{-(1+d)sh}.
+\]
+Here $h\le2/3$, $\log k\le(3\log3/2)h$ by convexity, and
+$(1+d)s\ge24/5$. Thus
+\[
+ E_2\ge0.77\left(1-e^{-(24/5-3\log3/2)h}\right)-h>0.
+\]
+The final function is concave, zero at zero and positive at $2/3$.
+This proves $E_2>0$, hence $E_3>0$, for all $k\ge2$.
+
+\subsection*{Closer radii, two factors}
+For $1<k\le2$ we have $\log k\le(2\log2)h$ and $(1+d)s\ge9/2$.
+When \eqref{ratio} holds we obtain
+\[
+ E_2\ge\frac2\pi\left(1-e^{-(9/2-2\log2)h}\right)-h>0
+\]
+by the same concavity argument at $h=1/2$.
+This rules out two unequal radii.
+
+\subsection*{Closer radii, at least three factors}
+Now $0<h\le1/2$, and the extra term in \eqref{three} is essential.
+For all dimensions in our ranges,
+\begin{equation}\label{rweak}
+ r\ge\tfrac32(1-h)e^{-s(1-2h)} .
+\end{equation}
+In fact the ratio of the right side of \eqref{rminor} to
+$(1-h)e^{-s(1-2h)}$ is
+$B_m(m+3)e^{s(2-d)/k}/(m+1)$. At $m=2$ it is $1.55$.
+For $3\le m\le5$ it is at least $0.93(4/3)e^{1/3}$, and for
+$m\ge6$ at least $0.75e^{3/2}$.
+
+Put $w=sh$. We have $P(y)/P(x)\le e^{-w}$ and
+$Q(y)/P(x)\le kr e^{-2w}$. Since $1-ke^{-2w}>0$,
+\eqref{three} and \eqref{rweak} give
+\begin{equation}\label{aux}
+ E_3\ge 1-2h-e^{-w}+\tfrac32 e^{-s+2w}(1-h-e^{-2w}).
+\end{equation}
+We give the details of strict positivity for every $s\ge2$.
+
+For $w\ge1$ put $z=s-2w\ge0$. Multiply the right side of
+\eqref{aux} by $s$. It is
+\begin{align*}
+ &z(1-e^{-w})-2we^{-w}
+       +\tfrac32e^{-z}\bigl(z(1-e^{-2w})+w(1-2e^{-2w})\bigr)\\
+ &\hspace{15mm}\ge (1-e^{-1})z-2/e
+             +\tfrac32(1-2e^{-2})(1+z)e^{-z}>0 .
+\end{align*}
+The lower bound is positive at zero and increasing since
+$ze^{-z}\le1/e$.
+
+For $0<w\le1$, write $a=(1-e^{-w})/w$, $b=(1-e^{-2w})/w$.
+Divide the right side of \eqref{aux} by $h$. The result is
+\[
+ sa-2+\tfrac32 e^{2w-s}(sb-1).
+\]
+It increases with $s$ at fixed $w$. Indeed the negative contribution
+to its derivative is bounded above by
+$\tfrac32 b e^{2w-2-1/b}$ by maximizing in $s$. Since
+$1/b\ge w$ and $b/a=1+e^{-w}$, this is at most
+$\tfrac32(e+1)e^{-2}a<a$. At $s=2$ we need
+$2(1-a)e^{2-2w}<\tfrac32(2b-1)$.
+For $w\le3/4$ the left side is at most $w e^{2-2w}\le e/2$
+and the right side is larger even at $3/4$ since $b$ decreases.
+For $3/4\le w\le1$ use $2(1-a)\le w(1-w/4)$ by the alternating
+series. The left side is at most $(39/64)e^{1/2}$ by monotonicity
+on this interval, below $\tfrac32(1-2e^{-2})$. This proves
+\eqref{aux} has a positive right side, completing
+Theorem~\ref{unequal}.
+
+\begin{corollary}\label{opposite}
+Allow both dimensions and radii to vary, with all dimensions at
+least two. If some factor of largest radius has minimum dimension
+and some factor of smallest radius has maximum dimension, a good
+time forces the factors to be identical. Moreover, in any number
+of factors, two radii $R_i>R_j$ with $m_j\ge m_i+2$ exclude every
+good time.
+\end{corollary}
+\begin{proof}
+For the first assertion with distinct radii take $m$ to be the
+minimum dimension. Use the same $x,y$ and let $P_*,Q_*$ be the
+two slopes of the chosen smallest sphere in its actual dimension
+at $y$. They are at most $P(y),Q(y)$. Divide the row difference
+by $yP_*^2$. In \eqref{two} this replaces $P(y),Q(y)$ by
+$P_*,Q_*$, increasing the lower bound weakly. Every remaining
+factor has slope at least $P_*$, so the bound \eqref{three}
+with the same replacements also increases weakly. For two factors
+the cut test still requires $Q(x)/(kP_*)>2/\pi$. In the only
+range requiring this test, $1<k\le2$ at late times, the estimate
+for $Q_*/P(x)$ in terms of this new ratio still holds, since both
+slopes at $y$ have decreased weakly. Thus the same contradiction
+applies. At equal radii use Corollary~\ref{all}.
+
+For the second assertion compare just rows $i,j$, with $m=m_i$,
+$x=t/R_i^2$ and $y=t/R_j^2$. Now $P_*\le Q(y)$, whence
+$Q(x)/(kP_*)>1$ by strict decrease of $N$. Also
+$Q_*/P(x)<1/k$. Thus the two-factor difference is positive.
+Every other factor contributes a positive multiple of
+$L(x)-yP_*>0$.
+\end{proof}
+
+\section*{Reproduction}
+The three required programs are in the
 \href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{verification directory}
 alongside this draft. Run them from the repository root using
 Python 3.10 or later with \texttt{python-flint} 0.9.0.
 \begin{verbatim}
 python verify/check_isolated.py
 python verify/check_isolated_times.py
+python verify/check_radii.py
 \end{verbatim}
-They use Arb real balls with 128-bit working precision except for
-the adaptive endpoint sums. Every subdivision starts on a closed
+The first two use Arb real balls with 128-bit working precision
+except for the adaptive endpoint sums. The third uses 288 bits for
+Sections~\ref{rEarly}--\ref{rLate}. Every subdivision starts on a closed
 region and covers both children, including the shared boundary.
 All strict inequalities require separation of the enclosures.
 Failure of any comparison at the depth or precision limit aborts
@@ -893,7 +1257,12 @@ A separate standard-library
 program \texttt{audit\_isolated.py} verifies the brackets and
 Proposition~\ref{good} with integer interval arithmetic, a different
 triangulation and $9\,947$ terminal cells. It shares the analytic
-reduction and does not recheck the time axis.
+reduction and does not recheck the time axis. A second
+standard-library program, \texttt{audit\_radii.py}, verifies the
+finite part of Section~\ref{rEarly} by direct spectral derivatives
+and subdivision in reciprocal time. It uses 825 and $3\,964$
+intervals, respectively. Both audits are described in
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/main/results/isolated.md}{the verification note}.
 The optional \texttt{diagnose\_isolated.py} compares the correction
 in Theorem~\ref{sequence} numerically via explicit polynomial
 coefficients. It is separate from the proof.

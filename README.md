@@ -45,11 +45,22 @@ At all other times one of two paths to the same cut point has a
 rise before the endpoint. The largest density increase vanishes
 quadratically as the time approaches the crossing from either side.
 
-For identical spheres of dimension at least two, one or two factors
-give decrease at all times. With four or more, one fixed path
-exhibits a rise at every time. Unequal dimensions at a common
-radius give no good times. For identical circles the good counts
-are one, two and four, each at all times.
+At any **fixed dimension m ≥ 2**, Theorem 10.1 allows arbitrary radii.
+If even two radii differ, no positive time works. For three or more
+factors of unequal radii, rises occur arbitrarily close to the point
+where every angular distance is π/2.
+
+| Round spheres of the same dimension m ≥ 2 | Good times |
+| --- | --- |
+| One or two identical factors | All positive times |
+| Three identical factors | Exactly one positive time |
+| Four or more identical factors | None, with a fixed path witnessing every time |
+| Any unequal radii | None |
+
+At a common radius, unequal dimensions give no good times. For
+identical circles the good counts are one, two and four, each at
+all times. Corollary 12.1 gives partial exclusions when dimensions
+and radii both vary.
 
 For unit spheres the unique time increases up to dimension four,
 then decreases strictly to log(1 + √2)/2. Scaling the common radius
@@ -267,18 +278,19 @@ minimum has a positive fourth-order term in two directions.
 
 ## Reproduction
 
-The [isolated-time proof](results/isolated.md) requires the first two
+The [isolated-time proof](results/isolated.md) requires the first three
 programs below, tested with Python 3.12 and python-flint 0.9.0.
-The third repeats the spatial calculation with standard-library
-integer intervals. It checks the same analytic reduction using a
-different triangulation and polynomial evaluation. The fourth uses
+The next two repeat the spatial calculation and the low-dimensional
+radius estimates with standard-library integer intervals. The last uses
 mpmath for a numerical comparison with the asymptotic formula.
 
 ```
 python -m pip install python-flint==0.9.0 mpmath==1.3.0
 python verify/check_isolated.py
 python verify/check_isolated_times.py
+python verify/check_radii.py
 python verify/audit_isolated.py
+python verify/audit_radii.py
 python verify/diagnose_isolated.py
 ```
 

@@ -15,7 +15,11 @@ The six-dimensional example gives a short way to state the discovery.
 Even the convolution of two copies of a good heat kernel can lose
 geodesic decrease. The paper proves a result in every sphere dimension
 at least two and classifies the simultaneous flip at common radius.
-Theorem 9.1 quantifies how the failure returns on the two sides.
+Theorem 9.1 quantifies how failure returns on the two sides.
+Theorem 10.1 proves rigidity for arbitrary radii at fixed sphere
+dimension at least two. Keep both theorems with the example. Have
+the analysis reviewer check the exponential comparison in Proposition
+10.2 and the distinction between the two- and three-factor tests.
 
 The main theorem can be read independently. Disclose the overlap of
 Appendix A with the rank-one and moving-zeros papers, the scalar cut
@@ -24,8 +28,9 @@ of the crossing in the cold-spots paper. Keep the circle result with
 the exceptional paper. Have a numerical analyst check the uniform
 dimension bounds and the time-axis proof in Sections 5–7. Two
 implementations verify the brackets and spatial inequality.
-The second does not repeat the time-axis proof. Archive all four
-programs and the verification note with the manuscript.
+The second does not repeat the time-axis proof. Two programs also
+verify the finite range in Section 11 by different derivatives.
+Archive all six programs and the verification note with the manuscript.
 
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
@@ -218,7 +223,11 @@ and the interval primitives they import.
   paper rules out a proof using the stated transition-kernel minors.
 - Beyond the example of Theorem 6.1 in the antipodal paper, does
   the whole sign-reversal regime in Theorem 5.1 have exactly one
-  zero? Can geodesic decrease ever hold at that isolated time?
+  zero? At common dimension at least two, Theorem 10.1 of the
+  isolated-time paper excludes geodesic decrease even at a zero.
+- When sphere dimensions and radii both vary, can any remaining
+  case beyond Corollary 12.1 of the isolated-time paper give a good
+  time? In particular consider a larger sphere of higher dimension.
 - Does the four-factor inequality extend to irreducible compact
   symmetric spaces of higher rank? The orbit-averaged inequality of
   the heat profiles paper and the pointwise four-factor inequality

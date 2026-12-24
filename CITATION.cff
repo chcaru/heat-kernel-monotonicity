@@ -13,7 +13,8 @@ abstract: >-
   on compact connected symmetric spaces, including arbitrary flat
   tori and quotients coupling different irreducible factors. Includes
   interval proofs of exactly one time of geodesic decrease on three
-  identical spheres modulo simultaneous antipodes in dimensions at least two.
+  identical spheres modulo simultaneous antipodes in dimensions at least two,
+  and the exclusion of all unequal radii at fixed sphere dimension at least two.
 authors:
   - family-names: Caruso
     given-names: Chris

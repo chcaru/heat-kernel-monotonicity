@@ -6,12 +6,13 @@ Theorem 1.1 concerns the quotient of **n copies of a unit m-sphere**
 by the map taking every coordinate to its antipode. The heat equation
 uses the Laplace–Beltrami operator with no factor of one half. For
 m ≥ 2, exactly three factors give a singleton set of good times.
-Replace the radius by R to multiply all times by R².
+Replace the radius by R to multiply all times by R². Theorem 10.1
+excludes all unequal choices of radii at fixed dimension m ≥ 2.
 
 ## Reproduction
 
-Run the first two programs for the proof. Run the third for a second
-verification of the brackets and spatial inequalities. The last one
+Run the first three programs for the proof. The two audits repeat
+the spatial and unequal-radius calculations separately. The last one
 is a numerical check of the asymptotic formula. Tested with Python
 3.12.10, python-flint 0.9.0 and mpmath 1.3.0.
 
@@ -19,7 +20,9 @@ is a numerical check of the asymptotic formula. Tested with Python
 python -m pip install python-flint==0.9.0 mpmath==1.3.0
 python verify/check_isolated.py
 python verify/check_isolated_times.py
+python verify/check_radii.py
 python verify/audit_isolated.py
+python verify/audit_radii.py
 python verify/diagnose_isolated.py
 ```
 
@@ -30,6 +33,10 @@ python verify/diagnose_isolated.py
 | Early endpoint comparisons | 14,167 | 17 |
 | Late sign or derivative | 251 | 11 |
 | Four-factor late sign | 75 | 8 |
+| Radius estimates, Arb, small range | 460 | 10 |
+| Radius estimates, Arb, derivative of kE₂ | 2,180 | 15 |
+| Radius estimates, integers, small range | 825 | 9 |
+| Radius estimates, integers, derivative of kE₂ | 3,964 | 11 |
 
 The scalar estimates for dimensions ≥ 256 also use seven intervals of
 the variable mt between 3 and 16. All remaining unbounded ranges use
@@ -107,6 +114,42 @@ The implementations cover 2,405 and 1,971 cells respectively in
 dimension two alone, and 451 and 330 for the single family m ≥ 25.
 To repeat just these two cases in the second implementation run
 `python verify/audit_isolated.py 2 25`.
+
+## Unequal radii
+
+Theorem 10.1 needs numerical bounds only for sphere dimensions
+two through five. For two spheres a second cut condition is essential.
+The derivative tested on the triangular region is that of **kE₂**
+at fixed x with y = kx. The factor k is the ratio of squared radii.
+Proving a strictly positive derivative up to and including k = 1
+handles arbitrarily small departures from equal radii.
+
+[The primary program](../verify/check_radii.py) uses 288-bit Arb
+balls. It bounds the logarithmic time rates via equation (14),
+evaluating the even harmonics below degree 160 in the shifted
+dimensions. It uses 32 intervals for mx and bisects linearly in my.
+It also checks scalar margins from the analytic ranges.
+
+[The second program](../verify/audit_radii.py) imports no verification
+code. It differentiates before taking the ratio. Write f for the
+zonal density at cosine zero and g for its first cosine derivative.
+Then the slope is g/f and the rate divided by u is
+f′/f − g′/g, with primes here denoting time derivatives. Both
+logarithmic derivatives decrease separately. The first equals the
+product of slopes in dimensions m and m + 2. The second equals
+the product in dimensions m + 2 and m + 4 minus m. This uses the same
+dimension shift and monotonicity as the proof, with the evaluations
+done by a different formula.
+
+Use the normalized zonal recurrence at zero and P′ⱼ(0) = jPⱼ₋₁(0)
+for the cosine derivative. Each spectral term in the time derivative
+is multiplied by the negative eigenvalue. Integer intervals have
+unit 2⁻³²⁰. Bound exp(−u) with degree 96 and the alternating remainder.
+The audit checks that the common tail from degree 128 costs less than
+one unit, using q ≤ 50/51 and j⁴ for the two derivatives together.
+The ratio of consecutive majorants is below one half. There are
+62 intervals in mx, and the my subdivision bisects in reciprocal
+time. The proof uses exact cross products for the final comparison.
 
 ## Large-dimension diagnostic
 
