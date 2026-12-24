@@ -5,6 +5,7 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
+import FirstFoot.MinorIdentity
 import FirstFoot.Vacancy
 import FirstFoot.CumulativeMix
 
@@ -86,5 +87,23 @@ theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
     (ha.fold (M.row T ht) hs.summable (M.residual T g))
   rw [p.tailMean_eq]
   exact hmix.weighted (Y.row T ht) ht he
+
+/-- Derive the regular-part identity and the positive scalar from the
+adjacent determinant identity on the first annulus. The CDF and arc
+coefficients use the very same test series. -/
+theorem mean_lt_one_of_coefficients {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {p : IntegerLaw} {B g : ℤ → ℝ} {a : ℝ}
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hw : M.MinorIdentity Y Z ht B a)
+    (hcdf : ∀ j, HasSum (fun i => M.weights T B i * vacancy (Y.X T) (M.X T i) j)
+      (p.cdf j - M.eta Y Z ht a * M.emptyAt Y Z ht j))
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
+    (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
+    (ha : ArcWeights (M.X T) (M.weights T B) μ x θ) : p.mean < 1 :=
+  mean_lt_one_of_products M Y Z ht hm hy hz hg hd hcdf (hw.regular hg)
+    (M.eta_pos Y Z ht hw.scale) hx ha
 
 end HeatKernel.FirstFoot

@@ -91,6 +91,7 @@ def check(n, time, nodes, weights):
     eta = hmass = vmass = mp.mpf(0)
     sites = (-1, 0, 1, 2, 3)
     empty = {j: mp.mpf(0) for j in sites}
+    minor = {k: mp.mpf(0) for k in range(-3, 4)}
     exponent_cdf = mp.mpf(0)
     Hlow = {k: v for k, v in H.items() if k <= 0}
     steps = 2*(int(70/(X(1)-c))+30)
@@ -103,12 +104,35 @@ def check(n, time, nodes, weights):
             assert h.imag < 0 and (h*r).imag < 0
         r *= (1 if i in (0, steps//2) else 2)/(steps*A[0])
         eta += (h*v*r).real
+        for k in minor:
+            minor[k] += (h*v*r/z**k).real
         for j in sites:
             empty[j] += (h*v*r/(1+z*mp.exp(c-Y(j)))).real
         exponent_cdf += (eval_series(Hlow, z)*v*r).real
         hmass += (eval_series(H1, z)*v*r).real
         vmass += (h*eval_series(V1, z)*r).real
     assert 0 < eta < 1 and hmass < 0 < vmass
+
+    # Check Q_* = P + B' + U B at seven Laurent coefficients.
+    # Here all four series have the negative tilt used in Lean. Sum
+    # every period in the coefficients of U = -E log P exactly.
+    def log_term(k):
+        if not k:
+            return mp.mpf(0)
+        block = range(1, n+1) if k > 0 else range(1-n, 1)
+        return (mp.sign(k)*mp.fsum(mp.exp(k*(c-X(i))) for i in block)
+                / (-mp.expm1(-2*abs(k)*T)))
+
+    U = {k: log_term(k) for k in range(-K-3, K+4)}
+    test = {j: -v*(-1)**j for j, v in Jp.items()}
+    def rhs(k):
+        return (A[k]*(-1)**k/A[0] + k*test.get(k, 0)
+                + mp.fsum(v*U[k-j] for j, v in test.items()))
+
+    coefficient_error = max(abs(minor[k]-rhs(k)) for k in minor)
+    assert coefficient_error < tol, (n, time, coefficient_error)
+    Z = working_array(jet+[D, D], T)[0]
+    assert all((Z(i)+Z(1-i))/2 < c for i in range(n+1))
 
     # Laurent extraction for d_i and direct regular parts at each zero.
     def weight(i):
@@ -130,8 +154,10 @@ def check(n, time, nodes, weights):
     # with that of an auxiliary mixture of exponent laws. Compare
     # both directly to the differentiated Stein kernel at label 1.
     d = [mp.mpf(0)]*n
+    regular = mp.mpf(0)
     for i in indices:
         di = weight(i)
+        regular += di*(n*(velocity(i)/2-B[i % n])-D-1)
         d[i % n] += di
         for j in sites:
             empty[j] += di/(1+mp.exp(X(i)-Y(j)))
@@ -143,6 +169,7 @@ def check(n, time, nodes, weights):
     if n == 4 and time == 7:
         assert discrepancy > mp.mpf('1e-8')
     assert abs(mp.fsum(d)+eta-1) < tol
+    assert abs(2*regular+hmass+vmass) < tol
     periodic = mp.fdot(B, d)
     assert periodic > 0
     split = (m*vmass-(n+1)*hmass)/(2*n)+periodic
@@ -194,6 +221,7 @@ def check(n, time, nodes, weights):
     print("n", n, "T", time, "deficit", mp.nstr(direct, 10),
           "periodic", mp.nstr(periodic, 8), "law error", mp.nstr(abs(law-direct), 3),
           "contour error", mp.nstr(error, 3), "CDF error", mp.nstr(cdf_error, 3),
+          "minor error", mp.nstr(coefficient_error, 3),
           "auxiliary CDF difference at 1", mp.nstr(discrepancy, 5), flush=True)
 
 

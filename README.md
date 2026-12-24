@@ -28,7 +28,8 @@ positive integral on a contour. It needs no numerical certificates.
 quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/CircleComparison.lean),
 the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
 [conditional mean inequalities](lean/FirstFoot/ConditionalMeans.lean)
-for the infinite products. Its conclusion is conditional on the
+for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
+from the adjacent minor. Its conclusion is conditional on the
 remaining [analytic hypotheses](lean/README.md#remaining-inputs).
 The link from those hypotheses to the heat determinant remains
 outside the formalization.

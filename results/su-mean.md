@@ -94,6 +94,13 @@ the tails does the formula involve the means of the full exponent
 laws. Earlier Lean versions concerned an auxiliary mass mixture,
 which has the right mean but can have a different distribution.
 
+The [regular-part identity](../lean/FirstFoot/MinorIdentity.lean)
+is derived from the adjacent minor coefficient equation. This includes
+the [partial fractions](../lean/FirstFoot/LaurentPartial.lean), the
+[absolute convergence](../lean/FirstFoot/LaurentRows.lean) of the
+two separate row sums, and the conversion of the constant term
+to [conditional moments](../lean/FirstFoot/TripleBalance.lean).
+
 ## Reflected translates
 
 Proposition 4.2 proves strict total positivity of all orders for
@@ -125,7 +132,9 @@ at the right endpoint in degree four. It checks the two-angle bound
 on 288 pairs and compares the factor phases with Fourier sums.
 It compares the cumulative mixture with the differentiated
 Stein kernel at five labels and tests that the auxiliary mixture
-can give a different cumulative probability.
+can give a different cumulative probability. It checks seven Laurent
+coefficients of the adjacent minor equation, the regular-part sum
+and every adjacent pair center in one period.
 These are consistency checks
 with truncated sums and numerical differentiation.
 

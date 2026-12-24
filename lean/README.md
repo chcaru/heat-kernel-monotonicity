@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_products`.
+complete list of hypotheses for `mean_lt_one_of_coefficients`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -41,6 +41,9 @@ nor the order of the reflected centers is assumed.
 | [Pair at a maximum](FirstFoot/MaxPair.lean), [speed](FirstFoot/SpeedBarrier.lean), [adjacent sizes](FirstFoot/AcrossSizes.lean), [conditional means](FirstFoot/ConditionalMeans.lean) | Every reflected center in the next array lies strictly below the first center. The law conditioned on zero total has the two claimed strict mean signs. |
 | [Deleting a factor](FirstFoot/OmitFactor.lean), [two tails](FirstFoot/TwoTails.lean), [vacancies](FirstFoot/Vacancy.lean) | Summing the centered single-site vacancy probabilities gives the conditional mean of the centered H exponent. |
 | [Cumulative probabilities](FirstFoot/CumulativeMix.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the cumulative mixture and interchange of summation and integration from the individual coefficient formulas. |
+| [Signed series](FirstFoot/LaurentBasic.lean), [geometric factors](FirstFoot/LaurentPowers.lean), [recurrence](FirstFoot/LaurentStep.lean), [partial fractions](FirstFoot/LaurentPartial.lean) | A one-step recurrence for geometric coefficients proves the distinct-factor identity away from the constant term. The diagonal identity cancels the derivative. |
+| [Convergence](FirstFoot/LaurentFamily.lean), [pairing](FirstFoot/LaurentPair.lean), [row sums](FirstFoot/LaurentRows.lean), [balance](FirstFoot/LaurentBalance.lean) | Absolute convergence before separating the two row sums. The sum of regular parts follows from a coefficient identity. |
+| [Marked factors](FirstFoot/LaurentMarked.lean), [zero total](FirstFoot/TripleBalance.lean), [adjacent minor](FirstFoot/MinorIdentity.lean) | Exact evaluation of the signed Bernoulli and geometric terms. The scalar η is positive and the two expressions for the total weight agree. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Scope of the phase theorem
@@ -97,6 +100,27 @@ the documentation identified this auxiliary law with L₁. These laws
 agree in mean but their cumulative probabilities need not agree.
 The product theorem uses the cumulative probabilities directly.
 
+### Constant terms
+
+[`Motion.MinorIdentity`](FirstFoot/MinorIdentity.lean) takes
+a real sequence B with zero constant term and a summable first
+absolute moment, a positive scalar a and the coefficient equation
+
+```
+Q = P + E B + U B.
+```
+
+Here E multiplies each Laurent coefficient by its integer label and U
+is the sum of the individual geometric series at the negative tilt.
+P is the signed Bernoulli product normalized to constant term one.
+Q is a times the total law of the three centered exponents. Section 2
+of the paper calls the last series Q_* after the change of variable
+w = −exp(c) z. The Lean proof defines each weight by applying the
+individual constant-term test to B. It derives η, the total weight,
+and the regular-part sum from the coefficient equation. The proof uses
+only absolutely summable real series, including the rearrangement
+of both off-diagonal row sums.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -105,8 +129,9 @@ following mathematics from the papers.
 * Identify its zeros with a `Motion` and the correction term with
   the signed logarithmic field. Establish the two adjacent velocity
   identities and identify the products with the winding determinants.
-* Identify the cumulative probabilities of L₁. Prove their mixture, the
-  regular-part coefficient identity and positivity of η.
+* Supply the sequence B and the positive scale from the determinant,
+  prove the adjacent minor equation and identify the cumulative
+  probabilities of L₁ with the vacancy mixture.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
   at each site with its coefficient.
@@ -182,7 +207,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 128 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 152 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
