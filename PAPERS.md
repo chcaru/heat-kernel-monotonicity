@@ -6,13 +6,17 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
-### Geodesic heat kernel monotonicity on irreducible compact symmetric spaces
+### Geodesic heat kernel monotonicity on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [Source](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Second calculation](verify/audit_classification.py)
 
-Lead geometry candidate for independent review. The paper covers every
-global symmetric form in the irreducible case and a separate class of
-flat tori. Ask a symmetric-space specialist to check the global lattice
+Lead geometry candidate for independent review. The paper now treats
+all compact connected globally symmetric spaces. Theorem 1.3 covers
+flat tori without any symmetry assumption on their lattices. Prioritize
+the triangle argument in Section 7, the midpoint Hessian constraint
+in Section 8 and the regular versus conjugate comparison in Proposition
+9.2. The [global checks](verify/check_global.py) test the multiple-lift
+cases on binary quotients. Ask a symmetric-space specialist to check the global lattice
 conventions, the folded order argument with zero multiplicities, the
 rank-three eigenspace tie, the rank-four second level and the E-type
 edge and quotient tests. The two programs reconstruct the exceptional
@@ -168,8 +172,8 @@ and the interval primitives they import.
 
 ## Questions to pursue
 
-- Which quotients that couple several irreducible factors preserve
-  geodesic decrease? Can one remove the reflection hypothesis for tori?
+- Can a compact symmetric space outside the classification have even
+  one good heat time? For tori the set of such times is finite.
 
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?

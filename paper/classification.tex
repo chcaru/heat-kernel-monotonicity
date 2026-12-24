@@ -16,7 +16,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \raggedbottom
-\hypersetup{pdftitle={Geodesic heat kernel monotonicity on irreducible compact symmetric spaces},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={Geodesic heat kernel monotonicity on compact symmetric spaces},pdfauthor={Chris Caruso}}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
@@ -26,25 +26,26 @@
 \thanks{Research draft. AI generated the arguments, text and verification code.
 The results have not undergone independent peer review.}
 \title[Geodesic heat kernel monotonicity]{Geodesic heat kernel monotonicity on\\
-irreducible compact symmetric spaces}
+compact symmetric spaces}
 \begin{document}
 \begin{abstract}
-We classify the irreducible Riemannian symmetric spaces of compact
-type on which the heat kernel decreases along all minimizing geodesics
-from its pole. The classification includes all global symmetric forms.
-It depends only on the restricted root system and the period lattice
-of a maximal flat. Decrease at an unbounded set of times implies strict
-decrease at every positive time. In each excluded case one fixed segment
-exhibits an increase for all sufficiently large times. We also classify
-flat tori admitting an irreducible reflection group fixing the pole.
-Up to similarity the positive lattices are the cubic lattices, the
-triangular lattice and $D_4$. The proof uses coordinate order for the
-positive cases and directional derivatives of low eigenspaces on the
-cut locus for the obstructions.
+We classify compact connected Riemannian symmetric spaces on which
+the heat kernel decreases along every minimizing geodesic from its
+pole. Decrease at an unbounded sequence of times implies strict
+decrease at every positive time. The list consists of Riemannian
+products of specified irreducible global forms, circles, triangular
+two-tori, $D_4$ tori and simultaneous antipodal quotients of pairs
+of identical round spheres. No reflection symmetry is assumed for
+the flat part. A nearest-point triangle argument forces the lattice
+to split into root lattices. For central quotients we compare two
+shortest lifts, one regular and one conjugate. The latter dominates
+at short times, contradicting an identity forced by monotonicity
+at large times. The irreducible classification uses order on
+alcoves and directional tests of low eigenspaces at the cut locus.
 \end{abstract}
 \maketitle
 
-\section{Which global forms have geodesic decrease?}
+\section{The classification}
 
 Let $K_t(x)$ denote the heat kernel from a pole $o$ on a compact
 connected Riemannian symmetric space, with generator $\Delta$ and
@@ -53,8 +54,31 @@ if $s\mapsto K_t(\gamma(s))$ is nonincreasing on every minimizing
 segment starting at $o$. The pole is immaterial by homogeneity.
 Burchard and Mart\'inez \cite{BM} found the example of the triangular
 two-torus and classified flat two-tori with decrease along an
-unbounded sequence of times. Here we use that time quantifier to
-give a classification across all irreducible types.
+unbounded sequence of times. We use the same time quantifier.
+
+\begin{theorem}\label{global}
+For a compact connected Riemannian symmetric space the following
+conditions are equivalent.
+\begin{enumerate}
+\item Geodesic decrease holds at an unbounded sequence of times.
+\item At every positive time the kernel decreases strictly along
+each nonconstant minimizing segment from the pole.
+\item The space is isometric to a Riemannian product of members
+of the following list, with independent scales.
+\begin{itemize}
+\item Irreducible spaces of compact type in Table~\ref{list}.
+\item Circles, flat tori of the triangular lattice $A_2$ and
+flat tori of $D_4=\{z\in\Z^4:\sum z_i\in2\Z\}$.
+\item $(S^m(R)\times S^m(R))/((p,q)\sim(-p,-q))$ with $m\ge2$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+In particular, every excluded space has an interval of increase
+on a minimizing segment at each sufficiently large heat time.
+This leaves open the possibility of exceptional individual times.
+The hypothesis of global symmetry matters. We do not classify
+arbitrary locally symmetric manifolds.
 
 Write $\Sigma$ for the restricted root system and $\La$ for the
 period lattice in the coordinates of Section~\ref{polar}.
@@ -64,22 +88,8 @@ For the classical types use the usual coordinate roots
 $e_i\pm e_j$ together with $e_i$ in type $B$, $2e_i$ in type $C$,
 both in $BC$ and neither in $D$.
 
-\begin{theorem}\label{main}
-For any irreducible Riemannian symmetric space of compact type the
-following are equivalent.
-\begin{enumerate}
-\item Geodesic decrease holds for an unbounded sequence of times.
-\item The restricted roots and periods occur in Table~\ref{list}.
-\item For every $t>0$ the kernel decreases strictly along each
-nonconstant minimizing segment from the pole.
-\end{enumerate}
-In every excluded case there is one minimizing segment on which the
-outgoing derivative at the terminal point is positive for all
-sufficiently large $t$. In particular an increase occurs before the cut.
-\end{theorem}
-
 \begin{table}[ht]
-\caption{All positive cases. Entries give the allowed lattices
+\caption{Irreducible positive cases. Entries give the allowed lattices
 or covering degrees. A dash excludes every form.}\label{list}
 \centering
 \begin{tabular}{ll}
@@ -104,27 +114,33 @@ Every form of $\mathrm{Spin}(8)$ works. Both forms of the compact
 group of type $E_7$ fail. The same criteria work for the nongroup
 spaces without any change for the restricted root multiplicities.
 
-\begin{theorem}\label{flat}
-Let a full lattice in a Euclidean space admit a group of orthogonal
-reflections preserving the lattice and acting irreducibly.
-On the corresponding flat torus, decrease at an unbounded sequence of
-times is equivalent to strict decrease at every positive time.
-Up to scale and orthogonal equivalence the list is
-\[
- \Z^r,\qquad A_2,\qquad
- D_4=\{z\in\Z^4:\textstyle\sum z_i\ \text{is even}\}.
-\]
-Every other such lattice admits the fixed segment of Theorem~\ref{main}.
+\begin{theorem}\label{main}
+In the irreducible compact-type case, Table~\ref{list} is exact.
+Each excluded form has a single minimizing segment with positive
+outgoing endpoint derivative at every sufficiently large time.
 \end{theorem}
 
-Both classifications extend factor by factor to Riemannian products.
-Indeed the heat kernel factors, minimizing projects to minimizing,
-and one can vary a single factor. This also allows circles and
-arbitrary independent metric scales. A central quotient that couples
-different factors need not be a product. Neither that general case
-nor arbitrary lattices without the reflection hypothesis are classified
-here. In the negative cases the large-time obstruction need not
-decide the question at a prescribed single time.
+\begin{theorem}\label{flat}
+A flat torus of arbitrary dimension has geodesic decrease at
+infinitely many distinct positive times if and only if its lattice
+is an orthogonal direct sum of scaled copies of $\Z,A_2,D_4$.
+All other tori have a fixed minimizing segment with positive
+outgoing endpoint derivative for all sufficiently large times.
+\end{theorem}
+
+A product has geodesic decrease at a given time exactly when each
+factor does. Indeed the kernel factors, minimizing projects to
+minimizing, and one can vary a single factor. For the converse
+direction of the classification we must account for every quotient
+that couples the factors of the universal cover.
+
+Sections~\ref{polar}--\ref{eproof} prove Theorem~\ref{main}.
+Section~\ref{torus} first derives a geometric constraint on arbitrary
+lattices and then applies the simply laced cases with multiplicity
+zero. Sections~\ref{decomp}--\ref{spheres} treat the coupled
+quotients. The main point there is to find a shortest central
+translation outside a particular subgroup, then build a cut point
+where the two relevant lifts have different heat asymptotics.
 
 Earlier drafts treat classical groups \cite{SU}, angular order on
 Grassmannians \cite{H}, and the two exceptional positive alcoves
@@ -132,10 +148,15 @@ and dual checkerboard tori \cite{X}. Some individual failures there
 hold at every time. We reuse the mixed derivative calculation
 of \cite{X}, including its separate signs for the two root lengths.
 The new use of zero multiplicities allows the larger symmetry of a
-different root system to govern the original space. For the converse,
+different root system to govern the original space. For the irreducible converse,
 almost all the information comes from the first nonconstant radial
 eigenspace. A cancellation in type $B_3$ and the need to go one
 eigenvalue further in type $C_4$ illustrate two pitfalls of this test.
+
+The spatial question here is also distinct from monotonicity
+in time after dividing by the heat diagonal. The latter holds for
+every binary antipodal quotient of a product of round spheres
+\cite{Q}, whereas the list above allows only specific couplings.
 
 \section{Geometry and the low spectrum}\label{polar}
 
@@ -281,6 +302,21 @@ of the first heat term at $q$ gives a strictly positive radial
 derivative at a nearby \emph{fixed} point, by choosing the correct
 side before passing to large heat time.
 
+\begin{lemma}\label{rigidity}
+Let $D$ be a fixed linear combination of spatial derivatives of
+finite order at finitely many fixed points of a compact manifold.
+If $D K_t=0$ along an unbounded sequence of times or along a
+sequence accumulating in $(0,\infty)$, it vanishes identically.
+Otherwise, if it is nontrivial, its sign is fixed and strict
+for all sufficiently large times.
+\end{lemma}
+\begin{proof}
+Group the smooth heat expansion by distinct eigenvalues. If any
+coefficient survives, the first such coefficient determines the sign
+eventually, by the smoothing argument above. For a positive finite
+accumulation point use time analyticity.
+\end{proof}
+
 \section{The positive cases}\label{yes}
 
 We give the order argument, since we will put some multiplicities
@@ -403,7 +439,8 @@ the cases with both lengths absent on the corresponding flat tori.
 \section{The cyclic quotients of type A}\label{atype}
 
 Let $n\ge4$, $V=\{\sum x_i=0\}\subset\R^n$, and let $m$ denote
-the common multiplicity, possibly zero. Here $Q^\vee=V\cap\Z^n$,
+the common multiplicity. We include $m=0$ for $d=1$ to treat
+the root lattice tori. Here $Q^\vee=V\cap\Z^n$,
 and the quotient of order $d\mid n$ is unique. For decreasingly
 sorted entries the minimizing conditions are
 \begin{equation}\label{Acell}
@@ -438,15 +475,14 @@ and a positive multiplier, omitting the positive case $n=4,d=2$.
 \end{array}
 \]
 Indeed the best allowed single index, if any, is $d$ or $n-d$.
-In the last row the difference $c_{\omega_d}-c_\theta$ equals
-$d(n-d)/n-2+m(d(n-d)/2-n+1)$. For $n\ge2d$ this is positive
-in that row except for two flat ties $(n,d)=(9,3),(8,4)$,
-handled in Section~\ref{torus}. The orbit of $\omega_j$ gives
+In the last row, when $n\ge2d$, the difference
+$c_{\omega_d}-c_\theta=d(n-d)/n-2+m(d(n-d)/2-n+1)$
+is strictly positive for $m>0$. The orbit of $\omega_j$ gives
 $E_j$, and $M_\theta=|E_1|^2-n$.
 
 \subsection*{An edge common to three families}
 For $d=1$, for $d=2$ with $n\ge6$, and for $d=3$ with $n\ge9$
-outside the tie, take
+take
 \[
  x(u)=(\underbrace{u,\ldots,u}_{n-2},u-1,1-(n-1)u),
  \qquad u_0=\frac1{n-1}.
@@ -476,7 +512,7 @@ $\pm1,\pm2,\pm3,\pm4$. Thus
 \]
 
 \subsection*{All higher covering degrees}
-For $d\ge4$ outside the tie put $p=1/d$, $k=n/d$ and choose
+For $d\ge4$ put $p=1/d$, $k=n/d$ and choose
 three successive blocks of sizes $k,k,n-2k$ with values
 \[
  (1-p)/2,\qquad (1-3p)/2,\qquad -p.
@@ -501,7 +537,8 @@ even rank. They consist of $D_r$ and one half-integral coset, and
 are exchanged by a sign change. The rank four cases have already
 been treated. Write $m$ for the multiplicity of $e_i\pm e_j$,
 $s$ for that of $e_i$ and $l$ for that of $2e_i$, setting absent
-multiplicities to zero. Then
+multiplicities to zero. We need the flat specialization only for
+$D_r$ with coroot periods. Then
 \begin{equation}\label{classC}
  c_\lambda=\sum_{i=1}^r
  \left(\lambda_i^2+\big((r-i)m+s/2+l\big)\lambda_i\right).
@@ -520,7 +557,7 @@ with values
  c_s=r/4+r(r-1)m/4+rs/4.
 \]
 For $r\ge5$ the vector wins, as it does for $B_4$ with $s>0$.
-The flat $r=4$ lattice was treated in Section~\ref{yes}. For
+For
 $B_3$ both candidates must be considered.
 
 Use the edge
@@ -581,8 +618,7 @@ by \eqref{classC}. Compare
 \[
  c_\theta=2+(2r-3)m,\qquad c_s=r/4+r(r-1)m/4 .
 \]
-Spin wins at $r=6$, the root at $r\ge8$ except for a flat tie
-at eight. The spin orbit sum on the edge is a positive multiple
+Spin wins at $r=6$, the root at $r\ge8$ since $m>0$. The spin orbit sum on the edge is a positive multiple
 of $P$, since the parity correction contains $\prod_i\sin(\pi x_i)$.
 The root orbit sum is a positive multiple of
 \[
@@ -590,7 +626,7 @@ The root orbit sum is a positive multiple of
 \]
 With $h=\cos(2\pi u)$ on the edge,
 $T=3h^2+3(r-3)h+\binom{r-3}{2}$, whose derivative at the foot
-is $3(r-4)h'(1/3)\ne0$. This proves failure outside the deferred tie.
+is $3(r-4)h'(1/3)\ne0$. This proves failure in both cases.
 
 \subsection*{The full lattice \texorpdfstring{$D_r^*$}{D*}}
 Consider $C_r$ for $r\ge3$ and $D_r$ for $r\ge5$ with $\La=D_r^*$.
@@ -707,48 +743,475 @@ The accompanying \texttt{verify/check\_classification.py} implements
 these recurrences with fractions and checks the comparisons and
 minimizing conditions. This completes Theorem~\ref{main}.
 
-\section{The reflection hypothesis for tori}\label{torus}
+\section{Flat tori without symmetry assumptions}\label{torus}
 
-Let $\La$ be a lattice as in Theorem~\ref{flat}. Its orthogonal
-automorphism group is finite. For every reflection in the given
-group take both primitive lattice vectors on its normal line.
-They exist since the reflection difference of any nonfixed lattice
-vector is a nonzero lattice vector on that line. The resulting set
-$\Phi$ is invariant under the group. For $\alpha\in\Phi$ and
-$z\in\La$ the reflection difference gives
-$2\ip{\alpha}{z}/|\alpha|^2\in\Z$ by primitivity.
-Thus $\Phi$ is a reduced crystallographic root system, irreducible
-by hypothesis. With $\Sigma=\Phi^\vee$ we obtain exactly
-$Q^\vee(\Sigma)\subseteq\La\subseteq P^\vee(\Sigma)$.
-All the preceding flat calculations therefore apply.
+Let $V/\La$ be a flat torus. At any point $q\in V$, let $N(q)$
+be the set of nearest lattice points. At a time of geodesic decrease,
+\begin{equation}\label{normal}
+ \ip{q-z}{\nabla K_t(q)}\le0\qquad(z\in N(q)).
+\end{equation}
+If $q$ lies in the relative interior of the convex hull of $N(q)$,
+all these inequalities are equalities by taking a strictly positive
+convex combination.
 
-It remains to identify three tied spectra. We give the identifications
-on the frequency lattice $\La^*$. In each case it is generated by
-roots of squared length two and is integral. The norm-two vectors
-of such a lattice form a simply laced root system since reflection
-in them preserves the lattice. It is irreducible since the original
-full-rank root subsystem is irreducible.
-\begin{itemize}
-\item In $A_7$ with $d=4$ the frequency lattice is the root lattice
-extended by $\omega_4$, of norm squared two. The extension has
-index two and Gram determinant $8/2^2=2$. It is $E_7$.
-\item In $A_8$ with $d=3$ the extension uses $\omega_3$, again
-of norm squared two. It has index three and determinant $9/3^2=1$.
-It is $E_8$.
-\item In $D_8$ with a half-integral extension the frequency lattice
-adds a spin weight of norm squared two to $D_8$. Its determinant is
-$4/2^2=1$, giving $E_8$.
-\end{itemize}
-Here the identifications follow from the simply laced diagrams in
-ranks seven and eight. Section~\ref{eproof} deals with precisely these
-frequencies, including every orbit in each tie.
+On a flat torus every fixed directional derivative at a fixed point
+either vanishes identically or has only finitely many positive zeros.
+In addition to Lemma~\ref{rigidity}, use the Gaussian periodization
+\[
+ \nabla K_t(q)=-\frac{\operatorname{vol}(V/\La)}
+ {2t(4\pi t)^{\dim V/2}}\sum_{z\in\La}
+                      (q-z)\exp(-|q-z|^2/(4t)).
+\]
+Group by increasing squared distance. The first nonzero projected
+coefficient determines the sign for all sufficiently small $t$,
+by Gaussian summability and discreteness.
 
-Finally the two triangular lattices are similar. So are $D_4$ and
-$D_4^*$, as seen by applying $(x,y)\mapsto(x+y,x-y)$ on each of
-two coordinate pairs to $D_4^*$. Its image lies in $D_4$ and has
-the same covolume. The other positive lattices reduce to cubes by
-Section~\ref{yes}. Each of the three listed families has irreducible
-reflection symmetry. This proves Theorem~\ref{flat}.
+\begin{lemma}\label{triangle}
+Suppose geodesic decrease holds at infinitely many times. If exactly
+three lattice points are nearest to their circumcenter in their
+affine plane, and the triangle is acute, it is equilateral.
+\end{lemma}
+\begin{proof}
+At the circumcenter $q$, the gradient projected onto the plane must
+vanish at every good time by \eqref{normal}. Thus it vanishes
+identically. The first Gaussian shell gives
+$\sum_{z\in N(q)}(q-z)=0$, so the circumcenter is the centroid.
+\end{proof}
+
+\begin{lemma}\label{shortest}
+Under the same hypothesis, the shortest nonzero vectors generate
+an orthogonal summand of $\La$, which up to scale is an orthogonal
+sum of simply laced root lattices.
+\end{lemma}
+\begin{proof}
+Scale the shortest length to one. Take a unit lattice vector $v$
+and a lattice vector $w$ with $L=|w|^2\ge1$ and
+$0<c=\ip{v}{w}\le1/2$. The triangle $0,v,w$ is acute and has
+circumcenter
+\[
+ q=a v+b w,\qquad
+ a=\frac{L(1-c)}{2(L-c^2)},\qquad
+ b=\frac{L-c}{2(L-c^2)} .
+\]
+Here $0<a\le b<1/2$ and $a+b<1$.
+If $L=1$, every other lattice point $z$ satisfies
+$2\ip{v}{z},2\ip{w}{z}\le |z|^2$ by the two minimum-length
+bounds on differences. Hence $2\ip{q}{z}<|z|^2$.
+Lemma~\ref{triangle} forces $c=1/2$. For any two distinct
+nonopposite unit vectors, after possibly changing a sign,
+the inner product is in $[0,1/2]$ by the minimum length.
+Thus all such inner products are $0$ or $\pm1/2$.
+The unit vectors form a root system in their span $U$:
+reflection in any one preserves the others as a set, since the
+image is again a lattice vector of length one.
+
+Let $H$ be the sum of their integer span and $\La\cap U^\perp$.
+Suppose some lattice point lies outside $H$ and choose a shortest
+such $w$. Then $L>1$. There is a unit $v$ with $c>0$, and
+$|w-v|^2\ge L$ gives $c\le1/2$.
+We show that $0,v,w$ are again the only nearest points to $q$.
+For $z\in H\setminus\{0,v\}$, use $|z-v|^2\ge1$ and
+$|z-w|^2\ge L$ to get $2\ip{q}{z}\le(a+b)|z|^2<|z|^2$.
+For $z\notin H$ with $z\ne w$, use $|z-v|^2\ge L$,
+$|z-w|^2\ge1$ and $|z|^2\ge L$. These give
+\begin{align*}
+ 2\ip{q}{z}-|z|^2
+ &\le (a+b-1)|z|^2+(b-a)(L-1)\\
+ &\le (2b-1)L+a-b=a(1-2c)-b<0 .
+\end{align*}
+Lemma~\ref{triangle} now contradicts $L>1$. Hence $\La=H$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{flat}]
+Iterate Lemma~\ref{shortest} on the orthogonal complement, using
+the product property. The simply laced irreducible root systems
+are $A,D,E$. Their root lattices are their coroot lattices in the
+normalization of squared root length two.
+Sections~\ref{atype}--\ref{eproof} at multiplicity zero exclude
+$A_r$ for $r\ge3$, $D_r$ for $r\ge5$ and all three $E$ lattices
+by a fixed segment at large times. Each of these tests uses
+\eqref{edge}. Thus at a good time the tangential derivative at
+the foot must vanish, by taking both sides of the foot. It is
+nontrivial by the first heat term and hence has only finitely many
+zeros. The remaining root lattices are positive by Section~\ref{yes}.
+
+For completeness, when the splitting argument fails it produces
+an acute nonequilateral triangle with just three nearest points.
+Some derivative in \eqref{normal} is then nontrivial and has fixed
+strict sign eventually. The strictly positive convex relation shows
+that at least one of the three derivatives has fixed positive sign
+eventually, using Lemma~\ref{rigidity} for all three. This proves
+the fixed-segment assertion as well.
+\end{proof}
+
+\section{Products and the midpoint of a translation}\label{decomp}
+
+We turn to the necessity of the product list in Theorem~\ref{global}.
+Throughout the rest of the proof suppose that geodesic decrease
+holds on an unbounded sequence of times.
+
+\subsection*{The covering group}
+The universal Riemannian cover is
+\[
+ \widetilde M=V_0\times X_1\times\cdots\times X_k ,
+\]
+where $V_0$ is Euclidean and the $X_i$ are simply connected
+irreducible spaces of compact type. We use the standard global
+description of symmetric spaces \cite{B,Hel,Y2}.
+For clarity, the connected transvection group on the cover
+normalizes the deck group since symmetries descend, and hence
+centralizes that discrete group. Transvections act independently
+and transitively in each de Rham factor. Commuting with them forces
+a deck map to act separately on the factors, by a translation on
+$V_0$ and an element of the finite symmetric-space center on each
+$X_i$. Noncompact-type factors cannot occur, since their centers
+are trivial and the quotient is compact. On a compact factor a
+commuting map is determined by the image of the pole, a point fixed
+by the isotropy of the transvection group. These are the central
+points in the alcove used in Section~\ref{polar}.
+
+Use the product of maximal flats, with physical inner products
+including the individual metric scales. Roots as vectors always
+represent the functionals in \eqref{rad} via these inner products.
+Write $Q_i^\vee,P_i^\vee$ for the corresponding lattices.
+The period lattice $\La$ is the inverse image of the deck group
+under the map
+\[
+ V_0\oplus\bigoplus_i P_i^\vee
+    \longrightarrow V_0\times\prod_i(P_i^\vee/Q_i^\vee).
+\]
+In particular it contains $Q=\bigoplus_i Q_i^\vee$. A pole lift
+on the cover corresponds to a coset modulo $Q$. Distances to it on
+the flat are the minima of the Euclidean distances to that coset
+by the product distance formula. Thus the minimizing set remains
+$\cV_\La$. The subgroup $L_0=\La\cap V_0$ is a full lattice in
+$V_0$, since the other center groups are finite. Passing first
+to $V_0/L_0$ gives a compact product cover with finitely many
+pole lifts.
+
+A shortest representative $z$ modulo $Q$ has
+$|\ip{\gamma}{z_i}|\le1$ for each restricted root in factor $i$,
+by the simply connected alcove. These pairings are integral.
+We call such representatives minimal in their coset. In particular
+$z_i/2$ is strictly inside the simply connected minimizing cell.
+Only factors with reduced systems can have nonzero $z_i$.
+
+\begin{lemma}\label{midpoint}
+Suppose $z\in\La$ and $0,z$ are the only lattice points nearest
+to $z/2$. Assume the curved components are minimal in their cosets.
+For every nonzero component of $z$ the numbers $\kappa_i$ below
+are equal, where
+\[
+ \kappa_0=0,\qquad
+ \kappa_i I=\sum_{\gamma\in\Sigma_i^+}
+                      m_\gamma\,\gamma\otimes\gamma\quad(i>0).
+\]
+Here $(\gamma\otimes\gamma)v=\ip{\gamma}{v}\gamma$.
+\end{lemma}
+\begin{proof}
+The displayed operators are scalar by irreducibility and strictly
+positive on the curved factors. We may assume at least two nonzero
+components. Put $p=z/2$. The pole kernel is
+even by geodesic symmetry, hence even about $p$ by periodicity.
+For $h\perp z$ the points $p+s h$ remain in the common minimizing
+facet for small $|s|$. Differentiating the radial inequality there
+at $s=0$, where equality holds by evenness, gives
+\[
+ \nabla^2 K_t(p)[z,h]=0.
+\]
+At first this holds at good times. Lemma~\ref{rigidity} extends it
+to every positive time.
+
+Use the compact product cover above. The two nearest branches are
+off their respective cut loci. In the flat direction from the first
+pole their local kernels have the differentiated off-cut expansion
+\[
+ k_t(x)=c\,t^{-N/2}e^{-|x|^2/(4t)}
+                 A(x)(1+O(t)),\qquad
+ A(x)=\prod_{i,\gamma>0}
+ \left(\frac{\pi\ip{\gamma}{x_i}}
+ {\sin(\pi\ip{\gamma}{x_i})}\right)^{m_\gamma/2},
+\]
+where $N=\dim M$ and the amplitude expansion holds in $C^2$
+\cite{N}. Use the limiting value at zero. At $p$,
+$b=\nabla\log A(p)$ has components $b_i=\kappa_i z_i$, since
+the arguments $\ip{\gamma}{p}$ are $0,\pm1/2$.
+The second branch is reflected about $p$, with the same Hessian
+there. All other branches are exponentially smaller including
+derivatives, by the strict distance gap. Equivalently one may use
+localization at the two nonconjugate minimizers in the midpoint
+formula for the heat kernel \cite{N}.
+Now $\nabla\log k_t(p)=-z/(4t)+b+O(t)$ and the Hessian of its
+logarithm is $-I/(2t)+O(1)$. Thus
+\[
+ 0=\frac{\nabla^2 K_t(p)[z,h]}{K_t(p)}
+   =-\frac{|z|^2}{4t}\ip{b}{h}+O(1).
+\]
+This gives $b\parallel z$, proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{flatsep}
+The flat part splits off as a Riemannian product.
+\end{corollary}
+\begin{proof}
+Otherwise choose a shortest $z\in\La$ outside the subgroup $H$
+generated by the pure flat and pure curved periods. Both parts
+are nonzero. For $w\in H\setminus\{0\}$, $|z-w|\ge|z|$ gives
+$2\ip{z}{w}\le|w|^2$. For $w\notin H$, $|w|\ge|z|$ implies
+$\ip{z}{w}\le |w|^2$ with equality only for $w=z$. Thus the only
+nearest points at $z/2$ are $0,z$. Minimality modulo $Q$ holds
+since $Q\subseteq H$. Lemma~\ref{midpoint} contradicts
+$\kappa_0=0<\kappa_i$ for active curved factors.
+\end{proof}
+
+\section{A cut point for a coupled translation}\label{coupled}
+
+Discard the flat factor. The cover is now compact, and the deck
+group is finite. We first record the precise short-time facts used
+below.
+
+\begin{lemma}\label{cutasy}
+On a compact manifold let $k_t(y)$ be the heat kernel from $a$,
+$D=d(a,y)>0$, and $c(s)$ a smooth curve through $y$ with velocity
+$v$. If $d(a,c(s))^2/2$ is differentiable at zero with derivative
+$B$, then
+\begin{equation}\label{derivative}
+ \lim_{t\downarrow0} 2t\,\dd_v\log k_t(y)=-B .
+\end{equation}
+If there are infinitely many minimizing geodesics from $a$ to $y$,
+then $t^{N/2}e^{D^2/(4t)}k_t(y)\to\infty$.
+\end{lemma}
+\begin{proof}
+Use the midpoint integral at time $t/2$, as in
+Neel \cite[Theorem 3 and Section 3.1]{N}, with time adjusted to
+generator $\Delta$. Its normalized mass concentrates on the
+midpoints of minimizing segments. Near them both half segments are
+off the cut locus. The leading expression for $2t\,\dd_v\log k_t$
+is the average of $-2\dd_v(d(b,y)^2/2)$ over the integration
+variable $b$, up to $o(1)$. At every minimizing midpoint the value
+is $-B$. Indeed the smooth upper support
+$d(a,b)^2+d(b,c(s))^2$ for $d(a,c(s))^2/2$ touches at zero.
+This proves \eqref{derivative} even without uniqueness of the
+limiting midpoint distribution.
+
+Distinct minimizing segments have distinct midpoints, by uniqueness
+on each half. Around any finite number of them take disjoint balls
+of radius $\sqrt t$ for small $t$. The phase
+$d(a,b)^2+d(b,y)^2$ exceeds its minimum $D^2/2$ by at most $Ct$
+on these balls. By compactness of the midpoint set the off-cut
+amplitudes have a common positive lower bound and the second
+derivatives of the phase are uniformly bounded. Each ball contributes
+at least $c\,t^{-N/2}e^{-D^2/(4t)}$ with the same $c>0$.
+The number of balls may be taken arbitrarily large.
+\end{proof}
+
+\subsection*{The subgroup to be removed}
+Let $H\subseteq\La$ be generated by all periods supported in a
+single irreducible factor and by those periods that flip just two
+round spheres of equal radius to their antipodes. At this stage the
+two dimensions may differ. In particular $Q\subseteq H$.
+
+\begin{proposition}\label{couple}
+One has $\La=H$.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. Choose a shortest $z\in\La\setminus H$ and put
+$Z=|z|^2$. Each component is minimal modulo $Q_i^\vee$, and at
+least two are nonzero. A factor in the support cannot have its
+entire center available on its own, since then one could subtract
+that component.
+
+In each active factor take a long root with pairing one with $z$.
+Such a root exists since long roots span the factor and the pairings
+are $0,\pm1$. Choose among them $\alpha$ minimizing
+$A=1/|\alpha|^2$ in the actual metric. Set
+\[
+ \xi=\alpha/|\alpha|^2,\qquad u=z-\xi,\qquad
+ \ip{\xi}{u}=0,\qquad |\xi|^2=A .
+\]
+In each active factor $|z_i|^2\ge1/|\alpha_i|^2\ge A$ by
+Cauchy--Schwarz for its chosen root $\alpha_i$. Equality in the
+first inequality requires $z_i=\alpha_i/|\alpha_i|^2$, impossible
+in rank greater than one. Indeed some root nonorthogonal and
+nonparallel to that long root would then have a nonintegral pairing
+of absolute value less than one. Thus $Z>2A$. Equality would
+require exactly two rank-one factors with equal antipodal distances,
+already included in $H$. Here the reduced rank-one factors are round
+spheres.
+
+\smallskip
+\noindent\emph{Location of the cut.}
+Put
+\begin{equation}\label{couplepoint}
+ \beta=\frac{Z-2A}{2(Z-A)}\in(0,1/2),\qquad
+ x=\xi+\beta u=(1-\beta)\xi+\beta z .
+\end{equation}
+Then $|x|=|x-z|$. We have $|\ip{\gamma}{x}|\le1$ for every
+root, with equality precisely for $\pm\alpha$ by the choice of a
+long root. Also $u=(z+s_\alpha z)/2$, where $s_\alpha$ is the
+linear root reflection. Thus $|\ip{\gamma}{u}|\le1$ and
+$x-z=-(1-\beta)u$ is strictly inside the simply connected cell.
+The points $x+s u$ stay in the closed simply connected cell for
+small $|s|$, since $\ip{\alpha}{u}=0$.
+
+For a point of that cell, distance to any central lift can be
+computed by minimizing over the representatives $w$ of that lift
+minimal modulo $Q$. To see this, move the point into a dominant
+alcove by $W$. The lifted center is unchanged modulo $Q$ and has
+a vertex representative in that alcove. Folding towards the point
+shows that this representative realizes the distance, as in
+Section~\ref{polar}. In particular the same finite lists work on
+the whole short line $x+s u$.
+
+For every such $w\notin H$, minimality of $z$ and
+$\ip{\xi}{w}\le A$ give
+\[
+ 2\ip{x}{w}\le 2(1-\beta)A+2\beta\sqrt Z\,|w|\le |w|^2 .
+\]
+The second inequality is equality at $|w|=\sqrt Z$ and strict
+above it. Equality throughout requires $w=z$.
+
+For $w\in H$ minimal modulo $Q$ we claim
+\begin{equation}\label{Hbounds}
+ 2\ip{z}{w}\le|w|^2,\qquad 2\ip{\xi}{w}\le|w|^2.
+\end{equation}
+The first follows from $z-w\notin H$. For the second only
+$\ip{\alpha}{w}=1$ needs consideration, and then we need
+$|w|^2\ge2A$. If $\alpha$ belongs to a spherical factor, any word
+of $H$ active there must flip at least one other sphere of that
+radius. Indeed the edges of equal-radius pair flips generate even
+parity on each connected component, and a single flip anywhere in
+that component would make a single flip available here. Both
+antipodal displacements have squared length $A$.
+
+Otherwise the component of $w$ in this factor belongs to a proper
+subgroup of its center available on that factor alone. The only
+higher-rank possibilities with a nonzero proper subgroup are
+$A_{n-1}$ and $D_r$ ($r\ge4$). Normalize long roots temporarily
+to squared length two, so $2A=1$ in that factor. In type $A$ the
+first and last vertices generate the full center. All other nonzero
+central vertices have squared length $j(n-j)/n\ge1$. In type $D$
+the corresponding lengths squared are $1,r/4,r/4$. This proves
+\eqref{Hbounds} in the original scale as well.
+
+It follows that $2\ip{x}{w}\le|w|^2$ also for these representatives.
+At equality both inequalities in \eqref{Hbounds} are equalities,
+so $\ip{u}{w}=0$. We have proved that $x$ and $x-z$ are minimizing,
+and that for every nearest lift from $H$ the squared distance
+divided by two along $x+s u$ has derivative $\beta|u|^2$ at zero.
+Indeed the minimum of the finitely many branches is differentiable
+there since all active derivatives agree.
+
+\smallskip
+\noindent\emph{The heat weights of the shortest lifts.}
+The lift from $z$ is unique outside $H$ among the nearest lifts
+and is off its cut locus. The lift from zero has infinitely many
+minimizing geodesics. In the factor of $\alpha$, the wall
+$\ip{\alpha}{x}=1$ collapses the corresponding positive-dimensional
+root directions of the isotropy orbit under the exponential map.
+More explicitly, a one-parameter isotropy subgroup with infinitesimal
+action in such a direction moves the initial vector nontrivially.
+Its Killing field along the geodesic has Jacobi factor
+$\sin(\pi\ip{\alpha}{x}s)$ at parameter $s$ and vanishes at $s=1$,
+so the subgroup fixes the endpoint. All the moved segments minimize.
+
+The quotient kernel is a common positive multiple of the sum of
+cover kernels from the central lifts. By Lemma~\ref{cutasy} the
+total nearest weight from $H$ dominates the regular contribution
+from $z$. Farther terms are exponentially smaller, also after a
+derivative \cite{N}. For each nearest lift in $H$ we have
+\eqref{derivative} with the very same $B=\beta|u|^2$. Consequently
+\[
+ \lim_{t\downarrow0}2t\,\dd_u\log K_t(x)=-\beta|u|^2<0.
+\]
+
+On the other hand, reflection in $\ip{\alpha}{x}=1$ forces
+$\dd_\xi K_t(x)=0$ at every time. The two minimizing representatives
+$x$ and $x-z$ have radial derivatives $\beta\dd_u K_t(x)$ and
+$-(1-\beta)\dd_u K_t(x)$ by periodicity. At every good time the
+common derivative must vanish. Lemma~\ref{rigidity} contradicts
+the strict short-time limit. This proves the proposition.
+\end{proof}
+
+\section{The remaining sphere quotients}\label{spheres}
+
+Proposition~\ref{couple} makes the remaining structure explicit.
+Single-factor subgroups give individual global forms. On the
+spheres, join two indices by an edge if their equal-radius pair
+flip is available. Adding edges along a path gives the flip of
+its two endpoints. If a single flip is present on a connected
+component then all single flips there are present and it splits.
+Otherwise the subgroup on that component consists of all even
+subsets, since pair flips generate them. Components are independent.
+We have only to treat a block of $n\ge2$ spheres of radius $R$
+modulo all even flips.
+
+In angles divided by $\pi$ the periods of the block are $D_n$,
+with common metric length scale $\pi R$. At the midpoint of a
+pair period $e_i+e_j$ there are exactly two nearest lattice points.
+Lemma~\ref{midpoint} gives
+\[
+ \frac{m_i-1}{\pi^2 R^2}=\frac{m_j-1}{\pi^2 R^2},
+\]
+where $m_i,m_j$ are sphere dimensions. All dimensions therefore
+have a common value $m\ge2$.
+
+\subsection*{Two factors}
+Put $x_1=y_1+y_2$, $x_2=y_1-y_2$. This is an orthogonal change
+up to scale, taking $\Z^2$ in $y$ to $D_2$ in $x$. The density
+in $y$ is proportional to
+\[
+ |\sin\pi(y_1+y_2)\sin\pi(y_1-y_2)|^{m-1}.
+\]
+Signed permutations in $y$ preserve the kernel by the interchange
+and sign symmetries in $x$. The cube argument of
+Section~\ref{yes} and Lemma~\ref{order} prove strict decrease.
+For the scalar pole Hessian one can also use the equal factor
+scales and interchange symmetry directly.
+
+\subsection*{Three or more factors}
+Use again $x(u)=(1-u,u,u,0,\ldots,0)$ near $1/3$.
+The two largest absolute entries sum to one, which suffices for
+membership in $\cV_{D_n}$. Indeed vectors with entries $0,\pm1$
+and even support give the bound by pairing their support, and
+larger entries reduce by subtracting $\pm2e_i$ while decreasing
+the distance to $x$ if their magnitude exceeds one.
+Equation~\eqref{edge} applies by signed permutations and periodicity.
+
+The sphere eigenvalues at degree $j$ are $j(j+m-1)/R^2$.
+An invariant product under even flips has all degrees of the same
+parity, since the antipodal action at degree $j$ is $(-1)^j$.
+The first possible levels, suppressing the common scale $R^{-2}$,
+and their pole projections are
+\[
+\begin{array}{c|l}
+ 2(m+1)&
+ \displaystyle\frac{m(m+3)}2\sum_i
+       \frac{(m+1)\cos^2(\pi x_i)-1}{m}\\[4pt]
+ nm&\displaystyle(m+1)^n\prod_i\cos(\pi x_i).
+\end{array}
+\]
+These are the normalized linear and trace-free quadratic zonal
+harmonics times their dimensions, by the sphere addition formula.
+The cosine squares sum to $n-3+3\cos^2(\pi u)$ on the edge,
+and the product is $-\cos^3(\pi u)$. Both derivatives are nonzero
+at $1/3$. The only tie for $n\ge3,m\ge2$ is $n=3,m=2$,
+where the derivative of the sum is
+\[
+ (-90+81)\pi\sqrt3/8\ne0.
+\]
+Thus a fixed nearby point on the edge gives an eventual rise,
+excluding every larger block.
+
+\begin{proof}[Conclusion of Theorem~\ref{global}]
+Corollary~\ref{flatsep} separates the flat factor, classified by
+Theorem~\ref{flat}. Proposition~\ref{couple} and the sphere analysis
+leave only the two-factor quotients above and individual global
+forms, classified by Theorem~\ref{main}. All listed factors have
+strict decrease at every positive time. The product property proves
+the remaining implication.
+\end{proof}
 
 \appendix
 \section{Mixed derivatives in the two enlarged alcoves}
@@ -846,6 +1309,8 @@ $b+c<\pi$ and $t_c\ge|t_b|$. Both signs are nonnegative.
 
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{B} W.~Ballmann,
+\href{https://people.mpim-bonn.mpg.de/hwbllmnn/archiv/sym.pdf}{\emph{Symmetric spaces}}, lecture notes.
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
 \href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
@@ -858,8 +1323,13 @@ revision \texttt{78782b8} (2026).
 \bibitem{X} C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
 revision \texttt{78782b8} (2026).
+\bibitem{Q} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{78782b8} (2026).
 \bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
 Academic Press, 1978.
+\bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat kernel at the cut locus},
+\href{https://arxiv.org/abs/math/0605700}{arXiv:math/0605700}.
 \bibitem{PT} R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry},
 Lecture Notes in Mathematics 1353, Springer, 1988.
 \bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in the compact

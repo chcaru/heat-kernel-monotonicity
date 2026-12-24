@@ -10,8 +10,8 @@ abstract: >-
   finite Ising systems, moving zeros of Jacobi kernels, exceptional symmetric
   spaces, dual checkerboard lattices, critical manifolds, cold spots and
   character sums on SU(n), and the classification of geodesic decrease
-  on irreducible compact symmetric spaces and reflection-invariant tori
-  with irreducible reflection action.
+  on compact connected symmetric spaces, including arbitrary flat
+  tori and quotients coupling different irreducible factors.
 authors:
   - family-names: Caruso
     given-names: Chris
