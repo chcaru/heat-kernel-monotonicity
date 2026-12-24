@@ -47,8 +47,12 @@ rules out stochastic domination by reflection.
 
 ## Formalization
 
-The [Lean proof](../lean/FirstFoot.lean) is conditional on the
-analytic inputs listed in the [scope statement](../lean/README.md#first-foot-inequality).
+[Lean 4](../lean/FirstFoot.lean) proves the strict inequality for the
+Gaussian determinant law with only n ≥ 4 and T > 0 as hypotheses.
+See [the theorem statements](../lean/README.md#first-foot-inequality)
+and the [boundary of the formal claim](../lean/README.md#scope-boundary).
+The final declaration `first_moment` states the inequality directly
+as an absolutely convergent sum.
 It derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient identity](../lean/FirstFoot/WrBracket.lean)
 from the turn variation by Jacobi's identity. It derives the
@@ -61,8 +65,8 @@ for the differences of two trajectories.
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
 formula from the cumulative probabilities and folds the individual integrals
-into the weighted inequality. The remaining formal input is a family of
-sign changes at arbitrarily small times. A [compact maximum argument](../lean/FirstFoot/ParaBest.lean)
+into the weighted inequality. [Two surviving Fourier modes](../lean/FirstFoot/DualModes.lean)
+give the [small-time signs](../lean/FirstFoot/DualEarly.lean). A [compact maximum argument](../lean/FirstFoot/ParaBest.lean)
 [controls their propagation](../lean/FirstFoot/ParaBound.lean)
 via the bilinear equation and induction in the degree.
 
@@ -187,9 +191,8 @@ to the infinite product. The [normalized left bound](../lean/FirstFoot/RayBound.
 also gives a positive lower bound for its increments.
 Lean [derives interlacing](../lean/FirstFoot/SampleMotion.lean)
 from the coefficient equation, including the growth bound via the
-[constant drift](../lean/FirstFoot/SampleDrift.lean). It remains
-to verify the determinant data in the
-[remaining inputs](../lean/README.md#remaining-inputs).
+[constant drift](../lean/FirstFoot/SampleDrift.lean). The [determinant argument](../lean/FirstFoot/DualAll.lean)
+provides all three zero arrays.
 
 ## Reflected translates
 

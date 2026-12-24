@@ -2,12 +2,29 @@
 
 ## First-foot inequality
 
-[FirstFoot.lean](FirstFoot.lean) proves a **conditional** theorem for
-the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
-`p.mean < 1`, where `p.mean` is the absolutely convergent sum of
-the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_seeds`.
-An end-to-end formal proof for the heat determinant is still open.
+[FirstFoot.lean](FirstFoot.lean) proves **E[L₁] < 1** for the
+Gaussian determinant law of the [first-foot paper](../paper/su-mean.pdf).
+The theorem has just the degree and time hypotheses.
+
+```lean
+theorem mean_lt_one {n : ℕ} {T : ℝ} (hn : 4 ≤ n) (ht : 0 < T) :
+    (L₁ hn ht).mean < 1
+```
+
+Use namespace `HeatKernel.FirstFoot`. The final section of the file
+assembles the following results.
+
+| Declaration | Content |
+| --- | --- |
+| `first_foot` | Existence, uniqueness, full support and the strict bound for the specified law. |
+| `first_law_exists_unique`, `L₁_spec` | [The defining CDF](FirstFoot/ZeroLaw.lean) uniquely determines L₁. The definition selects the law using the CDF alone. |
+| `DualHeat.lower_exists_unique`, `L₁_cdf` | For the unique ordered lower-determinant zero sequence with the prescribed sum, minus the derivative of the [Gaussian tail](FirstFoot/GaussDeform.lean) is the CDF at every label. |
+| `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
+
+The results with names ending in `_of_…` expose intermediate steps
+of the proof. The final argument constructs all their required data.
+See [the scope boundary](#scope-boundary) for the distinction between
+the determinant result and its geometric application.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
 weighted inequality for the actual periodized hyperbolic kernel
@@ -20,6 +37,9 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Poisson summation](FirstFoot/DualPoisson.lean), [mixed derivatives](FirstFoot/DualDeriv.lean), [triangular transform](FirstFoot/DualDet.lean) | Convert the real determinant to its dual-frequency form with a positive scalar. |
+| [Interpolation](FirstFoot/DualBasis.lean), [domination](FirstFoot/DualDominate.lean), [limiting determinant](FirstFoot/DualModes.lean), [alternation](FirstFoot/DualEarly.lean) | Isolate the two surviving modes and construct a strict alternating cycle for every sufficiently small time. |
+| [Summation by parts](FirstFoot/DualVanish.lean), [prefix sums](FirstFoot/DualPrefix.lean), [nonsingularity](FirstFoot/DualPrincipal.lean), [all multiplicities](FirstFoot/DualAll.lean) | The two-site confluent alternant has full rank. The zero theorem holds for arbitrary positive multiplicity at the origin and arbitrary multiplicity at a second distinct turn. |
 | [Compactness](FirstFoot/ParaCompact.lean), [maximizing tuple](FirstFoot/ParaBest.lean), [propagation](FirstFoot/ParaPropagate.lean) | A maximum principle for strict alternating cycles on a circle, including antiperiodic functions. |
 | [Rescaling](FirstFoot/ParaGauge.lean), [heat equation](FirstFoot/ParaGain.lean), [bounded loss](FirstFoot/ParaBound.lean), [induction](FirstFoot/ParaSeeds.lean) | Propagate sign changes from arbitrarily small times to every positive time. |
 | [Alternation](FirstFoot/ZeroAlternate.lean), [division](FirstFoot/ZeroFactor.lean), [period sum](FirstFoot/ZeroRoots.lean), [simplicity](FirstFoot/ZeroSimple.lean) | A full set of sign changes determines the product including its labeling. |
@@ -527,15 +547,37 @@ the sign changes and the [factorization](FirstFoot/ZeroRoots.lean)
 gives the absence of zeros on the other ray, as needed for the next
 degree. First add all zero turns and then the two copies of 1/m.
 
-### Remaining inputs
+### Constructing the small-time signs
 
-For m ≥ 3, [`Seeds m`](FirstFoot/ParaSeeds.lean) asks for alternating
-cycles at arbitrarily small positive times for the all-zero determinants
-of degrees 1 through m, then the two sizes obtained by adding one and two
-copies of 1/m. The times and point sets can differ between sizes.
-The formal argument derives the cycles at all times, paths, products,
-force laws, velocity identities, interlacing, phase estimates and contour
-from these signs.
+The formal proof of [`Seeds m`](FirstFoot/ParaSeeds.lean) uses Poisson
+summation followed by interpolation. Write d for the degree,
+v = x/(2T) and λⱼ = 2πi(j−d/2). Spatial derivatives after the Gaussian
+change of scale contribute powers of −λⱼ. A column with turn y and
+multiplicity index r contributes λⱼʳ exp(λⱼ y).
+
+Invert the matrix of powers of −λⱼ on 0 ≤ j < d and divide row j by
+exp(−π²(j−d/2)²/T). Each such row has one surviving term from this
+range. Only row zero can also retain the tied frequency d. An
+[absolutely summable majorant](FirstFoot/DualDominate.lean) at T = 1
+justifies the infinite-series limit as T decreases to zero.
+The limiting determinant is
+
+    A exp(π i d v) + B exp(−π i d v).
+
+Here A is the determinant of the confluent matrix on 0 ≤ j < d.
+A vector in its left kernel would annihilate all the character
+moments at the two turns. Its partial sums annihilate one fewer
+moment at zero and keep all the conditions at the other turn.
+[Iteration](FirstFoot/DualTwo.lean) reduces the problem to an ordinary
+Vandermonde matrix. Thus A is nonzero.
+
+One of v = 0 or v = 1/(2d) has a nonzero limit. Advancing in steps
+of 1/d reverses its sign. The [real inner product](FirstFoot/DualPair.lean)
+of neighboring complex values is negative for all sufficiently small T.
+Since the change of basis has the same nonzero complex determinant at
+both points, the underlying real values have opposite signs.
+[Propagation](FirstFoot/ParaInduct.lean) and factorization then give all
+the required determinants at every time.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -543,9 +585,14 @@ The older interface `mean_lt_one_of_analytic_data` allows a general
 kernel satisfying `RatioKernel`. The specialized theorem
 `mean_lt_one_of_arc` proves that property for the required series.
 
-The analytic argument for these inputs is in the research drafts.
-The audit of a conditional theorem checks the proof from its hypotheses.
-It cannot certify that the determinant satisfies them.
+### Scope boundary
+
+The statement proved here is the strict first moment bound with the
+Gaussian determinant definition in Section 1 of the paper. The conversion
+to a mixed derivative of the SU(n) heat kernel, its large-time limit
+and the interpretation along minimizing geodesics are analytic arguments
+in the papers. The full classification and the stronger total positivity
+statements are outside this formal claim.
 
 ## Earlier bounds
 
@@ -602,13 +649,31 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 lake exe cache get
 lake build
 lake env lean FirstFootAudit.lean
+lake env lean FirstFootStatement.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 724 results.
+[FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
+consumer that expands the ordered zeros, CDF, full support, normalization,
+absolute convergence and strict sum. Its three checks make it possible
+to inspect the theorem without reading the intermediate reductions.
+From the repository root, [the audit script](../verify/check_first_foot.py)
+builds the first-foot library and verifies the named dependency reports.
+
+```
+python verify/check_first_foot.py
+python verify/check_first_foot.py --fresh
+```
+
+The optional second command also runs
+`lake env leanchecker --fresh --verbose FirstFoot`. This replays all
+the declarations, including the imports, into an empty Lean environment.
+It uses the same Lean kernel and can take several minutes.
+
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 787 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

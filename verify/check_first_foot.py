@@ -1,0 +1,69 @@
+"""Build the first-foot theorem, check its consumer and audit named proof dependencies.
+
+Run python verify/check_first_foot.py [--fresh] from the repository root.
+Lean and the pinned mathlib cache are the only external requirements.
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+LEAN = Path(__file__).resolve().parents[1] / "lean"
+AXIOMS = "propext, Classical.choice, Quot.sound"
+REQUIRED = {
+    "DualHeat.seeds", "Parabolic.Seeds.three", "first_foot",
+    "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
+    "mean_lt_one", "first_moment",
+}
+
+
+def run(*args: str) -> str:
+    print("+", *args, flush=True)
+    proc = subprocess.run(args, cwd=LEAN, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, encoding="utf-8")
+    if proc.returncode or re.search(r"\b(?:error|warning):", proc.stdout):
+        print(proc.stdout)
+        raise SystemExit(f"{args[0]} failed or reported a diagnostic")
+    return proc.stdout
+
+
+def audit(filename: str, namespace: str, required: set[str]) -> int:
+    source = (LEAN / filename).read_text(encoding="utf-8")
+    names = re.findall(r"^#print axioms (\S+)$", source, re.M)
+    missing = required.difference(names)
+    if missing or len(set(names)) != len(names):
+        raise SystemExit(f"{filename}: duplicate entries or missing {sorted(missing)}")
+    report = run("lake", "env", "lean", filename)
+    expected = {namespace + "." + name for name in names}
+    checked = set()
+    for name, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", report):
+        if " ".join(deps.split()) != AXIOMS or name in checked:
+            raise SystemExit(f"Unexpected dependency report: {name} [{deps}]")
+        checked.add(name)
+    if expected != checked:
+        raise SystemExit(f"{filename}: declaration mismatch {sorted(expected ^ checked)[:15]}")
+    print(f"{filename}: {len(names)} distinct declarations, only [{AXIOMS}]")
+    return len(names)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fresh", action="store_true",
+                        help="also replay FirstFoot and all imports in a fresh Lean kernel")
+    args = parser.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    print(run("lake", "env", "lean", "--version").strip())
+    print(run("lake", "build", "FirstFoot").strip().splitlines()[-1])
+    audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
+    audit("FirstFootStatement.lean", "FirstFootStatement", {"existence", "cdf", "conclusion"})
+    if args.fresh:
+        print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
+        print("Fresh kernel replay passed.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,10 +1,10 @@
 /-
-Conditional formalization for su-mean.tex. Read the hypotheses below
-and the scope statement in README.md before citing this result.
+First-foot mean inequality for the Gaussian determinant law in su-mean.tex.
+The unconditional results begin in section FirstFootTheorem below.
 -/
 import FirstFoot.ContourData
 import FirstFoot.RayData
-import FirstFoot.ParaSeeds
+import FirstFoot.DualAll
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -301,5 +301,53 @@ theorem mean_lt_one_of_seeds {m : ℕ} (hm : 3 ≤ m) (h : Parabolic.Seeds m)
     ∃ p : IntegerLaw, FirstLaw m ht p ∧ (∀ q, FirstLaw m ht q → q = p) ∧
       p.Full ∧ p.mean < 1 :=
   mean_lt_one_of_alternation hm (h.three (by omega)) ht
+
+section FirstFootTheorem
+
+variable {n : ℕ} {T : ℝ}
+
+/-- The derivative prescription in the paper defines a unique integer law at
+every degree n ≥ 4 and time T > 0. The law has full support and mean below one. -/
+theorem first_foot (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃ p : IntegerLaw, FirstLaw (n-1) ht p ∧ (∀ q, FirstLaw (n-1) ht q → q = p) ∧
+      p.Full ∧ p.mean < 1 := by
+  have hm : 3 ≤ n-1 := by omega
+  exact mean_lt_one_of_seeds hm (DualHeat.seeds hm) ht
+
+theorem first_law_exists_unique (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃! p : IntegerLaw, FirstLaw (n-1) ht p := by
+  obtain ⟨p,hp,hu,_⟩ := first_foot hn ht
+  exact ⟨p,hp,hu⟩
+
+/-- The choice here uses only the defining CDF, without the mean inequality. -/
+noncomputable def L₁ (hn : 4 ≤ n) (ht : 0 < T) : IntegerLaw :=
+  (first_law_exists_unique hn ht).exists.choose
+
+theorem L₁_spec (hn : 4 ≤ n) (ht : 0 < T) :
+    FirstLaw (n-1) ht (L₁ hn ht) :=
+  (first_law_exists_unique hn ht).exists.choose_spec
+
+theorem L₁_cdf (hn : 4 ≤ n) (ht : 0 < T) {Y : ℤ → ℝ} (hY : Lower (n-1) T Y) (j : ℤ) :
+    HasDerivAt (Gaussian.tau (n-1) ht (Y j)) (-(L₁ hn ht).cdf j) 0 := by
+  obtain ⟨U,hu,h⟩ := L₁_spec hn ht
+  rw [(DualHeat.lower_exists_unique (by omega : 0 < n-1) ht).unique hY hu]
+  exact h j
+
+theorem first_mean_of_law (hn : 4 ≤ n) {ht : 0 < T} {p : IntegerLaw}
+    (hp : FirstLaw (n-1) ht p) : p.Full ∧ p.mean < 1 := by
+  obtain ⟨q,_,hu,hq⟩ := first_foot hn ht
+  rw [hu _ hp]
+  exact hq
+
+/-- For every n ≥ 4 and every positive time, E[L₁] < 1. -/
+theorem mean_lt_one (hn : 4 ≤ n) (ht : 0 < T) : (L₁ hn ht).mean < 1 :=
+  (first_mean_of_law hn (L₁_spec hn ht)).2
+
+theorem first_moment (hn : 4 ≤ n) (ht : 0 < T) :
+    Summable (fun j : ℤ => (j:ℝ)*(L₁ hn ht).mass j) ∧
+      (∑' j : ℤ, (j:ℝ)*(L₁ hn ht).mass j) < 1 :=
+  ⟨(L₁ hn ht).integrable,mean_lt_one hn ht⟩
+
+end FirstFootTheorem
 
 end HeatKernel.FirstFoot

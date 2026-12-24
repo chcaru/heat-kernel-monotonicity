@@ -24,33 +24,20 @@ the fixed slope sign at all positive times, including degree four.
 It uses reflected pairs of zeros, two conditional means and a
 positive integral on a contour. It needs no numerical certificates.
 
-[Lean](lean/FirstFoot.lean) constructs the [Gaussian determinant coefficients](lean/FirstFoot/GaussCoeff.lean)
-and the [normalized winding tail](lean/FirstFoot/GaussDeform.lean).
-It derives the [adjacent bilinear equation](lean/FirstFoot/WrBilinear.lean)
-from scalar heat solutions and the [coefficient equation](lean/FirstFoot/WrBracket.lean)
-from the turn variation. The real product values then give the
-[force and velocity laws](lean/README.md#from-the-bilinear-equation-to-the-force).
-The [terminal slopes](lean/FirstFoot/EndTerminal.lean) follow by
-counting occupations between successive changes of nearest lift.
-A [quantitative majorization theorem](lean/README.md#comparison-of-two-rows)
-for two arbitrary ordered solutions supplies the initial velocities
-from the terminal slopes. Lean checks the dynamical comparison, the
-quantitative estimates, the strict [periodic kernel comparison](lean/FirstFoot/CircleComparison.lean),
-the [two phase signs](lean/FirstFoot/PhaseSigns.lean) and the
-[conditional mean inequalities](lean/FirstFoot/ConditionalMeans.lean)
-for the infinite products. It also derives the [regular-part identity](lean/FirstFoot/MinorIdentity.lean)
-from the adjacent minor and constructs the law from the
-[differentiated Stein tail](lean/FirstFoot/WindingDerivative.lean).
-It [derives the interlacing product](lean/FirstFoot/SampleMotion.lean)
-from the same coefficient equation, proves the
-[directional phase inequalities](lean/FirstFoot/RayDirection.lean) and
-[side bounds](lean/FirstFoot/RayData.lean), then constructs the
-[graph](lean/FirstFoot/ContourData.lean) and
-[measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
-conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
-The [sign propagation argument](lean/FirstFoot/ParaPropagate.lean)
-reduces the issue to [alternating cycles at arbitrarily small times](lean/FirstFoot/ParaSeeds.lean).
-These imply [existence and uniqueness of the law](lean/FirstFoot/ZeroLaw.lean).
+[Lean 4](lean/FirstFoot.lean) proves `HeatKernel.FirstFoot.mean_lt_one`
+with the only hypotheses **4 ≤ n** and **0 < T**. The proof constructs
+the unique law from the [differentiated Gaussian tail](lean/FirstFoot/ZeroLaw.lean)
+and proves absolute convergence of its first moment. It includes
+[Poisson summation](lean/FirstFoot/DualPoisson.lean), a [maximum principle](lean/FirstFoot/ParaPropagate.lean)
+for alternating cycles, [canonical products](lean/FirstFoot/ZeroRoots.lean),
+[zero dynamics](lean/README.md#from-the-bilinear-equation-to-the-force),
+[phase signs](lean/FirstFoot/PhaseSigns.lean) and the
+[contour measure](lean/FirstFoot/ContourCoefficient.lean).
+The heat-kernel interpretation and geometric conclusions are proved
+in the papers. See the [formal scope](lean/README.md#scope-boundary)
+and [reproduction steps](lean/README.md#build-and-audit). Check the
+[standalone statement](lean/FirstFootStatement.lean) and run
+`python verify/check_first_foot.py` from this directory.
 
 ### Contraction and classification for the zeros of circle heat determinants
 
@@ -882,7 +869,7 @@ of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
 selected bounds in Appendix A of the group paper. It also checks the
 slope, cotangent and concave-cost inequalities of the rank-one paper.
 The first-foot work has a [separate audit](lean/FirstFootAudit.lean).
-The full theorems are not formalized.
+The complete geometric classification remains outside Lean.
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation
 that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.

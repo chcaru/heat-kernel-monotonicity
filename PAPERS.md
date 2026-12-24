@@ -85,6 +85,11 @@ independent calculations in lower degrees. Both are superseded.
 
 [Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
 
+The [Lean theorem](lean/FirstFoot.lean) now proves the strict mean bound
+directly from the determinant law. Link the [scope and reproduction guide](lean/README.md)
+in the submission and ask a reviewer to check the dictionary between
+the formal statement and the geometric application.
+
 I would prepare one independent analysis paper led by **E[L₁] < 1**
 and the monotonicity in inverse time. The consequence for geodesics
 overlaps the classical groups paper. Bring the necessary winding
