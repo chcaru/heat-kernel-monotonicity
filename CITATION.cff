@@ -9,7 +9,9 @@ abstract: >-
   rank one, antipodal quotients, flat surfaces, entropy comparisons in
   finite Ising systems, moving zeros of Jacobi kernels, exceptional symmetric
   spaces, dual checkerboard lattices, critical manifolds, cold spots and
-  character sums on SU(n).
+  character sums on SU(n), and the classification of geodesic decrease
+  on irreducible compact symmetric spaces and reflection-invariant tori
+  with irreducible reflection action.
 authors:
   - family-names: Caruso
     given-names: Chris
@@ -35,6 +37,8 @@ keywords:
   - flat torus
   - cold spots
   - exceptional symmetric spaces
+  - restricted roots
+  - geodesic decrease
   - Klein bottle
   - Ising model
   - entropy

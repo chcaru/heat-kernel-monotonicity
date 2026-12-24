@@ -1,0 +1,873 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\partial}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\La}{\Lambda}
+\newcommand{\half}{\tfrac12}
+\DeclareMathOperator{\Rea}{Re}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Geodesic heat kernel monotonicity on irreducible compact symmetric spaces},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 22E30, 52C07}
+\keywords{Heat kernel, geodesic monotonicity, symmetric space, cut locus, restricted roots, flat torus}
+\date{December 2026}
+\thanks{Research draft. AI generated the arguments, text and verification code.
+The results have not undergone independent peer review.}
+\title[Geodesic heat kernel monotonicity]{Geodesic heat kernel monotonicity on\\
+irreducible compact symmetric spaces}
+\begin{document}
+\begin{abstract}
+We classify the irreducible Riemannian symmetric spaces of compact
+type on which the heat kernel decreases along all minimizing geodesics
+from its pole. The classification includes all global symmetric forms.
+It depends only on the restricted root system and the period lattice
+of a maximal flat. Decrease at an unbounded set of times implies strict
+decrease at every positive time. In each excluded case one fixed segment
+exhibits an increase for all sufficiently large times. We also classify
+flat tori admitting an irreducible reflection group fixing the pole.
+Up to similarity the positive lattices are the cubic lattices, the
+triangular lattice and $D_4$. The proof uses coordinate order for the
+positive cases and directional derivatives of low eigenspaces on the
+cut locus for the obstructions.
+\end{abstract}
+\maketitle
+
+\section{Which global forms have geodesic decrease?}
+
+Let $K_t(x)$ denote the heat kernel from a pole $o$ on a compact
+connected Riemannian symmetric space, with generator $\Delta$ and
+probability volume. Say that \emph{geodesic decrease} holds at $t>0$
+if $s\mapsto K_t(\gamma(s))$ is nonincreasing on every minimizing
+segment starting at $o$. The pole is immaterial by homogeneity.
+Burchard and Mart\'inez \cite{BM} found the example of the triangular
+two-torus and classified flat two-tori with decrease along an
+unbounded sequence of times. Here we use that time quantifier to
+give a classification across all irreducible types.
+
+Write $\Sigma$ for the restricted root system and $\La$ for the
+period lattice in the coordinates of Section~\ref{polar}.
+In particular $Q^\vee$ is the simply connected lattice,
+$P^\vee$ the largest one and $d=[\La:Q^\vee]$ the covering degree.
+For the classical types use the usual coordinate roots
+$e_i\pm e_j$ together with $e_i$ in type $B$, $2e_i$ in type $C$,
+both in $BC$ and neither in $D$.
+
+\begin{theorem}\label{main}
+For any irreducible Riemannian symmetric space of compact type the
+following are equivalent.
+\begin{enumerate}
+\item Geodesic decrease holds for an unbounded sequence of times.
+\item The restricted roots and periods occur in Table~\ref{list}.
+\item For every $t>0$ the kernel decreases strictly along each
+nonconstant minimizing segment from the pole.
+\end{enumerate}
+In every excluded case there is one minimizing segment on which the
+outgoing derivative at the terminal point is positive for all
+sufficiently large $t$. In particular an increase occurs before the cut.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{All positive cases. Entries give the allowed lattices
+or covering degrees. A dash excludes every form.}\label{list}
+\centering
+\begin{tabular}{ll}
+\toprule
+Restricted type & Forms with geodesic decrease at all times\\
+\midrule
+$A_1,\ A_2,\ B_2=C_2,\ D_4$ & all\\
+$A_{n-1}$, $n\ge4$ & only $n=4$, $d=2$\\
+$B_r$, $r\ge3$ & $\La=\Z^r$\\
+$C_r$, $r\ge3$ & $\La=\Z^r=Q^\vee$\\
+$D_r$, $r\ge5$ & $\La=\Z^r$\\
+$BC_r,\ G_2,\ F_4$ & all (unique)\\
+$E_6,\ E_7,\ E_8$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus passing to a quotient can create or destroy the property.
+For instance the positive form between $\mathrm{Spin}(2r)$ and
+$\mathrm{PSO}(2r)$ is $\mathrm{SO}(2r)$ for $r\ge5$.
+Every form of $\mathrm{Spin}(8)$ works. Both forms of the compact
+group of type $E_7$ fail. The same criteria work for the nongroup
+spaces without any change for the restricted root multiplicities.
+
+\begin{theorem}\label{flat}
+Let a full lattice in a Euclidean space admit a group of orthogonal
+reflections preserving the lattice and acting irreducibly.
+On the corresponding flat torus, decrease at an unbounded sequence of
+times is equivalent to strict decrease at every positive time.
+Up to scale and orthogonal equivalence the list is
+\[
+ \Z^r,\qquad A_2,\qquad
+ D_4=\{z\in\Z^4:\textstyle\sum z_i\ \text{is even}\}.
+\]
+Every other such lattice admits the fixed segment of Theorem~\ref{main}.
+\end{theorem}
+
+Both classifications extend factor by factor to Riemannian products.
+Indeed the heat kernel factors, minimizing projects to minimizing,
+and one can vary a single factor. This also allows circles and
+arbitrary independent metric scales. A central quotient that couples
+different factors need not be a product. Neither that general case
+nor arbitrary lattices without the reflection hypothesis are classified
+here. In the negative cases the large-time obstruction need not
+decide the question at a prescribed single time.
+
+Earlier drafts treat classical groups \cite{SU}, angular order on
+Grassmannians \cite{H}, and the two exceptional positive alcoves
+and dual checkerboard tori \cite{X}. Some individual failures there
+hold at every time. We reuse the mixed derivative calculation
+of \cite{X}, including its separate signs for the two root lengths.
+The new use of zero multiplicities allows the larger symmetry of a
+different root system to govern the original space. For the converse,
+almost all the information comes from the first nonconstant radial
+eigenspace. A cancellation in type $B_3$ and the need to go one
+eigenvalue further in type $C_4$ illustrate two pitfalls of this test.
+
+\section{Geometry and the low spectrum}\label{polar}
+
+\subsection*{Coordinates in a maximal flat}
+We recall the polar description \cite{Hel,Y1,Y2}. Identify the
+tangent space of a maximal flat with a Euclidean space $V$ and
+its dual by the metric. Measure $x$ in turns, so the Jacobi factors
+are $\sin(\pi\ip{\alpha}{x})$ for $\alpha\in\Sigma^+$. We suppress
+a common metric scale, which merely rescales heat time. Put
+\[
+ Q^\vee=\sum_{\alpha\in\Sigma}\Z\,\frac{2\alpha}{|\alpha|^2},
+ \quad P^\vee=\{z:\ip{\alpha}{z}\in\Z\ \ (\alpha\in\Sigma)\},
+ \quad Q^\vee\subseteq\La\subseteq P^\vee .
+\]
+On the simply connected space the affine Weyl group is
+$W\ltimes Q^\vee$, with $W$ the finite Weyl group. In the reduced
+case the possible global symmetric forms correspond to subgroups
+of $P^\vee/Q^\vee$, acting by central translations on the flat.
+For $BC_r$ the two lattices coincide. These statements concern
+globally symmetric spaces. See \cite[Sections 3--5]{Y2} for the
+covering and cut description.
+
+Every minimizing segment from the pole can be represented on the
+flat by $[0,x]$ with
+\[
+ x\in\cV_\La=\{x: |x|\le |x-z|\text{ for all }z\in\La\}.
+\]
+Conversely every such segment minimizes. More explicitly, in the
+closed dominant chamber impose the alcove condition
+$\ip{\theta}{x}\le1$ for the highest root $\theta$ and the inequalities
+\begin{equation}\label{bisectors}
+ 2\ip{v_i}{x}\le |v_i|^2,\qquad
+ v_i=\omega_i^\vee,\quad a_i=1,\quad v_i\in\La,
+\end{equation}
+where $\theta=\sum a_i\alpha_i$ in simple roots and
+$\omega_i^\vee$ are fundamental coweights. Indeed the simply connected
+cut is the highest-root wall. The nonzero central representatives in
+that alcove are exactly the indicated vertices, and distances there
+to them are Euclidean \cite[Theorem 4.1]{Y2}. Equivalently the
+affine reflections fold $V$ to the alcove, shortening distance to
+zero across the outer wall. Each extra coset has its nearest
+representative to a point in the alcove at its own alcove vertex,
+by folding toward that point. This last argument gives the same
+description for a flat torus.
+
+The restriction of the pole kernel is $W$-invariant and $\La$-periodic.
+With $m_\alpha$ the restricted root multiplicity, its density and
+generator on the flat are, up to normalization of the density,
+\begin{equation}\label{rad}
+ J(x)=\prod_{\alpha>0}|\sin(\pi\ip{\alpha}{x})|^{m_\alpha},
+ \qquad L=\Delta+\nabla\log J\cdot\nabla .
+\end{equation}
+These are the polar integration formula and the associated energy
+operator. Smooth invariant functions on the flat extend by polar
+restriction \cite[Theorem 5.6.25]{PT}, or one can first extend on the
+simply connected space and descend by the finite translations.
+On a flat torus take all $m_\alpha=0$.
+
+\subsection*{Orbit sums}
+Here are the spectral facts we need, with the normalization spelled
+out to compare different global forms. See also \cite{RR} for the
+compact Heckman--Opdam semigroup. Write
+\[
+ e_\mu(x)=e^{2\pi i\ip{\mu}{x}},\quad
+ M_\lambda=\sum_{\mu\in W\lambda}e_\mu,\quad
+ c_\lambda=|\lambda|^2+\ip{\rho_m}{\lambda},\qquad
+ \rho_m=\tfrac12\sum_{\alpha>0}m_\alpha\alpha.
+\]
+The indices $\lambda$ are dominant elements of $\La^*$, the integral
+dual of the period lattice. We use the spectral calculation for
+reduced systems.
+
+\begin{lemma}\label{spectral}
+The invariant spectrum of $-L$, counted with multiplicities, is
+$4\pi^2 c_\lambda$. There are eigenfunctions $P_\lambda$ equal to
+$M_\lambda$ plus nonnegative linear combinations of strictly lower
+orbit sums in dominance order. In particular $P_\lambda(0)>0$.
+If the first nonzero level consists of one orbit or a conjugate
+pair in distinct cosets of the root lattice, the first nonconstant
+heat term, up to a positive scalar and an additive spatial constant,
+is $\Rea M_\lambda$.
+\end{lemma}
+\begin{proof}
+For $j=2\ip{\mu}{\alpha}/|\alpha|^2>0$ the two reflected
+frequencies in $M_\lambda$ give the identity
+\[
+ \cot(\pi\ip{\alpha}{x})(e_\mu-e_{\mu-j\alpha})
+ =i\left(e_\mu+e_{\mu-j\alpha}
+       +2\sum_{h=1}^{j-1}e_{\mu-h\alpha}\right).
+\]
+The internal frequencies have strictly smaller norm, remain in
+$\La^*$ and lie in the convex hull of $W\lambda$. Their dominant
+representatives are below $\lambda$, since the differences are
+in the root lattice and have nonnegative simple-root coordinates
+by the supporting inequalities of that convex hull. The endpoints
+give the diagonal $4\pi^2 c_\lambda$ for $-L$, using
+$\sum_{\alpha>0}m_\alpha|\ip{\mu}{\alpha}|=2\ip{\rho_m}{\lambda}$.
+The lower coefficients for $-L$ are nonnegative. The diagonal
+strictly decreases on passing down in dominance order by strict
+convexity of squared norm and dominance of $\rho_m$.
+Solving down the finite triangular system proves the claim on
+$P_\lambda$. Orbit sums are dense in the invariant $L^2(J)$ space
+by trigonometric approximation and averaging. Thus these finite
+systems exhaust the spectrum. Alternatively, one can identify the
+polynomial eigenfunctions without invoking smooth extension. Test
+$LP_\lambda=-4\pi^2c_\lambda P_\lambda$ against each smooth
+invariant manifold eigenfunction restricted to the flat. Integration
+by parts with weight $J$ makes the pairings zero at distinct
+eigenvalues. There is no wall term since $J$ vanishes on the root
+walls, or on the flat torus by ordinary periodic integration. The
+invariant manifold eigenfunctions are complete by averaging over
+the isotropy action, using the polar integration formula.
+
+Different cosets of the root lattice are orthogonal by translation
+by $P^\vee$, which preserves $J$. In an orthogonal basis the kernel
+from zero has coefficients $\overline{P_\lambda(0)}/\|P_\lambda\|^2$
+times the heat exponential. Conjugate orbits have equal coefficients,
+and the only possible lower term on the first level is constant.
+This proves the assertion.
+\end{proof}
+
+After division by the last retained exponential, the tail tends to
+zero in $C^1$ as $t\to\infty$. This follows by applying a fixed
+positive time of heat smoothing to the $L^2$ remainder on the compact
+space. We can therefore test a strict derivative sign using finitely
+many levels.
+
+\subsection*{Two tests}
+Write $R_f(x)=\ip{x}{\nabla f(x)}$. If $x\in\cV_\La$ and
+$R_{K_t}(x)>0$, continuity gives a rise just before $x$.
+In particular, two minimizing representatives of the same point
+with opposite nonzero radial derivatives suffice.
+
+A second test uses a line $x=q+u v$ in $\cV_\La$ for $|u|$ small,
+with $\ip{q}{v}=0$. If symmetries constrain the gradient to
+$\R v$ all along the line, then
+\begin{equation}\label{edge}
+ R_f(q+uv)=u\,\frac{d}{du}f(q+uv).
+\end{equation}
+This holds in particular on the relative interior of an alcove
+edge, by reflection in its incident walls. A nonzero derivative
+of the first heat term at $q$ gives a strictly positive radial
+derivative at a nearby \emph{fixed} point, by choosing the correct
+side before passing to large heat time.
+
+\section{The positive cases}\label{yes}
+
+We give the order argument, since we will put some multiplicities
+equal to zero on walls where the density would ordinarily vanish.
+Allow extra orthogonal symmetries preserving $J,\La$ and normalizing
+$W$. They preserve the pole solution. Indeed on the invariant
+space they commute with the energy operator and fix evaluation
+at zero. The same holds for evolution from a smooth bump depending
+only on distance to zero. Thus these symmetries need only act on
+the flat.
+
+Suppose this enlarged finite group folds $\cV_\La$ onto a simplex
+in orthonormal coordinates $y$ of the form
+\begin{equation}\label{simplex}
+ 1\ge y_1/l_1\ge\cdots\ge y_r/l_r\ge0,\qquad l_i>0,
+\end{equation}
+with reflection symmetry of the solution across every wall
+(allowing translations). Assume $J>0$ inside and
+$H=\nabla_y^2\log J$ has nonnegative off-diagonal entries there.
+It is negative semidefinite by the log sine formula.
+
+\begin{lemma}\label{order}
+Under these assumptions the pole kernel is nonincreasing in every
+coordinate on the simplex and decreases strictly along each
+nonconstant minimizing segment from the pole.
+\end{lemma}
+\begin{proof}
+Start with a smooth nonnegative decreasing radial bump of mass one
+supported inside the injectivity radius. For its heat evolution $u$,
+the vector $v=\nabla_y u$ solves $\dd_t v=Lv+Hv$ in the interior.
+Write $v^+$ for its componentwise positive part. Integration gives
+\[
+ \tfrac12\frac d{dt}\int |v^+|^2 J
+ =-\int |\nabla v^+|^2 J+\int (v^+)^T H v\,J\le0 .
+\]
+In fact the cross term between $v^+$ and $v-v^+$ is nonpositive,
+and $(v^+)^THv^+\le0$. On each wall $v$ is tangential and
+$\dd_\nu v$ is normal by reflection. The vector $v^+$ is also
+tangential, since a wall normal has a single nonzero entry or two
+entries of opposite signs. Thus the boundary flux vanishes even
+when $J$ stays positive. At every vanishing sine factor of positive
+multiplicity, the derivative in its root direction vanishes to
+first order or higher by reflection. Its contribution to $Hv$ is
+at worst a constant times the reciprocal distance to that wall,
+integrable against $J$ since the multiplicity is at least one.
+These bounds justify integration by parts, for example by truncation
+and the Lipschitz chain rule.
+
+The initial positive part vanishes. Passing to a point source gives
+the asserted signs up to the boundary. Each ray has nonnegative
+coordinates after folding. Strict decrease as a function of the ray
+parameter follows from real analyticity for $t>0$ and nonconstancy
+near the pole. Indeed the pole Hessian is scalar by irreducibility
+of $W$, and its trace on the manifold is $\dd_t K_t(o)<0$ by the
+heat trace. Here the scalar on the flat determines the full
+quadratic form since every tangent vector is conjugate into the flat.
+On the torus use the same trace argument directly.
+\end{proof}
+
+\subsection*{The cube}
+Signed permutations fold $\cV_{\Z^r}$ to
+$\half\ge y_1\ge\cdots\ge y_r\ge0$. For $i<j$ the only contribution
+to $H_{ij}$ is a nonnegative multiple of
+\[
+ \csc^2\!\big(\pi(y_i-y_j)\big)-\csc^2\!\big(\pi(y_i+y_j)\big)
+ \ge0 ,
+\]
+since $y_i-y_j\le\min(y_i+y_j,1-y_i-y_j)$. This proves all the
+$\Z^r$ entries for $B,C,D,BC$, including the extra sign symmetry
+in type $D$. In rank one both reduced forms and the nonreduced form
+use just an interval. In rank two rotation by $\pi/4$ and rescaling
+interchange the $B_2$ and $C_2$ descriptions, so the other lattice
+also reduces to the cube.
+
+In type $A_3$ use the isometry to the trace-zero subspace of $\R^4$
+whose rows are the four vectors $(\pm1,\pm1,\pm1)/2$ with an even
+number of minus signs. The roots become $D_3$, and the degree two
+lattice becomes $\Z^3$. In $D_4$ the three degree two lattices are
+equivalent. Reflection normal to $\one/2$ exchanges the vector
+coset with a half-integral coset, and a single sign change exchanges
+the two half-integral ones. Both maps preserve the roots.
+
+\subsection*{Two enlarged reflection groups}
+In rank two take the positive roots of $G_2$ in coordinates $x=(a,b)$,
+\[
+ \text{long}\quad(2,0),(1,\pm\sqrt3),\qquad
+ \text{short}\quad(0,2/\sqrt3),(1,\pm1/\sqrt3).
+\]
+The lattice is generated by $(1,0),(\half,\sqrt3/2)$ and the
+alcove is $\half\ge a\ge\sqrt3 b\ge0$. Each length alone gives
+$A_2$. The long coroots generate this lattice, the short coroots
+a sublattice of index three. Thus keeping only one length proves
+the two different forms of $A_2$.
+
+In rank four use the positive roots of $F_4$ in $x=(a,b,c,d)$,
+\[
+ \text{long}\quad 2e_i,\ (1,\pm1,\pm1,\pm1),\qquad
+ \text{short}\quad e_i\pm e_j\quad(i<j).
+\]
+The lattice is $\Z^4+\Z\one/2$. The alcove and ordered coordinates are
+\begin{align*}
+ &\half\ge a\ge b+c+d,\qquad b\ge c\ge d\ge0,\\
+ &y=\left(a,\frac{b+c+d}{\sqrt3},\frac{b+c-2d}{\sqrt6},
+                                  \frac{b-c}{\sqrt2}\right).
+\end{align*}
+This is \eqref{simplex} with $l=(1,1/\sqrt3,1/\sqrt6,1/\sqrt2)/2$.
+Each length alone is $D_4$. For the long roots this is the
+coroot lattice, and for the short roots it is the full coweight
+lattice. This accounts for the remaining two forms of $D_4$.
+
+In both displays the full reflection group preserves each length
+subsystem, hence normalizes its Weyl group. The enlarged alcove
+still folds precisely the same nearest-point cell, because the
+period lattice is unchanged. The required mixed signs for each
+length are proved in \cite[Lemma 3.1]{X}, with the variables there
+equal to $2\pi x$. We give the calculation in the appendix for
+independent reading. This finishes the positive direction, including
+the cases with both lengths absent on the corresponding flat tori.
+
+\section{The cyclic quotients of type A}\label{atype}
+
+Let $n\ge4$, $V=\{\sum x_i=0\}\subset\R^n$, and let $m$ denote
+the common multiplicity, possibly zero. Here $Q^\vee=V\cap\Z^n$,
+and the quotient of order $d\mid n$ is unique. For decreasingly
+sorted entries the minimizing conditions are
+\begin{equation}\label{Acell}
+ x_1-x_n\le1,\qquad
+ \sum_{i\le k}x_i\le k(n-k)/(2n)
+ \quad(0<k<n,\ \ n/d\mid k).
+\end{equation}
+Indeed the $k$th vertex is the projection of the vector of $k$
+ones followed by zeros to $V$. Pairing the frequencies with the
+generator of the extra periods gives
+$\sum j b_j\equiv0\pmod d$ for $\lambda=\sum b_j\omega_j$.
+
+Put $z_i=e^{2\pi i x_i}$ and write $E_j$ for the elementary symmetric
+polynomial of degree $j$ in the $z_i$. We have
+\[
+ c_{\omega_j}=j(n-j)(1/n+m/2),\qquad
+ c_\theta=2+(n-1)m,\qquad \theta=\omega_1+\omega_{n-1}.
+\]
+Among weights with at least two fundamental summands the unique
+minimum is $\theta$. Indeed the squared lengths and the linear
+terms have minima at the ends, and
+$\ip{\omega_i}{\omega_j}=i(n-j)/n\ge1/n$ for $i\le j$, with equality
+only for the two opposite ends. Comparing the allowed single
+summands gives the following first heat terms up to a constant
+and a positive multiplier, omitting the positive case $n=4,d=2$.
+\[
+\begin{array}{ll}
+ d=1 & \Rea E_1\\
+ d=2,\ n\ge6 & \Rea E_2\\
+ d=3,\ n=6 & E_3\\
+ d=3,\ n\ge9\ \text{or}\ d\ge4 & |E_1|^2 .
+\end{array}
+\]
+Indeed the best allowed single index, if any, is $d$ or $n-d$.
+In the last row the difference $c_{\omega_d}-c_\theta$ equals
+$d(n-d)/n-2+m(d(n-d)/2-n+1)$. For $n\ge2d$ this is positive
+in that row except for two flat ties $(n,d)=(9,3),(8,4)$,
+handled in Section~\ref{torus}. The orbit of $\omega_j$ gives
+$E_j$, and $M_\theta=|E_1|^2-n$.
+
+\subsection*{An edge common to three families}
+For $d=1$, for $d=2$ with $n\ge6$, and for $d=3$ with $n\ge9$
+outside the tie, take
+\[
+ x(u)=(\underbrace{u,\ldots,u}_{n-2},u-1,1-(n-1)u),
+ \qquad u_0=\frac1{n-1}.
+\]
+The width is one near $u_0$. At $u_0$ the extra top sums equal
+$k/(n-1)$ and the inequalities are strict since $k\le n-3$.
+The first $n-1$ phases coincide, and their permutations followed
+by root translations fix the point. Hence the gradient is parallel
+to $x'(u)$, with $\ip{x(u_0)}{x'(u_0)}=0$.
+At $u_0$ the derivatives of $\Rea E_1$ and $\Rea E_2$ are respectively
+\[
+ -2\pi(n-1)\sin(2\pi u_0),\qquad
+ -2\pi(n-1)(n-2)\big(\sin(4\pi u_0)-\sin(2\pi u_0)\big).
+\]
+The first is nonzero, and the second is nonzero for even $n\ge6$.
+On the same edge $|E_1|^2=(n-1)^2+1+2(n-1)\cos(2\pi n u)$,
+also with nonzero derivative there. Apply \eqref{edge}.
+
+\subsection*{The exceptional order three test}
+For $n=6,d=3$ take $x=(3,1,0,0,-1,-3)/6$, satisfying
+\eqref{Acell} with both extra equalities. Among the twenty triple
+sums of $6x$ there are four zeros and two copies of each of
+$\pm1,\pm2,\pm3,\pm4$. Thus
+\[
+ -R_{E_3}(x)/(2\pi)
+ =4\sum_{j=1}^4 (j/6)\sin(2\pi j/6)=-1/\sqrt3 .
+\]
+
+\subsection*{All higher covering degrees}
+For $d\ge4$ outside the tie put $p=1/d$, $k=n/d$ and choose
+three successive blocks of sizes $k,k,n-2k$ with values
+\[
+ (1-p)/2,\qquad (1-3p)/2,\qquad -p.
+\]
+The top sums meet the parabola in \eqref{Acell} at $0,k,2k,n$
+and interpolate linearly, so all inequalities hold. The width is
+less than one. Now $E_1=e^{-2\pi i p}B$ where
+$B=n-2k-2k\cos(\pi p)>0$. The components of $\nabla |E_1|^2$
+on the three blocks are $4\pi B\sin(\pi p)$ times $1,-1,0$,
+respectively. The radial derivative is strictly positive.
+
+\section{The other classical types}\label{classical}
+
+Write $D_r=\{z\in\Z^r:\sum z_i\in2\Z\}$ also for the even-sum
+lattice, and $D_r^*=\Z^r+\Z\one/2$. The pairs $(Q^\vee,P^\vee)$
+for $B,C,D$ are respectively
+\[
+ (D_r,\Z^r),\qquad(\Z^r,D_r^*),\qquad(D_r,D_r^*).
+\]
+In $D_r$ the intermediate lattices besides $\Z^r$ occur only in
+even rank. They consist of $D_r$ and one half-integral coset, and
+are exchanged by a sign change. The rank four cases have already
+been treated. Write $m$ for the multiplicity of $e_i\pm e_j$,
+$s$ for that of $e_i$ and $l$ for that of $2e_i$, setting absent
+multiplicities to zero. Then
+\begin{equation}\label{classC}
+ c_\lambda=\sum_{i=1}^r
+ \left(\lambda_i^2+\big((r-i)m+s/2+l\big)\lambda_i\right).
+\end{equation}
+Use decreasing absolute coordinates in this comparison. The possible
+negative last entry for $D$ has zero linear coefficient.
+
+\subsection*{The even-sum period lattice}
+Take $B_r$ with $r\ge3$ or $D_r$ with $r\ge5$ and $\La=D_r$.
+The frequencies are integral or all half-integral. The lowest
+candidates of these two kinds by \eqref{classC} are the vector
+weight $e_1$ and the spin weights of absolute coordinates $1/2$,
+with values
+\[
+ c_v=1+(r-1)m+s/2,\qquad
+ c_s=r/4+r(r-1)m/4+rs/4.
+\]
+For $r\ge5$ the vector wins, as it does for $B_4$ with $s>0$.
+The flat $r=4$ lattice was treated in Section~\ref{yes}. For
+$B_3$ both candidates must be considered.
+
+Use the edge
+\[
+ x(u)=(1-u,u,u,0,\ldots,0),\qquad 0<u<1/2.
+\]
+Here $x_1+x_2=1$, the highest-root wall. The three active
+coordinates are permutable in the frame $(-e_1,e_2,e_3)$ modulo $D_r$,
+and the other partial derivatives vanish by sign symmetry.
+Thus \eqref{edge} applies at $u_0=1/3$.
+The vector orbit gives a multiple of $V=\sum_i\cos(2\pi x_i)$.
+The $B$ spin orbit gives a multiple of $P=\prod_i\cos(\pi x_i)$.
+On the edge
+\[
+ V=r-3+3\cos(2\pi u),\qquad P=-\cos^3(\pi u).
+\]
+Both derivatives are nonzero at the foot. This settles every strict
+comparison.
+
+\subsection*{The tie in rank three}
+Equality requires $s=1+2m$. By the compact symmetric space tables
+\cite{Hel}, type $B_3$ is either the group with $(m,s)=(2,2)$
+or an oriented real Grassmannian on its simply connected form with
+$(m,s)=(1,N-6)$. Hence the tie occurs on the oriented Grassmannian
+of three-planes in $\R^9$. The two normalized eigenfunctions are
+\[
+ P,\qquad U=(1+V)/4 .
+\]
+Indeed the inner product of the two unit oriented Pl\"ucker vectors
+is $P$. For the projection $\Pi$ onto a three-plane, the normalized
+inner product of $\Pi-I/3$ with its value at the pole is
+$(\sum_i\cos^2(\pi x_i)-1)/2=U$. The rotation angles of the
+three planes in the flat are $\pi x_i$. The functions have mean
+zero by rotational invariance and are the two orbit sums up to
+scale and a constant. They are orthogonal since orientation reversal
+negates just the first one. Their squared norms are $1/84$ and
+$1/44$ by averaging the outer product of a unit vector in the
+irreducible $\mathrm{SO}(9)$ modules $\bigwedge^3\R^9$ and
+$\operatorname{Sym}^2_0\R^9$. The average is scalar with trace one.
+The full first level is therefore $84P+44U$, with edge derivative
+\[
+ (63-66)\pi\sqrt3/2\ne0
+\]
+at the foot. Testing just one summand would miss this cancellation.
+
+\subsection*{The two half-integral extensions of \texorpdfstring{$D_r$}{D}}
+Let $r\ge6$ be even, and take $\La=D_r\cup(\one/2+D_r)$ up to
+a sign change. The same edge is minimizing near $1/3$, since
+$\sum |x_i|=4/3<r/4$ at the foot, giving strict slack for
+the extra half-integral vertex. The zero coordinates have zero
+partials by paired sign changes. The signed interchanges on the
+active triple require only even sign changes.
+
+The integral frequencies have even sum, and precisely one spin
+orbit is allowed by integrality of the pairing with $\one/2$.
+The best integral candidate is $\theta=e_1+e_2$, beating $2e_1$
+by \eqref{classC}. Compare
+\[
+ c_\theta=2+(2r-3)m,\qquad c_s=r/4+r(r-1)m/4 .
+\]
+Spin wins at $r=6$, the root at $r\ge8$ except for a flat tie
+at eight. The spin orbit sum on the edge is a positive multiple
+of $P$, since the parity correction contains $\prod_i\sin(\pi x_i)$.
+The root orbit sum is a positive multiple of
+\[
+ T=\sum_{i<j}\cos(2\pi x_i)\cos(2\pi x_j).
+\]
+With $h=\cos(2\pi u)$ on the edge,
+$T=3h^2+3(r-3)h+\binom{r-3}{2}$, whose derivative at the foot
+is $3(r-4)h'(1/3)\ne0$. This proves failure outside the deferred tie.
+
+\subsection*{The full lattice \texorpdfstring{$D_r^*$}{D*}}
+Consider $C_r$ for $r\ge3$ and $D_r$ for $r\ge5$ with $\La=D_r^*$.
+A minimizing point and a second representative are
+\[
+ q=(\half,b,\ldots,b),\qquad b=\frac{r-2}{4(r-1)},\qquad
+ q'=q-\one/2 .
+\]
+Indeed $0\le q_i\le1/2$ and $\sum q_i=r/4$, so both nearest
+integer and nearest half-integer distances are $|q|$.
+By signed permutations and periodicity the first partial vanishes
+at $q$, and all other partials are equal. A nonzero common value
+gives opposite signs for the two radial derivatives.
+
+The first orbit on the even-sum frequency lattice gives $T$.
+Its common partial is $-2\pi\sin(2\pi b)$ times
+\[
+ -1+(r-2)\sin\big(\pi/(2(r-1))\big).
+\]
+This vanishes only for $r=4$, since the second term increases
+strictly with $r$ by monotonicity of $\sin z/z$ on $(0,\pi/2)$.
+In $C_4$ with $l>0$ the next orbit is $2e_1$. Indeed its value
+$4+6m+2l$ beats $4+6m+4l$ for $(1,1,1,1)$ and any other remaining
+weight with largest entry at least two is strictly more expensive.
+The only lower orbit sums are a constant and a multiple of $T$,
+both with vanishing gradient at $q$. The next term therefore has
+common partial proportional to $\sin(4\pi b)=\sin(2\pi/3)\ne0$.
+The flat case $l=m=0$ here is the positive lattice $D_4^*$.
+
+\section{The three E systems}\label{eproof}
+
+Use simple roots of squared length two with diagram edges
+$13,24,34,45,\ldots,(r-1)r$. Write $C$ for their Gram matrix,
+$G=C^{-1}$ for that of the fundamental weights, and $m$ for the
+common multiplicity. The indices that follow are in this numbering.
+For clarity, the data for $\theta$, its coefficients in simple
+roots, and the lowest fundamental weights are
+\[
+\begin{array}{c|c|c|c|c}
+ &\theta&(a_i)&\text{lowest }i& c_{\omega_i}\text{ there}\\ \midrule
+ E_6&\omega_2&(1,2,2,3,2,1)&1,6&4/3+8m\\
+ E_7&\omega_1&(2,2,3,4,3,2,1)&7&3/2+27m/2\\
+ E_8&\omega_8&(2,3,4,6,5,4,3,2)&8&2+29m
+\end{array}
+\]
+These comparisons follow by taking the diagonal of $G$ plus $m$
+times its row sums. For the full coweight lattice in $E_6,E_7$
+the lowest permitted index is that of $\theta$, with value
+$2+11m,2+17m$, respectively. Indeed integral columns of $G$
+are precisely $2,4$ in $E_6$ and $1,3,4,6$ in $E_7$. A weight
+with at least two fundamental summands costs more than twice the
+unrestricted minimum since all entries of $G$ are positive.
+The determinants $3,2,1$ leave no intermediate forms.
+
+\subsection*{Simply connected periods}
+Set $v_i=\omega_i/a_i$. Use the edge from $v_i$ to $v_j$,
+$d_0=v_j-v_i$, with perpendicular foot $q=h v_i+(1-h)v_j$.
+For the displayed first weight $\lambda$ use
+\[
+ S(q,d_0)=\sum_{\mu\in W\lambda}\ip{\mu}{d_0}
+                         \sin(2\pi\ip{\mu}{q}).
+\]
+This is the derivative of $\Rea M_\lambda$ divided by $-2\pi$.
+Writing $s_p=\sin(2\pi p)$, the exact values are
+\[
+\begin{array}{c|c|c|c|l}
+ &\lambda &(i,j)& h&S(q,d_0)\\ \midrule
+ E_6&\omega_1&(1,5)&1/5& (5/3)(s_{1/5}-2s_{2/5})\\
+ E_7&\omega_7&(2,6)&2/3& (15/2)s_{1/3}-6s_{1/6}\\
+ E_8&\omega_8&(1,2)&1/4& 56/3-(56/3)s_{3/8}-8s_{1/8}
+\end{array}
+\]
+All three entries are nonzero. In the first use
+$4\cos(2\pi/5)=\sqrt5-1>1$, in the second the two sines are
+equal, and in the third $56<40\sqrt2$. Equation~\eqref{edge}
+applies in each case.
+
+\subsection*{Full coweight periods}
+Here use the radial test directly on the root orbit. The points
+and the sums over positive roots only are
+\[
+\begin{array}{c|c|c}
+ &q&S(q,q)/2\\ \midrule
+ E_6&(\omega_1+2\omega_2+\omega_6)/6&
+             (4/3)s_{1/6}-(5/3)s_{1/3}\\
+ E_7&(3\omega_1+2\omega_7)/8&5/2-4s_{3/8}
+\end{array}
+\]
+Both points have $\ip{\theta}{q}=1$ and meet the extra bisectors
+with equality. The pairings with the two minuscule vertices in
+$E_6$ are both $2/3$, and the pairing in $E_7$ is $3/4$.
+Both entries are strictly negative. Thus $R_{\Rea M_\theta}(q)>0$.
+
+\subsection*{Reproduction of the finite sums}
+All operations preceding the evaluation of the sines are rational.
+In fundamental coordinates start with the indicated unit vector and
+repeat the following closure operation, storing each vector once,
+\[
+ b\longmapsto b-b_k C_{\cdot k}\qquad(1\le k\le r).
+\]
+These are the simple reflections. The first table of derivatives uses
+$27,56,240$ vectors, respectively, and the second uses $72,126$.
+For each vector add $b^TG d_0$ to the bin indexed by the fractional
+part of $b^TGq$, replacing $d_0$ by $q$ for the radial test.
+Subtract the bin at $1-p$ from that at $0<p<1/2$ and discard
+$0,1/2$. For instance the strictly positive root evaluations on
+the last two points, with counts in parentheses, are
+\begin{align*}
+ E_6:\ &1/6\ (8),\quad 1/3\ (7),\quad 1/2\ (8),\quad
+                        2/3\ (6),\quad 1\ (1),\\
+ E_7:\ &1/4\ (10),\quad 3/8\ (16),\quad 5/8\ (16),\quad 1\ (1).
+\end{align*}
+The accompanying \texttt{verify/check\_classification.py} implements
+these recurrences with fractions and checks the comparisons and
+minimizing conditions. This completes Theorem~\ref{main}.
+
+\section{The reflection hypothesis for tori}\label{torus}
+
+Let $\La$ be a lattice as in Theorem~\ref{flat}. Its orthogonal
+automorphism group is finite. For every reflection in the given
+group take both primitive lattice vectors on its normal line.
+They exist since the reflection difference of any nonfixed lattice
+vector is a nonzero lattice vector on that line. The resulting set
+$\Phi$ is invariant under the group. For $\alpha\in\Phi$ and
+$z\in\La$ the reflection difference gives
+$2\ip{\alpha}{z}/|\alpha|^2\in\Z$ by primitivity.
+Thus $\Phi$ is a reduced crystallographic root system, irreducible
+by hypothesis. With $\Sigma=\Phi^\vee$ we obtain exactly
+$Q^\vee(\Sigma)\subseteq\La\subseteq P^\vee(\Sigma)$.
+All the preceding flat calculations therefore apply.
+
+It remains to identify three tied spectra. We give the identifications
+on the frequency lattice $\La^*$. In each case it is generated by
+roots of squared length two and is integral. The norm-two vectors
+of such a lattice form a simply laced root system since reflection
+in them preserves the lattice. It is irreducible since the original
+full-rank root subsystem is irreducible.
+\begin{itemize}
+\item In $A_7$ with $d=4$ the frequency lattice is the root lattice
+extended by $\omega_4$, of norm squared two. The extension has
+index two and Gram determinant $8/2^2=2$. It is $E_7$.
+\item In $A_8$ with $d=3$ the extension uses $\omega_3$, again
+of norm squared two. It has index three and determinant $9/3^2=1$.
+It is $E_8$.
+\item In $D_8$ with a half-integral extension the frequency lattice
+adds a spin weight of norm squared two to $D_8$. Its determinant is
+$4/2^2=1$, giving $E_8$.
+\end{itemize}
+Here the identifications follow from the simply laced diagrams in
+ranks seven and eight. Section~\ref{eproof} deals with precisely these
+frequencies, including every orbit in each tie.
+
+Finally the two triangular lattices are similar. So are $D_4$ and
+$D_4^*$, as seen by applying $(x,y)\mapsto(x+y,x-y)$ on each of
+two coordinate pairs to $D_4^*$. Its image lies in $D_4$ and has
+the same covolume. The other positive lattices reduce to cubes by
+Section~\ref{yes}. Each of the three listed families has irreducible
+reflection symmetry. This proves Theorem~\ref{flat}.
+
+\appendix
+\section{Mixed derivatives in the two enlarged alcoves}
+
+For completeness we reproduce the sign argument of
+\cite[Lemma 3.1]{X}. In this appendix only, multiply the coordinates
+$a,b,c,d$ and $y$ of Section~\ref{yes} by $2\pi$, so the first
+coordinate ranges up to $\pi$. This common change of units does
+not affect any sign.
+
+\begin{lemma}\label{mix}
+In the interior, the Hessian of $\log J$ in $y$ coordinates is
+negative semidefinite with nonnegative off-diagonal entries.
+This holds with arbitrary nonnegative constant multiplicities
+on the two root lengths.
+\end{lemma}
+\begin{proof}
+Each log sine of a linear form is concave in this region.
+For the mixed terms put $g(u)=\csc^2(u/2)$ on $(0,2\pi)$.
+It is strictly convex and symmetric about $\pi$, decreasing on
+$(0,\pi]$. For $|u|<a<\pi$ put
+\[
+ S(u)=g(a-u)+g(a+u),\qquad D(u)=g(a-u)-g(a+u).
+\]
+The function $S$ is even and increasing for $u\ge0$. The function
+$D$ is odd and increasing. Indeed $g'$ is increasing and
+$g'(a-u)\le g'(2\pi-a-u)=-g'(a+u)$. For $0\le v\le u<a$,
+\begin{equation}\label{bound}
+ 0\le S(u)-S(v)\le2\{g(a-u)-g(a-v)\}.
+\end{equation}
+The upper bound follows from monotonicity of $D$. In rank two
+each pair of roots $(1,\pm h)$ contributes $hD(hb)/4$ to the mixed
+derivative for unit multiplicity. The axial roots contribute zero.
+
+In rank four use the unnormalized mutually orthogonal directions
+\[
+ d_1=e_1,\quad d_2=(0,1,1,1),\quad
+ d_3=(0,1,1,-2),\quad d_4=(0,1,-1,0).
+\]
+For each length separately write
+\[
+ M_{ij}=-\sum_\alpha (\alpha\cdot d_i)(\alpha\cdot d_j)
+                              g(\alpha\cdot x).
+\]
+These are four times the mixed derivatives in the indicated
+directions at unit multiplicity. Put $s=b+c+d$, $t_i=s-2i$ for
+$i\in\{b,c,d\}$. Then $|t_b|\le t_c\le t_d\le s<a$.
+Expanding the two root lists gives
+\[
+\begin{array}{c|ll}
+ &\text{short}&\text{long}\\ \midrule
+ M_{12}&D(b)+D(c)+D(d)&3D(s)+D(t_b)+D(t_c)+D(t_d)\\
+ M_{13}&D(b)+D(c)-2D(d)&2(2D(t_d)-D(t_c)-D(t_b))\\
+ M_{14}&D(b)-D(c)&2(D(t_c)-D(t_b)).
+\end{array}
+\]
+These are nonnegative, including when $t_b<0$.
+
+For $i,j,k$ a permutation of $b,c,d$, define
+\[
+ U_i=-S(i)-2g(i+j)-2g(i+k),\qquad
+ V_i=-4g(2i)+2S(t_i).
+\]
+The entries $M_{23},M_{24}$ are respectively
+$U_b+U_c-2U_d,\ U_b-U_c$ for short roots and the same expressions
+with $V$ for long roots. These follow by summing the last three
+rows of the Hessian in the original frame. To check the signs take
+$i>j$. Since $a-i\ge j+k$, convexity and \eqref{bound} give
+\[
+ S(i)-S(j)\le2\{g(j+k)-g(i+k)\}.
+\]
+Thus $U_i\ge U_j$. For $V$ note that
+\[
+ a-t_j\ge 2j,\qquad
+ t_j-|t_i|=2\min(i-j,k)\le2\min(i-j,\pi-i-j).
+\]
+The latter upper bound is the length from $2j$ to
+$\min(2i,2\pi-2i)\le\pi$. The drop of $g$ on a shorter interval
+starting farther right in $(0,\pi]$ is no larger. Applying
+\eqref{bound} at $t_j,|t_i|$ therefore gives
+\[
+ S(t_j)-S(t_i)\le2\{g(2j)-g(2i)\},
+\]
+so $V_i\ge V_j$.
+
+Finally the two $M_{34}$ entries are
+\begin{align*}
+ &3\{g(c-d)-g(b-d)\}-\{g(c+d)-g(b+d)\}-\{S(b)-S(c)\},\\
+ &4\{g(2c)-g(2b)\}+4\{S(t_c)-S(t_b)\}.
+\end{align*}
+For the first use the bound for $S(b)-S(c)$ just obtained and
+convexity after translating by $2d$. For the second use
+$b+c<\pi$ and $t_c\ge|t_b|$. Both signs are nonnegative.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{SU} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/su-n-heat-kernel.pdf}{\emph{Geodesic monotonicity of heat kernels on compact classical groups}},
+revision \texttt{78782b8} (2026).
+\bibitem{H} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/heat-profiles.pdf}{\emph{Heat profiles, critical manifolds and angular order on classical groups and Grassmannians}},
+revision \texttt{78782b8} (2026).
+\bibitem{X} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
+revision \texttt{78782b8} (2026).
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+\bibitem{PT} R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry},
+Lecture Notes in Mathematics 1353, Springer, 1988.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in the compact
+Heckman--Opdam setting and the Segal--Bargmann transform},
+\href{https://arxiv.org/abs/1003.2992}{arXiv:1003.2992}.
+\bibitem{Y1} L.~Yang, \emph{Injectivity radius and Cartan polyhedron for simply connected symmetric spaces},
+\href{https://arxiv.org/abs/math/0609627}{arXiv:math/0609627}.
+\bibitem{Y2} L.~Yang, \emph{Injectivity radius for non-simply connected symmetric spaces via Cartan polyhedron},
+\href{https://arxiv.org/abs/math/0703521}{arXiv:math/0703521}.
+\end{thebibliography}
+\end{document}

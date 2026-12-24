@@ -1,16 +1,35 @@
 # Paper guide
 
-Research drafts, 23 December 2026. The PDFs in this repository are
+Research drafts, December 2026. The PDFs in this repository are
 working versions. Publication here records the arguments and code.
 There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Geodesic heat kernel monotonicity on irreducible compact symmetric spaces
+
+[Paper](paper/classification.pdf) · [Source](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Second calculation](verify/audit_classification.py)
+
+Lead geometry candidate for independent review. The paper covers every
+global symmetric form in the irreducible case and a separate class of
+flat tori. Ask a symmetric-space specialist to check the global lattice
+conventions, the folded order argument with zero multiplicities, the
+rank-three eigenspace tie, the rank-four second level and the E-type
+edge and quotient tests. The two programs reconstruct the exceptional
+sums by different methods.
+
+Keep the classification together as one paper. Its appendix repeats
+the mixed derivative computation from the exceptional paper with
+attribution. Before submitting both, consolidate that overlap. Reserve
+the companion for the time comparison, critical manifolds and
+single-time results. Keep the stronger individual-time failures on
+special unitary groups in the classical paper.
+
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 
 [Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex)
 
-First priority for independent review. This is a stand-alone answer to
+High priority for a shorter independent submission. This addresses
 the two questions after Proposition 4.4 of
 [Burchard and Martínez, page 18](https://arxiv.org/pdf/2502.08212#page=18).
 The conclusion in dimension two has a single-time quantifier. The
@@ -148,6 +167,9 @@ reversal is a separate event on the same space. Archive both checks
 and the interval primitives they import.
 
 ## Questions to pursue
+
+- Which quotients that couple several irreducible factors preserve
+  geodesic decrease? Can one remove the reflection hypothesis for tori?
 
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?
