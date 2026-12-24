@@ -24,9 +24,11 @@ Every finite inequality needed for it is given in the paper.
 
 The central transition starts in degree **five**. The
 [lower-degree verification](su-center.md) treats degrees four through
-48, including the positive time derivative at the first central
-element in degree four. Those computations address a specified point
-and its nearby critical orbits. The geodesic proof in Sections 17
+48. Degree four also follows analytically by lifting the antipode
+of SO(6). The combined paper uses the trace comparison in Theorem
+3.4 and the spin covering in Corollary 3.5. The shorter note gives
+a direct argument by integration by parts. For degrees 5–48 the
+computations address a specified point and its nearby critical orbits. The geodesic proof in Sections 17
 and 18 bypasses those computations. Appendix B independently proves
 a [fixed edge result](su-edge.md) in degrees five through 48.
 

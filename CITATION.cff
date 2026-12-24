@@ -8,7 +8,8 @@ abstract: >-
   exact calculation through SU(10), a large-degree edge profile, the
   unique temporal peak and spatial transition at the first central
   element for n at least five, a permanent local minimum in degree four,
-  nearby Grassmannian critical manifolds,
+  nearby Grassmannian critical manifolds, the comparison of heat
+  levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
   Lean 4 proofs of selected inequalities, checks of heat profiles and
   transition densities on Grassmannians, the Jacobi expansion in compact

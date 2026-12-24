@@ -19,7 +19,8 @@ SO(N) and Sp(r) there is strict decrease at all
 times. In particular SU(4) and its quotient SO(6) give opposite
 answers at each time. Theorem 1.3 gives a unique maximum **in time**
 at the first central element exactly for n ≥ 5. In degree four
-the heat density there increases at every positive time. Theorem 1.4 identifies
+the heat density there increases at every positive time, by lifting
+the antipode of SO(6). Theorem 1.4 identifies
 the nearby spatial critical manifolds and their normal indices.
 This local description has no implication that these are the only
 critical points on the whole group.
@@ -33,6 +34,14 @@ substantially broader result. Compare the original winding formula
 of [Liechty and Wang](https://arxiv.org/pdf/1312.7390#page=39) and
 the permutation-symmetric bifurcation model of
 [Arjevani and Field](https://arxiv.org/pdf/2107.02422#page=29).
+
+For Theorem 3.4 check both local comparisons at chamber walls,
+the signs on the two normal blocks and the matching of levels.
+The trace itself is classical. Compare Frankel and
+[Bozma, Gillam and Öztürk, Section 3](https://arxiv.org/pdf/1807.05863#page=16).
+The assertion here concerns every positive-time heat kernel.
+The short note gives a separate semigroup argument in degree four.
+Keep the trace comparison with the group paper.
 
 Review Sections 6–8, the projected sign-change count in Theorem 11.1,
 the first Fourier coefficient in Proposition 12.4, the variance
@@ -284,7 +293,7 @@ and the interval primitives they import.
 - In degree n ≥ 49 can the original SU(n) edge derivative vanish?
   The central test bypasses that question. Can one give a single
   argument for all n ≥ 4? Can the first central transition and the
-  fixed edge test each be proved analytically through degree 48?
+  fixed edge test each be proved analytically in degrees 5–48?
   What are the time profiles at the other central elements?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real

@@ -1038,7 +1038,30 @@ and the negative dimensions give the asserted indices.
 \section{The remaining central derivatives}\label{sec:remaining}
 
 Here we finish Theorems~\ref{thm:center} and~\ref{thm:local}
-for $4\le n\le48$. The computation uses Python 3.12 with
+for $5\le n\le48$. We also give an independent check in degree
+four, where there is a direct analytic proof.
+\ifdefined\shortnote
+In the double cover $\SU(4)\to\mathrm{SO}(6)$ of \cite[Corollary~1.2]{CG},
+inversion interchanges the two lifts of $-I$. Their common heat
+density equals the downstairs density there by pushing forward
+Haar probability and heat flow. Write $p$ for the downstairs heat
+kernel from the identity. For $s=t/2$, differentiation of the
+semigroup identity and integration by parts give
+\[
+ \partial_t p_t(-I)=-\int_{\mathrm{SO}(6)}
+   \langle\nabla_x p_s(x),\nabla_x[p_s(-x)]\rangle\,dx>0 .
+\]
+Indeed on the regular torus the three angles $\theta_i$ of $x$
+become $\pi-\theta_i$ up to the order and signs allowed by
+orthogonal conjugation. Each angular derivative of $p_s$ is
+strictly negative in the open chamber \cite[Section~3]{CG}.
+The two gradients therefore have negative inner product almost
+everywhere. The scalar Hessian upstairs is positive definite.
+\else
+See Corollary~\ref{cor:spincold}.
+\fi
+
+The computation uses Python 3.12 with
 python-flint 0.9.0. From the repository root run
 \begin{center}
 \texttt{python verify/check\_su\_center.py}
@@ -1902,6 +1925,8 @@ by squaring rational endpoints. The optional arithmetic checks
 are \texttt{verify/audit\_su\_low.py} and
 \texttt{verify/audit\_su\_middle.py}. The former also compares
 each polynomial with the interlacing character formula.
+The program \texttt{verify/audit\_su\_low\_exact.py} uses rational
+bounds and the confluent alternant as a second check.
 
 \subsection{Coverage}
 For $5\le n\le8$, $b\le b_0$ gives $z=2\pi^2 n/(mb)\ge z_0$.

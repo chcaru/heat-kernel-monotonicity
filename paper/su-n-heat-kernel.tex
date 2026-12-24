@@ -52,8 +52,10 @@ $\SU(4)$ and its quotient $\SO(6)$ give opposite answers.
 For $n\ge5$ we show that $e^{2\pi i/n}I$ changes from a local
 minimum through a cubic saddle to a local maximum and classify
 the nearby critical orbits. For $n=4$ this point remains a local
-minimum. The central results use interval computations through
-degree 48. We also prove that the generating function
+minimum. The central results use interval computations for
+degrees five through 48. In the positive cases the heat kernel
+is Morse--Bott and has the same levels as the real trace up to
+a diffeomorphism and an increasing change of value. We also prove that the generating function
 of the total winding of nonintersecting Brownian bridges on a
 circle has only simple negative real zeros.
 \end{abstract}
@@ -125,6 +127,10 @@ On the positive side, the critical set at each time
 is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
 For $\SU(3)$ it consists of the center and a single conjugacy class of
 saddles, as shown in Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}.
+Theorem~\ref{thm:trace} compares the angular derivatives with those
+of the real trace up to the chamber walls and matches the level
+sets equivariantly. Corollary~\ref{cor:spincold} transfers the
+antipodal minimum to two local minima on the spin double cover.
 
 \begin{corollary}\label{cor:cover}
 At every positive time geodesic decrease holds on $\SO(6)$ and fails on
@@ -546,6 +552,192 @@ Increasing an angle below $\pi$ strictly decreases the kernel, since
 the derivative is negative between collisions and there are only finitely
 many collisions with the fixed angles. This proves the assertion about
 minima.
+\end{proof}
+
+\subsection{Comparison with the trace up to the walls}
+
+Let $F(g)=\Re\tr(g)$ in the defining representation. The critical
+manifolds of the trace on orthogonal and symplectic groups are
+classical \cite{Frankel,BGO}. We compare the heat kernel with this
+function at each positive time. The issue is that a strict sign in the
+interior need not by itself give a nonzero second derivative at a vertex.
+
+\begin{theorem}\label{thm:trace}
+On $\SO(N)$, $\Sp(r)$ and $\SU(3)$, in the respective closed chambers
+above, for every $t>0$ there are $0<c_t\le C_t<\infty$ such that
+\[
+ c_t(-\partial_i F)\le -\partial_i u(t,\cdot)
+                \le C_t(-\partial_i F)\qquad\text{for every }i .
+\]
+In particular $K_t$ is Morse--Bott. There is a diffeomorphism $\Phi$
+of the group, isotopic to the identity through conjugation-equivariant
+diffeomorphisms fixing the critical set pointwise, and an increasing
+diffeomorphism $\psi$ of $\R$ such that
+\[
+ K_t\circ\Phi=\psi\circ F .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $g_i=-\partial_i F$ and $w_i=-\partial_i u$.
+For the orthogonal and symplectic groups $g_i=2\sin\theta_i$.
+On the triangle for $\SU(3)$,
+\[
+ F=2\cos a\cos b+\cos(2b),\qquad
+ g_a=2\sin a\cos b,\qquad g_b=2\sin b(\cos a+2\cos b).
+\]
+All $g_i$ are positive inside. The upper bound follows from smoothness
+and reflection at each face where a component vanishes. In the
+triangle this uses $a=0,\pi$ and $b=0$ (evenness in $a$ follows by
+interchanging the extreme angles). At $Q$ one also uses $w_b(Q)=0$
+and $\pi-a\le3(\pi/3-b)$, since $\cos a+2\cos b$ is comparable to
+$\pi/3-b$ there.
+
+For the lower bound let $L F=-\kappa F$, which follows directly from
+substitution in the radial operator, with $\kappa=N-1,2r+1,8/3$ respectively. Write
+$\mathcal A v=Lv+H\operatorname{diag}(d_j)v$, where $L$ acts on
+each component.
+Thus $\mathcal A g=-\kappa g$ and $\partial_t w=\mathcal A w$.
+For a scalar test function $\phi$ put $v=e^{\kappa t}w-\phi g$.
+In the interior
+\[
+ (\partial_t-\mathcal A-\kappa)v_i
+ =g_i(D_i\phi-\partial_t\phi),\qquad
+ D_i\phi=L\phi+2\sum_j d_j(\partial_j\log g_i)\partial_j\phi .
+\]
+We use the negative-part version of Lemma~\ref{lem:energy} locally.
+If some components of $v$ are already nonnegative, keep their
+off-diagonal contributions on the right as sources for the other
+components. If the resulting right sides are nonnegative and $v\ge0$
+initially and on the artificial boundary, then $v\ge0$ throughout.
+Indeed the principal submatrix of $H$ still satisfies \eqref{eq:H},
+and the scalar term $\kappa$ is removed by an exponential factor.
+On reflection faces we take $\phi$ even, preserving the flux conditions.
+
+Fix a point $y^*$ of the closed chamber and use the squared distance
+$f=\sum_j(y_j-y_j^*)^2/d_j$ in the angular coordinates. In a sufficiently
+small ball all $D_i f$ are bounded. In fact with
+$E=\sum_j(y_j-y_j^*)\partial_j$ and $d$ the number of coordinates,
+\[
+ D_i f=2d+2E\log J+4E\log g_i .
+\]
+Each vanishing squared sine of an affine form in $J$ contributes
+$2+o(1)$ to $E\log J$, and each other factor contributes $o(1)$.
+Similarly $E\log g_i$ tends to one if $g_i(y^*)=0$ and to zero
+otherwise. For $g_b$ at $Q$ use the linear term in $\pi/3-b$ and
+the preceding bound on $\pi-a$. In particular $D_i f>1$ in a small
+ball at every vertex. Take balls small enough that all faces met
+contain the center, so $f$ is even at reflection faces.
+
+First suppose $y^*$ is not a vertex. Fix a positive time $t_0$.
+For the indices $j$ with $g_j(y^*)>0$ we know $w_j(t_0,y^*)>0$
+by the side and cluster arguments above. This set is nonempty.
+For each remaining $i$ there is such a $j$ with $H_{ij}\ge c g_i$
+for some $c>0$ throughout the nearby interior. For the classical
+angle coordinates use the formula for $H_{ij}$ with $\sin\theta_j$
+bounded below. On the triangle this follows from \eqref{eq:cross},
+whose numerator after taking the difference is proportional to
+$\sin a\sin(3b)$. Take a small cylinder $f\le R^2$,
+$|t-t_0|\le h<t_0$ and
+\[
+ \phi=\epsilon\left(\frac{t-t_0+h}{2h}-\frac f{R^2}\right).
+\]
+The known components of $v$ stay bounded below by a positive constant
+for small $\epsilon>0$. Their sources dominate any negative part of
+$g_i(D_i\phi-\partial_t\phi)$, which is bounded by a constant times
+$\epsilon g_i$. The initial and lateral conditions hold since
+$\phi\le0$ there. Comparison gives a positive lower multiple of $g$
+in a neighborhood of $(t_0,y^*)$.
+
+Finally take a vertex. Fix $0<h<t_0$ and choose $R$ small enough
+that $R^2<h/4$ and the sphere $f=R^2$ contains no vertices.
+By compactness the preceding comparison gives a uniform positive
+multiple on this sphere for $t_0-h\le t\le t_0$. Now take
+\[
+ \phi=\epsilon\big(f+(t-t_0)/2+h/4\big).
+\]
+It is nonpositive initially, satisfies the lateral comparison for
+small $\epsilon>0$ and has $D_i\phi-\partial_t\phi>0$ for every
+component. Comparison proves the lower bound also in this ball
+at $t_0$. A finite cover finishes the estimate.
+
+\smallskip
+\noindent\emph{Normal Hessians.}
+Consider every function $F_s=(1-s)F+sK_t$, $0\le s\le1$.
+The same two-sided bounds hold with modified positive constants.
+Hence the critical sets agree and are precisely the ones above.
+At an involution of $\SO(N)$ or $\Sp(r)$ the normal space to the
+conjugacy orbit, translated to the identity, is the sum of the two
+Lie algebras on the plus and minus eigenspaces. Indeed it is the
+centralizer algebra. Each normal vector can be diagonalized in
+these blocks. On the torus the Hessian is diagonal by the independent
+reflections, strictly negative at a zero angle and strictly positive
+at a $\pi$ angle by the derivative bounds. Thus the index is
+$\binom{N-2k}{2}$ on $\SO(N)$ for a minus space of dimension $2k$,
+and $(r-k)(2(r-k)+1)$ on $\Sp(r)$ for quaternionic minus dimension $k$.
+
+On $\SU(3)$ the Hessian at a central point is scalar by simplicity.
+On $a=3b$ the derivative bounds give a strictly negative second
+derivative at $O$ and a strictly positive one at $Q$, since
+$3g_a+g_b$ vanishes to first order at both ends. Inversion covers
+the other minimum. At $P$ the $a$ direction has strictly positive
+second derivative and the $b$ direction strictly negative, with
+no cross term by reflection. These directions represent the
+$\mathfrak{su}(2)$ and scalar summands of the centralizer
+$\mathfrak u(2)$, respectively. Block conjugation again suffices.
+The $\mathbb{CP}^2$ orbit therefore has index one. In every case
+the Hessian kills the orbit tangent space, and this is its full
+kernel.
+
+\smallskip
+\noindent\emph{Matching the levels.}
+The critical values have the same strict ordering along the path,
+with the two minima of $\SU(3)$ always tied. This follows by
+increasing angles one at a time, or following $OP$ and $PQ$.
+Choose a smooth family of increasing diffeomorphisms $\psi_s$
+of $\R$ starting at the identity and carrying the critical values of $F$
+to those of $F_s$. For example, flow a time-dependent vector field
+on the line equal to the prescribed velocities in disjoint small
+moving neighborhoods of the distinct values and cut off outside
+slightly larger ones. For $B_s=\psi_s^{-1}\circ F_s$ the critical
+values are fixed. Solve
+\[
+ dB_s(X_s)=-\partial_s B_s
+\]
+with $X_s$ zero on the critical manifolds. Off them use the gradient
+divided by its squared norm, multiplied by the right side. Near
+them, in coordinates $(x,y)$ with $y$ normal, the normal partials
+of $B_s$ are an invertible smooth matrix times $y$, by integration
+of the normal Hessian. The right side vanishes to second order in
+$y$ since the critical points and values are fixed. The same
+integration expresses it as a linear combination of the normal
+partials with coefficients vanishing at $y=0$. Patch by a partition
+of unity in space and parameter, then average over conjugation.
+The flow of $X_s$ keeps $B_s$ constant along trajectories. Its
+time-one map and $\psi_1$ have the required properties.
+\end{proof}
+
+\begin{corollary}\label{cor:spincold}
+On $\mathrm{Spin}(2r)$, $r\ge3$, with the lifted metric, the two
+points over $-I$ are strict local minima with positive definite
+Hessian and strictly positive time derivative at all positive times.
+In particular this proves the degree-four assertion of
+Theorem~\ref{thm:center} analytically.
+\end{corollary}
+\begin{proof}
+The two lifts are central by connectedness. They have equal heat
+density, since reflection of one coordinate induces an isometric
+automorphism interchanging them. Indeed in the Clifford model the
+lifts are the two signs of the product of all $2r$ orthonormal basis
+vectors, since $-I$ is the product of the corresponding reflections.
+For Haar probability the downstairs heat density is the mean over
+the fiber, by pushing down heat flow. Its time derivative at $-I$
+is strictly positive by the positive definite Hessian just proved
+and the heat equation. The same derivative upstairs is the trace
+of a scalar Hessian by simplicity, proving the claim.
+For $\SU(4)$ use directly the double cover in
+Corollary~\ref{cor:cover}. Its fiber over $-I$ is $\{iI,-iI\}$,
+and inversion interchanges the two points.
 \end{proof}
 
 \section{An obstruction on the special unitary groups}
@@ -1679,7 +1871,7 @@ of the stronger edge sign in these degrees uses
 \eqref{eq:smallrank} and Appendix~\ref{app:high}. Part (4) uses
 the ten elementary estimates in Section~\ref{sec:table}. All
 bounds are given in the text. The stronger central and critical orbit results use
-Section~\ref{sec:remaining} for $4\le n\le48$, independently of
+Section~\ref{sec:remaining} for $5\le n\le48$, independently of
 Appendix~\ref{app:high}. The
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
 gave a separate proof for degrees five through ten by exact
@@ -1720,6 +1912,17 @@ Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
 A.~Burchard and \'A.~D.~Mart\'inez,
 \emph{A new characterization of the round sphere}, preprint (2026).
 \arxiv{2611.08751}.
+
+\bibitem{BGO}
+H.~I.~Bozma, W.~D.~Gillam and F.~\"Ozt\"urk,
+\emph{Morse--Bott functions on orthogonal groups},
+Topology Appl. \textbf{265} (2019), 106807.
+\arxiv{1807.05863}.
+
+\bibitem{Frankel}
+T.~Frankel, \emph{Critical submanifolds of the classical groups
+and Stiefel manifolds}, in Differential and Combinatorial Topology,
+Princeton Univ. Press, 1965, 37--53.
 
 \bibitem{GT}
 D.~Garc\'ia-Garc\'ia and M.~Tierz,

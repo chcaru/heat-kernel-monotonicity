@@ -14,8 +14,15 @@ The sign of G in Section 16 is **opposite** to that of ∂ₜ Kₜ(z₁).
 
 In degree four the first central point is a strict spatial local
 minimum at all positive times. The rise along a minimizing geodesic
-in Appendix A takes place elsewhere. For n ≥ 5 the change of spatial
-type at z₁ and the nearby critical manifolds follow from the time
+in Appendix A takes place elsewhere. There is also an analytic
+proof. The two lifts of −I under SU(4) → SO(6) are exchanged by
+inversion, so their common heat density equals the downstairs density
+there. Corollary 3.5 of the combined paper uses the positive definite
+Hessian downstairs. Section 10 of the [short note](../paper/su-uniform.pdf)
+instead differentiates the semigroup identity. The calculation
+recorded here is an additional check in this degree.
+
+For n ≥ 5 the change of spatial type at z₁ and the nearby critical manifolds follow from the time
 derivative, cubic and quartic terms as in Section 15. The proof for
 n ≥ 49 is in the [other part of the proof map](su-uniform.md).
 

@@ -7,7 +7,8 @@ decreases strictly along every nonconstant shortest path from the
 pole. On each SU(n) for n ≥ 4, at each positive time some shortest
 path has an interval of strict increase. For n ≥ 5 we also locate
 a change from a local minimum through a saddle to a local maximum
-at a fixed central point. In degree four the point stays a local minimum.
+at a fixed central point. In degree four the point stays a local minimum,
+as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
@@ -203,6 +204,12 @@ and its spatial Hessian is always positive definite.
   consists of the center and a conjugacy class of saddles diffeomorphic
   to the complex projective plane. The two nonidentity central elements
   are the minima. On SO(N) and Sp(r) the critical set is given by g² = I.
+- **Level sets.** On SO(N), Sp(r) and SU(3), Theorem 3.4 compares the
+  angular derivatives with those of the real trace up to the chamber
+  walls. At every positive time the heat kernel is Morse–Bott. An
+  equivariant diffeomorphism matches all trace levels to heat levels,
+  preserving their order. Corollary 3.5 gives strict local minima at
+  both points above −I in Spin(2r) for r ≥ 3.
 - **A fixed large-time example.** Proposition 4.1 uses the angles
   `(2, 2, 2π−6, 2−2π)`, padded with zeros. Their spread is 2π, and
   `Σ xⱼ sin xⱼ = 2(6−2π) cos(2) sin(4) < 0`. The character expansion then
@@ -245,7 +252,8 @@ in Appendix B finds a rise using one specified edge in degrees five
 through 48. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 uses exact rational inequalities in degrees five through ten.
 The [central transition proof](results/su-center.md) uses a separate
-interval computation in Section 16 for degrees four through 48.
+interval computation in Section 16 for degrees five through 48.
+The same calculation also checks degree four independently.
 
 ## Heat profiles and angular order
 
