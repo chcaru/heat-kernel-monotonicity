@@ -48,8 +48,9 @@ from the same coefficient equation, proves the
 [graph](lean/FirstFoot/ContourData.lean) and
 [measure](lean/FirstFoot/ContourCoefficient.lean). Its conclusion is
 conditional on the remaining [analytic hypotheses](lean/README.md#remaining-inputs).
-The remaining inputs are the three ordered paths and their
-ordinary-ray product identities.
+Only [cyclic sign changes](lean/FirstFoot/ZeroAlternate.lean) of the three
+Gaussian determinants at every positive time remain as input. They imply
+[existence and uniqueness of the law](lean/FirstFoot/ZeroLaw.lean).
 
 ### Contraction and classification for the zeros of circle heat determinants
 

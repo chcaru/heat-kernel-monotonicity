@@ -61,8 +61,8 @@ for the differences of two trajectories.
 It derives the reflection orders, block signs, gap and velocity
 bounds and the weighted inequality. It proves the total mass
 formula from the cumulative probabilities and folds the individual integrals
-into the weighted inequality. The construction of the analytic data
-for the heat determinant remains open in Lean.
+into the weighted inequality. The cyclic sign changes of the three
+determinants at every positive time remain to be checked in Lean.
 
 The [periodic kernel lemma](../lean/FirstFoot/CircleComparison.lean)
 is fully verified. A real addition formula and induction by halving
@@ -124,7 +124,12 @@ Its [identification with the determinant tail](../lean/FirstFoot/GaussData.lean)
 includes the moving tilted mean. The [terminal slopes](../lean/FirstFoot/EndTerminal.lean)
 follow from a [Gaussian limit with repeated turns](../lean/FirstFoot/EndProfile.lean)
 and a [bound on whole tails](../lean/FirstFoot/EndCount.lean).
-The three ordered zero paths and their ordinary-ray products remain inputs.
+The [alternation theorem](../lean/FirstFoot/ZeroAlternate.lean) produces
+the ordinary products by dividing out a full period of zeros.
+[Bracketing and the period sum](../lean/FirstFoot/ZeroVelocity.lean)
+supply differentiable paths. A [two-cofactor limit](../lean/FirstFoot/ZeroOrientation.lean)
+settles the repeated endpoint sign. The resulting [law](../lean/FirstFoot/ZeroLaw.lean)
+is unique under the determinant definition above.
 
 ## An interlacing criterion
 

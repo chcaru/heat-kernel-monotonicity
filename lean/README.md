@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_zero_products`.
+complete list of hypotheses for `mean_lt_one_of_alternation`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -20,6 +20,9 @@ nor the order of the reflected centers is assumed.
 
 | Part of the proof | What Lean checks |
 | --- | --- |
+| [Alternation](FirstFoot/ZeroAlternate.lean), [division](FirstFoot/ZeroFactor.lean), [period sum](FirstFoot/ZeroRoots.lean), [simplicity](FirstFoot/ZeroSimple.lean) | A full set of sign changes determines the product including its labeling. |
+| [Bracketing](FirstFoot/ZeroLines.lean), [matching](FirstFoot/ZeroPin.lean), [velocity](FirstFoot/ZeroVelocity.lean), [origin](FirstFoot/ZeroOrigin.lean) | Construct continuously labeled differentiable paths from separately given products. |
+| [Orientation](FirstFoot/ZeroOrientation.lean), [positivity](FirstFoot/ZeroWitness.lean), [law](FirstFoot/ZeroLaw.lean) | Determine the sign of all three ordinary determinants and prove uniqueness for the derivative prescription. |
 | [Nearest lift](FirstFoot/EndNear.lean), [confluent limits](FirstFoot/EndAdjusted.lean), [logarithmic slopes](FirstFoot/EndSlope.lean), [terminal positions](FirstFoot/EndTerminal.lean) | Derive the terminal velocities at the two smaller sizes using Gaussian asymptotics and periodic occupation counts. |
 | [Gaussian moments](FirstFoot/GaussBound.lean), [time and space](FirstFoot/GaussTime.lean), [turn](FirstFoot/GaussTurn.lean), [confluence](FirstFoot/GaussTrace.lean) | Construct the two scalar heat banks, including all endpoint derivatives and the column replacement at the middle size. |
 | [Elimination](FirstFoot/GaussLower.lean), [Laplace expansion](FirstFoot/GaussExpand.lean), [coefficients](FirstFoot/GaussCoeff.lean) | Both ray signs of a single Laurent series, uniqueness of each coefficient and its dependence on the turn. |
@@ -85,8 +88,7 @@ series for the tilted means. Neither fold nor the reciprocal symmetry
 of the smaller array is an input. The phases are real, unwrapped
 arguments defined by integrals. [`OrderedLift.phase_sum`](FirstFoot/ProductPhase.lean)
 identifies them with explicit sums of single-factor arguments.
-The identification of the arrays and their products with the heat
-determinants is still an input to the application.
+The application constructs the arrays and products from cyclic sign changes.
 
 ### The probability argument
 
@@ -449,16 +451,48 @@ labels bracketing the tilt. [Taking limits](FirstFoot/EndBand.lean)
 gives the common slope 1 and the single exceptional slope 1+2D.
 This argument works for every 0 < D < 1 in the middle row.
 
+### From alternating signs to a unique law
+
+For degree d write P for the Gaussian determinant with character
+(−1)ᵈ, evaluated at x. This is the ray on which zeros occur.
+An [alternating cycle](FirstFoot/ZeroAlternate.lean) consists of
+d+1 increasing points, the last exactly 2T above the first, with
+strictly opposite signs of P on each adjacent pair. The intermediate
+value theorem gives d distinct zeros in a period. Extend their indices
+to all integers and [divide by the corresponding canonical product](FirstFoot/ZeroFactor.lean).
+The quotient is entire in log coordinates and periodic in the imaginary
+direction. Translation by 2T multiplies it by a constant, so only
+[one Fourier mode](FirstFoot/ZeroMode.lean) can be nonzero. The
+integer exponent shifts the labeling. The [product increment](FirstFoot/ZeroTrace.lean)
+fixes the sum of one period, hence the labels.
+
+Each zero is simple. Two lines through a given zero with slopes
+on either side of its predicted velocity give opposite signs for
+all sufficiently close distinct times. The nearest zero to the predicted
+position therefore has the right derivative. The [period sum](FirstFoot/ZeroPin.lean)
+forces this zero to keep its label. The same sum and the width
+of a period give continuity at time zero. These arguments work with
+independent choices of zeros at each time.
+
+On the ordinary ray no zero remains. The determinant has constant
+sign, fixed by a single value at large T. At the double endpoint y,
+evaluate at x = 2yT. After scaling, the first turn derivative contributes
+k y^(k−1) at order k. Only [two cofactors](FirstFoot/ZeroCofactor.lean)
+survive. Their difference is y^(2m) times a product of positive factorials.
+
+[`FirstLaw`](FirstFoot/ZeroLaw.lean) uses only the lower determinant's
+ordered zeros, their period and sum, and the derivatives of the
+normalized middle tail. It requires no product. The CDF increments
+determine the masses, so existence and uniqueness hold for the law
+itself.
+
 ### Remaining inputs
 
-The remaining task is to construct the three differentiable
-[ordered paths](FirstFoot/JetPath.lean) and identify the ordinary-ray
-[Gaussian coefficients](FirstFoot/GaussProduct.lean) with positive
-multiples of their canonical product coefficients. The opposite ray
-follows by changing the sign character.
-
-The force laws, velocity identities, interlacing, phase estimates
-and contour are all consequences of these data.
+For m ≥ 3, [`Three m`](FirstFoot/ZeroFinal.lean) asks for an alternating
+cycle at every positive time for each of the three determinants with
+m zero turns and r = 0, 1, 2 copies of 1/m. The formal argument derives
+the paths, products, force laws, velocity identities, interlacing,
+phase estimates and contour from these signs.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -531,7 +565,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 635 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 692 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
