@@ -77,8 +77,15 @@ It uses [ordered likelihood ratios](../lean/FirstFoot/CircleLikelihood.lean)
 for the reflected translates of every positive integer power of the
 logistic density. The two angles vary independently. Setting φ = π − θ
 gives the [two signs](../lean/FirstFoot/PhaseSigns.lean) used for the
-conditional means. The formal passage from these phase signs to the
-mean signs is still open.
+conditional means.
+
+The [probability proof](../lean/FirstFoot/ConditionalMeans.lean)
+constructs the three exponent laws as infinite convolutions and
+proves the two strict conditional mean signs. The proof compares
+likelihood ratios at label zero and uses sine orthogonality to
+evaluate a restricted first moment. It also gives the stronger
+[adjacent-size inequality](../lean/FirstFoot/AcrossSizes.lean)
+$(Z_i+Z_{1-i})/2<c$ for every label of the next array.
 
 ## Reflected translates
 

@@ -5,7 +5,7 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
-import FirstFoot.PhaseSigns
+import FirstFoot.ConditionalMeans
 
 open Finset MeasureTheory Filter
 
@@ -14,8 +14,8 @@ namespace HeatKernel.FirstFoot
 /-- The dynamical, quantitative and summation parts of the first-foot theorem.
 Here p is the L₁ law, q and v are the two conditional marginals of Q, and
 r i is the law of H tilted at Xᵢ. The identities and the two conditional
-mean signs used below are hypotheses. Motion.phase_signs proves the
-separate phase inequalities from the trajectories and tilt formulas. -/
+mean signs used below are hypotheses. The product theorem below derives
+both signs from the trajectories and adjacent identities. -/
 theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (m.X T) (correction g))
@@ -55,5 +55,26 @@ theorem mean_lt_one_of_arc {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     (fun z => Circle.K T (Real.cos (θ z))) hx
     (ha.angle.mono fun _ hz => (Circle.valid_cos hz).kernel ht)
     (ha.fold (m.row T ht) hmix.total.summable (m.residual T g))
+
+/-- The first-foot reduction with all tilted and conditional laws constructed.
+For the heat application the trajectories have degrees n−1, n, n+1.
+Only the displayed analytic data remain as inputs. -/
+theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {p : IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hatoms : ∀ j, HasSum (fun i => d i * (M.tilts Y ht i).mass j)
+      (p.mass j - η*(M.triple Y Z ht).conditionalH.mass j))
+    (hreg : HasSum (fun i => d i * (g i - 1))
+      (-η/2 * (((M.triple Y Z ht).conditionalH.mean-1) +
+        ((M.triple Y Z ht).conditionalV.mean-1))))
+    (hη : 0 < η)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
+    (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
+    (ha : ArcWeights (M.X T) d μ x θ) : p.mean < 1 := by
+  obtain ⟨hH,hV⟩ := M.conditional_signs Y Z ht hm hy hz hg hd
+  exact mean_lt_one_of_arc M ht hg hd hatoms hreg hη hH hV hx ha
 
 end HeatKernel.FirstFoot

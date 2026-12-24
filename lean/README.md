@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_arc`.
+complete list of hypotheses for `mean_lt_one_of_products`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -33,6 +33,12 @@ nor the order of the reflected centers is assumed.
 | [Boundary kernels](FirstFoot/CircleBoundary.lean), [comparison](FirstFoot/CircleSign.lean), [counts](FirstFoot/Counts.lean), [folded integrals](FirstFoot/CountIntegral.lean) | Transfer from a boundary derivative to integrals against two independently chosen interior kernels. The proof includes the singular lower boundary and intervals crossing a period boundary. |
 | [Endpoint terms](FirstFoot/NormalValues.lean), [normal integral](FirstFoot/BoundaryNormal.lean), [two-angle bound](FirstFoot/PhaseBound.lean) | The normal integral is twice the negative of the first center’s speed excess. This gives a quantitative bound for the two phases. |
 | [Symmetry](FirstFoot/Reciprocal.lean), [single factor](FirstFoot/PhaseAtom.lean), [product](FirstFoot/ProductPhase.lean), [signs](FirstFoot/PhaseSigns.lean) | The smaller array is reciprocal. The centered phase integral equals the absolutely convergent sum of the arguments of its factors. Both required angles lie strictly between −θ and 0. |
+| [Sine series](FirstFoot/SineSeries.lean), [orthogonality](FirstFoot/Orthogonal.lean), [moment](FirstFoot/SineSign.lean), [transfer](FirstFoot/Restricted.lean) | Pairing the sine series with the derivative of a symmetric characteristic function gives the first moment at zero total. A likelihood ratio comparison at label zero transfers the strict sign. |
+| [Convolution](FirstFoot/Convolution.lean), [minors](FirstFoot/Minor.lean), [order](FirstFoot/Likelihood.lean) | Reindexing the absolutely convergent sums, the two by two minor formula, preservation of likelihood ratio order and closure under convolution. |
+| [Partial sums](FirstFoot/PartialLaw.lean), [limits](FirstFoot/LimitLaw.lean), [infinite laws](FirstFoot/InfiniteLaw.lean) | A summable sequence of first absolute moments gives an infinite convolution with the correct total mass, first moment and comparison law. |
+| [Polar form](FirstFoot/Polar.lean), [limits](FirstFoot/InfinitePolar.lean), [derivative](FirstFoot/DecreasingSymbol.lean), [reference law](FirstFoot/Reference.lean) | The limiting transform has strictly positive radius. The derivative of the symmetric transform is strictly negative on (0,π). |
+| [Bernoulli](FirstFoot/LinearFactor.lean), [geometric](FirstFoot/GeometricFactor.lean), [products](FirstFoot/ArrayLaw.lean), [tilts](FirstFoot/TiltLaw.lean) | Probability laws, phases and likelihood comparisons for the paired factors, including the mean formula at every real tilt. |
+| [Pair at a maximum](FirstFoot/MaxPair.lean), [speed](FirstFoot/SpeedBarrier.lean), [adjacent sizes](FirstFoot/AcrossSizes.lean), [conditional means](FirstFoot/ConditionalMeans.lean) | Every reflected center in the next array lies strictly below the first center. The law conditioned on zero total has the two claimed strict mean signs. |
 | [Mass](FirstFoot/WeightMass.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the atomwise mixture and interchange of summation and integration from the individual coefficient formulas. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
@@ -49,17 +55,33 @@ identifies them with explicit sums of single-factor arguments.
 The identification of the arrays and their products with the heat
 determinants is still an input to the application.
 
+### The probability argument
+
+[`Motion.conditional_signs`](FirstFoot/ConditionalMeans.lean)
+constructs the three independent laws from ordered zero arrays.
+It centers the exponents at 1, 1 and −1, so the conditioning event
+becomes a zero total. The conditional H and V laws shift the
+corresponding marginal back by 1. The proof gives
+
+```
+(M.triple Y Z ht).conditionalH.mean < 1 ∧ 1 < (M.triple Y Z ht).conditionalV.mean
+```
+
+The inputs are the smaller trajectory with flat terminal slopes,
+the first-foot motion and the next trajectory, together with the two
+adjacent velocity equations and their signed fields. No phase sign,
+probability limit or conditional mean inequality is assumed.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
 following mathematics from the papers.
 
 * Identify its zeros with a `Motion` and the correction term with
-  the signed logarithmic field. Establish the adjacent determinant
-  relation, the law of L₁ and its atomwise mixture.
-* Verify the regular-part coefficient identity, positivity of η
-  and the passage from the phase inequalities to the two conditional
-  mean signs.
+  the signed logarithmic field. Establish the two adjacent velocity
+  identities and identify the products with the winding determinants.
+* Construct the law of L₁. Prove its atomwise mixture, the
+  regular-part coefficient identity and positivity of η.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
   at each site with its coefficient.
@@ -135,7 +157,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 75 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 115 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
