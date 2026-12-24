@@ -8,8 +8,9 @@ The earlier [geodesic classification](su-uniform.md) proves existence of
 a rise analytically, using ranges. The [fixed edge result](su-fixed.md)
 establishes one specified derivative by a proof that uses interval
 estimates. This note gives comparisons valid in every degree and at
-every positive time. A single proof of the geodesic result from
-these comparisons remains open.
+every positive time. The [first-foot argument](su-mean.md) now
+uses this zero motion together with a periodic kernel to prove
+a strict mixed derivative for all positive times.
 
 - **Theorem 2.1** treats the circle heat determinant with arbitrary
   starting and ending positions, including collisions. Its zeros

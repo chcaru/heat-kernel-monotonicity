@@ -81,6 +81,25 @@ The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob
 and [original addendum](paper/higher-su.pdf) remain useful as
 independent calculations in lower degrees. Both are superseded.
 
+### A strict mixed derivative of the heat kernel on SU(n)
+
+[Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
+
+I would prepare one independent analysis paper led by **E[L₁] < 1**
+and the monotonicity in inverse time. The consequence for geodesics
+overlaps the classical groups paper. Bring the necessary winding
+zero, neighboring determinant and phase arguments into the submission.
+Include the zero dynamics shared with the central ratios paper, or
+cite a stable version. Keep the earlier fixed-sign certificate as
+supplementary evidence. Avoid counting different proofs of the same
+geodesic assertion as separate papers.
+
+Independent review should check the cancellation in Proposition 2.1,
+the boundary derivative at coincident poles, the real contour in
+Theorem 6.1, and the exceptional ordering in Lemmas 7.1 and 8.1.
+Review the three determinant inputs and check the literature before
+making a priority claim.
+
 #### One edge detects heat kernel increase on SU(n)
 
 [Paper](paper/su-fixed.pdf) · [Source](paper/su-fixed.tex) · [Proof and checks](results/su-fixed.md)
@@ -120,8 +139,8 @@ Review this with the preceding winding paper. Keep them as companions
 to the classical groups paper for now. Theorem 7.1 offers a replacement
 for part of the geodesic proof if the dependencies can be shortened.
 It covers n ≥ 10 with the same hypotheses and constants and permits
-the witness to change. The fixed-point statement still needs the
-other arguments. Review the two determinant identities, the projection
+the witness to change. The [mixed derivative paper](paper/su-mean.pdf) now
+proves the stronger fixed-point statement. Review the two determinant identities, the projection
 onto ordered eigenvalues, the rotations in Section 6 and the comparison
 at two heat times in Lemma 7.2. Check the annulus used for the
 repeated factor in Lemma 9.2 and the marked extension in Theorem
@@ -137,7 +156,7 @@ theorem. Its main result orders all central ratios strictly in
 time. Review the gap comparison on the half-line, the folding of
 the totally positive matrix and the constant term calculation
 for the energy. Consider moving the last section into the
-noncentral edge paper if the mean comparison is settled.
+noncentral edge paper when consolidating the new proof.
 Check the literature on heat-kernel ratios and integrable
 systems before claiming priority.
 
@@ -149,8 +168,8 @@ Keep this argument with the noncentral edge work. It settles
 the conditional mean of one component and bounds unweighted
 blocks of the other. Review the projection at the singleton
 pair, the boundary signs at the zeros and the effect of changing
-a geometric parameter under conditioning. A complete comparison
-of E[L₁] with one would warrant reorganizing the edge results.
+a geometric parameter under conditioning. The [first-foot theorem](paper/su-mean.pdf)
+now uses two phases, one on each side of the rectangle.
 
 ### Heat peaks on the center of SU(n)
 
@@ -434,14 +453,10 @@ and the interval primitives they import.
   to the Grassmannian and structure space families? When the scalar
   image of a central quotient is nontrivial, what is its separation
   profile before the uniform density window?
-- Can a single structural proof give the fixed edge sign on SU(n)
-  for all n ≥ 4 without degree ranges or interval computations?
-  Can one prove that the masses in Theorem 9.1 of the [winding
-  note](paper/su-winding.pdf) are nonuniform by a direct inequality?
-  Is E[L₁] < 1 at D = 1/(n−1) for every n ≥ 4 in
-  [Theorem 9.1](paper/su-neighbors.pdf), or at least at a hypothetical
-  first zero of the slope? Theorem 11.1 rules out comparing every
-  tail separately with its reflection.
+- Does the first-foot inequality [E[L₁] < 1](paper/su-mean.pdf)
+  extend to E[Lⱼ] < j at D = j/(n−1) whenever 1 ≤ j < (n−1)/2?
+  Theorem 11.1 of the [neighboring determinant paper](paper/su-neighbors.pdf)
+  rules out comparing every tail separately with its reflection.
   Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact

@@ -1,0 +1,63 @@
+# A strict mixed derivative on SU(n)
+
+[Paper](../paper/su-mean.pdf) · [LaTeX](../paper/su-mean.tex) · [Numerical checks](../verify/audit_su_mean.py)
+
+For **every integer n ≥ 4 and every positive time**, the law of
+[Theorem 9.1](../paper/su-neighbors.pdf) satisfies **E[L₁] < 1** at
+D = 1/(n−1). The proof is analytic. No numerical estimate supplies
+a sign at any degree or time.
+
+Use the trace metric, generator Δ and inverse time T = π²/t.
+Write F₁(D) for the heat kernel along the edge from the first to
+the second nonidentity central vertex. The theorem says
+
+    ∂T ∂D log F₁(1/(n−1)) = 2 (E[L₁] − 1) < 0.
+
+The logarithmic slope tends to zero as T decreases to zero.
+It is therefore strictly negative at every T > 0. This recovers
+the [fixed edge theorem](su-fixed.md) and strengthens it to
+monotonicity. Just before the foot, the radial derivative is
+strictly positive. The radial derivative at the foot is zero.
+In degree three symmetry gives equality in the mean comparison.
+
+## How the proof works
+
+1. Remove a linear term from the values being averaged over the
+   zeros of the winding determinant. The deficit splits into two
+   conditional means and the weighted sum of a periodic sequence.
+2. Put the phases of two neighboring determinants on opposite
+   edges of a rectangle. A negative path between the edges separates
+   the evaluation points from the positive boundary data. This
+   gives strict signs for both conditional means.
+3. Use the real level curve of a primitive to represent the weights
+   as a positive integral. The curve continues from a vertical
+   segment at uniform spacing. A comparison of arguments on the
+   two sides prevents contact with either side.
+4. The [equations of motion](su-central-order.md) order sums of
+   the periodic sequence on reflected blocks. Summation by parts
+   compares the weights. One comparison can reverse when there
+   are no sites between labels 1 and n−2. A force bound and a
+   ratio inequality for a periodic kernel control that reversal.
+
+The result applies at the first foot. A corresponding mixed
+derivative statement for higher feet is a separate question.
+The [reversal of the short-time tails](su-neighbors.md) still
+rules out stochastic domination by reflection.
+
+## Reproduction and status
+
+Run `python verify/audit_su_mean.py` from the repository root
+with Python 3.12, python-flint 0.9.0 and mpmath 1.3.0. The script
+uses the coefficient routines in
+[audit_su_central_order.py](../verify/audit_su_central_order.py).
+It compares the distribution tails, direct differentiation of
+a coefficient and the decomposition in Proposition 2.1. It also
+compares the weights obtained by Laurent expansion with numerical
+integration on the real contour, and tests the adverse ordering
+at the right endpoint in degree four. These are consistency checks
+with truncated sums and numerical differentiation.
+
+From `paper/` run `pdflatex -no-shell-escape su-mean.tex` twice.
+This AI-generated research draft uses results from the winding,
+neighboring determinant, central ratio and phase drafts linked
+in its references. It awaits independent review.

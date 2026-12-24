@@ -27,8 +27,8 @@ metric. These multiples strictly increase with central distance.
    For the [first noncentral foot](su-neighbors.md), this gives a
    second formula for 1 − E[L₁]. There is a covariance term from
    differentiating the occupancies. Its sign can change between
-   samples. The ordering theorem by itself leaves the sign of
-   the complete noncentral expression open.
+   samples. The [mixed derivative paper](su-mean.md) establishes
+   the sign by a different decomposition using the same zeros.
 
 ## Checks
 

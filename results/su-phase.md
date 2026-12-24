@@ -7,7 +7,9 @@ At the first foot in degree n ≥ 4 the mixed derivative question in
 There are two contributions. Theorem 1.1 proves that the conditional
 mean in the contribution of mass η is **strictly below one**, for
 every positive time. The proof works throughout 0 < D ≤ 1/(n−1).
-The sign of the entire sum remains open.
+The [mixed derivative paper](su-mean.md) now proves **E[L₁] < 1**
+by moving the linear part of the second contribution into the
+conditional means.
 
 ## How the argument works
 
@@ -29,7 +31,8 @@ The sign of the entire sum remains open.
    by parts gives the strict inequality.
 4. Proposition 5.1 bounds the sums over complete reflected blocks
    in the other contribution. Its weights need not agree at a
-   reflected pair. Equation (13) is a sufficient remaining estimate.
+   reflected pair. Equation (13) gives one possible sufficient
+   estimate. The subsequent proof uses a periodic sum instead.
 
 ## Checks
 

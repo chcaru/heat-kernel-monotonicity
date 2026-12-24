@@ -19,8 +19,9 @@ endpoint. The choices may depend on n and t.
 This resolves the question about the original edge left by the
 [combined manuscript](https://github.com/chcaru/heat-kernel-monotonicity/blob/eb6ae12237edbbde03768df9e9f4336c7365d864/paper/su-n-heat-kernel.pdf).
 The existence of a rise already had an analytic proof by cases.
-A single proof of the stronger derivative sign without degree
-splits or computer assistance remains open.
+The [first-foot paper](su-mean.md) subsequently gave a structural
+proof by establishing strict decrease of the logarithmic slope
+in inverse time.
 
 ## Inputs and ranges
 

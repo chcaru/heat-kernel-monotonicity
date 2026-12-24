@@ -1,0 +1,164 @@
+"""Numerical consistency checks for the all-time first-foot argument.
+
+Run from the root with Python 3.12, python-flint 0.9.0 and mpmath 1.3.0.
+The Gaussian lifts, image sums and Fourier integrals are truncated.
+No result of the script is used in the proof.
+"""
+from audit_su_central_order import coefficients, working_array, mp, ctx
+
+
+def check(n, time, nodes, weights):
+    mp.dps = 65
+    ctx.prec = 610+2*n*time
+    T = mp.mpf(time)
+    m = n-1
+    D = mp.mpf(1)/m
+    jet = [mp.mpf(0)]*m
+    X, velocity, _, _, _ = working_array(jet+[D], T)
+    c = (X(0)+X(1))/2
+    q = (X(-1)+X(0))/2
+    upper = X(1)
+    K = int(30*n/T)+2*n
+    indices = range(-K, K+1)
+    eps = mp.mpf('1e-14')
+    tol = mp.mpf('2e-17')
+
+    # Center the Laurent series at coefficient one. Keep the tilt fixed
+    # while changing D. Raw Wronskian coefficients give kappa = 1.
+    def data(a, angle=D):
+        A, AT, _ = coefficients(jet+[angle]*a, T)
+        r = m+a
+
+        def coeff(shift):
+            k = 1+shift
+            j = k % r
+            return A[j]*mp.exp(c*shift-T*((k+a*angle)**2-(j+a*angle)**2)/r)
+
+        return {j0: coeff(j0) for j0 in indices}, AT[1]/A[1]
+
+    H, A, V = [data(a)[0] for a in range(3)]
+    plus, fplus = data(1, D+eps)
+    minus, fminus = data(1, D-eps)
+    direct = -((fplus-fminus)/(2*eps)+2*D)/2
+    assert direct > 0
+    Jp = {j0: (minus[j0]/minus[0]-plus[j0]/plus[0])/(2*eps)
+          for j0 in indices if j0}
+
+    # Reconstruct the original mean independently by differencing the
+    # Stein kernels. Use the upper sum on the left, lower sum on the right.
+    Y = working_array(jet, T)[0]
+    def tau(values, i):
+        w = mp.exp(Y(i)-c)
+        p = {k: v*w**k for k, v in values.items()}
+        center = mp.fsum(k*v for k, v in p.items())/mp.fsum(p.values())
+        if i < 1:
+            return mp.fsum((k-center)*p[k] for k in range(1, K+1))/p[0]
+        return mp.fsum((center-k)*p[k] for k in range(-K, 1))/p[0]
+
+    tail = int(24*m/T)+n
+    cdf = [(tau(minus, i)-tau(plus, i))/(2*eps)
+           for i in range(1-tail, tail+1)]
+    assert all(x < y for x, y in zip([0]+cdf, cdf+[1]))
+    law = mp.fsum(cdf)-tail
+    assert abs(law-direct) < tol, (law, direct)
+
+    # Conditional contributions by coefficient integrals on a circle.
+    def eval_series(values, z):
+        return mp.fsum(v*z**j0 for j0, v in values.items())
+
+    H1 = {j0: v*j0 for j0, v in H.items()}
+    V1 = {j0: v*j0 for j0, v in V.items()}
+    eta = hmass = vmass = mp.mpf(0)
+    steps = 2*(int(70/(X(1)-c))+30)
+    for i in range(steps//2+1):
+        z = mp.expjpi(mp.mpf(2*i)/steps)
+        h = eval_series(H, z)
+        v = eval_series(V, z)
+        r = 1/eval_series(A, -z)
+        if 0 < i < steps//2:
+            assert h.imag < 0 and (h*r).imag < 0
+        r *= (1 if i in (0, steps//2) else 2)/(steps*A[0])
+        eta += (h*v*r).real
+        hmass += (eval_series(H1, z)*v*r).real
+        vmass += (h*eval_series(V1, z)*r).real
+    assert 0 < eta < 1 and hmass < 0 < vmass
+
+    # Laurent extraction for d_i and direct regular parts at each zero.
+    def weight(i):
+        sign = 1 if i >= 1 else -1
+        z = -mp.exp(-sign*(X(i)-c))
+        return sign*mp.fsum(Jp[-k*sign]*z**k for k in range(1, K+1))
+
+    def b(i):
+        correction = mp.fsum(1/mp.expm1(X(i)-X(i-k))
+                             - 1/mp.expm1(X(i+k)-X(i)) for k in range(1, K+1))
+        return velocity(i)/2-(i+D+mp.mpf('.5')+correction)/n
+
+    B = [b(i) for i in range(n)]
+    assert abs(mp.fsum(B)) < tol
+    primitive = [mp.fsum(B[:i]) for i in range(n)]
+    order = [(-1 if i % 2 else 1)*((i+1)//2) for i in range(n)]
+    assert all(primitive[i] <= primitive[j]+tol for i, j in zip(order, order[1:]))
+    d = [mp.mpf(0)]*n
+    for i in indices:
+        d[i % n] += weight(i)
+    assert abs(mp.fsum(d)+eta-1) < tol
+    periodic = mp.fdot(B, d)
+    assert periodic > 0
+    split = (m*vmass-(n+1)*hmass)/(2*n)+periodic
+    assert abs(direct-split) < tol, (direct, split)
+
+    # Independent integration on the real contour. For these examples it
+    # is a graph in theta. That property is unnecessary in the theorem.
+    sampled = [mp.mpf(0)]*n
+    J = {j0: v/j0 for j0, v in Jp.items() if abs(v) > mp.mpf('1e-52')}
+    Jsmall = {j0: Jp[j0] for j0 in J}
+    logx = mp.mpf(0)
+    cuts = [[X(j)-c for j in indices if j % n == i] for i in range(n)]
+    for u, weight0 in zip(nodes, weights):
+        theta = mp.pi*(1+u)/2
+        z = mp.expj(theta)
+        for _ in range(12):
+            point = z*mp.exp(logx)
+            derivative = eval_series(Jsmall, point)
+            delta = eval_series(J, point).imag/derivative.imag
+            if abs(delta) < mp.mpf('1e-37'):
+                break
+            logx -= delta
+        assert abs(delta) < mp.mpf('1e-35')
+        assert q < c+logx < upper and derivative.imag > 0
+        factor = weight0*mp.sin(theta)*abs(derivative)**2/(4*derivative.imag)
+        cosine = mp.cos(theta)
+        kernel = [mp.fsum(1/(mp.cosh(x-logx)+cosine) for x in row)
+                  for row in cuts]
+        assert mp.fdot(B, kernel) > 0
+        for i in range(n):
+            sampled[i] += factor*kernel[i]
+    error = max(abs(v-w) for v, w in zip(sampled, d))
+    assert error < mp.mpf('1e-13'), error
+
+    # Force the possible adverse ordering at the extreme right boundary.
+    # It need not occur on the actual contour.
+    if n == 4:
+        L = X(1)-X(0)
+        S = X(2)-X(1)
+        k = (3+2*mp.sinh(L/2)**2)/(2*mp.sinh(L/2)**4)
+        assert S < L < min(9*S/8, S+mp.log(mp.mpf(13)/9))
+        assert B[1] > mp.sqrt(k/12)*(L-S)
+        assert mp.sqrt(k/12)*mp.sinh(S) > 17*(B[0]+B[3])/8
+        for v in [mp.mpf(1), mp.mpf(0), mp.mpf('-.9')]:
+            a = [mp.fsum(1/(mp.cosh(x+c-upper)+v) for x in row)
+                 for row in cuts]
+            assert a[0] < a[2] < a[1] and mp.fdot(B, a) > 0
+
+    print("n", n, "T", time, "deficit", mp.nstr(direct, 10),
+          "periodic", mp.nstr(periodic, 8), "law error", mp.nstr(abs(law-direct), 3),
+          "contour error", mp.nstr(error, 3), flush=True)
+
+
+if __name__ == "__main__":
+    mp.dps = 65
+    quadrature = mp.gauss_quadrature(64, "legendre")
+    for degree, t in ((4, 2), (4, 7), (4, 20), (5, 5), (6, 12),
+                      (7, 9), (8, 25), (10, 18)):
+        check(degree, t, *quadrature)

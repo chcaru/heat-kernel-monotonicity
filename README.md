@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,18 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### A strict mixed derivative on SU(n)
+
+[Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
+
+For every **n ≥ 4 and every positive time**, the first-foot
+winding law satisfies **E[L₁] < 1**. This proves strict decrease
+of the logarithmic edge slope in inverse time T = π²/t.
+Its limit at T = 0 is zero. The same argument therefore proves
+the fixed slope sign at all positive times, including degree four.
+It uses reflected pairs of zeros, two conditional means and a
+positive integral on a contour. It needs no numerical certificates.
 
 ### Brownian cutoff profiles on compact classical groups
 
@@ -38,9 +50,9 @@ On SU(n) for **every n ≥ 4 and every t > 0**, the heat kernel
 has strictly negative slope along the edge from z₁ to z₂ at the
 fraction D = 1/(n−1) of its length. Just to the z₁ side, the
 outward radial derivative is positive. This gives the same way of
-finding a rise in every degree. The proof of the stronger sign
-uses interval estimates. The analytic proof of the existence of
-a rise above remains independent of them.
+finding a rise in every degree. This earlier proof of the fixed sign
+uses interval estimates. The [mixed derivative proof](results/su-mean.md)
+above is analytic.
 
 ### Ordered edge minima and winding numbers
 
@@ -52,8 +64,8 @@ geodesic increase. We compute their first motion at short and long
 times. The proof uses the motion of the zeros of the winding
 determinant for arbitrary starting and ending configurations.
 There is also a positive projection that preserves all foot slopes.
-Obtaining displacement from these comparisons in one argument
-for every degree and time remains open.
+The [mixed derivative proof](results/su-mean.md) combines these
+zero formulas with the motion of the zeros in inverse time.
 
 ### Neighboring determinants and a comparison at two heat times
 
@@ -66,8 +78,9 @@ positive time. Comparing the tests at the center and on the edges
 gives an analytic proof of geodesic increase for **all n ≥ 10**
 without degree tables. It uses different estimates across time.
 Sections 8–11 express a mixed derivative as the difference between
-an expected index and the target index. The sign of the full mean difference
-remains open. The law has a logistic convolution limit at
+an expected index and the target index. The [first-foot theorem](results/su-mean.md)
+gives the strict sign for the full mean at j = 1. The law has
+a logistic convolution limit at
 long heat times. At short times its two tails change order.
 
 ### Heat kernel ratios on the center of SU(n)

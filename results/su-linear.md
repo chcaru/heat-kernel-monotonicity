@@ -32,8 +32,8 @@ b = nt and a = 1/t. Inversion interchanges k and n−k.
 
 No numerical ε or onset in degree is asserted. The all-time
 analytic proof of spatial failure for n ≥ 4 [uses cases](su-uniform.md).
-A single structural proof of the [fixed edge sign](su-fixed.md)
-in every degree is still open.
+The [mixed derivative argument](su-mean.md) gives a single
+proof of the fixed edge sign for all positive times.
 
 At later times [Theorem 7.1 of the cutoff paper](cutoff.md) gives
 both signs even for indices arbitrarily close to n/4, including

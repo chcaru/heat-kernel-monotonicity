@@ -11,10 +11,10 @@ Each conclusion gives an interval of increase on a minimizing geodesic.
 Theorem 7.1 proves this without degree tables or numerical interpolation.
 The overall geodesic conclusion was already known from degree four.
 
-The proof does not give the same witness at all times. The proof of
-the fixed first slope for all n ≥ 4 still uses separate ranges.
-Theorem 9.1 reduces a possible proof by one differential inequality
-to the location of the mean of an integer-valued random variable.
+The witness in that proof can depend on time. Theorem 9.1 reduces
+a stronger statement to the location of the mean of an integer-valued
+random variable. The [first-foot proof](su-mean.md) now establishes
+this inequality for every degree n ≥ 4 and positive time.
 
 ## How the proof works
 
@@ -56,15 +56,13 @@ to the location of the mean of an integer-valued random variable.
   the first foot, while the second right tail is larger. A comparison
   of every tail with its reflection would fail in every n ≥ 4.
 
-## What would complete the fixed slope argument
+## The fixed slope argument
 
 Let T = π²/t. At D = 1/(n−1), half the T derivative of the logarithmic
-edge slope equals E[L₁] − 1. Showing E[L₁] < 1 would suffice, even if
-one only proves it at a hypothetical first zero of the slope as T
-increases. The sign is known at both ends of the time axis. Strict
-increase of the distribution function in its integer argument does
-not locate the mean relative to one. In degree three symmetry gives
-equality. This is a useful check on any proposed strict inequality.
+edge slope equals E[L₁] − 1. The [mixed derivative result](su-mean.md)
+shows this is strictly negative in degree at least four. The proof
+uses two conditional winding means and compares weighted sums over
+a period of the zeros. In degree three symmetry gives equality.
 
 ## Reproduction
 
