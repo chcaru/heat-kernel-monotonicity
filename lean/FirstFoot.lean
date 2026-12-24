@@ -2,6 +2,8 @@
 Conditional formalization for su-mean.tex. Read the hypotheses below
 and the scope statement in README.md before citing this result.
 -/
+import FirstFoot.ContourImplicit
+import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
@@ -143,5 +145,37 @@ theorem mean_lt_one_of_derivative {n m r : ℕ} (M : Motion n)
   have he := M.minor Y Z ht hb A.zero A.summable.1 A.summable.2 hw
   obtain ⟨p,hp,hf,hl⟩ := mean_lt_one_of_minor M Y Z ht hm hy hz hg hd he hx ha
   exact ⟨p,fun j => by rw [hp]; exact hw.derivative j,hf,hl⟩
+
+/-- No measure or integral representation is an input. Only a continuous
+choice of regular points of the explicitly defined real level in the
+prescribed strip and a condition on its top endpoint are required for
+the contour argument. -/
+theorem mean_lt_one_of_graph {n m r : ℕ} (M : Motion n)
+    (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
+    (hg : Field signedBose (M.X T) (correction g))
+    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
+    {x : ℝ → ℝ} (hc : ContinuousOn x (Set.Icc 0 Real.pi))
+    (htop : Inside (M.X T) (x Real.pi))
+    (hx : ∀ t ∈ Set.Ioo 0 Real.pi, InStrip n T (fun i : ℕ => M.X T i) (x t))
+    (hl : ∀ t ∈ Set.Ioo 0 Real.pi,
+      (Contour.potential (M.first T) A.B (Contour.pt (x t) t)).im = 0)
+    (hu : ∀ t ∈ Set.Ioo 0 Real.pi,
+      0 < (Contour.field (M.first T) A.B (Contour.pt (x t) t)).im) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
+      p.Full ∧ p.mean < 1 := by
+  have H : ∀ t ∈ Set.Ioo 0 Real.pi, DifferentiableAt ℝ x t := by
+    intro t hs
+    have he := isOpen_Ioo.mem_nhds hs
+    exact (Contour.implicit_deriv (Contour.gradient A (M.first T))
+      (hc.continuousAt (Filter.mem_of_superset he Set.Ioo_subset_Icc_self))
+      (Filter.eventually_of_mem he hl) (hu t hs).ne').differentiableAt
+  have G := Contour.graph A (M.first T) hc H hl hu
+  have hwts := G.weights (M.row T ht).toOrderedLift (M.inside ht)
+    A.summable.1 A.zero (Contour.central _ _) htop
+  exact mean_lt_one_of_derivative M Y Z ht hm hy hz A hg hd hb hw
+    ((Contour.interior _ _).mono hx) hwts
 
 end HeatKernel.FirstFoot

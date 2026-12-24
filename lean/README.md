@@ -6,7 +6,7 @@
 the [first-foot paper](../paper/su-mean.pdf). Its conclusion is
 `p.mean < 1`, where `p.mean` is the absolutely convergent sum of
 the integer labels times their probabilities. The file gives the
-complete list of hypotheses for `mean_lt_one_of_derivative`.
+complete list of hypotheses for `mean_lt_one_of_graph`.
 An end-to-end formal proof for the heat determinant is still open.
 
 [`Motion.weighted_circle`](FirstFoot/CircleFold.lean) proves the
@@ -49,6 +49,9 @@ nor the order of the reflected centers is assumed.
 | [Series at the two signs](FirstFoot/LaurentSigns.lean), [logarithmic derivative](FirstFoot/LaurentLog.lean), [reciprocal](FirstFoot/LaurentInverse.lean) | The signed product times its geometric reciprocal has just one coefficient, strictly positive. This proves division in the chosen annulus. |
 | [Changes of tilt](FirstFoot/LaurentTilt.lean), [negative arguments](FirstFoot/LaurentAt.lean), [pinning](FirstFoot/LaurentZero.lean) | Tilting the arrays before or after passing to the infinite convolution gives the same normalized law. The smaller product vanishes at each of its stated zeros. |
 | [Parameter derivative](FirstFoot/Deformation.lean), [Stein tail](FirstFoot/SteinTail.lean), [CDF](FirstFoot/WindingDerivative.lean) | Termwise differentiation, the derivative of the tilted mean at each pinned site and both forms of the differentiated tail. |
+| [Analytic series](FirstFoot/ContourAnalytic.lean), [potential](FirstFoot/ContourPotential.lean), [implicit differentiation](FirstFoot/ContourImplicit.lean) | The deformation coefficients determine the entire function and its primitive. A continuous regular graph on the real level is differentiable. |
+| [Primitive](FirstFoot/ContourPlane.lean), [logistic factor](FirstFoot/ContourPole.lean), [integration](FirstFoot/ContourCalculus.lean), [density](FirstFoot/ContourGraph.lean) | Positivity of the density and integrability up to both endpoints. |
+| [Boundary shifts](FirstFoot/ContourShift.lean), [measure](FirstFoot/ContourMeasure.lean), [Fourier series](FirstFoot/ContourSeries.lean), [linear factor](FirstFoot/ContourFactor.lean), [coefficient](FirstFoot/ContourCoefficient.lean) | Construction of a common measure for the weights. Its integral against each line kernel equals the prescribed Laurent coefficient. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
 
 ### Scope of the phase theorem
@@ -178,6 +181,26 @@ the truncated sum of Section 1 of the paper, in centered coordinates.
 The theorem supplies the pinning derivative, the cumulative mixture
 and all three auxiliary mean comparisons.
 
+### From a continuous graph to the measure
+
+Write F = J′. With the sign convention for B above, F on the
+vertical line through c is the negative of the Fourier series of
+B(k)(−1)ᵏ. The formal proof defines J by dividing the nonconstant
+coefficients by k and setting the constant term to zero.
+The graph input is a real continuous function x on [0, π] such that
+X₀ < x(π) < X₁ and, throughout the interior,
+
+```
+(X₋₁ + X₀)/2 ≤ x(θ) ≤ X₁,    Im J(z) = 0,    Im F(z) > 0,    z = x(θ) + iθ.
+```
+
+Lean proves differentiability in the interior and constructs the
+measure with density sin(θ) |F(z)|² / (2π Im F(z)) against dθ.
+It proves the coefficient equation for every label. No endpoint
+slope or integral identity is assumed. In particular, the proof
+of integrability uses the nonnegative derivative of a continuous
+primitive on the closed interval.
+
 ### Remaining inputs
 
 The transfer to the particular heat determinant still requires the
@@ -188,9 +211,8 @@ following mathematics from the papers.
   identities and identify the products with the winding determinants.
 * Supply the normalized coefficient deformation of the determinant,
   its local derivative bounds and the bilinear adjacent-minor equation.
-* Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
-  prove the strip bounds and identify the integral of the line kernel
-  at each site with its coefficient.
+* Construct the continuous graph above for these coefficients,
+  including the upper endpoint and strip bounds.
 
 The [periodic kernel comparison](FirstFoot/CircleComparison.lean)
 itself is unconditional for every T > 0 and −1 < cos θ ≤ 1.
@@ -263,7 +285,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 200 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 219 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

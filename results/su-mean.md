@@ -127,6 +127,11 @@ opposite signs and both approach zero monotonically. Thus the
 real curve in each band is a single graph over all angles.
 The central graph supplies the measure in Theorem 6.1.
 
+Lean [constructs the measure](../lean/FirstFoot/ContourMeasure.lean)
+and proves its [coefficient identity](../lean/FirstFoot/ContourCoefficient.lean)
+from a continuous regular graph of the prescribed primitive.
+Existence and confinement of the graph are still open in Lean.
+
 ## Reflected translates
 
 Proposition 4.2 proves strict total positivity of all orders for
