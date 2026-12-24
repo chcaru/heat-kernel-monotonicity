@@ -923,8 +923,8 @@ Laurent coefficients. The contour will join a critical point
 of $J$ on each horizontal boundary of $0<\im z<\pi$.
 
 \begin{theorem}\label{thm:arc}
-There is a simple smooth arc $\Gamma$ from the bottom to the
-top of the strip, otherwise in its interior, on which
+There is a real analytic graph $\Gamma$, $z=x(\theta)+i\theta$
+for $0\le\theta\le\pi$, on which
 \[
  q<\re z<r,\qquad \im J=0,\qquad J\text{ strictly decreases}.
 \]
@@ -938,23 +938,6 @@ on this oriented arc,
 \end{theorem}
 
 \subsection{Critical points}
-We prove the result along the deformation
-\[
- X_i(\xi)=(1-\xi)X_i^*+\xi X_i,\qquad
- s_i(\xi)=1-\xi+\xi s_i,\qquad 0\le\xi\le1 .
-\]
-Use \eqref{eq:prod} for $A$ and \eqref{eq:G} to define $G-G_1$
-along it. The quantities $q,r$ vary with the array. Only
-$\xi=1$ requires the original determinants.
-All products, sums and their derivatives converge locally
-normally away from the indicated poles, uniformly on this
-deformation. This follows from uniform bounds on a period of
-the data, the positive minimum gap and geometric growth of
-$e^{X_i}$ over periods. The right side of \eqref{eq:J} is
-entire also at intermediate parameters, by cancellation.
-The reflected orders, sum and the bound on $q$ in
-\eqref{eq:barriers} hold throughout by linear interpolation.
-
 Put $\alpha_i=e^{X_i}$. Each $\mathcal L(\phi_i)$ lies in $(0,1)$
 by deleting a factor. On the positive axis $G-G_1$ strictly
 decreases, and its unique zero $e^\rho$ satisfies
@@ -1058,91 +1041,139 @@ only increase the ratio of the mass at one to that at zero
 by log concavity of the remaining sum, or the corresponding
 two-row minor. Now apply \eqref{eq:rho}.
 
-\subsection{Exclusion of contact}
-On the open strip take the following real lift of the argument
+\subsection{A count of horizontal crossings}
+In the open strip use the following real lift of the argument
 of $J'$.
 \begin{equation}\label{eq:lambda}
  \lambda(x,\theta)=\frac\pi2+\Phi_R(x,\theta)-\frac\theta2
      +\arctan\!\left(\tanh((\rho-x)/2)\cot(\theta/2)\right).
 \end{equation}
-This is \eqref{eq:R} with the argument of its first factor in
-$(0,\pi)$. On the line $x=q$, \eqref{eq:arg} and \eqref{eq:delta}
+Here the argument of the first factor in \eqref{eq:R} lies in
+$(0,\pi-\theta)$. Write $V_0(x,\theta)=\im J(x+i\theta)$,
+and let $\mathcal B_j$ be the part of the open strip where
+$j\pi<\lambda<(j+1)\pi$.
+
+\begin{lemma}\label{lem:rays}
+For $0<\theta<\pi$ and $|u|<\theta$, each equation
+$\lambda(x,\theta)=j\pi+u$, $j\in\Z$, has a unique solution
+in $x$, with $\lambda_x>0$ there. On each $\mathcal B_j$ the
+function $J$ is one-to-one and its image meets every horizontal
+line in an interval or the empty set. The points of $\mathcal B_j$
+where $J$ is real form a graph over $0<\theta<\pi$.
+\end{lemma}
+
+\begin{proof}
+We give the crossing argument since the derivative need not have
+increasing argument everywhere. First replace $R$ by a finite product
+\[
+ R_*(w)=c_* w^{1-M}\prod_{l=1}^{M+N-1}(1+w/b_l),
+ \qquad c_*,b_l>0,\qquad M,N\ge1 .
+\]
+Use $\alpha_*=\coef0 R_*/\coef1 R_*$ in place of $e^\rho$ and write
+$F_*=(1-\alpha_*/w)R_*$. Its constant term is zero. The coefficients
+at $-M,\ldots,-1$ are strictly negative and those at $1,\ldots,N$
+strictly positive, by strict log concavity of the coefficients of
+$R_*$. Lift the argument $\lambda_*$ as in \eqref{eq:lambda}.
+Its limits from left to right at fixed $\theta$ are
+$\pi-M\theta$ and $N\theta$.
+
+Consider the imaginary part of $e^{-iu}F_*(e^{x+i\theta})$ as
+a Laurent polynomial in $e^x$. Its signs are the signs of
+$\sin(v-u)$ for the following ordered list of angles.
+\[
+       \pi-M\theta,\ldots,\pi-\theta,\quad
+       \theta,\ldots,N\theta .
+\]
+Here and below we may first avoid ties by varying $u$ slightly.
+Each increasing step has length less than $\pi$. The only possible
+backward step is from $\pi-\theta$ to $\theta$ and then the
+closed interval between them contains no $j\pi+u$, since
+$|u|<\theta$. Thus the number of sign changes equals exactly
+the number of levels $j\pi+u$ strictly between the two limits
+in increasing order. The intermediate value theorem forces all
+those crossings. Descartes' rule of signs, after multiplication by
+$e^{Mx}$, leaves no other positive roots. In particular, for $x<y$,
+\begin{equation}\label{eq:nodown}
+          \lambda_*(x,\theta)>j\pi+u>\lambda_*(y,\theta)
+          \quad\text{is impossible}.
+\end{equation}
+This strict configuration is excluded also at ties by continuity.
+
+Truncate \eqref{eq:R} to the same labels $1-M\le i\le N$ in
+both the product and the sum. Cancellation and the interlacing
+above give exactly the form $R_*$. These functions converge
+locally uniformly on $\C\setminus\{0\}$, by the product estimates
+and geometric tails away from the poles and by the maximum
+principle across each cancelled pole. Their coefficient ratios
+tend to $e^\rho$ since $\CT J'=0$. The lifts converge in the
+strip by their normalization at the bottom. Thus
+\eqref{eq:nodown} holds for $\lambda$. Its limits at fixed
+$\theta$ are now $-\infty,+\infty$, since $\Phi_A$ increases by
+$n\theta$ under $x\mapsto x+2T$ and \eqref{eq:arg} bounds the
+difference. Wherever $|\lambda-j\pi|<\theta$, varying $u$ in
+\eqref{eq:nodown} gives $\lambda_x\ge0$ in a neighborhood.
+The derivative is harmonic and cannot vanish identically, so
+the strong minimum principle gives strict positivity there.
+This proves the first assertion.
+
+Write $\xi_j(\theta)$ for the crossing at $u=0$. For fixed $j$
+these smooth curves stay bounded near $\theta=\pi$. Indeed the
+limiting phase on the top between $\beta_{l-1}$ and $\beta_l$
+is $l\pi$, by the product and the sign of the sum in \eqref{eq:R}.
+Use two such intervals with levels on opposite sides of $j\pi$.
+At the crossing $\partial_x V_0=0$, so
+\[
+ m_j(\theta)=(-1)^j V_0(\xi_j(\theta),\theta),\qquad
+ m_j'(\theta)=|J'(\xi_j(\theta)+i\theta)|>0,\qquad
+ m_j(\pi-)=0 .
+\]
+Between $\xi_j$ and $\xi_{j+1}$ the function $(-1)^j V_0$ is
+strictly increasing in $x$, with range $(m_j,-m_{j+1})$.
+These intervals contain zero and shrink as $\theta$ increases.
+Thus any fixed value is taken on a single graph over an interval
+of angles, if at all. Along such a graph $x=x(\theta)$,
+\begin{equation}\label{eq:graph}
+ x'=-\cot\lambda,\qquad
+ \frac{\dd}{\dd\theta}\big((-1)^j\re J(x+i\theta)\big)
+              =-\frac{|J'|^2}{|\im J'|}<0 .
+\end{equation}
+This proves both injectivity and the assertion on the image.
+\end{proof}
+
+\subsection{The central graph and the two sides}
+Use the real graph in $\mathcal B_0$. Its endpoints are
+$\rho$ and $\beta_0+i\pi$. Indeed $V_0/\sin\theta$ extends
+real analytically and evenly at the two boundaries, with values
+$J'(x)$ and $-J'(x+i\pi)$. The simple zeros at the two stated
+points give local graphs with vertical tangents. On these graphs
+$\lambda$ tends to $\pi/2$ at both ends. At the bottom this
+follows from \eqref{eq:lambda}, since $x-\rho=O(\theta^2)$.
+At the top the lift goes from $0$ to $\pi$ across the simple
+zero, so a vertical approach bisects this change. Equivalently,
+factor $J'$ into $z-\beta_0-i\pi$ times a nonvanishing function
+and approach from below. Uniqueness in $\mathcal B_0$ identifies
+both local graphs with the selected one.
+
+On the line $x=q$, \eqref{eq:arg} and \eqref{eq:delta}
 show that $(\theta/2-\Phi_R)/\sin\theta$ is nonnegative and
-nondecreasing. The positive arctangent term divided by
-$\sin\theta$ strictly decreases. In fact, with $t=\cot(\theta/2)$
-and $0<h<1$,
+nondecreasing. The positive arctangent term in \eqref{eq:lambda}
+divided by $\sin\theta$ strictly decreases. In fact, with
+$t=\cot(\theta/2)$ and $0<h<1$,
 \[
  \frac{\arctan(ht)}{\sin\theta}
    =\frac12\int_0^h\frac{1+t^2}{1+v^2t^2}\dd v .
 \]
-If $\lambda(q,\theta_*)=\pi/2$, then
+If $\lambda(q,\theta_*)\ge\pi/2$, then
 $\pi/2<\lambda(q,\theta)<\pi$ for every $0<\theta<\theta_*$.
-As $\partial_\theta\im J=\re J'$, this implies
-$\im J(q+i\theta_*)<0$. On $x=r$ the signs reverse,
-by using $(\Phi_R-\theta/2)/\sin\theta$ and the negative
-arctangent. Thus
-\begin{equation}\label{eq:notouch}
- \lambda=\pi/2,\quad x\in\{q,r\}\quad\Longrightarrow\quad
- \im J(x+i\theta)\ne0 .
-\end{equation}
+As $\partial_\theta V_0=\re J'$, this gives $V_0(q,\theta_*)<0$.
+On $x=r$ the signs reverse, using $(\Phi_R-\theta/2)/\sin\theta$
+and the negative arctangent. Hence any contact of the graph with
+$q$ would have $x'<0$ by \eqref{eq:graph}, and any contact with
+$r$ would have $x'>0$. Both would be exits. The endpoints are
+strictly inside by $q<\rho<r$ and $X_0<\beta_0<X_1$, so neither
+contact occurs.
 
-We explain why the real lift in \eqref{eq:notouch} is precisely
-the value needed. Suppose a regular simple arc from bottom to top
-lies in $q\le x\le r$ and is otherwise in the open strip. Suppose
-also that $J$ is real and decreasing on it and that the bottom
-endpoint is $\rho$. It starts vertically upwards by the simple
-critical point. For a smooth regular parametrization $\gamma$
-on $[0,1]$, lift continuously the arguments of
-\[
- \frac{\gamma(t)-\gamma(s)}{t-s}\qquad(0\le s\le t\le1),
-\]
-using the tangent at the diagonal. This is possible by simplicity
-and contractibility of the triangle. Start with $\pi/2$ at
-$(0,0)$. The lift lies in $(0,\pi)$ on the two open edges
-$s=0$ and $t=1$ since the chords there point up, with the same
-branch at $(0,1)$. At a rightmost point in the interior, incoming
-chords have nonnegative real part and outgoing chords nonpositive
-real part. By continuity from the two edges the lifted tangent
-belongs to both $[-\pi/2,\pi/2]$ and $[\pi/2,3\pi/2]$.
-At a leftmost point the roles reverse. Thus the lifted tangent
-is $\pi/2$ at either extremum. Along the arc it equals
-$\pi-\lambda$, because $J$ decreases and $\lambda$ tends to
-$\pi/2$ at the starting point. Any contact with a side would
-therefore contradict \eqref{eq:notouch}.
-
-\subsection{Continuation and integration}
-At $\xi=0$ all the $s_i$ are one, so $J=P$ up to a constant.
-The uniform spacing makes $P$ a positive product of reciprocal
-pairs on the vertical segment at $(X_0+X_1)/2$, strictly decreasing
-from bottom to top. Its endpoints are $\rho$ and $\beta_0+i\pi$.
-
-To continue this arc, use the real level set
-\[
-                 \frac{\im J(x+i\theta)}{\sin\theta}=0 .
-\]
-The quotient extends smoothly and evenly at both boundaries.
-Zero is a regular value there, since the boundary values are
-$J'(x)$ and $-J'(x+i\pi)$ and all boundary critical points
-are simple. In the interior regularity follows from $J'\ne0$.
-Thus an arc joining the specified endpoints within the open
-side bounds persists for nearby parameters by the implicit
-function theorem and compactness.
-
-This property is also closed. Along a converging sequence of
-parameters the arcs stay in a fixed compact rectangle. Take a
-Hausdorff convergent subsequence of these compact sets. Its limit
-is connected, contains the limiting endpoints, and lies in the
-regular level set between the closed side bounds. The level set
-in the full closed strip is a smooth one-dimensional manifold
-with boundary, transverse at the horizontal edges. Its component
-containing the two endpoints is an arc, and a connected subset
-containing both endpoints contains that whole arc. The orientation
-is still decreasing since $J''(\rho)>0$ and there is no interior
-critical point. The endpoints lie strictly inside the side bounds
-by \eqref{eq:rho} and $X_0<\beta_0<X_1$. The preceding contact
-argument excludes equality elsewhere. This proves continuation
-to $\xi=1$.
-
+\subsection{Integration}
 Finally $d_i=\CT(J'\phi_i)$. Move the positive half of the
 coefficient circle to $\Gamma$, taking the real axis segment
 if needed and ending at $\beta_0+i\pi$ in the prescribed annulus.
@@ -1397,13 +1428,13 @@ term in \eqref{eq:split} is strictly positive, proving
 \section*{Scope and checks}
 The determinant and zero formulas, the probability identity and
 the equations of motion are results from earlier drafts of this
-project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f53aafa7392245eb1612e2ea0db6a5cea7009f74/lean/README.md}{Lean formalization}
+project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b17c7510f756fa60bfbef855c9aa9b87c15761cb/lean/README.md}{Lean formalization}
 verifies the reduction from the analytic data to the strict mean
 inequality. It includes the partial fractions and constant terms
 in Proposition~\ref{prop:split}, the reflection theorem, the
 periodic kernel comparison with strict concavity, the two-angle
 bound, both conditional mean signs, the block estimates and the
-summation of the cumulative probabilities. For
+construction of the law from the differentiated tails. For
 Proposition~\ref{prop:foldkernel} it proves the nonnegative minors
 of order two for positive integer powers. Identifying the formal
 inputs with the heat determinants remains open, including the

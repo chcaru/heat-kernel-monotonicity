@@ -30,9 +30,10 @@ In degree three symmetry gives equality in the mean comparison.
    strictly positive excess of the first center’s speed. Likelihood
    ratios and sine orthogonality give the two conditional mean signs.
 3. Use the real level curve of a primitive to represent the weights
-   as a positive integral. The curve continues from a vertical
-   segment at uniform spacing. A comparison of arguments on the
-   two sides prevents contact with either side.
+   as a positive integral. Descartes’ rule of signs counts crossings
+   on horizontal lines. The resulting graph is unique in its phase
+   band. At either side of the allowed strip, a contact could
+   only be an exit. Both endpoints are inside.
 4. The [equations of motion](su-central-order.md) order sums of
    the periodic sequence on reflected blocks. Summation by parts
    compares the weights. One comparison can reverse when there
@@ -110,6 +111,22 @@ Stein tail. This uses a differentiable family of normalized series
 and the [bilinear adjacent-minor identity](../lean/FirstFoot/Wronskian.lean).
 The heat determinant realization of those inputs remains open in Lean.
 
+## A real graph in every phase band
+
+Lemma 6.2 gives a geometric result beyond what the integral needs.
+Let λ be the continuous argument of J′ used in the paper. On every
+horizontal line of height θ in (0, π), the equation λ = jπ + u
+has exactly one solution for each integer j and |u| < θ.
+The phase increases strictly there. This includes the entire
+line when θ > π/2.
+
+In each band jπ < λ < (j+1)π, J is injective and its image meets
+every horizontal line in an interval or the empty set. The proof
+uses the values of Im J at the two moving boundaries. They have
+opposite signs and both approach zero monotonically. Thus the
+real curve in each band is a single graph over all angles.
+The central graph supplies the measure in Theorem 6.1.
+
 ## Reflected translates
 
 Proposition 4.2 proves strict total positivity of all orders for
@@ -143,7 +160,10 @@ It compares the cumulative mixture with the differentiated
 Stein kernel at five labels and tests that the auxiliary mixture
 can give a different cumulative probability. It checks seven Laurent
 coefficients of the adjacent minor equation, the regular-part sum
-and every adjacent pair center in one period.
+and every adjacent pair center in one period. At 512 quadrature
+points the code also reconstructs the phase lift from individual
+factors and a quotient in the upper half-plane. It tests the sign
+of the phase derivative at the 256 points above half height.
 These are consistency checks
 with truncated sums and numerical differentiation.
 

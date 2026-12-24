@@ -68,10 +68,10 @@ def check(n, time, nodes, weights):
 
     # The two angles may vary independently. Use logarithms of the
     # individual factors to avoid a branch choice for the full product.
-    def phase(arr, theta):
+    def phase(arr, theta, tilt=c):
         z = mp.expj(theta)
-        forward = mp.fsum(mp.arg(1+z*mp.exp(c-arr(i))) for i in range(1, K+1))
-        backward = mp.fsum(mp.arg(1+z*mp.exp(arr(1-i)-c)) for i in range(1, K+1))
+        forward = mp.fsum(mp.arg(1+z*mp.exp(tilt-arr(i))) for i in range(1, K+1))
+        backward = mp.fsum(mp.arg(1+z*mp.exp(arr(1-i)-tilt)) for i in range(1, K+1))
         return forward-backward
 
     bound = (2*D-(velocity(0)+velocity(1))/2)/(2*mp.cosh(X(1)-c))
@@ -175,8 +175,8 @@ def check(n, time, nodes, weights):
     split = (m*vmass-(n+1)*hmass)/(2*n)+periodic
     assert abs(direct-split) < tol, (direct, split)
 
-    # Independent integration on the real contour. For these examples it
-    # is a graph in theta. That property is unnecessary in the theorem.
+    # Independent integration on the real contour. Use the graph from
+    # Lemma 6.2 and check both the phase band and the side bounds.
     sampled = [mp.mpf(0)]*n
     J = {j0: v/j0 for j0, v in Jp.items() if abs(v) > mp.mpf('1e-52')}
     Jsmall = {j0: Jp[j0] for j0 in J}
@@ -194,6 +194,15 @@ def check(n, time, nodes, weights):
             logx -= delta
         assert abs(delta) < mp.mpf('1e-35')
         assert q < c+logx < upper and derivative.imag > 0
+        # The quotient J'/P is in the upper half-plane. This recovers
+        # the actual unwrapped lift, even away from the central band.
+        ratio = derivative/eval_series(A, point)
+        assert ratio.imag > 0
+        lift = phase(X, theta, c+logx)+mp.arg(ratio)
+        assert 0 < lift < mp.pi and abs(lift-mp.arg(derivative)) < tol
+        if theta >= mp.pi/2:
+            slope = eval_series({k: k*v for k, v in Jsmall.items()}, point)
+            assert (slope/derivative).imag > 0
         factor = weight0*mp.sin(theta)*abs(derivative)**2/(4*derivative.imag)
         cosine = mp.cos(theta)
         kernel = [mp.fsum(1/(mp.cosh(x-logx)+cosine) for x in row)
