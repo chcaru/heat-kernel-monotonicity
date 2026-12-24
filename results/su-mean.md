@@ -66,6 +66,20 @@ gives the identity
 The ratio is strictly increasing and strictly concave on (−1,1].
 Consequently its maximum over angles occurs at θ = 0.
 
+An independent [real-variable comparison](../lean/FirstFoot/PhaseBound.lean)
+controls both unwrapped phases. Write H₀(θ) = Φ_H(c,θ) − θ and
+A₀(φ) = Φ_A(c,φ) − φ, with c the first center and a the half-gap.
+For any 0 < θ,φ < π the proof gives A₀(φ) ≥ 0 and
+
+    H₀(θ)/sin θ + A₀(φ)/sin φ ≤ (2D − c′)/(2 cosh a) < 0.
+
+It uses [ordered likelihood ratios](../lean/FirstFoot/CircleLikelihood.lean)
+for the reflected translates of every positive integer power of the
+logistic density. The two angles vary independently. Setting φ = π − θ
+gives the [two signs](../lean/FirstFoot/PhaseSigns.lean) used for the
+conditional means. The formal passage from these phase signs to the
+mean signs is still open.
+
 ## Reproduction and status
 
 Run `python verify/audit_su_mean.py` from the repository root

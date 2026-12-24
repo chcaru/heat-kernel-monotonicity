@@ -19,21 +19,21 @@ theorem Folded.ordered (h : Folded n X a)
     pairCenter X a j ≤ pairCenter X a i :=
   h (mem_reps.mpr hi) (mem_reps.mpr hj) hij
 
-theorem PeriodRow.center_opposite (hr : PeriodRow n T X) (a i : ℤ) :
+theorem OrderedLift.center_opposite (hr : OrderedLift n T X) (a i : ℤ) :
     pairCenter X a (a+n-i) = pairCenter X a i := by
   rw [show a+(n:ℤ)-i = a-i+n by ring, hr.center_shift, center_reflect]
 
-theorem PeriodRow.center_minus (hr : PeriodRow n T X) (a i : ℤ) :
+theorem OrderedLift.center_minus (hr : OrderedLift n T X) (a i : ℤ) :
     pairCenter X a (i-n) = pairCenter X a i := by
   simpa using (hr.center_shift a (i-n)).symm
 
-theorem PeriodRow.center_min (hr : PeriodRow n T X) (a i : ℤ) :
+theorem OrderedLift.center_min (hr : OrderedLift n T X) (a i : ℤ) :
     pairCenter X a (min i (a+n-i)) = pairCenter X a i := by
   rcases le_total i (a+n-i) with h|h
   · rw [min_eq_left h]
   · rw [min_eq_right h, hr.center_opposite]
 
-theorem PeriodRow.center_max (hr : PeriodRow n T X) (a i : ℤ) :
+theorem OrderedLift.center_max (hr : OrderedLift n T X) (a i : ℤ) :
     pairCenter X a (max (i-n) (a+n-i)) = pairCenter X a i := by
   rcases le_total (i-n) (a+n-i) with h|h
   · rw [max_eq_right h, hr.center_opposite]
@@ -80,7 +80,7 @@ theorem PeriodRow.outer (hr : PeriodRow n T X)
     rw [sub_self, show (n:ℤ)-2-(n-1) = -1 by ring, hr.end_one, hr.end_two] at h
     linarith
 
-theorem PeriodRow.center_mod (hr : PeriodRow n T X) (a i : ℤ) :
+theorem OrderedLift.center_mod (hr : OrderedLift n T X) (a i : ℤ) :
     pairCenter X a (i%n) = pairCenter X a i := by
   have hp : Function.Periodic (pairCenter X a) (n:ℤ) := hr.center_shift a
   have he := hp.zsmul (i/n) (i%n)

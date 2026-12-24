@@ -27,7 +27,7 @@ def wrapped (T : ℝ) (K : ℝ → ℝ) (y : ℝ) := ∑' j : ℤ, K (y+j*(2*T))
 
 variable {n : ℕ} {T : ℝ} {X H : ℤ → ℝ} {K : ℝ → ℝ}
 
-theorem PeriodRow.shift_int (hr : PeriodRow n T X) (i j : ℤ) :
+theorem OrderedLift.shift_int (hr : OrderedLift n T X) (i j : ℤ) :
     X (i + j*n) = X i + j*(2*T) := by
   rcases le_or_gt 0 j with hj|hj
   · have ht := hr.shift_mul i j.toNat

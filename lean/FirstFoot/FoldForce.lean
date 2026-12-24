@@ -25,12 +25,12 @@ def mate (n : ℕ) (X : ℤ → ℝ) (a j k : ℤ) :=
 
 variable {n : ℕ} {T : ℝ} {X F : ℤ → ℝ} {a i j k : ℤ}
 
-theorem PeriodRow.mate_center (hr : PeriodRow n T X) (a j k : ℤ) :
+theorem OrderedLift.mate_center (hr : OrderedLift n T X) (a j k : ℤ) :
     pairCenter X a (mate n X a j k) = pairCenter X a k := by
   unfold mate
   split <;> simp only [hr.center_shift, center_reflect]
 
-theorem PeriodRow.mate_involution (hr : PeriodRow n T X) (a j : ℤ) :
+theorem OrderedLift.mate_involution (hr : OrderedLift n T X) (a j : ℤ) :
     Function.Involutive (mate n X a j) := by
   intro k
   rw [mate, hr.mate_center]
@@ -49,7 +49,7 @@ theorem low (h : Reversal n X a i j) (hk : pairCenter X a k < pairCenter X a i) 
     rw [center_reflect] at this
     exact hk.not_ge this
 
-theorem high (h : Reversal n X a i j) (hr : PeriodRow n T X)
+theorem high (h : Reversal n X a i j) (hr : OrderedLift n T X)
     (hk : pairCenter X a j < pairCenter X a k) :
     k < i ∨ a-k+n < i := by
   by_contra! he
@@ -60,7 +60,7 @@ theorem high (h : Reversal n X a i j) (hr : PeriodRow n T X)
     rw [hr.center_shift, center_reflect] at this
     exact hk.not_ge this
 
-theorem low_pair (h : Reversal n X a i j) (hr : PeriodRow n T X)
+theorem low_pair (h : Reversal n X a i j) (hr : OrderedLift n T X)
     (hk : pairCenter X a k < pairCenter X a i) :
     pull X a i k + pull X a i (a-k) ≤ pull X a j k + pull X a j (a-k) := by
   have hx : pairCenter X a j - pairCenter X a k <
@@ -84,7 +84,7 @@ theorem low_pair (h : Reversal n X a i j) (hr : PeriodRow n T X)
     response_even, response_even]
   exact hp
 
-theorem high_pair (h : Reversal n X a i j) (hr : PeriodRow n T X)
+theorem high_pair (h : Reversal n X a i j) (hr : OrderedLift n T X)
     (hk : pairCenter X a j < pairCenter X a k) :
     pull X a i k + pull X a i (a-k+n) ≤ pull X a j k + pull X a j (a-k+n) := by
   have hx : pairCenter X a k - pairCenter X a i <
@@ -120,7 +120,7 @@ theorem high_pair (h : Reversal n X a i j) (hr : PeriodRow n T X)
   rw [he, he]
   exact neg_le_neg hp
 
-theorem point (h : Reversal n X a i j) (hr : PeriodRow n T X) (k : ℤ) :
+theorem point (h : Reversal n X a i j) (hr : OrderedLift n T X) (k : ℤ) :
     pull X a i k + pull X a i (mate n X a j k) ≤
       pull X a j k + pull X a j (mate n X a j k) := by
   rcases lt_or_ge (pairCenter X a j) (pairCenter X a k) with hk | hk
@@ -134,7 +134,7 @@ theorem point (h : Reversal n X a i j) (hr : PeriodRow n T X) (k : ℤ) :
       (add_nonneg (hr.pull_nonneg hk) (hr.pull_nonneg ((hr.mate_center a j k).le.trans hk)))
 
 /-- Acceleration of a largest violation of the reflected order. -/
-theorem force (h : Reversal n X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X F) :
+theorem force (h : Reversal n X a i j) (hr : OrderedLift n T X) (hf : ForceLaw X F) :
     pairCenter F a i ≤ pairCenter F a j := by
   let e := (hr.mate_involution a j).toPerm
   have hs (l : ℤ) := (hf.center a l).add (e.hasSum_iff.mpr (hf.center a l))

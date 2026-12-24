@@ -5,6 +5,7 @@ and the scope statement in README.md before citing this result.
 import FirstFoot.FromMotion
 import FirstFoot.ArcWeights
 import FirstFoot.CircleRatio
+import FirstFoot.PhaseSigns
 
 open Finset MeasureTheory Filter
 
@@ -12,9 +13,9 @@ namespace HeatKernel.FirstFoot
 
 /-- The dynamical, quantitative and summation parts of the first-foot theorem.
 Here p is the L₁ law, q and v are the two conditional marginals of Q, and
-r i is the law of H tilted at Xᵢ. Neither the analytic identities nor the
-phase signs used below have to be trusted by the kernel. They are hypotheses
-and must be proved separately to obtain a theorem on heat determinants. -/
+r i is the law of H tilted at Xᵢ. The identities and the two conditional
+mean signs used below are hypotheses. Motion.phase_signs proves the
+separate phase inequalities from the trajectories and tilt formulas. -/
 theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (m.X T) (correction g))

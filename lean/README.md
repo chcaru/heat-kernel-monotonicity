@@ -28,8 +28,26 @@ nor the order of the reflected centers is assumed.
 | [Hyperbolic series](FirstFoot/CircleSeries.lean), [addition formula](FirstFoot/CircleAddition.lean), [mixed product](FirstFoot/CircleMixed.lean), [square](FirstFoot/CircleSquare.lean) | Absolute convergence, the constant product and doubling the period. |
 | [Secants](FirstFoot/CircleSecant.lean), [large periods](FirstFoot/CircleLarge.lean), [factors](FirstFoot/CircleFactors.lean), [transfer](FirstFoot/CircleTransfer.lean), [descent](FirstFoot/CircleDescent.lean) | A rational identity for paired images starts the induction. An exact formula for secants propagates strict comparison from period 4T to 2T. |
 | [Comparison](FirstFoot/CircleComparison.lean), [parameter derivative](FirstFoot/CircleParameter.lean), [variation of the ratio](FirstFoot/CircleRatio.lean) | Both periodizations strictly decrease. The ratio is strictly smaller than its line bound. As a function of the cosine parameter, it is strictly increasing and strictly concave, with a logarithmic derivative independent of the middle site. |
+| [Separation](FirstFoot/Separation.lean), [force control](FirstFoot/ForceControl.lean), [strictness](FirstFoot/StrictCenters.lean), [speed](FirstFoot/FirstSpeed.lean) | A scalar [no-contact argument](FirstFoot/NoContact.lean) makes the first reflected acceleration positive, hence c′ > 2/(n−1). |
+| [Kernel shape](FirstFoot/CircleShape.lean), [recurrence](FirstFoot/CircleRecurrence.lean), [decay](FirstFoot/CircleDecay.lean), [likelihood ratios](FirstFoot/CircleLikelihood.lean) | Ratios of kernel values decrease strictly in the cosine parameter for ordered sites. The sum of two reflected translates is totally positive of order two for every positive integer power of the logistic density. |
+| [Boundary kernels](FirstFoot/CircleBoundary.lean), [comparison](FirstFoot/CircleSign.lean), [counts](FirstFoot/Counts.lean), [folded integrals](FirstFoot/CountIntegral.lean) | Transfer from a boundary derivative to integrals against two independently chosen interior kernels. The proof includes the singular lower boundary and intervals crossing a period boundary. |
+| [Endpoint terms](FirstFoot/NormalValues.lean), [normal integral](FirstFoot/BoundaryNormal.lean), [two-angle bound](FirstFoot/PhaseBound.lean) | The normal integral is twice the negative of the first center’s speed excess. This gives a quantitative bound for the two phases. |
+| [Symmetry](FirstFoot/Reciprocal.lean), [single factor](FirstFoot/PhaseAtom.lean), [product](FirstFoot/ProductPhase.lean), [signs](FirstFoot/PhaseSigns.lean) | The smaller array is reciprocal. The centered phase integral equals the absolutely convergent sum of the arguments of its factors. Both required angles lie strictly between −θ and 0. |
 | [Mass](FirstFoot/WeightMass.lean), [folding](FirstFoot/CircleFold.lean), [integrals](FirstFoot/ArcWeights.lean) | Derivation of the total weight from the atomwise mixture and interchange of summation and integration from the individual coefficient formulas. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
+
+### Scope of the phase theorem
+
+[`Motion.angles`](FirstFoot/PhaseSigns.lean) is a separate theorem.
+It takes the first-foot `Motion`, a smaller `Trajectory` of any
+degree at least three with all terminal slopes equal to one, the
+signed Bose field, the adjacent velocity identity, and the two-sided
+series for the tilted means. Neither fold nor the reciprocal symmetry
+of the smaller array is an input. The phases are real, unwrapped
+arguments defined by integrals. [`OrderedLift.phase_sum`](FirstFoot/ProductPhase.lean)
+identifies them with explicit sums of single-factor arguments.
+The identification of the arrays and their products with the heat
+determinants is still an input to the application.
 
 ### Remaining inputs
 
@@ -40,7 +58,8 @@ following mathematics from the papers.
   the signed logarithmic field. Establish the adjacent determinant
   relation, the law of L₁ and its atomwise mixture.
 * Verify the regular-part coefficient identity, positivity of η
-  and the signs of the two conditional means.
+  and the passage from the phase inequalities to the two conditional
+  mean signs.
 * Construct the positive measure in [`ArcWeights`](FirstFoot/ArcWeights.lean),
   prove the strip bounds and identify the integral of the line kernel
   at each site with its coefficient.
@@ -116,7 +135,7 @@ lake env lean RankOne.lean
 ```
 
 The first command fetches mathlib binaries on a fresh checkout.
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 41 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 75 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

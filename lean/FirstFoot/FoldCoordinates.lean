@@ -37,26 +37,26 @@ theorem radius_reflect (X : ℤ → ℝ) (a k : ℤ) :
   rw [sub_sub_cancel]
   ring
 
-namespace PeriodRow
+namespace OrderedLift
 
-theorem center_shift (hr : PeriodRow n T X) (a k : ℤ) :
+theorem center_shift (hr : OrderedLift n T X) (a k : ℤ) :
     pairCenter X a (k+n) = pairCenter X a k := by
   unfold pairCenter
   rw [hr.shift, ← sub_sub, hr.shift_sub]
   ring
 
-theorem radius_shift (hr : PeriodRow n T X) (a k : ℤ) :
+theorem radius_shift (hr : OrderedLift n T X) (a k : ℤ) :
     pairRadius X a (k+n) = pairRadius X a k + 2*T := by
   unfold pairRadius
   rw [hr.shift, ← sub_sub, hr.shift_sub]
   ring
 
-theorem radius_strict (hr : PeriodRow n T X) (a : ℤ) : StrictMono (pairRadius X a) := by
+theorem radius_strict (hr : OrderedLift n T X) (a : ℤ) : StrictMono (pairRadius X a) := by
   intro i j h
   unfold pairRadius
   linarith only [hr.strict h, hr.strict (show a-j < a-i by omega)]
 
-theorem radius_mem (hr : PeriodRow n T X) (hi : i ∈ representatives n a) :
+theorem radius_mem (hr : OrderedLift n T X) (hi : i ∈ representatives n a) :
     0 ≤ pairRadius X a i ∧ pairRadius X a i ≤ T := by
   rw [mem_reps] at hi
   have h := hr.strict.monotone (show i ≤ a-i+n by omega)
@@ -64,7 +64,7 @@ theorem radius_mem (hr : PeriodRow n T X) (hi : i ∈ representatives n a) :
   unfold pairRadius
   constructor <;> linarith only [h, hr.strict.monotone (show a-i ≤ i by omega)]
 
-theorem separate (hr : PeriodRow n T X) (a : ℤ) (h : i ≠ j) :
+theorem separate (hr : OrderedLift n T X) (a : ℤ) (h : i ≠ j) :
     |pairCenter X a i - pairCenter X a j| < |pairRadius X a j - pairRadius X a i| := by
   rcases lt_or_gt_of_ne h with hij|hij
   · rw [abs_of_pos (sub_pos.mpr (hr.radius_strict a hij))]
@@ -76,14 +76,14 @@ theorem separate (hr : PeriodRow n T X) (a : ℤ) (h : i ≠ j) :
     exact abs_lt.mpr (by constructor <;>
       linarith only [hr.strict hij, hr.strict (show a-i < a-j by omega)])
 
-theorem pull_nonneg (hr : PeriodRow n T X) (h : pairCenter X a k ≤ pairCenter X a i) :
+theorem pull_nonneg (hr : OrderedLift n T X) (h : pairCenter X a k ≤ pairCenter X a i) :
     0 ≤ pull X a i k := by
   by_cases he : i = k
   · subst i
     simp [pull, response]
   exact response_nonneg (sub_nonneg.mpr h) ((le_abs_self _).trans_lt (hr.separate a he))
 
-theorem pull_nonpos (hr : PeriodRow n T X) (h : pairCenter X a i ≤ pairCenter X a k) :
+theorem pull_nonpos (hr : OrderedLift n T X) (h : pairCenter X a i ≤ pairCenter X a k) :
     pull X a i k ≤ 0 := by
   have he : pull X a i k = -pull X a k i := by
     unfold pull
@@ -92,7 +92,7 @@ theorem pull_nonpos (hr : PeriodRow n T X) (h : pairCenter X a i ≤ pairCenter 
   rw [he]
   exact neg_nonpos.mpr (hr.pull_nonneg h)
 
-end PeriodRow
+end OrderedLift
 
 def reverseLabel (a : ℤ) : ℤ ≃ ℤ :=
   ⟨fun i => a-i, fun i => a-i, fun _ => sub_sub_cancel _ _, fun _ => sub_sub_cancel _ _⟩

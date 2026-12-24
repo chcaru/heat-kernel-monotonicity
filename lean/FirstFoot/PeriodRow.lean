@@ -14,10 +14,13 @@ def gap (X : ℤ → ℝ) := X 1 - X 0
 def spanGap (n : ℕ) (X : ℤ → ℝ) := X (n-2) - X 1
 
 /-- One logarithmic zero array, at fixed T. -/
-structure PeriodRow (n : ℕ) (T : ℝ) (X : ℤ → ℝ) : Prop where
-  degree : 4 ≤ n
+structure OrderedLift (n : ℕ) (T : ℝ) (X : ℤ → ℝ) : Prop where
   strict : StrictMono X
   shift : ∀ i : ℤ, X (i+n) = X i + 2*T
+
+/-- The extra degree bound enters the gap estimates for the first foot. -/
+structure PeriodRow (n : ℕ) (T : ℝ) (X : ℤ → ℝ) : Prop extends OrderedLift n T X where
+  degree : 4 ≤ n
 
 /-- The two outer gap comparisons (14). -/
 structure OuterGaps (X : ℤ → ℝ) : Prop where
@@ -26,9 +29,9 @@ structure OuterGaps (X : ℤ → ℝ) : Prop where
 
 variable {n : ℕ} {T : ℝ} {X : ℤ → ℝ}
 
-namespace PeriodRow
+namespace OrderedLift
 
-theorem shift_mul (hr : PeriodRow n T X) (i : ℤ) (j : ℕ) :
+theorem shift_mul (hr : OrderedLift n T X) (i : ℤ) (j : ℕ) :
     X (i + j*(n:ℤ)) = X i + j*(2*T) := by
   induction j with
   | zero => simp
@@ -37,11 +40,15 @@ theorem shift_mul (hr : PeriodRow n T X) (i : ℤ) (j : ℕ) :
     rw [add_mul, one_mul, ← add_assoc, hr.shift, ih]
     ring
 
-theorem shift_sub (hr : PeriodRow n T X) (i : ℤ) :
+theorem shift_sub (hr : OrderedLift n T X) (i : ℤ) :
     X (i - n) = X i - 2*T := by
   have := hr.shift (i-n)
   rw [sub_add_cancel] at this
   linarith
+
+end OrderedLift
+
+namespace PeriodRow
 
 theorem gap_pos (hr : PeriodRow n T X) : 0 < gap X :=
   sub_pos.mpr (hr.strict (by decide : (0:ℤ) < 1))
