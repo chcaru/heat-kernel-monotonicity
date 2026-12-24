@@ -141,6 +141,17 @@ noncentral edge paper if the mean comparison is settled.
 Check the literature on heat-kernel ratios and integrable
 systems before claiming priority.
 
+### A phase inequality for neighboring heat determinants
+
+[Paper](paper/su-phase.pdf) · [Source](paper/su-phase.tex) · [Proof and checks](results/su-phase.md)
+
+Keep this argument with the noncentral edge work. It settles
+the conditional mean of one component and bounds unweighted
+blocks of the other. Review the projection at the singleton
+pair, the boundary signs at the zeros and the effect of changing
+a geometric parameter under conditioning. A complete comparison
+of E[L₁] with one would warrant reorganizing the edge results.
+
 ### Heat peaks on the center of SU(n)
 
 [Positive fraction](paper/su-linear.pdf) · [Source](paper/su-linear.tex) · [Proof and checks](results/su-linear.md)

@@ -66,8 +66,8 @@ positive time. Comparing the tests at the center and on the edges
 gives an analytic proof of geodesic increase for **all n ≥ 10**
 without degree tables. It uses different estimates across time.
 Sections 8–11 express a mixed derivative as the difference between
-an expected index and the target index. The location of the mean
-remains the open step. The law has a logistic convolution limit at
+an expected index and the target index. The sign of the full mean difference
+remains open. The law has a logistic convolution limit at
 long heat times. At short times its two tails change order.
 
 ### Heat kernel ratios on the center of SU(n)
@@ -80,6 +80,17 @@ in every degree and at every positive time. The proof orders the gaps
 between the zeros of a winding determinant and transfers a comparison
 of their velocities to the central heat values. The same equations
 give an energy formula for the noncentral mixed derivative.
+
+### A phase inequality for neighboring heat determinants
+
+[Paper](paper/su-phase.pdf) · [Source](paper/su-phase.tex) · [Proof and checks](results/su-phase.md)
+
+The conditional winding mean in the first contribution to E[L₁]
+is **strictly below one** in every degree n ≥ 4 at every positive
+time. The proof orders reflected pairs of zeros, then uses the sign
+of a harmonic function to compare coefficients. The second
+contribution has the desired sign on unweighted reflected blocks.
+Its actual weights can differ across a pair.
 
 ### Heat peaks on a positive fraction of the center
 

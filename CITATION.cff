@@ -17,7 +17,7 @@ abstract: >-
   unique peaks on a positive fraction of the center, inverse-time
   log concavity with a cut locus correction, successive peaks for
   growing indices, strict temporal order of all central heat ratios,
-  winding probability
+  a phase bound for a conditional winding mean, winding probability
   bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,

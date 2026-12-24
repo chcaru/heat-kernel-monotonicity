@@ -1,0 +1,548 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An angular inequality for neighboring heat determinants},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[An angular inequality for heat determinants]{An angular inequality for neighboring heat determinants}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
+\keywords{Heat kernel, harmonic measure, total positivity, winding number,
+Calogero--Moser system}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\ord}{\mathcal C}
+
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\im}{\operatorname{Im}}
+\begin{abstract}
+We prove a one-sided phase bound for a circle heat determinant.
+Its tilt is fixed by the two zeros adjacent to a specified
+coefficient in the next size. The proof uses an ordering of
+reflected pairs in a Calogero--Moser system and a sign argument
+for a harmonic function on a rectangle. It implies a strict
+inequality for a conditional winding mean in the mixed derivative
+problem on $\SU(n)$, uniformly for $n\ge4$ and positive times.
+We identify the remaining term in that problem.
+\end{abstract}
+\maketitle
+
+\section{The conditional mean}
+
+We use inverse time $T=\pi^2/t>0$, turns for all angles and
+$E=w\partial_w$. Let $n\ge4$, $m=n-1$ and
+\[
+ 0<D\le 1/m .
+\]
+For $a\ge0$ an integer, write $r=m+a$ and let $y$ consist of
+$m$ zeros followed by $a$ copies of $D$. Define
+\begin{equation}\label{eq:det}
+ P_a(w)=\frac{\displaystyle\det\left[
+  \sum_{k\in\Z}((-1)^{r-1}w)^k(k+y_i)^b e^{-T(k+y_i)^2}
+   \right]_{0\le i,b<r}}
+ {\displaystyle\prod_{0\le i<l<r}\sin\pi(y_l-y_i)} .
+\end{equation}
+Take limits at collisions. Factors constant in $w$ will have no
+effect on any of the conditional distributions below. Put
+\[
+ H=P_0,\qquad A=P_1,\qquad V=P_2 .
+\]
+By \cite[Sections 2--4]{W} and \cite[Section 2]{C} the coefficients
+are strictly positive, and each determinant has simple negative
+zeros $-e^{x_i}$ with $i\in\Z$, ordered and indexed by
+\[
+ x_i<x_{i+1},\qquad x_{i+r}=x_i+2T,\qquad
+ \sum_{i=0}^{r-1}x_i=(r+2aD)T.
+\]
+Use $Y_i,X_i,Z_i$ for the arrays of $H,A,V$, respectively.
+Define $c=(X_0+X_1)/2$ and use the annulus
+$X_0<\log|w|<X_1$.
+
+\begin{theorem}\label{thm:q}
+For all the parameters above,
+\begin{align}
+ \im\big(e^{-i\theta} H(e^{c+i\theta})\big)&<0
+                         &&(0<\theta<\pi),\label{eq:phase}\\
+ \frac{\coef1\big((EH)V/A(-w)\big)}
+      {\coef1\big(HV/A(-w)\big)}&<1 .\label{eq:mean}
+\end{align}
+In the coefficient formula $H,V$ have argument $w$. The quotient
+uses the Laurent expansion on the specified annulus.
+\end{theorem}
+
+Indeed $-HV/A(-w)$ is a product of series with positive coefficients
+there. Normalizing the factors at $w=e^c$ turns the ratio into
+the conditional mean of the exponent selected from $H$, given that
+the total exponent is one. The argument also works with additional
+factors as specified in Section~\ref{sec:transfer}.
+
+\subsection{The edge question}
+Let $K_t$ be the heat kernel from the identity on $\SU(n)$ with
+Haar probability, metric $-\tr(XY)$ and generator $\Delta$. Set
+\[
+ F_1(D)=K_t\big(e^{2\pi i/n}
+   \exp(2\pi i D\,\diag(1/n,\ldots,1/n,-m/n))\big).
+\]
+At $D=1/m$, \cite[Section 9]{N} gives a probability law with
+\begin{equation}\label{eq:problem}
+ \tfrac12\partial_T\partial_D\log F_1(D)=\E L_1-1,\qquad
+ \E L_1=\eta\,\frac{\coef1\big((EH)V/A(-w)\big)}
+                      {\coef1\big(HV/A(-w)\big)}
+            +\sum_i d_i h_H(X_i),
+\end{equation}
+where $h_P(x)=\partial_x\log P(e^x)$,
+$\eta,d_i>0$ and $\eta+\sum_i d_i=1$.
+The factors constant in $w$ in passing between the two conventions
+for the determinants cancel from the ratio. Theorem~\ref{thm:q}
+establishes the desired strict bias in the term of mass $\eta$.
+We return to the term of mass $1-\eta$ in Section~\ref{sec:last}.
+
+\section{Reflection of the zero arrays}\label{sec:reflection}
+For a general array in \eqref{eq:det}, set
+\[
+ w_l(x)=\tfrac12(x_{-l}+x_{1+l}),\qquad
+ R_l(x)=\tfrac12(x_{1+l}-x_{-l}).
+\]
+In this section $w_l$ denotes a real number. The reflected pairs
+can be indexed by $0\le l\le q=\lfloor(r-1)/2\rfloor$.
+Their radii satisfy $0<R_0<\cdots<R_q\le T$. Equality at $T$
+holds for $r$ odd, in which case the last pair represents
+one site modulo the period. The centers extend by
+$w_{-1-l}=w_l=w_{l+r}$. Their average over one period is
+$2(1+aD)T/r$.
+
+By \cite[Theorem 2.1]{C} the equations of motion are
+\begin{equation}\label{eq:force}
+ \ddot x_i=F_i(x)=\sum_{k\ge1}\big(f(x_{i+k}-x_i)-f(x_i-x_{i-k})\big),
+ \qquad f(s)=\frac{\cosh(s/2)}{\sinh^3(s/2)}.
+\end{equation}
+Dots differentiate in $T$ at fixed turns. The limiting data are
+\[
+ \dot x_i(0+)=\frac{2i+1+2aD}{r},\qquad
+ x_i(T)/T\longrightarrow 1+2y_i\quad(0\le i<r,\ T\to\infty).
+\]
+
+\begin{lemma}\label{lem:fold}
+Suppose $w_l/T$ has nonincreasing limits in $l=0,\ldots,q$
+at infinity. Then $w_0\ge\cdots\ge w_q$ for every $T>0$.
+If the limiting list is nonconstant then
+\[
+ \ddot w_0>0,\qquad \dot w_0>w_0/T>2(1+aD)/r.
+\]
+\end{lemma}
+
+\begin{proof}
+View positions on one period as a finite-dimensional vector.
+Subtract the uniformly spaced solution
+$x_i^*=(2i+1+2aD)T/r$, whose pair centers are all equal.
+The desired condition on $x-x^*$ defines a fixed closed convex
+cone. Orthogonal projection keeps the radii and projects the
+centers onto nonincreasing lists with weights two per pair
+and one for a singleton.
+
+At each fixed $T$ extend $f$ below a number strictly between
+zero and the smallest actual gap, using its quadratic Taylor
+polynomial at that number. This permits evaluation at any
+projected list, even with changed order. In \eqref{eq:force}
+keep the signed differences as displayed. The extended
+$K=-f'$ stays positive, nonincreasing and convex, since
+$f(s)=4\sum_{b\ge1}b^2e^{-bs}$ for $s>0$.
+The map $F$ is monotone. Its differential paired with a periodic
+increment $u$ has quadratic form
+\[
+ \sum_{i=0}^{r-1}\sum_{k\ge1}K(x_{i+k}-x_i)(u_i-u_{i+k})^2 .
+\]
+All image sums converge locally normally at fixed $T$.
+
+Here is the force on the center of pair $i$ due to pair $k\ne i$.
+It has the sign of $w_i-w_k$. Write $b=|w_i-w_k|$ and put
+\[
+ Q_b(s)=\sum_{\nu\in\Z}\int_{-b}^b K(|s+2T\nu|+v)\dd v.
+\]
+Its magnitude is
+\begin{equation}\label{eq:interaction}
+ \tfrac12\big(Q_b(R_i-R_k)+Q_b(R_i+R_k)\big),
+\end{equation}
+halved again if $k$ is a singleton. To see this, first put all
+centers at the same point. At each unshifted distance $d>0$
+a neighbor to the right of one site is matched with a neighbor
+to the left of the other. Moving the centers apart gives the
+difference $f(d-b)-f(d+b)$ up to sign. This argument keeps the
+original index ordering in \eqref{eq:force}. The radii at common center give exactly
+this ordering, including for the signed extension used at
+projected positions. Interactions within one pair and its own images
+cancel from its average.
+
+The even periodic function $Q_b$ is convex on $(0,2T)$.
+As a function of $R_i$, the sum in \eqref{eq:interaction}
+is therefore convex on each of $(0,R_k)$ and $(R_k,T)$.
+By symmetry about zero and $T$ it increases on the first and
+decreases on the second, in the weak sense. At a tie $w_i=w_{i+1}$
+in a projected list, an inner pair has center at least the tied
+value. It gives a nonpositive contribution, of greater or equal
+magnitude on $i$. An outer pair gives a nonnegative contribution,
+of greater or equal magnitude on $i+1$. Thus $-F$ points into
+the tangent cone at the projection.
+
+For completeness, write $u=x-x^*$ and $\Pi$ for the projection.
+Monotonicity and tangency give
+$(u-\Pi u)\cdot\ddot u\ge0$ whenever $u\ne\Pi u$.
+The distance to the cone is convex on any component where
+it is positive. Indeed its supporting affine function at $u(T)$
+gives a nonnegative lower second symmetric derivative along the
+curve, which implies convexity by adding $\epsilon T^2$ and
+excluding an interior maximum above a chord. The distance tends
+to zero at zero and is $o(T)$ at infinity, so it vanishes.
+If all centers agreed at an interior time, all their velocities
+would agree at that time by the inequalities just proved.
+The subspace of equal centers is invariant under \eqref{eq:force}
+by reflection. Uniqueness would contradict the limiting data.
+Thus $w_0$ has strictly positive acceleration by
+\eqref{eq:interaction}, giving the last assertions.
+\end{proof}
+
+The lemma applies to $Y$ and $X$. The limiting lists for these
+arrays begin with $1$ and have remaining entries zero for $Y$,
+and $D$ followed by zeros for $X$. Hence
+\begin{equation}\label{eq:comp}
+ c\ge w_l(X),\qquad \dot c>c/T>2(1+D)/n\ge 2D .
+\end{equation}
+
+\subsection{A comparison across sizes}
+For an array $x$ use the regular part of the logarithmic derivative
+at a zero,
+\[
+ g_i(x)=i+\tfrac12+\sum_{k<i}\frac1{e^{x_i-x_k}-1}
+                       -\sum_{k>i}\frac1{e^{x_k-x_i}-1}.
+\]
+The product and the adjacent size identity of
+\cite[Sections 2 and 4]{C} give
+\begin{align}
+ P_a(w)&=b\,w\prod_{i\le0}(1+e^{x_i}/w)
+                \prod_{i\ge1}(1+w e^{-x_i}),\qquad b>0,
+            \label{eq:prod}\\
+ \dot x_i/2&=g_i(x)+D-h_{P_{a-1}}(x_i),\qquad a\ge1.
+            \label{eq:dar}
+\end{align}
+In \eqref{eq:dar} one removes any one occurrence of $D$.
+The product here is split at index one.
+
+\begin{lemma}\label{lem:rank}
+For the three determinants of Section~1 we have
+\begin{equation}\label{eq:shift}
+ h_H(X_0)+h_H(X_1)<2,\qquad
+ w_l(Z)\le c\quad(l\in\Z).
+\end{equation}
+More generally $w_l(x)\le c$ for every array of $P_a$ with $a\ge1$.
+\end{lemma}
+
+\begin{proof}
+Two elementary reflections will be useful. If
+$w_l(x)=\max_k w_k(x)$, then
+\[
+ g_{-l}(x)+g_{1+l}(x)\le2 .
+\]
+Indeed with $i=-l$, $i'=1+l$ and $b\ge1$ one has
+$x_i-x_{i-b}\ge x_{i'+b}-x_{i'}$ by the maximality, and likewise
+with $i,i'$ exchanged. Next, for the array of $P$,
+\begin{equation}\label{eq:refl}
+ u+v\ge 2\max_l w_l(x)\quad\Longrightarrow\quad h_P(u)+h_P(v)\ge2 .
+\end{equation}
+With $\Lambda(s)=1/(1+e^{-s})$, the product gives
+\[
+ h_P(u)=1+\sum_{l\ge0}
+       \big(\Lambda(u-x_{1+l})-\Lambda(x_{-l}-u)\big).
+\]
+Compare the positive terms for $u$ with the negative ones for $v$
+and conversely.
+
+For the first inequality of \eqref{eq:shift}, add \eqref{eq:dar}
+at indices $0,1$ of $X$ and use \eqref{eq:comp}.
+For the second assertion use induction starting at $a=1$.
+If the largest pair center of $P_a$ is at least $c$, then
+\eqref{eq:refl} for $P_{a-1}$ and the first reflection imply by
+\eqref{eq:dar} that every maximizing pair center has derivative
+at most $2D$. This is strictly smaller than $\dot c$.
+The maximum is locally Lipschitz, and its difference from $c$
+tends to zero at $T=0$. Hence it can never exceed $c$.
+\end{proof}
+
+\section{A phase comparison}\label{sec:phase}
+We give a sign argument that uses only the smaller determinant,
+the ordering of its reflected pairs and the first inequality
+of \eqref{eq:shift}.
+
+\begin{lemma}\label{lem:rectangle}
+Let $U$ be bounded and harmonic on $(0,T)\times(0,\pi)$,
+extending harmonically and evenly across both vertical sides.
+Suppose it extends smoothly with value zero at the bottom,
+and has piecewise constant data at the top with finitely many
+jumps, nonpositive to the left of some point and nonnegative
+to the right. Boundary values here mean continuous extension
+at regular points. If $U_\theta(b,0)<0$ for some $0<b<T$,
+then $U(0,\theta)<0$ for $0<\theta<\pi$.
+\end{lemma}
+
+\begin{proof}
+An interior point of strict positive sign can be joined through
+positive values to a regular top segment of strict positive sign.
+Indeed, take the component above a small positive level below
+the given value, allowing reflection at the vertical sides.
+If its closure met no regular positive top segment, the maximum
+principle would bound $U$ by the chosen level on that component.
+The finitely many jump points can be excluded by subtracting
+positive multiples of $\log(C/|z-z_0|)$ there and letting the
+multiples decrease to zero, with $C$ larger than the diameter.
+Equivalently work on the cylinder obtained by even reflection,
+using the harmonic barriers
+$\log(C/|\sin(\pi(z-z_0)/(2T))|)$ with $C$ sufficiently large
+on the bounded strip. The same reasoning applies to negative
+values. Paths can be folded into the rectangle and perturbed
+off the vertical sides at intermediate points by openness.
+
+If the left side had a positive point, a positive path would
+join it to the positive part of the top. A negative path starts
+at $(b,0)$, initially vertical by the derivative hypothesis, and
+continues to the negative part of the top. The four endpoints
+alternate on the boundary, so the paths must meet by the Jordan
+curve theorem. This proves nonpositivity on the left. To get the
+strict assertion, the same negative path separates each interior
+point sufficiently close to any given open left-side point from
+the positive top segments. Thus an entire relative neighborhood
+is nonpositive. Apply the strong maximum principle after even
+reflection and use the strict derivative at the bottom.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:phase}]
+Take the continuous argument $\Phi(s,\theta)=\Arg H(e^{s+i\theta})$
+equal to zero at $\theta=0$, for $0\le\theta<\pi$.
+By \eqref{eq:prod}, $\Phi(s+2T,\theta)=\Phi(s,\theta)+m\theta$.
+Define
+\[
+ U(x,\theta)=\Phi(c+x,\theta)+\Phi(c-x,\theta)-2\theta .
+\]
+It is harmonic, even and $2T$-periodic in $x$.
+It is bounded on the rectangle by the product, including near
+the finitely many simple zeros on the upper side. At
+$b=(X_1-X_0)/2\in(0,T)$,
+\[
+ U_\theta(b,0)=h_H(X_0)+h_H(X_1)-2<0.
+\]
+
+At regular points the upper boundary value of $\Phi(s,\theta)/\pi$
+is the unique integer $k$ with $Y_{k-1}<s<Y_k$. Hence the upper
+boundary data of $U/\pi$ are
+\begin{equation}\label{eq:steps}
+ \sum_{l\in\Z}\big(\one_{\{a_l<x\}}-\one_{\{b_l<x\}}\big),
+ \qquad a_l=Y_{1+l}-c,\qquad b_l=c-Y_{-l}.
+\end{equation}
+Both sequences increase, and the sum has finite support in $l$
+at each $x$. The interval between $a_l,b_l$ contributes with sign
+$\operatorname{sgn}(c-w_l(Y))$. Intervals of opposite signs
+cannot overlap since both endpoints increase with $l$.
+For clarity, the map $l\mapsto-1-l$ reflects intervals in zero
+and $l\mapsto l+m$ translates them by $2T$. Their midpoints
+are $R_l(Y)$. On restricting to $[0,T]$, it suffices to consider
+$0\le l\le\lfloor(m-1)/2\rfloor$. Any part of a reflected or
+translated interval on this segment is contained in the interval
+with midpoint in $[0,T]$, by comparison of distances to the
+midpoints. Lemma~\ref{lem:fold} for $Y$ now gives the required
+order of the signs.
+
+Lemma~\ref{lem:rectangle} yields $\Phi(c,\theta)<\theta$.
+Also $\Phi(0,\theta)=0$ by the reciprocal pairing of the zeros
+of $H$. For $0<\theta<\pi$,
+\[
+ \partial_s\Phi(s,\theta)
+   =\sum_i\frac{\sin\theta}{2(\cosh(s-Y_i)+\cos\theta)}>0 .
+\]
+As $c>0$, this proves $-\pi<\Phi(c,\theta)-\theta<0$ and
+therefore \eqref{eq:phase}.
+\end{proof}
+
+\section{Conditioning on a coefficient}\label{sec:transfer}
+
+\begin{proposition}\label{prop:noises}
+Let $K$ have probabilities proportional to $\coef k H\cdot e^{ck}$
+on $k\in\Z$. Independently take a nonempty finite or countable
+collection of pairs of mutually independent variables $B_l^+,B_l^-$.
+Within each pair the two laws are either Bernoulli or geometric
+on $\{0,1,\ldots\}$. The positive parameters are odds for Bernoulli
+variables and ratios of successive probabilities for geometric
+variables. Suppose each plus parameter is at least its minus
+parameter, and the means are summable. Then
+\[
+ \E\left[K\,\bigg|\,K+\sum_l(B_l^+-B_l^-)=1\right]<1 .
+\]
+\end{proposition}
+
+\begin{proof}
+First replace every plus parameter by the corresponding minus
+parameter. The characteristic function $B(\theta)$ of the sum of
+the signed pairs is then even, positive and strictly decreasing on
+$(0,\pi)$. In fact a Bernoulli pair gives
+$(1+2b\cos\theta+b^2)/(1+b)^2$ and a geometric pair gives
+$(1-b)^2/(1-2b\cos\theta+b^2)$.
+Summability gives convergence and differentiability, and
+$B'(\theta)<0$ follows even by retaining one differentiated factor. Write $J(\theta)=e^{-i\theta}H(e^{c+i\theta})/H(e^c)$.
+By Fourier inversion the conditional numerator for $K-1$ equals
+\[
+ \frac{1}{\pi}\int_0^\pi B(\theta)\,\partial_\theta\im J(\theta)\,\dd\theta
+ =-\frac{1}{\pi}\int_0^\pi B'(\theta)\,\im J(\theta)\,\dd\theta<0
+\]
+by \eqref{eq:phase}. The boundary terms vanish.
+
+Restoring a larger plus parameter can only decrease the conditional
+mean of $K$. To see this, fix one plus variable $B_l^+$ and
+denote the remaining signed sum by $S$. Its masses are log concave
+with interval support. This follows from convolution of log concave
+sequences, by taking two-row minors of their Toeplitz matrices,
+and passage to limits. Thus $\E[K\mid K+S=u]$ is nondecreasing in
+$u$. Indeed the probabilities in $k$ are proportional to
+$\Pr(K=k)\Pr(S=u-k)$, with increasing likelihood ratios as $u$
+increases. Under the total constraint the conditional mean given
+$B_l^+=v$ is therefore nonincreasing in $v$. Increasing the
+parameter tilts the conditional probabilities of $v$ by an increasing
+exponential. This proves the comparison. For infinitely many
+restorations pass to the limit, since the tails vanish in
+probability uniformly by summability, $K$ is integrable and all
+conditioning events have positive probability.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:mean}]
+Apply \eqref{eq:prod} to $V(w)$ and $-1/A(-w)$.
+Their monomials cancel. At the tilt $e^c$, $V$ gives Bernoulli
+pairs with parameters
+\[
+ e^{c-Z_{1+l}},\qquad e^{Z_{-l}-c}\qquad (l\ge0).
+\]
+The reciprocal gives geometric pairs with the same formulas
+using $X$. The latter parameters are less than one since
+$X_0<c<X_1$. The plus parameters dominate by
+Lemma~\ref{lem:rank} and \eqref{eq:comp}. All means have
+summable tails by periodicity of the gaps. The conclusion is
+Proposition~\ref{prop:noises}. The same proof permits adjoining
+any finite product of the factors $P_a(w)/w$ with $a\ge1$
+or $-w/A(-w)$ to numerator and denominator inside the two
+coefficient extractions.
+\end{proof}
+
+\section{The other weights}\label{sec:last}
+To specify the remaining question, put
+\[
+ \phi_i(w)=(1+w e^{-X_i})^{-1},\qquad
+ \mathcal L(f)=\coef1(Af)/\coef1 A,\qquad
+ s_i=\partial_D X_i .
+\]
+The weights in \eqref{eq:problem} are
+\[
+ C_{ik}=\mathcal L(\phi_i)\mathcal L(\phi_k)
+              -\mathcal L(\phi_i\phi_k),\qquad
+ d_i=\sum_k C_{ik}s_k .
+\]
+In particular, repeated division uses the same annulus.
+By \cite[Lemma 9.2 and Theorem 9.1]{N} the $C_{ik}$ are nonnegative
+and the $d_i$ are positive with geometric tails.
+There is a useful expression involving only a single deleted factor.
+Write $G=\partial_D\log A(w)$, $A_j=\coef j A$ and
+$G_j=\partial_D\log A_j$. Then
+\begin{equation*}
+ d_i=-\mathcal L\big((G-G_1)\phi_i\big)
+ =-\epsilon\sum_{r\ge1}(-e^{-\epsilon X_i})^r
+    \frac{A_{1-\epsilon r}}{A_1}(G_{1-\epsilon r}-G_1),
+ \quad
+ \epsilon=\begin{cases}1&i\ge1,\\-1&i\le0.\end{cases}
+\end{equation*}
+Indeed \eqref{eq:prod} expresses $G$ up to a constant as
+$\sum_k s_k(\phi_k-\one_{\{k\ge1\}})$, with normal convergence
+near any circle in the annulus. The constant disappears in the
+difference defining $C_{ik}$. Expanding $\phi_i$ gives the series,
+since the $r=0$ term vanishes.
+
+A sufficient remaining inequality for $\E L_1<1$ is
+\begin{equation}\label{eq:rest}
+ \sum_i d_i(h_H(X_i)-1)\le0\qquad(D=1/m).
+\end{equation}
+\clearpage
+The unweighted pair comparison in \eqref{eq:shift} has an extension.
+
+\begin{proposition}\label{prop:blocks}
+For $1\le b\le\lfloor n/2\rfloor$,
+\[
+ \sum_{i=1-b}^{b}\big(h_H(X_i)-1\big)\le 0 ,
+\]
+strictly if the selected centers $w_0,\ldots,w_{b-1}$ of $X$
+include a value strictly larger than some unselected center
+and $2b<n$.
+\end{proposition}
+
+\begin{proof}
+Consider the block of $2b$ consecutive sites, symmetric about
+the index $1/2$, omitting the full period case momentarily.
+In the sum of accelerations over this block, internal interactions
+cancel. Its periodic translates also give zero in total, by
+antisymmetry and translation. Every other pair has center no
+larger than any of the block centers, so \eqref{eq:interaction}
+gives nonnegative total acceleration, strict if a center inequality
+is strict. Thus the sum of $\dot X_i/2$ in the block is at least
+$2b(1+D)/n\ge2bD$, with strict inequality in the stated case
+by continuity and integration from zero. For the sum of $g_i(X)$
+the correction to $i+1/2$ has the opposite sign. The identical
+pair argument applies to $1/(e^s-1)$, positive and decreasing,
+with the two sides of each site reversed. Hence this sum is at
+most $2b$. Substitution into \eqref{eq:dar} proves the assertion.
+For a full period all interaction sums cancel and only the
+comparison $(1+D)/n\ge D$ is needed.
+\end{proof}
+
+The coefficients $d_i$ depend on the two indices of $C$ and on
+the displacement derivatives of the zeros. They need not be
+equal at a reflected pair. Thus the block comparison alone leaves
+\eqref{eq:rest} open. The sign of $F_1'(1/m)$ itself was obtained
+by a separate argument in \cite{F}.
+
+\section*{Checks and disclosure}
+The numerical checks compare the reflected pairs, the phase and
+the conditional mean with direct coefficient calculations.
+They play no role in the proofs. AI generated the arguments,
+writing and checks for this research draft. The work has not
+undergone independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-neighbors.pdf}{revision \texttt{5189052}}.
+\bibitem{C} C.~Caruso, \emph{Heat kernel ratios on the center of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-central-order.pdf}{revision \texttt{12de8ca}}.
+\bibitem{F} C.~Caruso, \emph{One edge detects heat kernel increase on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-fixed.pdf}{revision \texttt{12de8ca}}.
+\end{thebibliography}
+\end{document}
