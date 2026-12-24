@@ -190,7 +190,25 @@ The tilt cancels in conditioning. The cited mixture formula is
  \E L_1-1=\eta\hh+\sum_i d_i(h_H(X_i)-1),\qquad
  \eta+\sum_i d_i=1 .
 \end{equation}
-All these weights are strictly positive and the $d_i$ have
+Here the cumulative probabilities entering \cite[Section 9]{N}
+are, explicitly,
+\[
+ \Pr(L_1\le j)=\eta e_j+\sum_i\frac{d_i}{1+e^{X_i-Y_j}},
+ \qquad
+ e_j=\frac{\coef1(Q(w)/(1+w e^{-Y_j}))}{\coef1 Q}.
+\]
+In the product for $H/w$, $e_j$ is the conditional probability
+of a zero bit for $j>0$ and of a negative step for $j\le0$.
+Indeed division deletes the factor on the right, and on the
+left it retains only the term $e^{Y_j}/w$. Consequently
+$\sum_j(\one_{\{j>0\}}-e_j)=\hh$. The analogous sum for the
+logistic term gives $h_H(X_i)-1$ by the product. The single-site probabilities and the
+cumulative probabilities of the full exponents can differ at a
+given label. Their centered tail sums agree. For a fixed $j$ all the centered logistic
+terms have the same sign, so the exchange of sums in \eqref{eq:old}
+also follows from absolute summability of the two centered tails
+for $L_1$ and $e_j$.
+All the weights are strictly positive and the $d_i$ have
 geometric tails. The product also gives
 \begin{equation}\label{eq:G}
  G-G_1=\sum_i s_i(\phi_i-\mathcal L(\phi_i)),\qquad
@@ -227,33 +245,49 @@ The deficit has the representation
 \end{proposition}
 
 \begin{proof}
-Set $w=e^z$, $P(z)=A(w)/(w A_1)$ and use primes for derivatives
-in $z$. Denote by $\CT$ the constant Laurent coefficient in $w$.
-We claim that
+Set $w=e^z$ and use primes for derivatives in $z$. Write
+$\CT$ for the constant Laurent coefficient. Introduce
 \[
- \sum_i (g_i-1)(\phi_i-\one_{\{i\ge1\}})
-             =-\frac{P''}{2P}+\text{constant}.
+ P=\frac{A(w)}{w A_1},\qquad B=P(G-G_1),\qquad
+ U=-\frac{P'}P,\qquad Q_*=P(1+G')=P+B'+UB .
 \]
-At $z=X_i+\pi\mathrm{i}$ the two sides have the same residue $1-g_i$.
-The normally convergent sum changes under $z\mapsto z+2T$
-by $-nP'/P$ plus a constant, since $g_{i+n}=g_i+n$
-and $\sum_i(\phi_i-\one_{\{i\ge1\}})=-P'/P$.
-The right side has the same change up to a constant by
-$P(z+2T)=C_* e^{nz}P(z)$. The derivative of the difference is
-entire and doubly periodic, hence constant. The difference itself
-is $2\pi i$-periodic and therefore constant as claimed.
+Then $\CT B=0$. Put $\ell_i=\phi_i-\one_{\{i>0\}}$ and
+$\epsilon_i=1$ for $i>0$, $-1$ otherwise. The product gives
+\[
+ U=\sum_i\ell_i,\qquad d_i=-\CT(B\ell_i),\qquad
+ \ell_i'=\epsilon_i\ell_i+\ell_i^2 .
+\]
+For distinct $i,j$ let
+\[
+ C_{ij}=\one_{\{0<j<i\}}-\one_{\{i<j\le0\}}
+              -\sgn(j-i)c_0(|X_j-X_i|).
+\]
+Partial fractions give, up to an additive constant,
+\[
+             \ell_i\ell_j=-C_{ij}\ell_i-C_{ji}\ell_j .
+\]
+For example if $i<j$ then
+$\phi_i\phi_j=(1+c_0(X_j-X_i))\phi_i-c_0(X_j-X_i)\phi_j$.
+The two integer counts in a row sum to $i-\one_{\{i>0\}}$,
+so \eqref{eq:g} gives
+\[
+            \epsilon_i+2\sum_{j\ne i} C_{ij}=2(g_i-1).
+\]
+These expansions can be multiplied by $B$ and summed on any
+fixed circle in the annulus. The $\ell_i$ decay geometrically
+in $|i|$ there and $\sum_{j\ne i}|C_{ij}|\le |i|+O(1)$ by
+periodicity of the spacings. Constants disappear under $\CT(B\,\cdot)$.
 
-Since $\CT(P(G-G_1))=0$, integration by parts now gives
+Use $\CT(UP)=-\CT(P')=0$ and integrate by parts. The squares
+cancel, leaving just the row sums,
 \[
- \sum_i d_i(g_i-1)
- =\tfrac12\CT(P''(G-G_1))
- =-\tfrac12\CT\left(P'\frac{W}{A^2}\right)
- =-\frac{\eta}{2}(\hh+\vv).
+ \CT(UQ_*)=\CT\big(B(U^2-U')\big)
+           =2\sum_i d_i(g_i-1).
 \]
-For the last step, replace $w$ by $-w$ inside the constant term.
-Then $PW/A^2$ becomes $Q(w)/(wA_1)$ and $P'/P$ becomes
-$(E\log A)(-w)-1$. The mean of the latter under this coefficient
-extraction is $-\E[K_R\mid K_H+K_V+K_R=1]-1=\hh+\vv$.
+Replacing $w$ by $-w$ preserves the constant term. We have
+$Q_*(-w)=Q(w)/(wA_1)$ and $U(-w)=E\log(-w/A(-w))$.
+Thus $\CT(UQ_*)$ equals $\eta$ times the conditional mean of
+$K_R+1$, namely $-\eta(\hh+\vv)$.
 Finally \eqref{eq:dar} gives
 $h_H(X_i)-1=(n-1)(g_i-1)/n-b_i$.
 Apply \eqref{eq:old}.
@@ -781,6 +815,29 @@ $\Phi_H(0,\theta)=0$. By \eqref{eq:phasekernel} and $c>0$,
 $\psi_H(\theta)>-\theta$. Take $\varphi=\pi-\theta$.
 \end{proof}
 
+With the two $D$ rows of $V$, the center comparison used below
+is in fact strict for every label,
+\[
+                   (Z_i+Z_{1-i})/2<c .
+\]
+Here is the short proof. Write $g_i(Z)$ for \eqref{eq:g} with
+the array $Z$. At a maximum of the pair centers, put $j=1-i$.
+For all $l>0$ we have $Z_i-Z_{i-l}\ge Z_{j+l}-Z_j$ and the
+same inequality with $i,j$ exchanged. Thus $g_i(Z)+g_j(Z)\le2$.
+If this maximum is at least $c$, then $h_A(Z_i)+h_A(Z_j)\ge2$.
+Indeed $X_k+X_{1-k}\le2c$ for all $k$, so in the product
+formula for the two means each positive bit dominates the paired
+negative bit at the other tilt. Remove one of the two $D$ rows
+in the adjacent equation \cite[Section 4]{C} to get
+$\dot Z_i/2=g_i(Z)+D-h_A(Z_i)$. Hence every such maximizing
+pair has speed at most $2D<\dot c$. The excess above $c$ is
+a maximum of finitely many smooth functions on $T>0$ and extends
+to zero at $T=0$. A positive value would give a positive maximum
+on a compact interval starting at zero, where an active pair
+would have nonnegative excess derivative from the left.
+This is impossible. An interior tie at zero is excluded in
+the same way.
+
 \begin{proposition}\label{prop:means}
 One has $\hh<0<\vv$.
 \end{proposition}
@@ -803,8 +860,8 @@ $-w/A(-w)$ has the same description with $X$ replacing $Z$
 and geometric variables with the displayed parameters as
 successive probability ratios. In both lists each first
 parameter is at least the second by Lemma~\ref{lem:fold}
-and the comparison $Z_{1+l}+Z_{-l}\le2c$ in
-\cite[Lemma 2.2]{P}. The means have summable tails.
+and the strict refinement above of \cite[Lemma 2.2]{P}.
+The means have summable tails.
 
 Let $W$ be the mass function of either $K_V-1$ alone or
 its sum with $K_R+1$. Let $S$ be its symmetric version,
@@ -1338,23 +1395,26 @@ term in \eqref{eq:split} is strictly positive, proving
 \end{proof}
 
 \section*{Scope and checks}
-The determinant and zero formulas, the probability identity,
-the equations of motion and the adjacent-size bound used here
-are results from earlier drafts of this project.
-A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0cb302a7c1889b35fff53cda4977ceb781edee35/lean/README.md}{Lean formalization}
-verifies the reflection theorem from the force law and endpoint
-data, Lemma~\ref{lem:kernel} including strict concavity,
-the nonnegative minors of order two in Proposition~\ref{prop:foldkernel}
-for positive integer powers, Lemma~\ref{lem:angles} from the
-trajectories and the tilt identities, the block estimates and
-the reduction to analytic hypotheses. The formal construction of
-those data for the heat determinant remains open, including the
-passage to the two conditional means and the contour representation
-of the individual weights. The accompanying computations test the phase
-bound at independent angles and compare the sum of the distribution tails, the mixed
-derivative and \eqref{eq:split}. They also compute the folded weights
-by both Laurent extraction and quadrature on the arc. The proof
-uses none of these computations.
+The determinant and zero formulas, the probability identity and
+the equations of motion are results from earlier drafts of this
+project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f53aafa7392245eb1612e2ea0db6a5cea7009f74/lean/README.md}{Lean formalization}
+verifies the reduction from the analytic data to the strict mean
+inequality. It includes the partial fractions and constant terms
+in Proposition~\ref{prop:split}, the reflection theorem, the
+periodic kernel comparison with strict concavity, the two-angle
+bound, both conditional mean signs, the block estimates and the
+summation of the cumulative probabilities. For
+Proposition~\ref{prop:foldkernel} it proves the nonnegative minors
+of order two for positive integer powers. Identifying the formal
+inputs with the heat determinants remains open, including the
+construction of the trajectories, the determinant identities
+and the contour representation of the weights.
+
+The accompanying computations compare the cumulative probabilities,
+seven coefficients of the adjacent minor, the mixed derivative
+and \eqref{eq:split}. They test the phase bound at independent
+angles and compute the folded weights by Laurent extraction and
+quadrature on the arc. The proof uses none of these computations.
 The conclusion concerns the first foot. It does not assert
 a sign for the entire edge or for every foot.
 
