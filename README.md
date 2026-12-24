@@ -12,6 +12,21 @@ as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
+### Successive central heat peaks
+
+[Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Scope and checks](results/su-peaks.md)
+
+On SU(n) let zₖ = exp(2πik/n) I. For all sufficiently large n,
+each of the first ε(log n)¹ᐟ⁴ central points has a unique peak in
+time. The peaks occur in increasing order of k, at times asymptotic
+to 2π²k/n². The paper gives two correction terms and describes the
+spatial transition at each peak. The proof is analytic and gives
+no explicit value for ε or the first applicable degree.
+
+For every 1 ≤ k ≤ n/2, the time derivative at zₖ is eventually
+negative exactly when 4k < n. This last test holds in every degree.
+A classification over the entire time axis for arbitrary k remains open.
+
 ## Classification on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [LaTeX](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Independent calculation](verify/audit_classification.py)
@@ -526,6 +541,14 @@ python verify/check_reversal.py
 python verify/audit_reversal.py
 ```
 
+For the successive peaks paper, the optional check compares the
+central values and their derivatives with a character sum and tests
+the shortest-term asymptotic. Use Python 3.12 with python-flint 0.9.0.
+
+```
+python verify/audit_su_peaks.py
+```
+
 For Section 16 of the classical groups paper, run the following
 with Python 3.12 and python-flint 0.9.0. The first command verifies
 the signs and the brackets. The second compares two formulas at
@@ -658,7 +681,7 @@ The full theorems are not formalized.
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation
 that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
-The two SU(n) manuscripts both load `su-center-sections.tex`.
+The combined paper and the shorter uniform note both load `su-center-sections.tex`.
 
 ```
 pdflatex -halt-on-error su-n-heat-kernel.tex

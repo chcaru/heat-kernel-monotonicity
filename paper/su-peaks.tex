@@ -1,0 +1,734 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Successive central heat peaks on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Successive central heat peaks]{Successive central heat peaks on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60B20}
+\keywords{Heat kernel, central element, discrete Gaussian ensemble,
+nonintersecting Brownian bridges, winding number}
+
+\begin{abstract}
+At each of the first $c(\log n)^{1/4}$ nonidentity central elements
+of $\SU(n)$ the heat kernel has exactly one temporal peak for all
+sufficiently large $n$. These peaks occur in order. We compute
+two corrections to their times and a spatial profile describing the
+change of critical point. For short times Poisson summation separates
+two Gaussian matrix blocks. At intermediate times we bound winding
+probabilities from below by propagating a small tilted variance
+across neighboring ensemble sizes. The proof uses no numerical
+interpolation.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+Let $K_t$ be the density from the identity for the heat generator
+$\Delta$ on $\SU(n)$ with metric $-\tr(XY)$ and Haar probability.
+Write $z_k=e^{2\pi i k/n}I$. Inversion identifies the profiles at
+$z_k$ and $z_{n-k}$. The case $k=1$ was treated in \cite{CG} in
+every degree. Here both indices can vary.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\epsilon>0$ and $n_0$ such that for
+\[
+ n\ge n_0,\qquad 1\le k\le\epsilon(\log n)^{1/4},
+\]
+the function $t\mapsto K_t(z_k)$ has strictly positive derivative
+before a single critical time $\tau_{n,k}$ and strictly negative
+derivative afterwards. Its second derivative there is negative.
+With $p=\pi^2/3$, uniformly in this range,
+\[
+ \tau_{n,k}=\frac{2\pi^2 k}{n^2}
+ \left(1+(p-3)\frac{k}{n}
+        +\frac{1+2(3-p)(1-p)k^2}{n^2}+o(n^{-2})\right).
+\]
+In particular the times increase strictly with $k$.
+
+Spatially $z_k$ changes from a strict local minimum through a cubic
+saddle to a strict local maximum. All nearby noncentral critical
+orbits at times sufficiently close to but different from $\tau_{n,k}$
+are nondegenerate critical manifolds. There is one copy of the
+complex Grassmannian $\mathrm{Gr}_l(\C^n)$ for each index $l$ below.
+The last column counts negative normal directions.
+\[
+\begin{array}{c|c|c}
+ & l &\text{index}\\\hline
+ t<\tau_{n,k}&1\le l\le n/2&l^2\\
+ t>\tau_{n,k}&1\le l<n/2&(n-l)^2-1
+\end{array}
+\]
+At the critical time the central critical point is locally isolated.
+The spatial and temporal neighborhoods may depend on $n,k$.
+\end{theorem}
+
+Thus for every fixed positive $k$ the conclusion holds eventually.
+The theorem gives no explicit onset in degree. It leaves open the
+case of an index comparable with the degree. For comparison we give
+a sharp test at the long-time end in every degree.
+
+\begin{proposition}\label{prop:quarter}
+For $n\ge 2$ and $1\le k\le n/2$ the eventual sign of
+$\partial_t K_t(z_k)$ is negative exactly when $4k<n$.
+Otherwise it is positive. For $4k<n$ there is always at least one
+interior temporal maximum.
+\end{proposition}
+\begin{proof}
+For $n\ge3$ the leading pair of characters gives
+$2n^2\cos(2\pi k/n)e^{-t(n^2-1)/n}$ in $K_t-1$.
+If $4k=n$, the next term is from the second exterior power and
+its dual, counted once in degree four. Its cosine is $-1$.
+Indeed the fundamental Casimirs are $i(n-i)(n+1)/n$, and any
+weight with two or more columns has Casimir at least twice the
+first one, strictly above the second, by positivity of the
+fundamental inner products. The series can be differentiated
+termwise. For $n=2$ use the single defining representation.
+For $4k<n$ the kernel tends to zero at short time by off-diagonal
+decay and tends to one from above at large time. It therefore
+attains a maximum inside the time axis.
+\end{proof}
+
+\subsection*{Two ingredients}
+For $T=\pi^2/t$ of order $n^2/k$ the shortest Poisson terms have
+$k$ shifted coordinates. A Gaussian integral controls all of them
+together. It gives the peak, but cannot exclude later peaks.
+We use a convex bridge estimate and then a lower bound for the
+Fourier coefficients of a discrete Gaussian determinant. In the
+normalization of Liechty and Wang \cite[(185)--(186)]{LW}, their
+duration is $2nt$. Their Theorem~1.2(c) gives the discrete Gaussian
+limit of the winding law for fixed supercritical duration and fixed
+winding. We need a lower bound with both parameters moving, and
+control after weighting by the Casimir. Sections~\ref{sec:gaps}
+and~\ref{sec:late} give a direct argument.
+
+\section{Two Gaussian blocks at short times}\label{sec:short}
+Write $N=n^2-1$, $c=nN/12$, $m=n-k$, $q=km/n$,
+$u=T/n^2$ and $h=n/\sqrt{2T}$. On a line through $z_k$ put
+\[
+ Y=\diag(1/n,\ldots,1/n,1/n-1),\qquad
+ F(T,D)=K_{\pi^2/T}\big(z_k\exp(2\pi i D Y)\big).
+\]
+We will use complex neighborhoods to control derivatives.
+Throughout this section $1\le k\le(\log n)^{1/4}$.
+
+\begin{proposition}\label{prop:profile}
+For real $T\ge n^2/(4k)$ one has
+\begin{equation}\label{eq:main}
+ F(T,0)=C_{n,k}T^{N/2+km}
+ \exp\{c\pi^2/T-qT-kh^2\}(1+O(n^{-1/4})),
+\end{equation}
+where $C_{n,k}>0$ is independent of $T$. The relative error has
+the same bound on the disk of radius $T/10$ around each such $T$.
+For $1/4\le ku\le1$ and $D=d/n$,
+\begin{equation}\label{eq:edge}
+ \frac{F(T,d/n)}{F(T,0)}
+ =e^{-u d^2+2ukd}(1+2ud)^{-k}(1+O(n^{-1/4})).
+\end{equation}
+The latter estimate holds for complex $d$ at distance at most
+$k/20$ from the real interval $[0,2k]$.
+\end{proposition}
+
+\subsection{The transform}
+We include the details since the common translation and the sign
+of the shift affect the spatial profile. Put
+$\rho_j=(n+1-2j)/2$, $\Vd(x)=\prod_{i<j}(x_i-x_j)$.
+Let $w$ be uniform on the probability simplex in $\R^n$.
+For $\mu=\rho+\lambda-\overline{\lambda}\mathbf1$, with
+$\lambda$ a partition ending in zero, the ratio of the character
+at $\exp(2\pi i D Y)$ to its dimension is
+\[
+ \left(\frac{\pi D}{\sin\pi D}\right)^{n-1}
+        \E_w e^{-2\pi iD\langle w,\mu\rangle}.
+\]
+Indeed the expectation is $(n-1)!$ times the divided difference
+of $x\mapsto e^{-2\pi iD x}$ at the $\mu_j$, divided by
+$(-2\pi iD)^{n-1}$. This follows by integrating over successive
+simplex coordinates, or by expanding the exponential and using
+$\E\prod w_i^{r_i}=(n-1)!\prod r_i!/(n-1+\sum r_i)!$.
+Expanding the confluent Weyl alternant along its distinct row
+gives the quotient of this expression by its value at $\rho$,
+which is $(\sin\pi D/(\pi D))^{n-1}$ by the binomial theorem.
+
+The central character is
+$(-1)^{k(n-1)}e^{-2\pi i k\mu_1}$ since $\mu_i-\mu_j$ are integers.
+Extend the sum with the squared dimension to all of the weight
+lattice by permutation symmetry. Singular points contribute zero.
+Apply Poisson summation on the trace-zero hyperplane with dual
+lattice $\{a\in\Z^n:\sum a_i=0\}$, absorbing $k e_1$ into the
+dual variable. Write $v^\circ=v-\bar v\mathbf 1$.
+Rescale the integration variable by $1/\sqrt{2t}$. Up to a
+positive constant depending only on $n$, the result is
+\begin{align}
+ F(T,D)&=(-1)^{k(n-1)}T^{N/2} e^{c\pi^2/T}
+       \left(\frac{\pi D}{\sin\pi D}\right)^{n-1}
+       \sum_{\sum a_i=k} I_a(T,D),\label{eq:poisson}\\
+ I_a(T,D)&=e^{-T|a^\circ|^2}\E_{x,w}
+  \left[\Vd(x-i\sqrt{2T}a)^2
+    e^{-2TD\langle a^\circ,w\rangle
+           -i\sqrt{2T}D\langle x^\circ,w\rangle}\right].\notag
+\end{align}
+Here $x$ has independent real standard Gaussian coordinates.
+The Vandermonde and projection ignore the added scalar coordinate.
+The exponent of $T$ uses the $n-1$ dimensional Gaussian and the
+degree $n(n-1)$ of the squared Vandermonde. The formula follows
+by moving the Gaussian contour by $-i\sqrt{2T}a^\circ$,
+with the $D$ term left in the integrand. The integrands are entire
+and Gaussian decay justifies the shift. The estimates below also
+give normal convergence in the indicated neighborhoods.
+
+
+\subsection{Discarding the longer vectors}
+Let $Z_j$ be the expectation of $\Vd^2$ for $j$ independent
+standard Gaussians. Expanding the determinant of the monic Hermite
+polynomials gives $Z_j=j!\prod_{i=0}^{j-1}i!$. The shortest $a$
+have $k$ ones and the other entries zero. Divide the sum in
+\eqref{eq:poisson} by
+\[
+ \binom nk e^{-qT}(-2T)^{km}Z_k Z_m.
+\]
+The sign cancels $(-1)^{k(n-1)}$ since $k(k-1)$ is even.
+After this division the sum of the longer terms is
+$O(e^{-|T|/4})$ in both regions of the proposition, for large $n$.
+
+Here is a bound proving the last assertion. Set $s=\sum a_i^2$,
+so $s\ge k+2$ for a longer term, and let $l$ count its nonzero
+entries. Keep the zero block Vandermonde intact, absorbing it into
+the Gaussian law at cost $Z_{n-l}\le Z_m$. At most $nl$ other
+differences occur. Each has modulus bounded by
+$C(|x|+\sqrt{|T|s})$ for an absolute $C$. Under the changed law
+$|x|^2$ is chi-squared with $(n-l)^2+l$ degrees of freedom by
+homogeneity. In the profile region the extra exponential has modulus
+at most $\exp(Cn\sqrt s+C\sqrt k\,|x|)$, since $|D|\le 3k/n$.
+It is one for $D=0$. The moment of order $4nl$ of $|x|$ has
+$4nl$-th root $O(n)$ by the chi-squared moment formula, and
+$\E e^{C\sqrt k\,|x|}\le e^{O(n\sqrt k+k)}$ by completing a
+square (use $C\sqrt k\,|x|\le \sqrt k\,|x|^2/(4n)+C^2 n\sqrt k$).
+Cauchy--Schwarz therefore bounds a normalized term by
+\[
+ \exp\{-(s-k)\Re T+C'ns\log(n+|T|)\}.
+\]
+Here $l\le \min(n,s)$ and $l\log(s+1)=O(s\log(2n))$.
+There are at most $(2n)^s$ vectors of squared length $s$
+up to a factor two, by encoding at most $s$ signed unit steps.
+Since $s/(s-k)\le1+k/2$ and $|T|\ge 0.9 n^2/(4k)$, the negative
+term absorbs the costs uniformly. A geometric sum proves the claim.
+
+\subsection{The leading integral}
+After division the shortest terms at $D=0$ give $\E P$, where
+\[
+ P=\prod_{i=1}^k\prod_{j=1}^m
+          (1+i h(x_i-y_j)/n)^2.
+\]
+Now $x_i,y_j$ are the eigenvalues of independent standard Hermitian
+Gaussian matrices $A,B$ of sizes $k,m$. Their densities are proportional
+to $e^{-\tr A^2/2}$ and $e^{-\tr B^2/2}$ for the trace metric.
+This follows from diagonalization and the two remaining Vandermondes.
+Put
+\[
+ P_0=\exp(2ih\tr A+k h^2).
+\]
+Uniformly in the stated complex disks we have
+\begin{equation}\label{eq:P}
+ \|P-P_0\|_2\le n^{-1/2+o(1)},\qquad
+ \E P_0=e^{-kh^2}.
+\end{equation}
+In all the estimates here $e^{O(k^2)}$ and fixed powers of $k$
+are $n^{o(1)}$. To check the first inequality, the elementary bound
+$|1+z|^2\le \exp(2\Re z+|z|^2)$ gives
+\[
+ |P|\le \exp\left(
+ 2\Re\left(\frac{ih}n(m\tr A-k\tr B)\right)
+ +\frac{2|h|^2}{n^2}(m\tr A^2+k\tr B^2)\right).
+\]
+Thus every fixed moment of $|P|$ and $|P_0|$ is at most
+$e^{O(k^2)}$, using $|h|=O(\sqrt k)$ and the Gaussian and
+chi-squared moment generating functions. Except on an event of
+probability $e^{-\Omega(n)}$ both operator norms are $O(\sqrt n)$.
+Indeed use a $1/4$-net of at most $9^{2n}$ unit vectors obtained
+by packing. The norm is at most twice the largest absolute
+quadratic form on the net, each form being standard normal.
+On this event of bounded norms expand the logarithm of each factor
+around one. The error after the quadratic term is
+$O(km(|h|/\sqrt n)^3)$. The linear term is
+$2ih(m\tr A-k\tr B)/n$ and the quadratic term is
+\[
+ \frac{h^2}{n^2}
+       (m\tr A^2+k\tr B^2-2\tr A\tr B).
+\]
+Together these differ from $2ih\tr A+kh^2$ by $n^{-1/2+o(1)}$
+in $L^4$, since $\tr A,\tr B$ have variances $k,m$ and
+$\tr A^2,\tr B^2$ have chi-squared laws with $k^2,m^2$ degrees
+of freedom. Apply $|e^z-e^w|\le |z-w|(|e^z|+|e^w|)$ and
+Cauchy--Schwarz. On the exceptional event use the fourth moment
+bounds directly. This proves \eqref{eq:P}, including its second
+identity by the normal transform. It proves \eqref{eq:main} since
+$|e^{-kh^2}|\ge e^{-O(k^2)}$.
+
+\subsection{The spatial factor}
+For $D=d/n$ in the profile region, let $W$ be the sum of the
+simplex weights in the first block. It has the beta law with
+parameters $k,m$. Conditional on $W$, the normalized weights in
+each block are independent uniform simplex variables. Thus inside
+the expectation with $P$ the extra factor can be written
+\[
+ e^{-2ud(nW-k)}e^{-i\sqrt{2u}d\,Z},\quad
+ Z=W A_{11}+(1-W) B_{11}-(\tr A+\tr B)/n.
+\]
+Indeed the squared moduli of a Haar unit vector have the simplex
+law by normalizing independent complex Gaussians. Apply independent
+unitary conjugations to the blocks, which preserve $P$.
+
+This extra factor is bounded in $L^2$ by $e^{O(k)}$.
+For the first exponential use $-2u\Re d\le 1/10$ and
+$\E e^{s nW}\le(1-s)^{-k}$ for $0\le s<1$, directly from
+the beta moments. For the second use conditional Gaussianity and
+$u|d|^2=O(k)$. Thus we can replace $P$ by $P_0$ at cost
+$n^{-1/2+o(1)}$. We can also replace $Z$ by $B_{11}$ at that cost:
+$\|Z-B_{11}\|_4=O(k/n+1/\sqrt n)$ by the same moments, and
+the exponential difference estimate applies with H\"older's
+inequality (the first exponential has bounded fourth moment up to
+$e^{O(k)}$). Finally $nW$ can be replaced by a gamma variable $G$
+of shape $k$ and rate one. In the coupling $G=W R$ with $R$
+independent gamma of shape $n$, $\|nW-G\|_2=O(k/\sqrt n)$.
+Use the same exponential difference bound with the gamma transform.
+
+The three remaining variables $\tr A,B_{11},G$ are independent.
+Their transforms give $e^{-kh^2}$ times the right side of
+\eqref{eq:edge} without the error factor. The modulus is at least
+$e^{-O(k^2)}$. The sine prefactor in \eqref{eq:poisson} is
+$1+O(k^2/n)$. This proves Proposition~\ref{prop:profile}.
+
+\subsection{Locating the maximum}
+On $T\ge n^2/(4k)$, Cauchy's estimates in \eqref{eq:main} give
+\begin{align*}
+ T\partial_T\log F(T,0)
+ &=N/2+km-qT-c\pi^2/T+kn^2/(2T)+O(n^{-1/4}),\\
+ T^2\partial_T^2\log F(T,0)
+ &=-N/2-km+2c\pi^2/T-kn^2/T+O(n^{-1/4})<0 .
+\end{align*}
+The first expression is positive at $n^2/(4k)$ and negative
+at $n^2/k$, and the unscaled derivative decreases strictly.
+There is a unique critical point in this range, a nondegenerate
+maximum. At this point write $R=2kT/n^2$. With $p=\pi^2/3$,
+\[
+ 0=1-n^{-2}+2(k/n)(1-k/n)-(1-k/n)R
+     -p(k/n)(1-n^{-2})/R+2(k/n)^2/R+O(n^{-9/4}).
+\]
+Expanding at $R=1$ gives
+\[
+ R=1+(3-p)k/n+\big((1+p)(3-p)k^2-1\big)/n^2+o(n^{-2}).
+\]
+Indeed the derivative in $R$ is bounded away from zero for the
+explicit part on $[1/2,2]$ and the cubic error is $O(k^3/n^3)$.
+Inversion gives the claimed time expansion, which separates the
+successive critical times uniformly.
+
+At the peak, the third and fourth derivatives in $d$ at zero
+of the logarithm in \eqref{eq:edge} are respectively
+\[
+ -2k(2u)^3+O(n^{-1/4}k^{-3}),\qquad
+ 6k(2u)^4+O(n^{-1/4}k^{-4}).
+\]
+These have opposite strict signs. The Hessian is scalar with trace
+$\partial_t K_t$ by conjugation invariance. The local argument
+of \cite[Section~15]{CG} therefore applies verbatim in coordinates
+$z_k e^{iX}$. More explicitly the cubic is a nonzero multiple of
+$\tr X^3$. The quartic at the peak has negative spherical mean
+by the second time derivative, and is positive in the tested
+direction. As a linear combination of $\tr X^4$ and $(\tr X^2)^2$
+it is negative on equal blocks. The divided differences of diagonal
+gradients then exclude three distinct eigenvalues. The two-block
+equation and normal Hessian calculation in that section give the
+orbits and indices in Theorem~\ref{thm:main}.
+
+
+\section{A lower bound for moving winding numbers}\label{sec:gaps}
+
+We first give the estimate independent of the central peak problem.
+In this section $b=nt$ and the size $j$ varies at fixed $t$.
+Use the shifted discrete Gaussian determinant
+\[
+ H_j(s)=\sum_{\substack{x_1>\cdots>x_j\\
+        x_i\in\Z+(j-1)/2+s}}
+       \Vd(x)^2 e^{-t\sum x_i^2},\qquad
+ h_j(w)=H_j(s)/\int_0^1H_j(v)\,dv,\quad w=e^{2\pi i s}.
+\]
+We use $w$ as the argument of $h_j$ and write
+$h_j(w)=\sum_{d\in\Z}c_{j,d}w^d$. Put $b_j=jt$, $a_j=\pi^2/b_j$.
+By \cite[Lemma~10.1]{CG},
+\[
+ c_{j,d}=e^{-a_j d^2}\frac{K_t^{(j)}(z_d)}{K_t^{(j)}(e)}>0
+\]
+where the superscript denotes size and $z_d$ is taken at that size.
+The ratio $c_{j,d}/h_j(1)$ is the probability of winding $d$
+in \cite{LW}. We will prove the following bound.
+
+\begin{theorem}\label{thm:winding}
+There are absolute constants $C,C_0$ such that for $b\ge 5.6$,
+$d\ge1$ and $n\ge C_0(d^2+\sqrt b+1)$,
+\[
+ c_{n,d}\ge \exp\{-C(d^4+d^2\sqrt b)\}.
+\]
+\end{theorem}
+
+The point of this estimate is the absence of $n$ in its exponent.
+We use three identities from \cite[Sections~10--13]{CG}. The
+factorization in Theorem~11.1 there reads
+\begin{equation}\label{eq:factor}
+ \frac{h_j(w)}{h_j(1)}=\prod_l
+ \frac{(1+\alpha_l w)(1+\alpha_l/w)}{(1+\alpha_l)^2},
+ \qquad 0<\alpha_l<1,\quad \sum_l\alpha_l<\infty .
+\end{equation}
+The coefficients are symmetric and log concave. At a real shift
+let $S=\sum x_i$ for the ensemble normalized from $H_j(s)$.
+The shift identity and the symmetric variance estimate are
+\begin{align}
+ r_j(s)&=1+\frac{\partial_s^2\log H_j(s)}{2b_j}
+       =\frac{2t}{j}\Var_{j,s} S
+       =\frac{2t}j\frac{H_{j-1}(s+1/2)H_{j+1}(s+1/2)}{H_j(s)^2},
+         \label{eq:toda}\\
+ 0<r_j(0)&<\min(1,\pi^2/(2b_j)).\label{eq:var}
+\end{align}
+The bilinear identity obtained by clearing denominators extends
+holomorphically to $\C^\times$.
+
+\subsection{The constant in the bilinear identity}
+Divide $h_j$ by its geometric mean $G_j$ on the unit circle and
+write $f_j=h_j/G_j$. On that circle $h_j$ is positive. Indeed it
+is a convex combination of the periodized Gaussians
+$\sqrt{b_j/\pi}\sum_{\ell\in\Z}e^{-b_j(\ell+s+v)^2}$
+with various shifts $v$, by grouping common translations. Thus for
+$b_j\ge5.5$ we have $e^{-C b_j}\le G_j\le1$, using a nearest
+term and Jensen's inequality. With $D=w\partial_w$, write
+\begin{equation}\label{eq:bilinear}
+ f_j^2-2a_j(f_jD^2 f_j-(Df_j)^2)
+       =A_j f_{j-1}(-w) f_{j+1}(-w),\qquad
+ \log A_j=\int_0^1\log r_j(s)\,ds.
+\end{equation}
+This follows by taking real logarithms on the circle in
+\eqref{eq:toda} and integrating.
+
+\begin{lemma}\label{lem:gap}
+There is an absolute $\delta>0$ with $\log A_j\le-\delta$ for
+$j\ge2$ and $b_j\ge5.5$.
+\end{lemma}
+\begin{proof}
+The mean of $r_j$ is one, and $r_j(0)<0.9$ by \eqref{eq:var}.
+On any compact interval of $b_j$ the periodized Gaussian description
+gives uniform bounds on the first three derivatives of $h_j$ in
+$s$ and a positive lower bound. Hence $r_j\le0.95$ on a fixed
+interval around zero for such $b_j$.
+
+For completeness put $L_i=H_i(1/2)/H_i(0)$. From
+\eqref{eq:factor}, $\log(1-x)\le-x$ and \eqref{eq:toda},
+\[
+ L_i\le\exp(-b_i(1-r_i(0))/\pi^2).
+\]
+Taking the ratio of \eqref{eq:toda} at zero and the half shift
+and using $\Var_{j,1/2} S\le0.26j^2$ from \cite[Lemma~12.1]{CG}
+gives, for $B=b_j\ge5.5$,
+\begin{equation}\label{eq:r}
+ r_j(0)=r_j(1/2)L_{j-1}L_{j+1}L_j^2
+     \le0.52 B e^{2-4B/\pi^2}.
+\end{equation}
+For $|s|\le1/100$ take $Y=S/j$ under shift zero. Then $r_j(s)$
+is $2B$ times the variance of $Y$ after tilting by $e^{-2BsY}$.
+The normalizer is at least one by symmetry. On $|Y|\le2$ the
+tilted second moment is bounded by $e^{0.04B}r_j(0)/(2B)$.
+The rest is $O(e^{-3B})$ by conditioning on a common translation
+class, dividing the Gaussian sum by a nearest term at distance
+at most $1/2$ and summing the tail beyond 2. Thus $r_j(s)\to0$
+uniformly on this interval as $B\to\infty$. Integrating the
+nonnegative function $r_j-1-\log r_j$ proves the lemma.
+\end{proof}
+
+\subsection{Propagation under exponential tilt}
+Give the integer $l$ probability proportional to $c_{j,l}e^{ly}$
+and denote its variance by $V_j(y)$. Put $L_j^*(y)=\log f_j(e^y)$,
+so $(L_j^*)''=V_j$. By \eqref{eq:factor} this law is a sum of
+independent signed Bernoulli variables, now with tilted odds.
+A Bernoulli variable of variance $v$ has parity bias of modulus
+$\sqrt{1-4v}$. Its variance changes by a factor at most
+$e^{|z|}$ when its log odds change by $z$. Hence
+\[
+ \frac{|f_j(-e^y)|}{f_j(e^y)}\le e^{-2V_j(y)},\qquad
+ V_j(y+z)\le e^{|z|}V_j(y).
+\]
+
+Write $\Delta_j$ for the second difference in size,
+$\Delta_j L_j^*=L_{j-1}^*+L_{j+1}^*-2L_j^*$.
+At $w=e^y$, divide \eqref{eq:bilinear} by $f_j(e^y)^2$.
+At $w=-e^y$ use the same divisor. The two left sides are
+respectively
+\[
+ 1-2a_jV_j,\qquad
+ \E[(-1)^{X+X'}(1-a_j(X-X')^2)],
+\]
+where $X,X'$ are independent with the tilted law.
+The second is at most $1+2a_jV_j$. Using both identities gives
+\begin{align}
+ 1-2a_jV_j&\le A_j e^{\Delta_j L_j^*}\le 1+2a_jV_j,\label{eq:difference}\\
+ 1-2a_jV_j&\le(1+2a_jV_j)e^{-2(V_{j-1}+V_{j+1})}.\label{eq:spread}
+\end{align}
+In particular for sufficiently small $V_j$ with $b_j\ge5.5$,
+each neighbor has variance at most $6 V_j$.
+
+We spell out how to pass from \eqref{eq:difference} to coefficients.
+If $V_j(y)\le\eta$ for small absolute $\eta$, let $l_j$ be a nearest
+integer to the tilted mean. Then
+$\Pr(X\ne l_j)\le4V_j(y)$ by Chebyshev's inequality. The integer
+is unique and stays the same on $[y-1,y+1]$ since there the
+variance is at most $e\eta$ and a half-integral mean costs at
+least $1/4$ in variance. Thus on this interval
+\[
+ L_j^*(v)=a_j^*+l_j v+O(\eta),\qquad
+ a_j^*=\log(c_{j,l_j}/G_j).
+\]
+If this holds at three adjacent sizes, \eqref{eq:difference} gives
+$\Delta_j L_j^*(v)=-\log A_j+O(\eta)$ throughout. Subtract the
+values at $y+1$ and $y$ to get $\Delta_j l_j=0$ by integrality.
+Consequently $\Delta_j a_j^*\ge\delta/2$ by Lemma~\ref{lem:gap}
+on fixing $\eta$ small enough. No error proportional to $y$ remains.
+
+In particular, if $V_n(y)\le\eta 6^{-L}$, where $L$ is a positive
+integer and $b_j\ge5.5$, $j\ge2$ for $|j-n|\le L$, then
+\eqref{eq:spread} propagates the estimate $V_j(y)\le\eta$ over
+these sizes. Summing the second differences, with $b_j\le 2b$,
+gives
+\begin{equation}\label{eq:propagate}
+ \log c_{n,l_n}\le a_n^*
+ \le (a_{n-L}^*+a_{n+L}^*)/2-\delta L^2/4
+ \le C b-\delta L^2/4 .
+\end{equation}
+Here $c_{j,l}\le1$ and $G_j\ge e^{-C b_j}$.
+
+\subsection{Bounding successive ratios}
+Put $U_i=\log(c_{n,i-1}/c_{n,i})$, so $U_0=-U_1$ and
+the $U_i$ are nondecreasing. For $i\ge1$ take
+$y=(U_{i-1}+U_i)/2$ and $g=U_i-U_{i-1}$. Relative to the term
+$i-1$, terms at distance $s$ cost at most $e^{-sg/2}$.
+For $g\ge4$ this gives $V_n(y)\le C e^{-g/2}$ by summing
+$s^2$ times the two geometric tails. For large $g$ the nearest
+mean integer is $i-1$.
+
+For $i=1$ set $P=0$, otherwise put
+$P=\sum_{l=1}^{i-1}U_l\le(i-1)U_{i-1}$. Choose
+$L=\lceil C_1\sqrt{b+P+1}\rceil$ with $C_1$ large enough
+that the last bound of \eqref{eq:propagate} is below $-P$.
+Whenever $L\le n/100$, all the required sizes have $b_j\ge5.5$.
+Since $\log c_{n,i-1}=-P$, we conclude $g\le C_2\sqrt{b+P+1}$
+by contraposition.
+It follows inductively that
+\[
+ U_i\le C_3(i^3+i\sqrt b),\qquad 1\le i\le d .
+\]
+Indeed the first step bounds $2U_1$. Given the preceding bound
+the proposed $L$ is at most $C_4(1+\sqrt{C_3})(i^2+\sqrt b+1)$,
+using $i b^{1/4}\le(i^2+\sqrt b)/2$. The increment bound for
+$U_i$ has the same form. First take $C_3$ large enough to absorb
+this increment, then $C_0$ large enough that $L\le n/100$ at
+every step. Summation proves Theorem~\ref{thm:winding}.
+
+
+\section{Excluding later critical times}\label{sec:late}
+
+We prove $\partial_t K_t(z_k)<0$ for $t\ge4\pi^2 k/n^2$
+in the range of Theorem~\ref{thm:main}.
+
+\subsection{The bridge range}
+For $b=nt\le5.6$ use \cite[Lemma~9.1]{CG} at the traceless
+logarithm $2\pi\diag((k/n-1)I_k,(k/n)I_m)$ of squared norm
+$4\pi^2q$. The probability of a Euclidean bridge staying in
+the convex domain of eigenvalue spread less than $2\pi$ decreases
+with its noise scale. The resulting estimate, extended by continuity
+to the boundary, is
+\[
+ \partial_t\log K_t(z_k)\le c-\frac N{2t}+\frac{\pi^2 q}{t^2}.
+\]
+We need $b(6-b)>12\pi^2 km/N$. By concavity it suffices to
+test $4\pi^2 k/n$ and $5.6$, where this holds uniformly
+since $k/n=o(1)$.
+
+\subsection{Removing the common translation}
+Use the ensemble at size $n$, shift zero, and put
+\[
+ Q=\sum x_i^2,\quad C=Q-S^2/n-c,\quad
+ Y=S/n,\qquad \Theta(y)=\sum_{\ell\in\Z}e^{-b(\ell+y)^2}.
+\]
+Write $J=\E C$. Grouping common translations in the character
+expansion as in \cite[Lemma~10.1]{CG} gives
+\begin{align*}
+ \frac{K_t(z_k)}{K_t(e)}&=
+ \frac{\E[\cos(2\pi k Y)/\Theta(Y)]}{\E[1/\Theta(Y)]},\\
+ \frac{\partial_t K_t(z_k)}{\partial_t K_t(e)}&=
+ \frac{\E[C\cos(2\pi kY)/\Theta(Y)]}{\E[C/\Theta(Y)]}.
+\end{align*}
+Indeed $C$ is the Casimir and $Y$ modulo one is the central
+charge divided by $n$. Division by $\Theta$ cancels the weight
+from translating all the coordinates by an integer. Since
+$\partial_t K_t(e)<0$ we want positivity in the second formula.
+
+We use the following bounds from \cite[Section~12]{CG} for
+$b\ge5.6$ and large $n$:
+\begin{equation}\label{eq:cost}
+ J/n^2>0.9 n e^{-b}-r_n(0)/(2bn),\quad
+ \Var C=O(n^4),\quad
+ \Cov(C,S^2)\le C' n^2\Var S .
+\end{equation}
+For clarity, the first is the lattice move estimate there.
+Writing $R=\Var S$ and $R_\pm=\Var_{n\pm1,1/2} S$, the identities
+used in that section give
+$\Var(S^2)=R(R_++R_-)$ and
+$\Cov(C,S^2)=R((1-1/n)R_+-(1+1/n)R_-)$. Also
+$\Var Q=R(R_++R_-)$: in the orthogonal polynomial determinant
+for the ensemble, multiplication by $Q$ raises one degree by
+two or preserves or lowers it. At the symmetric lattice only the
+raises of the last two degrees survive after centering. Their
+squared norm ratios are $R R_-$ and $R R_+$ by the monic
+three-term recurrence. Thus the last two bounds in \eqref{eq:cost}
+follow from $R_\pm=O(n^2)$ and $R=n^2r_n(0)/(2b)$.
+
+\subsection{From a winding probability to a derivative}
+First let $5.6\le b\le B_0\log(2k)$, where $B_0$ is an absolute
+constant to be fixed. By Theorem~\ref{thm:winding},
+\[
+ K_t(z_k)/K_t(e)\ge c_{n,k}\ge \exp(-C_{B_0} k^4).
+\]
+For $b\ge5.6$ one has $e^{-b/4}\le\Theta(y)\le\Theta(0)<2$,
+by a nearest term and Poisson summation. In the numerator of the
+second ratio, replacing $C$ by $J$ thus gives at least
+$J e^{-C_{B_0} k^4}/2$. By Cauchy--Schwarz and \eqref{eq:cost}
+the error is $O(n^2 e^{b/4})$, while $J\ge0.8n^3e^{-b}$.
+After $B_0$ is fixed take $\epsilon$ so small that
+$C_{B_0}\epsilon^4<1/2$. The main term dominates uniformly.
+
+\subsection{Growing scaled times}
+Let $B_0\log(2k)\le b\le(21/20)\log n$. Still
+$J\ge0.8 n^3 e^{-b}$. By \eqref{eq:r} and \eqref{eq:cost},
+\[
+ M=\frac{\E[C Y^2]}{J}\le
+     C' e^{-4b/\pi^2}(1+e^b/n).
+\]
+For every $y$,
+\[
+ \frac{\Theta(0)}{\Theta(y)}\cos(2\pi k y)
+      \ge 1-64 k^2 e^{b/4}y^2 .
+\]
+On $|y|\le1/(4k)$ use nonnegativity and the quadratic bound
+for the cosine. Outside this interval use the bound on the
+theta quotient. Now $e^b/n\le e^{b/21}$ and
+$4/\pi^2-1/4-1/21>0.1$. Hence
+$64k^2 e^{b/4}M<1$ on choosing $B_0$ sufficiently large.
+Multiplying by $C$ and averaging proves the desired sign.
+
+\subsection{The spectral tail}
+At $b=(21/20)\log n$ we use the tensor degree
+$d=\sum_{i=1}^{n-1}\min(i,n-i)a_i$ for Dynkin labels $a_i$.
+Write $D_\lambda$ for the dimension and $C_\lambda$ for
+the Casimir. We record the estimate
+\[
+ \log\sum_\lambda D_\lambda^2 e^{d-b C_\lambda/n}
+       =O(n^{19/20}) .
+\]
+For columns of small height $r=\min(i,n-i)\le n/b$, split
+at the middle into the two dual sides. By the Cartan product
+bound the dimension is at most the product of their dimensions.
+The Casimir is superadditive and a column contributes at least
+$r(n-r)$. On either side Cauchy's identity for Schur polynomials
+bounds the sum by $(1-e^{2-b})^{-n^2}$, using degree equal
+to the number of boxes on that side. For larger columns use
+$\binom nr\le(en/r)^r\le(eb)^r$ one column at a time. Each
+costs at most $\exp(r(3+2\log b-b/2))\le e^{-br/4}$ for
+large $n$. Geometric summation costs $o(1)$ in the logarithm.
+
+The real central character factor is nonnegative for $d\le n/(4k)$,
+since its angle modulo $2\pi$ has absolute value at most $2\pi k d/n$.
+The leading pair gives at least $n^2(n-1/n)e^{-b}$ in
+$-\partial_t K_t(z_k)$ for large $n$. Since
+$C_\lambda\le n(d+d^2/n)$ by the triangle inequality for weights,
+the tail in absolute value is at most
+\[
+ O(n)\exp\{-n/(8k)+O(n^{19/20})\},
+\]
+using $(d+d^2/n)e^{-d/2}=O(1)$. This is negligible uniformly
+in the stated range of $k$. Every tail summand decays faster
+than the leading pair as $b$ increases. This finishes the proof
+of Theorem~\ref{thm:main}.
+
+\section{A consequence on the cut locus}
+
+For $0\le D\le1$ lift $z_k\exp(2\pi i D Y)$ by taking
+the first $n-1$ entries in turns equal to $(k+D)/n$ with one
+subtracted from $k$ of them, and the last equal to $(k+D)/n-D$.
+The spread is one and the sum zero. This gives a minimizing
+logarithm $x$ after multiplication by $2\pi$. Averaging its first
+$n-1$ coordinates as in \cite[Lemma~4.2]{CG} gives
+\[
+ R_t(x)=\left(D-\frac{k}{n-1}\right)\partial_D F(T,D),
+\]
+where $R_t$ is the derivative under radial dilation.
+Thus the point $D=k/(n-1)$ is a necessary stationary point
+of the edge for geodesic decrease.
+
+In the range of \eqref{eq:edge}, differentiation at $d=nk/(n-1)$
+gives
+\[
+ \partial_d\log F(T,d/n)
+   =-\frac{2uk}{1+2uk}+o(1)<0
+\]
+uniformly by Cauchy's estimate. Hence each such edge detects a
+rise just before its perpendicular foot in this time range.
+There is also a single explicit choice $d=k/2$. Writing $v=ku$,
+\[
+ \partial_d\log F(T,d/n)\big|_{d=k/2}
+       =v-\frac{2v}{1+v}+o(1).
+\]
+In particular for $1/4\le v\le3/4$ the radial derivative divided
+by the kernel is bounded below by a positive absolute constant
+times $k$. This describes genuine increases at the successive
+transitions, including the critical times themselves.
+It does not establish a sign for the same edge at all times in
+every degree.
+
+\section*{Scope and disclosure}
+The estimates are asymptotic in $n$. The analytic inputs from
+\cite{CG} are the bridge comparison, the determinant identities,
+zero factorization, variance and energy bounds, and the local
+critical orbit argument. No interval verification in that paper
+enters the proof. Artificial intelligence contributed substantially
+to the proofs, checks and writing, including generation of this draft.
+The results have not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{CG}
+C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact
+classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/eb6ae12237edbbde03768df9e9f4336c7365d864/paper/su-n-heat-kernel.pdf}{revision \texttt{eb6ae12}}.
+
+\bibitem{LW}
+K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian motions on
+the unit circle}, \arxiv{1312.7390}. Theorem and equation numbers
+refer to the arXiv version.
+\end{thebibliography}
+\end{document}

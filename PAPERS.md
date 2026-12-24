@@ -65,6 +65,27 @@ The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob
 and [original addendum](paper/higher-su.pdf) remain useful as
 independent calculations in lower degrees. Both are superseded.
 
+### Successive central heat peaks on SU(n)
+
+[Paper](paper/su-peaks.pdf) · [Source](paper/su-peaks.tex) · [Checks and scope](results/su-peaks.md)
+
+A candidate for a separate follow-up after the classical groups paper.
+It uses that paper's analytic estimates and local orbit argument.
+Its main contributions are a growing range of central indices, a
+two-block Gaussian integral, and a lower bound on moving winding
+probabilities. Submit the short uniform note only as supporting
+material for the classical groups paper.
+
+Check the contour shift and the relative error after the oscillatory
+Gaussian integral in Proposition 2.1. Review the geometric mean
+normalization in Section 3 and the passage from small tilted variance
+to second differences of coefficient logarithms. The winding law for
+fixed supercritical duration and fixed winding is in
+[Liechty and Wang, Theorem 1.2](https://arxiv.org/pdf/1312.7390#page=8).
+The proof here needs uniform lower bounds with changing parameters
+and an estimate for the Casimir-weighted sum. No explicit lower
+cutoff in degree follows from the asymptotic argument.
+
 ### Isolated times of geodesic heat kernel decrease in type C₃
 
 [Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial audit](verify/audit_c3.py)
@@ -294,7 +315,8 @@ and the interval primitives they import.
   The central test bypasses that question. Can one give a single
   argument for all n ≥ 4? Can the first central transition and the
   fixed edge test each be proved analytically in degrees 5–48?
-  What are the time profiles at the other central elements?
+  Is the threshold 4k < n for eventual decline also the exact
+  threshold for a unique temporal peak in every degree?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles
