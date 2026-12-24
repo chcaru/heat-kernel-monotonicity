@@ -1,5 +1,5 @@
 /-
-From the zero motion (11)–(12) and logarithmic field (8) to the full
+From the zero motion (11)–(12) and logarithmic field (7) to the full
 weighted inequality (27), with no assumed reflection or gap estimates.
 -/
 import FirstFoot.FourVelocity

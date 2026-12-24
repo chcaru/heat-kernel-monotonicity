@@ -260,123 +260,125 @@ Apply \eqref{eq:old}.
 
 \section{Reflections of the moving zeros}\label{sec:motion}
 
-We record the comparisons used below, including the form with
-a reflection fixing a site. For the array $X$,
-\cite[Theorem 2.1 and the velocity lemma]{C} gives
+We prove the reflection inequalities by following the largest
+violation of a proposed order. The reflection used to group the
+forces depends on which side of that violation a source occupies.
+
+For the array $X$, \cite[Theorem 2.1]{C} gives
 \begin{equation}\label{eq:force}
  \ddot X_i=F_i^*=\sum_{k\ge1}
    \big(f(X_{i+k}-X_i)-f(X_i-X_{i-k})\big),\qquad
- f(y)=\frac{\cosh(y/2)}{\sinh^3(y/2)}=4\sum_{j\ge1} j^2e^{-jy}.
+ f(y)=\frac{\cosh(y/2)}{\sinh^3(y/2)}=4\sum_{j\ge1} j^2e^{-jy}
 \end{equation}
-The data at the ends and the velocity order are
+with the series for $y>0$. Put $X_i^*=(2i+1+2D)T/n$.
+The data at the two ends are
 \begin{equation}\label{eq:ends}
- \dot X_i(0+)=\frac{2i+1+2D}{n},\qquad
+ X_i(0)=0,\qquad
+ \dot X_i(0+)=\dot X_i^*,\qquad
  X_i/T\longrightarrow 1+2y_i\quad(0\le i<n,\ T\to\infty),
- \qquad \dot X_i<\dot X_{i+1}.
 \end{equation}
-All positions tend to zero at $T=0$. For $0\le i<n$ the $y_i$ are
-zero except for $y_{n-1}=D$. We use the same equations for $Y$
-with size $m$ and no displacement.
+where $y_{n-1}=D$ and the other $y_i$ vanish. We use the
+same equations for $Y$ with size $m$ and no displacement.
 
-For a center $a$ with $2a\in\Z$, pair indices $a-l,a+l$ where
-$0\le l\le n/2$ runs in unit steps with $a-l$ integral. Write
+Fix $2a\in\Z$. Pair labels $a-l,a+l$ where $0\le l\le n/2$
+and $a+l\in\Z$. Write
 \[
  w_l^a=\frac{X_{a-l}+X_{a+l}}2,\qquad
  R_l^a=\frac{X_{a+l}-X_{a-l}}2 .
 \]
-Count a pair twice unless $l=0$ or $l=n/2$, when it is counted
-once. The radii increase strictly and lie in $[0,T]$.
-The weighted mean of the centers is $(2a+1+2D)T/n$.
+The radii increase strictly and lie in $[0,T]$. Count a pair
+twice unless $l=0$ or $l=n/2$, when it is counted once. The
+weighted mean of the centers is $(2a+1+2D)T/n$.
 
 \begin{lemma}\label{lem:fold}
-If $w_l^a/T$ has nonincreasing limits in $l$ at infinity, the
-centers $w_l^a$ are nonincreasing for each $T$. For any initial
-collection of these pairs, the sum of the accelerations is
-nonnegative and the sum of $g_i-i-1/2$ is nonpositive. Thus the
-sum of the $b_i$ over it is nonnegative. For nondecreasing
+If $w_l^a/T$ has nonincreasing limits in $l$ at infinity, then
+the centers $w_l^a$ are nonincreasing for each $T$. In any
+initial collection of pairs the sum of the accelerations is
+nonnegative and the sum of $g_i-i-1/2$ is nonpositive. Thus
+the sum of the $b_i$ over it is nonnegative. For nondecreasing
 limiting data all comparisons reverse.
 \end{lemma}
 
 \begin{proof}
-We detail the extension of \cite[Lemma 2.1]{P}. Subtract the
-uniformly spaced solution $X_i^*=(2i+1+2D)T/n$ before taking
-Euclidean distance to the cone of ordered centers. The difference
-is periodic. Orthogonal projection keeps the radii and projects
-the centers with the indicated weights. At fixed $T$ extend $f$
-below a positive number smaller than the smallest actual gap
-by its quadratic Taylor polynomial, keeping the signed arguments
-in \eqref{eq:force}. Then $K=-f'$ is positive, decreasing and
-convex, by the series for $f$. The extended force is monotone
-in the positions since its differential paired with a periodic
-increment $v$ gives
+Suppress $a$ and extend $w_l,R_l$ to all signed $l$ with
+$a+l\in\Z$. The function $w$ is even and $n$-periodic in $l$.
+The function $R$ is odd, $R_{l+n}=R_l+2T$, and
 \[
- \sum_{i=0}^{n-1}\sum_{k\ge1} K(X_{i+k}-X_i)(v_{i+k}-v_i)^2 .
+                 |w_i-w_j|<|R_i-R_j|\qquad (i\ne j)
 \]
-
-For two different pairs with radii $r,s$ and centers $u,v$,
-the second contributes to the acceleration of the first center
-with sign $\sgn(u-v)$. The magnitude for a two-site second pair
-is
+by strict ordering of the sites. Extend $f$ oddly, setting
+$f(0)=0$ to omit self-interaction. Define
 \[
- \tfrac12\big(J_{|u-v|}(r-s)+J_{|u-v|}(r+s)\big),\qquad
- J_b(x)=\sum_{k\in\Z}\int_{-b}^b K(|x+2kT|+h)\dd h .
+ \Psi_b(x)=f(x-b)-f(x+b).
 \]
-Halve the expression for a singleton second pair. To verify it,
-align the centers and match each right neighbor at distance $d$
-with a left neighbor of the reflected site at the same distance.
-Separating the centers produces $f(d-b)-f(d+b)$. At aligned
-centers the radii give the original label order, so even at
-a projected list the signed extension gives this formula.
-A singleton first pair simply repeats the same site when taking
-the average, including at radius $T$ by translation. Internal
-contributions cancel.
+This is even in $x$ and odd in $b$. For $x>b\ge0$ it is
+nonnegative, increasing in $b$ and convex in $x$. These facts
+follow termwise from \eqref{eq:force}. The two accelerations
+at a pair give the absolutely convergent sum
+\[
+        2\ddot w_i=\sum_k\Psi_{w_i-w_k}(R_k-R_i).
+\]
+The formula also holds at a singleton by repetition and translation.
 
-The even periodic function $J_b$ is convex on $(0,2T)$.
-Consequently $J_b(r-s)+J_b(r+s)$ increases for $0<r<s$
-and decreases for $s<r<T$, in the weak sense, by convexity on
-each interval and symmetry at zero and $T$. The assertion
-includes $s=0,T$ by omitting the empty interval. At a tie of
-adjacent projected centers in a nonincreasing list, an inner pair
-contributes a nonpositive force of greater magnitude on the
-inner tied pair. An outer pair contributes a nonnegative force
-of greater magnitude on the outer one. Hence the negative force
-is tangent to or points into the cone. The same reasoning applies
-to reversed order.
+At fixed $T$ suppose $w_j-w_i>0$ is largest over all
+$0\le i<j\le n/2$ on this grid. We claim
+$\ddot w_j-\ddot w_i\ge0$. For $w_i\le w_k\le w_j$ the
+term at $j$ is nonnegative and the term at $i$ nonpositive.
+There are two other possibilities.
 
-For $v=X-X^*$ and projection $\Pi$, monotonicity and tangency give
-$(v-\Pi v)\cdot\ddot v\ge0$. The distance to the cone is convex
-where positive. Indeed its supporting affine function at each such
-point gives a nonnegative lower second symmetric derivative along
-the curve. Adding $\epsilon T^2$ rules out any interior maximum
-above a chord, and then $\epsilon$ can decrease to zero. The
-distance tends to zero at zero and is $o(T)$ at infinity, hence
-vanishes.
+If $w_k<w_i$, then $|R_k|>R_j$ by maximality, using reflection
+about zero. Pair $k$ with $-k$. For $l=i,j$ the sum of the two
+terms is
+\[
+ \Psi_b(x-r)+\Psi_b(x+r),\qquad
+ b=w_l-w_k,\quad x=|R_k|,\quad r=R_l .
+\]
+It increases weakly with $b$ and $r$ for $0\le r<x-b$, by
+convexity in the spatial variable. Both parameters are larger
+at $j$, and $x-R_j>w_j-w_k$ by strict site order.
 
-In a sum over initial pairs, only the interactions with the other
-pairs remain. They have the asserted sign by the formula just
-proved. For $g_i-i-1/2$ replace $f$ by $c_0$ and reverse the
-two sides. Integration from zero in \eqref{eq:ends} and
-\eqref{eq:b} finish the proof.
+If $w_k>w_j$, then $|T-R_k|>T-R_i$ by maximality, now using
+reflection about $T$. Pair $k$ with $n-k$. The \emph{negative}
+of the sum at $l$ has the same form, with
+\[
+ b=w_k-w_l,\qquad x=|T-R_k|,\qquad r=T-R_l .
+\]
+Both parameters are larger at $i$, and $x-(T-R_i)>w_k-w_i$.
+This proves the claim. Each pairing preserves its own class
+of sources, so no term has been moved between the two cases.
+
+Fix $\epsilon>0$. On $0\le T\le B$ maximize
+\[
+              w_j-w_i-\epsilon T(2-T/B)
+\]
+over all the ordered pairs above and all times. For every
+sufficiently large $B$ the endpoint values are nonpositive
+by the limiting data. At a positive maximum the selected
+difference is largest at that time, so the second derivative
+of this display is at least $2\epsilon/B>0$. This is impossible.
+Letting $\epsilon$ tend to zero proves the order. Reflection
+about the opposite center $a+n/2$ reverses the list of centers
+and adds $T$, proving the assertion for reversed data.
+
+In a sum over initial pairs the internal forces cancel, including
+their translates by all periods, by oddness. Every remaining
+term has the required sign by the formula for $\ddot w_i$.
+For $g_i-i-1/2$ replace $f$ by $c_0$ and reverse the sign,
+using \eqref{eq:g}. Integration from zero in \eqref{eq:ends}
+and \eqref{eq:b} finish the proof.
 \end{proof}
 
-For use with \eqref{eq:ends}, the table lists the actual terminal
-data for the centers. Repetitions refer only to the available
-radii.
-\begin{center}
-\begin{tabular}{ll}
-\toprule
-$a$ & successive limits of $w_l^a/T$\\
-\midrule
-$-1$ & $-1+2D$, then zeros\\
-$-1/2$ & $D$, then zeros\\
-$0$ & $1,D$, then zeros\\
-$1/2$ & $1,D$, then zeros\\
-$1$ & $1,1,2D$ if $n=4$, otherwise $1,1,D$, then zeros\\
-$(n-2)/2$ & ones followed by $2D$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The last center is opposite $-1$. In particular, with
+For all $-1/2\le a\le(n-2)/2$ one formula gives the required
+terminal order. With $k=a+l$ in the original list,
+\[
+ \lim_{T\to\infty} w_l^a/T
+  =\one_{\{k\le 2a\}}+D\one_{\{k=2a+1\}}+D\one_{\{k=n-1\}}.
+\]
+Indeed $0\le k<n$ and the reflected label $2a-k$ is either
+nonnegative or in the preceding period. The last indicator can
+occur only when $2a=n-2$, in which case the two $D$ terms
+coincide. Since $2D<1$ the list is nonincreasing in all cases.
+The center $-1$ is opposite $(n-2)/2$. In particular, with
 \[
  c=\tfrac12(X_0+X_1),\qquad a_*=\tfrac12(X_1-X_0),\qquad
  q=\tfrac12(X_{-1}+X_0),\qquad r=X_1 ,
@@ -387,11 +389,13 @@ we have
  q\le DT<(1+2D)T/n,\qquad X_{-1}<q<X_0,\label{eq:barriers}\\
  &X_0-X_{-1}\ge X_{-1}-X_{-2}\ge X_1-X_0 .\label{eq:gaps}
 \end{align}
-The first assertion follows from \cite[Lemma 2.1]{P}, or from
-the strictly positive acceleration of the innermost pair about
-$1/2$. Indeed equality of all its centers at any time would force
-equality of their velocities by the order, hence equality for all
-times by reflection and uniqueness, contrary to their limits.
+For the strict inequality, $\dot c(0+)=2D$ and $\ddot c\ge0$.
+Equality of the velocity at any positive time would give
+$\ddot c=0$ on an open interval. Since $f$ is strictly
+decreasing, all the centers about $1/2$ would coincide there.
+The simple zeros depend real analytically on $T>0$ by
+\eqref{eq:det}, so the centers would coincide everywhere,
+contrary to their limits.
 For the bound on $q$, all centers about $-1/2$ are positive by
 comparison with the reciprocal array at $D=0$ using
 $\partial_D X_i>0$. Their weighted sum is $2DT$ and the first
@@ -954,35 +958,39 @@ $z^3\cosh z/\sinh^3 z$ decreases since
 $3\sinh z\cosh z-3z-2z\sinh^2 z$ vanishes at zero and has
 derivative $4\sinh z(\sinh z-z\cosh z)<0$.
 
-If $n\ge5$ take $\lambda=1$. Each of the $n-4$ interior sites
-at $X_1+y$, $0<y<S$, contributes
+Here is one estimate on the right for all periods. In units
+of $L$ the first distances are at least $1,2,3,3,\ldots$ and
+the period is at least three. Thus the first period costs at most
+\[
+ f(L)\big(1+1/8+(n-2)/27\big)\le 3n f(L)/10.
+\]
+Period $j\ge1$ costs at most $n f(L)/(1+3j)^3$. Put $\sigma_1=1/40$
+and $\sigma_j=2/(27(2j-1)^2)$ for $j\ge2$. Then
+$(1+3j)^{-3}\le\sigma_j-\sigma_{j+1}$, directly for $j=1$ and for
+$j\ge2$ since the difference is
+$16j/(27(4j^2-1)^2)\ge(3j)^{-3}$. Consequently
+\[
+ \sum_{h\ {\rm on\ right}}f(h)\le 13n f(L)/40 .
+\]
+
+For $\lambda=1$ each of the $n-4$ interior sites at $X_1+y$,
+$0<y<S$, contributes
 \[
        2f(y)+f(S-y)-f(L+y)\ge f(S/2)\ge8 f(S).
 \]
-On the right the first site is at distance $M\ge S$ and
-the period is at least $4S$. Hence the sum of $f(h)$ there
-is at most $n f(S)\sum_{j\ge0}(1+4j)^{-3}\le9n f(S)/8$
-by the integral bound. This is less than $8(n-4)f(S)$.
-Since \eqref{eq:three} is nonnegative, $\ddot w_1>0$
-wherever $w_1>0$. All $w_\lambda$ tend to zero at zero and
-are $o(T)$ at infinity by \eqref{eq:ends}. Convexity on any
-positive component therefore rules out $w_1>0$.
+If there is at least one such site, $8(n-4)>13n/40$.
+Since \eqref{eq:three} is nonnegative and $f(S)\ge f(L)$,
+$\ddot w_1>0$ wherever $w_1>0$. All $w_\lambda$ tend to
+zero at zero and are $o(T)$ at infinity by \eqref{eq:ends}.
+Convexity on any positive component therefore rules out $w_1>0$.
 
 Suppose there is no interior site, so $n=4$.
 The order $S\le L$ follows by reflection about label one.
-The distances on the right in units of $L$ are at least
-$1,2,3,3$ in the first period, with increments at least three
-over periods. Thus
-\[
- \sum_{h\ {\rm on\ right}} f(h)
- \le (1+1/27)\zeta(3)f(L)\le(35/27)f(L)
-\]
-using $\zeta(3)\le1+1/8+\int_2^\infty u^{-3}\dd u$.
 For $\lambda=9/8$ one has
-$(1+2\lambda)\lambda^3-(2+\lambda)-35\lambda/27>0$,
+$(1+2\lambda)\lambda^3-(2+\lambda)-13\lambda/10>0$,
 so $\ddot w_\lambda>0$ on $w_\lambda>0$.
 With $\lambda=1$ and $w_1>\log(13/9)$, one has instead
-$3(f(S)-f(L))>(35/27)f(L)$. The same convexity argument,
+$3(f(S)-f(L))>(13/10)f(L)$. The same convexity argument,
 applied also to $w_1-\log(13/9)$, gives \eqref{eq:limits}.
 \end{proof}
 
@@ -1017,28 +1025,37 @@ than the left gap to its reflection. Thus
  \dot w=3u_1+u_3\le3u_1 .
 \]
 Here the second identity uses $\sum u_i=0$ over a period.
-The weight $k$ decreases because $L$ increases by the velocity
-order. Fix the final
-time $T$ and replace $k$ on $0<s<T$ by the constant $k(T)$
-in the lower bound on $\dot u_1$. Then
-$2u_1\dot u_1\ge2k(T)u_1w\ge 2k(T)w\dot w/3$. Integration from zero yields
-$u_1^2\ge kw^2/3$. By \eqref{eq:g} and the same reflection,
+The acceleration of site two is nonpositive by reflection
+about zero, since this site is the opposite singleton.
+Thus $\ddot S\le0$ and $S$ is nondecreasing by positivity
+on the whole half line.
+
+Fix $T$ with $w(T)>0$ and stop at the first $\tau\le T$ at
+which $w(\tau)=w(T)$. For $0<s\le\tau$,
+\[
+ L(s)=S(s)+w(s)\le S(T)+w(T)=L(T).
+\]
+Thus $k(s)\ge k(T)$. Up to $\tau$ we have
+$2u_1\dot u_1\ge2k(T)u_1w\ge 2k(T)w\dot w/3$.
+Integrate from zero, then use $u_1(T)\ge u_1(\tau)$, to obtain
+$u_1(T)^2\ge k(T)w(T)^2/3$. This holds also for $w(T)=0$.
+By \eqref{eq:g} and the same reflection about one,
 $b_1\ge u_1/2$.
 
-For the bound on $B$, the center about $-1/2$ at radius $1/2$
-has nonnegative acceleration and terminal slope $D$. Its
-uniform slope is $2D/n$. Thus $(u_0+u_3)/2\le 1/6$.
-For the correction from \eqref{eq:g}, pair the sites with
-indices $-1,0$. With $c_j(y)=c_0(y+2jT)$, the correction
-before division by four is the sum for $j\ge0$ of
-\begin{align*}
- &c_j(L)+c_j(L+S)+c_j(L+N)+c_j(L+S+N)\\
- &\hspace{12mm}-c_j(M)-c_j(M+S)-c_j(M+N)-c_j(M+S+N).
-\end{align*}
-Within-pair interactions and all their joint translates cancel.
-The third and fourth positive terms are dominated by the first
-two subtracted terms since $N\ge M$. The remaining terms telescope
-as an upper bound since $M+N<2T$. Hence
+For $B$, the innermost center about $-1/2$ has nonnegative
+acceleration, terminal slope $D$ and initial slope $2D/n$.
+Hence $(u_0+u_3)/2\le 1/6$. Extend $c_0$ oddly and put
+$C(y)=\sum_{j\in\Z}c_0(y+2jT)$ for $0<y<2T$.
+This function is decreasing there, satisfies $C(2T-y)=-C(y)$
+and is at most $c_0(y)$ by pairing the terms at $j,-j$.
+After cancellation of the internal forces in the pair $-1,0$,
+\eqref{eq:g} gives
+\[
+ 4\left(B-\frac{u_0+u_3}{2}\right)
+     = C(L)+C(L+S)-C(M)-C(M+S).
+\]
+Since $M+S\le 2T-M$, the last two terms together are
+nonpositive. Therefore
 \[
  B\le\frac16+\frac{c_0(L)+c_0(L+S)}4
  \le\frac16+\frac38 c_0(S)\le \frac3{16}\coth(S/2).
@@ -1098,7 +1115,12 @@ term in \eqref{eq:split} is strictly positive, proving
 The determinant and zero formulas, the probability identity,
 the equations of motion and the adjacent-size bound used here
 are results from earlier drafts of this project.
-The accompanying
+A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f0c0678bb863ee482a808428e49505307b4ac3ae/lean/README.md}{Lean formalization}
+verifies the reflection theorem from the force law and endpoint
+data, the block and quantitative estimates, and the reduction
+to analytic hypotheses. It leaves open the formal construction
+of those data for the heat determinant, including the phase
+signs and the contour and kernel results. The accompanying
 computations compare the sum of the distribution tails, the mixed
 derivative and \eqref{eq:split}. They also compute the folded weights
 by both Laurent extraction and quadrature on the arc. The proof

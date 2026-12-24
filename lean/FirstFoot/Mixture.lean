@@ -1,5 +1,5 @@
 /-
-Pass from the atomwise mixture (7) to the centered mean. Integrability
+Pass from the atomwise mixture underlying (5) to the centered mean. Integrability
 of the mixed law and the distinguished component suffices for Fubini.
 -/
 import FirstFoot.IntegerLaw

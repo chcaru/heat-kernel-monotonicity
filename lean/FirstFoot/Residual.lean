@@ -39,7 +39,7 @@ theorem boseInteraction : Interaction signedBose := by
   rw [signedBose_pos hx, signedBose_pos hy]
   exact bose_anti hx hy hxy
 
-/-- For g as in (8), we use minus the non-affine part. -/
+/-- For g as in (7), we use minus the non-affine part. -/
 def correction (g : ℤ → ℝ) (i : ℤ) := i + 1/2 - g i
 
 /-- Two families of center inequalities that give (28). -/
@@ -54,7 +54,7 @@ variable {n : ℕ} (m : Motion n) {T : ℝ} {g : ℤ → ℝ}
 /-- Deviation of the velocity from its initial value. -/
 def u (T : ℝ) (i : ℤ) := m.v T i - baseSpeed n i
 
-/-- The periodic residual in (9) on a natural-number period. -/
+/-- The periodic residual in (8) on a natural-number period. -/
 def residual (T : ℝ) (g : ℤ → ℝ) (i : ℕ) :=
   m.u T i / 2 + correction g i / n
 

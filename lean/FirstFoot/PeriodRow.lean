@@ -19,7 +19,7 @@ structure PeriodRow (n : ℕ) (T : ℝ) (X : ℤ → ℝ) : Prop where
   strict : StrictMono X
   shift : ∀ i : ℤ, X (i+n) = X i + 2*T
 
-/-- The two outer gap comparisons (15). -/
+/-- The two outer gap comparisons (14). -/
 structure OuterGaps (X : ℤ → ℝ) : Prop where
   middle : gap X ≤ X (-1) - X (-2)
   last : X (-1) - X (-2) ≤ X 0 - X (-1)
