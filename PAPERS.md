@@ -6,11 +6,27 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Brownian cutoff profiles on compact classical groups
+
+[Paper](paper/cutoff.pdf) · [Source](paper/cutoff.tex) · [Proof and checks](results/cutoff.md)
+
+My first choice for independent probability review. Submit this one
+separately. It gives profiles for the classical group families in
+[Teyssier, Question 5.1](https://arxiv.org/pdf/2509.23069#page=15),
+following [Méliot's cutoff theorem](https://arxiv.org/abs/1210.0480).
+Check recent work on profiles and stable character expansions before
+making any novelty claim. The other symmetric spaces remain open here.
+
+Review the Hermite character identities, the summation over tall
+columns and the effect of the determinant characters in Theorem 5.1.
+Check the change of time units when citing the sign theorem in
+Section 7. Its proof is independent of the asymptotic peak papers.
+
 ### Geodesic monotonicity of heat kernels on compact classical groups
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
-My first choice for a preprint after independent review. The time
+My first choice for a geometry preprint after independent review. The time
 quantifier is the main point. For every n ≥ 4 and **every** positive
 time, some minimizing geodesic in SU(n) has an interval of increase.
 The proof is analytic by cases. It includes finite arithmetic in
@@ -361,6 +377,10 @@ and the interval primitives they import.
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
+- Can the trace argument for Brownian cutoff profiles be extended
+  to the Grassmannian and structure space families? When the scalar
+  image of a central quotient is nontrivial, what is its separation
+  profile before the uniform density window?
 - Can a single structural proof give the fixed edge sign on SU(n)
   for all n ≥ 4 without degree ranges or interval computations?
   Can the first central transition be proved analytically in degrees 5–48?

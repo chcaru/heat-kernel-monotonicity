@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,24 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### Brownian cutoff profiles on compact classical groups
+
+[Paper](paper/cutoff.pdf) · [Source](paper/cutoff.tex) · [Proof and checks](results/cutoff.md)
+
+At log n + s, the trace describes the density in every fixed finite
+Lᵖ norm. The limiting total variation distance is
+**2Φ(√v exp(−s)/2) − 1**, with v = 2 for U(n) and SU(n) and
+v = 1 for SO(n), Spin(n) and Sp(n/2). Here Φ is the standard
+normal distribution function, n the complex vector dimension
+and time is scaled to defining decay rate one. The paper gives
+the first correction, a uniform approximation at 2 log n + s,
+and limiting profiles for central quotients.
+
+On SU(n) this also determines the time derivative at **every**
+central element from 2 log n − B onward, for each fixed B and
+sufficiently large n. In the other SU(n) papers this starting
+time is (2 log n − B)/(n−1/n).
 
 ### One edge detects a rise in every degree
 
@@ -589,6 +607,14 @@ python verify/check_reversal.py
 python verify/audit_reversal.py
 ```
 
+For the cutoff profiles paper, the optional check uses exact Weyl
+characters and floating point spectral comparisons. Run it with
+Python 3.12 and python-flint 0.9.0.
+
+```
+python verify/audit_cutoff.py
+```
+
 For the successive peaks paper, the optional check compares the
 central values and their derivatives with a character sum and tests
 the shortest-term asymptotic. Use Python 3.12 with python-flint 0.9.0.
@@ -754,6 +780,7 @@ pdflatex -halt-on-error su-uniform.tex
 pdflatex -halt-on-error su-fixed.tex
 pdflatex -halt-on-error short-rises.tex
 pdflatex -halt-on-error su-linear.tex
+pdflatex -halt-on-error cutoff.tex
 pdflatex -halt-on-error su-peaks.tex
 pdflatex -halt-on-error higher-su.tex
 pdflatex -halt-on-error heat-profiles.tex

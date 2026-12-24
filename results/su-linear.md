@@ -35,6 +35,12 @@ analytic proof of spatial failure for n ≥ 4 [uses cases](su-uniform.md).
 A single structural proof of the [fixed edge sign](su-fixed.md)
 in every degree is still open.
 
+At later times [Theorem 7.1 of the cutoff paper](cutoff.md) gives
+both signs even for indices arbitrarily close to n/4, including
+equality. Its time variable is (n−1/n)t in the present notation.
+The cosine estimate here reaches earlier times and gives a uniform
+sign when k/n stays away from 1/4 in the first half of the center.
+
 ## Points to verify
 
 1. In the bridge formula keep the inward displacement fixed in

@@ -2,7 +2,10 @@ cff-version: 1.2.0
 message: "If you use this software or the accompanying results, please cite the paper."
 title: "Heat kernel monotonicity — verification code"
 abstract: >-
-  Checks of the short-time expansion and spectral bounds, an alternative
+  Brownian cutoff profiles on compact classical groups and central
+  quotients, the first correction to the trace approximation, a uniform
+  sign test over the special unitary center in the later mixing window,
+  checks of the short-time expansion and spectral bounds, an alternative
   integer certificate for SU(4), interval proofs for SU(5) through SU(48),
   an analytic proof of the geodesic dichotomy in every degree, a separate
   exact calculation through SU(10), a single edge test for all degrees
@@ -41,6 +44,8 @@ license: MIT
 repository-code: "https://github.com/chcaru/heat-kernel-monotonicity"
 keywords:
   - heat kernel
+  - Brownian cutoff profile
+  - total variation
   - geodesic monotonicity
   - compact Lie group
   - special unitary group

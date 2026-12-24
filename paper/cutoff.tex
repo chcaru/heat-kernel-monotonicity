@@ -1,0 +1,812 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Brownian cutoff profiles on compact classical groups},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Brownian cutoff profiles]{Brownian cutoff profiles on compact classical groups}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60J65, 60J60. Secondary 22E30, 58J35, 60B20}
+\keywords{Cutoff profile, Haar measure, trace, Hermite polynomials,
+heat kernel, compact Lie groups}
+\begin{abstract}
+We give the total variation cutoff profiles of Brownian motion on
+the unitary, special unitary, special orthogonal, spin and compact
+symplectic groups. At time $\log n+s$, in units of the decay
+time of the defining representation, the density is within
+$O((\log n)/n)$ in each fixed finite $L^p$ of an exponential of
+the trace. Using the trace of the square and, on the unitary
+group, determinant characters, we reduce the remainder to
+$O((\log n)^2/n^2)$.
+At time $2\log n+s$ a second approximation holds
+uniformly on the group. We also obtain profiles for central
+quotients. On the special unitary center we determine the sign
+of the time derivative throughout the second window and thereafter.
+The main observation is an exact identity in bounded
+tensor degree. The Hermite polynomial of the trace exhausts its
+norm on the top tensor degree by the sum of squares formula
+for symmetric groups.
+\end{abstract}
+\maketitle
+
+\section{Two time scales}
+Write $n$ for the complex dimension of the defining representation
+$V$ throughout. For $\Spin(n)$ take the vector representation
+through $\SO(n)$. Let $K_t$ be the heat kernel from the identity
+relative to Haar probability. Start with the metric
+$-\re\tr(XY)$ on matrices, pulled back on the spin group, and
+divide its nonpositive Laplacian by the eigenvalue of its negative
+on $V$. Thus $P_t \tr V=e^{-t}\tr V$ for the heat semigroup $P_t$.
+On $\SU(n)$ the divisor is $n-1/n$, on $\U(n)$ it is $n$.
+Set $Z(g)=\tr V(g)$ and use the following real statistic $T$.
+\[
+\begin{array}{ccc}
+\toprule
+G&T&v\\
+\midrule
+\U(n),\ \SU(n)& Z+\overline Z &2\\
+\SO(n),\ \Spin(n),\ \Sp(n/2)\ (n\text{ even for }\Sp)&Z&1\\
+\bottomrule
+\end{array}
+\]
+Here $\Sp(n/2)$ denotes the compact group of quaternionic rank
+$n/2$. In this normalization $\E_{\rm Haar} T^2=v$ for large $n$.
+
+\begin{theorem}\label{thm:main}
+Put $u=e^{-s}$. Uniformly on compact sets of real $s$, for
+$1\le p<\infty$ fixed,
+\begin{align}
+ \|K_{\log n+s}-\exp(uT-vu^2/2)\|_p
+      &=O_p((\log n)/n), \label{eq:first}\\
+ \sup_{g\in G}|K_{2\log n+s}(g)-\exp(u T(g)/n)|
+      &=O((\log n)/n).\label{eq:second}
+\end{align}
+The deterministic bounds may depend on the compact set and on $p$. The norms use Haar
+probability.
+\end{theorem}
+
+In particular, with $\Phi$ the standard normal distribution
+function and $\mu_t$ the heat law,
+\begin{align}
+ \lim_{n\to\infty}\TV(\mu_{\log n+s},{\rm Haar})
+     &=2\Phi(\sqrt v\,u/2)-1, \label{eq:TV}\\
+ \lim_{n\to\infty}\|K_{\log n+s}-1\|_p
+     &=\left(\E|e^{\sqrt v\,u X-vu^2/2}-1|^p\right)^{1/p},
+       \quad X\sim N(0,1),\label{eq:p}\\
+ \lim_{n\to\infty}\|K_{2\log n+s}-1\|_\infty&=e^{vu}-1,\qquad
+ \lim_{n\to\infty}(1-\min K_{2\log n+s})=1-e^{-vu}.\label{eq:sep}
+\end{align}
+The last distance is separation. Theorem~\ref{thm:sharp} gives
+the sharp leading error in \eqref{eq:first} and a
+second term for each finite $p$. Section~\ref{sec:quot} treats
+central quotients, where the trace can disappear as a function
+on the group and the limiting likelihood is a mixture.
+Theorem~\ref{thm:sign} resolves the sign at every special unitary
+central element through the second window and beyond.
+
+M\'eliot \cite[Theorem 6]{Me} proved total variation cutoff and
+used the trace to distinguish the two sides of the window.
+Teyssier \cite[Question 5.1]{Te} asks for the profiles on compact
+symmetric spaces and points to the possibility of cancellations
+involving the trace on special unitary groups. We address the
+classical group families in that question. No conclusion for the
+nongroup families is intended here. The two time normalizations
+in \eqref{eq:first} and \eqref{eq:second} use the same generator.
+Taking the Brownian generator to be half a Laplacian requires
+the corresponding change of time.
+
+The argument has three parts. In low degree we use the stable
+moments of Haar traces to identify an entire sum of characters.
+We then estimate the high degrees by summing short columns
+together before using individual dimension bounds on long columns.
+This distinction matters for negative $s$. Finally we use
+hypercontractivity for finite $p$ and convolution at double time
+for the uniform estimate.
+
+\section{The character of a Hermite polynomial}
+
+Use the polynomials
+\[
+ \exp(zx-vz^2/2)=\sum_{k\ge0}H_k(x)z^k/k!.
+\]
+For a partition $\lambda$ let $|\lambda|$ count boxes,
+$H(\lambda)$ denote the product of hook lengths, and
+$f^\lambda=|\lambda|!/H(\lambda)$ the corresponding symmetric
+group dimension. Write $\ell(\lambda)$ for its length.
+
+For $2k<n$, let $\mathcal D_k$ consist of the following labels.
+In the unitary cases take all pairs $(\lambda,\nu)$ with
+$|\lambda|+|\nu|=k$. The highest weight is
+$(\lambda,0,\ldots,0,-\nu^{\rm rev})$ with zeros as needed.
+For $\SU(n)$ take its class modulo common translation.
+For the other groups take all partitions $\lambda$ of $k$, padded
+by zeros in orthogonal weight coordinates, with the spin group
+using the lift of the orthogonal representation. Put
+\[
+ m_\alpha=\begin{cases}
+ k!/(H(\lambda)H(\nu))&\alpha=(\lambda,\nu),\\
+ k!/H(\lambda)&\alpha=\lambda.
+ \end{cases}
+\]
+Write $\chi_\alpha$ for the irreducible character, $D_\alpha$
+for its dimension and $c_\alpha$ for the normalized eigenvalue.
+
+\begin{lemma}\label{lem:hermite}
+For $2k<n$ one has
+\[
+ H_k(T)=\sum_{\alpha\in\mathcal D_k} m_\alpha\chi_\alpha,
+ \qquad \sum_{\alpha\in\mathcal D_k}m_\alpha^2=k!v^k .
+\]
+\end{lemma}
+\begin{proof}
+The Haar moments of $T$ through order $2k$ are those of a
+centered normal variable of variance $v$.
+For the unitary cases $\E Z^a\overline Z^b$ vanishes for
+$a\ne b$ in this range by the center, and
+$\E|Z|^{2a}=a!$ by Schur--Weyl duality.
+For the orthogonal and symplectic cases the invariant multilinear
+forms are spanned by complete pairings \cite[Theorem 4.1]{LZ}.
+They are independent in this range by assigning distinct basis
+vectors to the pairs, or distinct symplectic pairs of vectors.
+For $\SO(n)$ no extra invariant occurs in degree less than $n$,
+since a reflection fixing any given list of fewer than $n$ real
+vectors exists. This also gives the claim on $\Spin(n)$.
+Consequently $\|H_k(T)\|_2^2=k!v^k$ by the normal generating
+function.
+
+Each displayed label occurs at least $m_\alpha$ times in $T^k$.
+For the unitary cases choose the positions of $a=|\lambda|$
+copies of $V$ among $k$ factors, using $V^*$ elsewhere.
+Schur--Weyl duality and the Cartan component give at least
+$\binom ka f^\lambda f^\nu$ copies. The labels are distinct even
+on $\SU(n)$ because their middle coordinate is zero. For the other
+groups the summand of Schur shape $\lambda$ in $V^{\otimes k}$
+occurs $f^\lambda$ times, and restricts to a representation
+containing highest weight $\lambda$. Indeed the usual highest
+vector, made of wedges on the initial isotropic flag, is highest
+also for the subgroup. The same argument with the maximal
+isotropic space works for a full length partition, with either
+choice of component for the maximal space in even orthogonal type.
+
+No such label occurs in a smaller power. In the unitary cases
+the sum of absolute coordinates of any weight of a tensor of
+degree $l$ is at most $l$, and the displayed representative already
+minimizes that sum under translations by the median property.
+In the other cases vector weights are signed coordinate vectors
+or zero. Therefore all these lower bounds survive subtraction of
+the lower powers in $H_k(T)$. By $\sum_{\lambda\vdash a}
+(f^\lambda)^2=a!$, the squared multiplicities already sum to
+$k!$ in the single case and
+$\sum_{a=0}^k\binom ka^2 a!(k-a)!=2^k k!$ in the paired case.
+Orthogonality leaves no room for any other coefficient.
+\end{proof}
+
+We will also use the uniform estimate
+\begin{equation}\label{eq:tailH}
+ \sup_n \E_{\rm Haar} e^{R|T|}<\infty\qquad(R<\infty).
+\end{equation}
+For $\U(n)$ the even absolute trace moment of order $2a$ is
+at most $a!$ by the same sum of squares with the length restriction.
+It agrees on $\SU(n)$ since multiplying by an independent uniform
+scalar gives Haar measure on $\U(n)$. In the other cases pairing
+spanning bounds the even moments by $(2a-1)!!$ on the full
+orthogonal and symplectic groups, with an extra factor at most two
+on passage to the special orthogonal group. These bounds imply
+\eqref{eq:tailH} by expanding the hyperbolic cosine.
+
+\section{A bound for the remaining spectrum}
+
+We give the details to specify the normalizations, including
+the full-height columns, determinant powers and half-integral
+weights. We use standard highest weight theory and Weyl's
+dimension formula, as in \cite[Section 2]{Me}. In particular
+eigenvalues are ratios of quadratic Casimirs to that of the
+defining representation.
+
+For $\SU(n)$ choose an integral decreasing representative $x$
+with median zero, using the upper middle entry before recentering
+when $n$ is even. Positive and reversed negative entries give
+two partitions, each of length at most $n/2$. Let $k$ count all
+their boxes. The normalized eigenvalue is
+\[
+ c_A(x)=\frac{\sum_i (x_i^2+(n+1-2i)x_i)-(\sum_i x_i)^2/n}{n-1/n}.
+\]
+For $\U(n)$ all weights are $x+l{\bf1}$, $l\in\Z$, of the same
+dimension with
+\begin{equation}\label{eq:center}
+ c_U=(1-1/n^2)c_A(x)+(l+\overline x)^2,\qquad
+ \overline x=n^{-1}\sum_i x_i .
+\end{equation}
+In the orthogonal and symplectic cases the integral weights are
+partitions $\lambda$ of length at most $r=\lfloor n/2\rfloor$,
+with two choices of sign on a nonzero last coordinate for even
+orthogonal type. Put $k=|\lambda|$, $\eta=0$ for orthogonal and
+$\eta=2$ for symplectic type. Then
+\[
+ c_\lambda=\frac{\sum_{i=1}^r
+           (\lambda_i^2+(n+\eta-2i)\lambda_i)}{n+\eta-1}.
+\]
+On $\Spin(n)$ there are also the half-integral weights.
+
+\begin{lemma}\label{lem:low}
+For $k\le m=\lfloor\log n\rfloor$ and $\alpha\in\mathcal D_k$,
+\[
+ c_\alpha=k+O(k^2/n),\qquad
+ D_\alpha=\frac{n^k m_\alpha}{k!}\big(1+O(k^2/n)\big).
+\]
+\end{lemma}
+\begin{proof}
+The first estimate is immediate from the displayed formulas.
+For a single unitary partition the hook-content formula gives
+$\prod_{(i,j)\in\lambda}(n+j-i)/H(\lambda)$.
+For two partitions the ratio to the product of dimensions in
+Weyl's formula is the product, over the nonzero rows on both
+sides, of
+\[
+ \frac{d(d+\lambda_i+\nu_j)}{(d+\lambda_i)(d+\nu_j)},
+ \qquad d=n+1-i-j .
+\]
+Its logarithm is $O(k^2/n^2)$.
+
+In the other cases compare with the same unitary partition in
+size $n$. Put $h=\ell(\lambda)$. In Weyl's formula roots of
+difference type give the unitary dimension in size $r$, and
+the other factors are
+\[
+ \prod_{i<j\le r}
+ \left(1+\frac{\lambda_i+\lambda_j}{n+\eta-i-j}\right)
+ \prod_{i\le r}\left(1+\frac{2\lambda_i}{n+\eta-2i}\right)^{\!*}
+\]
+where the starred product is omitted in even orthogonal type.
+In the first product split each numerator increment into its
+two parts by replacing $1+x+y$ by $(1+x)(1+y)$.
+Only $i,j\le h$ contribute an error, of total logarithmic size
+$O(k^2/n^2)$. For each $i\le h$ this gives factors
+$1+\lambda_i/(l-i)$ for
+\[
+ n+\eta-r\le l\le n+\eta-1,\qquad l\ne n+\eta-i.
+\]
+Compare with $r+1\le l\le n$, the factors extending the unitary
+dimension from $r$ to $n$. All but boundedly many factors cancel.
+With $f(l)=1/(l-i)$ the difference of the reciprocal sums,
+including the starred increment, is
+\[
+ \begin{cases}
+ f(r)-f(n)-f(n-i) &\text{even orthogonal},\\
+ f(n-i)-f(n)&\text{odd orthogonal},\\
+ f(n+1)-f(r+1)+f(n+2-i)&\text{symplectic}.
+ \end{cases}
+\]
+Each is $O(i/n^2)$. Taylor expansion on the unmatched factors
+gives a logarithmic error $O(k^2/n^2)$ after summing.
+Thus in all cases, writing $\kappa_\alpha$ for twice the sum of
+contents $j-i$ in the partition or both partitions, we have
+the refinement
+\begin{equation}\label{eq:dim}
+ D_\alpha=\frac{n^k m_\alpha}{k!}
+       \left(1+\frac{\kappa_\alpha}{2n}+O(k^4/n^2)\right)
+\end{equation}
+by expanding the unitary hook-content product.
+\end{proof}
+\begin{lemma}\label{lem:tail}
+Fix $S<\infty$ and $|s|\le S$, and put $a=2\log n+2s$.
+Over all irreducibles outside $\bigcup_{k=0}^m\mathcal D_k$,
+\[
+ \sum D_\alpha^2 e^{-a c_\alpha}=O_S(n^{-2}).
+\]
+\end{lemma}
+\begin{proof}
+First treat the integral weights with $k>m$, including all their
+translations for $\U(n)$. A column of height $j\le n/2$ in any
+of the indicated partitions contributes at least $j(1-j/n)$ to
+a lower bound for $c_\alpha$, summed over the columns.
+For the paired partitions use the linear part of $c_A$ and
+\eqref{eq:center}, retaining the translation square separately.
+For the other groups use $\sum\lambda_i^2\ge k$.
+In \eqref{eq:center} the sum over $l$ of the exponential of the
+negative translation term is bounded by a constant uniformly
+in the shift. The sign ambiguity in type D costs at most two.
+
+The dimension is at most the product of the unitary dimensions
+of the partitions in size $n$, by the Cartan component and the
+highest vectors used in Lemma~\ref{lem:hermite}. We may also
+split off any columns, bounding each individually by $\binom nj$,
+by submultiplicativity under addition of highest weights.
+Fix $A>0$ and include an extra weight $e^{Ak}$. For columns of
+height at most $h=\lfloor n/(\log n)^2\rfloor$ use the Schur
+Cauchy identity on each side. With
+$q=\exp(A-a(1-h/n))=O_{A,S}(n^{-2})$ it gives the upper bound
+\[
+ \sum_{\ell(\lambda)\le n} s_\lambda(1^n)^2 q^{|\lambda|}
+       =(1-q)^{-n^2}=O_{A,S}(1).
+\]
+For each taller column use
+\[
+ \binom nj^2 e^{Aj-a j(1-j/n)}
+ \le ((en/j)^2 e^{A-a/2})^j\le n^{-j/2}.
+\]
+Summing geometric series over all the tall heights costs a bounded
+factor. Discarding shape restrictions in these upper sums is
+legitimate since the original list is recovered from its short
+columns and the multiplicities of the tall ones. Hence $k>m$
+costs $O_{A,S}(e^{-A m})$. Take $A=4$.
+
+When $k\le m$ on $\U(n)$ there remain the terms $l\ne0$.
+As $|\overline x|\le m/n$, the associated Gaussian sum is
+$O_S(n^{-2})$. The remaining centered sum is bounded by the same
+column estimates. Finally a half-integral highest weight is a sum
+of an integral one and a spin or half-spin weight with compatible
+sign in even dimension. The latter has normalized Casimir $n/8$
+by the orthogonal formula and dimension at most $2^{n/2}$.
+The cross term is nonnegative. The Cartan component bounds this
+part by $2^{n+1}e^{-an/8}$ times the bounded integral sum.
+In particular the bound in this lemma improves to $O_S(n^{-4})$
+if we also retain $l=\pm1$ at $k\le m$ on $\U(n)$, since the
+remaining translation sum is then $O_S(n^{-8})$.
+\end{proof}
+
+\section{Proof of the profiles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $t=\log n+s$, $u=e^{-s}$, and truncate the generating
+function at $m=\lfloor\log n\rfloor$ by setting
+\[
+ Q_m=\sum_{k=0}^m u^k H_k(T)/k!.
+\]
+By \eqref{eq:tailH}, Cauchy's estimate on a circle of radius
+$R>\sup u$ in the generating function gives
+\[
+ \|Q_m-\exp(uT-vu^2/2)\|_p\le C_{R,p}(u/R)^{m+1}
+\]
+for each fixed finite $p$, taking $R$ sufficiently large compared
+with $\sup u$. This is $O(n^{-3})$ upon increasing $R$.
+
+By Peter--Weyl, $K_t$ has coefficient $D_\alpha e^{-t c_\alpha}$
+on $\chi_\alpha$. For $k\le m$, Lemma~\ref{lem:low} gives
+\[
+ D_\alpha e^{-t c_\alpha}
+   =\frac{u^k m_\alpha}{k!}\left(1+O_S(k^2\log n/n)\right)
+       \qquad(\alpha\in\mathcal D_k).
+\]
+By Lemma~\ref{lem:hermite} and orthogonality the squared error
+on these labels is bounded by
+\[
+ C_S\frac{\log^2 n}{n^2}\sum_{k\ge0}
+                 \frac{k^4(vu^2)^k}{k!}.
+\]
+Lemma~\ref{lem:tail} bounds the rest. This proves the first
+assertion for $p\le2$.
+
+For $p>2$ the normalized heat semigroups are hypercontractive
+with $\|P_{h_p}\|_{2\to p}\le1$ for some time independent of
+$n$. To recall why, on the simple groups the Ricci tensor of a
+bi-invariant metric is minus one quarter the Killing form.
+In the normalized metric it has coefficient $c_{\rm ad}/4$,
+bounded below away from zero by the Casimir formulas (use the
+adjoint weights $(1,0,\ldots,0,-1)$, $(1,1)$ and $(2)$).
+The curvature criterion \cite{BE} gives a uniform logarithmic Sobolev
+constant. For $\U(n)$ use \cite[Theorem 15]{MM} with the metric
+scaled by $n$. In either case Gross's implication \cite{Gr}
+gives the assertion. Equivalently, for the normalized generator
+$L$, a bound $\operatorname{Ent}(f^2)\le 2C\langle f,-Lf\rangle$
+makes $\|P_h f\|_{1+\exp(2h/C)}$ nonincreasing by differentiation.
+
+Multiply the Fourier coefficients of $K_t-Q_m$ by
+$e^{h_p c_\alpha}$. Their squared sum is still
+$O_{S,p}(\log^2 n/n^2)$, using Lemma~\ref{lem:tail} at $s-h_p$
+and an additional factor at most $C_p e^{2h_p k}$ in the low
+degree sum. Applying $P_{h_p}$ to this $L^2$ series proves
+\eqref{eq:first} for all the stated exponents.
+
+For \eqref{eq:second} first use time $2t$. The $L^2$ norm of
+$K_t$ is bounded, hence by convolution and Cauchy--Schwarz
+\[
+ \|K_{2t}-P_t Q_m\|_\infty=O_S((\log n)/n).
+\]
+The coefficients in Lemma~\ref{lem:hermite} are nonnegative.
+In particular
+$|H_k(T(g))|\le H_k(vn)\le(vn)^k$ since these multiplicities
+are present in $T^k$. For $k\le m$, replacing $e^{-t c_\alpha}$
+by $(u/n)^k$ in $P_t H_k(T)$ thus costs at most
+$C_S(vu)^k k^2\log n/n$ uniformly. Summing with $u^k/k!$ gives
+\[
+ P_t Q_m(g)=\sum_{k=0}^m \frac{(u^2/n)^k}{k!}H_k(T(g))
+               +O_S((\log n)/n).
+\]
+The sum is $\exp(u^2 T(g)/n-vu^4/(2n^2))+O_S(n^{-3})$
+by applying Cauchy's estimate to the generating function at
+$z/n$ on a large fixed circle in $z$, since $|T|\le vn$.
+Replace $s$ by $s/2$ to conclude.
+\end{proof}
+
+The moment argument in Lemma~\ref{lem:hermite} gives
+$T\Rightarrow\sqrt v X$ under Haar probability, and
+\eqref{eq:tailH} gives uniform integrability of every fixed
+exponential. This proves \eqref{eq:p}. For \eqref{eq:TV} take
+half the $L^1$ distance. The normal likelihood exceeds one
+when $X>\sqrt v\,u/2$, giving the stated difference of two
+Gaussian probabilities. The maximum of $T/n$ is $v$ and its
+minimum tends to $-v$. Use $-I$ when allowed, the nearest
+central element for odd special unitary degree, and one positive
+entry with $n-1$ negative entries for odd special orthogonal
+degree. This proves \eqref{eq:sep}.
+
+\section{The first correction}\label{sec:correction}
+
+Set
+\[
+ S(g)=T(g^2)-\beta,\qquad
+ \beta=\begin{cases}
+ 0&\text{unitary cases},\\
+ 1&\text{orthogonal and spin cases},\\
+ -1&\text{symplectic case}.
+ \end{cases}
+\]
+Also put $R(g)=2\re\det(g)$ for $\U(n)$ and $R=0$ in every
+other family. The statistic $S$ explains the factor $\log n$ in the error.
+
+\begin{theorem}\label{thm:sharp}
+With the conventions of Theorem~\ref{thm:main} and $t=\log n+s$,
+for every fixed $1\le p<\infty$,
+\[
+ \left\|K_t-e^{uT-vu^2/2}
+ \left(1-\frac{t-1/2}{n}u^2 S+\frac{u}{n}R\right)
+ \right\|_p=O_p(\log^2 n/n^2).
+\]
+In particular
+\[
+ \lim_{n\to\infty}\frac{n}{\log n}
+ \|K_{\log n+s}-e^{uT-vu^2/2}\|_p
+      =\sqrt{2v}\,\|X\|_p u^2 e^{(p-1)vu^2/2},
+\]
+where $X$ is standard real normal.
+\end{theorem}
+
+For a partition put
+$\kappa_\lambda=\sum_i\lambda_i(\lambda_i+1-2i)$,
+twice the sum of contents. Add these values for a pair.
+For the following argument $T,S$ have joint moments of independent
+centered normals of variances $v,2v$, respectively, in weighted
+degree less than $n$ with weights $1,2$. We recall a proof of
+this instance of the classical trace moment identities
+\cite{DS,DoS}.
+
+In the unitary cases use $Z^a(\tr(V(g)^2))^b$. This is the trace on tensor space
+with the permutation of cycle type $1^a2^b$ inserted.
+The inner product of two such functions is zero for unequal
+total degrees below $n$ by scalar invariance. At equal degree,
+Schur--Weyl duality and column orthogonality for the symmetric
+group give zero for different cycle types and $a!2^b b!$ for
+matching types. In this range the unitary and special unitary
+integrals agree. These are precisely the moments of independent
+complex normals of variances one and two.
+
+In the other cases integrate the same tensor trace. The permutation
+acts on the invariant space with basis the complete pairings.
+Only preserved pairings contribute to its trace. Fixed points
+must pair among themselves. Each two-cycle may pair internally,
+with sign $\beta$, or join another two-cycle by one of two
+matchings of sign $+1$. Indeed in the latter case the two
+edges can both be oriented from the first cycle to the second.
+This gives the moments of independent real normals with means
+$0,\beta$ and variances $1,2$ before centering.
+
+\begin{lemma}\label{lem:S}
+For $k\ge2$, $2k<n$,
+\[
+ k(k-1)S H_{k-2}(T)
+   =\sum_{\alpha\in\mathcal D_k}m_\alpha\kappa_\alpha\chi_\alpha.
+\]
+\end{lemma}
+\begin{proof}
+In the preceding tensor argument take one transposition and
+$k-2$ fixed points. The lower degree subtractions on the left
+cannot contribute on $\mathcal D_k$. For a partition of $a$
+the trace of a transposition in its multiplicity space, divided
+by $f^\lambda$, is $\kappa_\lambda/(a(a-1))$ for $a\ge2$.
+Indeed compare coefficients of $N^{a-1}$ in the hook-content
+formula for $s_\lambda(1^N)$ and in its expression
+$(a!)^{-1}\sum_{\pi\in\mathfrak S_a}
+\chi^\lambda(\pi) N^{\#\mathrm{cycles}(\pi)}$ from Schur--Weyl
+duality.
+
+By Lemma~\ref{lem:hermite} the highest copies constructed there
+account for the full multiplicities in $T^k$. In the paired case
+the transposed positions must have the same choice of $V$ or
+$V^*$ to contribute to the trace. The proportion for the first
+choice is $a(a-1)/(k(k-1))$ with $a=|\lambda|$, and similarly
+for the other partition. Thus in both cases the stated
+coefficients are correct.
+
+For completeness their squared sum is
+\[
+ k!v^k\,\frac{2k(k-1)}v .
+\]
+In fact under the weights $(f^\lambda)^2/a!$ the mean of
+$\kappa_\lambda$ is zero and its second moment is $2a(a-1)$
+by orthogonality of the identity and transposition columns.
+For pairs, the size $a$ has binomial law with parameters $k,1/2$
+and the two partitions are conditionally independent. This yields
+the display, including sizes zero and one with zero content.
+It equals the squared norm of the left side by the joint moments,
+so again there are no further coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For $k\le m$ the exact eigenvalues give
+$c_\alpha=k+\kappa_\alpha/n+O(k^2/n^2)$.
+By \eqref{eq:dim}, for $t=\log n+s$,
+\[
+ D_\alpha e^{-t c_\alpha}
+ =\frac{u^k m_\alpha}{k!}
+ \left(1-\kappa_\alpha\frac{t-1/2}{n}
+           +O((1+k)^4\log^2 n/n^2)\right).
+\]
+By Lemma~\ref{lem:S} the correction in the truncated expansion equals
+\[
+ -\frac{t-1/2}{n}u^2 S
+             \sum_{j=0}^{m-2}u^j H_j(T)/j! .
+\]
+For $\U(n)$, \eqref{eq:center} makes the coefficients on translates
+by $l=\pm1$ equal to the unshifted ones times
+\[
+ e^{-t(1+2l\overline x)}
+ =\frac un\left(1+O((1+k)\log n/n)\right).
+\]
+Their characters are multiplied by $(\det g)^l$. Together
+these labels contribute $(u/n)R Q_m$ to the approximation, with
+coefficient errors at most $C(1+k)^2(\log n)/n^2$ times
+$u^k m_\alpha/k!$.
+
+After multiplying errors by $e^{h_p c_\alpha}$ as before, their
+squared sum on the retained labels is $O_p(\log^4 n/n^4)$,
+since every polynomial in $k$ is summable against $C^k/k!$.
+The discarded labels contribute $O_p(n^{-4})$ by the refinement
+of Lemma~\ref{lem:tail}. Use the same hypercontractive step,
+taking $h_p=0$ for $p\le2$. The generating functions can again
+be completed, by H\"older's inequality and bounded fixed moments
+of $S$. Finally $(T,S)$ converges to the indicated independent
+normals by moments. Equation \eqref{eq:tailH} and the joint moments
+give uniform integrability for $|S|^p e^{puT}$. The bounded $R$
+term disappears at the stated scale. This proves the limit.
+\end{proof}
+
+\begin{corollary}
+The error in \eqref{eq:second} is $O(\log^2 n/n^2)$.
+\end{corollary}
+\begin{proof}
+At time $2t$ the spectral sum omitted in Lemma~\ref{lem:tail}
+is uniformly $O(n^{-2})$ since $|\chi_\alpha|\le D_\alpha$.
+On the retained labels use the same coefficient expansion with
+$t$ replaced by $2t$ and $u$ by $u^2/n$. The second-order
+remainder sums absolutely to $O(\log^2 n/n^2)$ by
+$\sum_{\alpha\in\mathcal D_k} m_\alpha D_\alpha\le(vn)^k$.
+The correction now has size $O((\log n)/n^2)$ since
+$|S|\le vn+1$ and it contains $(u^2/n)^2$.
+Complete the generating functions as in the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Central quotients}\label{sec:quot}
+
+Let $B_n$ be a closed central subgroup of $G$ and give $G/B_n$
+the quotient diffusion. This includes quotients through which $V$
+does not descend. Write $\Lambda_n$ for the scalar image of $B_n$
+on $V$, $\nu_n$ for Haar probability on $\Lambda_n$ and suppose
+$\nu_n\Rightarrow\nu$. For instance, roots of unity of order
+tending to infinity give uniform measure on the circle.
+Let $W$ be a standard complex normal with $\E|W|^2=1$ in
+the unitary cases and a standard real normal otherwise. Put
+\[
+ M_u(w)=\int \exp(vu\re(\zeta w)-vu^2/2)\,d\nu(\zeta).
+\]
+
+\begin{corollary}\label{cor:quot}
+At $\log n+s$ the limiting distance from density one on the
+quotient in $L^p$, $1\le p<\infty$, is $\|M_u(W)-1\|_p$.
+In particular the limiting total variation distance is
+$\tfrac12\E|M_u(W)-1|$. The limiting squared $L^2$ distance is
+\[
+ \int e^{vu^2\re\zeta}\,d\nu(\zeta)-1.
+\]
+At $2\log n+s$ the quotient density, lifted to the group, is
+uniformly within $O_S(\log^2 n/n^2)$ of
+\[
+ \int \exp\big(vu\re(\zeta Z(g))/n\big)\,d\nu_n(\zeta).
+\]
+When $\Lambda_n$ is eventually nontrivial, separation tends to
+zero at this second scale.
+\end{corollary}
+
+\begin{proof}
+The lifted heat density is the subgroup average of $K_t$ by
+projection, a contraction in every norm considered. Apply
+Theorem~\ref{thm:main} and the preceding corollary before taking limits.
+In the unitary cases the mixed moments used in
+Lemma~\ref{lem:hermite} give $Z\Rightarrow W$. The argument
+for \eqref{eq:tailH} applies to $|Z|$ as well. Weak convergence
+of the scalar measures gives locally uniform convergence of
+the averaged exponentials in $w$ by equicontinuity. This proves
+the first claim. For the squared norm, multiply two likelihoods
+and integrate over $W$. The result is
+$e^{vu^2\re(\zeta\overline{\zeta'})}$, and the ratio of two
+independent scalars again has law $\nu$ by passage to the limit.
+Finally for nontrivial scalar image the average of the exponent
+in the last display is zero, so Jensen gives a lower bound of
+one. The actual density has integral one.
+\end{proof}
+
+For the full center of $\SU(n)$ the likelihood is
+$e^{-u^2} I_0(2u|W|)$, where $I_0(x)$ is the circular average
+of $e^{x\cos\theta}$. For scalar signs in the real case it is
+$e^{-u^2/2}\cosh(uW)$. In each case the limiting likelihood
+describes a normal translated by a vector of length $u$ with
+random direction. The total variation limit goes to zero as
+$s\to+\infty$ by the squared norm and to one as $s\to-\infty$
+by testing $|W|>u/2$. The conclusion about separation at double
+time does not determine its earlier transition on such quotients.
+
+\section{Signs on the full special unitary center}
+
+A cancellation in the second window gives a finer conclusion at
+all central elements, including those with zero real trace.
+Take $G=\SU(n)$ and $z_k=e^{2\pi i k/n}I$, $0\le k\le n/2$.
+The time here still uses defining decay rate one.
+
+\begin{theorem}\label{thm:sign}
+For each fixed $B>0$, all sufficiently large $n$ and every
+$t\ge 2\log n-B$,
+\[
+ \begin{cases}
+ K_t(z_k)>1,\quad \partial_t K_t(z_k)<0 & (4k<n),\\
+ K_t(z_k)<1,\quad \partial_t K_t(z_k)>0 & (4k\ge n).
+ \end{cases}
+\]
+More precisely, for $2\log n-B\le t\le4\log n$, put
+$w=n^2 e^{-t}$ and $\theta=2\pi k/n$. Uniformly,
+\begin{equation}\label{eq:special}
+ \log K_t(z_k)=2w\cos\theta+
+           \frac{2t^2}{n^2}w^2\cos(2\theta)
+           +O_B(t w^2/n^2).
+\end{equation}
+The remainder and its first $t$ derivative satisfy the same bound.
+\end{theorem}
+
+For fixed $n$ the eventual sign follows from the first pair
+of representations and, for $4k=n$, the second exterior power
+\cite[Proposition 1.2]{PK}. Here $n$ varies and the window
+starts at an arbitrary fixed offset from $2\log n$.
+
+\begin{proof}
+Write $d$ for tensor degree, $a=|\lambda|$, $b=|\nu|$ and
+$x=e^{i\theta}$. Since $d=a+b$, the central character divided
+by the dimension is $x^{a-b}$. The terms with $d>m$ in the
+density and its derivative are $O_B(n^{-10})$ by the proof of
+Lemma~\ref{lem:tail} with $A=11$ at $2\log n-B-1$,
+using $c_\alpha e^{-c_\alpha}\le1$.
+For $2\le d\le m$, by \eqref{eq:dim} and the exact eigenvalues,
+\[
+ D_\alpha^2 e^{-t c_\alpha}
+ =w^d\frac{m_\alpha^2}{(d!)^2}
+   \left(1-\frac{(t-1)\kappa_\alpha}{n}
+   +\frac{t^2\kappa_\alpha^2}{2n^2}
+   +O_B\left(\frac{(1+d)^6 t}{n^2}\right)\right).
+\]
+Indeed the Taylor error includes $O(t^3d^6/n^3)$, absorbed since
+$t\le4\log n$. Differentiating the exponential Taylor formula
+gives the same remainder bound inside parentheses, and
+differentiating $w^d$ costs $d$. Degrees zero and one are exact
+with no corrections. Summing the errors with their derivatives
+costs $O_B(t w^2/n^2)$ since $w\le e^B$ and $w\ge n^{-2}$.
+The three main sums may be completed to infinity with smaller
+error by the factorial tails.
+
+For given $a,b$ the coefficient weights $m_\alpha^2/(d!)^2$
+sum to $1/(a!b!)$. After normalization their content mean is
+zero and their second moment is $2a(a-1)+2b(b-1)$, as in
+Lemma~\ref{lem:S}. Summing the exponentials in $wx$ and $w/x$
+gives
+\[
+ K_t(z_k)=e^{2w\cos\theta}
+ \left(1+\frac{t^2 w^2}{n^2}(x^2+x^{-2})
+                     +O_B(t w^2/n^2)\right).
+\]
+The leading factor is bounded above and below. Taking logarithms
+proves \eqref{eq:special}, including the derivative estimate.
+When $\cos\theta\ne0$, its modulus is at least $1/n$, so the
+first term determines both signs. At $4k=n$ the second cosine is
+$-1$, and the derivative of $-2t^2 w^2/n^2$ is
+$4(t^2-t)w^2/n^2$, again giving strict signs.
+
+Set $t_0=4\log n$. The absolute sum in degrees at least $j$
+at $t_0$, for $j=2,3$, is $O(n^{-2j})$ also with one eigenvalue
+factor. This follows from the same estimates with $w=n^{-2}$.
+For nonzero cosine the first pair has magnitude at least
+$2n^{-3}$ at $t_0$, and all other nonconstant terms decay
+faster. This proves persistence for these indices.
+
+At $4k=n$ the first pair cancels. In degree two the positive
+term comes from the adjoint representation and the negative
+terms from the symmetric and exterior squares and their duals.
+Their data are
+\[
+ D_0=n^2-1,\quad c_0=2n^2/(n^2-1),\qquad
+ D_\pm=n(n\pm1)/2,\quad c_\pm=2\pm2/(n\pm1).
+\]
+For $q=0,1$ divide the negative of the degree two contribution
+to $(-\partial_t)^q(K_t-1)$ by $D_0^2 c_0^q e^{-c_0t}$.
+The result
+\[
+ F_q(t)=\sum_{\pm} 2(D_\pm/D_0)^2(c_\pm/c_0)^q
+                         e^{(c_0-c_\pm)t}-1
+\]
+is convex. By the degree two expansion above alone,
+$F_q(t)=2t^2/n^2+O(t/n^2)$ at both $t=3\log n$ and $t=t_0$.
+Indeed the degree two sum at the quarter turn has zero constant
+and linear content terms and the denominator is
+$2^q w^2(1+O(t/n^2))$.
+Thus $F_q$ is positive and increasing from $t_0$ on.
+The absolute error from degree at least three in the same units
+is $O(n^{-2})$ there and can only decrease. In fact its
+eigenvalues exceed $c_0$ for large $n$, by the column bound
+for degree at least five and the low degree estimate for three
+and four. This proves persistence also at the quarter turn.
+\end{proof}
+
+\section*{Scope and disclosure}
+The argument is analytic. The numerical and exact examples in
+the accompanying repository are supplementary checks. The
+group case of the profile question motivated the formulation.
+No claim of priority is made. Artificial intelligence contributed
+substantially to proof development, writing and programming,
+including generation of this draft. The arguments have not
+undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BE} D.~Bakry and M.~\'Emery, \emph{Diffusions
+hypercontractives}, S\'eminaire de probabilit\'es XIX,
+Lecture Notes in Math. \textbf{1123} (1985), 177--206.
+\bibitem{PK} C.~Caruso, \emph{Successive central heat peaks on
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a7e9c2bbdfd7e3b769afedb3e74abca26e3834f4/paper/su-peaks.pdf}{revision \texttt{a7e9c2b}}.
+\bibitem{DS} P.~Diaconis and M.~Shahshahani, \emph{On the eigenvalues
+of random matrices}, J. Appl. Probab. \textbf{31A} (1994), 49--62.
+\bibitem{DoS} C.~D\"obler and M.~Stolz, \emph{Stein's method and
+the multivariate CLT for traces of powers on the classical compact
+groups}, \arxiv{1012.3730}.
+\bibitem{Gr} L.~Gross, \emph{Logarithmic Sobolev inequalities},
+Amer. J. Math. \textbf{97} (1975), 1061--1083.
+\bibitem{LZ} G.~I.~Lehrer and R.~B.~Zhang,
+\emph{The Brauer category and invariant theory}, \arxiv{1207.5889}.
+\bibitem{MM} E.~S.~Meckes and M.~W.~Meckes,
+\emph{Spectral measures of powers of random matrices}, \arxiv{1210.2681}.
+\bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for
+Brownian motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
+\bibitem{Te} L.~Teyssier, \emph{Every cutoff profile is possible},
+Electron. J. Probab. \textbf{31} (2026), paper 83,
+\href{https://doi.org/10.1214/26-EJP1541}{doi:10.1214/26-EJP1541},
+\arxiv{2509.23069}.
+\end{thebibliography}
+\end{document}
