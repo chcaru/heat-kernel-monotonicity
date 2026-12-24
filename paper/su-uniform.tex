@@ -1,0 +1,740 @@
+% Compile twice with pdflatex. See verify/check_su_uniform.py for Section 7.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={No time of geodesic heat kernel decrease on SU(n) in degree at least four},
+  pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\title[Heat kernel increase on special unitary groups]
+{No time of geodesic heat kernel decrease\\ on $\SU(n)$ in degree at least four}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 60J65, 42C05}
+\keywords{Heat kernel, cut locus, special unitary group, discrete Gaussian,
+Hankel determinant, winding number, nonintersecting Brownian bridges}
+
+\begin{abstract}
+For every $n\ge4$ and every positive time, the heat kernel of
+$\SU(n)$ increases on part of some minimizing geodesic from its pole.
+The new case is the unbounded family $n\ge49$. We prove that, over
+the entire time range left by earlier edge estimates, some nonidentity
+central element is a strict local maximum. A convex Brownian bridge
+comparison handles the first part of this range. For the rest, we
+relate the heat equation at central elements to the variance of a
+discrete Gaussian ensemble. We show that the generating function
+of its dual winding distribution has only simple negative real zeros.
+A relation between adjacent ensemble sizes yields a finite system
+of rational inequalities uniform in the degree. The proof is
+computer-assisted.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Take the metric $-\tr(XY)$, heat generator $\Delta$ and Haar
+probability measure on $\SU(n)$. Write $K_t(g)$ for the kernel from
+the identity $e$. Call $t>0$ a good time if $K_t$ is nonincreasing
+on every minimizing geodesic starting at $e$. Translation gives the
+same condition from any pole. The quantifier over heat times matters
+in the study of geodesic decrease \cite{BM}. In particular, ruling
+out all sufficiently large times need not settle the question at
+any prescribed time.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge4$ there are no good times on $\SU(n)$.
+More precisely, at each $t>0$ a minimizing segment from $e$ contains
+an open interval of strict increase before its endpoint.
+For $n=2,3$ there is strict decrease on every nonconstant
+minimizing segment at every positive time.
+\end{theorem}
+
+Here and below a central element means a scalar matrix $z_k=e^{2\pi i k/n}I$.
+Our main step is the following stronger conclusion in the middle range.
+
+\begin{theorem}\label{thm:center}
+Let $n\ge49$ and $b=nt$. If
+\[
+        \frac32\le b\le \log n+\frac{11}2,
+\]
+then $\partial_t K_t(z_k)<0$ for some $1\le k<n$. For
+$3/2\le b\le 11/2$ one can always take $k=1$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main}]
+At a central element the differential vanishes and the Hessian
+is scalar by conjugation invariance and simplicity of the Lie algebra.
+Its trace is $\partial_t K_t$. Thus the center point furnished by
+Theorem~\ref{thm:center} is a strict local maximum, with negative
+definite Hessian. Every minimizing segment to this point has a
+positive derivative immediately before its endpoint.
+
+For precision we use the following results of the fixed revision
+\cite{CG}. Theorem~1.1(1)--(3) there covers $2\le n\le48$.
+Proposition~6.1 and Lemma~4.2 there give a rise for $n\ge49$ when
+$t\le\pi^2/(6(n-1))$, which covers $b\le3/2$.
+Proposition~7.1 and the same lemma give a rise when $b\ge\log n+11/2$.
+Both of these inputs for $n\ge49$ are analytic. The edge lemma uses
+the projection of a minimizing radial velocity onto a one-dimensional
+face. Theorem~\ref{thm:center} covers the gap by changing the
+endpoint test. This proves the assertion without deciding whether
+that particular edge derivative ever vanishes.
+\end{proof}
+
+Section~\ref{sec:bridge} treats the first range of
+Theorem~\ref{thm:center}. The discrete Gaussian determinants below
+are familiar from nonintersecting Brownian motions on the circle.
+In particular, the winding interpretation and the differential
+identity for the lattice shift are due to Liechty and Wang
+\cite[(185)--(186)]{LW}. We give the details needed for our
+normalization. Section~\ref{sec:zeros} proves the zero theorem
+by counting sign changes on the line. Section~\ref{sec:test} turns
+the desired sign into an upper bound for a variance. The final
+two sections prove that bound, using the same finite table for
+every degree in the range $11/2\le nt\le19$ and an analytic
+argument beyond it.
+
+\section{A bridge in a convex matrix domain}\label{sec:bridge}
+
+Let $N=n^2-1$ and $c=n(n^2-1)/12$. Identify the Lie algebra
+with traceless Hermitian matrices by multiplication by $i$.
+In this real Euclidean space let
+\[
+ \Omega=\{X:\lambda_{\max}(X)-\lambda_{\min}(X)<2\pi\}.
+\]
+This is a bounded convex domain containing zero, by the variational
+characterizations of the extreme eigenvalues. Write $x_i$ for
+the eigenvalues of $X$, and put
+\[
+ j(X)=\prod_{i<l}\frac{2\sin((x_i-x_l)/2)}{x_i-x_l}
+\]
+with the continuous convention. It is positive in $\Omega$ and
+vanishes on the boundary.
+
+\begin{lemma}\label{lem:bridge}
+For $X\in\overline{\Omega}$,
+\[
+ \partial_t\log K_t(e^{iX})\le c-\frac{N}{2t}
+                                  +\frac{|X|^2}{4t^2}.
+\]
+\end{lemma}
+\begin{proof}
+The Dirichlet kernel from zero in $\Omega$ is proportional to $e^{-ct} j(X)K_t(e^{iX})$. Here is a verification.
+With $\Vd(x)=\prod_{i<l}(x_i-x_l)$ and
+$\delta(x)=\prod_{i<l}2\sin((x_i-x_l)/2)$, the two radial
+Laplacians have densities $\Vd^2$ and $\delta^2$, by the
+Jacobian of diagonalization and Weyl integration. Multiplication
+by $\Vd$ or $\delta$ conjugates them to the flat trace-zero
+Laplacian or that Laplacian plus $c$, respectively. Indeed
+$\Vd$ is harmonic by alternation and $\delta$ is an alternant
+of frequencies of squared length $c$. This proves the heat
+equation at distinct eigenvalues. The identity extends smoothly,
+since $j$ is the positive square root of the exponential Jacobian
+in the interior. The boundary data are zero. The initial measure
+is a positive multiple of the point mass at zero, by normal
+coordinates there and uniform off-pole decay elsewhere. In the
+closure only zero exponentiates to $e$, since integer multiples
+of $2\pi$ of zero mean and spread at most $2\pi$ must all vanish.
+Dirichlet uniqueness gives the claim.
+
+For $X$ interior, divide this Dirichlet kernel by the free Gaussian.
+The ratio is the probability that the bridge
+$sX+\sqrt{2t}\,B_s$, $0\le s\le1$, stays in $\Omega$, where $B$
+is a standard Euclidean Brownian bridge from zero to zero.
+This follows by conditioning Brownian motion on the endpoint.
+Convexity makes the survival event decreasing in $t$ for each
+sample path, by contraction towards $sX$. Logarithmic differentiation
+gives the inequality. Take the limit from inside to include the boundary.
+\end{proof}
+
+Take $X=2\pi\operatorname{diag}(1/n,\ldots,1/n,1/n-1)$.
+Then $e^{iX}=z_1$ and $|X|^2=4\pi^2(n-1)/n$. The upper bound is
+negative if $b(6-b)>12\pi^2/(n+1)$, which holds on $[3/2,11/2]$
+for $n\ge49$. In the rest of the proof we assume $b\ge11/2$.
+
+\section{Discrete Gaussians and central elements}\label{sec:hankel}
+
+We vary the size $j$ while keeping $t$ fixed. Let
+$\epsilon_j=(j-1)/2\bmod 1$ and put $H_0=1$. For $j\ge1$ define
+\begin{equation}\label{eq:H}
+ H_j(s)=\sum_{\substack{x_1>\cdots>x_j\\x_i\in\Z+\epsilon_j+s}}
+          \Vd(x)^2 e^{-t\sum_i x_i^2}.
+\end{equation}
+For nonreal $s$ continue by translating the real lattice in the
+sum. The result is even, entire and periodic with period one.
+For real $s$ normalize these weights to probabilities and put
+\[
+ S=\sum_i x_i,\qquad Q=\sum_i x_i^2,\qquad
+ C=Q-S^2/j-c_j,\qquad c_j=j(j^2-1)/12 .
+\]
+Dependence on size and shift is implicit in these random variables.
+Let $H_j^C(s)$ be the sum with one extra factor $C$.
+
+\begin{lemma}\label{lem:fourier}
+With $a_j=\pi^2/(jt)$,
+\begin{equation}\label{eq:series}
+ h_j(s)=\frac{H_j(s)}{\int_0^1 H_j(v)\,dv}
+   =\sum_{k\in\Z} c_{j,k} e^{2\pi i k s},\qquad
+ c_{j,k}=e^{-a_j k^2}\frac{K^{(j)}_t(e^{2\pi i k/j}I)}
+                                {K^{(j)}_t(e)} .
+\end{equation}
+Here $K^{(j)}$ denotes the kernel on $\SU(j)$, taken to be one
+for $j=1$. In particular $0<c_{j,k}\le e^{-a_j k^2}$.
+In the same expansion for $H_j^C/\int_0^1 H_j$, replace the
+numerator kernel by its negative time derivative.
+\end{lemma}
+
+\begin{proof}
+Write $\rho_i=(j+1-2i)/2$. Modulo common integer translation the
+vectors at $s=0$ are precisely $\rho+\lambda$ for integer partitions
+$\lambda_1\ge\cdots\ge\lambda_j=0$. Centering removes the common
+translation. Thus $C$ is the Casimir in the metric of Section~1
+and $\Vd(x)/\Vd(\rho)$ is the dimension $D_\lambda$ by the Weyl
+formula. If $|\lambda|=\sum_i\lambda_i$, the remaining sum over
+translations is
+\[
+ \sum_{\ell\in\Z}e^{-jt(\ell+s+|\lambda|/j)^2}.
+\]
+Its $k$th coefficient is
+$\sqrt{\pi/(jt)}e^{-a_j k^2} e^{2\pi i k|\lambda|/j}$.
+The last phase is the central character. Summing
+$D_\lambda^2 e^{-tC}$ times this phase gives the stated kernel by
+Peter--Weyl. The extra factor $C$ differentiates this kernel alone.
+Positivity of the heat kernel and the triangle inequality give the bounds.
+\end{proof}
+
+In particular, if $\partial_t K_t(z_k)\ge0$ at all nonidentity
+central elements, then
+\begin{equation}\label{eq:necessary}
+ (H_n^C)''(0)\ge
+ -2(2\pi)^2\frac{\int_0^1 H_n}{K_t(e)}
+     \big(-\partial_t K_t(e)\big)
+       \sum_{\ell\ge1}(n\ell)^2e^{-a_n(n\ell)^2}.
+\end{equation}
+The terms shown are essential. Nonzero multiples of $n$ return
+to the identity, where the time derivative is negative. They are
+small enough for the following consequence. For
+$11/2\le b\le \log n+11/2\le n$ and $n\ge49$, one has
+\begin{equation}\label{eq:error}
+ \frac{(H_n^C)''(0)}{2b H_n^C(0)}\ge -10^{-3}
+ \quad\text{if every nonidentity central derivative is nonnegative.}
+\end{equation}
+Indeed $H_n^C(0)\ge \sqrt{b/\pi}\,e^{-b/4}\int_0^1 H_n^C$ by
+keeping a nearest translate in every sum, since $C\ge0$.
+The factor multiplying the series in \eqref{eq:necessary} is
+$-8\pi^2\int_0^1 H_n^C$. The absolute cost after division is at most
+$(4\pi^2/b)\sqrt{\pi/b}\,e^{b/4}\,2n^2 e^{-9n}<10^{-3}$,
+using $\pi^2n^2/b>9n$ and a geometric series.
+
+\subsection{The shift identity}
+Write $R_j(s)=\Var_{j,s}(S)$ at real $s$.
+The following formulas will be used at both $s=0$ and $s=1/2$:
+\begin{align}
+ (\log H_j)''(s)&=4t^2 R_j(s)-2jt,\label{eq:log}\\
+ R_j(s)&=\frac{H_{j-1}(s+1/2)H_{j+1}(s+1/2)}{H_j(s)^2}.
+ \label{eq:toda}
+\end{align}
+The first follows by differentiation. For the second, take the
+monic orthogonal polynomials $p_l$ on the fixed shifted lattice
+with Gaussian weights, and write $h_l^*$ for their squared norms.
+Cauchy--Binet expresses $H_j$ as a moment determinant, hence as
+$\prod_{l<j}h_l^*$. Inserting $S$ into the alternant
+$\det[p_l(x_i)]_{l=0}^{j-1}$ multiplies one column at a time by
+the variable and sums. By the three-term recurrence only the
+diagonal part and the replacement of $p_{j-1}$ by $p_j$ remain.
+The latter determinant is orthogonal to the original and the
+squared norm ratio is $h_j^*/h_{j-1}^*$. This gives \eqref{eq:toda}
+since adding $1/2$ to the neighboring shifts preserves the lattice.
+This is the Toda identity in the form of \cite[Proposition~4.1]{LW}.
+
+\section{Zeros and winding numbers}\label{sec:zeros}
+
+Use $w=e^{2\pi i s}$ and regard $H_j$ as a holomorphic function of
+$w\in\C^\times$. We distinguish the variable $w$ from the shift
+$s$ in all derivatives.
+
+\begin{theorem}\label{thm:zeros}
+Every zero of $H_j$ in $\C^\times$ is simple and negative real.
+There are $j$ zeros modulo multiplication by $e^{-2\pi^2/t}$.
+There exist $0<\alpha_l<1$, $\sum_l\alpha_l<\infty$, such that
+\begin{equation}\label{eq:prod}
+ \frac{H_j(s)}{H_j(0)}
+ =\prod_l\frac{(1+\alpha_l w)(1+\alpha_l w^{-1})}{(1+\alpha_l)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the heat solution on the line with multiplier
+$\omega\in\C^\times$,
+\[
+ P(x,u)=\sum_{k\in\Z}\omega^k(4\pi u)^{-1/2}e^{-(x-k)^2/(4u)},
+ \qquad P(x+1,u)=\omega P(x,u).
+\]
+For $\omega=e^{2\pi i(s+\epsilon_j)}$, Poisson summation gives
+frequencies $l+s+\epsilon_j$, $l\in\Z$, with coefficients
+$e^{-4\pi^2u(l+s+\epsilon_j)^2}$. The formula extends to complex
+$s$ by normal convergence. At $u_0=t/(4\pi^2)$ the determinant
+of $[\partial_x^{a+b}P(0,u_0)]_{0\le a,b<j}$ is a nonzero
+constant times $H_j(s)$ by Cauchy--Binet.
+
+Suppose the determinant vanishes. There is a combination
+$U=\sum_{a=0}^d A_a\partial_x^a P$, $A_d\ne0$, $d<j$, vanishing
+at zero to order $r\ge j$ in space at time $u_0$. This order is
+finite by the Fourier expansion, since a nonzero polynomial cannot
+vanish at every frequency. At every integer $k$ the leading Taylor
+coefficient is $\omega^k B$ for a fixed $B\ne0$.
+
+We count sign changes of the real projection $\Re(e^{i\phi}U)$,
+averaging over uniform $\phi\in[0,2\pi)$. At time $u_0-h$,
+\[
+ \omega^{-k}h^{-r/2}U(k+\sqrt h\,y,u_0-h)
+ \longrightarrow B\sum_{l=0}^{\lfloor r/2\rfloor}
+        \frac{(-1)^l r!}{l!(r-2l)!}y^{r-2l}.
+\]
+This follows by Taylor expansion and the heat equation, uniformly
+for bounded $y$ and independently of $k$. The polynomial is a
+rescaled Hermite polynomial with $r$ distinct real zeros, by
+orthogonality for the Gaussian weight $e^{-y^2/4}$.
+Fix $r+1$ test points with alternating signs. For any $\eta>0$
+take $h>0$ small enough that these points in rescaled coordinates
+give $r$ sign changes near each $k$ whenever
+$|\Re(e^{i\phi}\omega^k B)|\ge\eta|\omega^k B|$. Use disjoint
+neighborhoods. The conclusion persists if the original series
+is truncated to $-M\le k\le M$, at sites $|k|\le M-L$.
+Indeed after division by $\omega^k$ the omitted tails there are
+bounded by the tails at distances at least $L$ of a differentiated
+Gaussian times a fixed exponential. Choose $L$ after $h,\eta$,
+independently of $M$ and the projection.
+
+For an upper bound, approximate each differentiated source by
+forward differences of point sources with a common mesh tending
+to zero. For almost every projection, at each of the finitely many
+sites the $d+1$ weights alternate in sign for small enough mesh,
+since the highest difference dominates. The first signs are
+$\operatorname{sgn}\Re(e^{i\phi}\omega^k A_d)$ up to a common
+sign. Thus there are $(2M+1)d$ internal changes. The expected
+number between successive sites is $2M p$, where
+\[
+ p=\mathbb P\{\operatorname{sgn}\Re(e^{i\phi}\omega)
+                 \ne(-1)^d\operatorname{sgn}\Re(e^{i\phi})\}.
+\]
+Gaussian evolution cannot increase this count. Indeed after a
+positive factor is removed, the solution for finitely many point
+sources is a sum of real exponentials in spatial order, with
+unchanged coefficient signs. The sign rule follows by dividing
+out the first exponential and differentiating. Rolle's theorem
+loses at most one zero, and if the first two coefficients have
+the same sign there is an additional derivative zero before the
+first zero, by the behavior at $-\infty$. This proves the rule
+by induction. Strict signs at the test points persist in the
+finite difference approximation, so the upper bound applies
+before approximation as well.
+
+Consequently
+\[
+ (2M-2L+1)r\,\mathbb P\{|\cos\phi|\ge\eta\}
+       \le(2M+1)d+2Mp.
+\]
+Let $M\to\infty$ and then $\eta\downarrow0$. Since
+$j\le r\le d+p\le j$, we must have $d=j-1$ and $p=1$.
+This forces $\omega/|\omega|=(-1)^j$, hence $w<0$.
+
+To prove simplicity, clear denominators in \eqref{eq:log}--\eqref{eq:toda}
+and continue in $s$. At a zero we obtain
+\[
+ -H_j'(s)^2=4t^2 H_{j-1}(s+1/2)H_{j+1}(s+1/2)\ne0.
+\]
+Both neighbors are positive by \eqref{eq:series}, as their
+multiplicative argument is positive real.
+
+Finally let $\gamma=e^{-2\pi^2/t}$. Translating $s$ by $i\pi/t$
+in \eqref{eq:H} gives $H_j(\gamma w)=e^{j\pi^2/t}w^{-j}H_j(w)$
+in multiplicative notation, since $j\epsilon_j$ is integral.
+The argument principle on $\gamma<|w|<1$ counts $j$ zeros.
+There are none on the boundary by positivity on the unit circle
+and the dilation identity. Let $-\alpha_l$ be all zeros inside
+the unit circle. They lie in $j$ geometric sequences, and the
+exterior zeros are the reciprocals. The product on the right of
+\eqref{eq:prod} has exactly these zeros. Its ratio under dilation
+is a constant times $w^{-j}$ by cancellation of successive
+factors, since the inner zeros in the first annulus are paired
+by $w\mapsto\gamma/w$. The quotient of $H_j$ by the product
+therefore transforms by a constant. Its Laurent expansion has
+only one power, which must be zero by inversion symmetry.
+Normalization at one proves the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:wind}
+One has $c_{j,k}\le c_{j,1}^k$ for $k\ge1$. The total winding
+number of $j$ nonintersecting Brownian bridges on the unit
+circle from a common point back to that point, in the convention
+of \cite{LW} with lifetime $2jt$, has the law of
+$\sum_l(B_l-B'_l)$ for independent Bernoulli variables with
+$\mathbb P(B_l=1)=\mathbb P(B_l'=1)=\alpha_l/(1+\alpha_l)$.
+\end{corollary}
+\begin{proof}
+The product gives this probability generating function directly,
+using \cite[(185)]{LW} with lattice spacing $1/j$ before rescaling.
+The sum is almost surely finite since $\sum\alpha_l<\infty$.
+The coefficients are log concave. Indeed convolution with a
+two-point sequence preserves log concavity without internal zeros
+by direct expansion, and the inequalities survive the limit.
+Now use $c_{j,0}=1$.
+\end{proof}
+
+\section{A variance test for the time derivative}\label{sec:test}
+
+Use the notation
+\[
+ b_j=jt,\qquad r_j=\frac{2t R_j(0)}j,\qquad
+ L_j=\frac{H_j(1/2)}{H_j(0)} .
+\]
+We have $0<r_j<1$ by \eqref{eq:log} and the strictly positive
+first Fourier mode. The next bounds use two different kinds of
+lattice moves.
+
+\begin{lemma}\label{lem:translate}
+If $b_j\ge11/2$ then $R_j(1/2)\le0.26j^2$.
+\end{lemma}
+\begin{proof}
+The lattice is symmetric at the half shift, so $\E S=0$.
+Conditional on a common translation class, $S/j$ has weights
+proportional to $e^{-b_j y^2}$ on $\Z+u$. By inversion take
+$0\le u\le1/2$. On the nearest pair $u,u-1$ the conditional
+second moment is $1/4+d^2-d\tanh(b_j d)\le1/4$, where
+$d=1/2-u$. Use concavity of $\tanh$ on the positive half-line.
+For the remaining points divide by the weight at $u$.
+The contribution from $1+u$ is at most $e^{-b_j}$, by
+$(1+u)^2\le e^{2u}$. That from $u-2$ is at most $4e^{-2b_j}$.
+On each side the ratios of further terms are below $1/2$.
+Thus the excess is at most $2(e^{-b_j}+4e^{-2b_j})<0.01$.
+\end{proof}
+
+\begin{lemma}\label{lem:move}
+For the size $n$ ensemble at $s=0$ and $b=nt\ge11/2$,
+\begin{equation}\label{eq:energy}
+ \frac{\E C}{n^2}>\frac9{10}n e^{-b}-\frac{r_n}{2bn}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $x$, select one coordinate $i$ with probability $A_i(x)/n$,
+where
+\[
+ A_i(x)=\prod_{l\ne i}\left(1+\frac1{x_i-x_l}\right).
+\]
+These numbers are nonnegative, and a collision upon increasing
+$x_i$ by one gives zero. The partial fractions
+\[
+ \prod_l\left(1+\frac1{u-x_l}\right)
+          =1+\sum_i\frac{A_i}{u-x_i}
+\]
+give $\sum A_i=n$, $\sum x_i A_i=S+\binom n2$ and
+$\sum x_i^2 A_i=Q+(n-1)S+\binom n3$. Thus $Y=x_i+1/2$ has
+\begin{equation}\label{eq:Y}
+ \E Y=n/2,\qquad \E Y^2=n^2/4+\E C/n+R_n(0)/n^2.
+\end{equation}
+Here we used $\E S=0$. Increase the selected coordinate by one,
+negate all coordinates and reverse their order, carrying the
+selected index with them. This involution sends $Y$ to $-Y$.
+The Vandermonde squared gains $A_i^2$ and the new selection
+factor is $1/A_i$. Hence the ratio of new to old joint weight
+is $e^{-2tY}$.
+
+In particular $\E Y=\E[|Y|\tanh(t|Y|)]$. The function
+$v\mapsto\sqrt v\tanh(t\sqrt v)$ is concave on $[0,\infty)$,
+as its derivative is the sum of two decreasing terms, proportional
+to $\tanh u/u$ and $\operatorname{sech}^2 u$ with $u=t\sqrt v$.
+For $M=2\sqrt{\E Y^2}/n$ Jensen's inequality gives
+$1\le M\tanh(bM/2)$, whence $M-1\ge 2/(e^{bM}-1)$.
+If $(M^2-1)/4\le0.9e^{-b}$, then $M-1\le1.8e^{-b}$, whereas
+$2e^{-bM}\ge 2e^{-b}(1-1.8b e^{-b})>1.8e^{-b}$.
+This contradiction and \eqref{eq:Y} imply \eqref{eq:energy}.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+For $n\ge49$ and $11/2\le b\le\log n+11/2$ it suffices for
+Theorem~\ref{thm:center} that $r_n\le1/2$ and
+\begin{equation}\label{eq:goal}
+         (1-r_n)n e^{-b}>\frac3{10}r_n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $R=R_n(0)$, $R_\pm=R_{n\pm1}(1/2)$, $r=r_n$.
+At size $n$ and shift zero,
+\begin{equation}\label{eq:cov}
+ \Cov(C,S^2)=R\big((1-1/n)R_+-(1+1/n)R_-\big).
+\end{equation}
+Indeed $\Cov(Q,S^2)=-\partial_t R=R(R_+-R_-)$.
+To see the last equality, differentiate $R=h_n^*/h_{n-1}^*$
+on this fixed symmetric lattice. Monicity and orthogonality
+eliminate derivatives of the polynomials, and
+$\partial_t\log h_l^*=-(h_{l+1}^*/h_l^*+h_l^*/h_{l-1}^*)$
+by the symmetric three-term recurrence. Also
+$\Var(S^2)=R(R_++R_-)$.
+For this identity, the fourth cumulant of $S$ equals
+$R_n''(0)/(4t^2)$ by differentiating the exponential tilt in
+$s$. By \eqref{eq:log}--\eqref{eq:toda} it is
+$R(R_++R_--2R)$, and adding $2R^2$ gives the variance.
+Subtract $\Var(S^2)/n$ to prove \eqref{eq:cov}.
+
+Suppose all nonidentity central derivatives are nonnegative.
+The variable $C$ is unchanged by common shifts. Differentiating
+$H_n^C$ twice and using \eqref{eq:error} yields
+\[
+ (1-r-10^{-3})\E C\le \frac{2t}{n}\Cov(C,S^2)
+      \le r(1-1/n)\,0.26(n+1)^2,
+\]
+using Lemma~\ref{lem:translate}.
+For $r\le1/2$, Lemma~\ref{lem:move} now gives
+\[
+ 0.998(1-r)\,0.9n e^{-b}
+ \le \left(0.26(1-1/n)(1+1/n)^2+\frac1{2bn}\right)r
+ <0.268r .
+\]
+This contradicts \eqref{eq:goal} since $0.998\cdot0.9\cdot0.3>0.268$.
+\end{proof}
+
+\section{Large scaled times}\label{sec:large}
+
+We prove the criterion first for $19\le b\le\log n+11/2$.
+Write $p_j=1-r_j$. The product \eqref{eq:prod} gives
+\begin{equation}\label{eq:d}
+ L_j\le e^{-b_j p_j/\pi^2},\qquad r_j\le\frac{\pi^2}{b_j}.
+\end{equation}
+Indeed set $d_l=\alpha_l/(1+\alpha_l)^2$ at size $j$.
+The factors on the unit circle are $1-4d_l\sin^2(\pi s)$.
+Equation~\eqref{eq:log} gives
+$4\pi^2\sum_l d_l=b_j p_j$. At $s=1/2$ this proves the
+first inequality. The fourth derivative of $\log H_j$ at zero is
+\[
+ 2(2\pi)^4\sum_l d_l(1-6d_l)\le 8\pi^2 b_j p_j.
+\]
+On the other hand \eqref{eq:toda} gives
+$(\log R_j)''(0)\ge4 b_j p_j$ since the two logarithms at
+the half shift have nonnegative second derivatives. The latter
+property follows directly from the product, with $H_0$ constant.
+Thus $(\log H_j)^{(4)}(0)=4t^2 R_j''(0)\ge
+8 b_j^2 r_j p_j$. As $p_j>0$ we obtain the second bound.
+
+Taking the ratio of \eqref{eq:toda} at zero and at $1/2$ now gives
+\[
+ r_j=\frac{2t}{j}R_j(1/2)L_{j-1}L_{j+1}L_j^2 .
+\]
+For $b_j\ge18$, if $r_{j-1},r_j,r_{j+1}\le u$, then
+\begin{equation}\label{eq:iteration}
+ r_j\le 0.52 b_j\,e^{-4b_j(1-u)/\pi^2}.
+\end{equation}
+This follows by Lemma~\ref{lem:translate} and $b_{j-1}+b_{j+1}=2b_j$.
+Here $n\ge e^{19-11/2}$, so $b_j\ge18$ for $|j-n|\le4$.
+Begin with $r_j<0.55$ there by \eqref{eq:d}. Removing the outermost
+index on each side at each step, \eqref{eq:iteration} gives the
+successive upper bounds
+\[
+          0.36,\qquad 0.09,\qquad 0.013,\qquad 0.007.
+\]
+For each step the right side decreases for $b_j\ge18$ and can be
+evaluated at 18. Hence $r_n<0.007$. Since $ne^{-b}\ge e^{-11/2}$,
+both requirements in Proposition~\ref{prop:criterion} follow.
+
+\section{Comparison of eleven adjacent sizes}\label{sec:table}
+
+It remains to prove the criterion for
+\[
+ 11/2\le b\le19,\qquad n\ge49,\qquad b\le\log n+11/2 .
+\]
+We use only two Fourier coefficients of the bilinear form of
+the shift identity. Write $x_j=c_{j,1}$ and $q_j=e^{-a_j}$,
+where $a_j=\pi^2/(jt)$. Throughout $|j-n|\le6$,
+$a_j>2/5$ and $0<x_j\le q_j<0.63$.
+Define
+\[
+ B_j=h_j^2+\frac{h_j h_j''-(h_j')^2}{2b_j}.
+\]
+By \eqref{eq:log}--\eqref{eq:toda} this is a positive constant
+times $h_{j-1}(s+1/2)h_{j+1}(s+1/2)$. Also
+$B_j(0)=r_j h_j(0)^2$. Denote the constant Fourier coefficient
+of $B_j$ by $D_j$ and the negative of the first by $N_j$.
+For $a=a_j$, $c_k=c_{j,k}$, symmetrizing the pair of frequencies
+gives
+\begin{align}
+ D_j&=1-2\sum_{k\ge1}(4ak^2-1)c_k^2,\label{eq:D}\\
+ N_j&=2\sum_{k\ge0}\big(a(2k+1)^2-1\big)c_k c_{k+1}.\label{eq:N}
+\end{align}
+Both are strictly positive by the neighboring product. More precisely,
+\begin{equation}\label{eq:comp}
+ \frac{N_j}{D_j}
+ =\frac{\sum_{k\in\Z} c_{j-1,k}c_{j+1,1-k}}
+        {1+2\sum_{k\ge1} c_{j-1,k}c_{j+1,k}}
+ \ge \frac{x_{j-1}+x_{j+1}}{1+2x_{j-1}x_{j+1}
+                       +2.1(q_{j-1}q_{j+1})^4}.
+\end{equation}
+The tail in the denominator has successive ratio at most $0.63^{10}$.
+
+\subsection{A finite comparison principle}
+For each size with $|j-n|\le5$ take upper bounds $A_j\ge a_j$,
+$Q_j\ge q_j$, and include $Q_{n\pm6}$, all $Q_j<0.63$.
+Set, with $A=A_j$, $Q=Q_j$,
+\begin{align*}
+ U_j&=(32A-2)Q^8+80A Q^{18},& M_j&=8A-2,\\
+ V_j&=2(A-1)+2(9A-1)Q^4+52A Q^{11},&
+ P_j&=1+2.1(Q_{j-1}Q_{j+1})^4 .
+\end{align*}
+Then
+\[
+ D_j\ge1-U_j-M_j x_j^2,\qquad N_j\le V_j x_j .
+\]
+For the first bound use \eqref{eq:series} in \eqref{eq:D}.
+From $k=3$ the majorants $8A k^2 Q^{2k^2}$ sum to at most
+$80A Q^{18}$. For the second use
+\[
+ \frac{c_k}{x_j}\le c_k^{1-1/k}\le Q^{k(k-1)}
+\]
+by Corollary~\ref{cor:wind}. From $k=2$ the majorants in
+\eqref{eq:N} after division by $x_j$ are
+$2A(2k+1)^2 Q^{2k^2+k+1}$. The first is $50A Q^{11}$
+and subsequent ratios are at most $(7/5)^2(0.63)^{11}$.
+
+Suppose $0<X_j<0.63$ for $|j-n|\le5$, $X_{n\pm6}=0$, and
+\begin{equation}\label{eq:barrier}
+ (1-U_j-M_jX_j^2)(X_{j-1}+X_{j+1})
+   > V_j X_j(P_j+2X_{j-1}X_{j+1})
+       \qquad (|j-n|\le5).
+\end{equation}
+Then $x_j>X_j$ on these eleven sites. Otherwise let
+$\lambda\le1$ be the minimum of $x_j/X_j$, attained at $j$.
+The function $(y+z)/(P_j+2yz)$ is increasing in each variable
+on $[0,0.63]^2$ since $2(0.63)^2<1$. By \eqref{eq:comp},
+\[
+ \frac{V_j\lambda X_j}{1-U_j-M_jX_j^2}
+ \ge\frac{N_j}{D_j}
+ \ge\frac{\lambda(X_{j-1}+X_{j+1})}
+            {P_j+2X_{j-1}X_{j+1}}.
+\]
+Here $V_j>0$ by $N_j>0$, and the first denominator is positive
+by the strict test. Cancellation contradicts \eqref{eq:barrier}.
+
+\subsection{Returning to the variance}
+Given a lower bound $a_*\le a_n$ with $a_*>2/5$, form
+\begin{equation}\label{eq:final}
+ R_*=\frac{1-(8a_*-2)X_n^2}{(1+2X_n)^2}
+       \prod_{j=n\pm1}(1-2X_j+2.1Q_j^4).
+\end{equation}
+Then $r_n\le R_*$. Indeed the constant multiplying the neighboring
+product in $B_n$ is at most $D_n$, since the constant coefficient
+of that product is at least one. At $s=0$ each neighbor is evaluated
+at $1/2$ and satisfies $0<h_j(1/2)\le1-2x_j+2.1q_j^4$ by the even
+tail. Now use $h_n(0)\ge1+2x_n$ and \eqref{eq:D}.
+
+\subsection{Exact rational checks}
+For each $i=110,\ldots,379$ put $l=i/20$, $u=(i+1)/20$.
+On $l\le b\le u$ and for $j=n+k$ use
+\[
+ l_k=l(1+\min(k,0)/49)\le b_j\le
+ u_k=u(1+\max(k,0)/49).
+\]
+Set $\pi_-^2=9.8696043$, $\pi_+^2=9.8696045$, rational bounds on
+$\pi^2$, and take
+\[
+ A_j=\pi_+^2/l_k,\qquad a_*=\pi_-^2/u,\qquad
+ Q_j=\frac{1+\left\lfloor 10^9/
+   \sum_{h=0}^{24}(\pi_-^2/u_k)^h/h!\right\rfloor}{10^9}.
+\]
+For $0<x\le19$ let $E(x)=(\sum_{h=0}^{31}(-x/4)^h/h!)^4$,
+a lower bound on $e^{-x}$ by the Taylor remainder
+(the inner sum is checked positive). Put
+$E_*=\max(49E(u),E(11/2))\le n e^{-b}$.
+The $i$th labeled row of the accompanying table contains $i$
+followed by the eleven integers $10^6 X_{n+k}$ for $-5\le k\le5$.
+For example the first vector, before division by $10^6$, is
+\[
+ \begin{gathered}
+ 20615,\ 41987,\ 62862,\ 81607,\ 97044,\ 107931,\\
+ 111027,\ 109181,\ 101543,\ 83720,\ 49584 .
+ \end{gathered}
+\]
+All 2,970 comparisons \eqref{eq:barrier} are strict.
+In every row $0<R_*<1/2$ and
+\[
+       \frac{(1-R_*) E_*}{0.3R_*}>1.102 .
+\]
+The last ratio has its smallest value in row 110. The inequalities
+imply \eqref{eq:goal}. This finishes the proof of
+Theorem~\ref{thm:center} and hence Theorem~\ref{thm:main}.
+
+\subsection{How the table was found and how to check it}
+For a trial vector solve \eqref{eq:barrier} at equality for each
+central entry, using its two old neighbors. This is a quadratic
+with one positive root. Starting at $Q_j$, iterate simultaneously
+200 times, then multiply by $0.997$ and round to millionths.
+Only the resulting integer table enters the proof.
+
+The \href{https://github.com/chcaru/heat-kernel-monotonicity}{source repository}
+includes the table \texttt{results/su-uniform.txt}.
+Run the following command with Python 3.12 from the repository root.
+\begin{center}
+\texttt{python verify/check\_su\_uniform.py}
+\end{center}
+The default mode uses only integer and rational arithmetic.
+It checks the bounds on $\pi^2$ by Machin's formula, $A_j,Q_j$,
+the ranges, \eqref{eq:barrier} and \eqref{eq:final} with the
+strict threshold in \eqref{eq:goal}. The optional flag
+\texttt{--generate} prints candidate rows. The second program
+\texttt{verify/audit\_su\_uniform.py}, using python-flint 0.9.0,
+tests the same vectors with ball arithmetic. It sums series
+majorants through index ten before bounding the tails. Its
+optional \texttt{--moments} calculation tests truncated moment
+determinants at sizes $49,64,100$ and $b=5.5,7,9,12,19$.
+Those examples have no truncation guarantee and play no role
+in the proof. Both programs rely on the analytic reductions above.
+
+\section*{Scope and disclosure}
+The computation in this paper has size independent of the group
+degree. The earlier proof in \cite{CG} for degrees five through 48
+uses a separate interval computation. Both calculations are
+needed for the stated result. No assertion of monotonicity in
+time at a fixed nonidentity central element is needed. It remains
+interesting to determine whether one can always take $k=1$ in
+Theorem~\ref{thm:center} and whether the single edge of \cite{CG}
+detects a rise at every positive time.
+
+Artificial intelligence contributed substantially to the discovery
+and development of the arguments, the checks and the writing,
+including generation of this draft and the verification programs.
+The results have not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BM}
+A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
+\arxiv{2502.08212}.
+
+\bibitem{CG}
+C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact
+classical groups}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf}{revision \texttt{4853f8e}}.
+
+\bibitem{LW}
+K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian motions on
+the unit circle}, \arxiv{1312.7390}. Equation numbers refer to
+the arXiv version.
+\end{thebibliography}
+\end{document}
