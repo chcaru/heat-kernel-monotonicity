@@ -101,12 +101,32 @@ def compare(n, T, D, j):
     Aplus, Aminus = value(D+h), value(D-h)
     direct = (Aplus[j]-Aminus[j])/(2*h*A[j]) + 2*T*(D+j)
     residuals = []
+    # B(w) = H(-w). Test its parity sign before logarithmic
+    # differentiation and the increment of V_0 after differentiation.
+    Hhi, Hlo = [polynomial(x[:-1], x[:-1], t) for t in (T+h, T-h)]
+
+    def time_derivative(z):
+        return (evaluate(Hhi, -z)-evaluate(Hlo, -z))/(2*h)
+
+    def potential(z):
+        return (evaluate(H, -z, 2)-time_derivative(z))/evaluate(H, -z)
+
+    for w in (mp.mpf(1), mp.expjpi(mp.mpf(1)/3)):
+        other = mp.exp(2*T)*w
+        scale = mp.exp(m*T)*(-w)**m
+        ratio = evaluate(H, -other)/evaluate(H, -w)
+        check(abs(ratio/scale-1) < mp.mpf("1e-23"), "signed dilation", n, T)
+        change = 2*n*evaluate(H, -w, 1)/evaluate(H, -w)+n*m
+        residuals.append(abs(potential(other)-potential(w)-change))
+
     # Smaller-size zeros pin the tilted winding mean.
     S = zeros(H, T, m)
     means = []
     for s in S:
         w = mp.exp(2*T*s)
         v = evaluate(N, w, 1)/evaluate(N, w)
+        residue = (evaluate(H, -w, 2)-time_derivative(w))/(2*evaluate(H, -w, 1))
+        residuals.append(abs(residue-v))
         means.append(v)
         residuals.append(abs(evaluate(A, w, 1)/evaluate(A, w)+D-v))
 

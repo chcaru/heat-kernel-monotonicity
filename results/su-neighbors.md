@@ -80,7 +80,11 @@ coefficients across the four endpoint comparisons have integer parts
 
 The second uses Python 3.12 and mpmath 1.3.0. It compares the identities
 with finite differences of a truncated Laurent determinant, including a
-point away from the feet. It checks the probability mixture against
+point away from the feet. For B(w) = H(−w), Section 3 now displays
+the signed multiplier exp(mT)(−w)ᵐ. Its parity factor cancels in
+logarithmic derivatives. The script checks both signs before division,
+the change in the potential and the residues at the smaller zeros.
+It checks the probability mixture against
 the mixed derivative and tests the marked pair identity with both
 separate and coincident endpoints. It tests the first and second tails
 at short heat times and the logistic limit at long heat times. It uses discrete Fourier extraction

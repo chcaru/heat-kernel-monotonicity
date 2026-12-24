@@ -92,18 +92,20 @@ the formal statement and the geometric application.
 
 I would prepare one independent analysis paper led by **E[L₁] < 1**
 and the monotonicity in inverse time. The consequence for geodesics
-overlaps the classical groups paper. Bring the necessary winding
-zero, neighboring determinant and phase arguments into the submission.
-Include the zero dynamics shared with the central ratios paper, or
-cite a stable version. Keep the earlier fixed-sign certificate as
+overlaps the classical groups paper. The paper now includes the
+zero theorem, dynamics, phase argument, probability law and mixed
+derivative identity. Keep the earlier fixed-sign certificate as
 supplementary evidence. Avoid counting different proofs of the same
 geodesic assertion as separate papers.
 
 Independent review should check the cancellation in Proposition 2.1,
 the boundary derivative at coincident poles, the real contour in
 Theorem 6.1, and the exceptional ordering in Lemmas 7.1 and 8.1.
-Review the three determinant inputs and check the literature before
-making a priority claim.
+In Appendix A check the angular normalization, the compact maximum
+argument and the terminal step function for repeated turns. In
+Appendix B check the parity factor in the dilation, the moving
+argument in the time derivative and the two tail limits.
+Check the literature before making a priority claim.
 
 #### One edge detects heat kernel increase on SU(n)
 

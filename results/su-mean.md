@@ -45,6 +45,17 @@ derivative statement for higher feet is a separate question.
 The [reversal of the short-time tails](su-neighbors.md) still
 rules out stochastic domination by reflection.
 
+## Reading the determinant argument
+
+Appendix A derives the heat normalization from
+[Maher, Theorem 5](https://arxiv.org/pdf/1005.4746#page=14).
+It proves the zero theorem directly by Poisson summation, a maximum
+over alternating tuples and induction on size. Comparing nearest lifts
+with the occupancy of the product gives the terminal slopes even with
+repeated turns. Appendix B proves the mixed derivative identity and
+constructs the law. The sign of each weight follows from Section 6,
+which uses the determinant identity and no probability assumptions.
+
 ## Formalization
 
 [Lean 4](../lean/FirstFoot.lean) proves the strict inequality for the
@@ -237,6 +248,6 @@ These are consistency checks
 with truncated sums and numerical differentiation.
 
 From `paper/` run `pdflatex -no-shell-escape su-mean.tex` twice.
-This AI-generated research draft uses results from the winding,
-neighboring determinant, central ratio and phase drafts linked
-in its references. It awaits independent review.
+The paper includes the arguments it needs from the winding,
+neighboring determinant, central ratio and phase drafts. This
+AI-generated research draft awaits independent review.

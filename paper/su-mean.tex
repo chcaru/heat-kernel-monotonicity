@@ -59,7 +59,8 @@ A contour on which a primitive is real
 expresses the remaining weights as positive mixtures of periodic
 kernels. Reflection inequalities for the motion of the zeros then
 give the required sign. The argument uses no time subdivision or
-numerical certificate.
+numerical certificate. A Lean~4 formalization proves the strict
+mean bound directly from the Gaussian determinant law.
 \end{abstract}
 \maketitle
 
@@ -99,7 +100,16 @@ The sign of the slope itself was proved in \cite{F}. Theorem~\ref{thm:main}
 gives a single mechanism for all times and strengthens that sign
 to strict monotonicity. In the chosen lift the radial derivative
 with the radius as dilation parameter is
-$(D-p)\partial_D F_1(D)$ by \cite[Section 1]{F}. Thus points with
+$(D-p)\partial_D F_1(D)$. Indeed write $a=(1+D)/n$.
+Its first $m$ coordinates are $a-1,a,\ldots,a$ and the last
+is $1-ma$. For $0<D<1$ its spread is one. Adding any
+integer vector of sum zero cannot reduce the norm, since
+for an integer change $h$ of sum zero the change in squared norm
+is at least $\sum_i(h_i^2-|h_i|)\ge0$, subtracting the midpoint
+of the range in the cross term. This gives a minimizing geodesic
+by diagonalization. At its endpoint the differential is symmetric
+in the first $m$ coordinates. Averaging the dilation vector there
+gives $(D-p)$ times the tangent to the edge. Thus points with
 $D<p$ sufficiently close to $p$ witness increase along minimizing
 geodesics at each time. This last statement concerns nearby
 points. The dilation derivative at the foot itself is zero.
@@ -126,9 +136,10 @@ We use $Y_i,X_i,Z_i$ for the three arrays. In particular,
  A(w)=C w\prod_{i\le0}(1+e^{X_i}/w)\prod_{i\ge1}(1+w e^{-X_i}),
  \qquad C>0 ,
 \end{equation}
-and the same formula holds for the other two arrays. We use
-the determinant and zero theorems of \cite[Sections 2--4]{W}
-in the normalization of \cite[Section 2]{C}. In this normalization
+and the same formula holds for the other two arrays.
+Appendix~\ref{sec:detproof} proves these facts, using the
+normalization of \cite[Section 2]{C} and giving a direct proof
+of the zero theorem of \cite[Sections 2--4]{W}. In this normalization
 $A_j=\Gamma_n(T)e^{-T(j+D)^2/n} F_j(D)$.
 
 For clarity, one definition of the integer law in
@@ -138,9 +149,9 @@ For clarity, one definition of the integer law in
    \big(h_A(Y_i)-k\big)\frac{A_k}{A_1}e^{(k-1)Y_i},
  \qquad \Pr(L_1\le i)=-\left.\partial_D\tau_i(D)\right|_{D=p}.
 \]
-Here $h_A(Y_i)$ varies with $D$. This is the law in that theorem
-by its pinning identity. It has exponentially decreasing tails.
-The equality in \eqref{eq:main} is also from that theorem.
+Here $h_A(Y_i)$ varies with $D$. Appendix~\ref{sec:lawproof}
+derives the pinning identity, the law with its exponentially
+decreasing tails and the equality in \eqref{eq:main}.
 Henceforth $D=p$ unless a derivative or a different choice
 is indicated.
 
@@ -165,8 +176,9 @@ Use the annulus $X_0<\log|w|<X_1$ throughout. Define
  \mathcal L(f)=\frac{\coef1(A f)}{A_1},\quad
  d_i=-\mathcal L((G-G_1)\phi_i).
 \]
-We recall precisely the inputs from \cite[Section 9]{N} and
-\cite[Section 5]{P}. Put
+We use the mixture of \cite[Section 9]{N} and the adjacent
+determinants of \cite[Section 5]{P}. For the derivation see
+Appendix~\ref{sec:lawproof}. Put
 \[
  W=A^2(1+EG),\qquad Q(w)=-\frac{W(-w)}{A(-w)},\qquad
  \eta=\frac{\coef1 Q}{A_1}.
@@ -185,7 +197,7 @@ independent integer exponents $K_H,K_V,K_R$. Write
  \hh=\E[K_H-1\mid K_H+K_V+K_R=1],\qquad
  \vv=\E[K_V-1\mid K_H+K_V+K_R=1].
 \]
-The tilt cancels in conditioning. The cited mixture formula is
+The tilt cancels in conditioning. The mixture gives
 \begin{equation}\label{eq:old}
  \E L_1-1=\eta\hh+\sum_i d_i(h_H(X_i)-1),\qquad
  \eta+\sum_i d_i=1 .
@@ -231,7 +243,7 @@ Dots denote differentiation in $T$ at fixed $D$. Introduce
 The second form uses $(n-1)D=1$. Thus $b_{i+n}=b_i$ and
 $\sum_{i=0}^{n-1}b_i=0$ by \eqref{eq:array} and cancellation
 in \eqref{eq:g}. The adjacent determinant equation
-of \cite[Section 4]{C} reads
+of \cite[Section 4]{C}, proved in Appendix~\ref{sec:apmotion}, reads
 \begin{equation}\label{eq:dar}
  \dot X_i/2=g_i+D-h_H(X_i) .
 \end{equation}
@@ -300,7 +312,8 @@ We prove the reflection inequalities by following the largest
 violation of a proposed order. The reflection used to group the
 forces depends on which side of that violation a source occupies.
 
-For the array $X$, \cite[Theorem 2.1]{C} gives
+For $X$ we use the equations of \cite[Theorem 2.1]{C},
+derived in Appendix~\ref{sec:apmotion},
 \begin{equation}\label{eq:force}
  \ddot X_i=F_i^*=\sum_{k\ge1}
    \big(f(X_{i+k}-X_i)-f(X_i-X_{i-k})\big),\qquad
@@ -830,7 +843,7 @@ If this maximum is at least $c$, then $h_A(Z_i)+h_A(Z_j)\ge2$.
 Indeed $X_k+X_{1-k}\le2c$ for all $k$, so in the product
 formula for the two means each positive bit dominates the paired
 negative bit at the other tilt. Remove one of the two $D$ rows
-in the adjacent equation \cite[Section 4]{C} to get
+in the adjacent equation of Appendix~\ref{sec:apmotion} to get
 $\dot Z_i/2=g_i(Z)+D-h_A(Z_i)$. Hence every such maximizing
 pair has speed at most $2D<\dot c$. The excess above $c$ is
 a maximum of finitely many smooth functions on $T>0$ and extends
@@ -1539,25 +1552,403 @@ term in \eqref{eq:split} is strictly positive, proving
 \end{proof}
 
 \clearpage
+\appendix
+\section{The determinant inputs}\label{sec:detproof}
+
+We give the details needed for this paper. In particular we can
+prove the zero theorem here using only scalar Gaussian series, a
+maximum argument for an ordered tuple and induction on the size.
+This is the route used in the formal proof. The two turns in our application may have arbitrary multiplicities.
+We give the argument for any finite list of turns.
+
+\subsection{Normalization and heat on the group}
+For size $d$ write $y$ for the list of turns, $S=\sum y_j$,
+$\delta(y)=\prod_{i<j}\sin\pi(y_j-y_i)$ and
+$\Delta_0(y)=\prod_{i<j}(y_j-y_i)$. Denote the determinant
+in \eqref{eq:det} by $P_y$, allowing distinct turns for now.
+Off the walls its coefficient at $w^k$ is
+\[
+ \frac{(-1)^{(d-1)k}}{\delta(y)}
+ \sum_{\substack{l\in\Z^d\\ \sum l_j=k}}
+       \Delta_0(y+l)e^{-T|y+l|^2}.
+\]
+Set $u=y-(S/d)\one+k(e_1-\one/d)$,
+$\Lambda=\{l\in\Z^d:\sum l_j=0\}$. Removing the mean coordinate
+extracts $\exp(-T(k+S)^2/d)$. The remaining expression is
+\[
+ \sum_{\lambda\in\Lambda}
+ \frac{\Delta_0(u+\lambda)}{\delta(u+\lambda)}
+                   e^{-T|u+\lambda|^2},
+\]
+since $\delta(u+\lambda)=(-1)^{(d-1)k}\delta(y)$. Up to a
+positive scalar depending only on $d,T$, this is
+$K_t(\diag(e^{2\pi i u_j}))$ by the compact group heat kernel
+formula \cite[Theorem~5, (5.16)]{Maher}. Indeed the inverse
+Jacobian factor for an angle difference $2\pi a$ is
+$\pi a/\sin\pi a$. The Gaussian of variance $2t$ gives exactly
+$T=\pi^2/t$ in turns for our metric. The spectral shift and Haar
+normalization are constant in $u$. For $d=1$ the remaining
+factor is one. Alternation and Taylor expansion remove collisions,
+and all Gaussian series and their derivatives converge normally
+on compact subsets with $T>0$. This proves positivity of the
+coefficients. For $d=n$, $y=(0,\ldots,0,D)$, inversion of
+the group element gives the formula for $A_k$ in Section~\ref{sec:main}.
+
+\subsection{Wronskians}
+Order the turns in $[0,1)$ and use at each distinct turn $b$ the
+consecutive derivatives in $b$ of orders $0$ through its multiplicity
+minus one. Write $W_d^\sigma(T,x)$ for the Wronskian in $x$ of
+these columns, starting at order zero, with basic function
+\[
+ B^\sigma(T,x,b)=\sum_{l\in\Z}(-1)^{\sigma l}
+                 e^{-T(l+b)^2+(l+b)x}.
+\]
+Thus $W_d^\sigma=c_y e^{Sx}P_y((-1)^{\sigma+d-1}e^x)$, where
+$c_y>0$ is independent of $T,x$. Indeed the exponential in $b x$
+contributes only lower columns when differentiated. The remaining
+factor consists of the sine products between distinct turns,
+a power of $\pi$ and the collision factorials. We have
+\begin{equation}\label{eq:apshift}
+ W_d^\sigma(T,x+2T)=(-1)^{\sigma d} e^{d(x+T)}W_d^\sigma(T,x).
+\end{equation}
+This follows by shifting the summation and removing lower spatial
+rows. Dropping the last column and highest spatial order gives
+$Q=W_{d-1}^\sigma$, with $W_0^\sigma=1$. For $P=W_d^\sigma$,
+\begin{equation}\label{eq:apheat}
+ P_T Q-PQ_T+P_{xx}Q-2P_xQ_x+PQ_{xx}=0 .
+\end{equation}
+Here each column solves $B_T=-B_{xx}$. For $d\ge2$ freeze
+the first $d-2$ spatial rows. If $[i,j]$ appends rows $i,j$
+and $[i]$ appends $i$ with the last column removed, put
+$a=d-2$, $b=d-1$, $c=d$. Differentiation gives
+$P_{xx}+P_T=2[b,c]$, $P_x=[a,c]$, $Q_x=[b]$ and
+$Q_{xx}-Q_T=2[c]$. Equation~\eqref{eq:apheat} is the three-term
+minor identity $[b,c][a]-[a,c][b]+[a,b][c]=0$.
+Size one is the scalar equation.
+
+\begin{proposition}\label{prop:apseed}
+For every $T>0$ the function $W_d^d(T,\cdot)$ has $d$ strict
+sign changes per period. All zeros of $P_y$ in $\C^\times$ are
+simple and negative, with the indexing and product
+\eqref{eq:array}--\eqref{eq:prod} using $d$ and $S$ in place of
+$r$ and $aD$.
+\end{proposition}
+
+\begin{proof}
+Say a cycle exists if $x_0<\cdots<x_d=x_0+2T$ have strictly
+alternating signs. We first construct cycles for all sufficiently
+small $T$ at each size. Set $x=2Tv$, $\nu_j=j-d/2$ and
+$\lambda_j=2\pi i\nu_j$. Poisson summation gives
+\[
+ \sqrt{T/\pi}\,e^{-Tv^2}B^d(T,2Tv,b)=
+ \sum_{j\in\Z}e^{-\pi^2\nu_j^2/T}e^{\lambda_j(b-v)}.
+\]
+After applying the turn and $v$ derivatives to this formula, the
+new determinant is a strictly positive multiple of $W_d^d$ by the
+triangular rule for derivatives of a product. A term in spatial
+row $k$ and turn column $(b,h)$ acquires the factor
+$(-\lambda_j)^k\lambda_j^h$.
+
+Invert the matrix $[(-\lambda_j)^k]_{0\le k,j<d}$ on the left.
+Divide the resulting row $j$ by $e^{-\pi^2\nu_j^2/T}$. In
+that row only frequency $j$ from the first $d$ frequencies
+survives, with coefficient one. All outside frequencies have a
+strictly larger squared frequency except for $d$ in row zero.
+The interpolation coefficients have at most polynomial growth.
+After omitting the surviving modes the sums are $O(e^{-c/T})$
+for some $c>0$, also after one derivative in $v$ or $T$ on
+bounded real $v$ intervals. Indeed the positive gaps are bounded
+away from zero, and half the gap in the exponential absorbs all
+powers of $j,T^{-1}$ in a summable Gaussian.
+
+The leading determinant therefore has the form
+\[
+        A_* e^{\pi i d v}+B_* e^{-\pi i d v},\qquad
+ A_*=\det[\lambda_j^h e^{\lambda_j b}]_{j,(b,h)},\quad 0\le j<d.
+\]
+To see this, sum the frequencies in the first $d$ rows and then
+replace index zero by index $d$ in the first row.
+Here $A_*\ne0$. A left null vector would give a polynomial of
+degree below $d$ vanishing with the prescribed multiplicities
+at all $e^{2\pi i b}$, since the turn derivatives act on that
+polynomial by $2\pi i(z\partial_z-d/2)$. These conditions force
+the polynomial to vanish identically.
+
+At least one of $v=0,1/(2d)$ gives a nonzero leading value.
+Starting there and increasing $v$ by $1/d$ reverses this value
+at every step. The inner products in $\C\simeq\R^2$ of adjacent
+values are strictly negative for all sufficiently small $T$.
+The change of basis contributed a fixed nonzero complex factor
+and all other multipliers were positive. Thus the original real
+values alternate.
+
+We now induct on $d$. Suppose the result holds at size $d-1$,
+so $Q=W_{d-1}^d$ never vanishes on the real line. This also holds
+at the first step. Take a compact time interval $[s,t]$, $s>0$,
+with a cycle at $s$. At this stage use the coordinate $u=x/T$ and put
+\[
+         G(T,u)=e^{T(K-du^2/4)}P(T,Tu),\qquad P=W_d^d.
+\]
+Translation by two multiplies $G$ by $(-1)^d$. Over this time
+interval and all ordered $u_0\le\cdots\le u_d=u_0+2$ satisfying
+$G(T,u_i)G(T,u_{i+1})\le0$, maximize
+$\prod_{i=0}^{d-1}G(T,u_i)^2$. All coordinates may be put in
+$[0,4]$ by a common even translation. The maximum exists and is
+positive, so all constraints on neighboring signs and order are
+strict. Since the reduced maximum is global even without the box,
+each point is a local spatial maximum of $G^2$.
+
+There $P_x/P=du/2$ and $P_{xx}/P\le d/(2T)+(du/2)^2$.
+Equation~\eqref{eq:apheat} gives, at fixed $u$,
+\[
+ \partial_T\log |G|\ \ge\
+ K-\frac d{2T}-\frac{d(d-1)u^2}{4}
+             -\frac{Q_{xx}-Q_T-duQ_x}{Q}(T,Tu).
+\]
+Choose $K$ so the right side is positive on the compact box.
+If the maximum were attained before $t$, a slight increase of
+time with all coordinates fixed would preserve the constraints
+and increase every factor. This proves the existence of a cycle
+at $t$.
+
+Choose one zero in each sign interval and extend by
+$x_{i+d}=x_i+2T$. The product on the right of
+\eqref{eq:prod} with scalar one and these labels divides $P_y$
+holomorphically on $\C^\times$. Under $w\mapsto e^{2T}w$,
+the two functions acquire factors
+\[
+ w^d\exp\Big(2dT-\sum_{i=0}^{d-1}x_i\Big),\qquad
+ w^d e^{(d-2S)T},
+\]
+respectively, by shifting factors and by \eqref{eq:apshift}.
+Hence their quotient has only one nonzero Laurent coefficient.
+This proves simplicity and exhausts the zeros. Relabeling by an
+integer absorbs the monomial, and equality of the multipliers
+gives the asserted sum. Positivity fixes the overall sign.
+This completes the induction.
+\end{proof}
+
+\subsection{Motion and boundary values}\label{sec:apmotion}
+Simplicity implies real analytic dependence of the zeros on
+$T>0$, and on $D$ in our application. At $x_i$ evaluate
+\eqref{eq:apheat} with $P=W_d^d$. Since $P_T=-\dot x_i P_x$
+and $Q$ is an ordinary positive determinant times an exponential,
+\[
+ \dot x_i/2=P_{xx}/(2P_x)-Q_x/Q
+           =g_i(x)+y_{d-1}-h_{P_{y^-}}(x_i) ,
+\]
+where $y^-$ drops the last turn. Here $g_i(x)$ means
+\eqref{eq:g} for the current array, obtained by removing the
+vanishing factor before logarithmic differentiation. This gives
+\eqref{eq:dar} and the corresponding formula for $Z$.
+
+Now append one column to $P$, for instance the next derivative
+at the last turn. Set $U=W_{d+1}^d/P$. By \eqref{eq:apheat}
+and Proposition~\ref{prop:apseed},
+\[
+ U_T=-U_{xx}-2(\log P)_{xx}U,\qquad
+ U=a/\xi+b+c\xi+\cdots,\quad
+ (\log P)_{xx}=-1/\xi^2+A_*+B_*\xi+\cdots
+\]
+with $\xi=x-x_i$ and $a\ne0$. Comparing coefficients of orders
+$-2,-1,0$ gives
+\[
+ a\dot x_i=2b,\qquad \dot a=2c-2A_*a,\qquad
+ \dot b-c\dot x_i=-2A_* b-2B_*a .
+\]
+Thus $\ddot x_i=-4B_*$. Each zero contributes
+$-\tfrac14\csch^2((x-x_j)/2)$ to $(\log P)_{xx}$ by the product.
+The singular term is even and the remaining series is locally
+normally convergent. This proves \eqref{eq:force}.
+
+At both ends $x_i/T$ stays bounded for each fixed label by
+the trace and period in \eqref{eq:array}. At zero the two-mode
+limit in Proposition~\ref{prop:apseed} lies on a fixed real line
+through zero in $\C$. In a real coordinate on that line it is
+a nonzero sinusoid with simple zeros spaced by $1/d$ in $v$.
+The error and derivative bounds give one zero nearby for each
+of these zeros, with exponentially small displacement and
+$T$ derivative, by the implicit function theorem. Returning
+to $x=2Tv$ and using the trace to fix the labels gives
+\[
+ \lim_{T\downarrow0} x_i/T=\lim_{T\downarrow0}\dot x_i
+                         =(2i+1+2S)/d .
+\]
+
+At infinity use the positive determinant $W_d^{d-1}$ at $x=Tv$.
+Avoid the discrete set $v=1+2b+2k$ for turns $b$ and $k\in\Z$.
+There is a unique nearest lift $b+l_b$ to $v/2$. In the columns
+belonging to $b$ remove the common scalar
+$(-1)^{(d-1)l_b}\exp((b+l_b)x-T(b+l_b)^2)$ by triangular column
+operations. More explicitly, divide the vector of spatial jets
+by this scalar \emph{before} taking turn derivatives. The determinant
+then loses one factor of the scalar per column, by the product
+rule. The new entries converge to
+$\partial_b^h(b+l_b)^k$ in row $k$ and column $(b,h)$.
+All errors, including one $x$ derivative, are exponentially
+small by the strict distance gap. Indeed the quotient of
+exponentials for any other lift has a negative exponent linear
+in $T$, with quadratic decay in the lift index. Differentiation
+introduces only polynomial losses. The limiting confluent
+Vandermonde is nonsingular since distinct turns have distinct
+lifts. Consequently
+\[
+ \partial_x\log W_d^{d-1}(T,Tv)\ \longrightarrow\
+ S+\sum_{j=0}^{d-1}l_{y_j} .
+\]
+
+Pass to any subsequential limits $a_i$ of the ordered $x_i/T$,
+extended by $a_{i+d}=a_i+2$. Off the sites $a_i$ the product
+gives limit $S+k$ on $(a_{k-1},a_k)$ for the same logarithmic
+derivative. In fact each bit tends to zero or one according to
+the side of $v$, and the tails are uniformly geometric for
+$T\ge1$ by periodicity. The step functions therefore agree
+off their jumps. The lift count is zero just below $1$ and has
+unit jumps at $1+2y_j$ counted with multiplicity, repeated with
+period two. This identifies $a_i=1+2y_i$ for $0\le i<d$ and
+proves \eqref{eq:ends}, including collisions. Finally
+$H(w)=H(1/w)$ by negating the summation indices and the turns
+before confluence. The trace then gives $Y_{-1-i}=-Y_i$.
+
+\section{From the heat equation to the law}\label{sec:lawproof}
+
+We derive the identities used in Sections~\ref{sec:main}
+and~\ref{sec:split}, keeping $0<D<1$ free until the last step.
+The derivation of positivity below uses only the individual
+contour formula of Section~\ref{sec:arc}, which is independent
+of the probability interpretation.
+
+\subsection{Pinning and coefficient evolution}
+Let $B(w)=H(-w)$, $R=EB/B$, $V_0=(E^2B-\dot B)/B$. Equation
+\eqref{eq:apheat} for $W_n^m,W_m^m$ with $w=e^x$ reads
+\begin{equation}\label{eq:appde}
+ -\dot A=(E+D)^2 A-2R(E+D)A+V_0 A .
+\end{equation}
+The scalar normalizations are independent of $T,x$. At the
+simple zeros $\beta_i=e^{Y_i}$ of $B$ cancellation of residues
+and $A(\beta_i)>0$ give
+\[
+ v_i:=D+h_A(Y_i)
+     =\left.\frac{E^2B-\dot B}{2EB}\right|_{w=\beta_i} .
+\]
+In particular $v_i$ is independent of $D$, and
+$v_{i+m}=v_i+n$ by \eqref{eq:apshift}. Define
+\[
+ d_i^\circ=\one_{\{i\ge0\}}-\frac1{1-w/\beta_i} .
+\]
+We claim
+\begin{equation}\label{eq:apRV}
+ R=\sum_i d_i^\circ,\qquad V_0=C_0(T)+2\sum_i v_i d_i^\circ .
+\end{equation}
+The first equality follows by differentiating the product.
+The series converge normally off their poles since the
+$v_i$ grow at most linearly. The difference in the second
+equality after subtracting the series is holomorphic on
+$\C^\times$ by the residue identity. Under $w\mapsto e^{2T}w$,
+$V_0$ gains $2nR+nm$, by differentiating
+$B(e^{2T}w)=e^{mT}(-w)^m B(w)$ including the moving argument.
+The series gains $2nR$ plus a constant, by
+$d_i^\circ(e^{2T}w)=d_{i-m}^\circ(w)+\one_{\{0\le i<m\}}$.
+A holomorphic Laurent series whose dilation difference is
+constant has only a constant term. This proves \eqref{eq:apRV}.
+
+The function $(v_i-D-E)A/(1-w/\beta_i)$ is regular at $\beta_i$.
+Expanding first inside and then outside this circle shows that
+its coefficient at one, divided by $A_1$, equals
+\[
+ \tau_i=\sum_{k\le1}(v_i-D-k)\frac{A_k}{A_1}\beta_i^{k-1}
+       =\sum_{k>1}(k+D-v_i)\frac{A_k}{A_1}\beta_i^{k-1}.
+\]
+Inserting \eqref{eq:apRV} in \eqref{eq:appde}, extracting at one
+and restoring the Gaussian therefore gives
+\begin{equation}\label{eq:apT}
+ \partial_T\log F_1=C(T)-\frac{m}{n}(1+D)^2+
+   2\sum_i\big(\tau_i+(1+D-v_i)\one_{\{i\ge0\}}\big)
+\end{equation}
+with $C$ independent of $D$. In the positive tail the diagonal
+term of the first expression for $\tau_i$ cancels. The remainder
+is $O((1+|i|)/\beta_i)$. At the negative end the second expression
+is $O((1+|i|)\beta_i)$. The same bounds hold after one $D$
+derivative, locally uniformly, by the Gaussian in $A_k$ and the
+periodicity in $k$ of $F_k$ and its derivative. In particular
+$r_i=-\partial_D\tau_i$ has exponential tails to zero and one
+at the two ends, respectively.
+
+\subsection{The cumulative probabilities}
+Write $P=W_n^m$, with last column at $D$. Jacobi's determinant
+identity gives
+\[
+       P P_{xD}-P_x P_D=W_m^m W_{m+2}^m .
+\]
+Indeed the derivatives in $x$ and $D$ advance just the last
+row and last column respectively. Since $P=c_y e^{Dx}A(e^x)$,
+this proves $W=A^2(1+EG)=\kappa H(-w)V(-w)$ with $\kappa>0$.
+It also proves $s_i>0$ by evaluation at each simple zero of $A$,
+as in \eqref{eq:Wr}.
+
+By subtracting logarithmic derivatives of the product at
+$\beta_i$ and $w$ we get
+\[
+ g_i^\circ(w)=\frac{v_i-D-E\log A(w)}{1-w/\beta_i}
+       =\sum_l\frac{\beta_i}{\beta_i+e^{X_l}}\phi_l(w),
+ \qquad
+ \partial_D g_i^\circ=-\frac{W(w)}{(1-w/\beta_i)A(w)^2}.
+\]
+We have $\mathcal L(g_i^\circ)=\tau_i$. Differentiating this
+equality on a fixed coefficient circle gives
+\[
+ r_i=-\mathcal L(\partial_Dg_i^\circ)
+       -\mathcal L((G-G_1)g_i^\circ)
+     =\eta e_i+\sum_l d_l\frac{\beta_i}{\beta_i+e^{X_l}} .
+\]
+In the first term replace $w$ by $-w$ after multiplication by
+$A$ and use the definition of $Q$. In the second, $d_l$ decays
+geometrically since $\mathcal L(G-G_1)=0$ and
+$\phi_l-\one_{\{l>0\}}$ decays geometrically on the circle.
+
+At the foot all $d_l>0$ by the last integral in
+Section~\ref{sec:arc}. Also $\eta>0$ by the positive Laurent
+product. The $e_i$ are strictly increasing between zero and one.
+Indeed the difference for successive labels extracts a positive
+multiple of $wQ$ with both factors $1+w/\beta_i$ and
+$1+w/\beta_{i+1}$ removed, divided by $\coef1 Q$.
+Deletion leaves positive coefficients at every index, and
+the limits follow directly on a coefficient circle.
+Taking $i\to+\infty$ gives $\eta+\sum_l d_l=1$.
+Thus $r_i$ at $D=p$ is the cumulative distribution of a unique
+integer law of full support. Its centered tail sum is absolutely
+convergent. Differentiation of \eqref{eq:apT} now yields
+\[
+ \left.\tfrac12\partial_D\partial_T\log F_1\right|_{D=p}
+ =-\frac{m}{n}(1+p)+\sum_i(\one_{\{i\ge0\}}-r_i(p))
+ =-1+\E L_1 .
+\]
+Smoothness permits interchanging the derivatives.
+
+\clearpage
 \section*{Scope and checks}
-The determinant and zero formulas, the probability identity and
-the equations of motion are results from earlier drafts of this
-project. A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/aa2a07372131a0ceccbfc53e8a4b808dd79f1adf/lean/README.md}{Lean formalization}
-verifies the reduction from the analytic data to the strict mean
-inequality. It includes the partial fractions and constant terms
-in Proposition~\ref{prop:split}, the reflection theorem, the
-periodic kernel comparison with strict concavity, the two-angle
-bound, both conditional mean signs, the block estimates and the
-construction of the law from the differentiated tails. Given
-the interlacing product \eqref{eq:R}, it proves the directional
-inequalities for every band, the side estimates including
-\eqref{eq:margin}, existence and confinement of the central
-real curve, and the contour representation of the weights.
-It does not formalize the full univalence statement. For
-Proposition~\ref{prop:foldkernel} it proves the nonnegative minors
-of order two for positive integer powers. Identifying the formal
-inputs with the heat determinants remains open, including the
-trajectories, the determinant identities and \eqref{eq:R}.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/34450cf24dd7cecac09152881be01d0e5c1927eb/lean/FirstFootStatement.lean}{Lean~4 statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/34450cf24dd7cecac09152881be01d0e5c1927eb/lean/README.md}{reproduction guide}
+at revision \texttt{34450cf} give a machine-checked proof that
+$\E L_1<1$ for all $n\ge4$ and $T>0$. The integer law is defined
+by the differentiated Gaussian tails. Lean proves existence,
+uniqueness, full support, absolute convergence of the first
+moment and the strict inequality. It constructs the determinant
+inputs, including the zero theorem for the two turns with any
+multiplicities. The proofs differ in some details. For example
+Lean derives the initial velocities from a majorization inequality
+and uses the central graph without proving full univalence.
+For Proposition~\ref{prop:foldkernel} it verifies nonnegative
+two-row minors for positive integer powers, sufficient here.
+The final theorems use only propositional extensionality, classical
+choice and quotient soundness among the standard axioms of Lean.
+A fresh replay with Lean's kernel also passed.
+
+The formal law uses displacement from $p$ and shifts coefficient
+indices by one. The omitted scalar normalizations cancel in the
+tail ratios. The group heat kernel interpretation, the mixed
+derivative identity and the geometric conclusion are analytic
+arguments outside this formalization.
 
 The accompanying computations compare the cumulative probabilities,
 seven coefficients of the adjacent minor, the mixed derivative
@@ -1589,6 +1980,8 @@ heat determinants}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a0f7b7a09e7d30d4ea8ec633b15b8f29f9633658/paper/su-phase.pdf}{revision \texttt{a0f7b7a}}.
 \bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
 \arxiv{1608.04440}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
 \bibitem{PS} G.~P\'olya and I.~J.~Schoenberg,
 \href{https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-s.pdf}{\emph{Remarks on de la Vall\'ee Poussin means and convex conformal maps of the circle}},
 Pacific J. Math. \textbf{8} (1958), 295--334.
