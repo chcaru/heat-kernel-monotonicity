@@ -20,6 +20,11 @@ on both n and t.
 | 5–48 | Sections 6–7 and Appendix B | [Interval proof](su-edge.md) |
 | ≥ 49 | Short-time edge test and the first central element | [Exact comparisons](../verify/check_su_uniform.py) |
 
+The central transition starts in degree **five**. The
+[lower-degree verification](su-center.md) treats degrees four through
+48, including the positive time derivative at the first central
+element in degree four. The rest of this guide concerns n ≥ 49.
+
 For n ≥ 49, let b = nt and z₁ = exp(2πi/n) I. Theorem 1.3 gives
 the sign of the time derivative at z₁ throughout the positive axis.
 The Hessian at z₁ is scalar with this derivative as its trace.

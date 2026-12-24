@@ -5,9 +5,9 @@
 **The special unitary group draft now covers every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
 pole. On each SU(n) for n ≥ 4, at each positive time some shortest
-path has an interval of strict increase. For n ≥ 49 we also locate
+path has an interval of strict increase. For n ≥ 5 we also locate
 a change from a local minimum through a saddle to a local maximum
-at a fixed central point.
+at a fixed central point. In degree four the point stays a local minimum.
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
@@ -177,7 +177,7 @@ paper studies the standard bi-invariant metrics. On SU(n) the metric is
 
 In particular, SU(4) and its quotient SO(6) give opposite answers at every
 positive time. Theorems 1.3 and 1.4 describe what happens at the
-single point z₁ = exp(2πi/n) I in every degree n ≥ 49. As a function
+single point z₁ = exp(2πi/n) I in every degree n ≥ 5. As a function
 of time the heat density there has a unique peak at
 
 $$
@@ -189,7 +189,9 @@ local maximum later. At the peak the Hessian is zero and the cubic
 term gives a saddle. Nearby noncentral critical orbits are complex
 Grassmannians. In even degree the family of half-dimensional planes
 occurs only before the peak, locally. Section 15 gives the rates at which the orbits approach z₁ and
-their exact normal indices.
+their exact normal indices. The peak first appears in degree five.
+In degree four the heat density at z₁ increases strictly in time
+and its spatial Hessian is always positive definite.
 
 ### How the group proofs work
 
@@ -232,6 +234,8 @@ in Appendix B. Part (4) uses the [rational comparisons](results/su-uniform.md)
 in Section 14. The same 230 closed intervals in nt cover the finite
 calculation for **all** n ≥ 49. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 uses exact rational inequalities in degrees five through ten.
+The [central transition proof](results/su-center.md) uses a separate
+interval computation in Section 16 for degrees four through 48.
 
 ## Heat profiles and angular order
 
@@ -502,6 +506,16 @@ reductions and monotonicity inputs are shared.
 ```
 python verify/check_reversal.py
 python verify/audit_reversal.py
+```
+
+For Section 16 of the classical groups paper, run the following
+with Python 3.12 and python-flint 0.9.0. The first command verifies
+the signs and the brackets. The second compares two formulas at
+one time per degree. Both accept a list of degrees for shorter runs.
+
+```
+python verify/check_su_center.py
+python verify/audit_su_center.py
 ```
 
 For Section 14 of the classical groups paper the required command is

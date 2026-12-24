@@ -1,8 +1,8 @@
 \section{The transition at the first central element}\label{sec:turn}
 
-Throughout the proof of Theorem~\ref{thm:center} let
-$n\ge49$, $m=n-1$, $N=n^2-1$, $c=nN/12$, $b=nt$,
-$T=\pi^2/t$ and $X=2T$. We first treat $T\ge n^2/3$.
+In the proof of Theorem~\ref{thm:center} take
+$n\ge4$, $m=n-1$, $N=n^2-1$, $c=nN/12$, $b=nt$,
+$T=\pi^2/t$ and $X=2T$. We first treat short times.
 \ifdefined\shortnote
 In this section the edge formulas (15)--(18) and the character
 bounds (23)--(24) refer to Sections~6 and~7 of \cite{CG}.
@@ -21,48 +21,71 @@ $J_1(0)=P(X)$. The $T$-power in \eqref{eq:temporal} includes
 the factor from the wrapped Gaussian.
 
 \subsection{Control of the remainder}
-For real $T\ge n^2/3$ we claim
+Use either $n\ge18$, $T\ge7n$ or $4\le n\le17$, $T\ge11n$.
+We claim
 \begin{equation}\label{eq:remsmall}
  \sup_{|T'-T|\le1,\ |D|\le1/(2T)}
- |W(T',D)|\le 2e^{-0.15T}.
+ |W(T',D)|\le e^{1-0.14T+3ne^{-0.02T}}<1.
 \end{equation}
-Use (15)--(16) after the order-$m$ zero is removed by the
-integral Taylor formula. With the Gaussian weights suppressed,
-a zero-index row has norm one. For any other row with index $k$
-use the Cauchy circle of radius $1/(2(T+1)|k|)$ in its coefficient
-variable. The row norm is at most
+In (15)--(16) remove the order-$m$ zero by the integral Taylor
+formula. Multiply row $j$ by $\sqrt{j!}(2T+2)^{-j/2}$, including
+the last at $j=m$, and columns by the reciprocal factors.
+A zero-index row is a unit vector. For $k\ne0$ put
+$y=(2T+2)k^2$. Apart from the Gaussian weight the absolute
+entry in row $j$ and column $r$ is bounded by
 \[
- \sqrt n\,e^{1+2|k|}(6(T+1))^m |k|^{2m}
- \le (\sqrt n\,e^3(6(T+1))^m)^{k^2}\le e^{0.56Tk^2}.
+ \frac{y^{(r+j)/2}}{\sqrt{r!j!}}e^{rj/y}
+ \le\frac{y^m}{m!}e^{m^2/y}
 \]
-Indeed the shifted power has base of modulus at most $3|k|$,
-and the bottom row costs an extra $e^{2|k|}$ for the displacement.
-Use $2\log|k|\le k^2-1$. For the last inequality divide the
-logarithm by $T$ and take $T=n^2/3$, where it is at most
-$3(\tfrac12\log n+3+n\log(3n^2))/n^2<0.56$.
+with an extra factor $e^{1.2|k|}$ allowed in the last row.
+Indeed in the binomial expansion, choosing $l$ powers of the
+coefficient variable costs at most $(rj/y)^l/l!$ relative to
+the outer majorant. In the last row the displaced power and
+exponential cost at most $\exp(m|D|/|k|+2(T+1)|kD|)$.
 
-By Hadamard's inequality each term including $e^{T'}$ is at most
-$\exp(0.56Ts_0-(T-1)(s_0-1))\le e^{-0.10Ts_0}$. Extract
-$e^{-0.15T}$ and sum without the constraint. The remaining factor
-is bounded by $(1+3e^{-0.05T})^n<2$, proving \eqref{eq:remsmall}.
+With the Gaussian included the row norm is at most $e^{-0.40Tk^2}$.
+To see this use $m!\ge(m/e)^m$, $2\log |k|\le k^2-1$ and
+\[
+ \tfrac12\log n+m\log(2e(T+1)/m)+m^2/(2T)+2.2\le0.60 T.
+\]
+After division by $T$ take $T=7n$, using
+$\log((14n+2)/(14m))\le8/(7m)$ and $\log n\le n/2$.
+The left side at $7n$ is bounded by
+$n/4+m(1+\log 14+1/14)+8/7+2.2<4.2n$.
+Hadamard's inequality and $s_0\ge3$ now give a bound of
+$e^{T+1-0.38\cdot3T}$ times $(1+3e^{-0.02T})^n$, by summing
+the residual Gaussian without the constraint. Here $T\ge44$.
+This gives \eqref{eq:remsmall}, with the last inequality checked
+at $T=11n,n=4$ and $T=7n,n=18$ after dividing the exponent by $T$.
 
 \subsection{Time and space derivatives}
 All roots $\xi_i$ of $P$ lie in $(0,4n)$, by differentiation
 of $L_n$ and the tridiagonal bound in the proof of Proposition~6.1%
 \ifdefined\shortnote\ of \cite{CG}\fi.
-In particular $|P(2T')|\ge(2T-2-4n)^m/m!>1$ on the same disk.
+On the same disk $|P(2T')|\ge(2T-2-4n)^m/m!\ge(T/m)^m$.
 The logarithm of $1+W(T',0)/P(2T')$ there has modulus below
-$4e^{-0.15T}$. By Cauchy's estimate its first two derivatives
-at $T$ have modulus below $T^{-4}$. Hence
+$2(m/T)^m$. By Cauchy's estimate its first two derivatives
+at $T$ have modulus below $4(m/T)^m$. For $4\le n\le17$ and
+$T\ge11n$ the log derivative of \eqref{eq:temporal} is thus at most
+\[
+ \frac{N}{2T}+\frac{m}{T-2n}-\frac mn+4(m/T)^m<0 ,
+\]
+since after division by $m/n$ the first two terms are bounded
+by $(n+1)/22+1/9$.
+
+For $n\ge18$ and $T\ge7n$ the derivative error is below $T^{-4}$.
+Hence
 \[
  \frac{d^2}{dT^2}\log K_{\pi^2/T}(z_1)
  \le -\frac{N}{2T^2}+\frac{2c\pi^2}{T^3}
        -\sum_{i=1}^m\frac{1}{(T-\xi_i/2)^2}+T^{-4}<0 .
 \]
-The first derivative tends to $-m/n$ at infinity. At $T=n^2/3$
-it is positive, since already $N/(2T)-c\pi^2/T^2-m/n>T^{-4}$.
-Thus there is exactly one critical time in this range, a
-nondegenerate maximum in time. Write $T_n=\pi^2/\tau_n$.
+The first derivative tends to $-m/n$ at infinity. At $T=7n$
+it is positive, since $N/(2T)-c\pi^2/T^2-m/n>T^{-4}$.
+The same lower bound holds at $T=n^2/3$ if $n\ge21$.
+Thus for $n\ge18$ there is exactly one critical time in this
+short-time range, a nondegenerate maximum at $\tau_n<3\pi^2/n^2$.
+Write $T_n=\pi^2/\tau_n$.
 The equation for it gives
 \[
  \frac mn T_n=\frac N2-\frac{c\pi^2}{T_n}
@@ -89,19 +112,19 @@ Writing $a=P'/P$ and $d=P''/P$ with derivatives in $X$ gives
 \[
  \frac{(\log J_1)'''(0)}{v^3}
  =-\frac{6n^2(1-2a+d)}{(n+1)(n+2)}
-      +\frac{6n(1-a)}{n+1}-2<-1 .
+      +\frac{6n(1-a)}{n+1}-2<-0.08 .
 \]
-Use $0<a\le m/(X-4n)<0.035$ and $0\le d\le a^2$.
+Use $0<a\le m/(X-4n)<0.10$ and $0\le d\le a^2$.
 For $0\le r\le3$ the error in each $J_1^{(r)}(0)/(Pv^r)$ from
-adding $W$ is at most $2r! n^r e^{-0.15T}<10^{-6}$ by
-\eqref{eq:remsmall}. The four unperturbed values have moduli at
+adding $W$ is at most $r! n^r/10^m<10^{-6}$ by
+\eqref{eq:remsmall} and $P(X)\ge(10n)^m/m!$. The four unperturbed values have moduli at
 most $1,1,2,6$ and the first is one. Substitution in the logarithmic
 derivative changes the displayed expression by less than $10^{-3}$.
 The curve extends to both sides of $D=0$ in the group, so the
 nonzero cubic gives a saddle.
 
 \subsection{The other end of the time axis}
-For $b\ge\log n+11/2$ we show $\partial_t K_t(z_1)<0$.
+For $n\ge49$ and $b\ge\log n+11/2$ we show $\partial_t K_t(z_1)<0$.
 Use the tensor degrees $d=d_++d_-$ of Section~7%
 \ifdefined\shortnote\ of \cite{CG}\fi.
 In $-\partial_t K_t(z_1)$ the summands after taking real parts are
@@ -177,8 +200,13 @@ gives the inequality. Take the limit from inside to include the boundary.
 
 Take $X=2\pi\operatorname{diag}(1/n,\ldots,1/n,1/n-1)$.
 Then $e^{iX}=z_1$ and $|X|^2=4\pi^2(n-1)/n$. The upper bound is
-negative if $b(6-b)>12\pi^2/(n+1)$, which holds on $[3\pi^2/n,11/2]$
-for $n\ge49$. It suffices hereafter to consider $11/2\le b\le\log n+11/2$.
+negative if $b(6-b)>12\pi^2/(n+1)$, which holds on
+$[\pi^2/7,4\pi^2/9]$ for $n\ge18$ and on
+$[\pi^2/7,11/2]$ for $n\ge49$. Thus for $18\le n\le48$
+we have proved the transition and the sign for $T\ge9n/4$.
+Section~\ref{sec:remaining} covers the rest of degrees four
+through 48. For $n\ge49$ it remains to treat
+$11/2\le b\le\log n+11/2$.
 
 \section{Discrete Gaussians and central elements}\label{sec:hankel}
 
@@ -749,7 +777,7 @@ The smallest margin occurs in row 339. Lemma~\ref{lem:move}
 gives $\E C/n^2\ge W_0$, and $D(b)\le D(u)$. Thus
 \eqref{eq:goal} and Proposition~\ref{prop:criterion} imply
 $\partial_t K_t(z_1)<0$ here as well.
-This finishes the proof of Theorem~\ref{thm:center}.
+This finishes the proof of Theorem~\ref{thm:center} for $n\ge49$.
 
 \subsection{How the table was found and how to check it}
 For a trial vector solve \eqref{eq:barrier} at equality for each
@@ -780,7 +808,11 @@ determinants at sizes $49,64,100$ and $b=5.5,7,9,12,19$.
 Those examples have no truncation guarantee and play no role
 in the proof. With \texttt{--turns} the same program encloses
 $\tau_n$ by bisection in $T$, using \eqref{eq:temporal} and the
-Cauchy error bound $4e^{-0.15T}$ for the log derivative. For example
+sharper error bound $4e^{-0.15T}$ for the log derivative at
+$T\ge n^2/3$ for $n\ge49$. Indeed the exponent in
+\eqref{eq:remsmall} is then at most $-0.13T$, and for
+$T\ge n^2/3$ one can extract $0.16T$ in place of $0.14T$
+by summing $e^{-Tk^2/75}$ in the residual Gaussian. For example
 $0.00827825414487<\tau_{49}<0.00827825414488$.
 Both programs rely on the analytic reductions above.
 
@@ -809,7 +841,7 @@ The function is analytic locally, for example by the normally
 convergent character series in a complex neighborhood.
 By the heat equation $Nh(t)=\partial_t F(t,0)$. Hence
 $h(\tau_n)=0$, $h'(\tau_n)<0$, and $g(\tau_n)\ne0$ by the
-cubic calculation in Section~\ref{sec:turn}.
+cubic calculations in Sections~\ref{sec:turn} and~\ref{sec:remaining}.
 
 \subsection*{The sign on equal blocks}
 We claim that $Q=Q_{\tau_n}$ is negative on nonzero matrices
@@ -827,7 +859,9 @@ Laplacian on quartics is $8N(N+2)$ times the spherical mean,
 by rotation averaging.
 
 On the other hand $Q$ is positive in the edge direction used
-in Section~\ref{sec:turn}. To check this, use its notation at
+in Section~\ref{sec:turn}. For degrees five through 17 this and
+the nonzero cubic are verified in Section~\ref{sec:remaining}.
+For $n\ge18$ use the notation of Section~\ref{sec:turn} at
 $T=T_n$. Put $e_3=P'''/P$, $0\le e_3\le a^3$, and set
 \[
  U=\frac{n(1-a)}{n+1},\qquad V=\frac{n^2(1-2a+d)}{(n+1)(n+2)},
@@ -837,9 +871,10 @@ The same beta integral at order four gives
 $J_1^{(4)}(0)/(Pv^4)=24Z$. Thus
 \[
  \frac{(\log J_1)^{(4)}(0)}{v^4}
-       =24(Z-V)+6-12(U-1)^2>3.
+       =24(Z-V)+6-12(U-1)^2>0.8.
 \]
-Indeed $1-U<0.056$ and $V-Z\le 3/(n+3)+a+e_3<0.094$.
+Indeed $1-U<0.153$ and
+$V-Z\le (3+(n-6)a)/(n+3)+e_3<0.202$.
 Including $W$ changes the expression by less than $0.01$,
 by \eqref{eq:remsmall} and the same derivative bounds up to
 $r=4$. The other fourth derivative in the logarithm of the edge
@@ -911,3 +946,168 @@ differentiating the undivided scalar equation. For $2k=n$ the
 radial sign is negative. Thus the normal form is nonsingular
 and the negative dimensions give the asserted indices.
 \end{proof}
+
+\section{The remaining central derivatives}\label{sec:remaining}
+
+Here we finish Theorems~\ref{thm:center} and~\ref{thm:local}
+for $4\le n\le48$. The computation uses Python 3.12 with
+python-flint 0.9.0. From the repository root run
+\begin{center}
+\texttt{python verify/check\_su\_center.py}
+\end{center}
+Put $\nu=N/2$. Recall that $T=\pi^2/t$,
+so a positive derivative in $T$ means a negative one in $t$.
+
+\subsection{Long times}
+For $T\le n$, equivalently $b\ge\pi^2$, use the same geometric
+product as in the proof of Proposition~7.1%
+\ifdefined\shortnote\ of \cite{CG}\fi.
+At $b=\pi^2$ set
+\[
+ p_i=\binom ni^2 e^{-b i(n-i)(n+1)/n^2},\quad r_i=\min(i,n-i),
+ \quad Z=\prod_{i=1}^{n-1}(1-p_i)^{-1},
+\]
+\[
+ U=\sum_i r_i p_i/(1-p_i),\qquad
+ V=\sum_i r_i^2 p_i/(1-p_i)^2,\qquad
+ B=Z\big(U+(U^2+V)/n\big)-2(1+1/n)p_1.
+\]
+All $p_i<1$. For $n\ge5$ the leading pair in
+$-\partial_t K_t(z_1)/n$ gives $L=2p_1(1-1/n^2)\cos(2\pi/n)$.
+All other terms cost at most $B$ in absolute value by the
+dimension product and $C_\lambda/n\le d+d^2/n$. For $n=4$
+the pair vanishes and the next term gives $-L$ with $L=5p_2/4$.
+In this case subtract $(2+4/n)p_2$ from $B$. The remaining
+nonconstant terms all have larger Casimir than the term retained.
+For both prescriptions the ratio $B/L$ is less than $0.637$
+in all degrees considered, by the function \texttt{spectral}.
+Thus the signs persist for $b\ge\pi^2$.
+
+\subsection{The finite intervals}
+Use the matrix
+\[
+ A_{jr}=\sum_{k\in\Z} q^k e^{-Tk^2}
+                   [s^j](k+s)^r e^{-2Tks}\qquad (j,r\ge0)
+\]
+and let $\Phi=(-1)^m[q^{-1}]\det[A_{jr}]_{0\le j,r\le m}$.
+This is $J(0)$ in Section~\ref{sec:turn}. Thus for a constant $B_0>0$,
+\[
+ K_t(z_1)= B_0 T^\nu e^{c\pi^2/T+T/n}\Phi(T).
+\]
+We test the sign of
+\[
+ G=T\Phi'+(\nu-c\pi^2/T+T/n)\Phi .
+\]
+For $\Phi'$ replace one of the last two column labels $r$ by
+$r+2$ and sum the two determinants with a minus sign, retaining
+the common coefficient operation. Indeed
+$\partial_T A_{jr}=-A_{j,r+2}+A_{j-2,r}$ with negative rows
+zero. The row terms vanish by duplication for consecutive rows.
+Apply the same rule twice for $\Phi''$, retaining all nonduplicate
+column replacements in the second step.
+
+Let $I_n=[n,11n]$ for $n\le17$ and $I_n=[n,9n/4]$ for
+$18\le n\le48$. The computed signs on $I_n$ are as follows.
+\begin{itemize}
+\item $G<0$ for $n=4$, and $G>0$ for $18\le n\le48$.
+\item For $5\le n\le17$ take $[l_n,u_n]=10^{-8}[a_n-1,a_n+2]$
+with the integers below. One has $G>0$ up to and including
+$l_n$, $G<0$ from $u_n$ onwards, and $G'<0$ throughout the bracket.
+\end{itemize}
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$n$ & $a_n$ & $n$ & $a_n$ & $n$ & $a_n$\\
+\midrule
+ 5 & 935589290  & 10 & 4713211711 & 15 & 10903421615\\
+ 6 & 1523856536 & 11 & 5752589761 & 16 & 12440259413\\
+ 7 & 2181678808 & 12 & 6891064026 & 17 & 14076902873\\
+ 8 & 2929292873 & 13 & 8128920250 \\
+ 9 & 3772431826 & 14 & 9466334554 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $l_n>n^2/3$. The bracket contains the unique zero
+$T_n$, with $\pi^2/u_n<\tau_n<\pi^2/l_n$. The simple change
+from positive to negative in $G$ gives a nondegenerate maximum.
+
+For the spatial derivatives on these thirteen brackets, define
+$\Phi_i$ as $\Phi$ with the last row order $m$ replaced by $m+i$.
+By expanding the displaced last row before dividing by $D^m$,
+the normalized derivatives $J^{(i)}(0)/J(0)$ are
+$f_i=(-1)^i i!\Phi_i/\Phi$. The program verifies
+\begin{align*}
+ f_3-3f_1 f_2+2f_1^3&<0,\\
+ f_4-4f_1 f_3-3f_2^2+12f_1^2 f_2-6f_1^4+2m\pi^4/15&>0.
+\end{align*}
+These are exactly the third and fourth log derivatives in the
+edge direction, including the sine factor in the fourth. The
+argument in Section~\ref{sec:orbits} now applies.
+
+\subsection{Error estimates}
+Retain $|k|\le K$ with $K\ge2$ and take the coefficient by
+averaging $q$ times the determinant at $nK+2$ roots of unity.
+On a real interval $l\le T\le u$ within $I_n$, let $d$ be an
+upper bound on the row and column labels, either $n+1$ or $n+3$.
+Put $y=2l(K+1)^2$ and
+\[
+ U_d=4\sqrt{d+1}\frac{y^d}{d!}e^{-y/2+d^2/y},
+ \qquad E_d=n U_d(2K+1+U_d)^{n-1}.
+\]
+Scale the rows by $\sqrt{j!}(2T)^{-j/2}$ and columns by the
+reciprocal factors. For each shift every row of the scaled
+matrix has norm at most one, by the complex Gaussian isometry
+in the proof of Theorem~6.2%
+\ifdefined\shortnote\ of \cite{CG}\fi.
+For the omitted shifts use the binomial estimate of
+Section~\ref{sec:turn} with $2T$ in place of $2T+2$.
+As $y\ge10d$ the bound decreases and the successive ratio on
+each side is less than $1/2$, by
+$(1+1/k)^{2d}e^{-l(2k+1)}$ for $k\ge K+1$.
+Hence the omitted row norm is at most $U_d$. Telescoping
+the determinant gives $E_d$ as an absolute error in scaled
+coordinates.
+
+For $\Phi$ no scaling factor remains. Undoing a column step
+costs at most $\sqrt{(r+1)(r+2)}/(2l)$ for label $r$.
+Thus the errors for $\Phi'$ and $\Phi''$ are bounded by
+$(n+1)E_d/l$ and $2n((n+3)/(2l))^2 E_d$, respectively.
+Undoing a last-row step of size $i$ costs at most $(2u)^i$.
+Use $d=n+3$ and $K=4$ for the direct interval evaluations
+of $G'$ and the two log derivatives on $[l_n,u_n]$.
+For real point values of $G$ take $d=n+1$. The derivative
+contribution $T\Phi'$ costs at most $(n+1)E_d$, using $T$
+itself in the scaling.
+
+For completeness the analytic bound for interpolating $G$ is
+particularly simple. On $\Re T>0$ put $s=\Re(\pi^2/T)$,
+$\epsilon=1/n^2$ and $v=|T|/\Re T$. Then
+\[
+ |G(T)|\le \frac{v}{\epsilon}
+               \left(\frac{v}{1-\epsilon}\right)^\nu .
+\]
+Indeed the spectral expansion bounds $|\partial_t K_t(z_1)|$
+by $K_{(1-\epsilon)s}(e)/(\epsilon s)$.
+By the Dirichlet comparison of Section~\ref{sec:bridge},
+$K_w(e)\le B_0(\pi^2/w)^\nu e^{cw}$ for $w>0$, with the
+same constant as at $z_1$ by the zero lift at the pole.
+Use $G=-t\,\partial_t K_t(z_1)/(B_0 T^\nu e^{ct+T/n})$.
+
+For an interval with center $a$ and half length $h$ use an
+ellipse of semiaxes $A=h(\rho+\rho^{-1})/2<a$ and
+$B=h(\rho-\rho^{-1})/2$. Take
+$v\le\sqrt{1+B^2/(a^2-A^2)}$ in the last estimate, giving a
+bound $M$ there. The degree-$N_0$ Chebyshev--Lobatto
+interpolant has uniform error at most
+$4M\rho^{-N_0}/(\rho-1)$ by summing the geometric tail of
+the Laurent series after the Joukowski substitution. Each
+aliased mode costs at most twice its coefficient. As in
+Appendix B\ifdefined\shortnote\ of \cite{CG}\fi, add all
+coefficient radii from the ball calculation to this error,
+convert the midpoint polynomial with the desired sign to powers,
+and bisect until the constant term dominates the sum of the
+other absolute coefficients and the full error on every
+rescaled interval. The output lists $K,N_0,2\rho$ and the
+number of terminal intervals for every panel. The node
+locations and the initial search for parameters are
+not used as evidence of the sign between nodes.

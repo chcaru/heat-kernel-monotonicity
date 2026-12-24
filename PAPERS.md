@@ -16,15 +16,16 @@ time, some minimizing geodesic in SU(n) has an interval of increase.
 On SU(2), SU(3), SO(N) and Sp(r) there is strict decrease at all
 times. In particular SU(4) and its quotient SO(6) give opposite
 answers at each time. Theorem 1.3 gives a unique maximum **in time**
-at a specified central element for n ≥ 49. Theorem 1.4 identifies
+at the first central element exactly for n ≥ 5. In degree four
+the heat density there increases at every positive time. Theorem 1.4 identifies
 the nearby spatial critical manifolds and their normal indices.
 This local description has no implication that these are the only
 critical points on the whole group.
 
 Submit the combined paper once. The shorter note explains the
-unbounded family, with the earlier inputs pinned to
+central transition, with the earlier inputs pinned to
 [revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf).
-It shares Sections 8–15 of the combined paper. Keep the winding
+It shares Sections 8–16 of the combined paper. Keep the winding
 number result with its application unless it is developed into a
 substantially broader result. Compare the original winding formula
 of [Liechty and Wang](https://arxiv.org/pdf/1312.7390#page=39) and
@@ -40,7 +41,10 @@ uses different tail estimates on the same vectors. Both assume the
 analytic reductions. For n = 5 through 48 seek an independent
 implementation of the [full interval proof](results/su-edge.md).
 The [character comparison](verify/audit_su_edge.py) checks one time
-per degree. The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
+per degree. Section 16 needs a separate review of the
+[central derivative and spatial jets](results/su-center.md),
+particularly the error estimates at the thirteen simple zeros.
+The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf)
 and [original addendum](paper/higher-su.pdf) remain useful as
 independent calculations in lower degrees. Both are superseded.
 
@@ -270,9 +274,9 @@ and the interval primitives they import.
 - Which subgroups of antipodal flips on identical spheres admit a good
   time when several generators have overlapping supports?
 - In degree n ≥ 49 can the original SU(n) edge derivative vanish?
-  The new central test bypasses that question. How far below 49
-  does the single transition at the first central element persist?
-  What are the time profiles at the other central elements?
+  The central test bypasses that question. Can one eliminate the
+  interval proofs in the lower degrees? What are the time profiles
+  at the other central elements?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

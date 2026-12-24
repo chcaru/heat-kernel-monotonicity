@@ -1,4 +1,4 @@
-% Compile twice with pdflatex from paper/. Requires su-center-sections.tex. See verify/check_su_uniform.py for Section 8.
+% Compile twice with pdflatex from paper/. Requires su-center-sections.tex. See verify/check_su_uniform.py and verify/check_su_center.py.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
@@ -36,11 +36,11 @@ Hankel determinant, winding number, nonintersecting Brownian bridges}
 \begin{abstract}
 For every $n\ge4$ and every positive time, the heat kernel of
 $\SU(n)$ increases on part of some minimizing geodesic from its pole.
-The new case is the unbounded family $n\ge49$. For these degrees the
-kernel at $e^{2\pi i/n}I$ reaches its maximum in time exactly once. Spatially this
+For every $n\ge5$ the kernel at $e^{2\pi i/n}I$ reaches its maximum in time exactly once. Spatially this
 central element changes from a local minimum to a local maximum
 through a saddle with a nonzero cubic term. We classify the critical
-orbits near this transition. We use a convex Brownian bridge
+orbits near this transition. In degree four the same point is a
+local minimum for all time. We use a convex Brownian bridge
 comparison and relate the heat equation at central elements to the variance of a
 discrete Gaussian ensemble. We show that the generating function
 of its dual winding distribution has only simple negative real zeros.
@@ -73,7 +73,7 @@ Here and below a central element means a scalar matrix $z_k=e^{2\pi i k/n}I$.
 We follow the heat density at the single point $z_1$.
 
 \begin{theorem}\label{thm:center}
-For every $n\ge49$ there is a unique $\tau_n>0$ at which
+For every $n\ge5$ there is a unique $\tau_n>0$ at which
 $\partial_t K_t(z_1)=0$. This derivative is positive before
 $\tau_n$ and negative afterwards, with
 $\partial_t^2 K_{\tau_n}(z_1)<0$. Moreover $\tau_n<3\pi^2/n^2$ and
@@ -84,14 +84,23 @@ $\partial_t^2 K_{\tau_n}(z_1)<0$. Moreover $\tau_n<3\pi^2/n^2$ and
 In space $z_1$ is a strict local minimum for $t<\tau_n$ and a
 strict local maximum for $t>\tau_n$. At $t=\tau_n$ it is a saddle
 with zero Hessian and a nonzero cubic term.
+
+For $n=4$ one has $\partial_t K_t(z_1)>0$ at every positive
+time, and $z_1$ is always a strict local minimum.
 \end{theorem}
+
+For $n=2,3$ the point $z_1$ is always a global minimum
+by the sphere and $\SU(3)$ results of \cite{CG}.
+The minimum increases strictly in time by the semigroup property
+and strict positivity. Thus degree five is the first with a
+temporal peak at this point.
 
 
 The spatial transition has a local description in terms of complex
 Grassmannians. The index below counts negative normal directions.
 
 \begin{theorem}\label{thm:local}
-Let $n\ge49$. In a sufficiently small neighborhood of $z_1$
+Let $n\ge5$. In a sufficiently small neighborhood of $z_1$
 the only critical point at time $\tau_n$ is $z_1$ itself.
 At nearby times $t\ne\tau_n$ the other critical points in this
 neighborhood form one conjugacy class diffeomorphic to
@@ -112,7 +121,7 @@ $\sqrt{\tau_n-t}$ for $k=n/2$.
 \begin{proof}[Deduction of Theorem~\ref{thm:main}]
 At a central element the differential vanishes and the Hessian
 is scalar by conjugation invariance and simplicity of the Lie algebra.
-Its trace is $\partial_t K_t$. Thus for $t>\tau_n$ the point $z_1$ is a strict local maximum
+Its trace is $\partial_t K_t$. Thus for $n\ge5$ and $t>\tau_n$ the point $z_1$ is a strict local maximum
 with negative definite Hessian. Every minimizing segment to this point has a
 positive derivative immediately before its endpoint.
 
@@ -136,18 +145,20 @@ identity for the lattice shift are due to Liechty and Wang
 \cite[(185)--(186)]{LW}. We give the details needed for our
 normalization. Section~\ref{sec:zeros} proves the zero theorem
 by counting sign changes on the line. Section~\ref{sec:test} turns
-the desired sign into an upper bound for a variance. The final
-two sections prove that bound, using one finite table for
-every degree in the range $11/2\le nt\le17$ and an analytic
-argument beyond it.
+the desired sign into an upper bound for a variance. Sections~\ref{sec:large}--\ref{sec:table} prove that bound, using one finite table for
+every degree $n\ge49$ in the range $11/2\le nt\le17$ and an analytic
+argument beyond it. Section~\ref{sec:remaining} treats the remaining
+time intervals in the lower degrees.
 
 \input{su-center-sections.tex}
 
 \section*{Scope and disclosure}
-The computation in this paper has size independent of the group
-degree. The earlier proof in \cite{CG} for degrees five through 48
-uses a separate interval computation. Both calculations are
-needed for the stated result. It remains interesting to determine whether
+For the unbounded family $n\ge49$ the finite comparisons have
+size independent of the group degree. Section~\ref{sec:remaining}
+is needed here for the central and local results in the smaller
+degrees. The earlier proof in \cite{CG} for degrees five through 48
+uses a separate interval computation to exclude good times.
+The two calculations answer different questions. It remains interesting to determine whether
 the single edge of \cite{CG} detects a rise at every positive
 time, and how the transition at $z_1$ extends to other central
 elements.
