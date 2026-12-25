@@ -81,9 +81,18 @@ The [earlier Appendix B](https://github.com/chcaru/heat-kernel-monotonicity/blob
 and [original addendum](paper/higher-su.pdf) remain useful as
 independent calculations in lower degrees. Both are superseded.
 
-### A strict mixed derivative of the heat kernel on SU(n)
+### A mixed derivative of heat on all consecutive central edges of SU(n)
 
-[Paper](paper/su-mean.pdf) · [Source](paper/su-mean.tex) · [Proof and checks](results/su-mean.md)
+[Combined paper](paper/su-projections.pdf) · [Source](paper/su-projections.tex) · [Proof and checks](results/su-projections.md)
+
+Use this version for **one analysis submission**. The normal
+logarithmic slope on the nonidentity center of the embedded SU(n−1)
+and its derivative in inverse time both have a prescribed sign.
+After removing the shortest Gaussian, the strict comparison extends
+to an entire segment. The paper computes the exact total change
+of slope, then locates the sign change of the mixed derivative at
+both ends of time. The zero theorem, probability law, contour and
+uniform block estimates are included.
 
 The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
 and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
@@ -96,28 +105,23 @@ Link the [scope and reproduction guide](lean/README.md)
 in the submission and ask a reviewer to check the dictionary between
 the formal statement and the geometric application.
 
-I would prepare **one analysis submission** combining the present proof
-with [Heat at all projected points on consecutive central edges](paper/su-feet.pdf)
-([source](paper/su-feet.tex), [checks](results/su-feet.md)). Lead with
-the sign of the normal derivative at the center of the embedded SU(n−1)
-and its monotonicity in inverse time. The analytic proof now reaches
-every consecutive pair of nonidentity vertices. Keep **E[L₁] < 1** as
-a distinguished case with a complete Lean proof. The wider theorem
-has not been formalized. Review the new proof of interlacing, the
-integrated gap estimate and the allocation in equations (12) and (15)
-before merging. The independent character sums verify both signs
-at 56 nonsymmetric examples. The consequence for geodesics
-overlaps the classical groups paper. The paper now includes the
-zero theorem, dynamics, phase argument, probability law and mixed
-derivative identity. Keep the earlier fixed-sign certificate as
-supplementary evidence. Avoid counting different proofs of the same
-geodesic assertion as separate papers.
+Retain the [first edge](paper/su-mean.pdf) and the [extension](paper/su-feet.pdf)
+as supporting drafts. The former contains the shorter final estimate
+used by Lean for **E[L₁] < 1**. The extension to the other projections,
+the integral formula and the motion of the mixed derivative zero
+remain analytic. The geodesic consequence overlaps the classical
+groups paper. Keep the earlier fixed-sign certificate as supplementary
+evidence. Avoid counting different proofs of this consequence as
+separate papers.
 
 Independent review should check the cancellation in Proposition 2.1,
 the boundary derivative at coincident poles, the real contour in
-Theorem 6.1, and the exceptional ordering in Lemmas 7.1 and 8.1.
+Theorem 6.1 and the use of interlacing after the index shift in
+Sections 5–6. Check the force estimate in Lemma 7.1 and the reduction
+to (47), including the exceptional term in even degree.
 In Appendix A check the angular normalization, the compact maximum
-argument and the terminal step function for repeated turns. In
+argument and the terminal step function for repeated turns. Check the alternating
+polynomial identity and its use at D = 1/2 in Appendix A.4. In
 Appendix B check the parity factor in the dilation, the moving
 argument in the time derivative and the two tail limits. In Appendix C
 check the mean correction, the displacement direction and the factor
@@ -663,10 +667,12 @@ and the interval primitives they import.
   to the Grassmannian and structure space families? When the scalar
   image of a central quotient is nontrivial, what is its separation
   profile before the uniform density window?
-- The [comparison at every foot](paper/su-feet.pdf) controls
+- The [comparison at every foot](paper/su-projections.pdf) controls
   E[Lⱼ] up to D = j/(n−1) on the left half. Can it be extended
   to the minimizer dⱼ of the corrected profile?
-  Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
+  Is each dⱼ strictly decreasing in physical time for 1 ≤ j < (n−1)/2?
+  Does the unique mixed derivative zero in Proposition 1.3 persist
+  with the same motion for all positive times?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?

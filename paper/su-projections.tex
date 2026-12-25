@@ -1,0 +1,3008 @@
+% Build from paper/ with pdflatex, twice.
+% Only native TikZ figures are used.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A mixed derivative of heat on all consecutive central edges of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat on consecutive central edges]{A mixed derivative of heat on all consecutive central edges of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
+\keywords{Heat kernel, cut locus, special unitary group, winding number,
+Calogero--Moser system}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\ord}{\mathcal C}
+
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hh}{\overline H}
+\newcommand{\vv}{\overline V}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lx}{\mathcal L}
+\newcommand{\ga}{\mathfrak a}
+\newcommand{\bv}{\mathfrak b}
+\begin{abstract}
+For $m=n-1$ we study heat on $\SU(n)$ at
+$\diag(e^{2\pi i j/m}I_m,1)$, $1\le j<m$.
+Each point is the perpendicular projection of the identity vertex
+onto an edge of the Weyl alcove. In the direction of increasing
+central index, the logarithmic slope and its inverse-time derivative
+both have sign $\sgn(2j-m)$ at every positive time. In particular
+for $n\ge4$ the first projection gives a strict rise along a nearby
+minimizing geodesic. We extend the comparison to an edge segment
+after removal of the shortest Gaussian and compute the total
+change in slope. We locate the sign change of the mixed derivative
+asymptotically at both ends of time. A single argument in all degrees uses conditional
+winding means, a contour in a strip and estimates for blocks of
+moving zeros. For $j=1$ at the projection, a Lean~4 proof establishes
+the equivalent inequality $\E L_1<1$, its mixed derivative identity
+for the normalized Gaussian coefficient and a strict rise of the
+traceless lattice sum along a minimal segment.
+\end{abstract}
+\maketitle
+
+\section{The projected points}\label{sec:main}
+
+On spheres heat from a point decreases with the distance to that
+point \cite{ACMM}. For a nonradial kernel one can ask for decrease
+along each minimizing geodesic. Burchard and Mart\'inez \cite{BM}
+found nonradial examples and classified flat tori with this property.
+Here we study a family of directions in the cut locus of $\SU(n)$
+where a strict tangential derivative forces a radial increase nearby.
+
+Let $K_t$ be the heat kernel from the identity of $\SU(n)$,
+with metric $-\tr(XY)$, generator $\Delta$ and Haar probability.
+Put $T=\pi^2/t$, $m=n-1$ and $z_n=e^{2\pi i/n}I$. For
+$1\le j\le m-1$ consider the edge from $z_n^j$ to $z_n^{j+1}$,
+\[
+ F_j(D)=K_t\left(z_n^j\exp(2\pi i D
+             \diag(1/n,\ldots,1/n,-m/n))\right),\qquad 0\le D\le1 .
+\]
+The $T$ dependence is implicit. Write $a=(j+D)/n$. In turns, a
+shortest traceless lift has $j$ entries $a-1$, then $m-j$ entries
+$a$, then $a-D$. Its spread is one, so for any integer change $k$
+of sum zero the increase in squared norm is at least
+$\sum_i(k_i^2-|k_i|)\ge0$, by subtracting the midrange in the
+cross term. Its squared norm is
+\[
+ j+D^2-\frac{(j+D)^2}n
+   = \frac{j(m-j)}{m}+\frac mn(D-p_j)^2,
+ \qquad p_j=\frac jm .
+\]
+Thus $p_j$ is the foot of the perpendicular from the identity
+vertex to this edge. Since $a=p_j$ there, the group element at the
+foot is $\diag(e^{2\pi i j/m}I_m,1)$. These points are precisely the
+nonidentity central elements of the standard embedded $\SU(n-1)$, and
+the edge direction is normal to that subgroup.
+Define
+\[
+ \Ft_j(D)=\exp\left(\frac{Tm}{n}(D-p_j)^2\right) F_j(D) .
+\]
+Up to a factor independent of $D$ this removes the Gaussian for
+the shortest lift.
+
+\begin{theorem}\label{thm:main}
+For all $n\ge4$, $T>0$,
+\begin{align}
+ \partial_T\partial_D\log\Ft_j(D)&<0
+ &&(1\le j<m/2,\quad 0<D\le p_j),\label{eq:whole}\\
+ \partial_T\partial_D\log\Ft_j(D)&>0
+ &&(m/2<j\le m-1,\quad p_j\le D<1).\notag
+\end{align}
+In particular at $D=p_j$,
+\begin{equation}\label{eq:signs}
+ \sgn\big(\partial_T\partial_D\log F_j\big)
+ =\sgn\big(\partial_D\log F_j\big)=\sgn(2j-m) .
+\end{equation}
+This includes the zero for odd $n$ at $j=m/2$.
+\end{theorem}
+
+Indeed $F_{m-j}(1-D)=F_j(D)$ by inversion, with the same
+relation for $\Ft$, and the slope tends to zero as $T\downarrow0$
+by smooth convergence of heat to one. Thus it suffices to prove
+\eqref{eq:whole}. Inversion also gives the zero in degree three.
+The derivatives in \eqref{eq:signs} are taken before evaluation.
+The sign on a segment in \eqref{eq:whole} concerns the corrected
+quantity, and the correction to the mixed derivative is nonzero
+away from $p_j$.
+
+There are two geometric consequences. For $0\le D_1<D_2\le p_j$
+on a left edge $j<m/2$, the ratio $\Ft_j(D_2)/\Ft_j(D_1)$ is
+strictly decreasing from one in $T$. Also, each such edge gives
+a strict rise along a shortest ray for every $t$. In fact the
+derivative with respect to dilation at the displayed lift is
+$(D-p_j)\partial_D F_j$ (Figure~\ref{fig:projection}). To see this, average the direction over
+permutations of its first $m$ entries, which all represent the same
+point modulo one turn. For $D<p_j$ close enough to $p_j$ the
+derivative is strictly positive. By continuity there is an interval
+of strict increase at radii strictly below one. The argument on
+the other side uses $D>p_j$. In particular, the sign at one
+edge from \cite{F} persists right up to the last edge before
+the symmetry boundary, even when $j$ grows with $n$.
+
+Thus for $n\ge4$ there is no positive time at which
+heat decreases along every minimizing segment from the identity.
+At the projection itself the dilation derivative vanishes.
+Appendix~\ref{sec:comparison} gives the first-edge construction
+directly in terms of two interior values of the traceless lattice sum.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round,font=\small,scale=1.08]
+  \definecolor{edgeink}{RGB}{25,55,79}
+  \definecolor{edgeray}{RGB}{169,64,33}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (0,2.70);
+  \coordinate (L) at (-.954594,2.70);
+  \coordinate (R) at (1.909188,2.70);
+  \coordinate (X) at (-.596621,2.70);
+  \fill[edgeink!5] (O)--(L)--(R)--cycle;
+  \draw[edgeink] (L)--(O)--(R);
+  \draw[thick,edgeink] (L)--(R);
+  \draw[dashed,edgeink] (O)--(P);
+  \draw[edgeink] (0,2.54)--(.16,2.54)--(.16,2.7);
+  \draw[thick,edgeray,->] (O)--(X);
+  \draw[very thick,edgeray,->] (P)--(X);
+  \foreach \p in {O,L,P,R} \fill[edgeink] (\p) circle (1.45pt);
+  \node[below] at (O) {identity};
+  \node[left] at (L) {$z_4$};
+  \node[right] at (R) {$z_4^2$};
+  \node[above right,inner sep=2pt] at (P) {$p_1=1/3$};
+  \node[above left,edgeray,inner sep=2pt] at (X) {$D$};
+  \node[align=left,anchor=west,text=edgeink] at (2.68,1.5)
+    {At the foot, $\partial_D F_1<0$.\\[3pt]
+     For $D$ just to the left,\\[3pt]
+     $(D-p_1)\partial_D F_1>0$.};
+\end{tikzpicture}
+\caption{The plane of the edge and the pole in $\SU(4)$.
+Averaging the terminal velocity over the equal eigenvalues
+projects it onto the horizontal edge. The arrow illustrates the
+sign of that projection. How close $D$ must be to the foot
+depends on time.}
+\label{fig:projection}
+\end{figure}
+
+\subsection{The law and the main inequality}
+Use the following three determinants. For $a=0,1,2$ let $r=m+a$
+and let $y$ consist of $m$ zeros and $a$ copies of $D$. Write
+\begin{equation}\label{eq:det}
+ P_a(w)=
+ \frac{\det\left[\sum_{k\in\Z}((-1)^{r-1}w)^k(k+y_i)^b
+               e^{-T(k+y_i)^2}\right]_{0\le i,b<r}}
+      {\prod_{i<l}\sin\pi(y_l-y_i)},
+ \qquad H=P_0,\quad A=P_1,\quad V=P_2 .
+\end{equation}
+Take limits at collisions. Set $E=w\partial_w$, $A_j=\coef j A$
+and $h_U(x)=(E\log U)(e^x)$. The Laurent coefficients are strictly
+positive. For each determinant the zeros are $-e^{x_i}$ with
+\begin{equation}\label{eq:array}
+ x_i<x_{i+1},\qquad x_{i+r}=x_i+2T,\qquad
+ \sum_{i=0}^{r-1}x_i=(r+2aD)T .
+\end{equation}
+We use $Y_i,X_i,Z_i$ for the three arrays. In particular,
+\begin{equation}\label{eq:prod}
+ A(w)=C w^j\prod_{i<j}(1+e^{X_i}/w)\prod_{i\ge j}(1+w e^{-X_i}),
+ \qquad C>0 ,
+\end{equation}
+for any integer $j$, with the scalar depending on the split. The same
+formula holds for the other two arrays.
+Appendix~\ref{sec:detproof} proves these facts, using the
+normalization of \cite[Section 2]{C} and giving a direct proof
+of the zero theorem of \cite[Sections 2--4]{W}. In this normalization
+$A_j=\Gamma_n(T)e^{-T(j+D)^2/n} F_j(D)$.
+
+For $0<D<1$ and integer $j$, define the winding statistic of
+\cite[Theorem 9.1]{N} by
+\begin{equation}\label{eq:law}
+ \tau_i(D)=\sum_{k\le j}
+   \big(h_A(Y_i)-k\big)\frac{A_k}{A_j}e^{(k-j)Y_i},
+ \qquad \Pr(L_j\le i)=-\partial_D\tau_i(D),\quad i\in\Z .
+\end{equation}
+Here $h_A(Y_i)$ varies with $D$ and $j$ is held fixed.
+Appendix~\ref{sec:lawproof} proves that this defines a law of
+full support with exponentially decreasing tails and
+\begin{equation}\label{eq:mean}
+ \tfrac12\partial_T\partial_D\log\Ft_j
+   =\E L_j-\frac mn(j+D)+\frac{mD-j}{n}=\E L_j-j .
+\end{equation}
+In particular the statement for $j=1$ at the projection is
+\begin{equation}\label{eq:main}
+ \E L_1-1
+  =\left.\tfrac12\partial_T\partial_D\log F_1(D)\right|_{D=1/m}<0
+    \qquad(n\ge4,\ T>0).
+\end{equation}
+
+\subsection{Sharp bounds and the total change in slope}
+
+The sign theorem gives sharp two-sided bounds at every positive
+time without estimating a threshold. For $0<D<1$ write
+\[
+ B_j(D)=\frac{D^{m-j}(1-D)^j}{\sin^m(\pi D)},\qquad
+ Q_j(D)=m\pi\cot(\pi D)-\frac{m-j}{D}+\frac{j}{1-D}.
+\]
+Thus $Q_j=-(\log B_j)'$. We now make the time and turn of
+the statistic explicit.
+
+\begin{corollary}\label{cor:total}
+For $1\le j<m/2$, $0<D\le p_j$,
+\begin{align}
+ 0<-\partial_D\log\Ft_j(D)&< Q_j(D),\label{eq:sharp}\\
+ 2\int_0^\infty\big(j-\E L_j(T,D)\big)\dd T&=Q_j(D).\label{eq:mass}
+\end{align}
+Both endpoints in \eqref{eq:sharp} are limits. In particular
+\[
+ \int_0^\infty(1-\E L_1(T,1/m))\dd T
+   =\frac m2\left(\pi\cot\frac\pi m-m+\frac{m}{m-1}\right).
+\]
+For $0<D_1<D_2\le p_j$,
+\[
+ \frac{B_j(D_2)}{B_j(D_1)}
+    < \frac{\Ft_j(D_2)}{\Ft_j(D_1)}<1 .
+\]
+The same statements on a right edge follow by inversion.
+\end{corollary}
+
+Indeed, the limit at $T\downarrow0$ follows from convergence
+of heat to one. We prove the limit at $T\to\infty$ in
+Appendix~\ref{sec:shortlimit}. The strict inequalities then
+follow from Theorem~\ref{thm:main}, including positivity of
+$Q_j$. Integrating \eqref{eq:mean} in time gives \eqref{eq:mass}.
+Integration in $D$ gives the ratio bounds. The identity
+\eqref{eq:main} has no Gaussian correction, so at the first
+projection this computes the full variation of the actual
+logarithmic slope.
+
+\subsection{Where the inequality changes direction}
+The integral identity \eqref{eq:mass} in fact holds as a signed
+identity on every inner edge for $0<D<1$. Only the endpoint
+limits and \eqref{eq:mean} are needed. For instance, at $D=1/2$
+the signed integral without the factor two is $2j-m$.
+The pointwise inequality cannot extend to the midpoint.
+
+\begin{proposition}\label{prop:switch}
+Fix $1\le j<m/2$. For all sufficiently small and all sufficiently
+large $T$, there is a unique $e_j(T)\in[p_j,1/2]$ where
+$\E L_j=j$. On this interval the mean increases strictly in $D$,
+and $p_j<e_j(T)<1/2$. With $\alpha=\pi^2(n-1/n)$,
+\begin{align*}
+ e_j(T)-p_j&\sim
+   4\pi n\alpha\sin(\pi p_j)\cos(\pi p_j) T^{-2}e^{-\alpha/T}
+                                      &&(T\downarrow0),\\
+ e_j(T)&=\tfrac12-\frac{m-2j}{2T}+O(T^{-2})
+                                      &&(T\to\infty).
+\end{align*}
+Both expansions can be differentiated once, with asymptotically
+equivalent leading derivatives. In particular $\dot e_j>0$ in
+both regimes.
+\end{proposition}
+
+This concerns the zero of a mixed derivative. The zero of
+$\partial_D\log\Ft_j$ in \cite{W} concerns the integral of
+that derivative and has a different limit at short physical time.
+We give the proof of Proposition~\ref{prop:switch} in
+Appendix~\ref{sec:shortlimit}.
+
+\subsection{Strategy}
+We prove the stronger mean bound $\E L_j<j$ throughout the
+range in \eqref{eq:whole}. Proposition~\ref{prop:split} expresses its
+deficit using two conditional means with opposite signs,
+a weighted sum over the zeros of $A$ and a nonnegative
+elementary term. There are two main steps.
+
+First, Section~\ref{sec:motion} controls the centers of pairs
+of zeros by reflection. A comparison
+of periodic kernels turns that order into a two-angle phase bound,
+which separates the two means. The lower phase estimate at
+general $j$ uses interlacing in the degree.
+
+Second, Section~\ref{sec:arc} represents the weights by
+integrals on a contour where a primitive takes real values. This allows us to compare blocks of
+zeros with a common kernel. Several reflected pairs may have
+weights in the unfavorable order. Lemma~\ref{lem:cost} uses the force across the boundary
+of the same block to bound the cost of each such reversal. The
+final estimates hold uniformly in the degree, using a quantitative
+approximation near the uniform grid and monotonicity of the gaps
+to continue the bound.
+
+This paper combines the earlier first-edge and multiple-edge
+arguments \cite{M,Feet}. The proof below includes the determinant,
+probability and contour arguments. It can be read independently
+of those drafts. The scope of the machine verification is
+described at the end.
+
+\section{Removing the linear part of the statistic}\label{sec:split}
+
+Use the annulus $X_{j-1}<\log|w|<X_j$ throughout. Define
+\[
+ G=\partial_D\log A,\quad G_j=\partial_D\log A_j,\quad
+ \phi_i(w)=(1+w e^{-X_i})^{-1},
+\]
+\[
+ \mathcal L(f)=\frac{\coef j(A f)}{A_j},\quad
+ d_i=-\mathcal L((G-G_j)\phi_i).
+\]
+We derive the mixture from \cite[Section 9]{N} and the adjacent
+determinant identity from \cite[Section 5]{P} in
+Appendix~\ref{sec:lawproof}. Put
+\[
+ W=A^2(1+EG),\qquad Q(w)=(-1)^j\frac{W(-w)}{A(-w)},\qquad
+ \eta=\frac{\coef j Q}{A_j}.
+\]
+The adjacent minor identity gives $W(w)=\kappa H(-w)V(-w)$
+for some $\kappa>0$ independent of $w$. The change of scalar
+normalizations in \eqref{eq:det} alters $\kappa$ but leaves
+$EG$ and $G-G_j$ unchanged. By \eqref{eq:prod},
+\[
+ Q(w)=\kappa H(w)V(w)\frac{(-1)^j}{A(-w)}
+\]
+is a product of positive Laurent series. Normalizing the factors
+at any common positive argument in the annulus gives three
+independent integer exponents $K_H,K_V,K_R$. Write
+\[
+ \hh=\E[K_H-j\mid K_H+K_V+K_R=j],\qquad
+ \vv=\E[K_V-j\mid K_H+K_V+K_R=j].
+\]
+The tilt cancels in conditioning. The mixture gives
+\begin{equation}\label{eq:old}
+ \E L_j-j=\eta\hh+\sum_i d_i(h_H(X_i)-j),\qquad
+ \eta+\sum_i d_i=1 .
+\end{equation}
+Here the cumulative probabilities entering \cite[Section 9]{N}
+are, explicitly,
+\[
+ \Pr(L_j\le l)=\eta e_l+\sum_i\frac{d_i}{1+e^{X_i-Y_l}},
+ \qquad
+ e_l=\frac{\coef j(Q(w)/(1+w e^{-Y_l}))}{\coef j Q}.
+\]
+In the product for $H/w^j$, $e_l$ is the conditional probability
+of a zero bit for $l\ge j$ and of a negative step for $l<j$.
+Indeed division deletes the factor on the right, and on the
+left it retains only the term $e^{Y_l}/w$. Consequently
+$\sum_l(\one_{\{l\ge j\}}-e_l)=\hh$. The analogous sum for the
+logistic term gives $h_H(X_i)-j$ by the product. The single-site probabilities and the
+cumulative probabilities of the full exponents can differ at a
+given label. Their centered tail sums agree. For a fixed $l$ all the centered logistic
+terms have the same sign, so the exchange of sums in \eqref{eq:old}
+also follows from absolute summability of the two centered tails
+for $L_j$ and $e_l$.
+All the weights are strictly positive and the $d_i$ have
+geometric tails. The product also gives
+\begin{equation}\label{eq:G}
+ G-G_j=\sum_i s_i(\phi_i-\mathcal L(\phi_i)),\qquad
+ s_i=\partial_D X_i>0,\qquad s_{i+n}=s_i .
+\end{equation}
+Strict positivity of $s_i$ follows from the adjacent minor,
+as we will see in Section~\ref{sec:arc}.
+
+Dots denote differentiation in $T$ at fixed $D$. Define
+$c_0(y)=1/(e^y-1)$ for $y>0$ and put
+\begin{align}
+ g_i&=\frac{(E^2 A)(-e^{X_i})}{2(E A)(-e^{X_i})}
+ =i+\tfrac12+\sum_{k\ge1}
+ \big(c_0(X_i-X_{i-k})-c_0(X_{i+k}-X_i)\big),\label{eq:g}\\
+ b_i&=\tfrac12\dot X_i-\frac{g_i+D}{n},\qquad
+ u_i=\dot X_i-\frac{2i+1+2D}{n}.\label{eq:b}
+\end{align}
+The first formula follows by removing the vanishing factor in
+\eqref{eq:prod}. Both $b,u$ have period $n$ and sum zero over
+a period by \eqref{eq:array} and cancellation in \eqref{eq:g}.
+The adjacent equation in Appendix~\ref{sec:apmotion} is
+\begin{equation}\label{eq:dar}
+ \dot X_i/2=g_i+D-h_H(X_i).
+\end{equation}
+
+\begin{proposition}\label{prop:split}
+In this notation $d_i>0$, $\eta>0$, $\eta+\sum d_i=1$ and
+\begin{equation}\label{eq:split}
+ j-\E L_j=
+ \frac{\eta}{2n}\big((n-1)\vv-(n+1)\hh\big)
+ +\sum_{i\in\Z} d_i b_i+(1-\eta)\frac{j-mD}{n}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+To evaluate the contribution of $g_i$, set $w=e^z$ and use
+primes for derivatives in $z$. Write $\CT$ for the constant
+Laurent coefficient and put
+\[
+ P=\frac{A(w)}{w^j A_j},\quad B=P(G-G_j),\quad
+ U=-\frac{P'}P,\quad Q_*=P(1+G')=P+B'+UB .
+\]
+Then $\CT B=0$. Write $\ell_i=\phi_i-\one_{\{i\ge j\}}$
+and $\epsilon_i=1$ for $i\ge j$, $-1$ otherwise. Thus
+\[
+ U=\sum_i\ell_i,\qquad d_i=-\CT(B\ell_i),\qquad
+ \ell_i'=\epsilon_i\ell_i+\ell_i^2 .
+\]
+For distinct $i,k$ let
+\[
+ C_{ik}=\one_{\{j\le k<i\}}-\one_{\{i<k<j\}}
+                 -\sgn(k-i)c_0(|X_k-X_i|).
+\]
+Partial fractions give, up to an additive constant,
+\[
+ \ell_i\ell_k=-C_{ik}\ell_i-C_{ki}\ell_k .
+\]
+For instance if $i<k$, then
+$\phi_i\phi_k=(1+c_0(X_k-X_i))\phi_i-c_0(X_k-X_i)\phi_k$.
+The two integer counts in a row sum to $i-j+1-\one_{\{i\ge j\}}$,
+so \eqref{eq:g} gives
+\[
+ \epsilon_i+2\sum_{k\ne i} C_{ik}=2(g_i-j).
+\]
+Multiply by $B$ and sum on a fixed circle in the annulus.
+The $\ell_i$ decay geometrically in both tails there and
+$\sum_{k\ne i}|C_{ik}|\le |i|+O(1)$ by periodicity of the gaps.
+Constants disappear under $\CT(B\,\cdot)$.
+
+Use $\CT(UP)=-\CT(P')=0$ and integrate by parts. The squares
+cancel, leaving just the row sums,
+\[
+ \CT(UQ_*)=\CT\big(B(U^2-U')\big)=2\sum_i d_i(g_i-j).
+\]
+Replacing $w$ by $-w$ preserves the constant term. We have
+$Q_*(-w)=Q(w)/(w^j A_j)$ and
+$U(-w)=E\log(w^j/A(-w))$. Thus $\CT(UQ_*)$ is $\eta$ times
+the conditional mean of $K_R+j$, namely $-\eta(\hh+\vv)$.
+Finally \eqref{eq:dar} gives
+\[
+ h_H(X_i)-j=\tfrac mn(g_i-j)-b_i+\tfrac{mD-j}{n}.
+\]
+Apply \eqref{eq:old}.
+\end{proof}
+
+For the sign argument we assume henceforth
+$1\le j<m/2$ and $0<D\le j/m$. In particular $2D<1$.
+
+\section{Reflections of the moving zeros}\label{sec:motion}
+
+We prove the reflection inequalities by following the largest
+violation of a proposed order. The reflection used to group the
+forces depends on which side of that violation a source occupies.
+
+For $X$ we use the equations of \cite[Theorem 2.1]{C},
+derived in Appendix~\ref{sec:apmotion},
+\begin{equation}\label{eq:force}
+ \ddot X_i=F_i^*=\sum_{k\ge1}
+   \big(f(X_{i+k}-X_i)-f(X_i-X_{i-k})\big),\qquad
+ f(y)=\frac{\cosh(y/2)}{\sinh^3(y/2)}=4\sum_{j\ge1} j^2e^{-jy}
+\end{equation}
+with the series for $y>0$. Put $X_i^*=(2i+1+2D)T/n$.
+The data at the two ends are
+\begin{equation}\label{eq:ends}
+ X_i(0)=0,\qquad
+ \dot X_i(0+)=\dot X_i^*,\qquad
+ X_i/T\longrightarrow 1+2y_i\quad(0\le i<n,\ T\to\infty),
+\end{equation}
+where $y_{n-1}=D$ and the other $y_i$ vanish. We use the
+same equations for $Y$ with size $m$ and no displacement.
+
+Fix $2a\in\Z$. Pair labels $a-l,a+l$ where $0\le l\le n/2$
+and $a+l\in\Z$. Write
+\[
+ w_l^a=\frac{X_{a-l}+X_{a+l}}2,\qquad
+ R_l^a=\frac{X_{a+l}-X_{a-l}}2 .
+\]
+The radii increase strictly and lie in $[0,T]$. Count a pair
+twice unless $l=0$ or $l=n/2$, when it is counted once. The
+weighted mean of the centers is $(2a+1+2D)T/n$.
+
+\begin{lemma}\label{lem:fold}
+If $w_l^a/T$ has nonincreasing limits in $l$ at infinity, then
+the centers $w_l^a$ are nonincreasing for each $T$. In any
+initial collection of pairs the sum of the accelerations is
+nonnegative and the sum of $g_i-i-1/2$ is nonpositive. Thus
+the sum of the $b_i$ over it is nonnegative. For nondecreasing
+limiting data all comparisons reverse.
+\end{lemma}
+
+\begin{proof}
+Suppress $a$ and extend $w_l,R_l$ to all signed $l$ with
+$a+l\in\Z$. The function $w$ is even and $n$-periodic in $l$.
+The function $R$ is odd, $R_{l+n}=R_l+2T$, and
+\[
+                 |w_i-w_j|<|R_i-R_j|\qquad (i\ne j)
+\]
+by strict ordering of the sites. Extend $f$ oddly, setting
+$f(0)=0$ to omit self-interaction. Define
+\[
+ \Psi_b(x)=f(x-b)-f(x+b).
+\]
+This is even in $x$ and odd in $b$. For $x>b\ge0$ it is
+nonnegative, increasing in $b$ and convex in $x$. These facts
+follow termwise from \eqref{eq:force}. The two accelerations
+at a pair give the absolutely convergent sum
+\[
+        2\ddot w_i=\sum_k\Psi_{w_i-w_k}(R_k-R_i).
+\]
+The formula also holds at a singleton by repetition and translation.
+
+At fixed $T$ suppose $w_j-w_i>0$ is largest over all
+$0\le i<j\le n/2$ on this grid. We claim
+$\ddot w_j-\ddot w_i\ge0$. For $w_i\le w_k\le w_j$ the
+term at $j$ is nonnegative and the term at $i$ nonpositive.
+There are two other possibilities.
+
+If $w_k<w_i$, then $|R_k|>R_j$ by maximality, using reflection
+about zero. Pair $k$ with $-k$. For $l=i,j$ the sum of the two
+terms is
+\[
+ \Psi_b(x-r)+\Psi_b(x+r),\qquad
+ b=w_l-w_k,\quad x=|R_k|,\quad r=R_l .
+\]
+It increases weakly with $b$ and $r$ for $0\le r<x-b$, by
+convexity in the spatial variable. Both parameters are larger
+at $j$, and $x-R_j>w_j-w_k$ by strict site order.
+
+If $w_k>w_j$, then $|T-R_k|>T-R_i$ by maximality, now using
+reflection about $T$. Pair $k$ with $n-k$. The \emph{negative}
+of the sum at $l$ has the same form, with
+\[
+ b=w_k-w_l,\qquad x=|T-R_k|,\qquad r=T-R_l .
+\]
+Both parameters are larger at $i$, and $x-(T-R_i)>w_k-w_i$.
+This proves the claim. Each pairing preserves its own class
+of sources, so no term has been moved between the two cases.
+
+Fix $\epsilon>0$. On $0\le T\le B$ maximize
+\[
+              w_j-w_i-\epsilon T(2-T/B)
+\]
+over all the ordered pairs above and all times. For every
+sufficiently large $B$ the endpoint values are nonpositive
+by the limiting data. At a positive maximum the selected
+difference is largest at that time, so the second derivative
+of this display is at least $2\epsilon/B>0$. This is impossible.
+Letting $\epsilon$ tend to zero proves the order. Reflection
+about the opposite center $a+n/2$ reverses the list of centers
+and adds $T$, proving the assertion for reversed data.
+
+In a sum over initial pairs the internal forces cancel, including
+their translates by all periods, by oddness. Every remaining
+term has the required sign by the formula for $\ddot w_i$.
+For $g_i-i-1/2$ replace $f$ by $c_0$ and reverse the sign,
+using \eqref{eq:g}. Integration from zero in \eqref{eq:ends}
+and \eqref{eq:b} finish the proof.
+\end{proof}
+
+For all $-1/2\le a\le(n-2)/2$ one formula gives the required
+terminal order. With $k=a+l$ in the original list,
+\[
+ \lim_{T\to\infty} w_l^a/T
+  =\one_{\{k\le 2a\}}+D\one_{\{k=2a+1\}}+D\one_{\{k=n-1\}}.
+\]
+Indeed $0\le k<n$ and the reflected label $2a-k$ is either
+nonnegative or in the preceding period. The last indicator can
+occur only when $2a=n-2$, in which case the two $D$ terms
+coincide. Since $2D<1$ the list is nonincreasing in all cases.
+In particular, at each single site the acceleration has a fixed
+weak sign. It is nonnegative for $0\le i\le (n-2)/2$ and
+nonpositive for the remaining sites of the first period,
+by reflection about the opposite label. Thus the velocities
+converge to $1+2y_i$ at infinity by monotonicity and the
+terminal ratios.
+
+\subsection{Increasing gaps and interlacing across degrees}
+\begin{lemma}\label{lem:gaps}
+For each $i$, $X_{i+1}-X_i$ is nondecreasing in $T$.
+\end{lemma}
+\begin{proof}
+Write $v_i=\dot X_i$, $v_{i+n}=v_i+2$. Differentiation gives
+\[
+ v''=\mathcal H v,\qquad
+ (\mathcal H v)_i=\sum_{l\ne i}(-f'(X_l-X_i))(v_i-v_l).
+\]
+On the first period this is an affine map whose linear part on
+periodic increments is positive semidefinite, by symmetry of the
+weights. Let $P$ be Euclidean projection onto the closed convex
+set of nondecreasing lists with this extension rule. If $a=Pv$
+and $a_i=a_{i+1}$, then $(\mathcal H a)_i\ge(\mathcal H a)_{i+1}$.
+Indeed every term to the left has nonnegative value and greater
+weight at $i$, and every term to the right has nonpositive value
+and greater weight at $i+1$. The tied terms vanish. This includes
+a tie across the cut.
+
+Consequently $a-\epsilon\mathcal H a$ belongs to the set for
+all sufficiently small $\epsilon>0$. Projection gives
+$\langle v-a,\mathcal H v\rangle\ge\langle v-a,\mathcal H a\rangle
+\ge0$. The squared distance to the set is therefore convex in
+$T$. For instance its second symmetric difference is bounded
+below by the inner product of $2(v-a)$ with the second symmetric
+difference of $v$, by the supporting plane inequality. Equivalently
+one can differentiate the squared distance, whose gradient is
+Lipschitz, twice almost everywhere. The distance tends to zero
+at both ends by the endpoint velocities. This proves the claim.
+\end{proof}
+
+We next compare degrees without a displacement. Denote the
+size $d$ row with all turns zero by $W^{(d)}$.
+
+\begin{theorem}\label{thm:interlace}
+For every $d\ge1$, $T>0$,
+\[
+ W^{(d+1)}_i<W^{(d)}_i<W^{(d+1)}_{i+1}
+                   \qquad(0\le i<d).
+\]
+\end{theorem}
+\begin{proof}
+Write $W=W^{(d+1)}$ and $Y=W^{(d)}$ during this proof. Both
+lists in one period are symmetric about $T$ by reciprocity and
+\eqref{eq:array}. Their first sites are positive since the preceding
+ones are their negatives. In the half interval $(0,T)$ a pair
+$h,2T-h$ contributes at $x$ the force
+\[
+ P(h-x)-P(h+x),\qquad P(v)=\sum_{k\in\Z} f(v+2kT).
+\]
+Here $P(T)=0$, $P$ decreases on $(0,2T)$, and $K=-P'$ is
+positive and strictly decreasing on $(0,T)$. This last assertion
+follows by pairing the exponential images at $v$ and $2T-v$,
+using \eqref{eq:force}. For $h\ne x$ the two partials of the pair
+force, in $x$ and $h$ respectively, are
+\[
+ K(h-x)+K(h+x),\qquad -K(h-x)+K(h+x)\le0 .
+\]
+The inequality follows from $|h-x|\le\min(h+x,2T-h-x)$.
+At a largest positive difference of matched positions the
+difference of each matched force is positive. Indeed interpolate
+linearly between the two lists, keeping $T$ fixed. The source
+increment is at most the positive target increment, and the
+sum of the partials is positive. At a smallest negative difference
+the signs reverse. The contribution from the target's own
+reflection is $-P(2x)$ and increases strictly. The images of
+the target itself cancel. A singleton at $T$ contributes the
+increasing positive function $P(T-x)$.
+
+For clarity, a source pair strictly to the right in the half
+interval contributes at least $2P(T-x)$, by increasing $h$
+to $T$. A source pair strictly to the left contributes a negative
+amount, by starting at $h=0$ and increasing $h$. Match first
+$W_i$ with $Y_i$ in the open half interval.
+If $d=2q$, the larger row has one extra singleton at $T$.
+If $d=2q+1$, its extra right pair replaces the smaller row's
+singleton. In either case at a positive maximum $W_i-Y_i$
+the second derivative is strictly positive.
+
+Now match $W_{i+1}$ with $Y_i$ while both are in $(0,T)$.
+There is an extra left pair in $W$. For $d=2q$ one right pair
+in $Y$ is replaced by the singleton in $W$. For $d=2q+1$
+the singleton in $Y$ is removed. At a negative minimum of
+$W_{i+1}-Y_i$ the second derivative is strictly negative.
+The comparisons against or across $T$ that are omitted in
+these matchings follow from the positions alone.
+
+Every difference under consideration vanishes at zero and is
+$o(T)$ at infinity. Subtract $\epsilon T$ from the differences
+whose positive maxima are excluded, and apply the same argument
+to the negatives for the other matching. Any positive maximum
+over time and the finite list would be interior, contradicting
+the strict second derivative. Let $\epsilon\downarrow0$.
+At an interior tie the same argument works even with zero
+target increment, since the unmatched sources give a strict
+sign. Reflection completes the proof.
+\end{proof}
+
+\subsection{The comparison lines}
+Set
+\[
+ c=(X_{j-1}+X_j)/2,\qquad a_*=(X_j-X_{j-1})/2,\qquad
+ q=(X_{-1}+X_0)/2,\qquad r=X_j .
+\]
+The innermost center about $j-1/2$ is convex, with initial
+speed $2(j+D)/n\ge2D$ and terminal ratio one. Thus
+\begin{equation}\label{eq:barriers}
+ \dot c>2D,\qquad q\le DT,\qquad q<X_{j-1}<c<X_j=r.
+\end{equation}
+Indeed equality of the velocity would imply linearity with
+slope $2D$ on an interval starting at zero and then everywhere
+by analyticity. For $q$ use convexity and its terminal ratio $D$.
+The center $X_j$ is maximal among centers about $j$ since
+$j\le(n-2)/2$.
+
+Here is also the comparison for the lower determinant needed
+in Section~\ref{sec:phase}. Let $\Phi_H(x,\theta)$ be the
+continuous argument of $H(e^{x+i\theta})$ starting at zero.
+Then
+\begin{equation}\label{eq:lowerphase}
+ \Phi_H(c,\theta)>(j-1)\theta\qquad (0<\theta<\pi).
+\end{equation}
+For $j\ge2$, Theorem~\ref{thm:interlace} and positive motion
+in $D$ give $Y_{j-2}<X_{j-1}$ and $Y_{j-1}<X_j$.
+Thus $c$ exceeds the innermost and hence every center of $Y$
+about $j-3/2$. In the product at split $j-1$, pair labels
+summing to $2j-3$. Each forward bit has greater odds than its
+paired backward bit, and the argument of $1+u e^{i\theta}$
+increases in $u>0$. This proves the comparison. For $j=1$
+the same argument uses symmetry of $Y$ about zero and $c>0$.
+
+\section{A periodic kernel}\label{sec:kernel}
+The measure in Section~\ref{sec:arc} will average the $b_i$ against
+translates of
+\[
+ k_\theta(x)=\frac1{\cosh x+\cos\theta},\qquad
+ \kk_\theta(x)=\sum_{j\in\Z}k_\theta(x+2jT),
+ \qquad 0\le\theta<\pi .
+\]
+We need to compare changes across two adjacent intervals even
+when a comparison of distances alone does not suffice.
+
+\begin{lemma}\label{lem:kernel}
+The periodizations of $k_\theta$ and $k_\theta^2$ are strictly
+decreasing on $[0,T]$. For $0\le a<b<c\le T$,
+\begin{equation}\label{eq:kratio}
+ R(\cos\theta):=
+ \frac{\kk_\theta(b)-\kk_\theta(c)}
+      {\kk_\theta(a)-\kk_\theta(b)}
+ <
+ \frac{k_0(b)-k_0(c)}{k_0(a)-k_0(b)} .
+\end{equation}
+Moreover $R$ is strictly increasing and strictly concave on
+$(-1,1]$. Its logarithmic derivative at $u=\cos\theta$ is
+$\kk_\theta(a)-\kk_\theta(c)$, independent of $b$.
+\end{lemma}
+
+\begin{proof}
+We use a real addition identity and descend from large periods
+by halving. Write
+\[
+ f_u(x)=(\cosh x+u)^{-1},\qquad h_u(x)=\sinh x\, f_u(x),
+\]
+\[
+ U_u(x)=\sum_j f_u(x+2jT),\qquad
+ V_u(x)=\sum_j f_u(x+2jT)^2 .
+\]
+All parameters $u$ here lie in $(-1,1]$. Use a tilde for a sum
+with $T$ replaced by $2T$. Let $\delta$ denote the difference
+of values at any two points $x,y$.
+
+\smallskip\noindent\emph{Products of periodizations.}
+For $d=2mT$, $A_m=\cosh d$ and
+$D_m=u^2+v^2-2A_muv+A_m^2-1$, the addition formulas give
+\begin{align*}
+ D_m f_u(x)f_v(x+d)
+ &=\sinh d\, (h_v(x+d)-h_u(x))\\
+ &\quad +(u-A_m v)f_v(x+d)+(v-A_m u)f_u(x).
+\end{align*}
+Sum products by the difference $m$ of their indices. Apply
+$\delta$ before summing in $j$ with $x$ shifted by $2jT$.
+The sums of differences of the $h$ terms are absolutely
+convergent since $h_u(x)=\pm1+O(e^{-|x|})$ at the two ends.
+They are independent of the index shift, so the terms multiplied
+by $\sinh d$ cancel upon averaging $m$ with $-m$. The product
+series itself is absolutely convergent.
+
+Taking $u=1$, $v<1$ gives $D_m=(A_m-v)^2$. Hence
+$\delta(U_1 U_v)=B_v\delta U_v-b_v\delta U_1$, or
+\[
+ (B_v-U_1)(U_v+b_v)=\text{constant},\qquad
+ B_v=\sum_{m\in\Z}\frac{1-A_m v}{(A_m-v)^2},
+ \qquad b_v=U_{-v}(0).
+\]
+Taking $u=v$ gives $D_m=(A_m-1)(A_m+1-2u^2)$.
+Separate the diagonal $m=0$ to obtain
+\[
+ \delta V_u=\delta(U_u^2)+\lambda_u\delta U_u,\qquad
+ \lambda_u=4u\sum_{m\ge1}\frac1{A_m+1-2u^2}.
+\]
+In particular
+\[
+ \delta(U_0^2)=\delta V_0=2\delta\big(\widetilde U_1(2\,\cdot)\big),
+ \qquad B_0=2\widetilde U_1(0),
+\]
+since $f_0(x)^2=2 f_1(2x)$.
+
+\smallskip\noindent\emph{Initialization.}
+We show that $U_1$ is strictly decreasing on $[0,T]$ and that
+its secants relative to $f_1$ satisfy
+\[
+ S_T(x,y)=\frac{U_1(x)-U_1(y)}{f_1(x)-f_1(y)},\qquad
+ S_T(y,z)<S_T(x,y)\quad(0\le x<y<z\le T).
+\]
+For $T\ge20$ the secant comparison holds even up to $3T/2$.
+Indeed the central term contributes $1$ to both secants.
+For $m\ge1$ the paired contribution to $U_1$ at $x$, with
+$s=f_1(x)$ and $d=A_m-1$, is
+\[
+ \frac{2(A_m\cosh x+1)}{(A_m+\cosh x)^2}
+   =\frac{2s(d+1-ds)}{(1+ds)^2}.
+\]
+Write $t=f_1(y)$, $w=f_1(z)$ and $r_s=1/(1+ds)$, and
+similarly for $r_t,r_w$. The secant of the last rational
+function at $s,t$ is $-2r_s r_t(d+3-(d+2)(r_s+r_t))$.
+Subtracting its secant at $t,w$ gives
+\[
+ 2r_t(r_w-r_s)\big(d+3-(d+2)(r_s+r_t+r_w)\big)>0 .
+\]
+In fact $A_m\ge\cosh(T/2)\cosh z\ge5\cosh z$, so $dw\ge2$
+and each $r$ is at most $1/3$. Summing proves the comparison.
+For $T/2\le x<T$, use the triple $x,T,2T-x$. The two outer
+values of $U_1$ are equal, whence $S_T(x,T)>0$.
+For $x<y<T$ insert $v$ between $\max(y,T/2)$ and $T$.
+Then $S_T(x,y)>S_T(y,v)>S_T(v,T)>0$. For $y=T$ and $x<T/2$
+split the interval at $T/2$.
+
+\smallskip\noindent\emph{Halving the period.}
+Assume both conclusions with $2T$ in place of $T$. Then
+\[
+ B_0-U_1(0)=\widetilde U_1(0)-\widetilde U_1(2T)>0
+\]
+by separating even and odd images. Write $C>0$ for the
+constant $(B_0-U_1)(U_0+b_0)$. Taking differences and using
+$f_1=f_0/(1+f_0)$ and the two doubling identities gives
+\[
+ S_T(x,y)=C S_{2T}(2x,2y)
+   \frac{f_0(x)+f_0(y)}{U_0(x)+U_0(y)}
+   \prod_{\xi=x,y}\frac{1+f_0(\xi)}{b_0+U_0(\xi)} .
+\]
+All factors are positive. To compare the last three factors
+on consecutive intervals, both $U_0/f_0$ and
+$(b_0+U_0)/(1+f_0)$ are nondecreasing. Their central terms
+are $1$. With $v=\cosh x$, the $m$th pairs contribute respectively
+\[
+ \frac{2A_m v^2}{A_m^2-1+v^2},\qquad
+ \frac2{A_m}\left(1+\frac{(v-1)(A_m^2-1)}{A_m^2-1+v^2}\right).
+\]
+Both increase for $1\le v\le A_m$. Thus the factor involving
+sums at $x,y$ is at least $f_0(y)/U_0(y)$, which in turn
+bounds the factor at $y,z$ from above. The remaining product
+also decreases weakly. This proves both conclusions at $T$.
+Starting at $2^j T\ge20$ and iterating proves them for every $T$.
+
+\smallskip\noindent\emph{Variation with the angle.}
+Fix $0\le x<y\le T$. If $U_v(x)=U_v(y)$ for some $v<1$,
+the constant product and $U_v+b_v>0$ imply $U_1(x)=U_1(y)$,
+a contradiction. The sums are continuous in $v$ by geometric
+domination on compact subintervals of $(-1,1]$, so all $U_v$
+are strictly decreasing in space. Also $\lambda_u>-U_u(T)$. Indeed
+\[
+ -\lambda_u=\sum_{m\ge1}\big(f_u(mT)-f_{-u}(mT)\big)
+ <\sum_{m\ge1} f_u(mT)\le 2\sum_{j\ge0}f_u((2j+1)T)=U_u(T)
+\]
+by the double-angle identity and grouping terms in pairs.
+Thus for $\delta$ taken at $x<y$,
+\[
+ \delta V_u=\delta U_u\,(U_u(x)+U_u(y)+\lambda_u)
+      >U_u(x)\delta U_u>(\delta U_u)^2 .
+\]
+Since $V_u(y)\le U_u(y)^2$ this also gives
+$V_u(x)/U_u(x)>V_u(y)/U_u(y)$. Differentiate in $u$, so $\partial_u U_u=-V_u$ by the same
+domination. Then
+\[
+ \frac{\dd}{\dd u}\log(U_u(x)-U_u(y))
+   =-U_u(x)-U_u(y)-\lambda_u .
+\]
+Subtract at the two intervals to get $R'/R=U_u(a)-U_u(c)>0$.
+The square bound gives
+\[
+ R''/R=(U_u(a)-U_u(c))^2-(V_u(a)-V_u(c))<0 .
+\]
+Finally $R(u)\le R(1)$, and the strict secant comparison at
+$u=1$ gives \eqref{eq:kratio}.
+\end{proof}
+
+\subsection{Two reflected translates}
+A second property of $U_1$ controls the two phases. We give
+an argument for all minors, although we use only order two.
+The proof propagates alternating signs to larger powers.
+For related variation-diminishing questions on the circle see
+P\'olya and Schoenberg \cite{PS}. On the line the kernel
+$f_u(x-y)$ is, up to positive row and column factors, the Cauchy
+kernel studied by Simon \cite{S}, in the variables $e^x,e^y$.
+
+\begin{proposition}\label{prop:foldkernel}
+Put $g(x)=2/(\cosh x+1)$ and for $\nu>0$ define
+\[
+ L_\nu(x,a)=\sum_{j\in\Z}\big(
+ g(x-a+2jT)^\nu+g(x+a+2jT)^\nu\big).
+\]
+For all $d\ge1$, $0\le x_1<\dots<x_d\le T$ and
+$0\le a_1<\dots<a_d\le T$,
+\[
+                  \det[L_\nu(x_i,a_j)]_{i,j=1}^d>0 .
+\]
+\end{proposition}
+\begin{proof}
+Fix the sites $a_j$ and real coefficients $b_j$.
+For $F_\nu(x)=\sum_j b_j L_\nu(x,a_j)$ we have
+\[
+ F_\nu''=\nu^2 F_\nu-\nu(\nu+1/2)F_{\nu+1},\qquad
+ F_\nu'(0)=F_\nu'(T)=0 .
+\]
+This follows by differentiating $g^\nu$ twice. The derivatives
+have geometric tails, uniformly on compact intervals in $x$.
+
+Suppose $\nu F_\nu$ takes alternating signs of magnitude
+at least $\epsilon>0$ at ordered points. Insert one zero between
+each two successive points. On each of the resulting subintervals
+of $[0,T]$ maximize $F_\nu$ or $-F_\nu$ with the chosen sign.
+The second derivative has the required weak sign even at $0,T$
+by reflection. At a positive maximum,
+$(\nu+1) F_{\nu+1}\ge(\nu+1/2)F_{\nu+1}\ge \nu F_\nu$,
+and likewise for $-F_\nu$. The same signed pattern with
+the same lower bound therefore persists at $\nu+1,\nu+2,\ldots$.
+
+For $|x-a|\ge h>0$ all image distances are at least $h$.
+Hence $L_{\nu+k}(x,a)\le g(h)^k L_\nu(x,a)$, uniformly
+exponentially small as $k\to\infty$. Take disjoint ordered
+$h$-neighborhoods of the $a_j$. Each point of the persistent
+pattern must eventually be in a neighborhood with coefficient
+of matching sign, since all other terms, even multiplied by
+$\nu+k$, are too small. Thus a pattern of length $d$ forces
+all $d$ coefficients to have those signs in order.
+
+Induct on $d$, the case $d=1$ being immediate. If the determinant
+were negative, solve for $b$ with $F_\nu(x_i)=(-1)^i$.
+By the cofactor formula and positivity of every minor of order
+$d-1$, the signs of $b_j$ would be $(-1)^{j+1}$, a contradiction.
+
+To exclude a zero, fix the first $d-2$ rows. For a final row
+at $z$ after those rows let $B(z),C(z)$ be the minors of order
+$d-1$ using the first and last $d-1$ columns, respectively.
+Both are positive. For $s<t$ in this range,
+$B(s)C(t)-B(t)C(s)$ is the full determinant with last rows
+$s,t$ times the minor on the fixed rows and common columns
+(the empty minor is one), by the Desnanot--Jacobi identity.
+Thus $C/B$ is nondecreasing. Equality at two points would give
+a nontrivial linear combination $F_\nu$ vanishing on an open
+interval, by expanding along the last row. By the recurrence all
+$F_{\nu+k}$ vanish there. Choose a point of the interval with a
+unique nearest site among the nonzero coefficients. Its contribution
+dominates for large $k$, since the shortest image distance for
+each site $a$ is $|x-a|$ and $g$ is strictly decreasing on the
+positive half-line. This contradiction proves strictness.
+\end{proof}
+
+\subsection{Comparison with two boundary kernels}
+For $0<a<T$ write
+\[
+ J_\pm(x)=U_{\pm1}(x+a)+U_{\pm1}(x-a),
+\]
+where $f_{-1},U_{-1}$ are used only off their poles.
+For $-1<u,v\le1$ we have
+\begin{align}
+ R_u(x):=\frac{U_u(x)}{J_+(x)} &\ge \frac1{2\cosh a}
+       \quad(0\le x\le T),\label{eq:Jplus}\\
+ \frac{U_v(x)}{J_-(x)}&\le\frac1{2\cosh a}
+       \quad(a<x\le T).\label{eq:Jminus}
+\end{align}
+Furthermore $R_u$ is decreasing on $[0,T]$.
+Indeed $U_u/U_1$ is nonincreasing because
+$\partial_u\log U_u=-V_u/U_u$ and $V_u/U_u$ decreases in space.
+Also $J_+/U_1$ is increasing by Proposition~\ref{prop:foldkernel}
+with $\nu=1$ and sites $0,a$.
+
+For the numerical bounds let $A_*=\cosh a$, $B=\cosh y$.
+On the line the two sums of translates are
+\[
+ f_{\pm1}(y+a)+f_{\pm1}(y-a)=
+       \frac{2(A_*B\pm1)}{(B\pm A_*)^2}.
+\]
+The plus expression is at most $2A_* /(B+1)$.
+The minus expression is at least $2A_* /(B-1)$ for $B>A_*$.
+After clearing denominators and removing the common factor
+$2(A_*-1)$, the nonnegative remainders are
+$A_*^2+A_*+1+(2A_*+1)B$ and
+$(2A_*+1)(B-A_*)+A_*^2-1$ respectively.
+Sum over $y=x+2jT$. For \eqref{eq:Jminus} every $|y|>a$.
+
+\section{Two conditional means from a phase bound}\label{sec:phase}
+
+\subsection*{Local indexing for the phase and contour arguments}
+Fix the coefficient index $j_0=j$.
+For this section and Section~\ref{sec:arc} only,
+replace each determinant $U=H,A,V$ by $w^{1-j_0}U$ and its
+zero list $x_i$ by $x_{i+j_0-1}$. Relabel $d_i,b_i,s_i$
+in the same way. In particular $b_i$ always denotes the residual
+computed at the original label. In the new notation \eqref{eq:prod} has split
+one. Logarithmic winding means and regular parts $g_i$ shift
+by $1-j_0$, so \eqref{eq:dar} is unchanged. The conditional
+means $\hh,\vv$ and the normalized product
+$P=A(w)/(w A_1)$ are unchanged as well, since the three
+exponents shift by $1-j_0,1-j_0,j_0-1$, respectively.
+We keep the numerical values $c,a_*,q,r$ from
+\eqref{eq:barriers}. Thus $c=(X_0+X_1)/2$, $r=X_1$ and
+$q=(X_{-j_0}+X_{1-j_0})/2$ in local labels.
+The array $X$ has nonincreasing reflected centers about each
+of $0,1/2,1$ by the original ranges of these labels.
+For $Y$ we need the same order about $1/2$, which holds since
+$j_0-1/2\le(m-2)/2$.
+
+For $U=H,A,V$ let $\Phi_U(x,\theta)$ be the continuous argument
+of $U(e^{x+i\theta})$, zero at $\theta=0$, for $0\le\theta<\pi$.
+In particular $\Phi_U(x,\pi-)/\pi$ at a regular point equals
+the integer $k$ for which the logarithmic radius lies between
+zeros $k-1,k$. The product gives
+\begin{equation}\label{eq:phasekernel}
+ \partial_x\Phi_U(x,\theta)=\frac{\sin\theta}{2}
+    \sum_j \frac1{\cosh(x-x_j)+\cos\theta}>0\qquad(0<\theta<\pi)
+\end{equation}
+with $x_j$ the corresponding array. Write
+$\psi_U(\theta)=\Phi_U(c,\theta)-\theta$.
+
+\begin{lemma}\label{lem:angles}
+For independently chosen $0<\theta,\varphi<\pi$,
+\[
+ \psi_A(\varphi)\ge0,\qquad
+ \frac{\psi_H(\theta)}{\sin\theta}
+ +\frac{\psi_A(\varphi)}{\sin\varphi}
+ \le\frac{2D-\dot c}{2\cosh a_*}<0.
+\]
+In particular
+\[
+ -\theta<\psi_H(\theta)
+ \le\psi_H(\theta)+\psi_A(\pi-\theta)<0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For the array $x_j$ of $H$ or $A$ put
+\begin{equation}\label{eq:step}
+ N_U(t)=\sum_{j\in\Z}\big(
+ \one_{\{x_j-c<t\}}-\one_{\{c-x_{1-j}<t\}}\big).
+\end{equation}
+We ignore values at endpoints. Each count is even and
+$2T$-periodic. A summand is the signed interval with endpoints
+$x_j-c,c-x_{1-j}$. Its sign is that of $c-(x_j+x_{1-j})/2$.
+
+On $[0,T]$ the count $N_H$ changes sign at most once, from
+nonpositive to nonnegative. To see this, the reflected centers
+about $1/2$ for $Y$ are nonincreasing by Lemma~\ref{lem:fold}
+in size $m$, using the original center $j_0-1/2$.
+Suppose a positive
+interval at $s$ has label $i$ and a negative one at $t>s$
+has label $j$. Set $u=\max(i,1-i)$ and $v=\min(j,1+m-j)$.
+The endpoints and the period relation give
+\[
+                 Y_u-c\le s<t\le Y_v-c ,
+\]
+using $s\ge0$ for the left inequality and $t\le T$ for the
+right. So $1\le u<v\le(1+m)/2$. The centers for $u,v$ equal
+those for $i,j$ respectively. The former is below $c$, the
+latter above, a contradiction. This handles intervals crossing
+a period boundary. For $A$ all summands have nonnegative
+sign by maximality of $c$. The labels $0,1$ contribute zero,
+and for $j\ge2$ both endpoints exceed $a_*$. Thus $N_A$
+vanishes in a neighborhood of $[0,a_*]$.
+
+For $U=H,A$ the phase has the representation
+\[
+ \frac{\psi_U(\theta)}{\sin\theta}
+ =\frac14\int_\R N_U(t)k_\theta(t)\dd t
+ =\frac12\int_0^T N_U(t)\kk_\theta(t)\dd t .
+\]
+Indeed $\alpha(s)=\arg(1+e^{s+i\theta})$ satisfies
+$\alpha'=\tfrac12\sin\theta\, k_\theta$ and
+$\alpha(s)+\alpha(-s)=\theta$. Integrate on each signed
+interval and pair $j$ with $1-j$. This gives the product
+\eqref{eq:prod} with the monomial removed. The lengths of
+the intervals are uniformly bounded, so the integrals have
+geometric tails. The second equality follows by folding.
+
+Use $a=a_*$ in $J_\pm$. The two boundary evaluations are
+\begin{align*}
+ \int_0^T N_H J_+\dd t&=2(h_H(X_0)+h_H(X_1)-2),\\
+ \int_0^T N_A J_-\dd t&=2(2-g_0-g_1).
+\end{align*}
+For detail, unfold and use the odd primitives
+$\tanh(t/2)$ for $f_1$ and $-\coth(t/2)$ for $f_{-1}$.
+For either primitive $b$ the half-period integral is
+\[
+  -\lim_{M\to\infty}\sum_{j=-M}^{M+1}
+       \big(b(x_j-X_0)+b(x_j-X_1)\big).
+\]
+This follows by evaluating both translates at the endpoints
+and using $j\leftrightarrow1-j$. In the second case omit the
+two empty intervals before evaluating. Equivalently set $b(0)=0$,
+since the other two terms there cancel. No nonempty interval
+meets a pole. Now $\tanh(t/2)=1-2/(1+e^t)$ gives the first
+formula from the product, and
+$\coth(t/2)=\sgn(t)(1+2c_0(|t|))$ gives the second by
+\eqref{eq:g}. The sum of the integrals is
+$2(2D-\dot c)<0$ by \eqref{eq:dar} and \eqref{eq:barriers}.
+
+Choose a cut $\xi$ between the signs of $N_H$, allowing an
+endpoint if one sign is absent. Set $B=R_{\cos\theta}(\xi)$.
+By \eqref{eq:Jplus}, \eqref{eq:Jminus} and the monotonicity
+of $R_{\cos\theta}$ we have pointwise off the endpoints
+\[
+       N_H\kk_\theta+N_A\kk_\varphi
+          \le B\big(N_H J_++N_A J_-\big).
+\]
+Integrate and use $B\ge1/(2\cosh a_*)$. This proves the
+two-angle estimate, with $\psi_A\ge0$ from its integral.
+Finally \eqref{eq:lowerphase} says that
+$\Phi_H(c,\theta)>0$ in the local labels. Thus
+$\psi_H(\theta)>-\theta$. Take $\varphi=\pi-\theta$.
+\end{proof}
+
+With the two $D$ rows of $V$, the center comparison used below
+is in fact strict for every label,
+\[
+                   (Z_i+Z_{1-i})/2<c .
+\]
+Here is the short proof. Write $g_i(Z)$ for \eqref{eq:g} with
+the array $Z$. At a maximum of the pair centers, put $j=1-i$.
+For all $l>0$ we have $Z_i-Z_{i-l}\ge Z_{j+l}-Z_j$ and the
+same inequality with $i,j$ exchanged. Thus $g_i(Z)+g_j(Z)\le2$.
+If this maximum is at least $c$, then $h_A(Z_i)+h_A(Z_j)\ge2$.
+Indeed $X_k+X_{1-k}\le2c$ for all $k$, so in the product
+formula for the two means each positive bit dominates the paired
+negative bit at the other tilt. Remove one of the two $D$ rows
+in the adjacent equation of Appendix~\ref{sec:apmotion} to get
+$\dot Z_i/2=g_i(Z)+D-h_A(Z_i)$. Hence every such maximizing
+pair has speed at most $2D<\dot c$. The excess above $c$ is
+a maximum of finitely many smooth functions on $T>0$ and extends
+to zero at $T=0$. A positive value would give a positive maximum
+on a compact interval starting at zero, where an active pair
+would have nonnegative excess derivative from the left.
+This is impossible. An interior tie at zero is excluded in
+the same way.
+
+\begin{proposition}\label{prop:means}
+One has $\hh<0<\vv$.
+\end{proposition}
+\begin{proof}
+Tilt the three factors defining $Q$ at $e^c$ and assign the
+monomials so that the variables are $K_H-1,K_V-1,K_R+1$.
+Their total is conditioned to be zero. Denote their characteristic
+functions by $h,v,r_0$. The lemma gives
+\[
+ \im h(\theta)<0,\qquad \im(h(\theta)r_0(\theta))<0
+                  \quad(0<\theta<\pi).
+\]
+Indeed the argument of the reciprocal factor $-w/A(-w)$ is
+$\Phi_A(c,\pi-\theta)-(\pi-\theta)$.
+
+The variable from $V/w$ is a sum of independent differences
+of Bernoulli variables with respective odds
+$e^{c-Z_{1+l}},e^{Z_{-l}-c}$, $l\ge0$. The variable from
+$-w/A(-w)$ has the same description with $X$ replacing $Z$
+and geometric variables with the displayed parameters as
+successive probability ratios. In both lists each first
+parameter is at least the second by Lemma~\ref{lem:fold}
+and the strict refinement above of \cite[Lemma 2.2]{P}.
+The means have summable tails.
+
+Let $W$ be the mass function of either $K_V-1$ alone or
+its sum with $K_R+1$. Let $S$ be its symmetric version,
+obtained by reducing every first parameter to its paired
+second parameter. Then
+\begin{equation}\label{eq:lr}
+ W(i)S(j)\le W(j)S(i)\qquad (i<j).
+\end{equation}
+Here are details that also cover vanishing masses. For two
+nonnegative summable sequences write $a\preceq b$ if
+$a(i)b(j)\ge a(j)b(i)$ for $i<j$. Each individual change
+orders the new mass below the old by exponential tilting.
+All individual masses have log concave values and interval
+support, so their Toeplitz matrices have nonnegative minors of
+order two. The two-row Cauchy--Binet formula preserves this
+property under convolution. The same formula applied to the
+two columns $a,b$ shows that convolution with any such mass
+preserves $\preceq$. Thus a finite number of changes gives
+\eqref{eq:lr} on the common interval of support. Apply this
+to truncations by whole pairs and take limits. The discarded
+variables are all zero with probability tending to one, by
+the summable tails.
+
+Let $U$ be the mass function of the unchanged independent
+sum, with characteristic function $u$. The characteristic
+function $s$ of $S$ is positive with $s'<0$ on $(0,\pi)$.
+In fact the paired factors with common parameter $b$ are
+\[
+ \frac{1+2b\cos\theta+b^2}{(1+b)^2},\qquad
+ \frac{(1-b)^2}{1-2b\cos\theta+b^2}
+\]
+respectively. The products and their derivatives converge
+locally uniformly there by summability of the parameters.
+Since $S$ is even, comparison with label zero and sine
+orthogonality give
+\begin{align*}
+ S(0)\sum_k kU(k)W(-k)
+ &\le W(0)\sum_k kU(k)S(k)\\
+ &=-\frac{W(0)}{\pi}\int_0^\pi
+             s'(\theta)\im u(\theta)\dd\theta .
+\end{align*}
+Both masses at zero are positive, by the event that all
+variables vanish. The right side is strictly negative for
+$u=h$ and for $u=hr_0$. The former gives $\hh<0$ and in
+the latter case the unchanged sum is the negative of $K_V-1$
+under the constraint. Hence $\vv>0$.
+\end{proof}
+
+\section{A real contour for the weights}\label{sec:arc}
+We continue with the local labels of Section~\ref{sec:phase}.
+This section constructs the measure that will average the block
+inequalities. Use $P$ and $G$ from Section~\ref{sec:split}.
+Let $J$ be the $2\pi i$-periodic primitive with zero constant
+coefficient defined by
+\begin{equation}\label{eq:J}
+ J'(z)=-P(z)(G(e^z)-G_1).
+\end{equation}
+The right side is entire with zero constant coefficient and real
+Laurent coefficients. The contour will join a critical point
+of $J$ on each horizontal boundary of $0<\im z<\pi$.
+
+\begin{theorem}\label{thm:arc}
+There is a real analytic graph $\Gamma$, $z=x(\theta)+i\theta$
+for $0\le\theta\le\pi$, on which
+\[
+ q<\re z<r,\qquad \im J=0,\qquad J\text{ strictly decreases}.
+\]
+Its upper endpoint has real part in $(X_0,X_1)$. For $z=x+i\theta$
+on this oriented arc,
+\begin{equation}\label{eq:measure}
+ \sum_{i\in\Z}d_i b_i=
+ \frac1{2\pi}\int_\Gamma \sin\theta
+       \left(\sum_{i=0}^{n-1} b_i\kk_\theta(X_i-x)\right)(-\dd J).
+\end{equation}
+\end{theorem}
+
+\subsection{Critical points from signs at the zeros}
+For a real sequence $u$ with summable tails
+$\sum_{i\le0}e^{u_i}+\sum_{i\ge1}e^{-u_i}<\infty$ put
+\[
+ C_u(z)=\prod_{i\le0}(1+e^{u_i-z})\prod_{i\ge1}(1+e^{z-u_i}).
+\]
+Thus $P$ is a positive multiple of $C_X$. These products are
+entire and $2\pi i$-periodic. Below, coefficients are always in
+$w=e^z$. For context, interlacing pairs of two-sided products
+occur in Dyachenko's characterization of totally nonnegative
+Hurwitz matrices \cite[Theorem 3]{Dy}. Here the problem is to
+obtain a second product from samples on the first set of zeros.
+
+\begin{proposition}\label{prop:sample}
+Let $X$ be any strictly increasing array with
+$X_{j+n}=X_j+2T$, $n\ge1$, $T>0$, and $P$ a positive multiple
+of $C_X$. Let $F$ be entire and $2\pi i$-periodic with real
+Laurent coefficients and $\CT F=0$. Suppose
+\begin{equation}\label{eq:sample}
+ F(z_j)P'(z_j)>0,\qquad z_j=X_j+i\pi,\qquad
+ \max_y |F(x+iy)|/P(x)=o(e^{|x|})\quad (|x|\to\infty),
+\end{equation}
+for all $j\in\Z$. Then there is precisely one zero
+$u_j+i\pi$ of $F$ in each open gap on the upper boundary,
+$X_{j-1}<u_j<X_j$, and
+\begin{equation}\label{eq:R}
+ F(z)=(1-e^{\rho-z})R(z),\qquad R=b C_u,\quad b>0,\qquad
+ e^\rho=\frac{\coef0 C_u}{\coef1 C_u}.
+\end{equation}
+These zeros and $\rho$, modulo $2\pi i$, are simple and exhaust
+the zero set. The growth condition cannot in general be relaxed
+to a big $O$ bound with the same exponent.
+\end{proposition}
+
+\begin{proof}
+The signs of $P'$ at its zeros alternate. Choose one zero of
+$F$ in each gap and form $C_u$. The choice is provisional.
+Interlacing gives convergence of the tails, and
+$F/C_u$ is entire. We prove that its only possible modes are
+$0$ and $-1$.
+
+First, $P(x)/C_u(x)\le C\max(1,e^{-x})$ for real $x$.
+Indeed normalize each product to equal one at zero. The ratio
+of the factors at $x$ and at zero is
+\[
+ \frac{1+e^{x-v}}{1+e^{-v}}
+\]
+for a label on the right, with an additional factor $e^{-x}$
+on the left. This ratio decreases in $v$ for $x\ge0$, and
+increases for $x\le0$. Compare $u_j$ with $X_j$ in the first
+case and $X_{j-1}$ in the second. Shifting all labels by one
+in the latter product changes its normalized value by $e^x$.
+
+Next, there are vertical lines tending to both ends on which
+$|C_u(x+iy)|\ge b_* C_u(x)$ uniformly in $y$, for some $b_*>0$.
+In each translate of the gap $(X_0,X_1)$ by $2kT$, choose the
+trisection point farther from the one selected zero there.
+Its distance from all $u_j$ is at least $(X_1-X_0)/6$. The
+ratio of moduli for each factor is at least
+$\tanh(|x-u_j|/2)$. The sum of $e^{-|x-u_j|}$ is uniformly
+bounded by interlacing and periodicity of $X$, so the product
+of the lower bounds stays positive.
+
+On these lines $F/C_u$ is $o(e^x)$ at $+\infty$ and
+$o(e^{-2x})$ at $-\infty$. Laurent coefficient extraction
+therefore gives $F/C_u=b+d e^{-z}$. The zero constant
+coefficient of $F$ gives $d=-b e^\rho$. The first sign in
+\eqref{eq:sample} at $X_0$ gives $b>0$, since both
+$P'(X_0+i\pi)$ and $C_u(X_0+i\pi)$ are positive. This
+also proves uniqueness of the provisional choices.
+
+For sharpness set $\gamma=\coef{-1}P/\coef0 P$ and take
+\[
+                   F=P'+a(\gamma-e^z)P .
+\]
+This preserves the samples of $P'$ and the zero constant term.
+Reindexing the product gives $P(z+2T)=b_0 e^{nz}P(z)$ with
+$b_0>0$. Hence $P'/P$ on the real line is linear up to a
+bounded periodic term, and $|P'(x+iy)|/P(x)=O(1+|x|)$ by
+iteration of the differentiated identity. The big $O$ bound
+holds. For $a>0$ large, $F/P$ is positive at any one fixed
+$x<\log\gamma$ and negative at both ends of the real line.
+It has at least two real zeros.
+\end{proof}
+
+In our application $F=J'$. The adjacent minor gives
+\begin{equation}\label{eq:Wr}
+ \mathcal W=P^2-PF'+P'F
+       =\frac{\kappa H(-w)V(-w)}{w^2 A_1^2}.
+\end{equation}
+At $z_j=X_j+i\pi$ this is strictly positive, giving the samples.
+In fact the growth estimate follows from the same identity.
+The products have real-period multipliers
+\[
+ P(z+2T)=b_0 e^{nz}P(z),\qquad
+ \mathcal W(z+2T)=b_1 e^{2nz}\mathcal W(z),
+\]
+since the two neighboring degrees sum to $2n$. Put $L=F/P$.
+Then $L'=1-\mathcal W/P^2$. Consequently
+$L(z+2T)-(b_1/b_0^2)L(z)$ has constant derivative
+$1-b_1/b_0^2$. The difference has no poles since its derivative
+has none. Its imaginary period forces this derivative to vanish.
+Hence $L(z+2T)=L(z)+\delta$ for a constant $\delta$. In particular
+\[
+  \frac{|F(z+2kT)|}{P(x+2kT)}
+  =\frac{|F(z)+k\delta P(z)|}{P(x)}
+  \le \frac{|F(z)|}{P(x)}+|k\delta|,\qquad x=\re z,\quad k\in\Z .
+\]
+Starting on a compact period rectangle gives
+$|F(x+iy)|\le C(1+|x|)P(x)$, including at the zeros of $P$.
+Proposition~\ref{prop:sample} applies. Write $\beta_j=u_{j+1}$.
+
+The residues of $L$ are
+$\mathcal W(z_j)/P'(z_j)^2>0$. By differentiating the simple
+zeros of $P$, these are precisely $s_j$ in \eqref{eq:G}. Their sum in one period equals
+$\delta$ by integrating $L$ on a period rectangle with regular
+boundary. Here $\delta=2T$, also seen by differentiating the
+multiplier $b_0=\exp((n-2j_0-2D)T)$ of $P$ in $D$.
+
+\subsection{Phase bounds at the two sides}
+Write $\Phi_R=\arg R$ with value zero on the bottom.
+For each $x$ both
+\begin{equation}\label{eq:arg}
+ \frac{\Phi_A-\Phi_R}{\sin\theta},\qquad
+ \frac{\theta+\Phi_R-\Phi_A}{\sin\theta}
+\end{equation}
+are positive and increasing in $\theta$. Indeed
+\[
+ \arg(1+e^{x-y+i\theta})
+     =\frac{\sin\theta}{2}\int_y^\infty k_\theta(x-v)\dd v .
+\]
+The first difference of phases uses the disjoint intervals
+$(X_{j-1},u_j)$ and the second uses $(u_j,X_j)$. This follows
+by subtracting the two product arguments, shifting the cutoff by
+one label in the first case. The integrand after division by
+$\sin\theta$ increases strictly.
+
+We claim that the following two functions of $\theta$ are also
+nonnegative and nondecreasing.
+\begin{equation}\label{eq:delta}
+ \frac{\theta/2-\Phi_A(q,\theta)}{\sin\theta},
+ \qquad
+ \frac{\Phi_A(r,\theta)-3\theta/2}{\sin\theta}.
+\end{equation}
+Here is a general version of the counting argument. At tilt
+$x$ reflect the array about the label $a$, $2a\in\Z$. Put
+\[
+ S_{a,x}(v)=\sum_{j\in\Z}
+ \left(\one_{\{X_j-x<v\}}-\one_{\{x-X_{2a-j}<v\}}\right).
+\]
+The function is even up to endpoints and $2T$-periodic. The
+individual intervals have signed lengths $2(x-w_{|j-a|}^a)$,
+using the periodic extension of the centers. By the argument
+integral just used and reflection,
+\begin{equation}\label{eq:phaseint}
+ \frac{\Phi_A(x,\theta)-(a+1/2)\theta}{\sin\theta}
+   =\frac14\int_{-T}^T S_{a,x}(v)\kk_\theta(v)\dd v .
+\end{equation}
+Indeed integrating term by term before periodization subtracts
+the argument at $x$ for the array $2x-X_{2a-j}$ from that
+for $X_j$. These arguments sum to $(2a+1)\theta$, since
+$\arg(1+e^{v+i\theta})+\arg(1+e^{-v+i\theta})=\theta$ and the
+two cutoffs in the products differ by $2a+1$ labels.
+
+At $x=r$, $a=1$, every interval has nonnegative sign. At $x=q$,
+$a=0$, the signs on $[0,T]$ run from nonpositive to nonnegative,
+by the reflected order as in \eqref{eq:step}. There is a quantitative
+bound for this side. Put
+\[
+ \Delta(\theta)=\frac{\theta/2-\Phi_A(q,\theta)}{\sin\theta}.
+\]
+Then
+\begin{equation}\label{eq:margin}
+ \Delta(\theta)-\frac{DT}{2}\kk_\theta(T)
+ \quad\text{is nonnegative and nondecreasing.}
+\end{equation}
+Indeed by evenness, grouping the labels by residue modulo $n$
+and unfolding the intervals,
+\[
+ \int_0^T S_{0,q}(v)\dd v
+ =nq-\frac12\sum_{l=0}^{n-1}(X_l+X_{-l})
+ =nq-(2j_0-1+2D)T .
+\]
+The last equality uses the mean of the original centers about
+$j_0-1$. Thus the integral is at most
+$((n-2)D-2j_0+1)T\le-DT$, since $(n-1)D\le j_0$.
+For any nonnegative weight decreasing on $[0,T]$,
+compare with its value at the sign change. The weighted integral
+is at most $-DT$ times the value at $T$. This applies both
+to $\kk_\theta$ and to $\kk_\theta-\kk_\varphi$ for
+$0<\varphi<\theta<\pi$. Indeed $\partial_\theta\kk_\theta$
+is $\sin\theta$ times the periodization of $k_\theta^2$, so
+Lemma~\ref{lem:kernel} applies. This proves \eqref{eq:margin}
+and both assertions in \eqref{eq:delta}.
+
+\subsection{A count of horizontal crossings}
+In the open strip use the following real lift of the argument
+of $J'$.
+\begin{equation}\label{eq:lambda}
+ \lambda(x,\theta)=\frac\pi2+\Phi_R(x,\theta)-\frac\theta2
+     +\arctan\!\left(\tanh((\rho-x)/2)\cot(\theta/2)\right).
+\end{equation}
+Here the argument of the first factor in \eqref{eq:R} lies in
+$(0,\pi-\theta)$. Write $V_0(x,\theta)=\im J(x+i\theta)$,
+and let $\mathcal B_j$ be the part of the open strip where
+$j\pi<\lambda<(j+1)\pi$.
+
+\begin{lemma}\label{lem:rays}
+For $0<\theta<\pi$ and $|u|<\theta$, each equation
+$\lambda(x,\theta)=j\pi+u$, $j\in\Z$, has a unique solution
+in $x$, with $\lambda_x>0$ there. On each $\mathcal B_j$ the
+function $J$ is one-to-one and its image meets every horizontal
+line in an interval or the empty set. The points of $\mathcal B_j$
+where $J$ is real form a graph over $0<\theta<\pi$.
+\end{lemma}
+
+\begin{proof}
+We give the crossing argument since the derivative need not have
+increasing argument everywhere. First replace $R$ by a finite product
+\[
+ R_*(w)=c_* w^{1-M}\prod_{l=1}^{M+N-1}(1+w/b_l),
+ \qquad c_*,b_l>0,\qquad M,N\ge1 .
+\]
+Use $\alpha_*=\coef0 R_*/\coef1 R_*$ in place of $e^\rho$ and write
+$F_*=(1-\alpha_*/w)R_*$. Its constant term is zero. The coefficients
+at $-M,\ldots,-1$ are strictly negative and those at $1,\ldots,N$
+strictly positive, by strict log concavity of the coefficients of
+$R_*$. Lift the argument $\lambda_*$ as in \eqref{eq:lambda}.
+Its limits from left to right at fixed $\theta$ are
+$\pi-M\theta$ and $N\theta$.
+
+Consider the imaginary part of $e^{-iu}F_*(e^{x+i\theta})$ as
+a Laurent polynomial in $e^x$. Its signs are the signs of
+$\sin(v-u)$ for the following ordered list of angles.
+\[
+       \pi-M\theta,\ldots,\pi-\theta,\quad
+       \theta,\ldots,N\theta .
+\]
+Here and below we may first avoid ties by varying $u$ slightly.
+Each increasing step has length less than $\pi$. The only possible
+backward step is from $\pi-\theta$ to $\theta$ and then the
+closed interval between them contains no $j\pi+u$, since
+$|u|<\theta$. Thus the number of sign changes equals exactly
+the number of levels $j\pi+u$ strictly between the two limits
+in increasing order. The intermediate value theorem forces all
+those crossings. Descartes' rule of signs, after multiplication by
+$e^{Mx}$, leaves no other positive roots. In particular, for $x<y$,
+\begin{equation}\label{eq:nodown}
+          \lambda_*(x,\theta)>j\pi+u>\lambda_*(y,\theta)
+          \quad\text{is impossible}.
+\end{equation}
+This strict configuration is excluded also at ties by continuity.
+
+Truncate the product for $R$ to the labels $2-M\le j\le N$
+and let $M,N$ tend to infinity. The products converge locally
+uniformly on $\C\setminus\{0\}$ in $w$ by their geometric tails.
+Their coefficient ratios tend to $e^\rho$ by \eqref{eq:R}.
+The lifts converge in the strip by summation of the factor
+arguments. Thus \eqref{eq:nodown} holds for $\lambda$. Its limits at fixed
+$\theta$ are now $-\infty,+\infty$, since $\Phi_A$ increases by
+$n\theta$ under $x\mapsto x+2T$ and \eqref{eq:arg} bounds the
+difference. Wherever $|\lambda-j\pi|<\theta$, varying $u$ in
+\eqref{eq:nodown} gives $\lambda_x\ge0$ in a neighborhood.
+The derivative is harmonic and cannot vanish identically, so
+the strong minimum principle gives strict positivity there.
+This proves the first assertion.
+
+Write $\xi_j(\theta)$ for the crossing at $u=0$. For fixed $j$
+these smooth curves stay bounded near $\theta=\pi$. Indeed the
+limiting phase on the top between $\beta_{l-1}$ and $\beta_l$
+is $l\pi$, by the product for $R$ and the positive value of
+$1-e^{\rho-z}$ on the top.
+Use two such intervals with levels on opposite sides of $j\pi$.
+At the crossing $\partial_x V_0=0$, so
+\[
+ m_j(\theta)=(-1)^j V_0(\xi_j(\theta),\theta),\qquad
+ m_j'(\theta)=|J'(\xi_j(\theta)+i\theta)|>0,\qquad
+ m_j(\pi-)=0 .
+\]
+Between $\xi_j$ and $\xi_{j+1}$ the function $(-1)^j V_0$ is
+strictly increasing in $x$, with range $(m_j,-m_{j+1})$.
+These intervals contain zero and shrink as $\theta$ increases.
+Thus any fixed value is taken on a single graph over an interval
+of angles, if at all. Along such a graph $x=x(\theta)$,
+\begin{equation}\label{eq:graph}
+ x'=-\cot\lambda,\qquad
+ \frac{\dd}{\dd\theta}\big((-1)^j\re J(x+i\theta)\big)
+              =-\frac{|J'|^2}{|\im J'|}<0 .
+\end{equation}
+This proves both injectivity and the assertion on the image.
+\end{proof}
+
+\subsection{The central graph and the two sides}
+Use the real graph in $\mathcal B_0$. Its endpoints are
+$\rho$ and $\beta_0+i\pi$. Indeed $V_0/\sin\theta$ extends
+real analytically and evenly at the two boundaries, with values
+$J'(x)$ and $-J'(x+i\pi)$. The simple zeros at the two stated
+points give local graphs with vertical tangents. On these graphs
+$\lambda$ tends to $\pi/2$ at both ends. At the bottom this
+follows from \eqref{eq:lambda}, since $x-\rho=O(\theta^2)$.
+At the top the lift goes from $0$ to $\pi$ across the simple
+zero, so a vertical approach bisects this change. Equivalently,
+factor $J'$ into $z-\beta_0-i\pi$ times a nonvanishing function
+and approach from below. Uniqueness in $\mathcal B_0$ identifies
+both local graphs with the selected one.
+
+On the line $x=q$, \eqref{eq:arg} and \eqref{eq:delta}
+show that $(\theta/2-\Phi_R)/\sin\theta$ is positive and
+nondecreasing. At $x=r$ this holds for
+$(\Phi_R-\theta/2)/\sin\theta$. Write the arctangent term in
+\eqref{eq:lambda} as $O_\theta(\rho-x)$. It is odd in its
+argument, with $|O_\theta|<\pi/2$. For $u>0$,
+\[
+ \frac{O_\theta(u)}{\sin\theta}
+   =\frac12\int_0^u k_{\pi-\theta}(v)\dd v
+\]
+strictly decreases in $\theta$. This follows by differentiation
+in $u$ and evaluation at zero.
+
+If $\lambda(q,\theta_*)\ge\pi/2$, then necessarily $\rho>q$.
+The comparisons just proved give
+$\pi/2<\lambda(q,\theta)<\pi$ for every $0<\theta<\theta_*$.
+As $\partial_\theta V_0=\re J'$, this gives $V_0(q,\theta_*)<0$.
+On $x=r$ the signs reverse. Hence any contact of the graph with
+$q$ would have $x'<0$ by \eqref{eq:graph}, and any contact with
+$r$ would have $x'>0$. Both would be exits. Its upper endpoint
+$\beta_0$ is strictly inside, so neither contact occurs.
+This already gives $q\le\rho\le r$. If $\rho=q$, then for all
+small positive $\theta$ one has $0<\lambda(q,\theta)<\pi/2$.
+Thus $V_0(q,\theta)>0$, forcing the graph to the left of $q$.
+The other equality is excluded symmetrically.
+
+For comparison, one can locate the lower endpoint more precisely
+using \eqref{eq:G}, which gives
+\[
+            \log(A_0/A_1)<\rho<\log(A_1/A_2).
+\]
+Indeed the zero of $\phi_i-\mathcal L(\phi_i)$ is $B_0/B_1$
+for $B=A\phi_i$. Strict log concavity of $B_j=\coef j B$
+places this ratio strictly between the indicated unlogged ratios
+by $A_j=B_j+B_{j-1}/e^{X_i}$. Strictness follows by convolution
+as in Section~\ref{sec:phase}, retaining a positive two-row minor
+of a finite product and a positive principal minor of its tails.
+All $s_i$ in \eqref{eq:G} are positive.
+
+\subsection{Integration}
+Finally $d_i=\CT(J'\phi_i)$. Move the positive half of the
+coefficient circle to $\Gamma$, taking the real axis segment
+if needed and ending at $\beta_0+i\pi$ in the prescribed annulus.
+There is no pole in the open strip. On the horizontal segments
+the integrand is real and contributes nothing to the imaginary
+part of the integral in $z$. Reflection gives
+\[
+ d_i=\frac1\pi\int_\Gamma\im\phi_i\,\dd J
+     =\frac1{2\pi}\int_\Gamma \sin\theta\, k_\theta(X_i-x)(-\dd J).
+\]
+The image sums converge uniformly on the compact arc, including
+near the upper endpoint since that point is strictly between
+zeros. Folding modulo $n$ proves \eqref{eq:measure}.
+\qed
+
+\section{The cost of a reflected gap}\label{sec:blocks}
+
+Return to the original indexing in \eqref{eq:array}.
+By Theorem~\ref{thm:arc}, to show $\sum d_i b_i\ge0$ it suffices
+to prove
+\begin{equation}\label{eq:target}
+ \sum_{i=0}^{n-1}b_i\K_\theta(X_i-x)\ge0
+     \qquad(q\le x\le r,\quad 0<\theta<\pi).
+\end{equation}
+We do so on the larger interval $q\le x\le c_*$ defined below,
+using only $0<D<1/2$ for the bound itself. Write
+\[
+ n=2h+2+e,\qquad e\in\{0,1\},\qquad
+ b_*=(n-2)/2=h+e/2,\qquad c_*=(X_h+X_{h+e})/2 .
+\]
+Then $j\le h$ and $r\le c_*$. For $0\le l\le h$ define
+\[
+ \Lambda_l=c_*-X_{h-l},\qquad R_l=X_{h+e+l}-c_*,\qquad
+ w_l=\Lambda_l-R_l .
+\]
+Set $R_{h+1}=X_{n-1}-c_*$.
+Both sequences of lengths increase and $\Lambda_0=R_0$.
+For $1\le s\le h$ put
+\[
+ G_s=R_s-R_{s-1},\qquad
+ \delta_s=w_s-w_{s-1}=(\Lambda_s-\Lambda_{s-1})-G_s .
+\]
+The reflection about $b_*$ shows that $\delta_s\ge0$.
+Reflection about $b_*+1/2$ has the reverse order and gives
+$G_{s+1}\ge \Lambda_s-\Lambda_{s-1}$, where $G_{h+1}=R_{h+1}-R_h$.
+For clarity this comparison subtracts the centers of the pairs
+$(h-s,h+e+s+1)$ and $(h-s+1,h+e+s)$.
+In particular $G_s$ is nondecreasing in $s$.
+
+Consider the blocks and their two sums
+\[
+ I_s=\{h-s+1,\ldots,h+e+s-1\},\qquad
+ U_s=\sum_{i\in I_s}u_i,\qquad B_s=\sum_{i\in I_s} b_i,
+ \qquad 1\le s\le h+1 .
+\]
+The reflection about $b_*$ gives $B_s\ge U_s/2\ge0$ and
+$\dot U_s\ge0$. From the endpoint velocities,
+\begin{equation}\label{eq:ub}
+ 0\le U_s\le \frac{(2s-1+e)(1-2D)}n<1 .
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For $1\le s\le h$, put $z_s=e^{-G_s}$ and
+$\nu_s=2+\one_{\{s=1,\ e=0\}}$. Then
+\begin{equation}\label{eq:price}
+ B_s\ge
+ \frac{\sqrt{z_s(1+2z_s)}}{\sqrt{\nu_s}(1-z_s)^2}
+            (1-e^{-\delta_s}).
+\end{equation}
+If $z_s\le1/6$, the factor $1+2z_s$ may be replaced by
+$1+7z_s/2$.
+\end{lemma}
+
+\begin{proof}
+In the derivative of $U_s$ the internal forces cancel.
+The two interactions across the boundary with the adjacent
+sites contribute $f(G_s)-f(G_s+\delta_s)$. The remaining
+interactions have nonnegative sum. To see this, retain every
+integer image of an exterior site and pair each interaction
+with its reflection about $b_*$. A source on the right has
+distance at most that of the reflected source on the left,
+since the target pair has weakly larger center than the source
+pair. Interactions between translates of interior sites cancel
+in the sum. The two retained nearest interactions form a complete
+reflected pair. Thus
+\[
+ \dot U_s\ge f(G_s)-f(G_s+\delta_s),\qquad
+ \dot\delta_s\le\nu_s U_s .
+\]
+For the second inequality the derivative for $s\ge2$ is exactly
+$2U_s-U_{s-1}-U_{s+1}$. For $s=1$ it is
+$(3-e)U_1-U_2$, accounting for repetition of the central
+singleton in even degree.
+
+Fix the final time and put $g=G_s(T)$, $d=\delta_s(T)$.
+By Lemma~\ref{lem:gaps} all earlier values of $G_s$ are at most
+$g$, and $f$ is convex and decreasing on the positive axis.
+Multiply the first differential inequality by $2U_s$ and use
+the second one, also when $\dot\delta_s$ is negative.
+Integration from zero gives
+\begin{equation}\label{eq:energy}
+ \nu_s U_s^2\ge 2\int_0^d (f(g)-f(g+y))\dd y .
+\end{equation}
+The same block whose weights
+gain from the right gap controls the excess length of its
+reflected gap.
+
+Put $z=e^{-g}$. For an integer $k\ge1$,
+\[
+ 2\int_0^d(1-e^{-ky})\dd y
+    \ge \min(k,3)(1-e^{-d})^2 .
+\]
+It suffices to differentiate for $k=1,2,3$, using
+$1-u^3\ge3u(1-u)$ on $[0,1]$, and then use monotonicity in $k$.
+By \eqref{eq:force} the right side of \eqref{eq:energy} is at least
+\[
+ 4(1-e^{-d})^2\sum_{k\ge1}k^2\min(k,3)z^k
+ =\frac{4z(1-e^{-d})^2}{(1-z)^4}
+      (1+4z+z^2-16z^3+14z^4-4z^5).
+\]
+On $[0,1/2]$ the polynomial exceeds or equals $1+2z$, since
+the difference factors as $z(1-2z)(2+5z-6z^2+2z^3)$.
+On $[0,1/6]$ it is at least $1+7z/2$ by dropping the positive
+fourth power and bounding the negative terms. Since $B_s\ge U_s/2$,
+this proves both claims for $z\le1/2$.
+
+For $z>1/2$, $0<g<\log 2$. The function $g^3 f(g)$ is
+decreasing, as follows by differentiating
+$v^3\cosh v/\sinh^3 v$ at $v=g/2$.
+Indeed $3\sinh v\cosh v-3v-2v\sinh^2v$ has derivative
+$4\sinh v(\sinh v-v\cosh v)<0$ and vanishes at zero.
+Thus $g^3 f(g)\ge24(\log2)^3>79/10$. Put $r=d/g$.
+Using $f(g+y)\le f(g)(1+y/g)^{-3}$ gives
+\[
+ \nu_s U_s^2\ge g f(g)\frac{r^2(3+2r)}{(1+r)^2}.
+\]
+The last fraction increases with $r$. At $r=1/3$ the right
+side is at least $(79/10)(11/48)/(7/10)^2>3$,
+impossible by \eqref{eq:ub}. Hence $(3+2r)/(1+r)^2\ge33/16$,
+so $\nu_s U_s^2\ge16d^2/g^4$. Finally
+\[
+ \frac{4z(1+2z)g^4}{(1-z)^4}
+ =4(e^g+2)\left(\frac{g}{2\sinh(g/2)}\right)^4\le16 .
+\]
+Use $1-e^{-d}\le d$ to finish.
+\end{proof}
+
+\section{From blocks to a scalar inequality}\label{sec:reduce}
+Write $A_i^*=\K_\theta(X_i-x)$ and $C_*=(X_0+X_{n-2})/2$.
+We use two facts from Lemma~\ref{lem:kernel}. On $[0,T]$ the
+kernel $\K_\theta$ decreases strictly, and for
+$0\le a<b\le c<d\le T$,
+\begin{equation}\label{eq:drop}
+ \frac{\K_\theta(c)-\K_\theta(d)}{\K_\theta(a)-\K_\theta(b)}
+ \le \frac{k(c)-k(d)}{k(a)-k(b)},\qquad k(v)=\frac1{1+\cosh v}.
+\end{equation}
+Indeed the adjacent-interval comparison there gives the statement
+directly for $b=c$. For $b<c$ multiply its versions at
+$a,b,c$ and $b,c,d$.
+
+First let $q\le x\le C_*$. The primitive $\Pi_0=0$,
+$\Pi_{i+1}-\Pi_i=b_i$ is periodic and satisfies
+\[
+ \Pi_0\le \Pi_{-1}\le \Pi_1\le \Pi_{-2}\le \Pi_2\le\cdots
+\]
+until all residues are used, by the block signs for the two
+reflections about $-1/2$ and $b_*$. Summation by parts in this order reduces the claim to
+$A_i^*\ge A_l^*$ for $0\le i<l<n$ with $i+l=n-1$ or $n-2$.
+In fact the partial sums of the coefficients $A_{i-1}^*-A_i^*$
+in this order are just $A_l^*-A_i^*$ for these pairs.
+The midpoints for the second list have minimum $C_*$ and
+those for the first list are at least as large. All these
+midpoints are at most $q+T$ by reflection about $-1/2$.
+The required circular distance comparisons follow.
+
+Now $C_*<x\le c_*$. Put $y=c_*-x\ge0$. We have
+$X_{n-1}-T\le C_*$ by reflection about $b_*$, and
+$X_0\ge X_{n-1}-2T$. More precisely,
+$\Lambda_h\le R_{h+1}\le T$ by the center comparisons about
+$b_*+1/2$ and $b_*$. Thus all $R_l+y$ and $|\Lambda_l-y|$
+are at most $T$. For $1\le s\le h+1$ let
+\[
+ \Delta_s=\K_\theta(R_{s-1}+y)-\K_\theta(R_s+y)>0 .
+\]
+Sum by parts over the nested blocks $I_s$. Since $\sum b_i=0$,
+\begin{align}
+ \sum_i A_i^* b_i
+ &=\sum_{s=1}^{h+1} B_s\Delta_s
+   +\sum_{l=1}^h b_{h-l}
+        \big(\K_\theta(\Lambda_l-y)-\K_\theta(R_l+y)\big)
+   +E_0,\label{eq:layers}\\
+ E_0&= e\, b_h\big(\K_\theta(\Lambda_0-y)-\K_\theta(R_0+y)\big)\ge0 .\notag
+\end{align}
+The sum on the left uses one period. The terms $b_{h-l}$
+are nonnegative by the singleton comparisons. An adverse
+difference therefore requires $\Lambda_l-y>R_l+y$.
+
+Write $r_s=R_{s-1}+y$ and $v_s=e^{-r_s}$. For an adverse
+difference use $1-e^{-w_l}\le\sum_{s=1}^l (1-e^{-\delta_s})$.
+Its magnitude is at most
+\begin{equation}\label{eq:allocation}
+ \sum_{s=1}^l
+ (1-e^{-\delta_s})\Delta_s
+ \frac{k(R_l+y)}{k(r_s)-k(r_s+G_s)} .
+\end{equation}
+Indeed \eqref{eq:drop} bounds the magnitude for each $s\le l$
+by $\Delta_s$ times the ratio of the ordinary differences.
+The ordinary numerator is at most $k(R_l+y)(1-e^{-w_l})$
+since $(\log k)'\ge-1$. Multiply each such bound by
+$(1-e^{-\delta_s})/\sum_{a=1}^l(1-e^{-\delta_a})$ and sum.
+This step allows each reversed pair to use more than one block.
+
+For each $s$ set $z=z_s$, $v=v_s$. The identities and bounds
+\begin{align*}
+ \frac{k(r_s+G_s)}{k(r_s)-k(r_s+G_s)}
+ &=\frac{z(1+v)^2}{(1-z)(1-v^2 z)},\\
+ \frac{k(R_l+y)}{k(r_s+G_s)}
+ &\le M_{l-s},\qquad M_0=1,\qquad M_i=(1+vz)^2 z^i\quad(i>0)
+\end{align*}
+follow from the formula for $k$ and $G_l\ge G_s$ for $l\ge s$.
+Define
+\begin{equation}\label{eq:H}
+ \mathfrak h(v,z)=\frac{(1+v)^2}{2(1-v^2 z)}
+                \frac{\sqrt z(1-z)}{\sqrt{1+2z}} .
+\end{equation}
+By \eqref{eq:price} and \eqref{eq:allocation}, it is sufficient
+for \eqref{eq:layers} to prove
+\begin{equation}\label{eq:scalar}
+ 2\sqrt{\nu_s}\, \mathfrak h(v,z)\sum_{l=s}^h (n b_{h-l}) M_{l-s}\le n
+ \qquad (1\le s\le h).
+\end{equation}
+When $z\le1/6$ we may replace $1+2z$ by $1+7z/2$ in
+\eqref{eq:H}. We always have
+\[
+ \mathfrak h(v,z)\le 2\sqrt{\frac{z}{1+2z}},
+ \qquad \mathfrak h(v,z)\le \frac{(1+v)^2}{2}\sqrt{\frac{z}{1+2z}} .
+\]
+
+\section{A bound at the uniform grid}\label{sec:grid}
+
+We now supply the estimates in \eqref{eq:scalar}. This section
+is a quantitative version of the two-mode limit for the zeros.
+Set
+\[
+ \tau=\frac{\pi^2(n-1)}{T},\quad A_*=2\log n+5,\quad
+ N=n^2e^{-\tau},\quad G_{\min}=\min_i(X_{i+1}-X_i).
+\]
+
+\begin{lemma}\label{lem:grid}
+If $N\le e^{-4}$, then
+\[
+ \left|X_i-\frac{2i+1+2D}{n}T\right|\le\frac{2T}n N .
+\]
+In particular for all $T>0$,
+\begin{equation}\label{eq:mingap}
+ G_{\min}\ge\frac{\gamma_n}{\max(\tau,A_*)},
+ \qquad \gamma_n=\begin{cases}14&n=4,5,\\16&n\ge6.\end{cases}
+\end{equation}
+For $\tau\ge A_*$ one has $0\le n b_{h-l}\le4\tau N$
+for $1\le l\le h$.
+\end{lemma}
+
+\begin{proof}
+At a zero write $\xi=X_i/(2T)-D/n$. The alternant expansion
+of \cite[Section 7]{ZC} gives
+\begin{equation}\label{eq:alternant}
+ 0=\sum_{d_0\le\cdots\le d_{n-1}} c_d S_d\,
+ e^{-\pi^2 \mathcal D(d)/T}\exp(-2\pi i\xi\sum d_i)
+\end{equation}
+with integer $d_i$, where
+\begin{align*}
+ c_d&=\prod_{i<k}\left(1+\frac{d_k-d_i}{k-i}\right),\qquad
+ |S_d|\le c_d,\\
+ \mathcal D(d)&=\sum_i d_i(d_i-1)+
+               \sum_{l=1}^{n-1}l(n-l)(d_l-d_{l-1}).
+\end{align*}
+Here is the normalization explicitly. First take distinct turns
+$y_k$, center them by subtracting their mean and put
+$u_k=\exp(2\pi i (y_k-\bar y))$. A common shift of the turns
+by $b$ translates the log zeros by $2Tb$ by completing the
+square. At a zero Poisson summation as in
+Appendix~\ref{sec:detproof} gives ordered frequencies
+$\nu_i=-n/2+i+d_i$. The Wronskian of the frequency exponentials
+contributes their Vandermonde, whose ratio to the one at $d=0$
+is $c_d$. The difference of the squared norms is $\mathcal D(d)$.
+Dividing the determinant in the turns by the same leading term
+leaves
+\[
+ S_d=\frac{\det[u_k^{i+d_i}]_{i,k=0}^{n-1}}
+           {\det[u_k^i]_{i,k=0}^{n-1}} ,
+\]
+a Schur polynomial times a determinant power.
+Its modulus is at most its value $c_d$ at all ones, by
+nonnegative coefficients. Thus these bounds hold at confluence.
+The two constant lists $0,1$ contribute $1+e^{-2\pi i n\xi}$.
+
+Let $a_l=l(n-l)/(n-1)$. Then
+\[
+ c_d\le\prod_{l=1}^{n-1}\binom nl^{d_l-d_{l-1}},\qquad
+ \binom nl\le n^{a_l}.
+\]
+For the first bound split $d$ into a constant and unit steps
+and use $1+x+y\le(1+x)(1+y)$ in each factor. A single step
+telescopes to $\binom nl$. For the second bound the sequence
+$\log\binom nl-a_l\log n$ vanishes at zero and one, is
+symmetric, and its second differences
+$2\log(n)/(n-1)-\log(1+1/l)-\log(1+1/(n-l))$
+increase up to the middle. Thus its first differences start
+at zero and decrease then increase up to the middle, where the
+central one is zero in odd degree. In even degree the first
+difference into the middle cannot be positive, since then the
+second difference at the middle would be negative and hence
+all earlier ones negative. This proves the bound.
+
+For fixed jumps $d_l-d_{l-1}$ sum over the common integer shift.
+By H\"older the contribution from $\sum_i d_i(d_i-1)$ is
+bounded by
+\[
+ \sum_{k\in\Z}e^{-\pi^2 n k(k-1)/T}
+ \le 2+\frac{2e^{-2\tau}}{1-e^{-2\tau}}\le 2.001.
+\]
+The nonconstant lists therefore have total absolute contribution
+at most $2.001(\prod_l(1-N^{a_l})^{-1}-1)$. For $l\le n/2$
+one has $a_l\ge(l+2)/3$ for $n\ge4$. Consequently
+\[
+ \log\prod_l(1-N^{a_l})^{-1}
+ \le\frac{2N}{(1-N^{1/3})(1-N)}<2.78 N
+ \qquad(0<N\le e^{-4}).
+\]
+The remaining constant lists contribute at most
+$2e^{-2\tau}/(1-e^{-2\tau})$. Adding the two bounds, using
+$e^{2.78N}-1\le 2.78N/(1-2.78N)$ and $n\ge4$, gives a
+total below $6N$. Thus $|\cos(\pi n\xi)|\le3N<\sin(\pi N)$.
+Since the limiting grid point is $(i+1/2)/n$ and the neighborhoods
+are disjoint, continuity fixes the label and proves the first claim.
+
+When $\tau\ge A_*$, $N\le e^{-5}$. Thus
+$G_{\min}\ge(1-2N)2T/n\ge\gamma_n/\tau$. For larger $T$
+use Lemma~\ref{lem:gaps} from the time with $\tau=A_*$.
+For $i=h-l$ write $p_i=X_i-(2i+1+2D)T/n$. This displacement
+is convex, nonnegative and has derivative $u_i\ge0$. Evaluate
+at $T'=T\tau/(\tau-1)$, where $N$ becomes $\exp(1)N$, to get
+\[
+ \tfrac n2 u_i\le\frac{n p_i(T')}{2(T'-T)}
+                        \le\exp(1)\tau N .
+\]
+For the regular part in \eqref{eq:b}, the left and right
+distances to the $k$th site differ by at most $4(2T/n)N$
+and both are at least $kG_{\min}$. Since
+$|c_0'(v)|=1/(4\sinh^2(v/2))\le1/v^2$,
+\[
+ |g_i-i-1/2|\le 4(2T/n)N\sum_{k\ge1}(kG_{\min})^{-2}
+             \le 7N/G_{\min}.
+\]
+Together with \eqref{eq:mingap} this gives the stated estimate.
+\end{proof}
+
+\section{The uniform comparison}\label{sec:sum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to verify \eqref{eq:scalar}. Suppose first that
+$\tau\ge A_*$. Then $2\sqrt{\nu_s}\,\mathfrak h(v,z)\le4$ and
+$\sum M_i\le1+4/(\exp(G_{\min})-1)\le 1+4\tau/14$.
+By Lemma~\ref{lem:grid} the left side divided by $n$ is at most
+\[
+ 16\tau n e^{-\tau}(1+4\tau/14)<1.
+\]
+Indeed this decreases for $\tau\ge A_*$, and at $A_*$ it
+decreases with $n\ge4$ and is below $7/10$ at four.
+
+For $\tau\le A_*$ put
+\[
+ Q=\exp(-\gamma_n/A_*),\qquad p=\frac{Q}{1-Q},\qquad
+ C=\frac{Q}{(1-Q)^2},
+\]
+\[
+ J(a)=(a+C)(1+(1+Q)^2p)+(1+Q)^2 C .
+\]
+Here $Q$ denotes a scalar. By \eqref{eq:mingap},
+$z\le Q$ and $v\le Q^{s-1+e/2}$. Since
+$\dot X_{h-l}\le1$, the regular part of \eqref{eq:b} gives
+\begin{equation}\label{eq:cap}
+ n b_{h-l}\le l+\frac{1+e}2-D+
+       \sum_{k\ge1}\frac{Q^k}{1-Q^k}\le l+\frac{1+e}2+C .
+\end{equation}
+Thus the sum in \eqref{eq:scalar} is at most
+$J(s+(1+e)/2)$ by geometric summation.
+
+In degrees four and five $h=1$, so only the first term occurs.
+At four $Q<1/6$, and the sharpened version of \eqref{eq:H}
+gives a left side at most
+\[
+ 4\sqrt{3}\sqrt{\frac{1/6}{1+7/12}}\,(3/2+6/25)<4.
+\]
+At five $Q<1/5$, $v\le\sqrt Q$.
+Using $\mathfrak h(v,z)\le(1+v)^2\sqrt{z/(1+2z)}/2$ gives the
+upper bound $\sqrt{2}(3/2)^2(2+5/16)/\sqrt7<5$.
+
+For $n\ge6$ we use three elementary bounds, whose verification follows.
+\begin{align}
+ 4\sqrt{3}\sqrt{Q/(1+2Q)}\,J(3/2)&< n
+                    &&(n\ge6),\label{eq:one}\\
+ 4\sqrt{2}\sqrt{Q/(1+2Q)}\,J\left(2+\frac{5(1+Q)}{6(1-Q)}\right)
+                    &< n &&(n\ge12),\label{eq:two}\\
+ C+p &< 3n/50 &&(n\ge12).\label{eq:three}
+\end{align}
+
+If $s=1$ and $e=0$, use \eqref{eq:one} directly. If $s=1$
+and $e=1$, we have $v\le\sqrt Q$ and $\nu_s=2$.
+When $Q\le1/2$, the factor $(1+v)^2/4$ is at most $3/4$,
+and $J(2)/J(3/2)\le4/3$, so \eqref{eq:one} still suffices.
+When $Q>1/2$ we have $C>2$, whence
+$J(2)/J(3/2)\le8/7$ and $(8/7)\sqrt{2/3}<1$.
+
+Let $s\ge2$. When $v\le1/5$, use $M_i\le(1+vz)^2 z^i$
+even at $i=0$. By \eqref{eq:cap} and \eqref{eq:H} the left
+side of \eqref{eq:scalar} is at most
+\[
+ \sqrt{\frac{2z}{1+2z}}\frac{(1+v)^2(1+vz)^2}{1-v^2z}
+   \left(s+1+C+\frac z{1-z}\right).
+\]
+Since $s+1\le n/2$, for $n\ge12$ use \eqref{eq:three} and
+$\sqrt{2/3}(6/5)^4(25/24)(1/2+3/50)<1$.
+For $6\le n\le11$ one has $z\le Q<1/5$ and $C+p<9/16$.
+The same bound with $\sqrt{2/7}$ in place of $\sqrt{2/3}$
+and $9/(16n)$ in place of $3/50$ suffices.
+Finally $v>1/5$ requires $n\ge12$. Since $v\le Q^{s-1}$,
+\[
+ s+1<2+\frac{\log 5}{-\log Q}
+ \le 2+\frac{5(1+Q)}{6(1-Q)}
+\]
+by $\log5<5/3$ and $-\log Q\ge2(1-Q)/(1+Q)$.
+Now \eqref{eq:two} proves the assertion.
+
+For completeness we check the three scalar bounds for real
+$n$ on the indicated rays. Put $x=Q$, so $x>3/20$ and
+\[
+ \frac{\dd x}{\dd\log n}=\frac{x(\log x)^2}{8}
+                   \le\frac{(1-x)^2}{8}.
+\]
+For the square $B(x)$ of each left side it suffices to check
+$16-(1-x)^2B'(x)/B(x)>0$, so the ratio to $n$ decreases
+before squaring as well. For the first two, after clearing
+positive denominators, the signs are the signs of
+\begin{align*}
+ &42x-3-4x^2+155x^3+307x^4-290x^5+36x^6+165x^7-24x^8,\\
+ &240x-17+46x^2+571x^3+1433x^4-1084x^5-406x^6+425x^7-56x^8.
+\end{align*}
+Both are positive by grouping powers on $3/20\le x\le1$.
+For the second, $571x^3+1433x^4$ alone dominates all the
+negative powers of degrees five through eight. For the third
+the sign is that of $9x-4x^2-1>0$.
+At $n=6$ use $Q<156/1000$ in \eqref{eq:one} to get a
+left side below $5.83$. At $n=12$ use $Q<202/1000$ in
+\eqref{eq:two} and \eqref{eq:three} to get left sides below
+$11.46$ and $0.58$. All decimal bounds here are outward
+rational inequalities.
+
+We have proved \eqref{eq:scalar}, hence \eqref{eq:target}.
+By Theorem~\ref{thm:arc} the weighted sum in
+\eqref{eq:split} is nonnegative. The first term is strictly
+positive by Proposition~\ref{prop:means}, and the last term is
+nonnegative. This proves $\E L_j<j$ and therefore
+\eqref{eq:whole} by \eqref{eq:mean}.
+\end{proof}
+
+\appendix
+\section{The determinant inputs}\label{sec:detproof}
+
+We give the details needed for this paper. In particular we can
+prove the zero theorem here using only scalar Gaussian series, a
+maximum argument for an ordered tuple and induction on the size.
+This is the route used in the formal proof. The two turns in our application may have arbitrary multiplicities.
+We give the argument for any finite list of turns.
+
+\subsection{Normalization and heat on the group}
+For size $d$ write $y$ for the list of turns, $S=\sum y_j$,
+$\delta(y)=\prod_{i<j}\sin\pi(y_j-y_i)$ and
+$\Delta_0(y)=\prod_{i<j}(y_j-y_i)$. Denote the determinant
+in \eqref{eq:det} by $P_y$, allowing distinct turns for now.
+Off the walls its coefficient at $w^k$ is
+\[
+ \frac{(-1)^{(d-1)k}}{\delta(y)}
+ \sum_{\substack{l\in\Z^d\\ \sum l_j=k}}
+       \Delta_0(y+l)e^{-T|y+l|^2}.
+\]
+Set $u=y-(S/d)\one+k(e_1-\one/d)$,
+$\Lambda=\{l\in\Z^d:\sum l_j=0\}$. Removing the mean coordinate
+extracts $\exp(-T(k+S)^2/d)$. The remaining expression is
+\[
+ \sum_{\lambda\in\Lambda}
+ \frac{\Delta_0(u+\lambda)}{\delta(u+\lambda)}
+                   e^{-T|u+\lambda|^2},
+\]
+since $\delta(u+\lambda)=(-1)^{(d-1)k}\delta(y)$. Up to a
+positive scalar depending only on $d,T$, this is
+$K_t(\diag(e^{2\pi i u_j}))$ by the compact group heat kernel
+formula \cite[Theorem~5, (5.16)]{Maher}. Indeed the inverse
+Jacobian factor for an angle difference $2\pi a$ is
+$\pi a/\sin\pi a$. The Gaussian of variance $2t$ gives exactly
+$T=\pi^2/t$ in turns for our metric. The spectral shift and Haar
+normalization are constant in $u$. For $d=1$ the remaining
+factor is one. Alternation and Taylor expansion remove collisions,
+and all Gaussian series and their derivatives converge normally
+on compact subsets with $T>0$. This proves positivity of the
+coefficients. For $d=n$, $y=(0,\ldots,0,D)$, inversion of
+the group element gives the formula for $A_k$ in Section~\ref{sec:main}.
+
+\subsection{Wronskians}
+Order the turns in $[0,1)$ and use at each distinct turn $b$ the
+consecutive derivatives in $b$ of orders $0$ through its multiplicity
+minus one. Write $W_d^\sigma(T,x)$ for the Wronskian in $x$ of
+these columns, starting at order zero, with basic function
+\[
+ B^\sigma(T,x,b)=\sum_{l\in\Z}(-1)^{\sigma l}
+                 e^{-T(l+b)^2+(l+b)x}.
+\]
+Thus $W_d^\sigma=c_y e^{Sx}P_y((-1)^{\sigma+d-1}e^x)$, where
+$c_y>0$ is independent of $T,x$. Indeed the exponential in $b x$
+contributes only lower columns when differentiated. The remaining
+factor consists of the sine products between distinct turns,
+a power of $\pi$ and the collision factorials. We have
+\begin{equation}\label{eq:apshift}
+ W_d^\sigma(T,x+2T)=(-1)^{\sigma d} e^{d(x+T)}W_d^\sigma(T,x).
+\end{equation}
+This follows by shifting the summation and removing lower spatial
+rows. Dropping the last column and highest spatial order gives
+$Q=W_{d-1}^\sigma$, with $W_0^\sigma=1$. For $P=W_d^\sigma$,
+\begin{equation}\label{eq:apheat}
+ P_T Q-PQ_T+P_{xx}Q-2P_xQ_x+PQ_{xx}=0 .
+\end{equation}
+Here each column solves $B_T=-B_{xx}$. For $d\ge2$ freeze
+the first $d-2$ spatial rows. If $[i,j]$ appends rows $i,j$
+and $[i]$ appends $i$ with the last column removed, put
+$a=d-2$, $b=d-1$, $c=d$. Differentiation gives
+$P_{xx}+P_T=2[b,c]$, $P_x=[a,c]$, $Q_x=[b]$ and
+$Q_{xx}-Q_T=2[c]$. Equation~\eqref{eq:apheat} is the three-term
+minor identity $[b,c][a]-[a,c][b]+[a,b][c]=0$.
+Size one is the scalar equation.
+
+\begin{proposition}\label{prop:apseed}
+For every $T>0$ the function $W_d^d(T,\cdot)$ has $d$ strict
+sign changes per period. All zeros of $P_y$ in $\C^\times$ are
+simple and negative, with the indexing and product
+\eqref{eq:array}--\eqref{eq:prod} using $d$ and $S$ in place of
+$r$ and $aD$.
+\end{proposition}
+
+\begin{proof}
+Say a cycle exists if $x_0<\cdots<x_d=x_0+2T$ have strictly
+alternating signs. We first construct cycles for all sufficiently
+small $T$ at each size. Set $x=2Tv$, $\nu_j=j-d/2$ and
+$\lambda_j=2\pi i\nu_j$. Poisson summation gives
+\[
+ \sqrt{T/\pi}\,e^{-Tv^2}B^d(T,2Tv,b)=
+ \sum_{j\in\Z}e^{-\pi^2\nu_j^2/T}e^{\lambda_j(b-v)}.
+\]
+After applying the turn and $v$ derivatives to this formula, the
+new determinant is a strictly positive multiple of $W_d^d$ by the
+triangular rule for derivatives of a product. A term in spatial
+row $k$ and turn column $(b,h)$ acquires the factor
+$(-\lambda_j)^k\lambda_j^h$.
+
+Invert the matrix $[(-\lambda_j)^k]_{0\le k,j<d}$ on the left.
+Divide the resulting row $j$ by $e^{-\pi^2\nu_j^2/T}$. In
+that row only frequency $j$ from the first $d$ frequencies
+survives, with coefficient one. All outside frequencies have a
+strictly larger squared frequency except for $d$ in row zero.
+The interpolation coefficients have at most polynomial growth.
+After omitting the surviving modes the sums are $O(e^{-c/T})$
+for some $c>0$, also after one derivative in $v$ or $T$ on
+bounded real $v$ intervals. Indeed the positive gaps are bounded
+away from zero, and half the gap in the exponential absorbs all
+powers of $j,T^{-1}$ in a summable Gaussian.
+
+The leading determinant therefore has the form
+\[
+        A_* e^{\pi i d v}+B_* e^{-\pi i d v},\qquad
+ A_*=\det[\lambda_j^h e^{\lambda_j b}]_{j,(b,h)},\quad 0\le j<d.
+\]
+To see this, sum the frequencies in the first $d$ rows and then
+replace index zero by index $d$ in the first row.
+Here $A_*\ne0$. A left null vector would give a polynomial of
+degree below $d$ vanishing with the prescribed multiplicities
+at all $e^{2\pi i b}$, since the turn derivatives act on that
+polynomial by $2\pi i(z\partial_z-d/2)$. These conditions force
+the polynomial to vanish identically.
+
+At least one of $v=0,1/(2d)$ gives a nonzero leading value.
+Starting there and increasing $v$ by $1/d$ reverses this value
+at every step. The inner products in $\C\simeq\R^2$ of adjacent
+values are strictly negative for all sufficiently small $T$.
+The change of basis contributed a fixed nonzero complex factor
+and all other multipliers were positive. Thus the original real
+values alternate.
+
+We now induct on $d$. Suppose the result holds at size $d-1$,
+so $Q=W_{d-1}^d$ never vanishes on the real line. This also holds
+at the first step. Take a compact time interval $[s,t]$, $s>0$,
+with a cycle at $s$. At this stage use the coordinate $u=x/T$ and put
+\[
+         G(T,u)=e^{T(K-du^2/4)}P(T,Tu),\qquad P=W_d^d.
+\]
+Translation by two multiplies $G$ by $(-1)^d$. Over this time
+interval and all ordered $u_0\le\cdots\le u_d=u_0+2$ satisfying
+$G(T,u_i)G(T,u_{i+1})\le0$, maximize
+$\prod_{i=0}^{d-1}G(T,u_i)^2$. All coordinates may be put in
+$[0,4]$ by a common even translation. The maximum exists and is
+positive, so all constraints on neighboring signs and order are
+strict. Since the reduced maximum is global even without the box,
+each point is a local spatial maximum of $G^2$.
+
+There $P_x/P=du/2$ and $P_{xx}/P\le d/(2T)+(du/2)^2$.
+Equation~\eqref{eq:apheat} gives, at fixed $u$,
+\[
+ \partial_T\log |G|\ \ge\
+ K-\frac d{2T}-\frac{d(d-1)u^2}{4}
+             -\frac{Q_{xx}-Q_T-duQ_x}{Q}(T,Tu).
+\]
+Choose $K$ so the right side is positive on the compact box.
+If the maximum were attained before $t$, a slight increase of
+time with all coordinates fixed would preserve the constraints
+and increase every factor. This proves the existence of a cycle
+at $t$.
+
+Choose one zero in each sign interval and extend by
+$x_{i+d}=x_i+2T$. The product on the right of
+\eqref{eq:prod} with scalar one and these labels divides $P_y$
+holomorphically on $\C^\times$. Under $w\mapsto e^{2T}w$,
+the two functions acquire factors
+\[
+ w^d\exp\Big(2dT-\sum_{i=0}^{d-1}x_i\Big),\qquad
+ w^d e^{(d-2S)T},
+\]
+respectively, by shifting factors and by \eqref{eq:apshift}.
+Hence their quotient has only one nonzero Laurent coefficient.
+This proves simplicity and exhausts the zeros. Relabeling by an
+integer absorbs the monomial, and equality of the multipliers
+gives the asserted sum. Positivity fixes the overall sign.
+This completes the induction.
+\end{proof}
+
+\subsection{Motion and boundary values}\label{sec:apmotion}
+Simplicity implies real analytic dependence of the zeros on
+$T>0$, and on $D$ in our application. At $x_i$ evaluate
+\eqref{eq:apheat} with $P=W_d^d$. Since $P_T=-\dot x_i P_x$
+and $Q$ is an ordinary positive determinant times an exponential,
+\[
+ \dot x_i/2=P_{xx}/(2P_x)-Q_x/Q
+           =g_i(x)+y_{d-1}-h_{P_{y^-}}(x_i) ,
+\]
+where $y^-$ drops the last turn. Here $g_i(x)$ means
+\eqref{eq:g} for the current array, obtained by removing the
+vanishing factor before logarithmic differentiation. This gives
+\eqref{eq:dar} and the corresponding formula for $Z$.
+
+Now append one column to $P$, for instance the next derivative
+at the last turn. Set $U=W_{d+1}^d/P$. By \eqref{eq:apheat}
+and Proposition~\ref{prop:apseed},
+\[
+ U_T=-U_{xx}-2(\log P)_{xx}U,\qquad
+ U=a/\xi+b+c\xi+\cdots,\quad
+ (\log P)_{xx}=-1/\xi^2+A_*+B_*\xi+\cdots
+\]
+with $\xi=x-x_i$ and $a\ne0$. Comparing coefficients of orders
+$-2,-1,0$ gives
+\[
+ a\dot x_i=2b,\qquad \dot a=2c-2A_*a,\qquad
+ \dot b-c\dot x_i=-2A_* b-2B_*a .
+\]
+Thus $\ddot x_i=-4B_*$. Each zero contributes
+$-\tfrac14\csch^2((x-x_j)/2)$ to $(\log P)_{xx}$ by the product.
+The singular term is even and the remaining series is locally
+normally convergent. This proves \eqref{eq:force}.
+
+At both ends $x_i/T$ stays bounded for each fixed label by
+the trace and period in \eqref{eq:array}. At zero the two-mode
+limit in Proposition~\ref{prop:apseed} lies on a fixed real line
+through zero in $\C$. In a real coordinate on that line it is
+a nonzero sinusoid with simple zeros spaced by $1/d$ in $v$.
+The error and derivative bounds give one zero nearby for each
+of these zeros, with exponentially small displacement and
+$T$ derivative, by the implicit function theorem. Returning
+to $x=2Tv$ and using the trace to fix the labels gives
+\[
+ \lim_{T\downarrow0} x_i/T=\lim_{T\downarrow0}\dot x_i
+                         =(2i+1+2S)/d .
+\]
+
+At infinity use the positive determinant $W_d^{d-1}$ at $x=Tv$.
+Avoid the discrete set $v=1+2b+2k$ for turns $b$ and $k\in\Z$.
+There is a unique nearest lift $b+l_b$ to $v/2$. In the columns
+belonging to $b$ remove the common scalar
+$(-1)^{(d-1)l_b}\exp((b+l_b)x-T(b+l_b)^2)$ by triangular column
+operations. More explicitly, divide the vector of spatial jets
+by this scalar \emph{before} taking turn derivatives. The determinant
+then loses one factor of the scalar per column, by the product
+rule. The new entries converge to
+$\partial_b^h(b+l_b)^k$ in row $k$ and column $(b,h)$.
+All errors, including one $x$ derivative, are exponentially
+small by the strict distance gap. Indeed the quotient of
+exponentials for any other lift has a negative exponent linear
+in $T$, with quadratic decay in the lift index. Differentiation
+introduces only polynomial losses. The limiting confluent
+Vandermonde is nonsingular since distinct turns have distinct
+lifts. Consequently
+\[
+ \partial_x\log W_d^{d-1}(T,Tv)\ \longrightarrow\
+ S+\sum_{j=0}^{d-1}l_{y_j} .
+\]
+
+Pass to any subsequential limits $a_i$ of the ordered $x_i/T$,
+extended by $a_{i+d}=a_i+2$. Off the sites $a_i$ the product
+gives limit $S+k$ on $(a_{k-1},a_k)$ for the same logarithmic
+derivative. In fact each bit tends to zero or one according to
+the side of $v$, and the tails are uniformly geometric for
+$T\ge1$ by periodicity. The step functions therefore agree
+off their jumps. The lift count is zero just below $1$ and has
+unit jumps at $1+2y_j$ counted with multiplicity, repeated with
+period two. This identifies $a_i=1+2y_i$ for $0\le i<d$ and
+proves \eqref{eq:ends}, including collisions. Finally
+$H(w)=H(1/w)$ by negating the summation indices and the turns
+before confluence. The trace then gives $Y_{-1-i}=-Y_i$.
+
+\subsection{The limit after the shortest Gaussian is removed}
+\label{sec:shortlimit}
+We include a calculation adapted from \cite[Section 6]{W} for
+Corollary~\ref{cor:total}. Fix $j$ and set $b=j(m-j)$, $1\le j<m$.
+For fixed distinct $w_1,\ldots,w_m$ of sum zero consider the
+turns $y=(hw_1,\ldots,hw_m,D)$. In the expansion at the
+start of this appendix extract the common $e^{-T(j+D^2)}$.
+This gives the corrected profile $\Ft_j$ up to a factor
+independent of $D$. The common factor $e^{-Th^2\sum_i w_i^2}$
+can also be suppressed. In both alternating numerator and sine
+denominator take the coefficient of $h^d$, $d=\binom m2$. Use $k_1,\ldots,k_n$ for the lift
+indices, of sum $j$.
+At $h=0$ shortest lifts put a one on a subset $R$ of $j$ of the first
+$m$ indices and zeros elsewhere. Indeed the excess over $j+D^2$
+is $\sum_i k_i(k_i-1)+2D k_n$, which is nonnegative and vanishes
+exactly as asserted for $0<D<1$. On any compact interior interval
+the other lifts have a uniform gap, growing quadratically in the
+tail. After extraction of $e^{-T(j+D^2)}$ these terms are
+exponentially small even after any fixed number of $D,T$ derivatives.
+The sine denominator contributes a constant times $\sin^m(\pi D)$.
+
+Let $L$ be the complement of $R$ among the first $m$ indices,
+$W_R=\sum_{i\in R}w_i$, and $V_L,V_R$ their ascending Vandermondes.
+After taking out $h^{d-b}V_LV_R$, the sign of the shuffle $(L,R)$,
+and $D^{m-j}(D-1)^j$, the remaining Vandermonde factors give
+\[
+ 1+hW_R\left(m+\frac1D+\frac1{1-D}\right)+O(h^2).
+\]
+Indeed the cross terms contribute
+$\sum_{i\in R,l\in L}(w_i-w_l)=mW_R$ and the last coordinate gives
+the two fractions. The remaining exponential is $e^{-2ThW_R}$. Thus the highest powers $T^b,T^{b-1}$
+both involve the same sum
+$\sum_R\operatorname{sgn}(L,R)V_LV_R W_R^b$.
+
+For nonvanishing, expand the determinant with rows indexed by $i$
+and columns $w_i^a$ for $0\le a<m-j$, followed by
+$e^{u w_i}w_i^a$ for $0\le a<j$. The coefficient of $u^b$ is
+the indicated sum divided by $b!$. It is the full Vandermonde
+times the determinant of $[1/(m-j+l-a)!]_{0\le l,a<j}$,
+since the least possible new distinct degrees are $m-j,\ldots,m-1$.
+Here a negative factorial in the denominator gives zero. Multiplying
+row $l$ by $(m-j+l)!$ gives falling factorials of increasing degree,
+so the determinant is nonzero.
+
+One more power is needed to resolve the zero near $1/2$.
+Put $U_R=\sum_{i\in R} w_i^2$ and similarly for $U_L$.
+Write angle brackets for summation over $R$ with weights
+$\operatorname{sgn}(L,R)V_LV_R$. Since alternants of degree
+less than $d$ vanish, $\langle W_R^{b-1}\rangle=0$ identically
+even without the centering assumption. Apply the operator
+$\sum_i w_i^2\partial_{w_i}$ before imposing $\sum_i w_i=0$.
+A Vandermonde of size $k$ contributes its product times $k-1$
+times the sum of its variables. Thus, writing $\delta=m-2j$,
+\[
+ (b-1)\langle W_R^{b-2}U_R\rangle
+ =\delta\langle W_R^b\rangle,\qquad
+ \langle W_R^{b-2}(U_R+U_L)\rangle=0 .
+\]
+The second equality uses alternation once more after pulling the
+common sum of squares outside. Here $b\ge2$ for $n\ge4$.
+
+Let $C=m+1/(D(1-D))$. In the remaining Vandermonde factors
+above, the coefficient of $h^2$ is
+\[
+ \tfrac12\left[(C^2-2)W_R^2-(j+D^{-2})U_L
+                    -(m-j+(1-D)^{-2})U_R\right],
+\]
+by summing the squares of the linear factors' slopes. Multiply
+by $(-2TW_R)^{b-2}/(b-2)!$ and use the two identities.
+After dividing by the leading term and taking a logarithm
+we obtain, up to an additive function of $T$,
+\begin{equation}\label{eq:limitF}
+ \log\Ft_j=\log B_j-\frac{bC}{2T}
+ -\frac{b}{8T^2}\left[C^2+2(b-1)+\delta^2+
+             \delta\left(\frac1{(1-D)^2}-\frac1{D^2}\right)\right]
+ +O(T^{-3}).
+\end{equation}
+The error is uniform on compact subintervals of $(0,1)$, also
+after any fixed number of $D$ derivatives. The polynomial and
+Gaussian gap allow termwise $T$ differentiation, gaining one
+inverse power per derivative. This proves the required limit.
+It also shows that
+\begin{equation}\label{eq:taildeficit}
+ j-\E L_j(T,D)
+  =\frac{j(m-j)(1-2D)}{4D^2(1-D)^2}\,T^{-2}+O(T^{-3}).
+\end{equation}
+Thus on the range of Corollary~\ref{cor:total} the integral in
+\eqref{eq:mass} is finite whereas the same integral weighted by
+$T$ diverges.
+
+\begin{proof}[Proof of Proposition~\ref{prop:switch}]
+For large $T$, multiply the deficit in \eqref{eq:taildeficit}
+by $T^2$. Its leading term has strictly negative derivative on
+$[p_j,1/2]$, equal to $-8b$ at $1/2$. At that point
+\eqref{eq:limitF} gives the scaled deficit
+$-4b\delta/T+O(T^{-2})$. This proves existence, uniqueness
+and the expansion by the implicit function theorem in $1/T$.
+Indeed the scaled expression extends smoothly to $1/T=0$ by
+the same polynomial and exponential decomposition.
+
+For small $T$ the lowest nonconstant character terms give
+\[
+ F_j(D)=1+2n e^{-\alpha/T}
+    \big[m\cos(2\pi a)+\cos(2\pi(a-D))\big]+O(e^{-\beta/T}),
+ \qquad a=(j+D)/n ,
+\]
+for some $\beta>\alpha$. In the notation of Appendix~\ref{sec:example}
+the only nonzero weights minimizing the Casimir are the columns
+of heights one and $n-1$. Indeed a column of height $l$ costs
+$l(n-l)(1+1/n)$ and the inner products of centered columns are
+positive. The shell bounds there allow any fixed derivatives at
+the expense of reducing $\beta$ slightly. Thus
+\[
+ j-\E L_j=\frac{j-mD}n
+  +4\pi m\alpha T^{-2}e^{-\alpha/T}
+           \sin(\pi D)\cos(\pi(2a-D))+O(e^{-\beta'/T})
+\]
+with $\alpha<\beta'<\min(\beta,2\alpha)$, also after one
+derivative in either variable. This is strictly decreasing
+in $D$ on the indicated interval, positive at $p_j$ and
+negative at $1/2$. Evaluation at the root gives the small $T$
+equivalent since $a=p_j$ at the foot. Implicit differentiation
+gives the stated derivative.
+\end{proof}
+\section{From the heat equation to the law}\label{sec:lawproof}
+
+We derive the identities used in Sections~\ref{sec:main}
+and~\ref{sec:split}, for any integer $j$ and $0<D<1$.
+The derivation of positivity below uses only the individual
+contour formula of Section~\ref{sec:arc}, which is independent
+of the probability interpretation.
+
+\subsection{Pinning and coefficient evolution}
+Let $B(w)=H(-w)$, $R=EB/B$, $V_0=(E^2B-\dot B)/B$. Equation
+\eqref{eq:apheat} for $W_n^m,W_m^m$ with $w=e^x$ reads
+\begin{equation}\label{eq:appde}
+ -\dot A=(E+D)^2 A-2R(E+D)A+V_0 A .
+\end{equation}
+The scalar normalizations are independent of $T,x$. At the
+simple zeros $\beta_i=e^{Y_i}$ of $B$ cancellation of residues
+and $A(\beta_i)>0$ give
+\[
+ v_i:=D+h_A(Y_i)
+     =\left.\frac{E^2B-\dot B}{2EB}\right|_{w=\beta_i} .
+\]
+In particular $v_i$ is independent of $D$, and
+$v_{i+m}=v_i+n$ by \eqref{eq:apshift}. Define
+\[
+ d_i^\circ=\one_{\{i\ge0\}}-\frac1{1-w/\beta_i} .
+\]
+We claim
+\begin{equation}\label{eq:apRV}
+ R=\sum_i d_i^\circ,\qquad V_0=C_0(T)+2\sum_i v_i d_i^\circ .
+\end{equation}
+The first equality follows by differentiating the product.
+The series converge normally off their poles since the
+$v_i$ grow at most linearly. The difference in the second
+equality after subtracting the series is holomorphic on
+$\C^\times$ by the residue identity. Under $w\mapsto e^{2T}w$,
+$V_0$ gains $2nR+nm$, by differentiating
+$B(e^{2T}w)=e^{mT}(-w)^m B(w)$ including the moving argument.
+The series gains $2nR$ plus a constant, by
+$d_i^\circ(e^{2T}w)=d_{i-m}^\circ(w)+\one_{\{0\le i<m\}}$.
+A holomorphic Laurent series whose dilation difference is
+constant has only a constant term. This proves \eqref{eq:apRV}.
+
+The function $(v_i-D-E)A/(1-w/\beta_i)$ is regular at $\beta_i$.
+Expanding first inside and then outside this circle shows that
+its coefficient at $j$, divided by $A_j$, equals
+\[
+ \tau_i=\sum_{k\le j}(v_i-D-k)\frac{A_k}{A_j}\beta_i^{k-j}
+       =\sum_{k>j}(k+D-v_i)\frac{A_k}{A_j}\beta_i^{k-j}.
+\]
+Inserting \eqref{eq:apRV} in \eqref{eq:appde}, extracting at $j$
+and restoring the Gaussian therefore gives
+\begin{equation}\label{eq:apT}
+ \partial_T\log F_j=C(T)-\frac{m}{n}(j+D)^2+
+   2\sum_i\big(\tau_i+(j+D-v_i)\one_{\{i\ge0\}}\big)
+\end{equation}
+with $C$ independent of $D$. In the positive tail the diagonal
+term of the first expression for $\tau_i$ cancels. The remainder
+is $O((1+|i|)/\beta_i)$. At the negative end the second expression
+is $O((1+|i|)\beta_i)$. The same bounds hold after one $D$
+derivative, locally uniformly, by the Gaussian in $A_k$ and the
+periodicity in $k$ of $F_k$ and its derivative. In particular
+$r_i=-\partial_D\tau_i$ has exponential tails to zero and one
+at the two ends, respectively.
+
+\subsection{The cumulative probabilities}
+Write $P=W_n^m$, with last column at $D$. Jacobi's determinant
+identity gives
+\[
+       P P_{xD}-P_x P_D=W_m^m W_{m+2}^m .
+\]
+Indeed the derivatives in $x$ and $D$ advance just the last
+row and last column respectively. Since $P=c_y e^{Dx}A(e^x)$,
+this proves $W=A^2(1+EG)=\kappa H(-w)V(-w)$ with $\kappa>0$.
+It also proves $s_i>0$ by evaluation at each simple zero of $A$,
+as in \eqref{eq:Wr}.
+
+By subtracting logarithmic derivatives of the product at
+$\beta_i$ and $w$ we get
+\[
+ g_i^\circ(w)=\frac{v_i-D-E\log A(w)}{1-w/\beta_i}
+       =\sum_l\frac{\beta_i}{\beta_i+e^{X_l}}\phi_l(w),
+ \qquad
+ \partial_D g_i^\circ=-\frac{W(w)}{(1-w/\beta_i)A(w)^2}.
+\]
+We have $\mathcal L(g_i^\circ)=\tau_i$. Differentiating this
+equality on a fixed coefficient circle gives
+\[
+ r_i=-\mathcal L(\partial_Dg_i^\circ)
+       -\mathcal L((G-G_j)g_i^\circ)
+     =\eta e_i+\sum_l d_l\frac{\beta_i}{\beta_i+e^{X_l}} .
+\]
+In the first term replace $w$ by $-w$ after multiplication by
+$A$ and use the definition of $Q$. In the second, $d_l$ decays
+geometrically since $\mathcal L(G-G_j)=0$ and
+$\phi_l-\one_{\{l\ge j\}}$ decays geometrically on the circle.
+
+All $d_l>0$ by the individual integral at the end of
+Section~\ref{sec:arc}. To see why it applies also outside the
+range \eqref{eq:whole}, shift the labels to split one as there.
+The sample signs and multipliers hold for any $j$, $0<D<1$,
+as does Proposition~\ref{prop:sample}. The crossing argument and
+the existence of the real graph use these facts and interlacing,
+independently of the two side estimates \eqref{eq:delta}.
+Only the bounds $q<\re z<r$ on the real part require the sign
+range. For the deformation one needs just the upper endpoint
+inside the gap and the orientation of the graph. Also $\eta>0$ by the positive Laurent
+product. The $e_i$ are strictly increasing between zero and one.
+Indeed the difference for successive labels extracts a positive
+multiple of $wQ$ with both factors $1+w/\beta_i$ and
+$1+w/\beta_{i+1}$ removed, divided by $\coef j Q$.
+Deletion leaves positive coefficients at every index, and
+the limits follow directly on a coefficient circle.
+Taking $i\to+\infty$ gives $\eta+\sum_l d_l=1$.
+Thus $r_i$ is the cumulative distribution of a unique
+integer law of full support. Its centered tail sum is absolutely
+convergent. Differentiation of \eqref{eq:apT} now yields
+\[
+ \tfrac12\partial_D\partial_T\log F_j(D)
+ =-\frac{m}{n}(j+D)+\sum_i(\one_{\{i\ge0\}}-r_i(D))
+ =\E L_j-\frac mn(j+D) .
+\]
+Smoothness permits interchanging the derivatives. Adding the
+quadratic correction gives \eqref{eq:mean}.
+
+\section{From the determinant to two interior values}\label{sec:comparison}
+
+Here are direct proofs of the two remaining steps in the formal
+argument. They give a quantitative comparison across winding labels
+and a test using only interior values of the determinant. Neither
+step requires a limit theorem for heat on the group.
+
+\subsection{A bound across labels}
+Take $n\ge2$, $m=n-1$ and $0<D<1$. Write
+\[
+ W_n^m(T,x)=\sum_{j\in\Z}a_j(T,D)e^{(j+D)x},
+ \qquad \mathcal F_j(D)=\frac{e^{T(j+D)^2/n}a_j(T,D)}{\sin^m(\pi D)}
+\]
+for the turns $0^{[m]},D$. These are the raw coefficients used by
+the formalization. Thus $a_j=c_m\sin^m(\pi D)A_j$ with
+$c_m=\pi^{\binom m2}\prod_{r=0}^{m-1}r!$ by confluence. In particular
+$\mathcal F_j$ differs from $F_j$ by a positive factor independent
+of $D,j$. Put
+\[
+ \rho_n(T)=\exp\{-2\sqrt{3n}\,(\coth(T/2)-1)\},\qquad
+ U_j=\partial_D\log\mathcal F_j .
+\]
+
+\begin{proposition}\label{prop:spread}
+At every $T>0$ and every interior turn,
+\begin{equation}\label{eq:spread}
+ U_{j+1}-U_j\le \frac{2T}{n}\rho_n(T),\qquad
+ |U_j-U_i|\le\frac{2Tm}{n}\rho_n(T)\quad(i,j\in\Z).
+\end{equation}
+At each such turn $\sup_j|U_j|\to0$ as $T\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+We give the single-coordinate case of the subset comparison
+in \cite{ZC}. For $D<D'<1$ write
+\[
+ z_i=X_i(T,D)-X_i(T,D')+\frac{2T}{n}(D'-D).
+\]
+This vector is periodic of sum zero over a period. In
+\eqref{eq:force} group the images by residue class. The negative
+derivative of the periodic force at $0<u<2T$ is bounded below by
+\[
+ k(u)+k(2T-u)\ge2k(T),\qquad
+ k(u)=-f'(u)=\tfrac32\csch^4(u/2)+\csch^2(u/2).
+\]
+Indeed $k$ is convex, and the estimate extends by evenness
+to $-2T<u<0$. The two arguments being compared are in the
+same one of these intervals by ordering. The mean value theorem
+therefore gives $\ddot z_i=\sum_{l\ne i}w_{il}(z_i-z_l)$
+on a period with $w_{il}\ge2k(T)$. At a largest coordinate
+$\ddot z_i\ge2nk(T)z_i$.
+
+For $b(T)=T\rho_n(T)$, $p_*=\sqrt{3n}\csch^2(T/2)$, we have
+\[
+ b''/b=p_*^2+p_*(2/T-\coth(T/2))\le 2nk(T).
+\]
+Compare each $z_i$ to $Cb$ on $[0,R]$ with $C=\max_l z_l(R)/b(R)$.
+Both vanish at zero. At a positive interior maximum over all
+coordinates of $z_i-Cb$ the second derivative would be positive.
+Let $R\to\infty$ and use \eqref{eq:ends}. We obtain
+\[
+ X_i(T,D')-X_i(T,D)\ \ge\
+ \delta:=\frac{2T}{n}(1-\rho_n(T))(D'-D).
+\]
+
+Translate all zeros at $D'$ back by $\delta$ in logarithmic
+coordinates. In \eqref{eq:prod} their Bernoulli odds are then
+at most the corresponding odds at $D$. The ratio of the new
+coefficient to the old is nonincreasing in the label. Indeed for
+a finite product change one factor at a time. For the other
+coefficients $b_j$ and an odds change $u\to v\le u$, the ratio
+$(b_j+v b_{j-1})/(b_j+u b_{j-1})$ is nonincreasing by log
+concavity of the other product. Laurent shifts do not affect
+this argument. Truncate on both sides, then pass to the limit
+by normal convergence. Hence
+\[
+ \frac{a_{j+1}(T,D')}{a_j(T,D')}
+ \le e^{-\delta}\frac{a_{j+1}(T,D)}{a_j(T,D)} .
+\]
+Taking the right derivative yields the first inequality in
+\eqref{eq:spread}. The second follows by taking at most $m$ steps
+in each direction around the period, using \eqref{eq:apshift}.
+
+It remains to locate the common limit. Give $J$ weights
+$a_j/\sum_i a_i$. Equation \eqref{eq:apshift} at the two adjacent
+translates of zero yields
+$\E\exp(\pm2T(J+D)-nT)=1$, so $|\E(J+D)|\le n/2$.
+Differentiating the series at $x=0$ thus gives
+\begin{equation}\label{eq:average}
+ \left|U_i-\partial_D\log W_n^m(T,0)+m\pi\cot(\pi D)\right|
+ \le 2Tm\rho_n(T)/n+T\le3T.
+\end{equation}
+For the derivative on the left, repeat the Poisson argument of
+Proposition~\ref{prop:apseed} with $\nu_j=j-m/2$ instead of
+$j-n/2$. Now precisely $j=0,\ldots,m$ survive with no tie at
+the boundary. All normalization factors are independent of $D$.
+With $\lambda_j=2\pi i\nu_j$, the leading determinant has columns
+$(\lambda_j^h)_j$ for $0\le h<m$ and $(e^{\lambda_jD})_j$.
+The cofactors in the last column are proportional to
+$(-1)^{m-j}\binom mj$, by the finite difference of a polynomial
+of degree below $m$ and the rank of the power matrix. The last
+expansion is therefore a nonzero constant times
+$e^{-\pi i mD}(e^{2\pi iD}-1)^m$. The error tends to zero also
+after one $D$ derivative, since this costs just one frequency
+factor. Hence $\partial_D\log W_n^m(T,0)\to m\pi\cot(\pi D)$.
+This proves the assertion by \eqref{eq:average}.
+\end{proof}
+
+\subsection{A collision along a ray}
+Put $d=n-2$ and use the inverse of the first-edge lift in
+Section~\ref{sec:main}, up to permutation,
+\[
+ u=(D-a,1-a,-a,\ldots,-a),\qquad a=(1+D)/n .
+\]
+At radius $0<s<1$ put $h=s-1$, $z=sD$. The turns
+$0^{[d]},h,z$ with winding one give $su$ after adding one to
+$h$, centering and permuting. Let $B(h,z)$ be coefficient one
+of their raw Wronskian $W_n^m$ after removing $e^{(h+z)x}$.
+Keep the columns in the indicated order even for $h<0$.
+
+\begin{proposition}\label{prop:interior}
+For $0<D<1$ the function
+\begin{equation}\label{eq:interior}
+ \mathcal R_D(s)=
+ \frac{d!\,\pi^d e^{Ts^2(1+D)^2/n}B(h,z)}
+ {\sin^d(\pi h)\sin^d(\pi z)\sin(\pi(z-h))}
+\end{equation}
+extends to $s=1$ with value $\mathcal F_1(D)$ and derivative
+$(D-1/m)\mathcal F_1'(D)$. For each $n\ge4$ and $T>0$, all
+$D$ sufficiently close to $1/m$ on its left and every $b<1$,
+there are $\max(0,b)<s_1<s_2<1$ with
+$0<\mathcal R_D(s_1)<\mathcal R_D(s_2)$.
+\end{proposition}
+
+\begin{proof}
+The first $d$ orders in $h$, starting at zero, duplicate
+a column at $h=0$. Order $d$ gives the raw edge coefficient
+$a_1(T,z)$. The exponential removed in defining $B$ produces
+only lower orders here. To identify the next order, keep the
+spatial moments but take the turn derivatives after removing
+each column's scalar $e^{b x}$ at turn $b$. This triangular
+change leaves every complete cluster unchanged. Translate
+all turns of the edge by $\epsilon$. At fixed winding one the
+Vandermonde does not change and the Gaussian gains the factor
+$\exp(-2T(1+D)\epsilon-nT\epsilon^2)$, also for the confluent
+determinant by passage to the limit. On differentiating the
+translated columns at zero only the top derivative in the
+cluster and the isolated turn contribute. Thus with
+$A_*=a_1(T,D)$ and primes denoting $D$ derivatives,
+\[
+ \partial_h^{d+1}B(0,D)+A_*'=-2T(1+D)A_*.
+\]
+Taylor expansion with $z=(1+h)D$ yields
+\[
+ \frac{d!}{h^d}B(h,z)
+  = A_*+h\left[(D-1/m)A_*'-2T(1+D)A_*/m\right]+O(h^2).
+\]
+The factor $\sin(\pi h)/(\pi h)$ has zero derivative at zero.
+The other sine factors in the denominator have combined
+logarithmic derivative $(mD-1)\pi\cot(\pi D)$. Finally
+$(1+D)/n-1/m=(D-1/m)/n$, giving the claimed derivative
+after including the exponential in \eqref{eq:interior}.
+
+The mixed identity and Proposition~\ref{prop:spread} give
+$\mathcal F_1'(1/m)<0$ for $n\ge4$. By continuity the
+derivative of $\mathcal R_D$ at one is positive throughout
+the specified left neighborhood in $D$. Its value there is
+positive. Take $s_1$ close enough to one that
+$0<\mathcal R_D(s_1)<\mathcal R_D(1)$ and then use continuity
+to choose $s_2$. The denominator in \eqref{eq:interior} never
+vanishes for $0<s<1$, since $-1<h<0$ and $0<z<z-h<1$.
+\end{proof}
+
+The constant from the repeated zero turns in \eqref{eq:interior}
+is $d!\pi^d c_d=c_m$. Thus by Appendix~\ref{sec:detproof}
+the same positive scalar relates $\mathcal R_D(s)$ to heat at
+$su$ for every interior $s,D$. This last step uses neither
+a derivative at a cut point nor an evaluation of a quotient
+at a zero of its denominator.
+
+\subsection{The full sum in traceless coordinates}\label{sec:wrapped}
+For completeness the following formula agrees with the one
+in the formal statements, also when different lifts represent
+the same eigenvalue. Number the coordinates $0,\ldots,n-1$ and put
+\[
+ r_j=\#\{l>j:u_j-u_l\in\Z\},\quad
+ \beta(a)=
+ \begin{cases}
+ \pi\cos(\pi a)&a\in\Z,\\
+ \sin(\pi a)&a\notin\Z,
+ \end{cases}
+ \quad D_u=\prod_j r_j!\prod_{j<l}\beta(u_j-u_l).
+\]
+Define
+\begin{equation}\label{eq:wrap}
+ \mathcal H_T(u)=\frac1{D_u}
+ \sum_{v\in\Z^n,\ \sum v_j=0}
+ \det\left[
+  \left(\frac{\dd}{\dd x}\right)^{r_j}
+   (x^{n-1-i}e^{-Tx^2})\Big|_{x=v_j+u_j}
+ \right]_{0\le i,j<n}.
+\end{equation}
+The summands are absolutely summable for $T>0$.
+
+\begin{proposition}\label{prop:wrap}
+On the traceless hyperplane, \eqref{eq:wrap} is the group heat
+kernel in turn coordinates up to a positive scalar independent of
+$u$. For the lift in Proposition~\ref{prop:interior},
+\[
+ \mathcal H_T(su)=\mathcal R_D(s)/c_m\qquad(0<s<1).
+\]
+Every such $su$ minimizes strictly against all nonzero traceless
+integer shifts. The same statements apply to $-u$.
+\end{proposition}
+
+\begin{proof}
+With distinct eigenvalues, reverse the powers in the determinant
+and the orientation of the sine product together. The first
+assertion is then the group formula of Appendix~\ref{sec:detproof}.
+To check the extension, first sum the undifferentiated determinants
+on all of $\R^n$. At a collision modulo one, subtract those fixed
+integers that bring the turns in each cluster to a common value.
+The new summation has a fixed integer total, so it is invariant
+under permutations within each cluster. The analytic numerator
+is therefore alternating there. In displacements $\epsilon_j$
+divide by $\prod_{j<l,\ u_j-u_l\in\Z}(\epsilon_j-\epsilon_l)$.
+The leading monomial of this product has powers $r_j$ and
+coefficient one. Taylor expansion column by column gives the
+determinant of \eqref{eq:wrap} divided by $\prod_j r_j!$ after
+summation. Normal convergence permits the differentiations.
+The sine product gives the factors $\beta$ by the same division.
+Restrict back to the hyperplane. This proves the formula at all
+collisions.
+
+There is also a direct identification on the interior of the
+ray. Write $b=s(1+D)/n$. The terms of $B(h,z)$ have total lift
+sum one. Subtracting one at the turn $h$ from the lift indices
+makes their sum zero. Subtracting $b$ from each lifted turn
+centers the exponents, producing the factor $e^{-Tnb^2}$ in
+$B$. Translating the powers is a triangular change of rows.
+The extra terms from differentiating a common exponential in
+each cluster disappear by the triangular rule after forming the
+sums, or by taking the collision limit of the translation.
+The sign $(-1)^{n-1}$ from the winding is also the sign by which
+the sine product changes when one turn is shifted by one.
+The remaining scalar is $d!\pi^d c_d=c_m$ as above.
+Finally for every traceless integer vector $v$,
+\[
+ \|su+v\|^2-\|su\|^2
+ =s(\|u+v\|^2-\|u\|^2)+(1-s)\|v\|^2\ge (1-s)\|v\|^2 .
+\]
+Inversion preserves heat and the norm.
+\end{proof}
+
+\subsection{A numerical example in degree four}
+For a separate check take $t=3/2$, $D=1/4$, so
+$u=(-1,11,-5,-5)/16$. With Haar probability, write $k(s)$
+for heat at $\diag(e^{2\pi i s u_l})$. The character expansion
+gives
+\[
+ \begin{aligned}
+ 0.98014190&< k(199/200)  <0.98014191,\\
+ 0.98014772&< k(999/1000) <0.98014773 .
+ \end{aligned}
+\]
+Here is the certification procedure. Sum $d_\lambda\chi_\lambda
+e^{-t c_\lambda}$ over partitions $\lambda$ with $\lambda_n=0$
+and $\lambda_1<14$. Use the dimension product, the Jacobi--Trudi
+determinant on the actual eigenvalues, and
+\[
+ c_\lambda=\sum_i(\lambda_i-\bar\lambda)^2+
+                   \sum_{i<j}(\lambda_i-\lambda_j).
+\]
+For width $L=\lambda_1$ this is at least $L^2/2+(n-1)L$
+by the first and last entries. There are at most $(L+1)^{n-2}$
+terms of width $L$, and
+$|\chi_\lambda|\le d_\lambda\le (L+1)^{n(n-1)/2}$.
+Thus the tail is bounded by summing
+$(L+1)^{n^2-2} e^{-t(L^2/2+(n-1)L)}$ from $L=14$.
+The ratios decrease, giving a geometric bound below $2\cdot10^{-75}$.
+The accompanying script evaluates the 560 terms by ball arithmetic.
+This example plays no role in the analytic or formal proof.
+
+\section{An independent evaluation on the edge}\label{sec:example}
+
+For example, at $n=6$, $T=12$, $j=2$ the heat spectrum gives
+\[
+ -0.03782095 < \partial_T\partial_D\log F_2(2/5) < -0.03782094 .
+\]
+This example uses $6188$ characters. The largest omitted-series
+bound for the heat value and its three derivatives is below
+$2\cdot10^{-24}$ before division. We give the formula and tail
+bound since the calculation uses no information on the zeros.
+Index the characters by
+$\lambda_0\ge\cdots\ge\lambda_{n-1}=0$ in integers. Put
+$a_i=\lambda_i+n-1-i$, $s=\sum\lambda_i$, and set
+\[
+ d_\lambda=\prod_{i<k}\frac{a_i-a_k}{k-i},\qquad
+ d_{\lambda,i}=\frac{(n-1)!\,d_\lambda}
+                        {\prod_{k\ne i}|a_i-a_k|}.
+\]
+The latter is the dimension from the decreasing list of
+$n-1$ exponents obtained by deleting $a_i$. For $0<D<1$,
+put $w=\exp(2\pi i(j+D)/n)$, $v=\exp(-2\pi i D)$.
+Expanding the numerator of Weyl's formula in the distinct
+eigenvalue and taking the limit in the other $n-1$ gives
+\[
+ \chi_\lambda(w,\ldots,w,wv)
+ =\frac{w^s\sum_i(-1)^i d_{\lambda,i}v^{a_i}}{(v-1)^{n-1}}
+ =\frac{\sum_i(-1)^i d_{\lambda,i}w^{s-na_i}}{(v-1)^{n-1}} .
+\]
+Indeed after scaling by $w$ the remaining minors are ordinary
+confluent Vandermonde determinants. Integer $j$ gives $w^{-n}=v$.
+
+Use the heat series $\sum d_\lambda\chi_\lambda e^{-t C_\lambda}$
+with $C_\lambda=\sum\lambda_i^2-s^2/n+P$ and
+$P=\sum_{i<k}(\lambda_i-\lambda_k)$.
+Group the numerator by the two integers $nC_\lambda$ and
+$s-na_i$. All grouped coefficients are integers. For the
+$T$ derivative multiply a heat term by $t C_\lambda/T$.
+For the $D$ derivative differentiate both powers in the
+displayed quotient.
+
+On the shell $\lambda_0=L$ we have $P\ge(n-1)L$,
+$L^2/2+P\le C_\lambda\le nL(L+n)$ and
+$\log d_\lambda\le P\log(n)/(n-1)$ by the unit-step bound of
+Lemma~\ref{lem:grid}. By the Schur monomials
+$|\partial_D\chi_\lambda|\le2\pi n L d_\lambda$.
+There are at most $(L+1)^{n-2}$ terms. Thus for
+$a=t(n-1)-2\log n>0$ a common shell bound for heat and its
+three derivatives is
+\[
+ (L+1)^{n-2}(1+2\pi n L)(1+t n L(L+n)/T)
+                  \exp(-aL-tL^2/2).
+\]
+Its ratios decrease. For the example the first omitted shell
+is $L=13$. Sum the majorant geometrically from that shell
+before forming the mixed logarithmic derivative.
+
+\section*{Scope and checks}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93e18a8639dfce16c3fbfc45afb07c40bd033ca3/lean/FirstFootStatement.lean}{Lean~4 statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93e18a8639dfce16c3fbfc45afb07c40bd033ca3/lean/README.md}{reproduction guide}
+at revision \texttt{93e18a8} prove $\E L_1<1$ at $D=1/m$ for every $n\ge4$, $T>0$.
+Starting with the differentiated Gaussian tails in the original
+indexing, Lean proves existence, uniqueness, full support and
+absolute convergence of the first moment. It derives the zero
+theorem for two turns of arbitrary multiplicities and obtains
+the initial velocities by majorization. For the contour it uses
+only the central graph, and for Proposition~\ref{prop:foldkernel}
+only nonnegative two-row minors at positive integer powers.
+
+Lean also proves the mixed identity for $\mathcal F_1$, the limit,
+sign and strict monotonicity of the slope, \eqref{eq:spread},
+the strict comparison in \eqref{eq:interior} and its transfer to
+\eqref{eq:wrap}. It checks absolute convergence of the lattice
+sum, invariance under traceless shifts, permutations and inversion,
+and strict interior minimality against all nonzero traceless shifts.
+For block estimates Lean uses a shorter special argument
+at $j=1$, $D=1/m$ recorded in \cite{M}. The extension to all
+$j$ and all turns in \eqref{eq:whole}, the identification with group
+heat and the passage to minimizing geodesics remain analytic. The final theorems depend
+only on propositional extensionality, classical choice and quotient
+soundness among the standard axioms. A fresh replay with Lean's
+kernel also passed.
+
+The accompanying scripts check the cumulative probabilities,
+adjacent minor, mixed derivative, \eqref{eq:split}, phase bounds,
+residues and drift of $J'/P$, and folded weights by two methods.
+They also check the bounds for blocks, the degree-four comparison
+and the higher-edge example. The three leading coefficients of the
+shortest lifts are checked as polynomial identities in $D$ on
+all 54 inner edges in degrees four through twelve. A further check integrates the
+deficit in \eqref{eq:mass} in 18 examples by matching a character
+sum and a series of lift polynomials at $T=n$. Quadrature and
+truncation errors in this last check are uncontrolled. The proof
+uses none of these computations. No sign is asserted for the uncorrected mixed
+derivative away from the projections.
+
+AI generated the arguments, writing and computational checks
+in this draft, which awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{ACMM} D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and
+A.~Mas, \emph{Pointwise monotonicity of heat kernels}, \arxiv{1807.11072}.
+\bibitem{BM} A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and
+counterexamples}, \arxiv{2502.08212}.
+\bibitem{M} C.~Caruso, \emph{A strict mixed derivative of the heat
+kernel on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-mean.pdf}{revision \texttt{0d11ce1}}.
+\bibitem{Feet} C.~Caruso, \emph{Heat at all projected points on
+consecutive central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/dba9e6330a81e3b22632e3e4a0c4db5dceae3c15/paper/su-feet.pdf}{revision \texttt{dba9e63}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-neighbors.pdf}{revision \texttt{0d11ce1}}.
+\bibitem{C} C.~Caruso, \emph{Heat kernel ratios on the center of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-central-order.pdf}{revision \texttt{12de8ca}}.
+\bibitem{F} C.~Caruso, \emph{One edge detects heat kernel increase on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-fixed.pdf}{revision \texttt{12de8ca}}.
+\bibitem{P} C.~Caruso, \emph{An angular inequality for neighboring
+heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a0f7b7a09e7d30d4ea8ec633b15b8f29f9633658/paper/su-phase.pdf}{revision \texttt{a0f7b7a}}.
+\bibitem{ZC} C.~Caruso, \emph{Contraction and classification for
+the zeros of circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
+\arxiv{1608.04440}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{PS} G.~P\'olya and I.~J.~Schoenberg,
+\href{https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-s.pdf}{\emph{Remarks on de la Vall\'ee Poussin means and convex conformal maps of the circle}},
+Pacific J. Math. \textbf{8} (1958), 295--334.
+\bibitem{S} T.~Simon, \emph{Total positivity of a Cauchy kernel},
+\arxiv{1305.1173}.
+\end{thebibliography}
+\end{document}
