@@ -1,0 +1,955 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total positivity of the edge law and a Hessian inequality on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\title[Total positivity of the edge law]{Total positivity of the edge law and a Hessian inequality on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 15B48. Secondary 22E30, 60E15}
+\keywords{Heat kernel, total positivity, special unitary group, winding number,
+nonintersecting paths, periodic matrices}
+\begin{abstract}
+We prove strict total positivity of an integer law whose mean gives a
+mixed derivative of heat on $\SU(n)$. The result holds for every
+degree and every positive time, with any $n-1$ eigenangles fixed
+before removal of the common phase. Each cumulative probability
+decreases strictly as the remaining turn increases. Even the
+negatives of their derivatives form a strictly totally positive
+kernel. The inverse-time derivative of the logarithm of heat,
+after Gaussian correction, has strictly positive second derivative
+in the moving turn. On every inner central edge its derivative
+therefore changes sign exactly once. The proof constructs a
+periodic matrix with two columns per cell from finite walks.
+Factoring its two-periodic part lets us remove any prescribed
+finite list of zeros before passing to a Gaussian limit.
+\end{abstract}
+\maketitle
+
+\section{A directional inequality for heat}
+
+Use the metric $-\tr(UV)$ on $\SU(n)$, generator $\Delta$, Haar
+probability and heat density $K_t$ from the identity.
+Throughout let $n\ge2$, $m=n-1$ and $T=\pi^2/t$.
+In turns write $g(u)=\diag(e^{2\pi i u_l})$, and let $\bar u$
+denote subtraction of the coordinate mean. For $y\in\R^m$,
+$D\in\R$ and $j\in\Z$, set
+\[
+ S=\sum_l y_l,\qquad z=e^{2\pi i/n}I,\qquad
+ F_j(D)=K_{\pi^2/T}\big(z^j g(\overline{(y,-D)})\big).
+\]
+We suppress $y$ and $T$ from the notation when fixed.
+
+\begin{theorem}\label{thm:heat}
+For every $n\ge2$, $T>0$, $y\in\R^m$, $j\in\Z$ and $D\in\R$,
+\begin{equation}\label{eq:heat}
+ \partial_T\partial_D^2 \log F_j(D)>-\frac{2m}{n}.
+\end{equation}
+The constant is sharp, even at fixed $n$.
+\end{theorem}
+
+This tests the commuting direction with generator
+$2\pi i\diag(1/n,\ldots,1/n,-m/n)$. It applies at repeated
+eigenvalues as well. A bound in general directions is a separate
+question. The positive quantity in \eqref{eq:heat} after adding
+$2m/n$ will be expressed as a sum of positive densities.
+
+For the central edges take $y=0$ and $0\le D\le1$, so that $F_j$
+runs from heat at $z^j$ to heat at $z^{j+1}$. Put
+\[
+ p_j=j/m,\qquad \Ft_j(D)=e^{Tm(D-p_j)^2/n}F_j(D),\qquad
+ U_j(T,D)=\tfrac12\partial_T\partial_D\log\Ft_j(D).
+\]
+For $0\le j\le m$ the correction removes the shortest Gaussian
+up to a factor independent of $D$. Indeed a shortest lift has
+squared norm $j+D^2-(j+D)^2/n$ in turns.
+\begin{corollary}\label{cor:unique}
+On each inner edge $1\le j<m$, $U_j(T,\cdot)$ has exactly
+one zero, and $\Ft_j$ has exactly one critical point, a strict
+minimum. Both are in $(0,1)$ and vary real analytically with $T$.
+When $j<m/2$ both are strictly to the right of $p_j$.
+For $j>m/2$ both are to its left. For $j=m/2$ both are at $1/2$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:heat} gives $\partial_D U_j>0$. Integrating
+from $T=0$, where heat tends smoothly to one, gives
+$\partial_D^2\log\Ft_j>0$. The differential of heat at a central
+vertex is zero by conjugation invariance and simplicity of the Lie
+algebra. Thus $U_j$ has endpoint values $-j/n,(m-j)/n$,
+and the logarithmic slope has the same endpoint values multiplied
+by $2T$. Strict increase and the implicit function theorem give
+uniqueness and analyticity. The location relative to the foot
+uses the independent comparison of \cite[Theorem 1.1]{P}
+at $D=p_j$, and inversion.
+\end{proof}
+
+This gives uniqueness on the entire edge at every positive time.
+The asymptotic location of the mixed zero near both ends of time
+was obtained on a subinterval in \cite[Proposition 1.3]{P}.
+The additional assertion that the two locations move strictly
+in time on each nonsymmetric inner edge is proved through degree
+twelve in \cite{M}. We do not use this assertion.
+
+\section{The two probability kernels}
+
+Let $A_k(D)=e^{-T(k+D-S)^2/n}F_k(D)$. Form the series
+\begin{align*}
+ A(w,D)&=\sum_{k\in\Z} A_k(D)w^k,\\
+ H(w)&=\sum_{k\in\Z}e^{-T(k-S)^2/m}
+   K_{\pi^2/T}^{(m)}(e^{2\pi i k/m}g(\bar y)) w^k .
+\end{align*}
+Use $K_t^{(1)}=1$. All sums are normally convergent on
+$\C^\times$. All zeros of $H$ are simple negative numbers
+$-b_i$, indexed by
+\begin{equation}\label{eq:index}
+ b_i<b_{i+1},\quad b_{i+m}=e^{2T}b_i,\qquad
+ \sum_{i=0}^{m-1}\log b_i=(m-2S)T .
+\end{equation}
+Write $E=w\partial_w$. At the positive tilts $b_i$ we have the
+pinning identity
+\begin{equation}\label{eq:pin}
+ v_i=D+(E\log A)(b_i,D)\quad\text{independent of }D,
+ \qquad v_{i+m}=v_i+n.
+\end{equation}
+We recall the determinant inputs for these assertions below.
+Define
+\begin{equation}\label{eq:tau}
+ \tau_{ji}(D)=
+ \sum_{k\le j}(v_i-D-k)\frac{A_k(D)}{A_j(D)}b_i^{k-j}
+ =\sum_{k>j}(k+D-v_i)\frac{A_k(D)}{A_j(D)}b_i^{k-j}.
+\end{equation}
+Set $r_{ji}=-\partial_D\tau_{ji}$,
+$g_{ji}=\partial_D^2\tau_{ji}$ and $p_{ji}=r_{ji}-r_{j,i-1}$.
+Here $p_{ji}$ denotes a mass and $p_j$ a projection.
+
+By strict total positivity of a kernel $Q(D,i)$ we mean
+\begin{equation}\label{eq:STP}
+ \det\big[\partial_D^r Q(D_l,i_s)\big]_{(l,r),s}>0
+\end{equation}
+for every increasing list of distinct real $D_l$, with each
+replaced by a block of consecutive derivatives starting at
+$r=0$, and every strictly increasing integer list of the resulting
+length. The derivative rows are in increasing order within blocks.
+
+\begin{theorem}\label{thm:law}
+For every $n,T,y$ as above and each fixed $j$,
+both $g_{ji}(D)$ and $p_{ji}(D)$ are strictly totally positive
+in $(D,i)$ in the sense of \eqref{eq:STP}. Moreover
+\begin{align}
+ \Pr(L_j\le i)&=r_{ji}(D)=\int_D^\infty g_{ji}(s)\dd s,
+ &\Pr(L_j=i)&=p_{ji}(D),\label{eq:law}\\
+ \E L_j&=\frac{m(j+D)+S}{n}+\tfrac12\partial_T\partial_D\log F_j(D),
+ &\partial_D\E L_j&=\sum_{i\in\Z}g_{ji}(D)>0 .
+ \label{eq:mean}
+\end{align}
+Here $L_j$ is a full-support integer law with exponentially
+decaying tails, and each $g_{ji}$ is a probability density.
+\end{theorem}
+
+In particular every cumulative probability has strictly negative
+derivative, and every ratio $p_{jk}/p_{ji}$ for $k>i$ has strictly
+positive derivative. For $y=0$ this is the law defined by the
+differentiated tails in \cite{N}. In this case $U_j=\E L_j-j$.
+The mean comparison $\E L_1<1$ at $D=1/m$ for all $n\ge4$
+in \cite{P} is a statement at one end of a segment. The new
+order theorem concerns motion across and beyond the segment.
+It is independent of the comparison at the projection.
+
+There is a useful interpretation of the first kernel. Since
+$A_k(D)=A_0(D+k)$, $\tau_{ji}(D)=\tau_{0i}(j+D)$.
+There are real thresholds $W_i$ with densities $g_{0i}$ such that
+\[
+ \tau_{ji}(D)=\E(W_i-j-D)_+,\qquad \E W_i=v_i,\qquad
+ \Pr(L_j\le i)=\Pr(W_i>j+D).
+\]
+The thresholds can be coupled in increasing order by their
+quantiles. In law $W_{i+m}=W_i+n$ by translation in
+\eqref{eq:tau}. Thus $L_j$ can be realized as the first label
+whose threshold exceeds $j+D$.
+
+\subsection{Proof plan}
+The main difficulty is the division by $A_j$ in \eqref{eq:tau}.
+Total positivity for a single moving target \cite{TP} gives
+convexity for normalized expectations of convex functions of
+the winding. Here the denominator is a single mass.
+
+We use a lattice walk with $n+1$ source points and $n-1$ fixed
+targets in each cell. Eliminating the fixed targets leaves two
+columns per cell. We prove that the two adjacent choices of $n$
+sources factor through these columns by a totally nonnegative
+matrix of period two. Its folded determinant is the determinant
+at the middle $n-1$ sources. The finite factorization theorem of
+Lam and Pylyavskyy \cite{LP} lets us put any prescribed list of
+its roots into the last factors. Dividing out the corresponding
+linear terms then uses a single block of consecutive columns.
+We pass to the Gaussian, coalesce the sources and prove strictness
+using an additional distant winding column. The same argument
+puts the second derivatives of all winding ratios into a
+single ordered family with the densities, see \eqref{eq:larger}.
+
+\subsection{Determinant identities}\label{sec:input}
+We state precisely which analytic inputs we use. For a list $u$
+of length $d$ put $\delta(u)=\prod_{l<k}\sin\pi(u_k-u_l)$
+and $\eps_d=(-1)^{d-1}$. For two such lists use the determinant
+\begin{equation}\label{eq:gauss}
+ \cK_d(w;u,v)=
+ \frac{\det[\sum_{k\in\Z}(\eps_d w)^k e^{-T(v_l-u_p-k)^2}]_{l,p}}
+      {\delta(u)\delta(v)}.
+\end{equation}
+Collisions are taken by continuity. This convention counts
+\emph{source} lifts. For $u=0$, $v=(y,-D)$ in size $n$ it gives
+$A(w,D)$ up to a positive scalar depending only on $n,T$.
+For $u=0$, $v=y$ in size $m$ it likewise gives $H(w)$.
+Indeed confluence of the source columns gives powers of the
+lifted target coordinates by triangular elimination. The
+heat normalization and zero assertion \eqref{eq:index} are
+\cite[Appendix A, in particular Proposition A.1]{P}, applied to
+the negated targets and using inversion. The proofs there apply
+to arbitrary finite lists. The Gaussian and sine quotient also
+give real analyticity across collisions. The heat functions
+are positive and periodic in the moving turn with period $n$.
+
+For clarity we include the argument passing from these facts to
+the time derivative. Use $A,H$ with scalar factors chosen as in
+the power determinants of \cite[Appendix A]{P}. They do not
+change any ratios or spatial logarithmic derivatives.
+Let $B(w)=H(-w)$, $R=EB/B$ and $V=(E^2 B-\partial_T B)/B$.
+The Wronskian heat identity gives, with a dot denoting $\partial_T$,
+\begin{equation}\label{eq:heatPDE}
+ -\dot A=(E+D)^2A-2R(E+D)A+V A .
+\end{equation}
+In detail, use the common columns at $-y$ and the additional
+one at $D$ in the determinant of spatial derivatives of
+$\sum_k(-1)^{mk} e^{-T(k+a)^2+(k+a)x}$ at turns $a$.
+Confluent columns use consecutive turn derivatives.
+Write $P,Q$ for the Wronskians with and without the last column.
+Then $P=c\,e^{(D-S)x} A(e^x,D)$ and
+$Q=c'\,e^{-Sx}B(e^x)$ with factors independent of $x,T$.
+The identity
+$\dot P Q-P\dot Q+P_{xx}Q-2P_xQ_x+PQ_{xx}=0$
+follows by advancing the last rows using the backward heat
+equation and the three-term minor identity. In the second-order expression the common factor
+$e^{-Sx}$ cancels, leaving the shift $D$. Substitution gives
+\eqref{eq:heatPDE}.
+
+At the zeros $b_i$ of $B$, cancellation of residues gives
+$v_i=(E^2 B-\dot B)/(2EB)|_{b_i}$, proving \eqref{eq:pin}.
+Translation follows from the Gaussian factor.
+With $d_i=\one_{\{i\ge0\}}-1/(1-w/b_i)$ the product over
+the zeros with \eqref{eq:index} gives
+\begin{equation}\label{eq:rv}
+ R=\sum_i d_i,\qquad V=C(T)+2\sum_i v_i d_i .
+\end{equation}
+For the second relation the difference is holomorphic on
+$\C^\times$ by cancellation. Differentiating
+$B(e^{2T}w)=(-w)^m e^{T(m-2S)}B(w)$, including the moving
+argument, shows that $V$ gains $2nR$ plus a constant under
+the dilation. So does the sum by reindexing. A Laurent series
+whose dilation difference is constant is constant.
+This proves \eqref{eq:rv}.
+
+Extract the coefficient at $j$ in \eqref{eq:heatPDE}. The
+quotient $(v_i-D-E)A/(1-w/b_i)$ is regular at $b_i$ and its
+coefficient divided by $A_j$ is \eqref{eq:tau}. Restoring the
+Gaussian and allowing a new scalar gives
+\begin{equation}\label{eq:time}
+ \partial_T\log F_j=C(T)-(j+D)^2+\frac{(j+D-S)^2}n+
+       2\sum_i\big(\tau_{ji}+(j+D-v_i)\one_{\{i\ge0\}}\big).
+\end{equation}
+The summand and every fixed number of turn derivatives are
+$O((1+|i|)b_i)$ at $-\infty$ and $O((1+|i|)/b_i)$ at $+\infty$,
+locally uniformly in $D$. Use the upper tail for the first
+bound and the lower tail after removing the diagonal for the
+second. The coefficients have Gaussian decay. These estimates
+justify the extractions and differentiations. In particular
+\eqref{eq:time} gives \eqref{eq:mean} by the usual tail sum
+as soon as $r_{ji}$ is a distribution function.
+
+At fixed $i$, as $D\to+\infty$, $\tau_{ji}$ tends exponentially
+to zero with its derivatives. At $-\infty$ the same holds
+after subtracting $v_i-j-D$. This follows directly from the
+Gaussian ratios in \eqref{eq:tau} and boundedness above and
+away from zero of the periodic heat factor. Thus positivity
+of $g_{ji}$ alone gives the claimed density and its mean by
+integrating twice.
+
+\section{Eliminating fixed rows of a periodic matrix}\label{sec:walk}
+
+Here and below, a matrix is totally nonnegative (TN) if all
+finite ordered minors are nonnegative. Row or column indices of
+the form $(t,b)$ are in lexicographic order, starting with slot
+$b=0$ in each cell $t\in\Z$.
+
+Put $N=n+1=m+2$. There are $N$ source columns in each cell.
+In every target cell there are $m$ distinguished rows, called
+fixed rows, and any number of free rows. Assume at least two
+free rows per cell. Write $F$ for the matrix on fixed rows and
+$X$ for the matrix on free rows. The two kinds of rows can be
+interspersed, in the same pattern in each cell. Suppose the
+joint matrix is unchanged under simultaneous cell translation,
+with the following rule for all its ordered square minors.
+For an even integer $L\ge2$,
+\begin{equation}\label{eq:band}
+ \text{the minor is positive if }0\le t-k\le L
+ \text{ in each matched position, and zero otherwise}.
+\end{equation}
+Here $t$ is the row cell and $k$ the column cell, and matching
+uses the increasing orders. Section~\ref{sec:gaussian} realizes
+the rule using walks.
+
+We recall two elementary tests.
+\begin{enumerate}
+\item To prove total nonnegativity it suffices to prove it for
+consecutive columns and arbitrary rows, with at least one
+positive maximal minor on each finite interval of columns.
+Indeed in any finite rectangle with consecutive columns, enlarge
+the row set to include witnesses for all its column intervals.
+Premultiply by a strictly totally positive square matrix tending
+to the identity, for instance $[e^{-c(i-j)^2}]$ with $c\to\infty$.
+Its strict minors follow by the generalized Vandermonde determinant.
+Cauchy--Binet gives strict positivity on all consecutive columns.
+The positive test by solid minors \cite{FZ}, or the three-column
+identity below, gives every minor. Pass to the limit.
+\item For that last strict step use induction on order and column
+span. Let $D$ denote a determinant on given rows, $d$ one with
+the last row deleted. If the column set has extremes $a,b$,
+remaining set $J$, and a missing $a<l<b$, the ordered minors
+satisfy
+\[
+ D(J,a,b)d(J,l)=D(J,a,l)d(J,b)+D(J,l,b)d(J,a).
+\]
+This is the three-column Pl\"ucker identity. Both full-size
+determinants on the right have smaller span.
+\end{enumerate}
+
+\subsection{Two columns per cell}
+Write $d=mL/2$, so $Nd=m(d+L)$. We number source slots
+by $s=Nk+r$, $0\le r<N$. For $p=(j,\alpha)$, $\alpha=0,1$,
+take the interval
+\[
+ I_p=[Nj+\alpha,\ N(j+d+1)-2+\alpha]\cap\Z
+\]
+and the fixed rows $J_p$ in cells $j$ through $j+d+L$.
+Define a column of $G$, zero off $I_p$, by
+\begin{equation}\label{eq:circuit}
+ G_{s,p}=(-1)^{s-Nj-\alpha}R_{s,p},\qquad
+ R_{s,p}=\det F[J_p,I_p\setminus\{s\}]\quad(s\in I_p).
+\end{equation}
+Also put $R_{s,p}=0$ outside. There is one more column than
+row in $F[J_p,I_p]$, and no other fixed row meets $I_p$.
+Thus $FG=0$. For a free row $x$ in cell $t$ let $e(x)$ count
+the fixed rows of that cell strictly preceding $x$. Put
+\begin{equation}\label{eq:free}
+ Z_{x,p}=(-1)^{m(t-j)+e(x)}(XG)_{x,p}.
+\end{equation}
+
+\begin{lemma}\label{lem:tn}
+Every entry of $R$ on its indicated support is positive.
+Both $R$ and $Z$ are TN.
+\end{lemma}
+\begin{proof}
+For a single column in \eqref{eq:circuit}, the fixed row of
+rank $a$ starting at zero has relative cell $\lfloor a/m\rfloor$.
+Its matched source column has cell
+$\lfloor(a+\alpha+\delta)/N\rfloor$, where $\delta=0$ or $1$
+according to the deletion. The latter is at most the former
+since $\alpha+\delta\le2$. Their difference is at most
+$\lceil 2\lfloor a/m\rfloor/N\rceil\le L$, since
+$d+L=NL/2$. This proves positivity by \eqref{eq:band}.
+
+For any consecutive list $C$ of $q$ columns $p_l=(j_l,\alpha_l)$,
+let $I$ run from the first start to the last end and take the fixed
+rows $J$ in cells $j_1$ through $j_q+d+L$. We have $|I|-|J|=q$.
+Write $E_0=\{Nj_l+\alpha_l\}$ for the starts. Then
+\[
+ \det G[E_0,C]>0,\qquad \det F[J,I\setminus E_0]>0 .
+\]
+The first matrix is lower triangular. In the second, each cell
+before $j_q$ retains exactly $m$ source slots, numbered $2$ through
+$N-1$, matched in that cell. In cell $j_q$ and beyond the list
+is that of the single last interval with its start deleted.
+Consequently $G[I,C]$ is a basis of the null space of $F[J,I]$.
+
+For $E\subset I$ of size $q$, complementary minors now give
+\begin{equation}\label{eq:dual}
+ \det G[E,C]=c\,(-1)^{\sum E-\sum E_0}\det F[J,I\setminus E],
+ \qquad c>0 .
+\end{equation}
+For example, the two lists of maximal minors agree up to
+complementation, sign and scale by reducing $F$ on the invertible
+columns $I\setminus E_0$. The displayed positive minors fix
+the scale. The signs removed in $R$ cancel precisely this parity.
+
+For free rows $x_l$ in cells $t_l$, the determinant on $C$
+vanishes if some $t_l$ lies outside the cells of $J$.
+Otherwise Cauchy--Binet and \eqref{eq:dual} give
+$\det (XG)[x,C]$ equal to $c$ times
+$\det [X[x,I]\,;\, F[J,I]]$, stacked in that order, with sign
+\[
+ (-1)^{\sum E_0-q\min I-\binom q2}=(-1)^{N\sum_l(j_l-j_1)} .
+\]
+Indeed the slots $\alpha_l$ alternate between zero and one.
+Sorting the stacked rows gives a further sign
+$(-1)^{\sum_l(m(t_l-j_1)+e(x_l))}$. Since $N-m=2$,
+the total sign is canceled by \eqref{eq:free}.
+This proves nonnegativity.
+
+To see a positive minor for $Z$, use a free row in cell $j_l$
+for each $p_l$, choosing distinct rows in each cell.
+In cells before $j_q$ the numbers of rows and columns match.
+In the final group of cells, write $\alpha$ for the first slot
+of $C$ in cell $j_q$ and $e$ for the number of free rows chosen
+there. The sources begin at slot $\alpha$, and $\alpha+e\le2$.
+In relative cell $t\ge0$ the ranks of the rows in this final
+group run from at least $mt$ to at most $m(t+1)+e-1$.
+The matched columns have relative cells between
+$\lfloor mt/N\rfloor$ and $t$. This gives \eqref{eq:band}
+again. The consecutive-column test completes the proof.
+\end{proof}
+
+\subsection{Factoring the two adjacent determinants}
+Fold a periodic block matrix by replacing each entry of its
+cell-zero block row by the Laurent sum over column cells, with
+weight $\zeta^k$ in cell $k$. For example,
+\[
+ \widehat F_{br}(\zeta)=\sum_k F_{(0,b),Nk+r}\zeta^k,\qquad
+ \widehat G_{r\alpha}(\zeta)=\sum_j G_{r,(j,\alpha)}\zeta^j.
+\]
+Folding intertwines multiplication. For an individual row of $X$
+use $\widehat X_r(x,\zeta)=\sum_k X_{x,Nk+r}\zeta^k$.
+Deleting source slot $r$ in the following determinants is done
+after stacking the rows. For $x$ in cell $t$ put
+\[
+ A^r(x,w)=(-1)^{mt+m-e(x)}
+    \det\begin{bmatrix}\widehat F(\zeta)\\ \widehat X(x,\zeta)\end{bmatrix}_{\widehat r},
+ \qquad \zeta=(-1)^m w.
+\]
+The sign puts the free row last in the sine normalization.
+The two adjacent lists of $n$ sources give the columns of a
+matrix $U$ in the following order.
+\[
+ U_{x,2j}=\coef j A^{N-1}(x,w),\qquad
+ U_{x,2j+1}=\coef j A^0(x,w).
+\]
+
+\begin{lemma}\label{lem:factor}
+There are a constant $c>0$ and a lower triangular TN matrix $M$
+of period two with
+\begin{equation}\label{eq:factor}
+ c U=ZM,\qquad
+ \det\widehat M(w)=c\ \det\widehat F((-1)^m w)_{\widehat{0,N-1}} .
+\end{equation}
+Columns $(j,\alpha)$ of $Z$ have scalar index $2j+\alpha$.
+The entries of $M$ are positive exactly on the diagonals of offsets
+$0,\ldots,2d$ below and including the main one. The folded
+determinant has degree $2d$ in $w^{-1}$ with nonzero constant term.
+\end{lemma}
+\begin{proof}
+The matrix $\widehat F$ has rank $m$ at every nonzero complex
+argument. Indeed the restriction of $F$ to source cells
+$0,\ldots,d-1$ and fixed cells $0,\ldots,d+L-1$ is square and
+invertible by \eqref{eq:band}, since the relative cell difference
+at rank $a$ is $\lfloor a/m\rfloor-\lfloor a/N\rfloor\in[0,L]$.
+A left null row at $\zeta\ne0$, repeated with weights
+$\zeta^{-t}$ on those fixed cells, would annihilate this square
+matrix. At $\zeta^{-1}=0$ the constant coefficient has rank $m$
+by the same rule.
+
+As polynomials in $\zeta^{-1}$, the entries of $\widehat F$
+and $\widehat G$ have degrees at most $L$ and $d$ respectively.
+We have $\widehat F\widehat G=0$ and $\widehat G$ has two
+independent columns at $\zeta^{-1}=0$. The complementary-minor
+identity over the rational function field gives for $r<s$
+\begin{equation}\label{eq:pl}
+ \det\widehat G_{\{r,s\},:}
+      =c\,(-1)^{r+s+1}\det\widehat F_{:,\widehat{r,s}} .
+\end{equation}
+The common rational factor has no finite pole by the rank
+assertion, so is a polynomial. Since a maximal minor of
+$\widehat F$ has full degree $mL=2d$, the factor is constant.
+At slots $0,1$ the constant term on the left is positive by
+triangularity. This fixes $c>0$.
+
+For $r_0=N-1$, $r_1=0$, take
+\begin{equation}\label{eq:M}
+ M_{2k+\alpha,2j+\beta}
+     =R_{-Nj+r_\beta,(-k,1-\alpha)}.
+\end{equation}
+This is a submatrix of the transpose of $R$ with both orders
+reversed. It is TN by Lemma~\ref{lem:tn}. Its support and
+strict signs follow directly from the intervals $I_p$.
+
+For a sign check put $Q_{r\alpha}(w)=\sum_j R_{r,(j,\alpha)}w^j$.
+Then $\widehat G_{r\alpha}(\zeta)=(-1)^{r-\alpha}Q_{r\alpha}(w)$,
+and $\widehat M_{\alpha\beta}(w)=Q_{r_\beta,1-\alpha}(w)$.
+Thus the second equality of \eqref{eq:factor} follows from
+\eqref{eq:pl} at $0,N-1$. The leading and constant terms of
+that minor of $\widehat F$ are nonzero by \eqref{eq:band}.
+Finally put $Z_\alpha(x,w)=\sum_j Z_{x,(j,\alpha)}w^j$.
+Equation \eqref{eq:free} gives the row vector
+\[
+ (Z_0,Z_1)=(-1)^{mt+e(x)}\widehat X\,\widehat G .
+\]
+Expand $A^r$ on the last row and use \eqref{eq:pl}.
+One obtains $c A^r=Z_0 Q_{r1}+Z_1 Q_{r0}$.
+This is the first equality of \eqref{eq:factor}.
+\end{proof}
+
+\section{Removing selected zeros}\label{sec:zeros}
+
+Write $A=A^{N-1}$ and $B=A^0$ in this section. We use the
+finite factorization theorem of Lam and Pylyavskyy
+\cite[Theorem 5.5]{LP}. Applied after normalizing the diagonal
+and transposing, it expresses a unit lower triangular TN
+matrix of period two and finite bandwidth as a finite product of
+matrices $W(a,b)$, where
+\[
+ W_{ii}=1,\qquad W_{2j,2j-1}=a,\quad W_{2j+1,2j}=b
+\]
+and all other entries vanish. The parameters are nonnegative.
+The case of a vanishing parameter includes the elementary
+generators. In our convention
+\[
+ \widehat W(a,b)=\begin{pmatrix}1&a/w\\b&1\end{pmatrix},
+ \qquad \det\widehat W=1-ab/w .
+\]
+Keep the positive diagonal on the left of the factorization of
+$M$ in Lemma~\ref{lem:factor}. The degree gives exactly $2d$
+factors with both parameters positive. No additional nonidentity
+factor is possible. Even one extra positive step could be used
+together with a step in each of the $2d$ positive factors, starting
+at a suitable parity. The corresponding entry beyond bandwidth
+$2d$ would then be positive.
+
+The factors may be arranged in any order of their roots $ab$.
+Indeed, for $A_*=a+c$, $B_*=b+d'$,
+\[
+ W(a,b)W(c,d')=
+ W(A_*d'/B_*,B_*c/A_*)W(A_*b/B_*,B_*a/A_*),
+\]
+which exchanges the products. This follows by checking the
+two subdiagonals. All parameters remain positive.
+
+For any simple root $\beta$ of $\det\widehat M$, put its factor
+$W(a,b)$ last. With $U=U'W(a,b)$, write $U'_0,U'_1$
+for the Laurent sums of the even and odd columns of $U'$,
+using $w^j$ for cell $j$. Then
+\[
+ A=U'_0+bU'_1,\qquad B=(a/w)U'_0+U'_1 .
+\]
+In particular $B(x,\beta)=\rho_\beta A(x,\beta)$ with
+$\rho_\beta=1/b$ independent of $x$. Define
+\begin{equation}\label{eq:divide}
+ C_\beta(x,w)=\frac{B(x,w)-\rho_\beta A(x,w)}{1-w/\beta}
+              =\frac a w U'_0(x,w).
+\end{equation}
+The proportionality constant is unique since $U$ is nonzero
+and its even half has a nonzero entry. All coefficients of each
+column family in \eqref{eq:divide} are nonnegative.
+
+The point of allowing any order is the following simultaneous
+statement. In determinants on the free rows write $A_j,B_j,C_{\beta,j}$
+for Laurent coefficients in cell $j$.
+\begin{lemma}\label{lem:block}
+Fix $k$ simple roots $\beta_1>\cdots>\beta_k$.
+The ordered columns
+\begin{equation}\label{eq:block}
+ A_j,\quad B_j,\quad C_{\beta_1,j},\ldots,C_{\beta_k,j}
+\end{equation}
+have nonnegative maximal minors on all increasing lists of
+free rows. This also holds with any columns of $U$ from earlier
+cells placed before the block or later cells placed after it,
+in their original orders.
+\end{lemma}
+\begin{proof}
+Put the $k$ chosen factors last and write $U=V W_1\cdots W_k$.
+Matrix $V$ is TN by Lemma~\ref{lem:factor} and Cauchy--Binet.
+Each lower bidiagonal factor increases the possible row of a
+nonzero entry by at most one. Thus $A_j,B_j$ are combinations
+of columns $2j$ through $2j+k+1$ of $V$. Reorder only the
+last $k$ factors to put $\beta_s$ last.
+By \eqref{eq:divide} the column $C_{\beta_s,j}$ is a positive
+multiple of column $2j+2$ after the first $k-1$ reordered factors.
+It therefore uses columns $2j+2$ through $2j+k+1$ of the
+\emph{same} $V$.
+
+We claim that the determinant of these $k+2$ coefficient
+vectors in the indicated consecutive block is positive.
+For $k=0$ the coefficient matrix is the identity. Put the
+largest selected root $\beta=ab$ last and write
+$A',B'$ for the two Laurent sums before this last factor.
+Thus $B=B'+C_\beta$, $A=A'+bB'$. For any smaller selected
+root $\gamma$, use primes for the corresponding quantities
+before the last factor. Then
+\[
+ \rho_\gamma=\frac{a/\gamma+\rho'_\gamma}{1+b\rho'_\gamma},
+ \qquad C_\gamma=C_\beta+(1-b\rho_\gamma)C'_\gamma,
+ \qquad 1-b\rho_\gamma=\frac{1-\beta/\gamma}{1+b\rho'_\gamma}<0 .
+\]
+These identities follow by substitution in \eqref{eq:divide}.
+They hold already on the coefficient vectors, by applying
+the same formulas with the identity matrix in place of $V$.
+Indeed the ratio at each simple root is determined by the
+last $k$ factors alone.
+
+Change the first two columns back to $A'_j,B'_j$, subtract
+$C_{\beta,j}$ from the smaller-root columns, and move
+$C_{\beta,j}$ to the end. The $k-1$ transpositions cancel the
+$k-1$ negative factors. Only the last column now reaches
+$2j+k+1$, with strictly positive coefficient by taking a step
+in each of the preceding $k-1$ factors from slot $2j+2$.
+Expansion and induction prove the claim.
+
+The block minor therefore has the sign asserted. In a larger
+minor, expand first on the block. Earlier columns cannot
+reach past the block, and later ones cannot reach before it.
+Terms using any repeated column vanish. The remaining
+coefficient minors on either side are nonnegative by total
+nonnegativity of $W_1\cdots W_k$. Cauchy--Binet proves the
+full assertion.
+\end{proof}
+
+\section{The Gaussian limit and coincident sources}\label{sec:gaussian}
+
+Take first distinct $0<y_1<\cdots<y_m<1$.
+Fix an arbitrary finite list of distinct free rows $x\in\R$
+off integers and off $y_l+\Z$. Use their fractional parts in
+every cell, adding extra rows if needed. Take the $N$ sources
+$u_r=(r-N)\delta$ for $0\le r<N$, with $\delta>0$ sufficiently
+small that every target fractional part minus every $u_r$
+belongs to $(0,1)$. We may first take all these coordinates
+rational, or approximate the target coordinates on the grids
+below.
+
+Use a grid of mesh $1/B_0$ with $B_0\delta$ integral. Take
+$L=2h$, $h/B_0\to1/T$ as $B_0\to\infty$. For a source $u_r+k$
+and target $v+t$ with $0<v<1$ use the entry
+\begin{equation}\label{eq:bin}
+ B_0\binom{J}{a}p^a(1-p)^{J-a},\qquad
+ J=(2h+1)B_0-1,\quad p=hB_0/J,\quad a=B_0(v+t-u_r-k).
+\end{equation}
+Set it to zero outside $0\le a\le J$.
+This gives exactly the support in \eqref{eq:band}. To verify
+the minor rule, use paths which stay or move up by one at each
+step. Interchanging tails at a first common vertex cancels all
+intersecting terms of a determinant. Only the increasing matching
+is possible for disjoint paths. If the matched entries are
+positive, linearly interpolate the matched integer heights over
+$J$ steps and round down. The heights are separated by at least
+one at each step and each increment is zero or one. These paths
+give a strictly positive contribution.
+
+Replacing $k$ by $k-h$ in \eqref{eq:bin} gives the limit
+$\sqrt{T/\pi}\exp(-T(v+t-u_r-k)^2)$.
+Indeed the mean is $hB_0$ and the variance divided by $B_0^2$
+tends to $1/(2T)$. Stirling's formula gives the local limit.
+The entries after recentering are bounded by
+$C e^{-c(v+t-u_r-k)^2}$ with $c>0$ independent of the mesh.
+For example, the binomial maximum is $O(J^{-1/2})$
+and the ratio of consecutive masses decreases by a factor
+at most $e^{-1/J}$ per step, by the formula for that ratio.
+Thus Laurent sums converge normally on compact annuli.
+
+Recentering multiplies each of $A,B$ by $w^{nh}$ since
+$mn$ is even, and the complementary determinant in
+\eqref{eq:factor} by a common signed monomial.
+All column orders and the conclusion of Lemma~\ref{lem:block}
+are unchanged. After positive row and scalar normalizations,
+$A,B$ tend to \eqref{eq:gauss} with targets $(y,x)$ and
+sources
+\[
+ u^L=(u_0,\ldots,u_{N-2}),\qquad
+ u^R=(u_1,\ldots,u_{N-1})=u^L+\delta\one,
+\]
+respectively. Indeed the sign of the target sine product is
+$(-1)^{mt+m-e(x)}$ for $x$ in cell $t$.
+The source sine products agree. The complementary determinant
+gives, up to a nonzero scalar, $\cK_m(-w;u^{\rm mid},y)$,
+where $u^{\rm mid}$ consists of the middle $m$ sources.
+The minus sign is because the folding used $(-1)^m w$.
+All limits hold at the fixed rational spacing $\delta$,
+and then as $\delta\downarrow0$ after taking the sine quotients.
+
+Fix finitely many indices $i_1,\ldots,i_k$ in \eqref{eq:index}.
+The corresponding zeros of $H(-w)$ are simple. For small
+$\delta$ and then fine enough meshes there is one simple real
+root near each, by normal convergence on small disjoint circles
+and reality. These roots are positive. At fixed $\delta$ let
+$\beta$ denote such a root after passage to the Gaussian.
+The relation $B(x,\beta)=\rho_\beta A(x,\beta)$ persists.
+One can evaluate the ratio at any one free row with nonzero
+denominator, which holds for small spacing by positivity at
+confluence. In \eqref{eq:divide} pass to the limit on a circle
+smaller than all the chosen roots. This proves the sign conclusion
+also for the Gaussian pair at spacing $\delta$.
+
+Write $P_j(x)=A_j(-x)$ for the coefficients of Section~2 at
+$D=-x$, and $P(x,w)=\sum_j P_j(x)w^j$. Normalize the Gaussian
+pair by a common scalar so that $A_j$ in the pair tends to
+$P_j(x)$ as $\delta\downarrow0$. The exact translation rule is
+\begin{equation}\label{eq:translate}
+ \coef j B(x,w)=e^{2T\delta(x+S-j-\sum u^L_l)-Tn\delta^2}
+                           \coef j A(x,w).
+\end{equation}
+It follows by translating all sources in \eqref{eq:gauss}.
+Consequently
+\[
+ \frac{B-A}{2T\delta}\longrightarrow (x+S-E)P,\qquad
+ \frac{\rho_\beta-1}{2T\delta}\longrightarrow S-v_i
+          \quad(\beta\to b_i)
+\]
+by \eqref{eq:pin}. The second limit only requires evaluating
+the first at the moving root. In particular no rate of convergence
+of that root is required.
+By \eqref{eq:divide} and \eqref{eq:tau} we get
+\[
+ \frac{C_{\beta,j}}{2T\delta}\longrightarrow
+ Q_{ji}(x):=\coef j\frac{(x+v_i-E)P(x,w)}{1-w/b_i}
+          =P_j(x)\tau_{ji}(-x).
+\]
+In the finite block subtract $A_j$ from $B_j$ before dividing
+the latter and the quotient columns by $2T\delta$.
+Subtract the constant multiple $(S-j)P_j$ in the second column
+of the limit.
+
+\begin{proposition}\label{prop:weak}
+In increasing order of winding labels $l$, take either $P_l$
+or the pair $P_l,xP_l$ at each chosen label. At one chosen
+pair with label $j$ we may insert additional columns just
+after that pair, giving the block
+\begin{equation}\label{eq:weak}
+ P_j,\quad xP_j,\quad Q_{ji_1},\ldots,Q_{ji_k},
+ \qquad i_1>\cdots>i_k .
+\end{equation}
+All resulting lists have nonnegative maximal minors on
+increasing lists of real rows, including confluent lists.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:block} and the preceding limits, applying
+\eqref{eq:translate} to each pair. Continuity removes
+restrictions on the fractional parts and on coincident fixed
+turns. Integer translations of fixed turns only shift the
+winding labels and the indexing of the roots,
+by \eqref{eq:gauss}. Permutations do not change the quotient.
+Lastly take divided differences of rows in each block and pass
+to the limit. All factorials are positive.
+\end{proof}
+
+\section{Strictness and orientation}
+
+The signs in Proposition~\ref{prop:weak} survive limits, but
+the limiting minors might in principle vanish. We first rule out
+this possibility for Wronskians. The freedom to append a
+distant column is useful precisely here.
+
+\begin{lemma}\label{lem:wr}
+The Wronskians of all lists in Proposition~\ref{prop:weak}
+are everywhere strictly positive.
+\end{lemma}
+\begin{proof}
+Each list is linearly independent as functions on $\R$.
+For the single and paired columns alone, divide a relation by
+the column of highest winding $P_l$ and send $x\to+\infty$.
+All lower labels are exponentially smaller by the Gaussian
+and periodic bounds, leaving a polynomial of degree at most
+one. Repeat.
+
+If the list includes \eqref{eq:weak}, use the upper tail
+of \eqref{eq:tau} to write a relation as
+$\sum_l (u_l+x w_l)P_l(x)=0$, bounded below in $l$.
+As $x\to-\infty$, divide by the column of lowest winding.
+The remainder tends to zero exponentially, since the affine
+coefficients grow at most exponentially in $l$ and the
+ratios have Gaussian decay with the additional factor
+$e^{2T(l-l_{\min})x/n}$ up to constants at fixed labels.
+Thus the first affine coefficient vanishes identically,
+and we can repeat at every label. For $j+q$ beyond all
+the chosen winding labels, this gives
+\[
+ \sum_s c_s (j+q-x-v_{i_s})b_{i_s}^q=0,
+\]
+where $c_s$ was the coefficient of $Q_{ji_s}$ in the relation.
+Comparing slopes at $k$ consecutive such $q$ gives $c_s=0$
+by the Vandermonde determinant. This proves independence.
+Analyticity and independence imply that the Wronskian of
+each list is not identically zero. This also follows by reducing
+the Taylor series at one point to distinct vanishing orders.
+
+Use induction on list length. The first column is positive and
+each initial list has the same form. Given a list $J,f$ of
+length $r$ and an appended column $g=P_l$ of any sufficiently
+high winding, write
+\[
+ U=\Wr(J,f),\qquad V=\Wr(J,g).
+\]
+The determinant identity
+\begin{equation}\label{eq:wr}
+ U V'-U' V=\Wr(J)\Wr(J,f,g)
+\end{equation}
+is Jacobi's identity applied to the last two derivative rows.
+The right side has one weak sign by Proposition~\ref{prop:weak}
+and induction. At a zero of $U$, its order is even by the weak
+sign of $U$. If $V$ were nonzero there, the left side would
+change sign. Thus $V$ vanishes there for every such $l$.
+This is impossible. The jets of $J$ through order $r-1$ have
+rank $r-1$ by induction, while the same jets of $P_l$ for
+arbitrarily large $l$ span $\R^r$. Indeed
+\[
+ P_{nq}(x)=P_0(x)e^{-Tnq^2+2Tq(S+x)}
+\]
+and the consecutive derivatives at a point give an invertible
+Vandermonde after removing a common positive function.
+\end{proof}
+
+For any list with all initial Wronskians nonzero the ordered
+evaluation minors of full size, with arbitrary derivative blocks,
+are nonzero and have the sign of the Wronskian. Indeed divide
+by the first function and differentiate the other quotients.
+Each initial Wronskian of the shorter list equals the next
+Wronskian of the original divided by a power of the first function.
+Rolle's theorem with multiplicities bounds the zeros of any
+nontrivial combination by the length minus one. Coalescing
+ordered points now gives the sign.
+
+Divide \eqref{eq:weak} by $P_j$ and expand its Wronskian on
+the first two columns $1,x$. What remains is exactly the
+Wronskian of $g_{ji_1}(-x),\ldots,g_{ji_k}(-x)$ in $x$.
+Reversing the argument and the column order contributes
+two factors $(-1)^{\binom k2}$. Thus all Wronskians of $g$
+in $D$ with increasing indices are positive. The same
+Rolle argument proves \eqref{eq:STP} for $g$. In particular
+$g_{0i}$ is a density of mean $v_i$ by the endpoint estimates
+following \eqref{eq:time}.
+
+In fact define $R_l(D)=A_l(D)/A_j(D)$ for $l\ne j$. In increasing
+$D$ we have strict total positivity of the larger ordered family
+\begin{equation}\label{eq:larger}
+ \big(R_l''\big)_{l>j\ \mathrm{decreasing}},\qquad
+ \big(g_{ji}\big)_{i\in\Z\ \mathrm{increasing}},\qquad
+ \big(R_l''\big)_{l<j\ \mathrm{decreasing}} .
+\end{equation}
+Indeed place the corresponding single columns around
+\eqref{eq:weak}, with the original winding order in $x$.
+Moving $P_j,xP_j$ together to the front preserves the sign.
+Then divide, expand, and reverse as above. This works for
+every finite sublist. For example the ratio
+$\partial_D\E L_j/R_l''$ has strictly positive derivative for
+$l>j$ and strictly negative derivative for $l<j$, by summing
+two-column Wronskians.
+
+\subsection{The mass kernel and the heat inequality}
+For consecutive mass columns $i+1,\ldots,i+k$, use the
+$k+1$ columns of survival probabilities $r_{jl}$ for
+$l=i,\ldots,i+k$ and prepend a row of ones.
+Subtract each preceding column starting at the right and
+expand on the first row. The result is the desired mass minor.
+
+For distinct turns $D_1<\cdots<D_k$, subtract successive
+survival rows, using the initial row as the survival at
+$-\infty$ and retaining the last row. This expresses the same
+determinant as the integral of a density determinant over
+the successive intervals cut out by the $D_l$. It is positive.
+With derivative blocks of lengths $d_l$, first difference just
+the value rows in the same way. The resulting rows are the
+integrals over successive intervals followed by the derivative
+blocks $-g,-g',\ldots,-g^{(d_l-2)}$ at the intervening endpoints,
+in their original interspersed positions. Move each integral
+over the interval to the right of an endpoint past the
+$d_l-1$ derivative rows there. The permutation cancels their
+minus signs. The integrated confluent density minor is still
+strictly positive. The three-column identity gives all the
+missing-column minors. This proves \eqref{eq:STP} for $p$.
+
+Since $r_{ji}$ tends to zero and one at the respective ends
+in $i$, the masses sum to one. Differentiating \eqref{eq:time}
+now gives \eqref{eq:mean}, proving Theorem~\ref{thm:law} and
+the strict inequality in Theorem~\ref{thm:heat}.
+For sharpness take $y=0$, $j=0$.
+At $0<D<1$ the zero lift is uniquely shortest. Indeed
+the increase in the squared norm for a nonzero integer
+translation $l$ of sum zero is at least $|l|^2-2D|l_n|>0$.
+Here $|l|^2\ge 2|l_n|$ by integrality and the zero sum.
+The zero-lift term of $F_0$ has spatial factor
+$e^{-TmD^2/n}(D/\sin\pi D)^m$. After removing this term and
+a common scalar, the relative error is exponentially small
+with the required derivatives, by the Gaussian gap and
+confluence as in \cite[Appendix A]{P}.
+Thus $\partial_T\partial_D^2\log F_0$ tends to $-2m/n$
+as $T\to\infty$.
+
+\subsection{A Schwarzian inequality}
+The two-column construction also gives a differential inequality
+for ratios of winding coefficients. For integers $a<b$ put
+$U=P_b/P_a$. Then everywhere on the real line
+\begin{equation}\label{eq:sch}
+ U'>0,\quad U''>0,\qquad
+ \Sp U:=\frac{U'''}{U'}-\frac32\left(\frac{U''}{U'}\right)^2<0 .
+\end{equation}
+Indeed the lists $P_a,P_b$ and $P_a,xP_a,P_b,xP_b$ have positive
+initial Wronskians by Proposition~\ref{prop:weak} and
+Lemma~\ref{lem:wr}. Divide by $P_a$. Orders two and three give
+the first two signs. At order four
+$\Wr(1,x,U,xU)=3(U'')^2-2U'U'''$.
+In particular $(U')^{-1/2}$ is strictly convex, and the same
+is true of the inverse square root of the absolute derivative
+after reversing the moving turn.
+
+\section*{Checks and disclosure}
+The accompanying exact calculation uses twelve finite walks
+with $2\le n\le7$ and $L=2,4$. It tests 33,600 solid minors
+and makes 9,858 polynomial comparisons at integer nodes,
+with more nodes than the degree in each identity. A separate
+rational calculation tests reordering and simultaneous division
+on all 1,013 nonempty root subsets for examples with one
+through nine factors. The proofs use none of these tests.
+
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{M} C.~Caruso, \emph{Two moving points on central edges of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d2f69104eb76a26e92ebd4020fae23fa3c991242/paper/su-motion.pdf}{revision \texttt{d2f6910}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-neighbors.pdf}{revision \texttt{0d11ce1}}.
+\bibitem{TP} C.~Caruso, \emph{Strict total positivity of winding coefficients on a continuous line}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/600b2c14565c1c92743cbf15093ea84cf156081c/paper/winding-tp.pdf}{revision \texttt{600b2c1}}.
+\bibitem{FZ} S.~Fomin and A.~Zelevinsky, \emph{Total positivity:
+tests and parametrizations}, \arxiv{math/9912128}.
+\bibitem{LP} T.~Lam and P.~Pylyavskyy, \emph{Total positivity in
+loop groups I: whirls and curls}, \arxiv{0812.0840}.
+\end{thebibliography}
+\end{document}

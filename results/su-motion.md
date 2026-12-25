@@ -10,6 +10,12 @@ its index moves in the same direction, staying farther from the
 projection. The result covers every positive time and all 25 left
 edges, with inversion giving the other 25.
 
+The subsequent [order theorem](su-order.md) proves uniqueness of
+each location over the entire edge in every degree. Its strict
+increase of the winding mean is in the spatial variable. The
+additional comparison and strict motion in time here use the
+finite-degree estimates.
+
 ## What moves
 
 Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$

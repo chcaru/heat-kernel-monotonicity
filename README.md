@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [All consecutive central edges](paper/su-projections.pdf) · [Moving minima](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Moving minima](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -36,6 +36,24 @@ $0 < D \le 1/m$, the exact integral and the sharp slope and
 ratio bounds. The [standalone statements](lean/FirstFootStatement.lean)
 spell out the probability sums. The first-edge paper gives the short
 block estimate used in Lean. The higher-edge results are analytic.
+
+### Total positivity of the edge law and a Hessian inequality on SU(n)
+
+[Paper](paper/su-order.pdf) · [Source](paper/su-order.tex) · [Proof and checks](results/su-order.md)
+
+For **every n ≥ 2 and every positive time**, the winding mean is
+strictly increasing in the moving turn D, even with arbitrary
+fixed values of the other turns. Each cumulative probability
+has strictly negative derivative. The masses and the negatives of
+the cumulative derivatives form strictly totally positive kernels
+of every order. This gives the sharp directional inequality
+$\partial_T\partial_D^2\log F> -2(n-1)/n$ for heat.
+
+On every inner central edge, the corrected minimum and the zero
+of the mixed derivative are now both **unique on the whole edge
+for all times**. The proof removes any finite list of roots in
+a walk model before taking a Gaussian limit. It uses no degree
+cutoff or sign certificate.
 
 ### Two moving points on central edges of SU(n)
 

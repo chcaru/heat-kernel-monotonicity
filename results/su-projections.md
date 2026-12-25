@@ -45,7 +45,9 @@ $$
 
 The [minimum of the corrected profile](su-winding.md) instead
 solves the equation for the integral from zero to $T$ of the deficit.
-The two motions are separate questions at intermediate times.
+The [order theorem](su-order.md) gives uniqueness of each location
+on the entire edge for every degree and time. Their strict ordering
+and motion are proved in [degrees 4 through 12](su-motion.md).
 
 ## Proof map
 

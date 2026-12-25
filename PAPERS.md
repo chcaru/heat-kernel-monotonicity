@@ -131,6 +131,29 @@ d! πᵈ in the interior quotient. The [independent character check](verify/chec
 includes an explicit SU(4) example.
 Check the literature before making a priority claim.
 
+### Total positivity of the edge law and a Hessian inequality on SU(n)
+
+[Paper](paper/su-order.pdf) · [Source](paper/su-order.tex) · [Proof and checks](results/su-order.md)
+
+A separate analysis and probability candidate. This gives
+all-order strict total positivity for the masses and threshold
+densities of the edge law, even at arbitrary fixed eigenangles.
+It implies a sharp directional inequality for the inverse-time
+derivative of log heat and global uniqueness of both edge locations.
+The proof works independently of the comparison at the projection.
+Only the displacement part of Corollary 1.2 uses that comparison.
+For submission, consider combining the Gaussian determinant
+preliminaries with the [winding minors paper](paper/winding-tp.pdf).
+The results for distinct sources in that paper have separate scope.
+
+Review the support and parity in Lemmas 3.1–3.2, the exact
+hypotheses of the periodic factorization and the order of roots
+in Lemma 4.1. Check simultaneous division before confluence, the
+appended columns in Proposition 5.1, the jet argument in Lemma 6.1
+and the sign for derivative rows of the mass kernel.
+The claim on the group is for the specified commuting direction.
+The all-time motion in the next paper is a further question.
+
 #### Two moving points on central edges of SU(n)
 
 [Paper](paper/su-motion.pdf) · [Source](paper/su-motion.tex) · [Proof and checks](results/su-motion.md)
@@ -686,10 +709,12 @@ and the interval primitives they import.
   image of a central quotient is nontrivial, what is its separation
   profile before the uniform density window?
 - The [comparison at every foot](paper/su-projections.pdf) controls
-  E[Lⱼ] up to D = j/(n−1) on the left half. Can the
-  [moving minimum and single crossing](paper/su-motion.pdf)
-  theorem be proved analytically in all degrees? Are its two
-  differential inequalities valid for n ≥ 13?
+  E[Lⱼ] up to D = j/(n−1) on the left half.
+  [Total positivity](paper/su-order.pdf) gives unique locations
+  for all times. Can their [strict ordering and motion](paper/su-motion.pdf)
+  be proved analytically in all degrees? Are the two differential
+  inequalities for motion valid for n ≥ 13?
+  Does the sharp Hessian bound extend to every torus direction?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
