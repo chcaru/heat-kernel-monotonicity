@@ -66,6 +66,51 @@ theorem mixed (hm : 2 ≤ m) (ht : 0 < t) (hl : FirstLaw m ht L) :
   filter_upwards [lt_mem_nhds ht] with s hs
   rw [spatial,(profile_deriv hm' hs hy hu).deriv,mul_div_assoc]
 
+/-- The Euclidean Gaussian correction about the projection D = 1/m.
+Its first derivative vanishes at the projection itself. -/
+def corrected (m : ℕ) (t y : ℝ) :=
+  exp (t*m/(m+1)*(y-1/(m:ℝ))^2) * profile m t y
+
+def slope (m : ℕ) (y t : ℝ) := deriv (fun u => log (corrected m t u)) y
+
+theorem corrected_pos (hm : 0 < m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1) :
+    0 < corrected m t y :=
+  mul_pos (exp_pos _) (positive hm ht hy hu)
+
+theorem corrected_deriv (hm : 0 < m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1) :
+    HasDerivAt (fun u => log (corrected m t u))
+      (2*t*y + score m y t - m*(cos (π*y)*π / sin (π*y))) y := by
+  have hd := (((hasDerivAt_id' y).sub_const (1/(m:ℝ))).pow 2).const_mul (t*m/(m+1))
+  refine ((hd.fun_add (profile_deriv hm ht hy hu)).congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [lt_mem_nhds hy,gt_mem_nhds hu] with u h0 h1
+    rw [corrected,Real.log_mul (exp_pos _).ne' (positive hm ht h0 h1).ne',Real.log_exp]
+    rfl
+  · have hp : 0 < (m:ℝ) := by exact_mod_cast hm
+    norm_num
+    field_simp
+    ring
+
+theorem log_slope (hm : 0 < m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1) :
+    HasDerivAt (fun u => log (corrected m t u)) (slope m y t) y :=
+  (corrected_deriv hm ht hy hu).differentiableAt.hasDerivAt
+
+theorem mixed_at (hm : 2 ≤ m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1)
+    (hl : LawAt m ht y L) :
+    HasDerivAt (slope m y) (2*(L.mean-1)) t := by
+  have hd := ((hasDerivAt_id' t).const_mul 2).mul_const y
+  have h := (hd.fun_add (at_turn hm ht hy hu hl)).sub_const (m*(cos (π*y)*π / sin (π*y)))
+  rw [show 2*1*y + 2*(L.mean-1-y) = 2*(L.mean-1) by ring] at h
+  apply h.congr_of_eventuallyEq
+  filter_upwards [lt_mem_nhds ht] with s hs
+  exact (corrected_deriv (by omega) hs hy hu).deriv
+
+theorem slope_projection (hm : 2 ≤ m) (ht : 0 < t) :
+    slope m (foot (m+1)) t = spatial m t := by
+  have hm' : 0 < m := by omega
+  obtain ⟨hy,hu⟩ := foot_open hm
+  rw [slope,spatial,(corrected_deriv hm' ht hy hu).deriv,
+    (profile_deriv hm' ht hy hu).deriv,mul_div_assoc (2*t),correction hm']
+
 end Mixed
 
 end

@@ -42,8 +42,8 @@ theorem first_spread (ht : 0 < T) : 0 < centerSpan (m.X T) 1 1 (farLabel n) := b
     (mem_reps.mpr (by omega))
   have hv := m.terminal_center (a := 1) (by decide) (by omega) (farLabel n)
     (mem_reps.mpr (by unfold farLabel; omega))
-  have hl : 0 < profile n 1 1-profile n 1 (farLabel n) := by
-    have hp := foot_range hn
+  have hl : 0 < profile n m.turn.val 1 1-profile n m.turn.val 1 (farLabel n) := by
+    have hp := And.intro m.turn.pos (m.turn.half hn)
     have h2 : 2 ≤ farLabel n := by unfold farLabel; omega
     unfold profile
     split_ifs <;> first | omega | linarith [hp.1,hp.2]
@@ -58,25 +58,24 @@ theorem first_spread (ht : 0 < T) : 0 < centerSpan (m.X T) 1 1 (farLabel n) := b
 theorem first_accel (ht : 0 < T) : 0 < pairCenter (m.F T) 1 1 :=
   (m.first_range ht).strict (m.row T ht) (m.law T ht) (m.first_spread ht)
 
-theorem first_initial : pairCenter (m.v 0) 1 1 = 2*foot n := by
+theorem first_initial : 2*m.turn.val ≤ pairCenter (m.v 0) 1 1 := by
   have hn : (4:ℝ) ≤ n := by exact_mod_cast m.degree
   have hn0 : (0:ℝ) < n := by linarith
-  have hn' : (0:ℝ) < n-1 := by linarith
-  norm_num [pairCenter, m.initial, baseSpeed, foot]
+  norm_num [pairCenter, m.initial, baseSpeed]
   field_simp
-  ring
+  linarith only [m.turn.scaled m.degree]
 
 /-- The strict derivative needed at the boundary point of the strip. -/
-theorem first_speed (ht : 0 < T) : 2*foot n < pairCenter (m.v T) 1 1 := by
+theorem first_speed (ht : 0 < T) : 2*m.turn.val < pairCenter (m.v T) 1 1 := by
   have hc : ContinuousOn (fun t => pairCenter (m.v t) 1 1) (Set.Icc 0 T) :=
     (((m.cont_v 1).add (m.cont_v (1-1))).div_const _).mono Set.Icc_subset_Ici_self
   obtain ⟨s,hs,he⟩ := exists_hasDerivAt_eq_slope _ (fun t => pairCenter (m.F t) 1 1)
     ht hc (fun t h => m.accel_center 1 1 t h.1)
   have h := m.first_accel hs.1
-  rw [he,m.first_initial,sub_zero] at h
-  rwa [lt_div_iff₀ ht,zero_mul,sub_pos] at h
+  rw [he,sub_zero,lt_div_iff₀ ht,zero_mul,sub_pos] at h
+  exact m.first_initial.trans_lt h
 
-theorem first_position (ht : 0 < T) : 2*foot n*T < pairCenter (m.X T) 1 1 := by
+theorem first_position (ht : 0 < T) : 2*m.turn.val*T < pairCenter (m.X T) 1 1 := by
   obtain ⟨s,hs,he⟩ := exists_hasDerivAt_eq_slope _ (fun t => pairCenter (m.v t) 1 1)
     ht ((m.continuous_center 1 1).mono Set.Icc_subset_Ici_self)
     (fun t h => m.velocity_center 1 1 t h.1)

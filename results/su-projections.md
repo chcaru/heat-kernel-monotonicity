@@ -112,10 +112,18 @@ $D=2/5$ the mixed derivative lies between −0.03782095 and
 feet and the [first-edge guide](su-mean.md) for the interior
 comparison, vacancy test and contour checks.
 
-The [Lean development](../lean/README.md) proves the first-foot
-mean bound and the mixed identity for its normalized Gaussian
-coefficient. It also proves the interior increase of the traceless
-lattice sum along a minimal segment. The higher projections, the
-time integral, the asymptotic zero, the identification with group
-heat and the geometric interpretation are analytic. The first-edge
+The [Lean development](../lean/README.md#the-first-segment-and-its-sharp-limits)
+proves the mean bound, mixed identity and exact time integral for
+$j=1$ and $0<D\le1/m$. The corrected logarithmic slope and each
+ratio between two ordered turns decrease bijectively onto the open
+intervals in the corollary. The slope limits at zero and infinity
+hold throughout $0<D<1$. For the short physical time limit, two
+real tilts cancel winding zero and two more bound the remainder,
+including its score. This gives a separate proof from the
+coalescing Vandermonde calculation.
+
+Lean also proves the interior increase of the traceless lattice sum
+along a minimal segment. The higher edges, the asymptotic motion of
+the zero, the identification with group heat and the geometric
+interpretation use the paper's analytic arguments. The first-edge
 block estimate used in Lean is in the [shorter argument](../paper/su-mean.pdf).

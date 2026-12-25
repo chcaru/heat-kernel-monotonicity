@@ -50,16 +50,21 @@ theorem foot_open (hm : 2 ≤ m) : 0 < foot (m+1) ∧ foot (m+1) < 1 := by
   have hp : 1 < (m:ℝ) := by exact_mod_cast hm
   exact ⟨by positivity,(div_lt_one (by positivity)).mpr hp⟩
 
-theorem Common.pin (h : Common Y) (ht : 0 < t) (hm : 2 ≤ m) {L : IntegerLaw}
-    (hl : FirstLaw m ht L) (c : ℝ) :
-    pinning (Y.X t) (P m ht c (foot (m+1))) (B m ht c (foot (m+1)))
-      (slopeAt Y t (foot (m+1))) c L := by
+theorem Common.pin_at (h : Common Y) (ht : 0 < t) (hm : 2 ≤ m) {L : IntegerLaw}
+    (hy : 0 < y) (hu : y < 1) (hl : LawAt m ht y L) (c : ℝ) :
+    pinning (Y.X t) (P m ht c y) (B m ht c y)
+      (slopeAt Y t y) c L := by
   obtain ⟨Z,hz,hd⟩ := hl
   have hZ := (DualHeat.lower_exists_unique (by omega : 0 < m) ht).unique hz (h.spec ht (by omega))
   subst Z
-  obtain ⟨hy,hu⟩ := foot_open hm
   intro i
   exact neg_injective ((h.trace ht (by omega) hy hu c i).unique (hd i))
+
+theorem Common.pin (h : Common Y) (ht : 0 < t) (hm : 2 ≤ m) {L : IntegerLaw}
+    (hl : FirstLaw m ht L) (c : ℝ) :
+    pinning (Y.X t) (P m ht c (foot (m+1))) (B m ht c (foot (m+1)))
+      (slopeAt Y t (foot (m+1))) c L :=
+  h.pin_at ht hm (foot_open hm).1 (foot_open hm).2 hl c
 
 end Mixed
 

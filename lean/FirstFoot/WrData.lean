@@ -15,17 +15,18 @@ open Jets IntegerLaw Laurent Contour RayCount Sampling
 
 structure Data (m : ℕ) where
   degree : 3 ≤ m
+  turn : EdgeTurn (m+1)
   f : Heat (m+2)
   g : Heat (m+2)
   Y : Jets.Path m
   X : Jets.Path (m+1)
   Z : Jets.Path (m+2)
   H : Products Y 0 f.trim.trim g.trim.trim
-  A : Products X (foot (m+1)) g.trim f.trim
-  V : Products Z (2*foot (m+1)) f g
+  A : Products X turn.val g.trim f.trim
+  V : Products Z (2*turn.val) f g
   flat : ∀ i : ℤ, 0 ≤ i → i < m → Tendsto (fun t => Y.X t i/t) atTop (𝓝 1)
   terminal : ∀ i : ℤ, 0 ≤ i → i < m+1 →
-    Tendsto (fun t => X.X t i/t) atTop (𝓝 (if i = m then 1+2*foot (m+1) else 1))
+    Tendsto (fun t => X.X t i/t) atTop (𝓝 (if i = m then 1+2*turn.val else 1))
 
 namespace Data
 
@@ -33,6 +34,7 @@ variable {m : ℕ} (h : Data m) {t : ℝ}
 
 def cooling : Cooling.Data m where
   degree := h.degree
+  turn := h.turn
   Y := h.Y
   X := h.X
   Z := h.Z
@@ -48,7 +50,7 @@ def cooling : Cooling.Data m where
 def M := h.cooling.triple.motion
 
 theorem neighboring (ht : 0 < t) (A : Deformation (h.M.P ht))
-    (ha : Turn h.f t (foot (m+1)) (h.M.first t) A) :
+    (ha : Turn h.f t h.turn.val (h.M.first t) A) :
     ∃ b : ℝ, 0 < b ∧ h.M.AdjacentMinor h.cooling.triple.lower h.cooling.triple.upper ht A.B b := by
   let c := h.M.first t
   obtain ⟨u,hu,hH⟩ := h.H.tilt ht c

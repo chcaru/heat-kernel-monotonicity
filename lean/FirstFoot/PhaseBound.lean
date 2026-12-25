@@ -32,14 +32,14 @@ theorem sides (ht : 0 < T) (hy : OrderedLift m T Y) (hf : Folded m Y 1) :
 
 theorem phase_bound (ht : 0 < T) (hy : OrderedLift m T Y) (hf : Folded m Y 1)
     {g H : ℤ → ℝ} (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i/2 = g i+foot n-H i)
+    (hd : ∀ i, M.v T i/2 = g i+M.turn.val-H i)
     (hh : ∀ i, TiltMean Y (M.X T i) (H i))
     (hθ : θ ∈ Set.Ioo 0 π) (hφ : φ ∈ Set.Ioo 0 π) :
     0 ≤ centeredPhase (M.X T) (M.first T) φ ∧
     centeredPhase Y (M.first T) θ / sin θ +
       centeredPhase (M.X T) (M.first T) φ / sin φ ≤
-        (2*foot n-pairCenter (M.v T) 1 1) / (2*cosh (M.halfGap T)) ∧
-    (2*foot n-pairCenter (M.v T) 1 1) / (2*cosh (M.halfGap T)) < 0 := by
+        (2*M.turn.val-pairCenter (M.v T) 1 1) / (2*cosh (M.halfGap T)) ∧
+    (2*M.turn.val-pairCenter (M.v T) 1 1) / (2*cosh (M.halfGap T)) < 0 := by
   obtain ⟨r,hr,hs⟩ := M.sides ht hy hf
   have hu := valid_cos (Set.Ioo_subset_Ico_self hθ)
   have hv := valid_cos (Set.Ioo_subset_Ico_self hφ)
@@ -48,7 +48,7 @@ theorem phase_bound (ht : 0 < T) (hy : OrderedLift m T Y) (hf : Folded m Y 1)
   obtain ⟨hj,hj'⟩ := Count.fold_regular ht (M.row T ht).toOrderedLift le_rfl (by norm_num) hv
     (M.corrected_eval ht hg).1
   have heq := M.normal_eq ht hy hg hd hh
-  have hn : 2*foot n-pairCenter (M.v T) 1 1 < 0 := sub_neg.mpr (M.first_speed ht)
+  have hn : 2*M.turn.val-pairCenter (M.v T) 1 1 < 0 := sub_neg.mpr (M.first_speed ht)
   have hd' := heq.trans_lt (mul_neg_of_pos_of_neg (by norm_num) hn)
   have h := transfer_bound ht (M.halfGap_mem ht) hr hu hv hs hi hj hd'
   have h' := (sign_transfer ht (M.halfGap_mem ht) hr hu hv hs hi hj hd').1

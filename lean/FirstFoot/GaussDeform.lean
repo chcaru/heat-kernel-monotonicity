@@ -51,7 +51,9 @@ def middle (m : ℕ) (ht : 0 < t) (y : ℝ) : Coeff := (coefficients m 1 m ht 0)
 def weights (m : ℕ) (ht : 0 < t) (y x : ℝ) : Coeff :=
   (middle m ht y 0)⁻¹ • stretch x (middle m ht y)
 
-def tau (m : ℕ) (ht : 0 < t) (x h : ℝ) := stein (weights m ht (foot (m+1)+h) x)
+def tauAt (m : ℕ) (ht : 0 < t) (D x h : ℝ) := stein (weights m ht (D+h) x)
+
+def tau (m : ℕ) (ht : 0 < t) (x h : ℝ) := tauAt m ht (foot (m+1)) x h
 
 theorem actual_weights (m : ℕ) (ht : 0 < t) (c y x h : ℝ) :
     atRadius (x-c) ((coefficients m 1 (m+1) ht c).normal y h) =

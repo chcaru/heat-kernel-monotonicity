@@ -1,7 +1,8 @@
 /-
-First-foot mean inequality for the Gaussian determinant law in su-mean.tex.
-The unconditional results begin in section FirstFootTheorem below.
+First-segment and first-foot mean inequalities for the Gaussian determinant law.
+The unconditional results begin in section FirstSegment below.
 -/
+import FirstFoot.SharpRange
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
@@ -26,7 +27,7 @@ moment and can have different distributions. -/
 theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (m.X T) (correction g))
-    (hd : ∀ i, m.v T i / 2 = g i + foot n - (r i).mean)
+    (hd : ∀ i, m.v T i / 2 = g i + m.turn.val - (r i).mean)
     (hmix : p.Mixture q η d r)
     (hreg : HasSum (fun i => d i * (g i - 1)) (-η/2 * ((q.mean-1) + (v.mean-1))))
     (hη : 0 < η) (hH : q.mean < 1) (hV : 1 < v.mean)
@@ -38,7 +39,7 @@ theorem mean_lt_one_of_analytic_data {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 
       (∫ z, ∑ i ∈ range n, K z (m.X T i - x z) * m.residual T g i ∂μ)) :
     p.mean < 1 := by
   rw [← p.tailMean_eq]
-  refine mean_of_motion m ht (h := fun i => (r i).mean) hg hd p.tails.summable
+  refine mean_of_motion m ht (cdf := p.cdf) (h := fun i => (r i).mean) hg hd hmix.nonneg
     ?_ hreg hη (sub_neg.mpr hH) (sub_pos.mpr hV) μ x K hx hk harc
   rw [p.tailMean_eq]
   exact hmix.centered_mean
@@ -50,7 +51,7 @@ circle-to-line comparison are theorems. -/
 theorem mean_lt_one_of_arc {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {p q v : IntegerLaw} {r : ℤ → IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (m.X T) (correction g))
-    (hd : ∀ i, m.v T i / 2 = g i + foot n - (r i).mean)
+    (hd : ∀ i, m.v T i / 2 = g i + m.turn.val - (r i).mean)
     (hatoms : ∀ j, HasSum (fun i => d i * (r i).mass j) (p.mass j - η*q.mass j))
     (hreg : HasSum (fun i => d i * (g i - 1)) (-η/2 * ((q.mean-1) + (v.mean-1))))
     (hη : 0 < η) (hH : q.mean < 1) (hV : 1 < v.mean)
@@ -68,10 +69,10 @@ For the heat application the trajectories have degrees n−1, n, n+1.
 Only the displayed analytic data remain as inputs. -/
 theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {p : IntegerLaw} {d g : ℤ → ℝ} {η : ℝ}
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hcdf : ∀ j, HasSum (fun i => d i * vacancy (Y.X T) (M.X T i) j)
       (p.cdf j - η*M.emptyAt Y Z ht j))
     (hreg : HasSum (fun i => d i * (g i - 1))
@@ -86,7 +87,7 @@ theorem mean_lt_one_of_products {n m r : ℕ} (M : Motion n)
   have he := M.vacancy_sum Y Z ht
   have hs := hmix.total (Y.row T ht) ht he
   rw [← p.tailMean_eq]
-  refine mean_of_motion M ht (h := fun i => (M.tilts Y ht i).mean) hg hd p.tails.summable
+  refine mean_of_motion M ht (cdf := p.cdf) (h := fun i => (M.tilts Y ht i).mean) hg hd ha.nonneg
     ?_ hreg hη (sub_neg.mpr hH) (sub_pos.mpr hV) μ x
     (fun z => Circle.K T (Real.cos (θ z))) hx
     (ha.angle.mono fun _ hz => (Circle.valid_cos hz).kernel ht)
@@ -99,10 +100,10 @@ adjacent determinant identity on the first annulus. The CDF and arc
 coefficients use the very same test series. -/
 theorem mean_lt_one_of_coefficients {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {p : IntegerLaw} {B g : ℤ → ℝ} {a : ℝ}
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hw : M.MinorIdentity Y Z ht B a)
     (hcdf : ∀ j, HasSum (fun i => M.weights T B i * vacancy (Y.X T) (M.X T i) j)
       (p.cdf j - M.eta Y Z ht a * M.emptyAt Y Z ht j))
@@ -116,10 +117,10 @@ theorem mean_lt_one_of_coefficients {n m r : ℕ} (M : Motion n)
 All integer labels have positive mass and the mean is strictly below one. -/
 theorem mean_lt_one_of_minor {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {B g : ℤ → ℝ} {a : ℝ}
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hw : M.MinorIdentity Y Z ht B a)
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
     (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
@@ -136,10 +137,10 @@ every real tilt, normalization and the bilinear adjacent-minor equation.
 The trajectories, their adjacent velocities and the arc are still inputs. -/
 theorem mean_lt_one_of_derivative {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {x θ : Ω → ℝ}
     (hx : ∀ᵐ z ∂μ, InStrip n T (fun i : ℕ => M.X T i) (x z))
@@ -156,10 +157,10 @@ prescribed strip and a condition on its top endpoint are required for
 the contour argument. -/
 theorem mean_lt_one_of_graph {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
     {x : ℝ → ℝ} (hc : ContinuousOn x (Set.Icc 0 Real.pi))
     (htop : Inside (M.X T) (x Real.pi))
@@ -187,10 +188,10 @@ inequalities, real boundary data and the two normalized phase
 bounds. The real curve and its bounds are proved from them. -/
 theorem mean_lt_one_of_rays {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
     {a : ℝ → ℝ → ℝ} {ρ β : ℝ}
     (hphase : Contour.PhaseData (M.X T) (Contour.field (M.first T) A.B) a ρ β) :
@@ -203,10 +204,10 @@ theorem mean_lt_one_of_rays {n m r : ℕ} (M : Motion n)
 All phase, directional and contour conclusions follow in the proof. -/
 theorem mean_lt_one_of_interlacing {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
     {U : ℤ → ℝ} (hu : RayCount.Gaps (M.X T) U)
     (hf : RayCount.Splits U (M.first T) (Contour.field (M.first T) A.B)) :
@@ -218,10 +219,10 @@ theorem mean_lt_one_of_interlacing {n m r : ℕ} (M : Motion n)
 information and the contour without any of them as hypotheses. -/
 theorem mean_lt_one_of_adjacent_minor {n m r : ℕ} (M : Motion n)
     (Y : Trajectory m) (Z : Trajectory r) {T : ℝ} (ht : 0 < T)
-    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent (foot n) M.trajectory Z)
+    (hm : 3 ≤ m) (hy : Y.flatEnd) (hz : Adjacent M.turn.val M.trajectory Z)
     {g : ℤ → ℝ} {b : ℝ} (A : Laurent.Deformation (M.P ht))
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (hd : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b)
     (hn : m+r = 2*n) :
     ∃ p : IntegerLaw, (∀ j, HasDerivAt (M.steinAt Y ht A j) (-p.cdf j) 0) ∧
@@ -253,7 +254,7 @@ factorizations, terminal positions and the local turn variation suffice.
 Both determinant identities are consequences. -/
 theorem mean_lt_one_of_wronskians {m : ℕ} (h : Wronskians.Data m) {T : ℝ} (ht : 0 < T)
     (A : Laurent.Deformation (h.M.P ht))
-    (ha : Wronskians.Turn h.f T (foot (m+1)) (h.M.first T) A) :
+    (ha : Wronskians.Turn h.f T h.turn.val (h.M.first T) A) :
     ∃ p : IntegerLaw, (∀ j, HasDerivAt (h.M.steinAt h.cooling.triple.lower ht A j)
       (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 := by
   obtain ⟨b,hb,hw⟩ := h.neighboring ht A ha
@@ -262,7 +263,7 @@ theorem mean_lt_one_of_wronskians {m : ℕ} (h : Wronskians.Data m) {T : ℝ} (h
 /-- The differentiated tail now uses the Gaussian determinant
 coefficients, with no freely chosen deformation or scalar heat data. -/
 theorem mean_lt_one_of_gaussian_products {m : ℕ} (h : Gaussian.Data m) {T : ℝ} (ht : 0 < T) :
-    ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tau m ht (h.Y.X T j))
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tauAt m ht h.turn.val (h.Y.X T j))
       (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 := by
   obtain ⟨A,ha,he⟩ := h.inputs ht
   obtain ⟨p,hp,hf,hm⟩ := mean_lt_one_of_wronskians h.wr ht A ha
@@ -270,6 +271,16 @@ theorem mean_lt_one_of_gaussian_products {m : ℕ} (h : Gaussian.Data m) {T : �
 
 /-- The terminal slopes and initial velocities follow from the
 three real product identities on ordered paths. -/
+theorem mean_lt_one_of_zero_products_at {m : ℕ} (hm : 3 ≤ m) (D : EdgeTurn (m+1))
+    {Y : Jets.Path m} {X : Jets.Path (m+1)} {Z : Jets.Path (m+2)}
+    (hy : Gaussian.Product Y m 0 (m+1) D.val)
+    (hx : Gaussian.Product X m 1 m D.val)
+    (hz : Gaussian.Product Z m 2 (m+1) D.val)
+    {T : ℝ} (ht : 0 < T) :
+    ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tauAt m ht D.val (Y.X T j))
+      (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_gaussian_products (Terminal.data hm D hy hx hz) ht
+
 theorem mean_lt_one_of_zero_products {m : ℕ} (hm : 3 ≤ m)
     {Y : Jets.Path m} {X : Jets.Path (m+1)} {Z : Jets.Path (m+2)}
     (hy : Gaussian.Product Y m 0 (m+1) (foot (m+1)))
@@ -278,22 +289,29 @@ theorem mean_lt_one_of_zero_products {m : ℕ} (hm : 3 ≤ m)
     {T : ℝ} (ht : 0 < T) :
     ∃ p : IntegerLaw, (∀ j, HasDerivAt (Gaussian.tau m ht (Y.X T j))
       (-p.cdf j) 0) ∧ p.Full ∧ p.mean < 1 :=
-  mean_lt_one_of_gaussian_products (Terminal.data hm hy hx hz) ht
+  mean_lt_one_of_zero_products_at hm (.projection (by omega)) hy hx hz ht
 
 open ThetaRows
 
 /-- A cycle of strict alternating signs for each size, at every time,
 implies existence, uniqueness, full support and the strict mean bound
 for the law defined by the differentiated determinant tail. -/
+theorem mean_lt_one_of_alternation_at {m : ℕ} (hm : 3 ≤ m) (D : EdgeTurn (m+1))
+    (h : ∀ r : ℕ, r ≤ 2 → Good m r D.val)
+    {T : ℝ} (ht : 0 < T) :
+    ∃ p : IntegerLaw, LawAt m ht D.val p ∧ (∀ q, LawAt m ht D.val q → q = p) ∧
+      p.Full ∧ p.mean < 1 := by
+  obtain ⟨Y,X,Z,hy,hx,hz⟩ := products_at D h hm
+  obtain ⟨p,hp,hf,he⟩ := mean_lt_one_of_zero_products_at hm D hy hx hz ht
+  have hl : LawAt m ht D.val p :=
+    ⟨Y.X T,lower_of_product (by omega) (h 0 (by decide)) hy ht,hp⟩
+  exact ⟨p,hl,fun q hq => hq.unique (h 0 (by decide)) (by omega) hl,hf,he⟩
+
 theorem mean_lt_one_of_alternation {m : ℕ} (hm : 3 ≤ m) (h : Three m)
     {T : ℝ} (ht : 0 < T) :
     ∃ p : IntegerLaw, FirstLaw m ht p ∧ (∀ q, FirstLaw m ht q → q = p) ∧
-      p.Full ∧ p.mean < 1 := by
-  obtain ⟨Y,X,Z,hy,hx,hz⟩ := h.products hm
-  obtain ⟨p,hp,hf,he⟩ := mean_lt_one_of_zero_products hm hy hx hz ht
-  have hl : FirstLaw m ht p :=
-    ⟨Y.X T,lower_of_product (by omega) (h 0 (by decide)) hy ht,hp⟩
-  exact ⟨p,hl,fun q hq => hq.unique (h 0 (by decide)) (by omega) hl,hf,he⟩
+      p.Full ∧ p.mean < 1 :=
+  mean_lt_one_of_alternation_at hm (.projection (by omega)) h ht
 
 /-- It suffices to exhibit cycles at arbitrarily small positive times.
 The bilinear heat equation propagates the signs one degree at a time. -/
@@ -303,17 +321,226 @@ theorem mean_lt_one_of_seeds {m : ℕ} (hm : 3 ≤ m) (h : Parabolic.Seeds m)
       p.Full ∧ p.mean < 1 :=
   mean_lt_one_of_alternation hm (h.three (by omega)) ht
 
+section FirstSegment
+
+variable {n : ℕ} {T D : ℝ}
+
+/-- The positive half-open edge interval ends at the first projection. -/
+def firstInterval (n : ℕ) := Set.Ioc (0:ℝ) (1 / ((n-1:ℕ):ℝ))
+
+theorem firstInterval_open (hn : 4 ≤ n) (hD : D ∈ firstInterval n) :
+    D ∈ Set.Ioo (0:ℝ) 1 := by
+  have h := (Terminal.foot_range (show 3 ≤ n-1 by omega)).2
+  rw [Edge.foot_eq] at h
+  exact ⟨hD.1,hD.2.trans_lt h⟩
+
+/-- The same structural argument works on the whole segment, for all times. -/
+theorem first_segment (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    ∃ p : IntegerLaw, LawAt (n-1) ht D p ∧ (∀ q, LawAt (n-1) ht D q → q = p) ∧
+      p.Full ∧ p.mean < 1 := by
+  have hm : 3 ≤ n-1 := by omega
+  let d : EdgeTurn (n-1+1) := ⟨D,hD.1,by rw [Edge.foot_eq]; exact hD.2⟩
+  have hr := DualHeat.rotor_ne hD.1 (firstInterval_open hn hD).2
+  exact mean_lt_one_of_alternation_at hm d
+    (fun r _ => DualHeat.all_turns (by omega : 0 < n-1) hr r) ht
+
+theorem segment_law_exists_unique (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    ∃! p : IntegerLaw, LawAt (n-1) ht D p := by
+  obtain ⟨p,hp,hu,_⟩ := first_segment hn ht hD
+  exact ⟨p,hp,hu⟩
+
+/-- The defining CDF alone selects the law, as for L₁ at the projection. -/
+noncomputable def L₁At (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) : IntegerLaw :=
+  (segment_law_exists_unique hn ht hD).exists.choose
+
+theorem L₁At_spec (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    LawAt (n-1) ht D (L₁At hn ht hD) :=
+  (segment_law_exists_unique hn ht hD).exists.choose_spec
+
+theorem segment_mean_of_law (hn : 4 ≤ n) {ht : 0 < T} (hD : D ∈ firstInterval n)
+    {p : IntegerLaw} (hp : LawAt (n-1) ht D p) : p.Full ∧ p.mean < 1 := by
+  obtain ⟨q,_,hu,hq⟩ := first_segment hn ht hD
+  rw [hu _ hp]
+  exact hq
+
+theorem mean_at_lt_one (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    (L₁At hn ht hD).mean < 1 :=
+  (segment_mean_of_law hn hD (L₁At_spec hn ht hD)).2
+
+theorem segment_paper_law (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n)
+    {A : ℝ → ℤ → ℝ} (hA : Edge.Represents (n-1) T A) :
+    Edge.PaperLawAt (n-1) T D A (L₁At hn ht hD) :=
+  (Edge.paperLawAt_iff (by omega) ht (firstInterval_open hn hD) hA).mpr (L₁At_spec hn ht hD)
+
+theorem segment_cdf (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n)
+    {Y : ℤ → ℝ} (hY : Lower (n-1) T Y)
+    {A : ℝ → ℤ → ℝ} (hA : Edge.Represents (n-1) T A) (j : ℤ) :
+    HasDerivAt (fun y => Edge.tail (A y) (Y j)) (-(L₁At hn ht hD).cdf j) D :=
+  (segment_paper_law hn ht hD hA).cdf (by omega) ht hY j
+
+theorem segment_paper_mean (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n)
+    {A : ℝ → ℤ → ℝ} (hA : Edge.Represents (n-1) T A) {p : IntegerLaw}
+    (hp : Edge.PaperLawAt (n-1) T D A p) : p = L₁At hn ht hD ∧ p.Full ∧ p.mean < 1 := by
+  have hf := (Edge.paperLawAt_iff (by omega) ht (firstInterval_open hn hD) hA).mp hp
+  exact ⟨(segment_law_exists_unique hn ht hD).unique hf (L₁At_spec hn ht hD),
+    segment_mean_of_law hn hD hf⟩
+
+/-- Differentiate the logarithm of the Gaussian-corrected profile in D and then T. -/
+theorem segment_mixed (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    HasDerivAt (Mixed.slope (n-1) D) (2*((L₁At hn ht hD).mean-1)) T :=
+  Mixed.mixed_at (by omega) ht hD.1 (firstInterval_open hn hD).2 (L₁At_spec hn ht hD)
+
+theorem segment_mixed_neg (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    deriv (Mixed.slope (n-1) D) T < 0 := by
+  rw [(segment_mixed hn ht hD).deriv]
+  exact mul_neg_of_pos_of_neg (by norm_num) (sub_neg.mpr (mean_at_lt_one hn ht hD))
+
+theorem segment_slope_strictAntiOn (hn : 4 ≤ n) (hD : D ∈ firstInterval n) :
+    StrictAntiOn (Mixed.slope (n-1) D) (Set.Ioi 0) :=
+  strictAntiOn_of_deriv_neg (convex_Ioi _)
+    (fun _ ht => (segment_mixed hn ht hD).continuousAt.continuousWithinAt)
+    (fun _ ht => segment_mixed_neg hn (interior_subset ht) hD)
+
+theorem segment_slope_neg (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    Mixed.slope (n-1) D T < 0 :=
+  SlopeLimit.corrected_neg (by omega) hD.1 (firstInterval_open hn hD).2
+    (segment_slope_strictAntiOn hn hD) ht
+
+theorem segment_pos (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    0 < Mixed.corrected (n-1) T D :=
+  Mixed.corrected_pos (by omega) ht hD.1 (firstInterval_open hn hD).2
+
+theorem segment_log_deriv (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    HasDerivAt (fun u => Real.log (Mixed.corrected (n-1) T u)) (Mixed.slope (n-1) D T) D :=
+  Mixed.log_slope (by omega) ht hD.1 (firstInterval_open hn hD).2
+
+/-- At every inverse time the corrected profile falls all the way to the projection. -/
+theorem segment_strictAntiOn (hn : 4 ≤ n) (ht : 0 < T) :
+    StrictAntiOn (Mixed.corrected (n-1) T) (firstInterval n) := by
+  have h : StrictAntiOn (fun u => Real.log (Mixed.corrected (n-1) T u)) (firstInterval n) := by
+    apply strictAntiOn_of_deriv_neg (convex_Ioc _ _)
+    · exact fun _ hu => (segment_log_deriv hn ht hu).continuousAt.continuousWithinAt
+    · intro u hu
+      rw [(segment_log_deriv hn ht (interior_subset hu)).deriv]
+      exact segment_slope_neg hn ht (interior_subset hu)
+  intro a ha b hb hab
+  exact (Real.log_lt_log_iff (segment_pos hn ht hb) (segment_pos hn ht ha)).mp (h ha hb hab)
+
+/-- Comparing two times gives a strict determinant inequality on the full rectangle. -/
+theorem segment_ratio (hn : 4 ≤ n) {a b : ℝ}
+    (ha : a ∈ firstInterval n) (hb : b ∈ firstInterval n) (hab : a < b) :
+    StrictAntiOn (fun t => Mixed.corrected (n-1) t b / Mixed.corrected (n-1) t a)
+      (Set.Ioi 0) := by
+  intro s hs t ht hst
+  let f (u : ℝ) := Real.log (Mixed.corrected (n-1) t u) - Real.log (Mixed.corrected (n-1) s u)
+  have hd (u : ℝ) (hu : u ∈ firstInterval n) :
+      HasDerivAt f (Mixed.slope (n-1) u t - Mixed.slope (n-1) u s) u :=
+    (segment_log_deriv hn ht hu).fun_sub (segment_log_deriv hn hs hu)
+  have hf : StrictAntiOn f (firstInterval n) := by
+    apply strictAntiOn_of_deriv_neg (convex_Ioc _ _)
+    · exact fun u hu => (hd u hu).continuousAt.continuousWithinAt
+    · intro u hu
+      rw [(hd u (interior_subset hu)).deriv]
+      exact sub_neg.mpr (segment_slope_strictAntiOn hn (interior_subset hu) hs ht hst)
+  have hat := segment_pos hn ht ha
+  have hbt := segment_pos hn ht hb
+  have has := segment_pos hn hs ha
+  have hbs := segment_pos hn hs hb
+  apply (Real.log_lt_log_iff (div_pos hbt hat) (div_pos hbs has)).mp
+  rw [Real.log_div hbt.ne' hat.ne',Real.log_div hbs.ne' has.ne']
+  have h := hf ha hb hab
+  unfold f at h
+  linarith only [h]
+
+end FirstSegment
+
+section SharpSegment
+
+variable {n : ℕ} {T D : ℝ}
+
+/-- The deficit is extended by zero off the physical range of inverse time. -/
+noncomputable def deficit (hn : 4 ≤ n) (hD : D ∈ firstInterval n) (t : ℝ) :=
+  if ht : 0 < t then 1 - (L₁At hn ht hD).mean else 0
+
+theorem deficit_pos (hn : 4 ≤ n) (hD : D ∈ firstInterval n) (ht : 0 < T) :
+    0 < deficit hn hD T := by
+  rw [deficit,dif_pos ht]
+  exact sub_pos.mpr (mean_at_lt_one hn ht hD)
+
+theorem segment_integral (hn : 4 ≤ n) (hD : D ∈ firstInterval n) :
+    IntegrableOn (deficit hn hD) (Set.Ioi 0) ∧
+      2 * (∫ t in Set.Ioi (0:ℝ), deficit hn hD t) = Sharp.totalDeficit (n-1) D := by
+  refine Sharp.integral (by omega) hD.1 (firstInterval_open hn hD).2 ?_
+    (fun _ ht => (deficit_pos hn hD ht).le)
+  intro t ht
+  apply (segment_mixed hn ht hD).congr_deriv
+  rw [deficit,dif_pos ht]
+  ring
+
+/-- The upper bound is the exact limit at infinite inverse time. -/
+theorem segment_sharp (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
+    0 < -Mixed.slope (n-1) D T ∧
+      -Mixed.slope (n-1) D T < Sharp.totalDeficit (n-1) D := by
+  have he := Sharp.slope_atTop (by omega : 0 < n-1) hD.1 (firstInterval_open hn hD).2
+  exact ⟨neg_pos.mpr (segment_slope_neg hn ht hD),neg_lt.mp
+    (Sharp.strict_end (segment_slope_strictAntiOn hn hD) he ht)⟩
+
+theorem segment_ratio_limits (hn : 4 ≤ n) {a b : ℝ}
+    (ha : a ∈ firstInterval n) (hb : b ∈ firstInterval n) (hab : a < b) :
+    let R := fun t => Mixed.corrected (n-1) t b / Mixed.corrected (n-1) t a
+    Tendsto R (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) ∧
+      Tendsto R atTop (nhds (Sharp.model (n-2) b / Sharp.model (n-2) a)) := by
+  refine ⟨Sharp.ratio_zero (by omega) ha.1 (firstInterval_open hn hb).2 hab ?_,?_⟩
+  · intro z hz
+    exact segment_slope_strictAntiOn hn ⟨ha.1.trans_le hz.1,hz.2.trans hb.2⟩
+  · rw [show n-1 = n-2+1 by omega]
+    exact Sharp.ratio_limit (n-2) ha.1 (firstInterval_open hn ha).2 hb.1
+      (firstInterval_open hn hb).2
+
+theorem segment_ratio_sharp (hn : 4 ≤ n) (ht : 0 < T) {a b : ℝ}
+    (ha : a ∈ firstInterval n) (hb : b ∈ firstInterval n) (hab : a < b) :
+    let r := Mixed.corrected (n-1) T b / Mixed.corrected (n-1) T a
+    Sharp.model (n-2) b / Sharp.model (n-2) a < r ∧ r < 1 :=
+  ⟨Sharp.strict_end (f := fun t => Mixed.corrected (n-1) t b / Mixed.corrected (n-1) t a)
+      (segment_ratio hn ha hb hab) (segment_ratio_limits hn ha hb hab).2 ht,
+    (div_lt_one (segment_pos hn ht ha)).mpr (segment_strictAntiOn hn ht ha hb hab)⟩
+
+/-- Every intermediate corrected slope occurs at exactly one positive inverse time. -/
+theorem segment_slope_range (hn : 4 ≤ n) (hD : D ∈ firstInterval n) :
+    Set.BijOn (Mixed.slope (n-1) D) (Set.Ioi 0)
+      (Set.Ioo (-Sharp.totalDeficit (n-1) D) 0) :=
+  Sharp.bijective (fun _ ht => (segment_mixed hn ht hD).continuousAt.continuousWithinAt)
+    (segment_slope_strictAntiOn hn hD)
+    (SlopeLimit.corrected_limit (by omega) hD.1 (firstInterval_open hn hD).2)
+    (Sharp.slope_atTop (by omega) hD.1 (firstInterval_open hn hD).2)
+
+/-- The two sharp ratio bounds characterize the exact range. -/
+theorem segment_ratio_range (hn : 4 ≤ n) {a b : ℝ}
+    (ha : a ∈ firstInterval n) (hb : b ∈ firstInterval n) (hab : a < b) :
+    Set.BijOn (fun t => Mixed.corrected (n-1) t b / Mixed.corrected (n-1) t a)
+      (Set.Ioi 0) (Set.Ioo (Sharp.model (n-2) b / Sharp.model (n-2) a) 1) := by
+  have hl := segment_ratio_limits hn ha hb hab
+  refine Sharp.bijective ?_ (segment_ratio hn ha hb hab) hl.1 hl.2
+  intro s hs
+  exact ((Sharp.continuous_value (n-1) hs b).div (Sharp.continuous_value (n-1) hs a)
+    (segment_pos hn hs ha).ne').continuousWithinAt
+
+end SharpSegment
+
 section FirstFootTheorem
 
 variable {n : ℕ} {T : ℝ}
+
+theorem projection_mem (hn : 4 ≤ n) : foot (n-1+1) ∈ firstInterval n := by
+  refine ⟨(Terminal.foot_range (by omega : 3 ≤ n-1)).1,?_⟩
+  exact (Edge.foot_eq (n-1)).le
 
 /-- The derivative prescription in the paper defines a unique integer law at
 every degree n ≥ 4 and time T > 0. The law has full support and mean below one. -/
 theorem first_foot (hn : 4 ≤ n) (ht : 0 < T) :
     ∃ p : IntegerLaw, FirstLaw (n-1) ht p ∧ (∀ q, FirstLaw (n-1) ht q → q = p) ∧
       p.Full ∧ p.mean < 1 := by
-  have hm : 3 ≤ n-1 := by omega
-  exact mean_lt_one_of_seeds hm (DualHeat.seeds hm) ht
+  exact first_segment hn ht (projection_mem hn)
 
 theorem first_law_exists_unique (hn : 4 ≤ n) (ht : 0 < T) :
     ∃! p : IntegerLaw, FirstLaw (n-1) ht p := by
@@ -327,6 +554,10 @@ noncomputable def L₁ (hn : 4 ≤ n) (ht : 0 < T) : IntegerLaw :=
 theorem L₁_spec (hn : 4 ≤ n) (ht : 0 < T) :
     FirstLaw (n-1) ht (L₁ hn ht) :=
   (first_law_exists_unique hn ht).exists.choose_spec
+
+theorem L₁At_projection (hn : 4 ≤ n) (ht : 0 < T) :
+    L₁At hn ht (projection_mem hn) = L₁ hn ht :=
+  (first_law_exists_unique hn ht).unique (L₁At_spec hn ht (projection_mem hn)) (L₁_spec hn ht)
 
 theorem L₁_cdf (hn : 4 ≤ n) (ht : 0 < T) {Y : ℤ → ℝ} (hY : Lower (n-1) T Y) (j : ℤ) :
     HasDerivAt (Gaussian.tau (n-1) ht (Y j)) (-(L₁ hn ht).cdf j) 0 := by

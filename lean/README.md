@@ -11,8 +11,9 @@ theorem mean_lt_one {n : ℕ} {T : ℝ} (hn : 4 ≤ n) (ht : 0 < T) :
     (L₁ hn ht).mean < 1
 ```
 
-Use namespace `HeatKernel.FirstFoot`. The final section of the file
-assembles the following results.
+Use namespace `HeatKernel.FirstFoot`. The proof now includes the
+[whole first segment and its sharp limits](#the-first-segment-and-its-sharp-limits).
+Here are the results at the projection.
 
 | Declaration | Content |
 | --- | --- |
@@ -105,6 +106,104 @@ nor the order of the reflected centers is assumed.
 | [Primitive](FirstFoot/ContourPlane.lean), [logistic factor](FirstFoot/ContourPole.lean), [integration](FirstFoot/ContourCalculus.lean), [density](FirstFoot/ContourGraph.lean) | Positivity of the density and integrability up to both endpoints. |
 | [Boundary shifts](FirstFoot/ContourShift.lean), [measure](FirstFoot/ContourMeasure.lean), [Fourier series](FirstFoot/ContourSeries.lean), [linear factor](FirstFoot/ContourFactor.lean), [coefficient](FirstFoot/ContourCoefficient.lean) | Construction of a common measure for the weights. Its integral against each line kernel equals the prescribed Laurent coefficient. |
 | [Integer laws](FirstFoot/IntegerLaw.lean), [mixture](FirstFoot/Mixture.lean), [reduction](FirstFoot/Reduction.lean), [assembly](FirstFoot/FromMotion.lean) | The two-sided tail identity, interchange of sums in the mixture, the adjacent-size algebra, the deficit split, integration of the weighted inequality and strictness. |
+
+### The first segment and its sharp limits
+
+Write $m=n-1$ and $0<D\le 1/m$. The first edge joins central
+vertices 1 and 2. The perpendicular projection from the origin
+has coordinate $1/m$. The [combined paper](../paper/su-projections.pdf)
+uses all consecutive edges. The mean inequality formalized here is
+the $j=1$ case, with the full turn interval.
+
+The [turn parameter](FirstFoot/Motion.lean) stays fixed along the
+motion. The initial velocity of zero $i$ is $(2i+1+2D)/n$. At
+infinite inverse time the last of the $n$ terminal slopes is $1+2D$
+and the others are one. The smaller row has all terminal slopes one.
+Two uses of the projection require care in this extension.
+
+* The [first speed](FirstFoot/FirstSpeed.lean) at the initial endpoint
+  is now bounded **below** by $2D$. The [strip estimate](FirstFoot/RayCenters.lean)
+  still uses the upper bound $T/m$ on the lower pair centers.
+* The [adjacent-size identity](FirstFoot/FromMotion.lean) acquires
+  a subtraction of $(1-mD)/n$ at every label. Nonnegative contour
+  weights carry this favorable term through the summation.
+  [Integrability](FirstFoot/PinnedLaw.lean) uses their finite total mass.
+
+The [derivative of the printed tail](FirstFoot/EdgeScale.lean) at
+$D$ agrees with the derivative at zero displacement. Write $F$ for
+the [Gaussian and sine normalized coefficient](FirstFoot/MixedProfile.lean).
+Set $G(T,D)=\exp(Tm(D-1/m)^2/(m+1))F(T,D)$ and
+$U=\partial_D\log G$. The first derivative of the quadratic
+correction vanishes at the projection. At every interior turn it
+combines with the original Gaussian to give the term $2TD$ in $U$.
+Thus $U_T=2(\mathbb E L_1-1)$ on the segment.
+
+| Declaration | What follows |
+| --- | --- |
+| `first_segment`, `segment_paper_mean` | The unique distribution from the differentiated CDF has full support and mean below one. |
+| `L₁At_projection` | The law at $1/m$ is exactly `L₁`. |
+| `segment_mixed`, `segment_slope_neg` | The mixed identity and the strict sign hold also at the right endpoint. |
+| `segment_integral`, `segment_slope_range` | The deficit is integrable. The slope takes every value in $(-Q(D),0)$ exactly once. |
+| `segment_ratio`, `segment_ratio_range` | For $0<a<b\le 1/m$, $G(T,b)/G(T,a)$ takes every value in $(B(b)/B(a),1)$ exactly once, in decreasing order. |
+
+Here $B(D)=D^{m-1}(1-D)/\sin^m(\pi D)$ and
+$Q(D)=m\pi\cot(\pi D)-(m-1)/D+1/(1-D)$. Twice the integral of
+$1-\mathbb E L_1(T,D)$ over positive $T$ equals $Q(D)$.
+[The standalone statements](FirstFootStatement.lean) expand the
+moment sum, the correction and both bounds.
+
+#### Extracting the first winding with real tilts
+
+The formal proof uses a different calculation from the alternating
+polynomials in the combined paper. It proves both slope limits at
+**every** $0<D<1$ for $m\ge 1$. Here is how the limit at infinity
+is obtained. Let $A_k$ be the positive raw coefficients of
+[the determinant](FirstFoot/EdgeCoeff.lean), put $d=m-1$ and form
+
+$
+ Z_v=\sum_{k\in\mathbb Z} e^{(D^2+kv)T} A_k.
+$
+
+1. For $1/2\le v<1$ and $D<v$, keep lifts 0 and 1 at the
+   repeated turn and lift 0 at $D$. The [gap estimate](FirstFoot/SharpNearest.lean)
+   controls every discarded term after multiplication by
+   $e^{(1-v)T}$ and any fixed power of $T$. A [two-term expansion](FirstFoot/SharpScale.lean)
+   keeps the factor $T^d$.
+2. [Triangular elimination](FirstFoot/SharpPivots.lean) puts
+   factorials on the diagonal. Only the largest repeated derivative
+   contributes at the next scale. Just [two cofactors](FirstFoot/SharpTrace.lean)
+   of the [bordered determinant](FirstFoot/SharpBorder.lean) survive.
+   Their difference gives $D^d-D^{d+1}$. The same argument with
+   the [differentiated first row](FirstFoot/SharpTangent.lean)
+   gives its derivative.
+3. Put $c=(1-D)/4$. The difference $Z_{1-c}-Z_{1-2c}$ cancels the
+   entire winding-zero contribution. Multiply by $e^{cT}T^{-d}$.
+   For the [differentiated contrast](FirstFoot/SharpTilt.lean),
+   subtract the first compensated score times the original contrast.
+   The winding-one term then cancels too. At nonzero $k$ the difference
+   of the raw log derivatives has [absolute value at most](FirstFoot/SharpSpread.lean)
+   $6T|k|$. For $T\ge 1$ this also bounds the constant mark 1.
+4. After removing winding one, either contrast, scaled by $e^{cT}$,
+   has absolute value bounded by
+   $(48/c)e^{-cT/4}(Z_D+Z_{1-c/4})$. This [comparison](FirstFoot/SharpBound.lean)
+   uses positivity on the entire lattice. Both bounding sums have
+   [finite limits](FirstFoot/SharpRemainder.lean). The surviving
+   [leading term](FirstFoot/SharpModel.lean) is
+
+$
+ \lim_{T\to\infty} T^{-d}e^{(1+D^2)T}A_1
+  = 2^d\left(\prod_{i=0}^{d-1} i!\right)D^d(1-D).
+$
+
+The [score limit](FirstFoot/SharpLimit.lean) is proved with the
+differentiated estimate, so no interchange of differentiation and
+a pointwise limit is needed. The sine denominator gives $U\to -Q$.
+The [integral](FirstFoot/SharpIntegral.lean) follows by applying
+the fundamental theorem to $-U/2$, continuously extended at zero.
+At the opposite end, [compactness and monotonicity](FirstFoot/SharpCompact.lean)
+make convergence of the slope to zero uniform on $[a,b]$.
+The mean value theorem gives the ratio limit 1, and
+[continuity](FirstFoot/SharpRange.lean) gives attainment of the open ranges.
 
 ### Scope of the phase theorem
 
@@ -357,7 +456,7 @@ Cⱼ is proportional to Aⱼ₊₁ in the paper. The omitted scalar cancels
 in the ratio at every nearby D. The [defining tail](FirstFoot/GaussDeform.lean)
 uses the weights Cⱼ exp(jx)/C₀ at a fixed zero position x
 of the smaller row. The cutoff is j ≤ 0. The derivative
-is taken with respect to the displacement from D = 1/m. The
+is taken with respect to the displacement from the chosen D. The
 [identification](FirstFoot/GaussData.lean) is an equality of functions
 before differentiation, so it also tracks the moving tilted mean.
 
@@ -561,7 +660,7 @@ a maximizing tuple as a function of time.
 Start with the empty determinant 1. At each degree, propagation gives
 the sign changes and the [factorization](FirstFoot/ZeroRoots.lean)
 gives the absence of zeros on the other ray, as needed for the next
-degree. First add all zero turns and then the two copies of 1/m.
+degree. First add all zero turns and then the two copies of D.
 
 ### Constructing the small-time signs
 
@@ -738,12 +837,13 @@ only on time and dimension has been left out.
 
 ### Scope boundary
 
-Lean proves the first-foot inequality, the mixed derivative for the
-normalized coefficient, its sign and the increase for the explicit
+Lean proves the first-segment inequality, the mixed derivative for the
+corrected coefficient, the exact integral, both sharp ranges and
+the increase for the explicit
 traceless Gaussian series. It proves strict minimality at interior
 radii in turn coordinates. The identification with Riemannian heat
 and the passage from lifts to geodesics use the paper's analytic
-arguments. The full classification and the stronger total positivity
+arguments. The other edges, the full classification and the stronger total positivity
 statements remain outside this formal claim.
 
 ## Earlier bounds
@@ -812,8 +912,8 @@ The first command fetches mathlib binaries on a fresh checkout.
 consumer that expands the ordered zeros, CDF, full support, normalization,
 absolute convergence, strict sum, mixed derivative, zero limit,
 strict signs, two interior values and the traceless Gaussian sum.
-Its eleven checks allow you
-to inspect the theorem without reading the intermediate reductions.
+The 17 checks include the integral of the first moment deficit
+and the exact range of the corrected ratio.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
 
@@ -827,7 +927,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,040 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,150 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

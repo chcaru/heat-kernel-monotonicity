@@ -106,11 +106,11 @@ theorem lower_normal (ht : 0 < T) {g : ℤ → ℝ}
 
 theorem normal_eq (ht : 0 < T) (hy : OrderedLift m T Y) {g H : ℤ → ℝ}
     (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i/2 = g i+foot n-H i)
+    (hd : ∀ i, M.v T i/2 = g i+M.turn.val-H i)
     (hh : ∀ i, TiltMean Y (M.X T i) (H i)) :
     (∫ t in Set.Ioc 0 T, normal T (M.halfGap T) (count Y 1 (M.first T))
       (count (M.X T) 1 (M.first T)) t) =
-      2*(2*foot n-pairCenter (M.v T) 1 1) := by
+      2*(2*M.turn.val-pairCenter (M.v T) 1 1) := by
   obtain ⟨hi,he⟩ := M.upper_normal ht hy (hh 0) (hh 1)
   obtain ⟨hj,hf⟩ := M.lower_normal ht hg
   unfold normal

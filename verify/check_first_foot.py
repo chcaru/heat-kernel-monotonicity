@@ -26,6 +26,13 @@ REQUIRED = {
     "Lattice.wrap_sum", "Lattice.periodic", "Lattice.inversion", "Lattice.symmetric",
     "Lattice.sum_zero", "Lattice.universal_agrees", "Lattice.separation",
     "wrapped_family", "wrapped_increase",
+    "first_segment", "segment_law_exists_unique", "mean_at_lt_one", "L₁At_projection",
+    "segment_cdf", "segment_paper_mean", "Mixed.mixed_at", "segment_mixed",
+    "segment_mixed_neg", "segment_slope_strictAntiOn", "segment_slope_neg",
+    "segment_strictAntiOn", "segment_ratio",
+    "Sharp.slope_atTop", "Sharp.leading_limit", "Sharp.ratio_limit", "Sharp.ratio_zero",
+    "segment_integral", "segment_sharp", "segment_ratio_limits", "segment_ratio_sharp",
+    "segment_slope_range", "segment_ratio_range",
 }
 
 
@@ -70,7 +77,9 @@ def main() -> None:
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
     audit("FirstFootStatement.lean", "FirstFootStatement",
           {"existence", "cdf", "coefficients", "original_cdf", "conclusion", "mixed", "slope_and_rise",
-           "interior_values", "wrapped_sum", "wrapped_symmetries", "wrapped_rise"})
+           "interior_values", "wrapped_sum", "wrapped_symmetries", "wrapped_rise",
+           "segment_distribution", "segment_derivatives", "segment_ratios",
+           "total_change", "exact_limits", "slope_limits"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

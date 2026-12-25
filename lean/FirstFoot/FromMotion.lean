@@ -46,15 +46,21 @@ theorem residual_mod (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g))
   rw [residual, periodic_index hn (m.u_periodic ht),
     periodic_index hn (f := correction g) (hg.periodic (m.row T ht))]
 
+/-- The gap between a turn on the segment and the projection, in the
+normalization of the adjacent determinant formula. -/
+def offset : ℝ := (1-((n:ℝ)-1)*m.turn.val)/n
+
+theorem offset_nonneg : 0 ≤ m.offset :=
+  div_nonneg (sub_nonneg.mpr (m.turn.scaled m.degree)) (Nat.cast_nonneg _)
+
 theorem adjacent (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g))
-    (hd : ∀ i, m.v T i / 2 = g i + foot n - h i) (i : ℤ) :
-    h i - 1 = ((n:ℝ)-1)/n * (g i-1) - m.residual T g (i%n).toNat := by
+    (hd : ∀ i, m.v T i / 2 = g i + m.turn.val - h i) (i : ℤ) :
+    h i - 1 = ((n:ℝ)-1)/n * (g i-1) - m.residual T g (i%n).toNat - m.offset := by
   have h4 : (4:ℝ) ≤ n := by exact_mod_cast m.degree
   have hn : (0:ℝ) < n := by linarith
-  have hn1 : (0:ℝ) < n-1 := by linarith
   rw [m.residual_mod ht hg]
-  have he : h i = g i + foot n - m.v T i / 2 := by linarith only [hd i]
-  rw [he, correction, u, baseSpeed, foot]
+  have he : h i = g i + m.turn.val - m.v T i / 2 := by linarith only [hd i]
+  rw [he, correction, u, baseSpeed, offset]
   field_simp
   ring
 
@@ -68,8 +74,8 @@ ordering, no velocity signs, and no degree-dependent inequalities are inputs. -/
 theorem mean_of_motion {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     {cdf d h g : ℤ → ℝ} {η H V : ℝ}
     (hg : Field signedBose (m.X T) (correction g))
-    (hd : ∀ i, m.v T i / 2 = g i + foot n - h i)
-    (htail : Summable fun i : ℤ => (if 0 ≤ i then (1:ℝ) else 0) - cdf i)
+    (hd : ∀ i, m.v T i / 2 = g i + m.turn.val - h i)
+    (hd0 : ∀ i, 0 ≤ d i)
     (hmix : HasSum (fun i => d i * (h i - 1)) (tailMean cdf - 1 - η * H))
     (hreg : HasSum (fun i => d i * (g i - 1)) (-η/2 * (H + V)))
     (hη : 0 < η) (hH : H < 0) (hV : 0 < V)
@@ -79,9 +85,22 @@ theorem mean_of_motion {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T)
     (hk : ∀ᵐ z ∂μ, RatioKernel T (K z))
     (harc : HasSum (fun i : ℤ => d i * m.residual T g (i%n).toNat)
       (∫ z, ∑ i ∈ range n, K z (m.X T i - x z) * m.residual T g i ∂μ)) :
-    tailMean cdf < 1 :=
-  mean_lt_one_of_inputs μ x K (m.sites ht) (m.signs ht hg) hx hk (m.control ht hg)
-    ⟨htail, hmix, hreg, m.adjacent ht hg hd⟩ hη hH hV harc
+    tailMean cdf < 1 := by
+  have h4 : (4:ℝ) ≤ n := by exact_mod_cast m.degree
+  have hn : (0:ℝ) < n := by linarith
+  have h := hasSum_le (by
+    intro i
+    rw [m.adjacent ht hg hd i]
+    linarith only [mul_nonneg (hd0 i) m.offset_nonneg]) hmix
+      ((hreg.mul_left (((n:ℝ)-1)/n)).sub harc)
+  have hi := arc_nonneg μ x K (m.sites ht) (m.signs ht hg) hx hk (m.control ht hg)
+  have h1 : (0:ℝ) < n-1 := by linarith
+  have hneg := mul_neg_of_pos_of_neg (by positivity : (0:ℝ) < ((n:ℝ)+1)/n) hH
+  have hpos : 0 < η/2 * (((n:ℝ)-1)/n*V-((n:ℝ)+1)/n*H) :=
+    mul_pos (by positivity) (sub_pos.mpr (hneg.trans (by positivity)))
+  have he : η/2 * (((n:ℝ)-1)/n*V-((n:ℝ)+1)/n*H) =
+      -η*H-((n:ℝ)-1)/n * (-η/2 * (H+V)) := by field_simp; ring
+  linarith only [h,hi,hpos,he]
 
 end
 end HeatKernel.FirstFoot

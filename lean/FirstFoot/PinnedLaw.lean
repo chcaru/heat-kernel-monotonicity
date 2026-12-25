@@ -19,7 +19,7 @@ namespace Motion.MinorIdentity
 variable {n m r : ℕ} {T : ℝ} {M : Motion n} {Y : Trajectory m} {Z : Trajectory r}
   {ht : 0 < T} {B g : ℤ → ℝ} {a : ℝ} (hw : M.MinorIdentity Y Z ht B a)
   (hg : Field signedBose (M.X T) (correction g))
-  (hv : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+  (hv : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
   (hd : ∀ i, 0 ≤ M.weights T B i)
 
 include hw
@@ -49,7 +49,7 @@ theorem integrable_tilts :
     Summable fun i => M.weights T B i * ((Y.row T ht).bits ht (M.X T i)).mean := by
   have hs := ((hw.regular hg).summable.mul_left (((n:ℝ)-1)/n)).sub
     (hw.products (M.residual T g))
-  refine hs.congr fun i => ?_
+  refine (hs.sub (hw.total.summable.mul_right M.offset)).congr fun i => ?_
   have ha := M.adjacent ht hg hv i
   rw [tilts,OrderedLift.tilt,mean_shift,Int.cast_one,add_sub_cancel_right] at ha
   rw [ha]
@@ -66,7 +66,7 @@ theorem integrable : Summable (CDF.residual (M.pinned Y ht B)) := by
 
 def law (h : M.MinorIdentity Y Z ht B a)
     (h₁ : Field signedBose (M.X T) (correction g))
-    (h₂ : ∀ i, M.v T i / 2 = g i + foot n - (M.tilts Y ht i).mean)
+    (h₂ : ∀ i, M.v T i / 2 = g i + M.turn.val - (M.tilts Y ht i).mean)
     (h₃ : ∀ i, 0 ≤ M.weights T B i) : IntegerLaw :=
   CDF.law (h.strict h₃).monotone (h.integrable h₁ h₂)
 

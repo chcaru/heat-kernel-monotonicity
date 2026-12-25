@@ -95,9 +95,22 @@ The verifier accepts a list of degrees for a partial run.
 For an additional, slower check, pass `--direct` to compare every
 required lift polynomial against independent expansion by column
 subsets from [the earlier audit](../verify/audit_su_projections.py).
-By default the comparison uses costs zero and one.
+By default the comparison uses costs zero and one. The full comparison
+matched all 4,206 nonzero rows across the nine degrees.
+
+| Degree | Maximum cost | Nonzero cofactor rows |
+| ---: | ---: | ---: |
+| 4 | 12 | 112 |
+| 5 | 13 | 191 |
+| 6 | 15 | 276 |
+| 7 | 16 | 331 |
+| 8 | 18 | 422 |
+| 9 | 20 | 525 |
+| 10 | 22 | 638 |
+| 11 | 24 | 763 |
+| 12 | 27 | 948 |
 
 This certificate is separate from the [Lean proof](../lean/README.md)
-at the first projection. Neither the general degree extension of
+on the first segment through its projection. Neither the general degree extension of
 the moving-point theorem nor a formal verification of these sign
 certificates is claimed.

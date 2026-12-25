@@ -56,9 +56,9 @@ def triple (ht : 0 < T) : TripleLaw where
 def tilts (ht : 0 < T) (i : ℤ) : IntegerLaw := (Y.row T ht).tilt ht (M.X T i)
 
 theorem conditional_signs (ht : 0 < T) (hm : 3 ≤ m) (hy : Y.flatEnd)
-    (hz : Adjacent (foot n) M.trajectory Z)
+    (hz : Adjacent (M.turn.val) M.trajectory Z)
     {g : ℤ → ℝ} (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i/2 = g i+foot n-(M.tilts Y ht i).mean) :
+    (hd : ∀ i, M.v T i/2 = g i+M.turn.val-(M.tilts Y ht i).mean) :
     (M.triple Y Z ht).conditionalH.mean < 1 ∧ 1 < (M.triple Y Z ht).conditionalV.mean := by
   have hc := M.next_cover hz (fun _ h => M.cover h) ht
   apply TripleLaw.signs

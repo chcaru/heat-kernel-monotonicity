@@ -1,5 +1,5 @@
 /-
-Construct all initial velocity data of the first foot from its terminal profile.
+Construct all initial velocity data of the first segment from its terminal profile.
 -/
 import FirstFoot.CoolTotal
 
@@ -13,12 +13,12 @@ namespace Cooling
 
 variable {n m : ℕ}
 
-def Terminal (A : Trajectory n) :=
+def Terminal (A : Trajectory n) (D : ℝ) :=
   ∀ i : ℤ, 0 ≤ i → i < n →
-    Tendsto (fun t => A.X t i/t) atTop (𝓝 (if i = n-1 then 1+2*foot n else 1))
+    Tendsto (fun t => A.X t i/t) atTop (𝓝 (if i = n-1 then 1+2*D else 1))
 
-theorem Terminal.center {A : Trajectory (m+1)} (h : Terminal A) : Center A (foot (m+1)) := by
-  let u (i : ℕ) := if i = m then 1+2*foot (m+1) else (1:ℝ)
+theorem Terminal.center {A : Trajectory (m+1)} {D : ℝ} (h : Terminal A D) : Center A D := by
+  let u (i : ℕ) := if i = m then 1+2*D else (1:ℝ)
   refine center_of_terminal A (u := u) ?_ ?_
   · intro i hi
     rw [mem_range] at hi
@@ -28,19 +28,20 @@ theorem Terminal.center {A : Trajectory (m+1)} (h : Terminal A) : Center A (foot
     have : ∑ i ∈ range m, u i = ∑ _i ∈ range m, (1:ℝ) :=
       sum_congr rfl fun _ hi => if_neg (mem_range.mp hi).ne
     simpa using this
-  rw [sum_range_succ,he,show u m = 1+2*foot (m+1) from if_pos rfl,Nat.cast_succ]
+  rw [sum_range_succ,he,show u m = 1+2*D from if_pos rfl,Nat.cast_succ]
   ring
 
 structure Data (m : ℕ) where
   degree : 3 ≤ m
+  turn : EdgeTurn (m+1)
   Y : Jets.Path m
   X : Jets.Path (m+1)
   Z : Jets.Path (m+2)
   flat : ∀ i : ℤ, 0 ≤ i → i < m → Tendsto (fun t => Y.X t i/t) atTop (𝓝 1)
-  middle : Jets.Neighbors X Y (foot (m+1)) 0 1
-  left : Jets.Neighbors Y X 0 (foot (m+1)) (-1)
-  right : Jets.Neighbors Z X (2*foot (m+1)) (foot (m+1)) 1
-  terminal : Terminal middle.upper
+  middle : Jets.Neighbors X Y turn.val 0 1
+  left : Jets.Neighbors Y X 0 turn.val (-1)
+  right : Jets.Neighbors Z X (2*turn.val) turn.val 1
+  terminal : Terminal middle.upper turn.val
 
 namespace Data
 
@@ -48,7 +49,7 @@ variable (h : Data m)
 
 def fill : Jets.Path (m+1) where
   X := h.X.X
-  v := extended h.middle.upper (foot (m+1))
+  v := extended h.middle.upper h.turn.val
   row := h.X.row
   cont := h.X.cont
   zero := h.X.zero
@@ -58,6 +59,7 @@ def fill : Jets.Path (m+1) where
 
 def triple : Jets.Triple m where
   degree := h.degree
+  turn := h.turn
   Y := h.Y
   X := h.fill
   Z := h.Z

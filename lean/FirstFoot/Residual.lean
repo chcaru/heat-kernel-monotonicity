@@ -52,7 +52,7 @@ namespace Motion
 variable {n : ℕ} (m : Motion n) {T : ℝ} {g : ℤ → ℝ}
 
 /-- Deviation of the velocity from its initial value. -/
-def u (T : ℝ) (i : ℤ) := m.v T i - baseSpeed n i
+def u (T : ℝ) (i : ℤ) := m.v T i - baseSpeed n m.turn.val i
 
 /-- The periodic residual in (8) on a natural-number period. -/
 def residual (T : ℝ) (g : ℤ → ℝ) (i : ℕ) :=

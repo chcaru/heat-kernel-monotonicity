@@ -26,7 +26,7 @@ namespace Motion
 
 variable {X : Trajectory n} {Z : Trajectory r} {m : ℕ} (M : Motion m)
 
-theorem peak_speed (ha : Adjacent (foot m) X Z) (ht : 0 < T) (hc : Covered (X.X T) (M.first T))
+theorem peak_speed (ha : Adjacent M.turn.val X Z) (ht : 0 < T) (hc : Covered (X.X T) (M.first T))
     (i : ℤ) (hi : M.first T ≤ pairCenter (Z.X T) 1 i)
     (hm : ∀ j, pairCenter (Z.X T) 1 j ≤ pairCenter (Z.X T) 1 i) :
     pairCenter (Z.v T) 1 i < pairCenter (M.v T) 1 1 := by
@@ -40,7 +40,7 @@ theorem peak_speed (ha : Adjacent (foot m) X Z) (ht : 0 < T) (hc : Covered (X.X 
   unfold pairCenter
   linarith only [hl,hu,hd i,hd (1-i)]
 
-theorem next_cover (ha : Adjacent (foot m) X Z)
+theorem next_cover (ha : Adjacent M.turn.val X Z)
     (hc : ∀ t, 0 < t → Covered (X.X t) (M.first t)) (ht : 0 < T) :
     Covered (Z.X T) (M.first T) := by
   have hn := (Z.row T ht).degree_pos ht
@@ -62,7 +62,7 @@ theorem next_cover (ha : Adjacent (foot m) X Z)
   unfold pairCenter at h
   linarith only [h]
 
-theorem next_strict (ha : Adjacent (foot m) X Z)
+theorem next_strict (ha : Adjacent M.turn.val X Z)
     (hc : ∀ t, 0 < t → Covered (X.X t) (M.first t)) (ht : 0 < T) (i : ℤ) :
     pairCenter (Z.X T) 1 i < M.first T := by
   by_contra! hi

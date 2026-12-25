@@ -95,7 +95,7 @@ theorem dw_le (hT : 0 < T) :
     gap (m.v T)-spanGap 4 (m.v T) ≤ 3*m.u T 1 := by
   have h0 := m.u_total hT
   have h3 := m.u_three hT
-  norm_num [sum_range_succ, u, baseSpeed, foot, gap, spanGap] at h0 h3 ⊢
+  norm_num [sum_range_succ, u, baseSpeed, gap, spanGap] at h0 h3 ⊢
   linarith
 
 theorem first_hit (hT : 0 < T) :

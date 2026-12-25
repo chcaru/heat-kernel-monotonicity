@@ -27,11 +27,11 @@ namespace Motion
 variable {n m : ℕ} (M : Motion n) (Y : Trajectory m) {T θ : ℝ}
 
 theorem first_pos (ht : 0 < T) : 0 < M.first T :=
-  (mul_pos (mul_pos (by norm_num) (foot_range M.degree).1) ht).trans (M.first_position ht)
+  (mul_pos (mul_pos (by norm_num) M.turn.pos) ht).trans (M.first_position ht)
 
 theorem angles (ht : 0 < T) (hm : 3 ≤ m) (hy : Y.flatEnd)
     {g H : ℤ → ℝ} (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i/2 = g i+foot n-H i)
+    (hd : ∀ i, M.v T i/2 = g i+M.turn.val-H i)
     (hh : ∀ i, TiltMean (Y.X T) (M.X T i) (H i))
     (hθ : θ ∈ Set.Ioo 0 π) :
     -θ < centeredPhase (Y.X T) (M.first T) θ ∧
@@ -49,7 +49,7 @@ theorem angles (ht : 0 < T) (hm : 3 ≤ m) (hy : Y.flatEnd)
 
 theorem phase_signs (ht : 0 < T) (hm : 3 ≤ m) (hy : Y.flatEnd)
     {g H : ℤ → ℝ} (hg : Field signedBose (M.X T) (correction g))
-    (hd : ∀ i, M.v T i/2 = g i+foot n-H i)
+    (hd : ∀ i, M.v T i/2 = g i+M.turn.val-H i)
     (hh : ∀ i, TiltMean (Y.X T) (M.X T i) (H i))
     (hθ : θ ∈ Set.Ioo 0 π) :
     sin (centeredPhase (Y.X T) (M.first T) θ) < 0 ∧

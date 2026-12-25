@@ -34,6 +34,33 @@ theorem angular_limit (hm : 0 < m) (hy : 0 < y) (hu : y < 1) (j : ℤ) :
   rw [Real.dist_eq,sub_zero]
   exact h j
 
+theorem corrected_limit (hm : 0 < m) (hy : 0 < y) (hu : y < 1) :
+    Tendsto (Mixed.slope m y) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  have ha := angular_limit hm hy hu 1
+  have h0 : Tendsto (fun t : ℝ => t * (2*y - 2*(1+y)/(m+1))) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [zero_mul] using
+      (show Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) from nhdsWithin_le_nhds).mul_const
+        (2*y - 2*(1+y)/(m+1))
+  have hs := ha.add h0
+  simp only [zero_add] at hs
+  apply hs.congr'
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  have he : angular m y 1 t = deriv (fun z => log (Mixed.profile m t z)) y := by
+    simp only [angular,edge,Int.cast_one,Mixed.profile]
+  change angular m y 1 t + t * (2*y - 2*(1+y)/(m+1)) = _
+  rw [he,(Mixed.profile_deriv hm ht hy hu).deriv,Mixed.slope,
+    (Mixed.corrected_deriv hm ht hy hu).deriv]
+  ring
+
+theorem corrected_neg (hm : 0 < m) (hy : 0 < y) (hu : y < 1)
+    (h : StrictAntiOn (Mixed.slope m y) (Set.Ioi 0)) {t : ℝ} (ht : 0 < t) :
+    Mixed.slope m y t < 0 := by
+  have hb : 0 < t/2 := by positivity
+  refine (h hb ht (by linarith : t/2 < t)).trans_le ?_
+  apply ge_of_tendsto (corrected_limit hm hy hu)
+  filter_upwards [Ioo_mem_nhdsGT hb] with s hs
+  exact (h hs.1 hb hs.2).le
+
 theorem foot_limit (hm : 2 ≤ m) : Tendsto (Mixed.spatial m) (𝓝[>] (0:ℝ)) (𝓝 0) := by
   obtain ⟨h0,h1⟩ := Mixed.foot_open hm
   rw [← angular_one]

@@ -25,14 +25,17 @@ The proof compares consecutive degrees and controls simultaneous
 reversals of reflected weights by a differential inequality for
 blocks of zeros. It also bounds the winding mean on a whole
 segment before each left foot, with the reversed comparison
-on the right. This extension is analytic.
+on the right.
 
 The combined paper computes the exact total change of that slope
 and gives sharp bounds at every time. It locates the point on the
 edge where the winding mean reaches j for both small and large T.
 For large T this point is **1/2 − (m−2j)/(2T) + O(T⁻²)**.
-The earlier first-edge proof below includes the short block
-estimate used in the Lean development.
+For **j = 1**, [Lean verifies the full segment](lean/README.md#the-first-segment-and-its-sharp-limits)
+$0 < D \le 1/m$, the exact integral and the sharp slope and
+ratio bounds. The [standalone statements](lean/FirstFootStatement.lean)
+spell out the probability sums. The first-edge paper gives the short
+block estimate used in Lean. The higher-edge results are analytic.
 
 ### Two moving points on central edges of SU(n)
 
@@ -44,7 +47,8 @@ time increases. The zero of the mixed derivative stays farther
 from the projection and moves the same way. In particular
 **E[Lⱼ] < j at the moving minimum** on every left edge. The
 proof checks two inequalities over all positive times, with
-1,419,955 strict Bernstein coefficient tests. A family of weighted
+1,419,955 strict Bernstein coefficient tests. Independent expansion by
+column subsets matched all 4,206 nonzero cofactor rows. A family of weighted
 time integrals interpolates between the two motions.
 
 ### A strict mixed derivative on SU(n)

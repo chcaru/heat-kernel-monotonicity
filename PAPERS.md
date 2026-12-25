@@ -95,7 +95,7 @@ both ends of time. The zero theorem, probability law, contour and
 uniform block estimates are included.
 
 The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
-and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
+on the first segment and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
 for the normalized Gaussian coefficient. Its [endpoint proof](lean/README.md#the-zero-limit-and-strict-slope)
 also gives a bound for every pair of winding slopes. The
 [interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
@@ -107,9 +107,11 @@ the formal statement and the geometric application.
 
 Retain the [first edge](paper/su-mean.pdf) and the [extension](paper/su-feet.pdf)
 as supporting drafts. The former contains the shorter final estimate
-used by Lean for **E[L₁] < 1**. The extension to the other projections,
-the integral formula and the motion of the mixed derivative zero
-remain analytic. The geodesic consequence overlaps the classical
+used by Lean for **E[L₁] < 1**. Lean verifies the
+[exact integral and sharp bounds](lean/README.md#the-first-segment-and-its-sharp-limits)
+there by extracting the first winding with real exponential tilts.
+The higher edges and the motion of the mixed derivative zero remain
+outside the formal proof. The geodesic consequence overlaps the classical
 groups paper. Keep the earlier fixed-sign certificate as supplementary
 evidence. Avoid counting different proofs of this consequence as
 separate papers.

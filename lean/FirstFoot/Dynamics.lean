@@ -31,7 +31,8 @@ theorem velocity_pair (m : Motion 4) (ht : 0 < T) :
     (fun t h => (m.velocity 1 t h).fun_add (m.velocity 2 t h))
     (fun t h => (m.accel 1 t h).fun_add (m.accel 2 t h)) hf
   have hu := m.u_total ht
-  norm_num [sum_range_succ, u, baseSpeed, foot] at hu ⊢
+  have ht' := m.turn.le_foot
+  norm_num [sum_range_succ, u, baseSpeed, foot] at hu ht' ⊢
   linarith
 
 theorem residual_pair (m : Motion 4) (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g)) :

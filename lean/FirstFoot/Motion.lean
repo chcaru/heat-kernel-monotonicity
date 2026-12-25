@@ -12,11 +12,40 @@ noncomputable section
 
 def foot (n : ℕ) : ℝ := 1/((n:ℝ)-1)
 
-def baseSpeed (n : ℕ) (i : ℤ) : ℝ := (2*i+1+2*foot n)/n
+/-- A turn on the initial segment of the first inner edge, including
+the projection and excluding the central endpoint. -/
+structure EdgeTurn (n : ℕ) where
+  val : ℝ
+  pos : 0 < val
+  le_foot : val ≤ foot n
 
-/-- Analytic data of the zero trajectory at D = 1/(n-1).
+namespace EdgeTurn
+
+variable {n : ℕ}
+
+def projection (hn : 4 ≤ n) : EdgeTurn n where
+  val := foot n
+  pos := by
+    have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
+    exact one_div_pos.mpr (by linarith)
+  le_foot := le_rfl
+
+theorem scaled (D : EdgeTurn n) (hn : 4 ≤ n) : ((n:ℝ)-1)*D.val ≤ 1 := by
+  have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
+  exact (mul_comm _ _).trans_le ((le_div_iff₀ (show (0:ℝ) < n-1 by linarith)).mp D.le_foot)
+
+theorem half (D : EdgeTurn n) (hn : 4 ≤ n) : 2*D.val < 1 := by
+  have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
+  nlinarith [D.scaled hn, D.pos]
+
+end EdgeTurn
+
+def baseSpeed (n : ℕ) (D : ℝ) (i : ℤ) : ℝ := (2*i+1+2*D)/n
+
+/-- Analytic data of the zero trajectory at 0 < D ≤ 1/(n-1).
 Positions and velocities have been extended to T = 0 by continuity. -/
 structure Motion (n : ℕ) where
+  turn : EdgeTurn n
   X : ℝ → ℤ → ℝ
   v : ℝ → ℤ → ℝ
   F : ℝ → ℤ → ℝ
@@ -25,9 +54,9 @@ structure Motion (n : ℕ) where
   cont : ∀ i, ContinuousOn (fun t => X t i) (Ici 0)
   cont_v : ∀ i, ContinuousOn (fun t => v t i) (Ici 0)
   zero : ∀ i, X 0 i = 0
-  initial : ∀ i, v 0 i = baseSpeed n i
+  initial : ∀ i, v 0 i = baseSpeed n turn.val i
   terminal : ∀ i : ℤ, 0 ≤ i → i < n →
-    Tendsto (fun t => X t i/t) atTop (𝓝 (if i = n-1 then 1+2*foot n else 1))
+    Tendsto (fun t => X t i/t) atTop (𝓝 (if i = n-1 then 1+2*turn.val else 1))
   velocity : ∀ i t, 0 < t → HasDerivAt (fun s => X s i) (v t i) t
   accel : ∀ i t, 0 < t → HasDerivAt (fun s => v s i) (F t i) t
 

@@ -29,7 +29,7 @@ theorem fold_eq (hr : OrderedLift n T X) (i : ℤ) :
   rw [foldedIndex,hr.center_min,hr.center_mod]
 
 theorem envelope (m : Motion n) (s b : ℝ)
-    (he : ∀ i ∈ representatives n (-1), s*profile n (-1) i ≤ b)
+    (he : ∀ i ∈ representatives n (-1), s*profile n m.turn.val (-1) i ≤ b)
     (ht : 0 < T) (k : ℤ) : s*pairCenter (m.X T) (-1) k ≤ b*T := by
   have hn := m.degree
   rw [← fold_eq (m.row T ht).toOrderedLift k,← sub_nonpos]
@@ -45,7 +45,7 @@ theorem envelope (m : Motion n) (s b : ℝ)
   · intro i hi ε hε
     have hl := (m.terminal_center (a := -1) le_rfl (by omega) i hi).const_mul s
     have hh := hl.eventually (eventually_lt_nhds
-      (show s * profile n (-1) i < b + ε by linarith only [he i hi,hε]))
+      (show s * profile n m.turn.val (-1) i < b + ε by linarith only [he i hi,hε]))
     filter_upwards [hh,eventually_gt_atTop (0:ℝ)] with t h ht'
     rw [sub_div,mul_div_cancel_right₀ _ ht'.ne',mul_div_assoc]
     linarith only [h]
@@ -73,9 +73,10 @@ theorem envelope (m : Motion n) (s b : ℝ)
 theorem center_bounds (m : Motion n) (ht : 0 < T) (i : ℤ) :
     0 ≤ pairCenter (m.X T) (-1) i ∧ pairCenter (m.X T) (-1) i ≤ foot n*T := by
   have hn := m.degree
-  have hp := (foot_range hn).1
+  have hp := m.turn.pos
+  have hb := m.turn.le_foot
   have hr (j : ℤ) (hj : j ∈ representatives n (-1)) :
-      0 ≤ profile n (-1) j ∧ profile n (-1) j ≤ foot n := by
+      0 ≤ profile n m.turn.val (-1) j ∧ profile n m.turn.val (-1) j ≤ foot n := by
     rw [mem_reps] at hj
     unfold profile
     split_ifs <;> first | omega | constructor <;> linarith
