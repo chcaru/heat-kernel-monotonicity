@@ -1,0 +1,1385 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict monotonicity of the matrix Harnack expression on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bs}{b_*}
+\newcommand{\M}{\mathsf M}
+\newcommand{\T}{\mathsf T}
+\newcommand{\J}{\mathsf J}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\mK}{\overline K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\grad}{\nabla}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\suc}{\succeq}
+\newcommand{\pre}{\preceq}
+\begin{document}
+\title[Monotonicity of the matrix Harnack expression]{Strict monotonicity of the matrix Harnack\\
+ expression on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 60J65, 22E30}
+\keywords{Heat kernel, matrix Harnack inequality, compact symmetric
+space, affine Weyl group, Brownian bridge, orbital integral}
+\begin{abstract}
+For the heat kernel on a compact symmetric space, consider
+the Hessian of its logarithm plus the metric divided by twice
+the time. We prove that its time derivative is negative definite
+at every point exactly for simply connected spaces with longest
+restricted root multiplicities at least two. The estimate holds
+also in normal coordinates, and for heat from any isotropy
+orbit on these spaces. In particular an inverse-time inequality
+on $\mathrm{SU}(n)$ extends to all directions. The proof uses a
+third derivative of the logarithm of a Gaussian convolution on
+a simplex. A comparison of successive gaps supplies the signs
+in a system of matrix heat equations. A barrier argument gives
+strictness up to intersections of reflection walls. The same
+comparison orders all simple-root gaps of suitably scaled
+Brownian bridges and gives a convexity property of orbital
+integrals on the tangent space.
+\end{abstract}
+\maketitle
+
+\section{A time derivative of Hamilton's inequality}
+Let $M$ be a connected compact Riemannian symmetric space of
+positive dimension $d$, $o\in M$, and $K_t(o,y)$ the heat
+kernel for $\Delta$ and Riemannian volume. For a positive
+solution $u$ of the heat equation put
+\[
+          \HH_t(u)=\Hess_M\log u_t+\frac{g}{2t}.
+\]
+Hamilton \cite{H} proved $\HH_t(u)\suc0$ on manifolds
+with nonnegative sectional curvature and parallel Ricci
+tensor, in particular on $M$. We ask whether this tensor
+decreases with time for the heat kernel. All matrix orders
+in the paper are orders of quadratic forms.
+
+\begin{theorem}\label{thm:main}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is simply connected and on each irreducible factor
+the longest restricted roots have multiplicity at least two.
+\item[(ii)] At every $y\in M$ and $t>0$,
+\begin{equation}\label{eq:main}
+              \partial_t\HH_t(K(o,\cdot))(y)\prec0.
+\end{equation}
+\item[(iii)] For every sufficiently small positive $t$ and
+every $y$ off the cut locus of $o$ the same derivative is
+negative semidefinite.
+\end{enumerate}
+Under \textup{(i)} the strict inequality holds for
+\[
+ u_t(y)=\int_L K_t(kp,y)\dd k
+\]
+for any $p\in M$, with $L$ the identity component of the isotropy at $o$
+and normalized Haar measure. There is also a strict Euclidean
+inequality on the entire tangent space,
+\begin{equation}\label{eq:normal}
+  \partial_t\left(\nabla_X^2\log u_t(\Exp_o X)
+                       +\frac{I}{2t}\right)\prec0,\qquad X\in T_oM .
+\end{equation}
+\end{theorem}
+
+Examples include every simply connected compact Lie group
+with bi-invariant metric, round spheres of dimensions at least
+three, and quaternionic Grassmannians. The two-sphere and all
+compact symmetric spaces with nontrivial fundamental group fail
+the weak inequality. Both inequalities for a point source have
+sharp coefficient $1/2$ in the correction. Indeed along a
+unit radial geodesic before the cut the leading term of
+$\log K_t$ is $-r^2/(4t)$, with a differentiable local
+expansion \cite{L}. At the other end of time the corrected
+tensors tend to zero. Thus integrating the time derivative also gives
+$\HH_t(u)\succ0$ at every time for the indicated solutions.
+
+The condition in (i) also characterizes concavity in inverse
+time of a scalar heat quotient \cite{C}. Here the implication
+from the geometric condition to a third derivative estimate
+is new within this series. It answers the question about arbitrary torus directions
+in \cite{O} for $\SU(n)$. Section~\ref{sec:su} identifies a
+map whose coordinates are the means of $n$ integer winding laws.
+Its derivative is positive definite on the trace-zero space.
+It preserves the faces of every alcove and is a diffeomorphism
+there.
+
+\subsection{Gaps of bridges}
+Take an irreducible factor as in (i). On a maximal flat
+$\fa\subset T_o M$ of dimension $l$ use the convention in
+which the curvature eigenvalues in direction $x$ are
+$\alpha(x)^2$. Let $\alpha_i$ be the simple roots, and put
+$\theta=\sum_{i=1}^l h_i\alpha_i$ for the highest root.
+The open alcove $A$ and the affine functions used below are
+\begin{equation}\label{eq:gap}
+       g_i(x)=h_i\alpha_i(x)/\pi\quad(1\le i\le l),
+       \qquad g_0(x)=1-\theta(x)/\pi,\qquad
+       A=\{x:g_i(x)>0,\ 0\le i\le l\}.
+\end{equation}
+Write $\mu$ for the radial coordinate in $\overline A$,
+and $\mu_0$ for the radial coordinate on the tangent space
+in the closed finite Weyl chamber. We call $g_i$ gaps.
+On $\SU(n)$ these are the consecutive spacings in turns
+of ordered eigenangles in a shortest traceless logarithm,
+including the gap across the end of the period.
+
+\begin{theorem}\label{thm:gap}
+Let $B^T$ be a Brownian bridge with generator convention
+$\Delta$ from $o$ to $y$ in time $1/T$. Put
+\[
+ q_T(s)=T(1-s)+s,\qquad
+ X^T_s=\mu\big(B^T_{s/(Tq_T(s))}\big),\qquad 0\le s\le1 .
+\]
+For $0<T_1<T_2$ the bridges admit a coupling in which
+simultaneously for every $s$ and every $i$, almost surely,
+\begin{equation}\label{eq:gaporder}
+       q_{T_1}(s)g_i(X_s^{T_1})\le q_{T_2}(s)g_i(X_s^{T_2}).
+\end{equation}
+In the original clock there is a coupling with a Euclidean
+bridge $E$ in $T_oM$ to a shortest logarithm of $y$, of the
+same duration, satisfying
+\begin{equation}\label{eq:euorder}
+     \alpha_i(\mu(B^T_u))\le\alpha_i(\mu_0(E_u))
+             \qquad (1\le i\le l,\ 0\le u\le 1/T)
+\end{equation}
+almost surely.
+\end{theorem}
+
+Thus on $\SU(n)$ we can compare every consecutive eigenvalue
+gap to its counterpart for a traceless Hermitian bridge.
+The difference of the two vectors of ordered eigenvalues
+itself belongs to the chamber. The partial-sum order in
+\cite{C} follows, with weak inequalities, by the inverse
+Cartan matrix. The coupling there gives strict partial-sum
+inequalities. Theorem~\ref{thm:gap} uses a common change of
+time for all the root systems in (i).
+
+\subsection{Outline}
+The radial heat equation becomes a flat equation with killing.
+Its potential is a sum over positive affine roots. Each root
+contributes the right sign to a third derivative. A different
+sign, for a second derivative, comes from pairing roots by
+reflection. The second sign gives an order comparison for
+Gaussian conditional distributions. This supplies nonnegative
+transition rates in the equation for the third derivative.
+We prove preservation at the level of individual convolutions,
+then impose the boundary condition by refining a mesh.
+
+Two variations of the endpoints of the time interval give
+different estimates. One gives the desired semidefinite
+inequality, the other supplies a source term for a parabolic
+proof of strictness. Close to a face the drift and the zeroth
+order coefficient of that equation are singular. We use a
+one-dimensional integral of the matrix along each wall normal
+to control both. In particular we do not infer strictness
+on singular orbits from continuity.
+
+\section{The radial kernel on a moving simplex}\label{sec:radial}
+Here and through Section~\ref{sec:strict} we assume (i) and
+irreducibility. We identify covectors with vectors by the
+metric. Write
+\[
+  \beta_i=\nabla g_i,\qquad c_i=g_i(0)=\one_{\{i=0\}},
+  \qquad g_i(v_j)=\delta_{ij},\quad 0\le i,j\le l .
+\]
+The $v_j$ are the vertices, with $v_0=0$. We use
+\begin{equation}\label{eq:frame}
+ \sum_i\beta_i=0,\qquad
+ x=\sum_i(\beta_i\cdot x)v_i,\qquad
+ \beta_i\cdot\beta_j\le0\quad(i\ne j).
+\end{equation}
+These follow from barycentric coordinates, obtuse simple
+roots and dominance of the highest root.
+
+\subsection{From the manifold to flat heat}
+We use the usual polar coordinate formulas for compact symmetric
+spaces \cite{Hel,SP}. In the simply connected case
+$\overline A$ represents the isotropy orbits, and restrictions
+of smooth invariant functions to the flat are invariant under
+the affine Weyl group generated by the wall reflections.
+Let $m_\alpha$ be the restricted multiplicities, zero for
+absent roots. Put
+\begin{align}
+ k_\alpha&=m_\alpha/2,\qquad
+ w(x)=\prod_{\alpha>0}\sin^{k_\alpha}\alpha(x),
+ \qquad c=\left|\sum_{\alpha>0}k_\alpha\alpha\right|^2,\notag\\
+ a_\alpha&=|\alpha|^2 k_\alpha(k_\alpha+2k_{2\alpha}-1),
+ \qquad V(x)=\sum_{\alpha>0}a_\alpha\csc^2\alpha(x).
+ \label{eq:V}
+\end{align}
+All $a_\alpha$ are nonnegative. For a multipliable root
+the term $2k_{2\alpha}$ suffices. Among the nonmultipliable
+roots the shorter roots have multiplicity at least that
+of the longest. For example, this last fact follows by taking
+adjacent long and short simple roots $\beta,\gamma$ of the
+reduced system of nonmultipliable roots in the noncompact dual.
+For $0\ne X\in\mathfrak g_\gamma$, the map $\ad X$ is injective
+on $\mathfrak g_\beta$ into $\mathfrak g_{\beta+\gamma}$,
+since the $\gamma$-weight is negative in the associated
+$\mathfrak{sl}_2$ representation. The root $\beta+\gamma$
+is a reflection of $\gamma$. See also \cite[Lemmas 2.1 and 2.2]{C}.
+
+The heat kernel averaged over one orbit will be written
+$\mK_t(x,y)$, where $x,y\in\overline A$ are the two radial
+positions. By invariance it is symmetric. With $C_0 w(x)^2\dd x$
+the radial volume measure,
+\begin{equation}\label{eq:flat}
+      p_t(x,y)=C_0 w(x)w(y)e^{-ct}\mK_t(x,y)
+\end{equation}
+is flat Dirichlet heat for $\Delta-V$ on $A$. Indeed the
+radial Laplacian is $\Delta+2\nabla\log w\cdot\nabla$,
+and $\Delta w/w=V-c$. To recall the latter calculation,
+combine proportional roots by
+$\cot x\cot(2x)=(\cot^2 x-1)/2$.
+In the sum over nonparallel pairs, after adding the
+constant terms from $c$, the factors are
+$\alpha\cdot\gamma(\cot\alpha\cot\gamma+1)$ with weights
+$k_\alpha k_\gamma$. The residues at each wall cancel by
+reflection in that wall, using either sign of the reflected
+root. Thus the sum is a Laurent polynomial in the
+$e^{2\mathrm i\alpha_j(x)}$. Indeed its possible divisors
+came only from the binomials in the cotangents, with simple
+poles away from their intersections. The polynomial vanishes
+on taking the limit to infinity along any regular imaginary
+ray, so is zero. This is the usual radial conjugation, see
+also \cite{Maher,RR}. Conjugating solutions with initial
+data supported inside $A$ gives zero boundary values.
+Stopping on an interior exhaustion and using $V\ge0$ gives
+the Dirichlet representation by Brownian motion killed at the
+boundary, with the weight $\exp(-\int V)$. In the exhaustion
+the stopped boundary term vanishes by continuity and the
+factor $w$.
+
+\subsection{Linear change of scale}
+Fix $a,b>0$ and let $q(s)=(1-s)a+sb$ for $0\le s\le1$.
+Use space $z\in q(s)A$ and killing
+\begin{equation}\label{eq:pot}
+        V_q(z)=q^{-2}V(z/q)
+          =\sum_{\alpha>0}\sum_{k\in\Z}
+             \frac{a_\alpha}{(\alpha(z)+k\pi q)^2}.
+\end{equation}
+This is the partial fraction formula for $\csc^2$.
+The kernel from $z_0$ at zero to $z$ at time $s$ is
+\begin{equation}\label{eq:moving}
+ (a q)^{-l/2}
+ \exp\left(\frac{(b-a)|z_0|^2}{4a}
+             -\frac{(b-a)|z|^2}{4q}\right)
+ p_{s/(a q)}(z_0/a,z/q).
+\end{equation}
+For free Gaussians this follows by completing the square.
+Conditioned on the endpoints, $q(u)$ times a flat bridge
+at time $u/(a q(u))$ is a flat bridge in the variable $u$,
+as is seen from the covariance. The change of time has
+derivative $q(u)^{-2}$. This proves \eqref{eq:moving}
+with killing and the open constraint.
+
+\subsection{Two signs for the killing terms}\label{sec:signs}
+Vary $a,b$ in one parameter $\tau$ with constant strictly
+positive speeds $A_0,B_0$ respectively, and set
+\[
+       \ell(s)=(1-s)A_0+sB_0,\qquad
+       D_j=\partial_\tau+\ell(s)v_j\cdot\nabla_z .
+\]
+The scaled gaps are $G_i(q,z)=q c_i+\beta_i\cdot z$.
+Thus $D_j G_i=\ell\delta_{ij}$. We will also use endpoints
+with one speed zero, by passage to a limit.
+
+\begin{lemma}\label{lem:signs}
+In the interior, for $F=-V_q$,
+\begin{equation}\label{eq:signs}
+     \nabla^2 F\pre0,\qquad D_j\nabla^2 F\suc0,\qquad
+     \beta_i\cdot\nabla D_j F\ge0\quad(i\ne j).
+\end{equation}
+Here and below unmarked gradients and Hessians are spatial.
+The same signs hold for $F=-\sum_i G_i^{-2}$.
+\end{lemma}
+\begin{proof}
+Take each affine root in \eqref{eq:pot} with the sign making
+its value $d$ positive inside. Its expansion
+$d=\sum_i d(1,v_i)G_i$ has nonnegative coefficients.
+Write $\gamma=\nabla_z d$. The term $-a_\alpha d^{-2}$
+contributes
+\[
+  -6a_\alpha d^{-4}\gamma\otimes\gamma,\qquad
+  24a_\alpha d^{-5}\ell\,d(1,v_j)\gamma\otimes\gamma
+\]
+to the first two matrices. Its last contribution is
+$-6a_\alpha\ell d(1,v_j)(\beta_i\cdot\gamma)d^{-4}$.
+Reflect $d$ across $G_i=0$. The new affine root is
+\[
+        d^*=d-2(\beta_i\cdot\gamma)G_i/|\beta_i|^2 .
+\]
+It has the same coefficient $a_\alpha$ by the Cartan
+integrality and Weyl invariance, including reflection in the outer wall.
+If $d$ vanishes on $G_i=0$ its $j$ coefficient is zero
+for $j\ne i$. Otherwise $d^*$ is positive in the alcove,
+as it is positive at a relative interior point of that
+wall and no affine root vanishes inside. When
+$\beta_i\cdot\gamma>0$ the reflected denominator is smaller,
+the $j$ coefficient is unchanged and the scalar product
+changes sign. The sum of the last contributions is therefore
+nonnegative. All differentiations and pairings converge
+locally absolutely. For the terms $-G_i^{-2}$ use
+\eqref{eq:frame} directly.
+\end{proof}
+
+\section{Third derivatives under Gaussian convolution}\label{sec:step}
+Consider a positive density $f=e^u$ in $q(s)A$.
+The conditions at time $s$, required throughout the
+parameter interval, are
+\begin{align}
+ H&=\nabla^2u\pre0,\qquad
+ \M_{ij}=-\ell' c_i+2\beta_i\cdot\nabla D_j u\ge0
+                                                 \quad (i\ne j),
+ \label{eq:cond}\\
+ \T_j&=D_j H\suc0\qquad (0\le j\le l).\label{eq:tcond}
+\end{align}
+Only the off-diagonal entries of $\M$ have sign requirements. The entry formula defines
+the diagonal as well.
+The term $-\ell'c_i$ accounts for the change of the
+outer gap between two times. Multiplication by
+$\exp(-hV_q-\delta\sum_i G_i^{-2})$ preserves these conditions
+for $h,\delta\ge0$, by Lemma~\ref{lem:signs}.
+
+When applying a convolution, we take its input to be of the form
+\begin{equation}\label{eq:input}
+ f(z)=\exp\left(u_*(z)-hV_q(z)-\delta\sum_i G_i^{-2}\right)
+ \quad(z\in qA),\qquad f=0\quad\text{elsewhere},
+\end{equation}
+where $u_*$ is smooth on a neighborhood of the moving closed
+simplex, $h\ge0$ and $\delta>0$. The dependence on $\tau$
+is smooth. All derivatives of $f$ extend by zero. Ratios
+of derivatives to $f$ inside the support belong to
+$L^p(f\dd z)$ for every finite $p$. This auxiliary boundary
+factor will disappear on each finite mesh.
+
+\begin{proposition}\label{prop:step}
+Suppose \eqref{eq:input} satisfies
+\eqref{eq:cond}--\eqref{eq:tcond} at time $s_0$.
+For $s>s_0$ let $f_s=e^{(s-s_0)\Delta}f$ be the free
+Gaussian convolution in all of $\fa$. Then $u=\log f_s$
+satisfies \eqref{eq:cond}--\eqref{eq:tcond} at $s$, on
+all of $\fa$.
+\end{proposition}
+
+\subsection{An order comparison for one step}
+We first prove a coupling statement. Let two parameter
+values have $\tau_2>\tau_1$, and write $q_r$ for their scales,
+$r=1,2$. For terminal positions $\xi_r$ at time $s$ assume
+\begin{equation}\label{eq:ord}
+ G_i(q_1(s),\xi_1)\le G_i(q_2(s),\xi_2)
+                                      \qquad\text{for every }i.
+\end{equation}
+The positions can be anywhere in $\fa$. Let $Z_r$
+have density proportional to
+\begin{equation}\label{eq:post}
+        f^{(r)}(z)\exp(-|z-\xi_r|^2/(4(s-s_0))),
+\end{equation}
+where $f^{(r)}$ is the input at $\tau_r$. We assume the
+conditions hold for the full interval of parameters.
+Then there is a coupling such that
+\begin{equation}\label{eq:postord}
+ G_i(q_1(s_0),Z_1)\le G_i(q_2(s_0),Z_2)
+                                      \quad\text{for every }i.
+\end{equation}
+
+For a proof, evolve both positions by Langevin diffusions
+with common Brownian noise of variance rate two and drift
+the gradient of the log of \eqref{eq:post}. They start at the
+same relative interior position, scaled respectively by
+$q_r(s_0)$. Denote differences between the second and first
+values by $\Delta_*$, put $h_0=s-s_0$, and let
+\[
+ d_i=\Delta_*G_i(q(s_0),Z),\qquad
+ d_i^*=\Delta_*G_i(q(s),\xi).
+\]
+The difference of the two paths is differentiable in the
+Langevin time $r'$. On the line between the two initial-time
+positions at a given $r'$, including interpolation of $\tau$,
+\[
+ \Delta_*\tau=\sum_j d_j/\ell(s_0),\qquad
+ \Delta_*Z=\sum_j d_j v_j.
+\]
+The whole line stays in the moving simplex by linearity.
+Integrating the derivative of the drift and writing
+$\overline{\M}$ for its matrix in \eqref{eq:cond} averaged
+on that line gives
+\begin{equation}\label{eq:cooperate}
+   2\frac{\dd d_i}{\dd r'}=
+       \frac{\sum_j\overline\M_{ij}d_j}{\ell(s_0)}
+                           +\frac{d_i^*-d_i}{h_0}.
+\end{equation}
+Indeed the input drift contributes also
+$\ell' c_i\Delta_*\tau$, canceled by the Gaussian drift.
+The differential system has nonnegative off-diagonal
+coefficients and nonnegative forcing. Its solution stays
+nonnegative by the iterated integral formula after adding
+a positive scalar to the diagonal on each finite interval.
+
+Here are details justifying these diffusions and the limit
+to \eqref{eq:post}. Denote the negative log density by $U$.
+It is smooth inside and tends to infinity at the boundary.
+For $r=\min_i G_i$ near zero one has
+\[
+  |\nabla U|\ge C^{-1}r^{-3},\qquad \Delta U\le C r^{-4}.
+\]
+For the first bound take the derivative toward a fixed
+interior point. Every small denominator gives a term of the
+same sign, and the smallest simple gap occurs with coefficient
+at least $\delta$. All other terms are bounded above in that
+direction. For the second bound use the affine expansion
+in Lemma~\ref{lem:signs}, or separate the finitely many
+singular terms in \eqref{eq:pot}. Thus
+$\Delta U-|\nabla U|^2$ is bounded above. Stopping at
+successive levels of $U$ proves nonexplosion and avoidance
+of the boundary. The probability with density proportional
+to $e^{-U}$ is invariant. For instance on an interior
+exhaustion the stopped and killed semigroup is symmetric
+for this weight by integration by parts with Dirichlet data.
+The limit is symmetric and preserves constants.
+Finally $\nabla^2 U\suc I/(2h_0)$, so solutions with common
+noise contract at least as $e^{-r'/(2h_0)}$ in distance.
+Comparison to a stationary copy proves convergence. A weak
+limit of the coupled laws gives \eqref{eq:postord}.
+
+Apply this result with $\xi_2-\xi_1=
+\ell(s)(\tau_2-\tau_1)v_j$. Then $d_i^*=0$ for $i\ne j$.
+Since $2\nabla\log f_s(\xi)=(\E Z-\xi)/h_0$, we have
+\[
+ -\ell' c_i\Delta_*\tau+2\beta_i\cdot\Delta_*\nabla\log f_s
+                      =\E d_i/h_0\ge0\qquad (i\ne j).
+\]
+Differentiation gives the claimed signs of $\M$ after
+convolution. Spatial log concavity follows from
+Pr\'ekopa's theorem \cite{Pr} applied to the integrand.
+
+\subsection{The matrix equation}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:step}]
+On this free step let $\LL=\partial_s-\Delta-2\nabla u\cdot\nabla$.
+The equations $u_s=\Delta u+|\nabla u|^2$ and $\LL H=2H^2$
+give
+\begin{equation}\label{eq:matrix}
+ \LL\T_j=2(H\T_j+\T_jH)
+            +\frac1\ell\sum_i(\M_{ij}+\ell'\delta_{ij})\T_i .
+\end{equation}
+In fact differentiating produces the directional derivative
+of $H$ along $2\nabla D_j u+\ell'v_j$. Its $i$th simple
+coordinate, including the outer coordinate, is
+$\M_{ij}+\ell'\delta_{ij}$. These numbers sum to zero by
+\eqref{eq:frame}. Expanding the vector in the same frame
+gives \eqref{eq:matrix}.
+
+For clarity, the second term on the right is a Markov
+generator on the indices, with rates $\M_{ij}/\ell$ from
+$j$ to $i\ne j$. Go backwards from $(s,\xi)$ to
+$s_0+\varepsilon$. In elapsed reverse time the position
+has drift $2\nabla u$ at the running time and variance rate
+two. The index jumps with those rates evaluated along
+the path. Transport a test vector $e$ by
+$\dot e=2He$ in elapsed time. Its length cannot increase.
+It\^o's formula and \eqref{eq:matrix} express the initial
+value of $e^\top\T_j e$ as the expectation of its transported
+value at $s_0+\varepsilon$, with the random index.
+
+We give the integrability details since an initial density
+of compact support has singular logarithmic derivatives.
+The reverse process is the mixture of free bridges with
+other endpoint distributed as in \eqref{eq:post}. Its
+density at $s_0<r<s$ is
+\begin{equation}\label{eq:back}
+          p^0_{s-r}(\xi,z) f_r(z)/f_s(\xi),
+\end{equation}
+where $p^0$ is free heat. This follows by multiplying free
+transition densities, or differentiating the conditional
+transition at one time step for the drift. Its supremum
+in norm has Gaussian tails, since the other endpoint is
+bounded. On $[s_0+\varepsilon,s]$ all the needed logarithmic
+derivatives grow at most polynomially in space. Indeed
+spatial derivatives of the Gaussian divided by it are
+polynomials. For a derivative of the input with respect
+to $\tau$, the ratios inside \eqref{eq:input} are bounded
+by powers of the reciprocal least gap. In the posterior
+integrals the region of least gap below $(1+|z|)^{-1}$
+contributes a bounded ratio for large observation $|z|$,
+since $\exp(-\delta(1+|z|)^2)$ absorbs any such power
+and the ratio of Gaussian weights on the bounded support
+is at most $\exp(C_\varepsilon(1+|z|))$. Outside that region
+the polynomial bound is immediate. This justifies localization
+and removal of the stops on the indicated time interval.
+
+For the limit at $s_0$ use instead, for any mixed derivative
+$\partial$ of the input of order at most three and $p\ge1$,
+\begin{equation}\label{eq:jensen}
+  \int f_r\left|\frac{\partial f_r}{f_r}\right|^p
+       \le\int_{q(s_0)A} f\left|\frac{\partial f}{f}\right|^p .
+\end{equation}
+Indeed derivatives commute with convolution and the ratio
+is a conditional expectation. Thus the transported quadratic
+forms are uniformly integrable near $s_0$ by \eqref{eq:back}
+and H\"older's inequality. The reverse position converges
+to an interior point almost surely. There $\T_i$ converges
+locally uniformly to its initial value for all of the
+finitely many indices. Consequently the negative parts
+converge to zero in expectation, which proves
+\eqref{eq:tcond}. No convergence of the index as
+$\varepsilon\downarrow0$ is needed.
+\end{proof}
+
+\section{Two matrix inequalities for orbit averages}\label{sec:two}
+Put $T=1/t$ throughout this section. Fix a source orbit
+$y\in\overline A$ and write
+\begin{equation}\label{eq:HJ}
+ \begin{split}
+ f(t,x)&=\log w(x)+\log\mK_t(x,y)-ct,\qquad
+ \hh(t,x)=\nabla_x^2 f(t,x),\\
+ J(T,x)&=\tfrac14|x|^2+\partial_T\log\mK_{1/T}(x,y),\qquad
+ \PP(T,x)=\nabla_x^2J(T,x)=\tfrac12 I+\partial_T\hh(1/T,x).
+ \end{split}
+\end{equation}
+In $\partial_T\hh(1/T,x)$ the derivative is of the
+composition. Although $f$ is singular at the boundary,
+$\PP$ extends smoothly to the full flat by its formula
+in terms of $\mK$.
+
+\begin{theorem}\label{thm:second}
+For $x\in A$ and $v\in\overline A$,
+\begin{align}
+      \PP_v:=\PP+T^{-1}(v-y)\cdot\nabla_y\hh &\suc0,\label{eq:P}\\
+ S_v:=(v-x)\cdot\nabla\hh-2\hh+T(\PP-I)&\suc0.
+                                                    \label{eq:S}
+\end{align}
+\end{theorem}
+\begin{proof}
+First take $y\in A$. Start the moving problem with
+$u_*(z)=-N|z-z_0|^2$, $N$ large. Take $z_0=a y$ at the
+parameter of interest. Vary $z_0$ affinely at speed
+$A_0 v$ with $v\in A$, on a small parameter interval on
+which $z_0/a$ remains interior. Its matrix $\T_j$ is zero
+and the off-diagonal entries in \eqref{eq:cond} are
+\[
+          -\ell' c_i +4N A_0 g_i(v)\ge0 .
+\]
+Apply Proposition~\ref{prop:step} on a mesh of $[0,1]$.
+Before each convolution multiply by the weight in
+\eqref{eq:input} with $h$ the next time step.
+At the last time the result $F$ satisfies
+\begin{equation}\label{eq:fd}
+  \nabla_z^2\log F(\tau_2,z+B_0(\tau_2-\tau_1)v_j)
+                      \suc \nabla_z^2\log F(\tau_1,z)
+\end{equation}
+for $\tau_2>\tau_1$. We use this in integrated form,
+as spatial convexity of the difference of the logarithms.
+It therefore survives pointwise limits with positive values.
+
+Let $\delta$ decrease to zero on the fixed mesh, then take
+successive dyadic refinements. The resulting integral is
+the heat evolution with killing \eqref{eq:pot} from the
+initial Gaussian restricted to $aA$. Indeed each path
+contribution, apart from free heat and the input, is
+between zero and one. A continuous path staying inside has a
+positive minimum gap and ordinary Riemann sums converge.
+A path exiting to the exterior is excluded on all fine
+meshes. Almost surely a flat bridge with interior endpoints
+cannot touch a wall without crossing it, by the scalar
+bridge minimum formula applied to each affine gap.
+This proves the limit by bounded convergence. Multiply by
+$(N/\pi)^{l/2}$ and send $N\to\infty$. By interior continuity
+the result is \eqref{eq:moving} at $s=1$ from the indicated $z_0$.
+The translated endpoints in \eqref{eq:fd} stay interior
+whenever $z$ starts in $b A$ for the first parameter.
+The convexity can be differentiated again in space and
+then in $\tau$ by smoothness.
+
+At time one write $T=ab$, $x=z/b$, $y=z_0/a$. Thus
+$\partial_\tau y=A_0(v-y)/a$. The spatial Hessian
+of the final log kernel in variable $z$ is
+\[
+            b^{-2}\hh(1/T,x)-\frac{b-a}{2b}I .
+\]
+Apply $\partial_\tau+B_0v_j\cdot\nabla_z$, then multiply
+by $b^2$. The result is
+\begin{align*}
+ &(bA_0+aB_0)(\PP-I/2)
+       +(bA_0-aB_0)I/2
+             +\frac{A_0}{a}(v-y)\cdot\nabla_y\hh \\
+ &\qquad+\frac{B_0}{b}\big((v_j-x)\cdot\nabla\hh-2\hh\big)
+       = bA_0\PP_v+\frac{B_0}{b}S_{v_j}\suc0 .
+\end{align*}
+The speeds are independently positive, giving both
+claims at the vertices. Use affinity in $v$ and smoothness
+of the orbit average up to the boundary in $y$ to finish.
+In particular $\PP=\PP_y\suc0$.
+\end{proof}
+
+An equivalent form of \eqref{eq:S} at $v=0$ is useful.
+For $z\in T A$,
+\begin{equation}\label{eq:scaled}
+ \partial_T\nabla_z^2
+ \log\left(e^{|z|^2/(4T)}w(z/T)\mK_{1/T}(z/T,y)\right)
+                 =T^{-3}S_0\suc0,\qquad x=z/T.
+\end{equation}
+In particular division by the homogeneous factor
+$\prod_{\alpha>0}\alpha(z)^{k_\alpha}$ does not change
+the estimate. We return to this inequality in
+Section~\ref{sec:time}.
+
+\section{Strictness at every point}\label{sec:strict}
+Fix the initial orbit $y$. We work in increasing heat time
+$t$ and suppress the substitution $T=1/t$ in $\PP$ and $J$.
+Define
+\[
+             v(x)=2\nabla J(x)=x-2t^2\partial_t\nabla f(t,x).
+\]
+This map commutes with affine Weyl transformations. In
+particular it carries each reflection hyperplane into itself.
+Let $h$ be signed distance from one such hyperplane, with
+unit normal $n$ and $h>0$ on $A$. For $x=p+h(x)n$ with $p$
+on the hyperplane we have
+\begin{equation}\label{eq:normalint}
+ h(v(x))=2\int_0^{h(x)}n^\top\PP(p+rn)n\dd r.
+\end{equation}
+The matrix $\PP$ is nonnegative everywhere by reflection
+and continuity. Thus $v(x)\in\overline A$ for $x\in\overline A$.
+
+By \eqref{eq:flat}, $f_t=\Delta f+|\nabla f|^2-V$ inside.
+For $\LL_f=\partial_t-\Delta-2\nabla f\cdot\nabla$,
+\[
+        \LL_f\hh=2\hh^2-\nabla^2 V .
+\]
+Differentiate in $t$ using $\PP=I/2-t^2\partial_t\hh$.
+The potential disappears, giving
+\begin{align}
+  \LL_f\PP&=2(\hh\PP+\PP\hh)+R_{v(x)},\label{eq:Ppde}\\
+    R_z&=(z-x)\cdot\nabla\hh-2\hh+2T(\PP-I/2)
+                       =S_z+T\PP\suc0
+                   \qquad (z\in\overline A). \label{eq:R}
+\end{align}
+Here the derivative of the drift contributes
+$(v-x)\cdot\nabla\hh$. We will need the entire affine
+family $R_z$, including the values at all the vertices.
+
+\begin{theorem}\label{thm:strict}
+For every $t>0$, $\PP$ is positive definite everywhere
+on $\fa$.
+\end{theorem}
+\begin{proof}
+Fix a desired time $t_*>0$. At that time $v$ is onto,
+since $v(x)-x$ is bounded by periodicity and the function
+$2J(x)-z\cdot x$ is coercive for every $z$. Thus $\PP$
+is invertible somewhere by Sard's theorem. Moving into
+$A$ if necessary gives a point $q_*\in A$ and a closed
+ball of radius $\rho>0$ about it inside $A$ where
+$\PP\suc 2\varepsilon I$ for some $\varepsilon>0$.
+This persists, decreasing $\varepsilon$ if necessary,
+on $[t_*-\delta_0,t_*]$, $0<\delta_0<t_*$.
+
+Choose a constant $L>1/4$. For a small $\delta\le\delta_0$ put
+$s=t-t_*+\delta$ and consider
+\[
+   \psi(t,x)=\varepsilon\exp(-L|x-q_*|^2/s),\qquad
+              \chi(t,x)=\psi(t,x)-\eta,\qquad
+                    0<s\le\delta,\quad 0<\eta<\varepsilon .
+\]
+We will prove $\PP\suc\chi I$ on $\overline A$ for $\delta$
+independent of $\eta$. This holds strictly at all small
+$s>0$ for fixed $\eta$ by the ball bound and $\PP\suc0$.
+A first contact must be outside the ball. Moreover up to
+first contact the comparison holds on the entire flat.
+Indeed folding $x$ into $\overline A$ by the affine Weyl
+group can only reduce distance from $q_*$. For instance
+reflect across a violated wall, reducing that distance,
+and continue. This terminates by discreteness of the orbit.
+The eigenvalues of $\PP$ are preserved.
+
+A first contact cannot be on a wall. For any touching unit
+eigenvector $e$ the gradient of $e^\top\PP e$ must be
+$\nabla\psi$, by the comparison on the full flat. The
+reflected vector is another touching eigenvector and has
+the reflected gradient. This would force $\nabla\psi$ to
+be tangent to that wall, impossible since $q_*$ is interior.
+
+\subsection*{A bound uniform as the contact approaches a wall}
+We work at a possible interior contact, with
+$\lambda=\chi(t,x)\ge0$ and $\PP e=\lambda e$.
+Index by $h$ the finite list of affine distances
+$\alpha(x)/|\alpha|,(\pi-\alpha(x))/|\alpha|$ for positive
+roots, retaining repetitions. Use $k_h=k_\alpha$ and
+$n_h=\nabla h$. Then
+\begin{align*}
+ f&=\sum_h k_h\log h+f_*,&
+ \hh&=-\sum_h k_h n_h\otimes n_h/h^2+\nabla^2 f_*,\\
+ R_{v_j}&=\sum_h\frac{2k_h h(v_j)}{h(x)^3}
+                            n_h\otimes n_h+O(1).
+\end{align*}
+All derivatives of $f_*$ needed here are bounded up to
+the boundary, uniformly on the indicated time interval.
+The last expansion follows by differentiating the
+singular Hessian explicitly. We use a small part of each
+positive matrix $R_{v_j}$ to cancel the singularities
+multiplying $\lambda$ in \eqref{eq:Ppde}.
+
+Write $w_j=g_j(v(x))$, so that $R_{v(x)}=\sum w_j R_{v_j}$.
+Choose a fixed $C$ with
+\[
+    C h(v_j)\ge 2\max_{\overline A} h
+                       \qquad\text{whenever }h(v_j)>0 .
+\]
+Set $\widetilde w_j=\min(w_j,C\lambda)$. These weights
+satisfy
+\[
+ \sum_j\widetilde w_j h(v_j)
+          \ge\min(h(v(x)),2\lambda h(x)).
+\]
+Indeed either every nonzero contribution is retained or
+a capped contribution suffices on its own.
+By \eqref{eq:R} we may lower bound $R_{v(x)}$ by the sum
+with the smaller weights. Its bounded remainders now cost at
+most $C_1\lambda$. Consequently
+\begin{align}
+ e^\top\big(2(\hh\PP+\PP\hh)+R_{v(x)}\big)e
+ \ \ge\ -C_2\lambda
+ -\sum_h\frac{2k_h(n_h\cdot e)^2}{h(x)^3}
+         \big(2\lambda h(x)-h(v(x))\big)_+ .
+ \label{eq:cap}
+\end{align}
+This estimate does not require a choice of the nearest face.
+
+For one distance with $r=h(x)\le h(q_*)/2$, write
+$x=p+r n_h$ as in \eqref{eq:normalint}. On $[0,r]$ the
+function $a\mapsto\psi(t,p+a n_h)$ is increasing and
+convex provided $\delta$ is sufficiently small, uniformly
+in $h$. This follows from the second derivative of the
+Gaussian, whose sign here is that of
+$2L(h(q_*)-a)^2-s$. Using \eqref{eq:normalint} and the
+comparison on the full flat gives
+\[
+  2\lambda r-h(v(x))\le
+ 2\int_0^r\big(\chi(t,x)-\chi(t,p+a n_h)\big)\dd a
+                       \le r^2\partial_{n_h}\psi(t,x).
+\]
+Thus the negative contribution in \eqref{eq:cap} is at
+worst $-2k_h\partial_{n_h}\psi/r$. The corresponding
+term of $2\nabla f\cdot\nabla\psi$ compensates it in full.
+For $r>h(q_*)/2$ both contributions are bounded below by
+$-C_3(\lambda+|\nabla\psi|)$, with constants independent of
+$\delta,\eta$.
+
+At first contact we have
+$\partial_t(e^\top\PP e)\le\partial_t\psi$,
+$\nabla(e^\top\PP e)=\nabla\psi$, and
+$\Delta(e^\top\PP e)\ge\Delta\psi$, with $e$ held fixed.
+We obtain from \eqref{eq:Ppde}
+\[
+        \partial_t\psi\ge\Delta\psi-C_4(\psi+|\nabla\psi|).
+\]
+This is impossible for sufficiently small $\delta$, since
+\[
+ \frac{\Delta\psi-\partial_t\psi}{\psi}
+       =(4L^2-L)\frac{|x-q_*|^2}{s^2}-\frac{2Ll}{s},
+ \qquad \frac{|\nabla\psi|}{\psi}=\frac{2L|x-q_*|}{s}
+\]
+and $|x-q_*|\ge\rho$. Thus there is no contact. Letting
+$\eta\downarrow0$ yields the strictly positive lower bound
+$\psi(t_*,x)I$ throughout the closed alcove.
+\end{proof}
+
+\section{The two geometric Hessians and necessity}\label{sec:geom}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On the maximal flat the desired assertions under (i) now
+follow from Theorem~\ref{thm:strict} and the change of
+variable $T=1/t$. For the manifold Hessian of the
+logarithm take the angular directions into account using
+the polar metric. In a restricted root direction the
+eigenvalue of
+$\partial_T(\Hess_M\log u_{1/T}+Tg/2)$ is
+\begin{equation}\label{eq:angular}
+        \tfrac12\big(1+(\alpha(v(x))-\alpha(x))
+                                      \cot\alpha(x)\big).
+\end{equation}
+Indeed the Jacobi field for the isotropy direction
+has length proportional to $\sin\alpha(x)$ on $A$.
+Equivalently the angular Hessian of an invariant function
+$F$ has entry $\cot\alpha(x)\,\partial_\alpha F$, with
+vanishing mixed terms between flat directions and orbit
+directions or distinct root spaces. If $0<r=\alpha(x)\le\pi/2$
+use $1-r\cot r>0$ and $\alpha(v(x))\ge0$. When $r>\pi/2$
+use $\pi-r$ and $\alpha(v(x))\le\pi$. At either end,
+\eqref{eq:normalint} and the uniform positive lower bound
+for $\PP$ at fixed time give a strictly positive lower
+limit in \eqref{eq:angular}.
+
+The tangent space has Jacobi factor $\alpha(x)$. Its
+angular eigenvalue is $\alpha(v(x))/(2\alpha(x))$.
+Use \eqref{eq:normalint} at the linear root hyperplane
+and the same uniform bound, valid by reflection throughout
+the flat. Smoothness gives the assertions at every singular
+point. Products follow by factorization.
+This proves (i) implies (ii) and the additional claims.
+Clearly (ii) implies (iii).
+
+Suppose (iii) holds. On any minimizing ray from $o$ the
+second derivative along the ray of
+\[
+        \partial_T\log K_{1/T}(o,\Exp_o X)+|X|^2/4
+\]
+is nonnegative before the cut for all sufficiently large
+$T$. The gradient of heat at $o$ is zero by geodesic
+symmetry. Hence for $X$ inside the injectivity domain
+\[
+ \log\frac{K_{1/T}(o,\Exp_o X)}{K_{1/T}(o,o)}
+                                      +T|X|^2/4
+\]
+is nondecreasing in $T$ on that same interval. Its limit
+is $-\log j(X)$, where $j$ is the positive square root
+Jacobian of $\Exp_o$. Thus at every sufficiently small $t$,
+\begin{equation}\label{eq:necessary}
+     j(X)e^{|X|^2/(4t)}K_t(o,\Exp_o X)\le K_t(o,o)
+\end{equation}
+for all these $X$. We recall the two obstructions in
+\cite[Section 9]{C}.
+
+If $M$ is not simply connected, take a shortest positive
+distance between two lifts of $o$ in the universal cover,
+and take the midpoint of a shortest segment between them.
+Both halves are strictly before the cut upstairs.
+The initial vector $X$ of the first half, parametrized
+on $[0,1]$, projects to the closure of the injectivity
+domain downstairs. Indeed along the open first half
+the starting lift is strictly nearest by the triangle
+inequality. The quotient heat kernel dominates the sum
+of the two lifted terms, and the half-segment Jacobians
+agree by symmetry about the midpoint. Thus at this $X$ the
+liminf of the ratio of the left and right sides of
+\eqref{eq:necessary} is at least two as $t\downarrow0$.
+This contradicts continuity from within the domain.
+
+If a longest restricted root $\beta$ on a simply connected
+factor has multiplicity one, $a_\beta=-|\beta|^2/4$.
+The local expansion of the log of the ratio in
+\eqref{eq:necessary} is
+\begin{equation}\label{eq:local}
+   t\int_0^1\big(V_0(0)-V_0(sX)\big)\dd s+O(t^2),\qquad
+   V_0(X)=\sum_{\alpha>0}a_\alpha
+     \left(\csc^2\alpha(X)-\frac1{\alpha(X)^2}\right).
+\end{equation}
+Values at zero are by removal of the singularities.
+For this formula conjugate heat by
+$j=w/\prod_{\alpha>0}\alpha^{k_\alpha}$ in normal coordinates.
+The trigonometric and homogeneous versions of \eqref{eq:V}
+give potential $V_0-c$. After dividing by the free Gaussian,
+the coefficient $A$ of $t$ solves
+$(1+X\cdot\nabla)A=c-V_0(X)$ by the local expansion
+\cite{L}. Subtract the value at zero.
+Now let $X$ approach $\pi\beta/|\beta|^2$ radially.
+Only the term of $\beta$ encounters an outer pole, since
+$\beta$ is longest. It gives an integral tending to positive
+infinity in \eqref{eq:local}. Choose one fixed interior
+$X$ with positive coefficient. This contradicts
+\eqref{eq:necessary} at small time. This proves (i).
+\end{proof}
+
+\section{An order comparison for bridges}\label{sec:gapbridge}
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+We first consider the bridge of the radial transition
+kernel $\mK$ between fixed radial positions $x,y\in A$.
+The change of scale \eqref{eq:moving}, with endpoints $a x,b y$,
+gives the law of
+\begin{equation}\label{eq:path}
+     Z_s=q(s) X_{s/(a q(s))},\qquad 0\le s\le1 ,
+\end{equation}
+where $X$ is the radial bridge of length $1/(ab)$.
+Indeed in a product of transition densities divided by
+the single endpoint density the powers of $w$ give the
+radial measure, the exponential factors telescope, and
+the scale powers account for Lebesgue volume at the
+intermediate positions. Hence \eqref{eq:path} is a flat
+bridge with the open constraint and weight
+$\exp(-\int_0^1 V_{q(s)}(Z_s)\dd s)$, normalized.
+
+Increase $a,b$ simultaneously along a line of positive
+speeds. Use the same meshes and initial Gaussians as
+in Theorem~\ref{thm:second}, now centered at $a x$. At
+the terminal positions $b y$ all scaled gaps are ordered.
+At the penultimate point the conditional densities are
+exactly \eqref{eq:post}, so \eqref{eq:postord} preserves
+the order. Iterating backwards gives coupled paths on the
+mesh. These conditional couplings may be taken measurably
+in their endpoints. In fact, for fixed endpoints the
+common-noise evolution of the pair converges to a unique
+law, by the same contraction applied to two pairs.
+To see convergence directly, compare its distributions at
+times $r'$ and $r'+u$ by running the common dynamics for
+$r'$ from the original and the time-$u$ laws. The initial
+distances are bounded by the diameters of the two simplices.
+The limit of the measurable transition laws is measurable.
+
+The limits in the proof of Theorem~\ref{thm:second} also
+give convergence of these marginals at any fixed dyadic
+times. Insert bounded continuous tests at those times
+in the bridge integrals. At the final limit of the
+initial Gaussian use continuity in the starting point,
+which follows from the same bridge representation for
+interior endpoints. Thus the order holds in a coupling
+on every finite list of dyadic times, since the inequalities
+are closed. One obtains a single coupling by compactness
+on the countable product of the closed scaled alcoves,
+or by extending each finite coupling using regular conditional
+laws and taking a weak limit with fixed marginals.
+Continuity then gives all times at once.
+
+We may pass to $b=1$ fixed in both bridges by continuity.
+The limiting radial bridges with singular endpoints also
+exist, by the finite-dimensional formulas using $\mK$,
+smooth and positive on the entire closed alcove at positive
+times. At $x=0$ the resulting process agrees with the radial
+image of the ordinary manifold bridge from $o$ to the
+specified point $y$. Indeed one may average the terminal
+point on its orbit without changing the radial law, then
+integrate the interior positions successively in polar
+coordinates. This proves \eqref{eq:gaporder}.
+
+For the second assertion first take $y$ regular off the
+cut, with shortest logarithm $Y$. As $a=T_2\to\infty$
+the finite-dimensional laws of $q_{T_2}(s)X^{T_2}_s$
+converge to $\mu_0$ of a Euclidean bridge on $T_oM$
+from zero to $Y$ of duration one. Here is a direct verification.
+In normal coordinates write the manifold position at an
+interior observation time as $\Exp_o(z/q_{T_2}(s))$.
+For bounded $z$ the local expansion \cite{L} between two
+successive observations gives the Euclidean heat transition
+of the scaled coordinates, with the time-dependent change
+of variables. More explicitly, with $s_i<s_{i+1}<1$ and
+$q_i=q_{T_2}(s_i)$, the physical time increment equals
+$(s_{i+1}-s_i)/(q_i q_{i+1})$. The squared distance is
+\[
+ |z_{i+1}/q_{i+1}-z_i/q_i|^2+O(T_2^{-4}).
+\]
+Thus the density in $\dd z_{i+1}$ tends to the free
+transition of $(1-s)N_{s/(1-s)}$, where $N$ is Euclidean
+Brownian motion of variance rate two. This is a bridge to
+zero at time one. For the last observation $s<1$ the
+remaining heat time is $(1-s)/q_{T_2}(s)$. The final
+transition divided by the endpoint density tends to
+\[
+             \exp\left(\frac{2 Y\cdot z-s|Y|^2}{4(1-s)}\right)
+\]
+by the first variation of squared distance and the same
+local expansion. This changes the last endpoint of the
+bridge from zero to $Y$. The limiting density has mass
+one, so convergence on bounded sets suffices. Radial
+projection commutes with the scaling here in the limit.
+
+For $i>0$ the $i$th gap in \eqref{eq:gaporder} is linear
+in the scaled position. The same compactness argument
+for finite-dimensional couplings gives the corresponding
+order with this Euclidean limit. In the original variables
+$q_T(s)E_{s/(Tq_T(s))}$ is precisely a Euclidean bridge
+of duration one, by its mean and covariance. Divide by
+$q_T(s)$ to prove \eqref{eq:euorder}. Approximation by
+interior logarithms gives the result for all shortest
+logarithms. Couplings of radial paths lift to couplings
+of the full bridges by disintegration.
+\end{proof}
+
+\section{The sharp scalar shift, by a common argument}\label{sec:time}
+For $h=\Scal/6$ and $T=1/t$ let
+\[
+       Q_h(T,y)=\log\big((4\pi t)^{d/2}K_t(o,y)\big)
+                         +\dist(o,y)^2/(4t)-ht .
+\]
+Under (i), \cite{C} proves $Q_h''<0$ by separate arguments
+in several root systems. We give a consequence of
+\eqref{eq:scaled} that proves it uniformly. This also
+identifies a convex function whose trace at the pole gives
+the negative second derivative in inverse time.
+
+Use $y$ also for its orbit representative. For $z/T$
+in the open injectivity domain of the tangent space put
+\[
+ F(T,z)=\log\left(T^{-d/2}e^{|z|^2/(4T)-h/T}
+                j(z/T)\mK_{1/T}(z/T,y)\right),\qquad
+                     D(T,z)=\partial_T F(T,z).
+\]
+Here $\mK$ is viewed as an invariant function on the tangent
+space in the first variable. The identity
+$w(z/T)=T^{-(d-l)/2}j(z/T)\prod_{\alpha>0}\alpha(z)^{k_\alpha}$
+on the positive chamber and \eqref{eq:scaled} show that $D$
+is convex on the flat throughout its domain. This domain
+is given by $|\alpha(z)|<T\pi$ for all the roots.
+The Euclidean Hessian on the full tangent space is nonnegative
+too, by finite Weyl invariance and the angular formula
+$\partial_\alpha D/\alpha(z)$ from Section~\ref{sec:geom}.
+In fact the derivative in the normal direction to a
+linear reflection wall vanishes on it and increases along
+the normal.
+
+The same conjugation as in \eqref{eq:local}, and the
+linear rescaling differentiated in $T$, give
+\begin{align}
+ -F_T&=\Delta F+|\nabla F|^2-W,\notag\\
+ -D_T&=\Delta D+2\nabla F\cdot\nabla D-\partial_T W,\qquad
+ W=T^{-2}(V_0(z/T)-V_0(0)).
+ \label{eq:app}
+\end{align}
+The operators in these equations are Euclidean on $T_oM$.
+Here $V_0(0)=c-h$, by the first diagonal coefficient of
+heat or $j(X)=1-\Ric(X,X)/12+O(|X|^4)$.
+As the gradients vanish at zero, we find
+\begin{equation}\label{eq:time}
+              -Q_h''(T,y)=\Delta D(T,0)\ge0 .
+\end{equation}
+
+We verify strictness. If $\Delta D(T,0)=0$, the Hessian
+at zero vanishes, and so do the cubic terms by convexity.
+The quartic term is nonnegative, hence $\Delta^2D(T,0)\ge0$
+by spherical averaging. Also $\partial_T\Delta D(T,0)=0$.
+Applying $\Delta$ to the second equation of \eqref{eq:app}
+at zero gives a contradiction if at least one $a_\alpha$
+is positive. Indeed the drift contributes zero and
+$-\partial_T\Delta W(T,0)>0$, since the coefficient of
+$x^2$ in $\csc^2 x-x^{-2}$ is $1/15$.
+
+If every $a_\alpha$ is zero, then $W=0$ and the flat
+kernel in \eqref{eq:flat} is ordinary Dirichlet heat.
+At positive times the restrictions to the flat of
+$\mK_t$ are real analytic. For example evolve for half
+the time after multiplying by $w$, using odd reflection
+in the walls for the free equation. The reflected solution
+is analytic, and division by the sine factors preserves
+analyticity by vanishing on the reflection hyperplanes.
+In this case $k_\alpha=1$ for every positive root.
+The same argument works for a singular source, evolving
+the smooth orbit average from a positive time.
+The restriction of $D$ is unbounded on approaching a
+generic outer face because of $\partial_T\log j(z/T)$.
+Hence at zero $D(T,\cdot)-D(T,0)$ has a nonzero first
+homogeneous term $P_m$, of degree $m\ge4$ if equality
+holds in \eqref{eq:time}. This polynomial is nonnegative,
+and $\Delta P_m$ is nonzero by spherical averaging.
+
+Consider at this $T$ the limit
+\[
+    \lim_{\varepsilon\downarrow0}
+    \varepsilon^{2-m}\Delta D(T+\varepsilon^2,\varepsilon z)
+                        =e^{-\Delta}\Delta P_m(z).
+\]
+The exponential on the right is a finite sum on polynomials.
+Indeed in the Taylor expansion give a time increment weight
+two and space weight one. By \eqref{eq:app} the leading
+nonconstant terms satisfy the backward free equation,
+since the drift term lowers the spatial degree by at most
+one. More explicitly the $j$th time derivative at $T$ is
+$(-\Delta)^j D$ plus derivatives of spatial orders one to
+$2j-1$ with smooth coefficients. This proves the limit
+by Taylor's formula. Its left side is nonnegative everywhere.
+Integrating the right side against the free Gaussian at time
+one gives $\Delta P_m(0)=0$, which would force that nonzero
+polynomial to vanish. This proves strictness also in this case.
+
+Since $Q_h$ is bounded below as $T\to\infty$ by the local
+expansion off the cut and the midpoint expansion at the cut
+\cite[Lemma 5.1]{C}, it is strictly increasing. The two
+strict conclusions persist for shifts greater than $h$,
+by subtracting a positive multiple of $1/T$. For a shift
+less than $h$ both properties fail at the pole by the
+first heat coefficient. The same arguments give the
+claims for products by addition.
+
+\section{An invertible map of winding means on \texorpdfstring{$\SU(n)$}{SU(n)}}\label{sec:su}
+Use trace metric $-\tr(XY)$ and turns. For $x\in\R^n$
+let $\bar x=n^{-1}\sum x_i$, $x^\circ=x-\bar x\mathbf 1$,
+and write
+\[
+   F_U(x)=K_{\pi^2/U}\big(1,\diag(e^{2\pi\mathrm i x_k^\circ})\big),
+       \qquad \mathcal B_U(x)=\tfrac12|x^\circ|^2+
+                                      \tfrac12\partial_U\log F_U(x).
+\]
+In this section $U=\pi^2/t$. Let $L^{(i)}$ be the integer
+law in \cite[Theorem 2.1]{O} with $j=0$, moving turn
+$D=x_i$ and retained turns $x_k$, $k\ne i$. We only use
+the mean identity from that theorem,
+\begin{equation}\label{eq:means}
+      \E L^{(i)}=x_i-\bar x+\tfrac12\partial_U\partial_i\log F_U(x).
+\end{equation}
+No joint distribution is required. For clarity, the
+determinant prescription for each marginal is as follows.
+Use $m=n-1$, $S=\sum_{k\ne i}x_k$ and set
+\[
+       A_j(D)=e^{-U(j+D-S)^2/n}F_U(x+j e_i).
+\]
+Form the analogous series with just the $m$ retained turns,
+namely
+\[
+       H(w)=\sum_{k\in\Z} e^{-U(k-S)^2/m}
+                F_U^{(m)}(-x_{\rm ret}+k e_1)w^k ,
+\]
+where $F_U^{(m)}$ is defined in degree $m$ and
+$F_U^{(1)}=1$. The minus sign on the retained list in $H$
+uses inversion to match the convention of \cite{O}. Label its negative zeros $-b_l$ by
+$b_l<b_{l+1}$, $b_{l+m}=e^{2U}b_l$ and
+$\sum_{l=0}^{m-1}\log b_l=(m-2S)U$. Then
+\[
+ \Pr(L^{(i)}\le l)=-\partial_D
+     \sum_{k\le0}(h_l-k)\frac{A_k(D)}{A_0(D)}b_l^k,\qquad
+ h_l=\frac{\sum_k k A_k(D)b_l^k}{\sum_k A_k(D)b_l^k}.
+\]
+The turn is differentiated also in $h_l$.
+
+\begin{corollary}\label{cor:map}
+For every $n\ge2$, $U>0$, $x\in\R^n$ and
+$z\notin\R\mathbf 1$,
+\begin{equation}\label{eq:torus}
+      \partial_U\nabla_x^2\log F_U(x)[z,z]>-2|z^\circ|^2 .
+\end{equation}
+On the trace-zero space the map
+\[
+             x\longmapsto (\E L^{(1)},\ldots,\E L^{(n)})
+\]
+is the gradient of a strongly convex function and a
+diffeomorphism. It carries every face of every affine
+Weyl alcove onto itself, preserving relative interiors.
+\end{corollary}
+\begin{proof}
+The change of variables in \eqref{eq:normal} is
+$X=2\pi\mathrm i\diag(x^\circ)$ and $T=U/\pi^2$.
+It gives \eqref{eq:torus}. The map is the gradient of
+$\mathcal B_U$ by \eqref{eq:means}. The Hessian on the
+trace-zero space has a uniform strictly positive lower bound
+by periodicity. The gradient differs from the identity by
+a bounded periodic function, giving surjectivity by
+minimization after subtracting a linear function. Strict
+monotonicity and the inverse function theorem give the
+diffeomorphism. It commutes with permutations and integer
+translations of sum zero. Each wall $x_i-x_j=k$ is preserved,
+and so are both open sides by strict increase of the normal
+component along a normal line. The assertions follow.
+\end{proof}
+
+On a central edge take $x=(0,\ldots,0,D+j)$. Reindexing
+the coefficients in the last marginal gives the winding
+law $L_j$ of \cite{O}. Its mean is strictly increasing
+in $D$. In particular this proof of uniqueness of the
+mixed zero on an inner edge works without total positivity.
+At the projection $D=j/(n-1)$ the final coordinate of
+$x^\circ$ equals $j$. Deciding which side of this value the
+image occupies needs a further comparison, supplied in
+\cite{P}. The matrix theorem by itself gives no such sign.
+
+\section{A consequence for orbital integrals}\label{sec:orbit}
+Let $C$ be the closed finite Weyl chamber. For $x\in T_oM$
+and $y\in\fa$ use the isotropy action on $T_oM$ to define
+\[
+              I(x,y)=\int_L \exp\langle x,ky\rangle\dd k .
+\]
+For example in type A for a group this gives the
+Harish-Chandra--Itzykson--Zuber integral with traceless
+Hermitian matrices. There is a comparison of covariances
+under its tilted orbit measures.
+
+\begin{corollary}\label{cor:orbit}
+Under \textup{(i)}, for $y,v\in C$,
+\[
+            x\mapsto \partial_v^y\log I(x,y)
+\]
+is convex on the tangent space. Equivalently, if $k$ is
+given density $\exp\langle x,ky\rangle/I(x,y)$, the matrix
+$\operatorname{Cov}(ky)$ increases in positive semidefinite
+order as $y$ moves in direction $v$, for every fixed $x$.
+Also on the open finite chamber in the flat,
+\[
+     \partial_v^x\nabla_x^2\log\left(
+             \prod_{\alpha>0}\alpha(x)^{k_\alpha} I(x,y)\right)
+                                                 \suc0 .
+\]
+\end{corollary}
+\begin{proof}
+Rescale $x,y$ to $\varepsilon x,\varepsilon y$ and take
+$t=\varepsilon^2/2$. The local expansion with derivatives
+in normal coordinates gives
+\[
+ (2\pi\varepsilon^2)^{d/2}
+ \mK_{\varepsilon^2/2}(\varepsilon x,\varepsilon y)
+       \ \longrightarrow\ e^{-(|x|^2+|y|^2)/2} I(x,y).
+\]
+Indeed the scaled squared distance to $k\varepsilon y$
+tends to $|x-ky|^2$, with derivatives locally uniformly
+in all variables. Derivatives of fixed order pass through
+the integral by compactness. The matrix $\PP$ at these
+points stays bounded. For this, allow $t$ to be
+$\varepsilon^2 u$ for $u$ in a compact positive interval.
+The spatial Hessian costs $\varepsilon^{-2}$ and
+$\partial_T=-\varepsilon^2 u^2\partial_u$ cancels it.
+Use \eqref{eq:P} with $v\in\overline A$, multiply by
+$2\varepsilon$, and take the limit to obtain
+$\partial_v^y\nabla_x^2\log I\suc0$ on the flat.
+Similarly \eqref{eq:S} multiplied by $\varepsilon^3$
+gives the last assertion. Scaling $v$ allows the full
+chamber. Smoothness and finite Weyl invariance in $x$
+extend the first convexity assertion over the tangent
+space by the angular formula of Section~\ref{sec:geom}.
+Finally, two $x$ derivatives of $\log I$ give exactly the
+indicated covariance.
+\end{proof}
+
+In particular, if $x,y$ are Hermitian matrices, $y$
+diagonal with eigenvalues in decreasing order, and $k$
+is Haar unitary tilted by $\exp\tr(xkyk^*)$, the mean
+of $\tr(xk v k^*)$ is convex in $x$ whenever $v$ is diagonal
+with entries also in decreasing order. The center contributes
+a linear function. One may take $v$ to be the projection
+onto the first $j$ coordinate directions for any $j$.
+
+
+\section*{Independent checks}
+The accompanying program \texttt{verify/check\_heat\_hessian.py}
+uses ball arithmetic. It checks the potential derivatives in
+Lemma~\ref{lem:signs} by direct differentiation of $\csc^2$
+at two points in each of $40$ root systems, including all
+exceptional types. There are $2744$ off-diagonal signs and
+$478$ matrix tests. For the algebra in this test take
+$a_\alpha=1+|\alpha|^2$ with the Gram matrices in the
+program. The coefficients need only be Weyl invariant
+and nonnegative. There are also $140$ tests of radial
+and transverse directions on unit spheres in dimensions
+three through nine. For example at $t=1/32$ and $r=7\pi/8$
+on the two-sphere the radial entry of $\PP$ lies between
+$-0.0030560$ and $-0.0030559$. The spherical computation
+uses the Gegenbauer expansion with the tail bound in
+\cite{C}.
+
+For $\SU(n)$ use probability Haar measure and angles
+in radians. The orbital expansion by character orthogonality
+is
+\[
+ \sum_{\lambda_1\ge\cdots\ge\lambda_n=0}
+ e^{-t C(\lambda)} s_\lambda(e^{\mathrm i x})
+                   \overline{s_\lambda(e^{\mathrm i y})},\qquad
+ C(\lambda)=|\lambda^\circ|^2+\sum_{i=1}^n(n+1-2i)\lambda_i .
+\]
+Here $s_\lambda$ is the Schur polynomial. The program uses
+the elementary symmetric Pieri rule and the product rule to
+differentiate, so no division by a vanishing alternant is
+needed. Use directions $e_i-e_n$ for $1\le i<n$. At
+$r=\lambda_1$ each angle derivative costs at most $r$
+relative to the dimension bound, since no variable has
+exponent greater than $r$. There are at most $(1+r)^{n-2}$
+labels, the dimensions are at most $(1+r)^{n(n-1)/2}$, and
+\[
+ r^2/2+(n-1)r\le C(\lambda)\le n^2(1+r)^2 .
+\]
+The first bound uses the two extremes for the squared norm
+and the minimum coefficient of a nonzero unit step for the
+linear term. Thus a common bound for the terms at this
+level through three angle derivatives and one time derivative
+is
+\[
+      n^2(1+r)^{n^2+4} e^{-t(r^2/2+(n-1)r)} .
+\]
+We take twice the first omitted bound once its successive
+ratios are below $1/2$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $t$ & first omitted $r$ & tests of $\PP$\\
+\midrule
+3 & $1/4,\ 1/2,\ 1$ & $33,\ 22,\ 15$ & 72\\
+4 & $1/2,\ 1$ & $23,\ 15$ & 48\\
+5 & $1$ & $16$ & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are six evaluation points and four sources at each
+time, including central elements, repeated eigenvalues
+and points at the cut. The checks include $528$ matrices
+$\PP_v$ and $176$ matrices $S_v$ using every vertex.
+
+For the unitary case of Corollary~\ref{cor:orbit} take $E_{ij}=\exp(y_i x_j)$ and $M=E^{-1}\diag(y)E$.
+In the determinant formula \cite{Mc}, the off-diagonal
+entries of the $x$ Hessian of $\log|\det E|$ are
+$-M_{ij}M_{ji}$ and the row sums vanish. Differentiating
+these in a step direction of either $y$ or $x$ gives the
+two tests, as the corresponding Vandermonde terms drop
+out. We check $84$ matrices in each case in sizes two
+through eight. All matrix checks use elimination with
+positive pivots, restricting to a complement of constants
+for the last tests. These computations are separate from
+the proofs.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computations.
+This research draft awaits independent peer review.
+There is no machine verification of the theorems of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{C} C.~Caruso, \emph{Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces},
+research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/afd5ddea71bf868e1e4e9c45ceead9f223e7cbfe/paper/time-concavity.pdf}{revision \texttt{afd5dde}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a Hessian inequality on $\SU(n)$},
+research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive central edges of $\SU(n)$},
+research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{H} R.~S.~Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix
+Harnack estimate for the heat equation}}, Comm. Anal. Geom.
+\textbf{1} (1993), 113--126.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}, \arxiv{1607.05152}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels II: symmetric spaces}, \arxiv{1005.4747}.
+\bibitem{Mc} C.~McSwiggen, \emph{The Harish-Chandra integral:
+an introduction with examples}, \arxiv{1806.11155}.
+\bibitem{Pr} A.~Pr\'ekopa,
+\href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{\emph{On logarithmic
+concave measures and functions}}, Acta Sci. Math. (Szeged)
+\textbf{34} (1973), 335--343.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in
+the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\arxiv{1003.2992}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\end{thebibliography}
+\end{document}

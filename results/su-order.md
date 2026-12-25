@@ -14,7 +14,10 @@ $$
 
 The constant is sharp in each degree. This is the commuting
 direction obtained by moving a single angle and recentering.
-It covers every base point of SU(n) by conjugation.
+It covers every base point of SU(n) by conjugation. The
+[matrix time derivative paper](heat-hessian.md) proves the
+sharp comparison in all directions and shows that the vector
+of winding means is a gradient diffeomorphism.
 
 ## The probability statement
 

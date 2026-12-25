@@ -100,6 +100,10 @@ from inverse time 32 to 128 at the antipode of the unit
 3-sphere gives 1.39106 for $Q_c$ and 0.69792 for $R_c$
 (to five decimal places).
 
+The [matrix time derivative paper](heat-hessian.md) gives a
+common proof of sharp scalar concavity across the root systems
+and a second coupling that compares each simple-root gap.
+
 ## Checks
 
 Use Python 3.12 and python-flint 0.9.0.

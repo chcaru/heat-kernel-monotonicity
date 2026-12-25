@@ -6,11 +6,31 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Strict monotonicity of the matrix Harnack expression on compact symmetric spaces
+
+[Paper](paper/heat-hessian.pdf) · [Source](paper/heat-hessian.tex) · [Proof and checks](results/heat-hessian.md)
+
+**Priority for independent review in geometric analysis.**
+The matrix derivative, the comparison of all gaps of a bridge
+and the gradient map for the winding means give this draft
+its own focus. Section 8 is a second proof of the scalar time
+theorem in the heat and bridges paper. Keep that overlap
+explicit and present the scalar result once if combining them.
+
+Check the affine root pairs in Lemma 2.1, the comparison of
+conditional laws and the transport up to the initial time in
+Proposition 3.1. Review the signs of both changes of scale in
+Theorem 4.1 and the cancellation at simultaneous walls in
+Theorem 5.1. Compare with the literature on matrix Harnack
+inequalities and on Brownian bridges in alcoves. The
+orbital integral result may warrant a separate treatment if
+the exact conditions for covariance order can be identified.
+
 ### Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces
 
 [Paper](paper/time-concavity.pdf) · [Source](paper/time-concavity.tex) · [Proof and checks](results/time-concavity.md)
 
-**First choice for independent geometry and probability review.**
+**Priority for independent geometry and probability review.**
 This stands alone. The classification, the coupling in the Weyl
 chamber and the sharp time derivative belong together. The
 second moment identity connects the bridge comparison to the
@@ -216,7 +236,8 @@ hypotheses of the periodic factorization and the order of roots
 in Lemma 4.1. Check simultaneous division before confluence, the
 appended columns in Proposition 5.1, the jet argument in Lemma 6.1
 and the sign for derivative rows of the mass kernel.
-The claim on the group is for the specified commuting direction.
+This paper tests one commuting direction. The [matrix time
+derivative](paper/heat-hessian.pdf) extends the inequality to all directions.
 Strict motion in time requires a separate argument.
 
 #### Recovery from one tail of a heat law on SU(n)
@@ -943,7 +964,6 @@ and the interval primitives they import.
   be proved analytically in all degrees? The [growing-degree theorem](paper/su-saddle.pdf)
   covers a positive fraction of the edges above the scaled transition.
   Can the time inequality be extended through the transition?
-  Does the sharp Hessian bound extend to every torus direction?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
