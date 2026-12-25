@@ -5,7 +5,7 @@ The unconditional results begin in section FirstFootTheorem below.
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
-import FirstFoot.SlopeRise
+import FirstFoot.RadialWitness
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -424,6 +424,23 @@ theorem profile_rise (hn : 4 ≤ n) (ht : 0 < T) :
   dsimp only
   rw [← Mixed.foot_eq]
   exact SlopeLimit.rising (by omega) ht (spatial_negative hn ht)
+
+/-- Interior comparisons on the same minimizing ray. The radii can be
+taken arbitrarily close to one, with the turn in a full left neighborhood. -/
+theorem radial_examples (hn : 4 ≤ n) (ht : 0 < T) :
+    ∀ᶠ y in nhdsWithin (1/((n-1:ℕ):ℝ)) (Set.Iio (1/((n-1:ℕ):ℝ))),
+      Radial.Good (n-2) ht y := by
+  have he : n-1=n-2+1 := by omega
+  have h := spatial_negative hn ht
+  rw [he] at h ⊢
+  exact Radial.witnesses (by omega) ht h
+
+/-- Any function with these interior heat values, up to a positive factor,
+fails radial nonincrease. Only the interior determinant formula is needed. -/
+theorem radial_failure (hn : 4 ≤ n) (ht : 0 < T) {H : Wronskians.Vec (n-2+2) → ℝ}
+    (h : Radial.Agrees (n-2) T H) : ¬ Radial.Decreases H := by
+  obtain ⟨y,hy⟩ := (radial_examples hn ht).exists
+  exact Radial.fails h hy
 
 end FirstFootTheorem
 

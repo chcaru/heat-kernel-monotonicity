@@ -21,6 +21,8 @@ REQUIRED = {
     "Mixed.mixed", "mixed_identity", "mixed_neg", "spatial_strictAntiOn", "spatial_strictMonoOn",
     "SlopeLimit.uniform_limit", "SlopeLimit.coefficient_spread",
     "spatial_zero_limit", "spatial_negative", "profile_negative", "profile_rise",
+    "Radial.minimal_path", "Radial.radial_derivative", "Radial.formula", "Radial.test",
+    "radial_examples", "radial_failure",
 }
 
 
@@ -64,7 +66,8 @@ def main() -> None:
     print(run("lake", "build", "FirstFoot").strip().splitlines()[-1])
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
     audit("FirstFootStatement.lean", "FirstFootStatement",
-          {"existence", "cdf", "coefficients", "original_cdf", "conclusion", "mixed", "slope_and_rise"})
+          {"existence", "cdf", "coefficients", "original_cdf", "conclusion", "mixed", "slope_and_rise",
+           "interior_values"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

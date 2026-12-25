@@ -23,6 +23,7 @@ assembles the following results.
 | `paper_law`, `paper_cdf`, `paper_mean` | The [unshifted law](FirstFoot/EdgeLaw.lean) uses the sum over k ≤ 1 differentiated at D = 1/(n−1). It gives the same strict bound for every admissible scalar normalization. |
 | `mixed_identity`, `mixed_neg`, `spatial_strictAntiOn` | The [log slope of the normalized coefficient](#the-mixed-derivative) has inverse-time derivative 2(E[L₁]−1) < 0. |
 | `spatial_zero_limit`, `spatial_negative`, `profile_negative`, `profile_rise` | The [slope decreases from zero](#the-zero-limit-and-strict-slope). Just to the left of the foot the product of displacement and ordinary derivative is positive. |
+| `radial_examples`, `radial_failure` | [Two interior evaluations](#interior-values-along-a-minimal-segment) give a strict rise along a minimizing ray in turn coordinates. The comparison transfers to any function satisfying the interior formula. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -665,15 +666,46 @@ gⱼ − mπ cot(πD). Here m = n−1, D is any interior turn and T > 0.
    [(D−1/m) ∂D G > 0](FirstFoot/SlopeRise.lean) for D close to 1/m
    on the left. The product vanishes at 1/m itself.
 
+### Interior values along a minimal segment
+
+[Radial.witnesses](FirstFoot/RadialWitness.lean) yields a complete left
+neighborhood of turns y below 1/m. For every such y and any b < 1, two
+radii b < u < v < 1, both positive, give a strict rise. This comparison
+uses only [ordinary determinant values](FirstFoot/RadialFormula.lean)
+at the two radii. Both sine products are nonzero.
+
+Write d = n−2, m = d+1, a = (1+y)/n. The [lift in full turns](FirstFoot/RadialLift.lean)
+is w = (y−a, 1−a, −a, …, −a). Each sw for 0 ≤ s ≤ 1 has zero sum and
+minimal squared norm among all its traceless integer shifts. The lift
+agrees with the paper's edge up to permutation and inversion.
+Set h = s−1, z = sy. The [winding-one representation](FirstFoot/RadialTurns.lean)
+takes the turns z, h and d copies of zero. Let B(h,z) be coefficient 1
+of the [corresponding determinant](FirstFoot/RadialSurface.lean), after
+removing the factor exp((h+z)x). Write A(y) for the first coefficient
+of the edge determinant at h = 0, with multiplicity m at zero.
+
+1. In the h row [all orders below d vanish](FirstFoot/RadialMeet.lean)
+   at h = 0 by repetition. Order d gives A. A [joint translation](FirstFoot/RadialJoint.lean)
+   of the rows determines the next order from A and A′.
+2. [Removing the zero](FirstFoot/RadialResolve.lean) gives a function
+   d! B(h,(1+h)y)/hᵈ with value A(y) at 0 and derivative
+   (y−1/m)A′(y) − (2T/m)(1+y)A(y). This uses a [one-variable Taylor argument](FirstFoot/RadialTaylor.lean)
+   with a [chain rule for both moving turns](FirstFoot/RadialChain.lean).
+3. For interior s, multiply B by d! πᵈ exp(Ts²(1+y)²/n) and divide by
+   sin(πh)ᵈ sin(πz)ᵈ sin(π(z−h)). At s = 1 the extension has
+   [value G and derivative (y−1/m) ∂y G](FirstFoot/RadialDerivative.lean).
+   The derivative is positive there. [Two interior radii](FirstFoot/RadialInterior.lean)
+   suffice to witness the increase, even without a value assigned on the wall.
+
 ### Scope boundary
 
-Lean proves the mean inequality, the mixed derivative identity,
-the zero limit, strict negativity of the first-foot slope and the
-nearby positive product for the normalized Gaussian coefficient.
-Identifying this coefficient with the SU(n) heat kernel up to a
-scalar and interpreting the product along minimizing geodesics
-are analytic arguments in the paper. The full classification
-and the stronger total positivity statements are outside this formal claim.
+`radial_examples` proves the interior comparison and minimality in
+traceless turn coordinates unconditionally. `radial_failure` transfers
+the comparison to any function having the displayed values up to a
+positive factor. The identification of that function with the SU(n)
+heat kernel and the passage from lifts to Riemannian geodesics use
+analytic arguments in the paper. The full classification and the
+stronger total positivity statements are outside this formal claim.
 
 ## Earlier bounds
 
@@ -739,8 +771,8 @@ lake env lean RankOne.lean
 The first command fetches mathlib binaries on a fresh checkout.
 [FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
 consumer that expands the ordered zeros, CDF, full support, normalization,
-absolute convergence, strict sum, mixed derivative, zero limit and
-strict signs. Its seven checks allow you
+absolute convergence, strict sum, mixed derivative, zero limit,
+strict signs and two interior values. Its eight checks allow you
 to inspect the theorem without reading the intermediate reductions.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
@@ -755,7 +787,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 919 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 966 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

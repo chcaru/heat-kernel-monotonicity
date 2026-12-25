@@ -87,6 +87,35 @@ theorem slope_and_rise (hn : 4 ≤ n) (ht : 0 < T) :
   rw [← Mixed.foot_eq]
   exact spatial_negative hn ht
 
+/-- Two ordinary determinant values on one minimal segment.
+The lift is in turns, with one coordinate decreased by a full turn
+before the Laurent expansion. Both radii are strictly interior. -/
+theorem interior_values (hn : 4 ≤ n) (ht : 0 < T) :
+    let d := n-2
+    let p := 1/((n-1:ℕ):ℝ)
+    ∀ᶠ y in nhdsWithin p (Set.Iio p),
+      let w := Radial.lift d y
+      let B := fun s (a : ℤ → ℝ) => ∀ x : ℝ, HasSum
+        (fun k : ℤ => Real.exp ((k+(s-1+s*y))*x) * a k)
+        ((Radial.surface d (s-1) (s*y)).eval T x)
+      let D := fun s => Real.sin (Real.pi*(s-1))^d * Real.sin (Real.pi*(s*y))^d *
+        Real.sin (Real.pi*(s*y-(s-1)))
+      let F := fun s (a : ℤ → ℝ) => d.factorial * Real.pi^d *
+        Real.exp (T*(s*(1+y))^2/(↑(d+1:ℕ)+1)) * a 1 / D s
+      0 < y ∧ y < p ∧
+      (∀ s ∈ Set.Icc (0:ℝ) 1, (∑ i, s * w i) = 0 ∧
+        ∀ k : Fin (d+2) → ℤ, (∑ i, k i) = 0 →
+          (∑ i, (s*w i)^2) ≤ ∑ i, (s*w i+k i)^2) ∧
+      ∀ b : ℝ, b < 1 → ∃ u v : ℝ,
+        b < u ∧ 0 < u ∧ u < v ∧ v < 1 ∧ D u ≠ 0 ∧ D v ≠ 0 ∧
+        (∃! a, B u a) ∧ (∃! c, B v c) ∧
+        ∀ a c, B u a → B v c → 0 < F u a ∧ F u a < F v c := by
+  dsimp only
+  filter_upwards [radial_examples hn ht] with y hy
+  refine ⟨hy.1,?_,hy.2.2.2.1,hy.2.2.2.2.2.2⟩
+  rw [show n-1 = n-2+1 by omega]
+  exact hy.2.1
+
 #print axioms existence
 #print axioms cdf
 #print axioms coefficients
@@ -94,5 +123,6 @@ theorem slope_and_rise (hn : 4 ≤ n) (ht : 0 < T) :
 #print axioms conclusion
 #print axioms mixed
 #print axioms slope_and_rise
+#print axioms interior_values
 
 end FirstFootStatement

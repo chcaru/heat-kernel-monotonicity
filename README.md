@@ -39,9 +39,11 @@ inverse-time derivative 2(E[L₁]−1) < 0.
 The [zero limit and strict signs](lean/README.md#the-zero-limit-and-strict-slope)
 also follow directly from the Gaussian sums. This proves strict negativity
 of the first-foot slope and positivity of (D−1/m) times the ordinary
-derivative in a left neighborhood.
-The heat-kernel interpretation and geometric conclusions are proved
-in the papers. See the [formal scope](lean/README.md#scope-boundary)
+derivative in a left neighborhood. Lean also proves a strict increase
+between [two interior determinant values](lean/README.md#interior-values-along-a-minimal-segment)
+on a ray minimizing against all traceless integer shifts.
+The SU(n) heat-kernel identification and geodesic interpretation
+use the analytic arguments in the paper. See the [formal scope](lean/README.md#scope-boundary)
 and [reproduction steps](lean/README.md#build-and-audit). Check the
 [standalone statement](lean/FirstFootStatement.lean) and run
 `python verify/check_first_foot.py` from this directory.

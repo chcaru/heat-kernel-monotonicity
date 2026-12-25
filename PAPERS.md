@@ -88,7 +88,10 @@ independent calculations in lower degrees. Both are superseded.
 The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
 and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
 for the normalized Gaussian coefficient. Its [endpoint proof](lean/README.md#the-zero-limit-and-strict-slope)
-also gives a bound for every pair of winding slopes. Link the [scope and reproduction guide](lean/README.md)
+also gives a bound for every pair of winding slopes. The
+[interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
+proves a strict rise at two interior radii in traceless turn
+coordinates. Link the [scope and reproduction guide](lean/README.md)
 in the submission and ask a reviewer to check the dictionary between
 the formal statement and the geometric application.
 

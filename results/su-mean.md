@@ -77,7 +77,11 @@ infinite lower product in time. It also proves the [large physical time
 limit](../lean/README.md#the-zero-limit-and-strict-slope) directly
 from the Gaussian sums. This gives a negative slope for all positive
 times and a positive product of displacement and derivative near the
-foot on the left. The group interpretation uses Appendix A.
+foot on the left. Lean also [resolves the collision](../lean/README.md#interior-values-along-a-minimal-segment)
+and gives two radii arbitrarily close to one with strictly increasing
+values of the winding-one determinant quotient on the same ray.
+It checks minimality in turn coordinates against every traceless
+integer shift. The group interpretation uses Appendix A.
 
 A separate consequence holds at every interior turn and degree n ≥ 2.
 The [log slopes](../lean/FirstFoot/SlopeProfile.lean) of any two
