@@ -188,7 +188,7 @@ in Lemma 4.1. Check simultaneous division before confluence, the
 appended columns in Proposition 5.1, the jet argument in Lemma 6.1
 and the sign for derivative rows of the mass kernel.
 The claim on the group is for the specified commuting direction.
-The all-time motion in the next paper is a further question.
+Strict motion in time requires a separate argument.
 
 #### Recovery from one tail of a heat law on SU(n)
 
@@ -206,6 +206,33 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### Motion on the central edges of SU(n) at all heat times
+
+[Paper](paper/su-times.pdf) · [Source](paper/su-times.tex) · [Proof and checks](results/su-times.md)
+
+I would lead a motion submission with this all-time result. It
+removes the dependence of the degree threshold on the time
+interval. The two endpoint theorems give relative estimates
+across every degree and every left edge. The all-time theorem
+has a nonexplicit lower degree threshold. The companion
+[finite-degree proof](paper/su-motion.pdf) covers degrees 4
+through 12. Neither determines the possible exceptional degrees.
+
+The proof uses the compact-interval motion theorem in the
+critical paper, so include the critical argument or secure an
+independently reviewed reference before submitting. Give the
+regular estimates and the winding transition their own review.
+For the new arguments check the spectral constant in Section 3,
+the accuracy after calibrating the uniform spacings at a
+vertex, and the two-sided comparison with the boundary gap
+fixed in Section 4. In Section 5 check both spatial scales
+and the first correction to the force. In Section 6 check
+the neighbor coefficient, the derivative estimates at shrinking
+turns and the loss of precision near the symmetric edge. The sharp
+crossing time in Section 7 uses a reweighted discrete Gaussian
+and the asymptotics below the transition. Check the finite
+exceptions in Section 8 separately from the limit theorem.
+
 ### Critical motion on the central edges of SU(n) and Painlevé II
 
 [Paper](paper/su-critical.pdf) · [Source](paper/su-critical.tex) · [Proof and checks](results/su-critical.md)
@@ -221,10 +248,10 @@ and [Buckingham and Liechty](https://arxiv.org/abs/1709.07141).
 
 Prioritize review of localization in Lemma 3.1, the integration
 constant in Proposition 4.1, the two weighted maxima in
-Section 5.2 and the matching argument in (35). For a single
-submission on motion, consider combining with the first
-correction paper below. Keep the distinction between compact
-intervals of scaled time and uniformity on the whole time axis.
+Section 5.2 and the matching argument in (35). The compact
+interval result is an essential input to the all-time paper.
+If submitted together, separate the claim about the critical
+limit from the uniform conclusion for all times.
 
 ### The first correction to heat on the central edges of SU(n)
 

@@ -20,6 +20,9 @@ both points move strictly toward the projection. The symmetric
 edge stays fixed. The degree threshold depends on the interval
 and is not explicit.
 
+The [all-time paper](su-times.md) adds both endpoints and
+obtains a threshold independent of scaled time.
+
 The missing case in the previous arguments was the joint limit
 $p\to0,\ s\to2$. Here the two locations have different scales.
 Put $\tau=m^{2/3}(s-2)$ and let $V_i(\tau)$ be the positive

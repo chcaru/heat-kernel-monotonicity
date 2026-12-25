@@ -30,6 +30,11 @@ The subsequent [critical analysis](su-critical.md) includes the
 transition, giving all edges on every compact subinterval of
 positive scaled time in sufficiently large degree.
 
+The [all-time extension](su-times.md) removes the restriction
+to compact intervals, with a nonexplicit degree threshold
+independent of time. The two proofs leave a possible finite
+set of degrees above 12.
+
 ## What moves
 
 Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$
