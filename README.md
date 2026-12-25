@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,24 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### A convergent expansion at the cut locus of SU(n) uniform in the degree
+
+[Paper](paper/cut-expansion.pdf) · [Source](paper/cut-expansion.tex) · [Proof and checks](results/cut-expansion.md)
+
+When the distinct eigenangles stay separated, the logarithm
+of the shortest contribution has a **convergent series in nt**
+on a disk independent of the degree. Arbitrary multiplicities
+are allowed. The longer lifts contribute a relative error
+exponentially small in inverse heat time.
+
+At fixed multiplicity proportions, the corrected log heat per
+extreme pair has an expansion in even inverse powers of n with
+a factorial bound on the error. At sufficiently small nt the
+correction decreases as the spectrum is replicated. The paper
+also computes every internal zero gap and the first four
+coefficients of the mixed zero on the central edges. The
+fourth changes sign, including within degree 24.
 
 ### Third derivatives of bridge probabilities and a time inequality on compact symmetric spaces
 

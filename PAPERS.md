@@ -6,6 +6,26 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### A convergent expansion at the cut locus of SU(n) uniform in the degree
+
+[Paper](paper/cut-expansion.pdf) · [Source](paper/cut-expansion.tex) · [Proof and checks](results/cut-expansion.md)
+
+**High priority for independent review as a separate paper.**
+The shortest polynomial, the bounds on connected traces and
+the exponential estimate for the remaining lifts are one argument.
+Keep the dimension comparison with the expansion. The fourth
+coefficient of the moving zero and the reversal of reflected
+weights are applications. The latter explains why the all-edge
+proof controls several reflected pairs at a time.
+
+Ask a reviewer to check the rectangular operator norm and signs
+after joining traces in Section 3, the exceptional selections in
+Section 5 and the auxiliary sizes in Section 6. Distinguish the
+convergent small-time expansion from the factorial error estimate
+in the expansion by inverse degree. The [checks](verify/check_cut_expansion.py)
+compare 429 polynomials with confluent determinants and include
+ball arithmetic for the replicated spectra.
+
 ### Third derivatives of bridge probabilities and a time inequality on compact symmetric spaces
 
 [Paper](paper/gap-derivatives.pdf) · [Source](paper/gap-derivatives.tex) · [Proof and checks](results/gap-derivatives.md)

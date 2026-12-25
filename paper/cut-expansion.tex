@@ -1,0 +1,1321 @@
+% Compile with pdflatex from the paper directory.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A convergent expansion at the cut locus of SU(n) uniform in the degree},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\inv}{\langle\,\cdot\,\rangle}
+\newcommand{\br}[1]{\langle #1\rangle}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat at the cut locus in growing degree]{A convergent expansion at the cut locus of $\SU(n)$ uniform in the degree}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 15B52, 60J65, 81T18}
+\keywords{Heat kernel, cut locus, unitary group, fermionic matrix integral, winding number}
+\begin{abstract}
+We separate the shortest lifts in the logarithm of heat on
+$\SU(n)$, including repeated eigenvalues at the cut locus.
+When the distinct turns have fixed positive separation, the
+shortest term after normalization is a polynomial of degree
+at most $jk$, where $j,k$ are the extreme multiplicities.
+We prove that its logarithm has a convergent expansion in
+$nt$ on a disk independent of the degree and multiplicities.
+The relative error from the other lifts is exponentially small
+in $1/t$ on a smaller sector. The proof uses rectangular matrices
+of anticommuting variables and a bound on connected traces.
+At fixed proportions we obtain an expansion in even inverse
+powers of the degree with a factorial error bound and prove
+a strict comparison between degrees. We also give expansions for
+every internal gap of the negative zeros of a winding determinant and through fourth order for a
+moving zero on the central edges. The fourth coefficient changes
+sign. We also give a transition at which comparison of reflected
+weights fails even after summing over all their periodic copies.
+\end{abstract}
+\maketitle
+
+\section{Uniformity at collisions}\label{sec:main}
+
+Let $K_t$ denote heat from the identity on $\SU(n)$ for
+Riemannian volume, metric $-\tr(XY)$ and generator $\Delta$.
+Use turns, so an angle $b$ represents $\exp(2\pi\ii b)$, and set
+\[
+ T=\pi^2/t,\qquad q=(2T)^{-1},\qquad
+ d=n^2-1,\qquad \kappa=n(n^2-1)/12 .
+\]
+Take a list $y$ of $r$ zeros and $n-r$ turns $\beta$ in $(0,1)$.
+In sums and products over $\beta$ use all $n-r$ entries with
+their multiplicities. Write $S=\sum y_a$. Throughout the paper
+distinct turns have circular separation at least $\eta>0$.
+We allow any $n\ge2$ and $1\le r\le n$, including $r=n$
+where this condition is vacuous. Take $0<\eta\le1/2$.
+
+For $0\le j\le r$ write $k=r-j$, $b=jk$, and set
+\begin{align}
+ g_j&=\diag\big(\exp(2\pi\ii(y_a-(S+j)/n))\big)_{a=1}^n ,
+ \notag\\
+ Q_j(T)&=\log\left((4\pi t)^{d/2}
+     e^{-\kappa t+\operatorname{dist}(1,g_j)^2/(4t)}
+                         K_t(g_j)\right). \label{eq:Q}
+\end{align}
+A shortest lift adds one to $j$ of the zero entries of $y$
+and subtracts $(S+j)/n$ from all entries. Its spread is
+at most one, which proves minimality by comparison with any
+integral change of sum zero. Indeed, after subtracting the
+midrange in the linear term the cost of a change $v$ is at
+least $\sum_a(v_a^2-|v_a|)$. At $0<j<r$ the two extreme
+multiplicities are $j,k$ and the spread is one. These
+coordinates cover every cut point by translating the
+smallest turn of a shortest lift to zero and reducing
+modulo one.
+
+Write
+\begin{align}
+ J_y&=\prod_{a<c}\frac{\pi(y_c-y_a)}{\sin\pi(y_c-y_a)},
+ & M&=\prod_\beta\frac{1-\beta}{\beta},
+ & B_{j,k}&=\prod_{a=0}^{j-1}\frac{a!}{(k+a)!} ,\label{eq:const}\\
+ h_l&=r+\sum_\beta\big((1-\beta)^{-l}-(-1)^l\beta^{-l}\big)
+            \qquad(l\ge1). \notag
+\end{align}
+In $J_y$ a quotient at a collision is interpreted as one.
+Empty products are one. Constants denoted by $C,c>0$ may
+depend on $\eta$ only, and may change from line to line.
+
+\begin{theorem}\label{thm:heat}
+There is a polynomial $P_j(q)$ with real coefficients,
+$P_j(0)=1$ and degree at most $b$, such that for $T\ge C n$,
+\begin{equation}\label{eq:main}
+ Q_j=\log(J_y M^j B_{j,k})+ b\log(2T)
+                      +\log P_j(q)+O(e^{-cT}).
+\end{equation}
+The polynomial gives the exact contribution of the shortest
+lifts after removal of the displayed factors. It has no zeros in
+$|q|<1/(Cn)$, and on that disk
+\begin{align}
+ \log P_j(q)&=\sum_{l\ge1} L_{j,l}q^l,\qquad
+ |L_{j,l}|\le b(Cn)^l,\label{eq:series}\\
+ L_{j,1}&=-b h_1,\qquad
+ L_{j,2}=b\left(1-j^2-\frac{(k-j)h_2+h_1^2}{2}\right).\label{eq:first}
+\end{align}
+In particular the logarithmic correction vanishes at both
+ends $j=0,r$. Truncating \eqref{eq:series} after degree $l$
+costs at most $2b(Cn|q|)^{l+1}$ for $Cn|q|\le1/2$.
+
+After subtracting the explicit terms the error in \eqref{eq:main}
+is holomorphic and $O(e^{-c|T|})$ for $|T|\ge C n$,
+$|\arg T|\le\pi/6$. Both this bound and \eqref{eq:series}
+extend to a fixed small complex neighborhood of the distinct
+exterior turns, with their multiplicities held fixed.
+\end{theorem}
+
+Here and below the holomorphic continuation of a normalized
+formula uses the specified lifts in the quadratic term.
+For instance, one may differentiate the expansion any fixed
+number of times with $T\partial_T$ or with respect to the
+exterior turns, on smaller neighborhoods. The exponential
+constant may decrease. If an exterior turn occurs only once,
+its derivative of $L_{j,l}$ satisfies the stronger estimate
+$b C^l n^{l-1}$.
+
+The gain in \eqref{eq:series} concerns the logarithm. Even for
+$r=n$ the linear coefficient of $P_j$ can have size of order
+$n^3$. A disk of radius of order $1/n$ for the logarithm permits
+the correction itself to have size of order $n^2$. For $r=n$,
+$j=1$, the polynomial in $2T$ before removal of its leading
+power reduces to a Laguerre polynomial. The proof below treats
+all rectangular sizes $j$ by $k$ together.
+
+\subsection*{Relation to other results}
+The wrapping formula \cite{Maher} gives the lift sum.
+The winding interpretation for the all-zero list is related to
+the nonintersecting circle bridges of Liechty and Wang \cite{LW}
+and Buckingham and Liechty \cite{BL}. Our results concern
+large $T/n$ and include arbitrary multiplicities at separated
+terminal turns. We use the enumeration of negative zeros in
+\cite[Appendix A]{P}. For the all-zero list,
+\cite[Section 4]{T} obtains the leading gap and its first
+correction by comparing the equations of motion with a
+continuum solution. Here a convergent series with exponentially
+small error gives all orders. The fixed-degree edge calculation
+in \cite[Appendix A.4]{P} is recovered by taking one exterior
+turn. We use the earlier order result \cite{O} to identify the
+moving zero.
+
+Grassmann matrix integrals and connected fermionic expansions
+have an extensive literature. See Semenoff and Szabo \cite{SS}
+for matrix models, and \cite{SW,PS} for fermionic convergence
+estimates. We give the finite-dimensional argument we need,
+including a proof of the polynomial case of the forest formula
+\cite{AR}. The main points here are the exact rectangular
+expectation for the shortest lifts, its uniform trace estimates,
+and the comparison with all longer lifts. In particular the
+estimate for the latter must control ratios of two corrections
+whose individual logarithms may be much larger than $T$.
+
+\section{A rectangular expectation}\label{sec:rect}
+
+We first describe the algebra that evaluates the shortest
+polynomial. Use $j$ and $k$ nonnegative, $r=j+k\ge1$.
+For an alphabet $x_1,\ldots,x_j$ put
+$p_l=\sum_i x_i^l$ for $l\ge1$, $p_0=j$.
+Write $\Delta(x)=\prod_{a<c}(x_c-x_a)$.
+For a symmetric polynomial $F$ let
+\begin{equation}\label{eq:res}
+ \br{F}=
+ \frac{(-1)^{\binom j2}}{j!B_{j,k}}
+ \res_{x=0}\Delta(x)^2
+       \prod_{a=1}^j x_a^{-r}e^{x_a}\,F(x).
+\end{equation}
+Residue in several variables means the coefficient with every
+exponent $-1$. For $j=0$ use evaluation in the empty alphabet.
+The functional vanishes in homogeneous degrees above $jk$.
+Moreover $\br1=1$. Expanding the two Vandermondes reduces
+the unnormalized residue divided by $j!$ to
+\[
+ \det[1/(r-1-a-c)!]_{0\le a,c<j}=(-1)^{\binom j2}B_{j,k},
+\]
+with negative factorial entries set to zero. Indeed, reverse
+the rows and multiply row $a$ by $(k+a)!$ to obtain the
+falling factorial Vandermonde.
+
+\begin{lemma}\label{lem:fermion}
+Let $\psi,\bar\psi$ be rectangular arrays of anticommuting
+generators of sizes $j$ by $k$ and $k$ by $j$. Give their
+exterior algebra the Wick expectation with
+\[
+ \E\psi_{a\alpha}\bar\psi_{\beta c}=\delta_{ac}\delta_{\alpha\beta},
+       \qquad \E\psi\psi=\E\bar\psi\bar\psi=0
+\]
+entrywise. Thus the expectation of the empty product is one,
+odd products have expectation zero, and in an even product
+one pairs the first entry with each subsequent entry with
+sign $(-1)^s$ at position $s$ counted from one. Then
+\[
+           \br{F(p_1,p_2,\ldots)}
+         = \E F\big(\tr Z,\tr Z^2,\ldots\big),
+                    \qquad Z=\psi\bar\psi .
+\]
+\end{lemma}
+\begin{proof}
+For $P=\prod_{i=1}^a p_{\lambda_i}$ denote by $P_i$
+the product with factor $i$ omitted. For $l\ge1$ both
+functionals satisfy
+\begin{equation}\label{eq:recur}
+ \br{p_l P}=r\br{p_{l-1}P}
+  -\sum_{u=0}^{l-1}\br{p_u p_{l-1-u}P}
+  -\sum_{i=1}^a\lambda_i\br{p_{\lambda_i+l-1}P_i}.
+\end{equation}
+On the residue side differentiate the integrand with
+$x_s^l P$ inserted in place of $F$, sum in $s$, and use
+that residues of derivatives vanish. The two Vandermondes
+give the divided differences of $x^l$ on ordered pairs,
+namely $\sum_{u=0}^{l-1}p_u p_{l-1-u}-l p_{l-1}$.
+
+On the matrix side write
+$p_l=\sum_{a,\alpha,c}\psi_{a\alpha}\bar\psi_{\alpha c}
+(Z^{l-1})_{ca}$. Pairing the first factor amounts to left
+differentiation in $\bar\psi_{\alpha a}$.
+The adjacent contraction gives $k p_{l-1}$. Contraction with
+the bar in the $u$th factor of $Z^{l-1}$ gives
+$-p_u p_{l-1-u}$, $1\le u\le l-1$. Indeed the freed
+unbarred entry must pass the initial barred entry to close
+the first trace. Contraction with a different trace joins
+the two, with a minus sign and $\lambda_i$ choices.
+This is \eqref{eq:recur} since $r-p_0=k$.
+The recursion lowers total degree and proves the claim.
+\end{proof}
+
+For a one-variable series $H(u)=\sum_{l\ge1}a_lu^l$ define
+the polynomial
+\begin{equation}\label{eq:poly}
+ \PP_{j,k}(q;H)=
+ \left\langle\exp\left(\sum_{l\ge1}a_l q^l p_l+
+     \sum_{a<c}\sum_{l\ge1}
+            \frac{q^{2l}(x_a-x_c)^{2l}}{l}\right)\right\rangle .
+\end{equation}
+The brackets are taken coefficient by coefficient. The second
+part of the exponent at even degree $m$ is
+\begin{equation}\label{eq:pairv}
+      \frac1m\sum_{u=0}^m (-1)^u\binom mu p_u p_{m-u}.
+\end{equation}
+In particular no term has more than two traces.
+The polynomial of Theorem~\ref{thm:heat} will be
+\begin{equation}\label{eq:H}
+ P_j(q)=\PP_{j,k}(q;H_y),\qquad
+ H_y(u)=r\log(1-u)+\sum_\beta
+      \log\left(\frac{1-u/(1-\beta)}{1+u/\beta}\right)
+       =-\sum_{l\ge1}\frac{h_l}l u^l .
+\end{equation}
+For example, \eqref{eq:recur} gives
+$\br{p_1}=b$, $\br{p_1^2}=b(b-1)$,
+$\br{p_2}=(k-j)b$. In degree two the pair part is
+$j p_2-p_1^2$. Taking the logarithm gives exactly
+\eqref{eq:first}.
+
+\section{Uniform bounds for connected traces}\label{sec:trace}
+
+\begin{theorem}\label{thm:trace}
+Suppose $|a_l|\le n A^l$ with $A\ge1$, $j+k=r\le n$.
+Write $L_l(j,k;H)=[q^l]\log\PP_{j,k}(q;H)$ formally.
+There is a numerical $C_0$ such that
+\begin{equation}\label{eq:trace}
+       |L_l(j,k;H)|\le jk(C_0 A n)^l .
+\end{equation}
+If another series $\widetilde H$ has the same bounds and
+$|\widetilde a_l-a_l|\le d_0 A^l$, then
+\begin{equation}\label{eq:perturb}
+ |L_l(j,k;\widetilde H)-L_l(j,k;H)|
+       \le (d_0/n)jk(C_0 A n)^l .
+\end{equation}
+At fixed $H$, $L_l$ is a polynomial in $j,k$ of degree
+at most $3l$ and is divisible by $jk$. The logarithm is analytic
+for $|q|<(C_0 A n)^{-1}$ with its value zero at the origin.
+\end{theorem}
+
+\subsection*{An operator estimate}
+We need a rectangular bound before doing any sums of traces.
+Let $a_{i\alpha}$ be the annihilation operators on the exterior
+algebra of $\C^{j k}$, with creation operators $a_{i\alpha}^*$,
+and use the Hilbert structure with ordered basis wedges orthonormal.
+These operators satisfy
+$\{a_{i\alpha},a^*_{l\beta}\}=\delta_{il}\delta_{\alpha\beta}$
+and zero anticommutators within each kind. As a matrix acting
+between the corresponding direct sums of this space,
+\begin{equation}\label{eq:norm}
+          \|[a_{i\alpha}]\|\le\sqrt{j+k-1}
+                         \quad(j,k\ge1).
+\end{equation}
+The same holds for $[a^*_{i\alpha}]$ by taking adjoints
+and interchanging $j,k$.
+
+To prove \eqref{eq:norm}, put
+$E_{il}=\sum_\alpha a^*_{i\alpha}a_{l\alpha}$.
+The matrix times its adjoint is $kI-R$,
+$R_{il}=E_{li}$. The commutation relations
+$[E_{il},E_{ab}]=\delta_{la}E_{ib}-\delta_{bi}E_{al}$
+imply that $R$ commutes with
+$F_{il}=e_{il}\otimes I+I\otimes E_{il}$, with $e_{il}$
+the ordinary matrix units. In the lowest eigenspace of $R$
+choose a nonzero eigenvector $v$ maximizing the eigenvalue
+of $\sum_i(j-i)F_{ii}$. Then $F_{il}v=0$ for $i<l$,
+since these operators raise that eigenvalue by $l-i$.
+If $p$ is the last index with $v_p\ne0$ (indices start at one),
+$E_{ip}v_i=-v_p$ for $i<p$. Consequently
+\[
+             (Rv)_p=E_{pp}v_p-(p-1)v_p .
+\]
+Since $E_{pp}\ge0$, the lowest eigenvalue is at least $1-j$.
+
+We can represent several copies of the variables in
+Lemma~\ref{lem:fermion} with covariance between copies
+$v,w$ multiplied by $R_{vw}$ for any real positive
+semidefinite matrix with diagonal one. Here $R$ is a new
+matrix. Write $R_{vw}=\langle u_v,u_w\rangle$ for real unit
+vectors. Take two orthogonal families of fermion modes
+$a,b$, with an extra tensor factor for these vectors.
+On copy $v$ use the operators
+\[
+  \psi_{i\alpha}^v=a_{i\alpha}(u_v)+b_{i\alpha}^*(u_v),\qquad
+  \bar\psi_{\alpha i}^v=a_{i\alpha}^*(u_v)-b_{i\alpha}(u_v).
+\]
+All anticommutators vanish. Vacuum expectation gives exactly
+the required Wick functional, by commuting the annihilator in
+the first factor to the right. Each rectangular matrix has
+operator norm at most $2\sqrt r$ by \eqref{eq:norm}, which
+applies unchanged with unused modes.
+In particular, for any product of traces, each an alternating
+cycle of such matrices and allowed to mix the copies, the
+absolute expectation is at most
+\begin{equation}\label{eq:boundcycle}
+                 \min(j,k)^a(4r)^l
+\end{equation}
+for $a$ nonempty cycles with $2l$ entries in total.
+One may rotate each cycle to start at the smaller dimension,
+up to the sign of a cyclic permutation of odd entries. Then
+use the operator norm of the product and sum the diagonal.
+This argument bounds the entire sum over the matrix indices.
+
+
+\subsection*{Joining traces}
+For a polynomial $f$ in variables $R_{vw}$ for unordered
+pairs of distinct vertices, use the forest identity
+\begin{equation}\label{eq:forest}
+ f(\mathbf1)=\sum_F\int_{[0,1]^F}
+      \left(\prod_{e\in F}\partial_e\right) f(R^F(u))\,\dd u .
+\end{equation}
+Here $F$ runs over spanning forests, including isolated vertices,
+and $R^F_{vw}$ is the minimum along the path from $v$ to $w$,
+zero across components and one on the diagonal. In particular
+$R^F$ is positive semidefinite, by integrating from zero to one
+the matrix of membership in a common component after deleting
+edges of weight below the integration variable.
+
+For a proof take a monomial and interpret its exponents as
+multiplicities of edges. Give all edge copies independent
+uniform weights and use the maximum spanning tree on each
+component. With probability one the weights are distinct.
+For fixed chosen edges the condition is that each omitted
+edge have weight below the path minimum. This follows by
+exchange, or by taking edges in decreasing order and rejecting
+cycles. The integrated probability is exactly the term on the
+right, with differentiation counting the choices of copies.
+Forests missing a connection have a vanishing factor.
+This proves \eqref{eq:forest}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+The case $jk=0$ is immediate. In the exponential
+\eqref{eq:poly} view a term of degree $m$ in the exponent
+as a vertex. Absorb the terms containing $p_0$ of
+\eqref{eq:pairv} into the coefficient of $p_m$.
+The sum of the absolute coefficients of the one-trace
+vertices at that degree is at most $n(4A)^m$, and that
+of the two-trace vertices at most $(4A)^m$.
+Each trace is nonempty.
+
+Take $s$ labelled vertices of degrees $m_i\ge1$,
+$\sum_i m_i=l$. Replicate the Grassmann variables once
+per vertex. In their Wick expectation use \eqref{eq:forest}
+with the covariances just described. At all ones this gives
+the original expectation, since the copies may be identified.
+The integrals factor over connected components, since each
+vertex has even degree in the generators and different
+components have zero cross covariance. Consequently the
+formal logarithm retains exactly trees, with the factor
+$1/s!$ of the exponential. Indeed partitioning the labels
+into the vertex sets of the trees recovers the exponential
+of the sum of tree terms.
+
+An edge derivative selects one cross contraction between its
+endpoints, leaving the Wick expectation of the uncontracted
+legs, with the sign of the permutation. This follows by
+differentiating the pairing formula. With $2m_i$ legs at
+vertex $i$ there are at most
+$\prod_i(2m_i)^{\deg_F(i)}$ choices.
+Each such contraction joins two matrix cycles into one.
+In fact, removing a $\psi_{a\alpha}$ in one and
+$\bar\psi_{\beta c}$ in the other identifies $a=c$ and
+$\alpha=\beta$, joining the two open chains at both ends.
+Their product again alternates, and its length is at least
+two. The sign needed to rearrange the odd entries is
+independent of all matrix indices. In any order of the tree
+edges the two cycles being joined are distinct, since the
+edge joins two previously separate components.
+
+Suppose $d_2$ vertices have two traces. There remain $d_2+1$
+cycles with $2(l-s+1)$ legs. Apply \eqref{eq:boundcycle}.
+Apart from factors bounded by a numerical constant to the
+power $l$, the resulting estimate, including the vertex
+coefficients, is
+\[
+   A^l n^{s-d_2} \min(j,k)^{d_2+1}r^{l-s+1}
+                    \le 2 A^l jk n^l.
+\]
+Here $l\ge s$ leaves at least one factor $r$.
+For $s\ge2$ the tree sum of the choices of legs is
+\[
+             (2l)^{s-2}\prod_i (2m_i),
+\]
+by the Pr\"ufer word of the tree, in which a label occurs
+its degree minus one times. Dividing by $s!$ bounds this
+by a constant to the power $l$, using
+$(2l)^s/s!\le e^{2l}$ and $2m_i\le 2^{m_i}$.
+There are at most $2^l$ compositions of $l$ and at most
+$2^s$ choices of vertex types. A single vertex has no edges
+and satisfies the same estimate directly. This proves
+\eqref{eq:trace}. Changing the one-trace coefficients one
+vertex at a time gives \eqref{eq:perturb}, since at most $l$
+terms are needed and one coefficient loses a factor of $n$.
+
+The finite Wick expansion proves the assertion on degrees
+even without estimates. At most $2l$ original matrix indices
+are summed in nonempty traces. If $p_0$ factors are retained
+in the expansion, each such factor uses one extra index.
+There are at most $l$ such extra factors, and each pairing
+merely identifies indices. Products contributing to the
+formal logarithm obey the same degree count.
+Every nonconstant term contains at least one sum of each kind.
+Finally the convergent logarithmic series exponentiates to
+the original polynomial by its formal Taylor coefficients.
+This proves zero-freeness throughout the indicated disk.
+\end{proof}
+
+\subsection*{Differences in the split}
+We record two consequences. With $H$ independent of the split
+and $k=r-j$, first and second unit differences in $j$ of $L_l$
+are bounded by
+\begin{equation}\label{eq:diff}
+          r(C A n)^l,\qquad (C A n)^l,
+\end{equation}
+respectively, when the labels are in $[0,r]$.
+The bounds for a change as in \eqref{eq:perturb} acquire an
+extra factor $d_0/n$. For $L_l/(jk)$ at the interior labels
+the corresponding first difference is bounded by $(C A n)^l/r$,
+also with the extra factor for a change. These claims follow
+from interpolation. For a polynomial of degree $d'$ on
+an integer interval of length $N\ge2d'$, choose $d'+1$
+points by rounding down the equally spaced nodes. Distances
+between nodes of ranks $i,a$ are at least
+$|i-a|N/(2d')$. Differentiating the Lagrange formula $p=1,2$
+times therefore bounds the derivative by
+\[
+       \max_{\text{integer labels}}|P|\,
+       (d')^p N^{-p}\frac{(4d')^{d'}}{d'!}.
+\]
+For shorter intervals use the trivial bound on differences
+and absorb $O((d'+2)^p)$ into the exponential constant.
+This also covers the interior interval of length $r-2$.
+
+
+\section{Lifting and taking residues}\label{sec:lifts}
+
+Use the winding coefficients
+\begin{equation}\label{eq:A}
+ A_j=\frac{(-1)^{(n-1)j}}{\prod_{a<c}\sin\pi(y_c-y_a)}
+       \sum_{\substack{l\in\Z^n\\\sum l_a=j}}
+          \Delta(y+l)e^{-T|y+l|^2},\qquad
+ A(w)=\sum_{j\in\Z}A_j w^j .
+\end{equation}
+At collisions take continuous limits. The wrapping formula
+\cite[Theorem 5]{Maher}, with the metric conversion as
+in \cite[Section 5]{F}, gives at $0\le j\le r$
+\begin{equation}\label{eq:wrap}
+ e^{Q_j}=\pi^{\binom n2} e^{T(|y|^2+j)}A_j
+                    = J_y\,\HH_j .
+\end{equation}
+Indeed the shortest squared norm in turns is
+$|y|^2+j-(S+j)^2/n$. Thus $\HH_j$ is the sum in
+\eqref{eq:A} divided by $\Delta(y)$ in place of the
+sine denominator, with the sign retained and each
+exponent replaced by
+\[
+                 -T\sum_a l_a(l_a-1+2y_a).
+\]
+This formula also specifies analytic continuation, using
+sums of squares without conjugation.
+
+\subsection*{A formula with selected indices}
+For a nonzero integer $l$ and two such integers $l,m$ define
+\[
+ D_l(z)=\frac1l\prod_{a=1}^n\frac{z+l-y_a}{z-y_a},
+ \qquad
+ R_{l,m}(z)=\frac{z(z+l-m)}{(z+l)(z-m)} .
+\]
+Let the integration cycle $\Gamma$ be the sum of small
+positively oriented circles around the distinct base turns,
+with equal radius $\rho=\eta/16$. In taking a limit from
+distinct entries keep each cluster inside its circle.
+Let $\oint$ include the factor $(2\pi\ii)^{-1}$ per variable.
+Then $\HH_j$ equals $(-1)^{(n-1)j}$ times
+\begin{equation}\label{eq:lift}
+ \sum_{s=0}^n\frac1{s!}
+ \sum_{\substack{l_1,\ldots,l_s\ne0\\\sum l_i=j}}
+ \oint_{\Gamma^s}
+ \prod_{i=1}^s
+       \left(e^{-T l_i(l_i-1+2z_i)}D_{l_i}(z_i)\,\dd z_i\right)
+ \prod_{i<a} R_{l_i,l_a}(z_i-z_a).
+\end{equation}
+For the empty list use the sum constraint as usual.
+To see this, first take distinct $y_a$.
+The denominators of the pair factors are nonzero throughout
+the closed disks since the difference of any two base turns
+has modulus at most $1-\eta$. Each residue selects a label
+to receive a nonzero lift. Selecting the same label twice
+gives zero by the pair numerator. In the one-label factor
+the selected numerator cancels $1/l$. For a pair of selected
+labels the two one-label factors have given
+$(z+l)(z-m)/z^2$ in their difference variable $z$.
+Multiplying by $R_{l,m}(z)$ gives exactly $(z+l-m)/z$,
+the desired Vandermonde ratio. Ordering the selections
+accounts for the factorial. Gaussian convergence on the
+contours permits the collision limit.
+
+\subsection*{The shortest assignments}
+The terms with all variables on the circle about zero and all
+$l_i=1$ are precisely the shortest lifts. Then $s=j$.
+The one-variable rational part is
+\[
+ D_1(w)=(-1)^{n-r} M w^{-r}(1+w)^r
+   \prod_\beta\frac{1+w/(1-\beta)}{1-w/\beta}.
+\]
+Also $R_{1,1}(z)=-z^2/(1-z^2)$.
+Extract the residue with $w=-q x$. The powers of $q$
+give $q^{-b}$ and the numerator Vandermonde becomes
+$\Delta(x)^2$. The pair denominators produce the second
+part of \eqref{eq:poly}. Including the exponential and
+the remaining one-variable factors gives
+\begin{equation}\label{eq:shortest}
+                 M^j (2T)^b B_{j,k}\,\PP_{j,k}(q;H_y).
+\end{equation}
+For the sign, the pair signs cancel the sign in
+\eqref{eq:res}, and $(n-1)j+(n-r)j+b$ is even.
+Although we used logarithms of power series at zero,
+only finitely many coefficients enter this residue.
+
+\section{Relative estimates for the other lifts}\label{sec:tail}
+
+Call a selection exceptional if it is off the zero circle
+or has lift different from one. In a term with $a\ge1$
+exceptional selections write $z_i,l_i$ for their variables
+and lifts. Put
+\[
+        U=\sum_{i=1}^a l_i^2,\qquad
+        p=j-\sum_{i=1}^a l_i .
+\]
+There remain $p$ ordinary selections with lift one.
+The binomial choice of the exceptions changes the factorial
+to $1/(p!a!)$. Only $0\le p\le r$ contributes. For the
+upper bound on $p$, this follows by distinct-label selection
+before collision, or directly from the residue degree.
+
+Keep the exceptional variables on their circles. The integral
+in the ordinary variables can now be done exactly as in
+\eqref{eq:shortest}. Each ordinary variable $w$ acquires
+a factor
+\[
+             \prod_{i=1}^a R_{1,l_i}(w-z_i)=D_* e^{H_*(-w)},
+             \qquad H_*(0)=0 .
+\]
+This product is nonvanishing for $|w|\le\rho/2$.
+Indeed its zeros are $z_i$ and $z_i+l_i-1$.
+On the zero circle $l_i\ne1$, and on the others the
+centers have distance at least $\eta$ from every integer.
+The denominators are also bounded away from zero.
+Each factor and its reciprocal are bounded by $C$ there,
+uniformly as $|l_i|\to\infty$ by the explicit formula.
+Thus $|D_*|\le C^a$, and by Taylor expansion of the four
+linear factors,
+\[
+                       |[u^m]H_*(u)|\le a C^m .
+\]
+The absolute value of the result for the ordinary variables
+is therefore
+\[
+ |M^p(2T)^{p(r-p)} B_{p,r-p} D_*^p
+                 \PP_{p,r-p}(q;H_y+H_*)| .
+\]
+
+Compare this with the absolute value of \eqref{eq:shortest}.
+By Theorem~\ref{thm:trace} and \eqref{eq:diff},
+\begin{align*}
+ \left|\log\PP_{p,r-p}(q;H_y+H_*)-\log P_j(q)\right|
+ &\le C(an+r|p-j|)\\
+ &\le C n U,\qquad |T|\ge C n .
+\end{align*}
+Here one first changes the field and then the split, summing
+the convergent estimates. This cancellation is important.
+Bounding the two logarithms separately by order $n^2$
+would lose control of even one exceptional selection.
+
+The remaining factors in the ratio cost at most
+$\exp(C n U(1+\log(|T|/n)))$. For the factorials, the
+change from $p$ to $p+1$ in $B_{p,r-p}$ gives the ratio
+$p!/(r-p-1)!$. Since $\log a!=a\log n+O(n)$ on
+$0\le a\le n$, the $\log n$ term cancels against that of
+the change of the power of $2T$. Also $|\log |M||\le Cn$.
+
+It remains to estimate the exceptional integrals.
+The rational factors among those variables, including all
+their $D_{l_i}$, cost at most $\exp(C n U)$, by the
+denominator bounds and $\log(1+|l_i|)\le l_i^2$.
+On the stated sector the exponential factors give
+$\exp(-c|T|U)$. Indeed, at a real center $\beta$ the cost
+$l(l-1+2\beta)$ is at least $\eta l^2$ for each exceptional
+choice, including the zero center with $l\ne1$.
+Changing the argument by $\rho$ costs at most $2\rho |l|$
+before multiplication by $|T|$. These bounds persist for
+small complex changes of the exterior centers, for example
+within $\eta/64$, taking the circles about the changed centers.
+All Taylor estimates above hold there as well.
+
+Increasing $C$ in $|T|\ge Cn$ absorbs all the losses into
+half of the exponential decay. Dropping the sum constraint
+on the exceptional lifts and using at most $n$ circles
+per selection gives a bound on the relative remainder of
+the form
+\[
+       \sum_{a\ge1}\frac1{a!}
+       \left(C n\sum_{l\ne0}e^{-c|T| l^2}\right)^a
+                                =O(e^{-c'|T|}).
+\]
+This also proves normal convergence. Taking the logarithm
+of one plus this relative error proves Theorem~\ref{thm:heat}.
+The improved derivative with respect to a single exterior
+entry follows by \eqref{eq:perturb} with bounded $d_0$
+and Cauchy's estimate, changing that entry alone.
+
+
+\section{Changing the degree at fixed proportions}\label{sec:degree}
+
+Here $j,k>0$. Hold fixed the proportions
+\[
+        \alpha=j/n,\qquad \gamma=k/n,
+        \qquad \text{multiplicity of each exterior turn divided by }n .
+\]
+Thus $H_l=h_l/n$ is fixed and the dimensionless time is
+$z=nq=nt/(2\pi^2)$. Compare any two degrees for which these
+data are integral after multiplication by the degree.
+Normalize per pair at the cut by
+\[
+ \Phi_n(z)=\frac{Q_j-\log(J_y M^j B_{j,k})-b\log(2T)}{b},
+ \qquad J_j=T\partial_T Q_j,\qquad C_j=-T^2\partial_T^2 Q_j .
+\]
+Use $\Phi_n^0=b^{-1}\log P_j(z/n)$ for the shortest part.
+
+\begin{theorem}\label{thm:degree}
+For $0<z<c$ and admissible degrees $n<N$ with the same
+proportions,
+\begin{equation}\label{eq:compare}
+     \Phi_n(z)-\Phi_N(z)=(n^{-2}-N^{-2})\big(z^2+O(z^3)\big).
+\end{equation}
+The constants are uniform, including for consecutive allowed
+degrees and proportions approaching zero. This estimate can
+be differentiated any fixed number of times by $z\partial_z$.
+In particular, for all sufficiently small $z>0$ depending
+only on $\eta$, the normalized logarithmic correction decreases
+strictly with degree, and both $J_j/b$ and $C_j/b$ increase
+strictly. The same results hold for the shortest contribution
+alone.
+
+There are holomorphic functions $\phi_g(z)$ on $|z|<c$
+depending only on the fixed data such that for every integer
+$p\ge1$,
+\begin{equation}\label{eq:genus}
+    \left|\Phi_n^0(z)-\sum_{g=0}^{p-1}n^{-2g}\phi_g(z)\right|
+           \le \frac{C^{2p}(2p)!}{n^{2p}} .
+\end{equation}
+For the full $\Phi_n$ the same estimate holds in the smaller
+sector of Theorem~\ref{thm:heat}. The leading terms are
+\begin{align*}
+ \phi_0(z)&=-H_1z-
+      \left(\alpha^2+\frac{(\gamma-\alpha)H_2+H_1^2}2\right)z^2
+                                                    +O(z^3),\\
+ \phi_1(z)&=z^2+O(z^3),\qquad \phi_g(z)=O_g(z^{2g}).
+\end{align*}
+\end{theorem}
+
+Thus one can stop \eqref{eq:genus} at a sufficiently small
+positive multiple of $n$ with exponentially small error.
+For comparison with other matrix integrals, Novak \cite{N}
+studies complex asymptotics of the HCIZ and BGW integrals.
+Here the even powers come from the rectangular expectation
+after the elementary cut factors have been removed.
+
+\begin{proof}
+We keep track of polynomial degree more closely than in
+Theorem~\ref{thm:trace}. In $L_l$ give each of $j,k$ and the
+single-trace coefficients $a_m$ degree one. Every monomial
+has degree at most $l+2$, of the same parity as $l$.
+To verify this, expand the logarithm by Wick pairings, which
+retains the pairings connecting the vertices of the exponent.
+This follows by the same decomposition into connected
+components used with \eqref{eq:forest}, now for individual
+pairings. All vertices are even, so the signs factor as well.
+
+Suppose there are $s$ vertices including $d_2$ double traces.
+Allow $p_0$ as an empty trace and call their number $u$.
+Read each of the $v=s+d_2-u$ nonempty traces as a cycle on
+the generator slots. Composing this permutation with the
+$l$ transpositions of the pairing gives one cycle for each
+free index. Indeed, after identifying a $\psi$ slot with its
+paired $\bar\psi$ slot in reverse orientation, the next slot
+along the latter trace starts with the same index as the
+former slot. This rule generates precisely the index
+identifications. If $a$ transpositions join and the others
+split cycles, the number of free indices is $v+l-2a$.
+With $c_*$ connected components on the nonempty traces,
+at least $v-c_*$ joins occur, by connecting previously
+disjoint components. Joining the halves of the $d_2$
+double traces, including the empty ones, recovers a connected
+graph, so $c_*+u\le d_2+1$. Including the empty indices and
+the $s-d_2$ coefficients gives total degree
+\[
+           v+l-2a+u+s-d_2=l+2s-2a\le l+2 .
+\]
+Dividing by $jk$ now yields
+\begin{equation}\label{eq:pl}
+ \frac{L_l}{jk\, n^l}
+        =P_l^*(1/n^2),\qquad
+ P_l^*(w)=\sum_{0\le 2g\le l} p_{lg} w^g .
+\end{equation}
+The polynomial on the right is obtained by substituting
+$j=\alpha n$, $k=\gamma n$ and $a_m=-nH_m/m$.
+No integrality is needed for this substitution.
+
+We claim
+\begin{equation}\label{eq:coeffg}
+                        |p_{lg}|\le C^l l^{2g}.
+\end{equation}
+First evaluate \eqref{eq:pl} at every auxiliary integer
+size $M\ge 8l$, retaining the prescribed normalized field
+and substituting $j=\alpha M$, $k=\gamma M$ even if nonintegral.
+The bound $C^l$ on the left follows by polynomial interpolation
+in the two arguments. In fact at integral $1\le j,k\le M/2$
+it follows from Theorem~\ref{thm:trace}, which allows the
+field to be independent of $j,k$. In each variable take
+$l+1$ nodes from $1$ through $\lfloor M/2\rfloor$ with
+spacing at least $M/(4l)$, available by equal integer steps.
+For evaluation anywhere in $[0,M]$ the sum of absolute
+Lagrange basis values is at most $(8l)^l/l!$. The two
+interpolations thus cost only a constant to the power $l$.
+
+Next take $M=8l,\ldots,9l$. The numbers $l^2/M^2$ lie in
+$[0,1]$ and consecutive distances are at least $c/l$.
+Interpolation in these nodes bounds $P_l^*(w/l^2)$ by $C^l$
+on the complex unit disk, since each numerator factor has
+modulus at most two and the same factorial denominators occur.
+Cauchy's estimate proves \eqref{eq:coeffg}. Moreover
+$|P_l^*(1/n^2)|\le C^l$ for every actual degree by
+\eqref{eq:trace}, even if $n<8l$.
+
+For $l\le n$ the terms in \eqref{eq:pl} with $g\ge p$
+are bounded in sum by $C^l(l/n)^{2p}$.
+For $l>n$ use the bound on the whole value and subtract
+the terms with $g<p$. The same estimate follows, enlarging
+$C$. Therefore the functions
+$\phi_g(z)=\sum_{l\ge1}p_{lg}z^l$ converge in a common disk,
+with coefficients absent when $2g>l$. Summing the remainder
+gives \eqref{eq:genus}, since
+$\sum_l 2^{-l} l^{2p}\le C^{2p}(2p)!$.
+The relative error from other lifts is $O(e^{-c n/|z|})$
+and satisfies the same factorial bound. The coefficients
+for $l=1,2$ follow from \eqref{eq:first}.
+
+Finally, for $l\le n<N$, \eqref{eq:coeffg} bounds the
+derivative of $P_l^*$ on $[0,n^{-2}]$ by $C^l$, absorbing
+powers of $l$ into the constant to the power $l$.
+For $l>n$ use the two actual values and
+$n^{-2}-N^{-2}\ge c n^{-3}$ to obtain the same divided
+difference bound. The first nonzero difference comes at
+$l=2$ and has coefficient one after division. This proves
+\eqref{eq:compare} for the polynomials, and the exponential
+errors are absorbed even after division by $n^{-2}-N^{-2}$.
+Differentiation follows by holomorphy on smaller sectors.
+Using
+\[
+       J_j/b=1-z\Phi_n',\qquad
+       C_j/b=1-2z\Phi_n'-z^2\Phi_n''
+\]
+gives the strict comparisons.
+\end{proof}
+
+
+\section{Motion on the central edges}\label{sec:motion}
+
+Now $m=n-1$, $r=m$, and there is just one exterior turn $D$.
+For $1\le j<m$ let $k=m-j$, $b=jk$, $\delta=m-2j$, and
+\[
+   F_j(D)=K_{\pi^2/T}\left(e^{2\pi\ii j/n}
+          \exp(2\pi\ii D\diag(1/n,\ldots,1/n,-m/n))\right).
+\]
+Inversion identifies this value with the heat in \eqref{eq:Q}.
+The squared distance divided by $4t$ here is
+$T(j+D^2-(j+D)^2/n)$. Its dependence on $D$ is
+$Tm(D-j/m)^2/n$ up to an additive constant. The mixed zero
+$e_j$ is the unique zero in $D$ of
+\begin{equation}\label{eq:edge}
+ \partial_T\partial_D\log
+        \left(e^{Tm(D-j/m)^2/n}F_j(D)\right)
+                    =\partial_T\partial_D Q_j .
+\end{equation}
+Existence and uniqueness at all positive times follow from
+\cite{O}. Equivalently, the winding law of \cite{P} has mean
+$j$ there. The first two terms of the displacement from the midpoint,
+uniformly over all degrees and labels, were obtained in
+\cite[Theorem 1.3]{T}.
+
+\begin{theorem}\label{thm:root}
+There are absolute constants $C,c>0$ and functions $E_j$
+holomorphic for $|q|<1/(Cn)$ with
+\[
+       e_j(T)= E_j(q)+ O(e^{-cT}),\qquad T\ge Cn,
+       \qquad |E_j(q)-1/2|\le C|\delta q| .
+\]
+For $T\ge Cn$ with the constant increased if needed,
+\begin{align}
+ e_j(T)={}&\tfrac12-\delta q-\delta(m+4)q^2
+       -\delta(\delta^2+m^2+8m+28)q^3\notag\\
+ &+\frac\delta2
+      \left(m^3-8m^2-190m-640-(11m+40)\delta^2\right)q^4
+       +O(|\delta| n^4 q^5). \label{eq:root}
+\end{align}
+The error bounds also hold after any fixed number of Euler
+derivatives $T\partial_T$, with constants depending on that
+number. For $\delta=0$ the zero is identically $1/2$.
+\end{theorem}
+
+The fourth coefficient of $1/2-e_j$ changes sign on the
+left edges. For instance $e_9$ in degree $20$ has fourth
+coefficient $-264$, while $e_{10}$ in degree $22$ has
+fourth coefficient $416$. In degree $24$ the coefficients
+for $j=9,11$ have opposite signs. Thus the distance from
+the midpoint need not have nonnegative fourth derivative
+in physical heat time near zero. This is compatible with
+the first derivative having the strict sign of \cite{T}.
+
+\begin{proof}
+Write $x=D-1/2$. Since the terms outside the polynomial in
+\eqref{eq:main} have zero mixed derivative, the equation,
+after division by $b\,\dd q/\dd T$, is
+\begin{equation}\label{eq:eq}
+   f_j(x,q)+O(e^{-cT})=0,\qquad
+   f_j(x,q)=\sum_{l\ge1} l q^{l-1}\partial_x(L_{j,l}/b).
+\end{equation}
+All radii in $x$ below can be fixed independent of $n$.
+The single-entry estimate of Theorem~\ref{thm:heat}
+gives normal convergence and boundedness on
+$|q|\le c/n$, also for any fixed number of $x$ derivatives
+on a smaller disk. At $q=0$ we have
+\[
+        f_j(x,0)=-32x/(1-4x^2)^2 .
+\]
+By inversion the analytic coefficients satisfy
+$L_{j,l}(D)=L_{m-j,l}(1-D)$. Indeed the left side of
+\eqref{eq:main} has this symmetry, and the coefficients of
+positive powers are unique by the exponential remainder.
+The constant factors and the shortest distance obey the
+same symmetry.
+
+At $x=0$ the $l=1$ term vanishes. For $l\ge2$,
+\eqref{eq:perturb} and the first difference estimate for
+$L_l/(jk)$ give
+\[
+  \left|\partial_x(L_{j,l}/b)\big|_{x=0}\right|
+           \le |\delta| C^l n^{l-2}.
+\]
+In fact take a difference of the exterior field at $x$ and
+zero with $d_0$ bounded, apply the split estimate and then
+Cauchy's estimate in $x$. There are $|\delta|$ steps from
+$j$ to $m-j$, at which the derivative has the opposite value.
+Thus $|f_j(0,q)|\le C|\delta q|$.
+
+On sufficiently small disks $|x|\le c_1$, $|q|\le c_2/n$,
+one has $|1+\partial_x f_j/32|\le1/2$.
+Consequently $x\mapsto x+f_j(x,q)/32$ contracts the first
+disk into itself after decreasing $c_2$ if necessary.
+Its fixed point $E_j(q)-1/2$ is holomorphic and has the
+stated bound. The exponentially small perturbation in
+\eqref{eq:eq} preserves contraction on a smaller sector for
+$|T|\ge Cn$. The two fixed points differ by $O(e^{-c|T|})$.
+On the real axis the perturbed solution is $e_j-1/2$
+by uniqueness. Cauchy estimates now justify differentiation
+and the Taylor remainder in \eqref{eq:root} for $\delta\ne0$.
+The exact symmetry handles the remaining case.
+
+Here are details of the coefficient calculation. Put $V_l$
+equal to the term of degree $l$ in the exponent of
+\eqref{eq:poly}, with $q^l$ omitted, using \eqref{eq:H}.
+Starting with $U_0=1$, compute
+\begin{equation}\label{eq:recursive}
+  U_d=\frac1d\sum_{l=1}^d l V_l U_{d-l},\quad
+  a_d=\br{U_d},\qquad
+  L_{j,d}=a_d-\frac1d\sum_{l=1}^{d-1}l L_{j,l} a_{d-l}.
+\end{equation}
+These are the exponential and logarithm recursions.
+For reference \eqref{eq:recur} gives
+\[
+ -3L_{j,3}/b=h_1^3+3(k-j)h_1h_2+6(j^2-1)h_1
+                       +(j^2-3jk+k^2+1)h_3 .
+\]
+Let $x_0=0$ and $a'_d=[q^d]f_j(x_{d-1},q)$, with
+$x_d=x_{d-1}+a'_d q^d/32$. Substitution up to weight five
+in \eqref{eq:recursive}, with
+$h_l=m+(1/2-x)^{-l}-(-1)^l(1/2+x)^{-l}$, gives
+\begin{align*}
+ a'_1&=-32\delta,\qquad a'_2=-32\delta(m+4),\\
+ a'_3&=-32\delta(\delta^2+m^2+8m+28),\\
+ a'_4&=16\delta\big(m^3-8m^2-190m-640-(11m+40)\delta^2\big).
+\end{align*}
+These reproduce \eqref{eq:root}. This calculation uses just
+polynomial arithmetic. Section~\ref{sec:checks} gives an
+independent test by interpolation of the determinants.
+\end{proof}
+
+
+\section{Every gap in a cluster of zeros}\label{sec:zeros}
+
+For real positive $T$ the coefficients \eqref{eq:A} are
+positive. The zeros of $A(w)$ on $\C^\times$ are simple and
+negative \cite[Appendix A]{P}. Denote them by $-e^{X_i}$ in
+increasing order of modulus, with
+\[
+   X_{i+n}=X_i+2T,\qquad
+                  \sum_{i=0}^{n-1} X_i=(n+2S)T .
+\]
+Write $\rho_i=\log(A_i/A_{i+1})$ and
+$u_i=A_{i-1}A_{i+1}/A_i^2$. In this section $u_i$ denotes
+a ratio of coefficients. Under the rotation that sends a
+different cluster to zero, the labels shift cyclically with
+the turns and all positions and $\rho_i$ undergo the same
+translation. In detail, write $y_{a+n}=y_a+1$ with the
+turns in increasing order, numbered from zero. Starting at
+the first copy of $\alpha=y_p$, replace the list by
+$\widehat y_a=y_{a+p}-\alpha$, $0\le a<n$. By changing
+lifts in \eqref{eq:A},
+\begin{equation}\label{eq:rotate}
+       A_i(\widehat y)=
+       e^{2T\alpha(S+p+i)-Tn\alpha^2}A_{p+i}(y).
+\end{equation}
+Indeed the sine signs from advancing $p$ labels by one turn
+are $(-1)^{p(n-p)}$, which cancel the change of the
+winding sign. Permuting entries affects the two alternants
+in the same way. Thus $\widehat \rho_i=\rho_{p+i}-2T\alpha$
+and $\widehat X_i=X_{p+i}-2T\alpha$, with the latter indexing
+fixed by the sum. The formula also holds with $p=n,\alpha=1$,
+yielding the translation rules for the ratios.
+
+\begin{theorem}\label{thm:gaps}
+At every cluster, in the above coordinates with that cluster
+at zero, the following hold for $T\ge Cn$.
+For $0\le i<r$,
+\begin{align}
+ X_i={}&T-\log M+(2i+1-r)\log(2T)
+             +\log\frac{(r-1-i)!}{i!}\notag\\
+          &\quad +(r-1-2i) h_1 q
+             +O\big(r(n/T)^2+e^{-cT}\big).\label{eq:site}
+\end{align}
+For every $1\le i<r$,
+\begin{equation}\label{eq:gaps}
+ \begin{split}
+ X_i-X_{i-1}
+   &=\log\frac{4T^2}{i(r-i)}-\frac{h_1}{T}
+                     +O\big((n/T)^2\big),\\
+ \log\frac{A_i^2}{A_{i-1}A_{i+1}}
+   &=\log\frac{4T^2}{i(r-i)}-\frac{h_1}{T}
+                     +O\big((n/T)^2\big).
+ \end{split}
+\end{equation}
+In all three formulas the remainder is a convergent series
+in $q$, starting at degree two, plus $O(e^{-cT})$.
+The coefficient in degree $l$ is bounded by $(Cn)^l$
+in \eqref{eq:gaps} and $r(Cn)^l$ in \eqref{eq:site}.
+These statements allow any fixed number of Euler derivatives
+on a smaller domain.
+\end{theorem}
+
+In particular the first gap of a large cluster is included.
+For the all-zero list and $T=ns$ its leading term is
+$\log(4n^2s^2/(n-1))$, while the center in even degree
+has leading term $\log(16s^2)$. In that case $h_1=n$
+and exponentiating the negative gap recovers the first
+correction in \cite[Proposition 4.1]{T}.
+
+\begin{proof}
+For $0\le i<r$, \eqref{eq:wrap} and \eqref{eq:main} give
+\begin{align}
+ \rho_i={}&T-\log M+(2i+1-r)\log(2T)
+        +\log\frac{(r-1-i)!}{i!}\notag\\
+ &+\sum_{l\ge1}(L_{i,l}-L_{i+1,l})q^l+O(e^{-cT}).
+ \label{eq:rho}
+\end{align}
+Equation \eqref{eq:diff} applies to both this difference and
+the second difference in $-\log u_i=\rho_i-\rho_{i-1}$.
+The coefficients in degree one follow from
+\eqref{eq:first}. This proves the assertion for the ratios.
+
+For a boundary between distinct clusters, or between the
+two ends of a period of the all-zero list, $u_i=O(e^{-cT})$.
+Indeed the linear terms of the two $\rho$'s differ by at least
+$2\eta T$ after rotation. The terms involving $M$ are $O(n)$,
+and the remaining logarithms and factorials together are
+$O(n(1+\log(T/n)))$ by the factorial estimate of
+Section~\ref{sec:tail}. The series difference is $O(n)$.
+The same comparison applies in a smaller sector with the
+real part of $T$ in the linear terms and the logarithm
+continued from the positive axis. In particular
+\[
+                         \sup_i |u_i|\le C (n/|T|)^2 .
+\]
+
+To pass to the zeros put $w=-e^{\rho_i}z$ and divide the
+Laurent series by $A_i w^i$. Its equation becomes
+\begin{equation}\label{eq:local}
+  1-z+\sum_{l\ge1}
+   \left((-z)^{-l}\prod_{a=1}^l u_{i-a+1}^{\,l+1-a}
+          +(-z)^{l+1}\prod_{a=1}^l u_{i+a}^{\,l+1-a}\right)=0 .
+\end{equation}
+The powers follow by successive ratios. On $|z-1|\le1/2$
+the tail and its $z$ derivative are $O(\sup_i|u_i|)$,
+since each product has degree $l(l+1)/2$.
+For $|T|\ge C n$ there is exactly one local root $z_i$,
+simple, real positive for the real parameters, with
+$\log z_i=O((n/|T|)^2)$. For real parameters the corresponding
+logarithmic radii are ordered since the $\rho$ gaps are large.
+They repeat by $2T$ after $n$ indices, so constitute the
+whole list by the zero count. Also
+$\sum_{i=0}^{n-1}\rho_i=\log(A_0/A_n)=(n+2S)T$,
+and $\sum_{i=0}^{n-1}|\log z_i|<T$ if $C$ is large.
+A shift by a single index changes the sum by $2T$.
+Thus the indexing is correct and $X_i=\rho_i+\log z_i$.
+
+For the analytic part set every boundary $u_i$ to zero and
+use the exponential of the convergent expansion of $\log u_i$
+at the other indices, without the exponential remainder.
+The leading prefactor of each internal $u_i$ is $i(r-i)q^2$.
+The resulting inputs to \eqref{eq:local} are holomorphic
+on $|q|<c/n$ and uniformly small. The local root is
+holomorphic there as well, and its logarithm starts in
+degree two with the stated coefficient bounds by Cauchy's
+estimate. On the sector, restoring the discarded errors
+changes the equation by $O(e^{-c|T|})$ uniformly on the disk
+in $z$, since a product of degree $d$ costs at most
+$d(\sup|u|)^{d-1}$ times the input error with the supremum
+taken over both lists. The derivative bound for the tail
+then gives the same bound for the root change. This proves
+the theorem.
+\end{proof}
+
+\subsection*{A second difference of heat}
+In geometric terms, for $1\le i<r$ we obtain
+\[
+ \log\frac{K_t(g_i)^2}{K_t(g_{i-1})K_t(g_{i+1})}
+   =-\frac{2T}{n}+\log\frac{4T^2}{i(r-i)}
+                  -\frac{h_1}{T}+O((n/T)^2).
+\]
+Indeed $A_i$ is proportional to
+$e^{-T(S+i)^2/n}K_t(g_i)$ with the same proportionality
+factor throughout the list. Although the logarithmic error
+in an individual heat value after the linear correction
+can grow as $b(n/T)^2$, taking this second difference removes
+that dependence on the cut multiplicity.
+
+
+\section{A transition for reflected weights}\label{sec:reverse}
+
+The proof of the sign on consecutive central edges in
+\cite{P} controls the sum of several adverse comparisons.
+It is natural to ask whether one can first average the
+weights over the periodic copies and then compare each
+reflected pair separately. We show that even these averaged
+weights can be in the wrong order. We give the location
+of the transition.
+
+Take even $n=2N\ge4$, $j=N-1$, $s=T/n$. For $n-1$ zero turns
+and one turn $D$, use the coefficients and the zeros from
+\eqref{eq:A}. On a circle $X_{j-1}<\log|w|<X_j$ define
+\[
+ d_i=-[w^j]\left(\frac{1}{1+w e^{-X_i}}\,
+                    \partial_D\frac{A(w)}{A_j}\right),
+ \qquad \mathcal W_i=\sum_{\ell\in\Z}d_{i+\ell n}.
+\]
+The derivative acts only on the coefficient ratio.
+These are the weights of \cite[Section 2]{P}. We evaluate
+at the endpoint $D=0$ by continuity, so the zero calculation
+uses $r=n$. The reflection in question has indices summing
+to $n-2$.
+
+\begin{theorem}\label{thm:reverse}
+Uniformly for even $n\ge4$ and $0\le i\le N-2$, at $D=0$
+as $s\to\infty$,
+\begin{equation}\label{eq:reverse}
+ \frac{\mathcal W_{n-2-i}}{\mathcal W_i}
+  =\frac{n^2-4}{64s^2(i+1)(n-i-1)}
+          \left(1+\frac1s+O(s^{-2})\right).
+\end{equation}
+In particular if $s/\sqrt n\to a>0$ with $n\to\infty$
+and $i$ fixed, the ratio tends to $1/(64a^2(i+1))$.
+For $a<1/8$ the order
+$\mathcal W_0\ge\mathcal W_{n-2}$ fails for all sufficiently
+large even $n$, also on a nonempty interval of positive
+turns $D\le j/(n-1)$, which may depend on $n,T$.
+\end{theorem}
+\begin{proof}
+At the endpoint the spatial differential of heat at each
+central element is zero by conjugation invariance and
+simplicity of the Lie algebra. Thus
+\[
+       \partial_D\log(A_l/A_j)=-2s(l-j).
+\]
+Put $B_l=e^{Tl}A_l$. The $B_l$ are symmetric about $N$
+by negation and translation of lifts. Likewise
+$X_{n-1-i}=2T-X_i$. Write $R=B_{j+1}/B_j$ and
+$L=B_{j-1}/B_j$. By symmetry and the coefficient part
+of \eqref{eq:gaps},
+\begin{align*}
+ R^2&=B_N^2/(B_{N-1}B_{N+1})
+                 =16s^2\exp(-1/s+O(s^{-2})),\\
+ L/R&=B_{N-2}/B_N
+       =\frac{1-4/n^2}{256s^4}\exp(2/s+O(s^{-2})).
+\end{align*}
+The second equality in the last line uses the inverse ratio
+$B_{N-2}B_N/B_{N-1}^2$ as well. Also each gap is at least
+$2\log(4s)-O(s^{-1})$, including the period boundary,
+and $X_0\ge T/2$ for large $s$ by \eqref{eq:site}.
+
+Expanding the simple pole on the prescribed circle gives
+\[
+  \frac{d_l}{2s}=\sum_{a\ge1}(-1)^{a-1} a\,
+      \frac{B_{j+\epsilon a}}{B_j}
+           e^{\epsilon a(X_l-T)},\qquad
+         \epsilon=\begin{cases}1&l<j,\\-1&l\ge j.\end{cases}
+\]
+For $l=i$ the exponential at $a=1$ is $O(s^{-3})$
+by the distance of at least one and a half gaps to $T$.
+The next coefficient ratio is $B_{N+1}/B_N=1/R$.
+For $l=n-2-i$ the exponential is $O(s^{-1})$,
+and the next coefficient ratio is at most $L=O(s^{-3})$.
+All subsequent ratios on each side are at most the
+corresponding one by log concavity, also immediate for
+large $s$ from the bounds on $u_i$. Thus both series
+are their first terms times $1+O(s^{-4})$.
+
+The same estimates apply to the copies, whose distances are
+larger. At the first copy on the other side of the split the
+ratio of leading terms to the original is respectively
+$(L/R)e^{-2X_i}$ and $(R/L)e^{-2(2T-X_{n-2-i})}$.
+Subsequent copies on either side have geometric decay with
+ratio $e^{-2T}$. The relative error made by omitting all
+copies is therefore $O(s^4 e^{-T})$. Dividing yields
+\[
+ \frac{\mathcal W_{n-2-i}}{\mathcal W_i}
+   =\frac LR\, e^{X_{i+1}-X_i}\big(1+O(s^{-4})\big).
+\]
+Apply the first line of \eqref{eq:gaps} to conclude.
+For fixed $n,T$ the defining coefficient circle stays in the
+annulus for small $D$. As the label tends to either end,
+the pole factor or its difference from one tends to zero
+geometrically on that circle. The constant gives zero by the
+normalization. This proves continuity of the copy sums and
+hence the assertion at positive turns.
+\end{proof}
+
+This reversal concerns the comparison of individual residues.
+The weighted sum over the whole period has the sign proved
+by the block argument of \cite[Sections 7--9]{P}.
+
+
+\section{Reproducible checks}\label{sec:checks}
+
+The script \texttt{verify/check\_cut\_expansion.py} uses
+SymPy and python-flint. The following checks supplement
+the proofs.
+
+\emph{Trace recursions.}
+The script evaluates \eqref{eq:recur} and \eqref{eq:recursive}
+symbolically, verifies the three displayed logarithmic
+coefficients, checks the degree and parity of the first six,
+and substitutes the proposed moving zero through degree four.
+
+\emph{Confluent determinants.}
+After removing the Gaussian at each original turn, use the
+column with entries
+\[
+ \frac{1}{v!}\partial_\beta^v
+       \big((\beta+l)^a e^{-Tl(l-1+2\beta)}\big),
+           \qquad 0\le a<n ,
+\]
+where $v$ runs from zero to the multiplicity minus one.
+For the shortest part only the zero cluster admits $l=1$
+as well as $l=0$. Divide by the all-unshifted determinant.
+The code extracts the coefficients in the number of raised
+columns and compares the result to \eqref{eq:shortest}
+over the rationals. It checks $2178$ coefficients in
+$429$ polynomials through degree ten, including repeated
+exterior turns.
+
+\emph{Independent root check.}
+For the edge with one turn $D$ keep its column $(D^a)_a$
+symbolic. At integer $X=2T$ the first $m$ columns, with a
+formal variable $w$ marking the lift one, are of the form
+$\binom{I+wB}{w v^\top}$ up to a scaling of $w$.
+The determinant at winding $j$ is obtained from
+$\det(I+wB)$ and a row of the adjugate.
+Interpolation through the sum of the $j$ largest jet orders
+recovers the leading powers in $X$. If $R(q,D)$ is this
+determinant times $q^b$, a factor independent of $q$ cancels
+in $R R_{qD}-R_q R_D$ up to an overall square.
+Substituting \eqref{eq:root} makes the coefficients through
+degree four vanish in nine examples through degree $24$.
+
+\emph{Changing degree.}
+For $38$ comparisons at $T/n=1024$ or $4096$ in degrees
+up to twelve, real ball arithmetic checks \eqref{eq:compare}
+and the corresponding changes of $J_j/b,C_j/b$. After
+division by $(n^{-2}-N^{-2})z^2$, the respective leading
+values for the smaller degree minus the larger are $1,-2,-6$.
+All three relative errors are below $1/20$ in these tests.
+For completeness, the omitted terms are bounded as follows.
+The tested exterior turns are in $[1/5,4/5]$. On the complex
+disk $|T'-T|\le T/4$ the column entry above has modulus
+at most $[8(1+3T)]^n$ for a shortest choice, and at most
+this bound times $u^{2n}e^{-Tu^2/4}$ for an exceptional
+choice $u=|l|\ge1$, by the binomial formula.
+In fact the exponential cost before the disk loss is at
+least $u^2/3$. The sum of these extra factors with both
+signs is at most $4e^{-T/4}<1$, by the ratio from $u=1$.
+Relative to the all-unshifted determinant $V$, the absolute
+remainder is at most
+\[
+       \frac{n!}{V}[8(1+3T)]^{n^2}
+                         4n\,3^{n-1}e^{-T/4}.
+\]
+Here $V$ is the product of differences of distinct turns
+in increasing order, counted with multiplicity. The bound
+uses the sum over all exceptional choices without the
+winding constraint, marking one exceptional column.
+Cauchy's estimate multiplies it by $4,32$ respectively
+for $T\partial_T$ and $T^2\partial_T^2$.
+
+\section*{Disclosure}
+AI generated the arguments, text and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{AR} A.~Abdesselam and V.~Rivasseau,
+\emph{Trees, forests and jungles: a botanical garden for
+cluster expansions}, \arxiv{hep-th/9409094}.
+\bibitem{BL} R.~Buckingham and K.~Liechty,
+\emph{Nonintersecting Brownian bridges on the unit circle with drift},
+\arxiv{1707.07211}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8d7c03320c77c8a8e0b898ffc00b8a21845dfee6/paper/su-projections.pdf}{revision \texttt{8d7c033}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{F} C.~Caruso, \emph{A covariance formula for inverse-time curvature
+on $\SU(n)$ and transport of winding laws}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/db9943b2d3415f97125048e9b206cbbb6ea1fbcd/paper/winding-flow.pdf}{revision \texttt{db9943b}}.
+\bibitem{T} C.~Caruso, \emph{Motion on the central edges of $\SU(n)$
+at all heat times}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6591e69c4a9984fdf2c171d00b75669cee6d5ae8/paper/su-times.pdf}{revision \texttt{6591e69}}.
+\bibitem{LW} K.~Liechty and D.~Wang,
+\emph{Nonintersecting Brownian motions on the unit circle},
+\arxiv{1312.7390}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion
+and heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{N} J.~Novak,
+\emph{On the complex asymptotics of the HCIZ and BGW integrals},
+\arxiv{2006.04304}.
+\bibitem{PS} W.~Pedra and M.~Salmhofer,
+\emph{Determinant bounds and the Matsubara UV problem of
+many-fermion systems}, \arxiv{0707.2810}.
+\bibitem{SW} M.~Salmhofer and C.~Wieczerkowski,
+\emph{Positivity and convergence in fermionic quantum field theory},
+\arxiv{math-ph/9909002}.
+\bibitem{SS} G.~W.~Semenoff and R.~J.~Szabo,
+\emph{Fermionic matrix models}, \arxiv{hep-th/9605140}.
+\end{thebibliography}
+\end{document}
