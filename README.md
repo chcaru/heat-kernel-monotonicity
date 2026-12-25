@@ -55,6 +55,18 @@ for all times**. The proof removes any finite list of roots in
 a walk model before taking a Gaussian limit. It uses no degree
 cutoff or sign certificate.
 
+### Recovery from one tail of a heat law on SU(n)
+
+[Paper](paper/su-recovery.pdf) · [Source](paper/su-recovery.tex) · [Proof and checks](results/su-recovery.md)
+
+The degree, time and fixed angle data are determined by cumulative
+probabilities on **any infinite set of labels** of a single edge
+law. On compact parameter ranges in known degree, **n consecutive
+probabilities** sufficiently far in one tail suffice, and the count
+is sharp. A second theorem recovers the data from the survival
+of one threshold sampled at integer turns. The paper gives the
+loss of accuracy for distant observations.
+
 ### Tilted beta means
 
 [Paper](paper/beta-schwarz.pdf) · [Source](paper/beta-schwarz.tex) · [Proof and checks](results/beta-schwarz.md)

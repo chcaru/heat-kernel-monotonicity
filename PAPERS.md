@@ -154,6 +154,22 @@ and the sign for derivative rows of the mass kernel.
 The claim on the group is for the specified commuting direction.
 The all-time motion in the next paper is a further question.
 
+#### Recovery from one tail of a heat law on SU(n)
+
+[Paper](paper/su-recovery.pdf) · [Source](paper/su-recovery.tex) · [Proof and checks](results/su-recovery.md)
+
+A candidate for a separate inverse problems submission if the
+edge law and the [inverse theorem for a row](paper/zero-contraction.pdf)
+have been independently checked. It determines the degree, time and
+angle data from any infinite subset of a single tail, gives a sharp
+finite count for the integer law in fixed degree and computes the
+condition number. Consider pairing it with the distributional
+properties of the thresholds. Review the role of the derivative
+in Lemma 2.2, the integer lift ambiguity, uniform first derivatives
+at collisions, compactness after rescaling and the two limiting
+rates in Section 5. The observations require exact probabilities.
+Avoid presenting the theorem as a numerical reconstruction algorithm.
+
 #### Two moving points on central edges of SU(n)
 
 [Paper](paper/su-motion.pdf) · [Source](paper/su-motion.tex) · [Proof and checks](results/su-motion.md)

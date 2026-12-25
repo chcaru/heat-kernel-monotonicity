@@ -1,0 +1,765 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovery from one tail of a heat law on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\la}{\lambda}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\title[Recovery from one tail]{Recovery from one tail of a heat law on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60E05, 58J35. Secondary 22E30, 35R30}
+\keywords{Heat kernel, inverse problem, winding number, special unitary group,
+identifiability, total positivity}
+\begin{abstract}
+An integer law associated with heat on the special unitary group
+determines the degree, time and fixed eigenangles. In fact equality
+of the cumulative probabilities at any infinite set of labels
+suffices. The dual statement samples one continuous threshold
+distribution on any infinite subset of the integers. We prove both
+by extracting two periodic sequences from exponential tails.
+The derivative sequence detects the marked angle even in the
+presence of rotational symmetry. In known degree $n$, any $n$
+consecutive cumulative probabilities sufficiently far out in
+one tail suffice on compact parameter sets. This count is sharp.
+The observations become exponentially small and the condition
+number in logarithms grows quadratically. We give a finite window
+also for bounded unknown degree and for one threshold distribution.
+\end{abstract}
+\maketitle
+
+\section{Two sampling problems}
+
+An edge of the special unitary group can be studied by moving
+one angle, subtracting the common phase and evaluating heat.
+A mixed derivative of the logarithm of heat is the mean of an
+integer random variable up to an affine correction. We ask what
+information the distribution retains. We allow \emph{any} fixed
+values of the remaining angles. The edge law in this paper is
+the law of \cite{O}. Its cumulative probabilities come from
+differentiating pinned tails of winding coefficients. The
+winding number itself has a different distribution.
+
+Use turns, $n\ge2$, $m=n-1$, and $T=\pi^2/t$ at heat time
+$t>0$. Write $K_t$ for heat from the identity with generator
+$\Delta$, metric $-\tr(UV)$ and Haar probability.
+Let $y\in\R^m$ be the fixed turns. Put $S=\sum y_l$,
+$g(u)=\diag(e^{2\pi i u_l})$ and $z=e^{2\pi i/n}I$. A bar
+on a vector subtracts its mean. Set
+\[
+ F_k(x)=K_{\pi^2/T}\big(z^k g(\overline{(y,-x)})\big),\qquad
+ A_k(x)=e^{-T(k+x-S)^2/n}F_k(x),\qquad k\in\Z .
+\]
+Thus $F_k(x)=F_0(x+k)$ and $F_{k+n}=F_k$.
+Write $A(w,x)=\sum_{k\in\Z}A_k(x)w^k$. Use the smaller series
+\[
+ H(w)=\sum_{k\in\Z} e^{-T(k-S)^2/m}
+   K_{\pi^2/T}^{(m)}\big(e^{2\pi i k/m}g(\bar y)\big)w^k ,
+\]
+where $K_t^{(1)}=1$. Its zeros are simple and negative. Index
+them as $-b_i$ with
+\begin{equation}\label{eq:b}
+ b_i<b_{i+1},\qquad b_{i+m}=e^{2T}b_i,\qquad
+ \sum_{i=0}^{m-1}\log b_i=(m-2S)T.
+\end{equation}
+The quantity $v_i=x+(w\partial_w\log A)(b_i,x)$ is independent
+of $x$, and $v_{i+m}=v_i+n$. Define
+\begin{align}
+ C_i(x)&=\sum_{k>0}(k+x-v_i)b_i^k U_k(x),
+ &U_k(x)&=A_k(x)/A_0(x), \label{eq:call}\\
+ r_i(x)&=-C_i'(x).
+ \label{eq:r}
+\end{align}
+The primes here and below indicate differentiation in the moving
+turn. The results of \cite[Sections 2 and 6]{O} give
+\begin{equation}\label{eq:laws}
+ r_i(x)=\Pr(L(x)\le i)=\Pr(W_i>x),\qquad
+ C_i(x)=\E\pos{W_i-x},\qquad \E W_i=v_i .
+\end{equation}
+Each $W_i$ has a strictly positive density. We will also use
+$U_k'<0$ and $U_k''>0$ for $k>0$ from \cite[Section 6.2]{O},
+where the moving variable has the opposite sign. The mean is
+\[
+ \E L(x)=\frac{mx+S}{n}+\tfrac12\partial_T\partial_x\log F_0(x).
+\]
+In the notation for central edges one takes $y=0$ and
+$L_j(D)=L(j+D)$. This law was used to compare the heat slope
+at the projections of the identity \cite{P}.
+
+For a multiset write $[y]=\{e^{2\pi i y_l}:1\le l\le m\}$,
+counting multiplicities. In the first sampling problem take $x=0$.
+Any other prescribed $x$ is reduced to zero by adding $x$
+to every $y_l$. We put tildes on a second set of data.
+
+\begin{theorem}\label{thm:inf}
+The following assertions hold with no upper bound on degree.
+\begin{enumerate}
+\item If $r_i(0)=\tilde r_i(0)$ for infinitely many integer labels $i$,
+then
+\[
+ n=\tilde n,\qquad T=\tilde T,\qquad [y]=[\tilde y],\qquad S=\tilde S.
+\]
+Conversely these conditions give equality for all labels and turns.
+\item Fix one label in each system, possibly different. If
+$r_i(x)=\tilde r_{\tilde i}(x)$ for infinitely many integers $x$,
+then
+\begin{equation}\label{eq:eq}
+ n=\tilde n,\quad T=\tilde T,\quad [y]=[\tilde y],\quad
+ \tilde S-S=nL,\quad \tilde i-i=L \quad\text{for some }L\in\Z .
+\end{equation}
+Conversely \eqref{eq:eq} gives equality for every real $x$.
+The same test works on an infinite subset of any fixed
+translate of a rational lattice.
+\end{enumerate}
+\end{theorem}
+
+For the finite problem take $\mu=S/m$. Use the elementary
+symmetric functions of $[\,\bar y\,]$ as real coordinates $\xi$,
+omitting the determinant one and taking just one from each
+conjugate pair. In even size the middle one is real.
+For $m=1$ there are no such coordinates. They determine the
+multiset since they give its monic polynomial. Write $\cX_m$
+for their compact range. The data in part 1 in fixed degree
+are equivalent to $(T,\xi,\mu)$, of real dimension $n$.
+
+\begin{theorem}\label{thm:finite}
+Fix $0<T_0<T_1<\infty$ and $M>0$. Restrict to
+\begin{equation}\label{eq:box}
+ [T_0,T_1]\times\cX_m\times[-M,M].
+\end{equation}
+\begin{enumerate}
+\item In given degree $n$, any $n$ consecutive values of $r_i(0)$
+sufficiently far out in either tail determine the data on
+\eqref{eq:box}. The map has nonsingular differential in the
+indicated coordinates, even at coincidences. No fixed choice
+of fewer scalar cumulative probabilities suffices on an open
+set of parameters. If $T$ is also given, $n-1$ suffice and are
+necessary in the same sense.
+\item For $2\le n\le N$, degree unknown, one sufficiently distant
+block of $8N^4$ consecutive values suffices to determine the
+degree and data. We make no sharpness assertion for this bound.
+\end{enumerate}
+\end{theorem}
+
+All the statements concern exact probabilities. The cost of
+using small tails in part 1 is quantified in Section~\ref{sec:block}.
+For a single threshold, Theorem~\ref{thm:W} below gives a
+window of $2n$ integer samples in fixed degree.
+The proof uses two inputs from the earlier work. The strict
+signs above make a one-dimensional parameter recoverable.
+The inverse theorem for a row of zeros \cite[Theorem 8.1]{Z}
+handles the remaining parameters, including at collisions.
+
+\section{What the central samples distinguish}\label{sec:data}
+
+Throughout put $\al=T/n$, $\la=2\al$ and $\be=2T/m$.
+Use
+\begin{equation}\label{eq:pu}
+ P_k(x)=F_k(x)/F_0(x),\quad u_i=S+\la^{-1}\log b_i,\qquad
+ b_i^k U_k(x)=e^{-\al k^2+\la k(u_i-x)}P_k(x).
+\end{equation}
+In particular $u_i$ is strictly increasing, $u_{i+m}=u_i+n$.
+Both $P_k$ and $P_k'$ have period $n$ in their integer index.
+
+\subsection{Three changes of data}
+The following transformations follow directly from the series.
+\begin{enumerate}
+\item Adding $h$ to each turn sends $H(w)$ to
+$e^{-mTh^2-2ThS}H(e^{2Th}w)$, and $b_i$ to $e^{-2Th}b_i$.
+The quantities $u_i,v_i$ decrease by $h$, and $r_i(x)$
+becomes $r_i(x+h)$. Indeed the new $U_k(x)$ is
+$e^{2Thk}U_k(x+h)$.
+\item Negating the fixed turns sends $b_i$ to $1/b_{-1-i}$
+and $v_i$ to $-v_{-1-i}$. In these new data
+$r_i(x)$ equals $1-r_{-1-i}(-x)$ in the old data. Use inversion
+in the group and pinning, which also gives the lower sum
+\begin{equation}\label{eq:lower}
+ C_i(x)=\sum_{k\le0}(v_i-x-k)b_i^k U_k(x).
+\end{equation}
+\item For unchanged $[y]$ with $\tilde S-S=l\in\Z$ we have
+$\widetilde H(w)=w^l H(w)$ and $\tilde b_i=b_{i-l}$ by
+\eqref{eq:b}. When $l=nL$, all $F_k$ are unchanged and
+\begin{equation}\label{eq:lift}
+ \tilde u_i=u_{i-L},\qquad
+ \tilde v_i=v_{i-L},\qquad \tilde r_i(x)=r_{i-L}(x).
+\end{equation}
+Indeed $i-l=i-L-mL$, and the factors $e^{-2TLk}$ from the
+tilt cancel the factors $e^{2TLk}$ in the winding ratios.
+\end{enumerate}
+
+\begin{lemma}\label{lem:sample}
+At given $d\ge2$ and $T>0$ the $d$ heat values
+$K_{\pi^2/T}^{(d)}(e^{2\pi i k/d}g)$, $0\le k<d$, up to a
+common factor, determine the conjugacy class of $g\in\SU(d)$.
+In real elementary symmetric coordinates the map to ratios
+is locally analytic with injective differential. For the zero
+row of $H$ in size $m$, the centered list
+\[
+ \left(\log b_i-\frac1m\sum_{l=0}^{m-1}\log b_l\right)_{0\le i<m}
+\]
+likewise determines $\xi$ with injective differential.
+\end{lemma}
+\begin{proof}
+Take turns for $g$ of sum zero and apply the determinant
+normalization in \cite[Appendix A.1]{P} to their negatives.
+The Laurent series with coefficients
+$e^{-Tk^2/d}K_{\pi^2/T}^{(d)}(e^{2\pi i k/d}g)$ is the normalized
+power determinant up to a scalar. Inversion on the group
+accounts for the negative turns. Its $d$ ordered log zeros
+of sum $dT$ are thus determined. They depend analytically on
+the ratios by simplicity and normal convergence. Apply
+\cite[Theorem 8.1]{Z} to this row. That theorem gives
+injectivity and an invertible differential in elementary
+symmetric coordinates after division by $2T$. Negation of
+turns acts by conjugation on these coordinates. A different
+choice of lifts of the same sum does not change the series.
+For the last statement remove $\mu$ by translation and apply
+the same theorem. The case $m=1$ is empty.
+
+For clarity, heat itself admits the needed local extensions
+at multiple eigenvalues. In the character expansion each character
+is a Schur polynomial in the eigenvalues, hence a polynomial in
+their elementary symmetric functions. On compact complex coordinate
+sets with determinant one the roots stay in a compact annulus.
+For highest weights represented by partitions of length at most
+$d-1$, the character is bounded there by its dimension times an
+exponential in the size of the partition, by the tableau formula.
+The dimension is polynomially bounded and the Casimir grows at
+least quadratically in that size in fixed degree. Thus the heat
+series converges locally normally also for complex $T$ near
+a positive value. Forming the elementary symmetric functions
+after appending a marked angle and removing the common phase
+preserves analyticity.
+\end{proof}
+
+\begin{lemma}\label{lem:mark}
+For any fixed real $x$, the joint period in $k$ of the pair
+$(P_k(x),P_k'(x))$ is exactly $n$. At given $n,T,x$ the pair
+of sequences determines $[y]$ and $S$ modulo $n$.
+\end{lemma}
+\begin{proof}
+Write $g=g(\overline{(y,-x)})$ and denote the marked last
+eigenvalue by $w$. By Lemma~\ref{lem:sample} we know the unordered
+spectrum of $g$. Its velocity in elementary symmetric coordinates
+is determined by the derivatives of the ratios, by injectivity
+of the differential. In particular we know the derivative of
+the trace. Now
+\begin{equation}\label{eq:mark}
+ (\tr g)'=\frac{2\pi i}{n}\tr g-2\pi i w,\qquad
+ w=e^{-2\pi i x}e^{2\pi i(x-S)/n}.
+\end{equation}
+Thus $w$ is known and fixes the common phase. Remove one
+occurrence and undo the phase.
+
+If $l$ is a period of the pair, replacing $g$ by $z^l g$
+leaves both the ratios and their derivatives unchanged. Indeed
+the ratios for this replacement are $P_{k+l}/P_l$. The same
+argument determines the same marked eigenvalue, forcing
+$e^{2\pi i l/n}=1$.
+\end{proof}
+
+The derivative in Lemma~\ref{lem:mark} cannot simply be
+discarded. For instance, at a regular polygon of $n$ eigenvalues
+the central samples are all equal. We give a distributional
+example in Section~\ref{sec:sharp}.
+
+\section{An infinite subsequence}
+
+Here is a joint version of Theorem~\ref{thm:inf}. Observe
+\begin{equation}\label{eq:ray}
+ r_{i-cj}(x+aj),\qquad j\in\Z,
+\end{equation}
+where $a\ge0$ is rational, $c\ge0$ an integer, and $a+c>0$.
+Take $a,c,x$ the same for both systems. Equality on any infinite
+set of $j$ gives \eqref{eq:eq} for the base labels $i,\tilde i$.
+The theorem follows by setting $(a,c)=(0,1)$ or $(a,c)=(1,0)$.
+For the first case take the two base labels equal.
+
+\begin{proof}
+By reflection we may assume the set is unbounded above.
+Choose $J\in\Z_{>0}$ so that $cJ$ is a multiple of both
+$m,\tilde m$ and $aJ$ a multiple of both $n,\tilde n$.
+Pass to one residue class modulo $J$, absorbing the residue
+into the base labels and $x$. Thus $j=J\ell$ with $\ell$
+arbitrarily large.
+
+Put $w=a+cn/m$. All factors on this progression can be
+evaluated at the base point. For $k\ge1$ set
+\begin{align}
+ B_k&=e^{-\al k^2+\la k(u_i-x)}P_k(x),\notag\\
+ D_k&=e^{-\al k^2+\la k(u_i-x)}
+       \big(\la kP_k(x)-P_k'(x)\big)=-b_i^k U_k'(x)>0 .
+ \label{eq:D}
+\end{align}
+Differentiating \eqref{eq:call} gives the exact expansion
+\begin{equation}\label{eq:ray2}
+ r_{i-cJ\ell}(x+aJ\ell)=
+ \sum_{k\ge1}\big\{wJ\ell D_k+(x+k-v_i)D_k-B_k\big\}
+                      e^{-\la wJ k\ell}.
+\end{equation}
+The coefficient sequences have Gaussian decay. Each linear
+polynomial has strictly positive leading coefficient.
+
+The first exponential rate gives $\la w$ by taking logarithms
+and dividing by $-J\ell$. Hence both systems have the same
+rates at every order $k$. They must have the same coefficient
+polynomials. Otherwise divide by the first exponential with
+different polynomial. The remaining series tends to zero
+and a nonzero affine polynomial cannot tend to zero along
+the subsequence. In particular all the slopes $wJ D_k$ agree.
+
+Periodicity and positivity give
+\[
+ \log(wJ D_k)=-\al k^2+\la k(u_i-x)+\log k+O(1),
+ \qquad k\to\infty.
+\]
+The quadratic coefficient recovers $\al$, hence $\la$ and $w$,
+and the linear term then recovers $u_i$. Removing the exponential
+in \eqref{eq:D} gives equality of
+$\la kP_k(x)-P_k'(x)$ for all positive $k$. Along each residue
+modulo a common period of the two systems this expression is
+affine in $k$. Therefore both $P_k(x)$ and $P_k'(x)$ agree
+separately for all $k$. Lemma~\ref{lem:mark} gives equality of
+degrees, then $T=n\al$ gives equality of times. The same lemma
+identifies the fixed phases and gives $\tilde S-S=nL$.
+By \eqref{eq:lift}, equality of $u_i$ and $\tilde u_{\tilde i}$
+and strict increase force $\tilde i=i+L$. Undoing the residue
+shift and any reflection gives the stated result. The converse
+follows from \eqref{eq:lift}.
+\end{proof}
+
+In the first sampling problem the degree is already determined
+by the two decay scales $\al$ and $\be$,
+since $\la/\be=m/n$. The joint period argument is needed when
+the label stays fixed.
+
+\subsection{Two terms on a full lattice}\label{sec:sharp}
+
+When a whole integer tail is observed in the second problem,
+much less accuracy suffices. This also reveals what goes
+wrong for an integrated observable.
+
+\begin{proposition}\label{prop:two}
+In part 2 of Theorem~\ref{thm:inf}, relative error $o(1/x)$
+between the two survival probabilities along all positive
+integers $x\to\infty$ suffices for the same conclusion.
+In contrast, identical values of $C_i(x)$ at \emph{every}
+integer are possible in infinitely many different degrees.
+\end{proposition}
+\begin{proof}
+First recover $\la$ as the decay rate. With
+$C=e^{\la(u_i-1/2)}$ write
+\begin{align}
+ e^{\la x}r_i(x)&=xA(x)+B(x)+O(xe^{-\la x}),\notag\\
+ A&=C(\la P_1-P_1')>0,\qquad
+ B=(1-v_i)A-CP_1 .\label{eq:two}
+\end{align}
+Both periodic sequences agree by comparison in each residue
+of a common period $J$. If $h=1-v_i$, then
+\[
+ h>\max_{0\le l<J} B(l)/A(l),\qquad
+ \frac1J\sum_{l=0}^{J-1}\frac{1}{h-B(l)/A(l)}=\la .
+\]
+Indeed $\prod_{l=0}^{J-1} P_1(x+l)=1$, so the logarithmic
+derivatives sum to zero. The left side is strictly decreasing.
+Thus $h$ and $CP_1$ are determined. The geometric mean gives
+$C$, and \eqref{eq:two} gives $P_1'$. Products over consecutive
+arguments and their derivatives recover the pair in
+Lemma~\ref{lem:mark} at zero. Finish as before.
+
+For the example let $n$ be even, $T=n\al$ for fixed $\al>0$,
+and take the other $n-1$ vertices of a regular polygon with
+the marked vertex at turn zero. Initially choose
+$y_l=l/n$, $1\le l<n$. The lower series has coefficients
+symmetric about $m/2$, since the centered turns are invariant
+under negation and $g(\bar y)$ is conjugate to its inverse.
+Thus $H(-1)=0$ for odd $m$. Change the lifts by total
+$(1-m)/2$, keeping the root $b_i=1$ with its new label.
+Now $S=1/2$, $u_i=1/2$. At zero all central heat samples
+coincide, and the discrete Gaussian centered at $1/2$ gives
+$v_i=1/2$. At every integer $x$ the ratios $P_k(x)$ are one.
+Hence
+\[
+ C_i(x)=\sum_{k\ge1}(k+x-\tfrac12)
+                 e^{-\al k^2+2\al k(1/2-x)}
+\]
+is independent of the even degree.
+\end{proof}
+
+\section{A sharp block in given degree}\label{sec:block}
+
+For $R$ a large positive integer use $n$ consecutive labels
+$l-mR$ for $l=s,\ldots,s+m$, with $0\le s<m$. Varying $s$
+covers all starts. Write
+\[
+ z_l=\log r_{l-mR}(0),\qquad
+ d=-U_1'(0),\qquad
+ c_l=1-v_l-U_1(0)/d,\qquad f_l=\log b_l+\log d .
+\]
+Uniformly on \eqref{eq:box},
+\begin{equation}\label{eq:z}
+ z_l=-2TR+\log(nR)+f_l+\frac{c_l}{nR}+O(R^{-2})
+\end{equation}
+also in first derivatives with respect to $T,\xi,\mu$.
+Indeed \eqref{eq:ray2} with label shift $mR$ gives the leading
+term $e^{-2TR}b_l d(nR+c_l)$. The remaining terms are
+$O(R e^{-4TR})$ and their first derivatives cost at most an
+extra factor of order $R$, by Gaussian decay. The local analytic
+extensions in Lemma~\ref{lem:sample} and the implicit function
+theorem at the simple zeros give uniform bounds on a finite cover
+of the compact set. Pinning expresses $v_l$ by a normally
+convergent ratio. The leading factors $b_l,d$ are bounded
+away from zero. These estimates also hold on slightly smaller
+open neighborhoods in the same charts.
+
+The two extreme terms satisfy $f_{s+m}-f_s=2T$ and
+$c_{s+m}-c_s=-n$. Form the data transformation
+\begin{equation}\label{eq:trans}
+ T_R=\tfrac12(z_{s+m}-z_s+1/R),\qquad
+ f_{l,R}=z_l+2RT_R-\log(nR),\quad s\le l<s+m .
+\end{equation}
+Thus $T_R=T+O(R^{-2})$ and $f_{l,R}=f_l+O(R^{-1})$
+with first derivatives. If $T$ is given simply use $T_R=T$
+and omit the last observation.
+
+\begin{lemma}\label{lem:diffeo}
+The limiting map to $(T,(f_l)_{s\le l<s+m})$ is injective
+with nonsingular differential, also on the fixed $T$ slices
+with $T$ removed from the output.
+\end{lemma}
+\begin{proof}
+With $T$ known, subtract the mean of the $f_l$. Unwrap
+the indices using $f_{l+m}=f_l+2T$ and center again if needed.
+This gives the centered lower row in Lemma~\ref{lem:sample},
+so it gives $\xi$ with injective differential. It remains to
+recover $\mu$ from one scalar. Denote the data for centered
+fixed turns by a superscript $0$. Translation in Section~\ref{sec:data}
+gives
+\[
+ e^{f_l}=b_l^0\,\big(-(U_1^0)'(\mu)\big).
+\]
+The right side is a strictly decreasing function of $\mu$
+with strictly negative derivative since $(U_1^0)''>0$.
+This proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, part 1]
+The transformed maps converge in local $C^1$ to the map of
+Lemma~\ref{lem:diffeo}. Consequently for all sufficiently
+large $R$ they are uniformly bi-Lipschitz on \eqref{eq:box}
+in the displayed coordinates. Indeed pairs with distance
+bounded below are separated by compactness and injectivity
+of the limit. For pairs tending to the same point use a
+convex chart neighborhood on which the derivatives are
+uniformly close to one fixed invertible matrix. Integrate
+along the segment, using the local extensions. There are
+only finitely many $s$. The upper tail follows by reflection,
+with $1-r_i$ in place of $r_i$. The same argument applies
+on the fixed $T$ slices.
+
+There is an open set of $\xi$ from distinct unit roots
+of product one. Small real coordinate perturbations preserve
+the simple roots on the circle since reciprocal conjugation
+preserves the set of roots and each small isolating disk
+contains only one. The parameter space thus has interior
+in dimension $n$, or $m$ at fixed $T$. On any open set
+a smooth map to fewer coordinates has a subneighborhood
+of constant maximal rank, hence has a positive-dimensional
+fiber by the constant rank theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:cond}
+With unknown time, the singular values of the differential
+to the vector of log probabilities $z_l$, in decreasing order,
+have orders
+\[
+ R,\quad \underbrace{1,\ldots,1}_{n-2},\quad R^{-1}.
+\]
+The constants are uniform on \eqref{eq:box}. In the upper
+tail use log complementary probabilities. At fixed time
+with $n-1$ observations all orders are one.
+\end{corollary}
+\begin{proof}
+The transformed differential and its inverse are bounded.
+For the inverse of \eqref{eq:trans}, after subtracting the
+first row from the last and permuting rows, the linear part
+takes $(a,v)$ to $(2a,v-2Ra\one)$. Only the plane spanned
+by the time coordinate and the common shift has nonconstant
+singular values. On this plane the determinant has modulus
+two and the larger singular value has order $R$.
+Multiplication by uniformly bounded invertible matrices
+with bounded inverses preserves orders by the minimax
+principle. The fixed time assertion is immediate.
+\end{proof}
+
+The count therefore has a cost even for relative errors.
+For absolute errors one also pays for the factor $R e^{-2TR}$
+in the measured probabilities. The theorem asserts existence
+of a sufficient distance on each compact set. It gives no
+universal numerical starting label.
+
+\subsection{Changing the spacing}
+
+The small singular value can be avoided without using more
+observations. Write $z_l(R)$ to display the dependence on $R$.
+Keep the first $m$ values at $R$. Replace $z_{s+m}(R)$ by
+$z_s(R+G)$ for any integer $1\le G\le R$.
+
+\begin{proposition}\label{prop:gap}
+The resulting $n$ observations still determine the parameters
+on \eqref{eq:box} for all sufficiently large $R$, uniformly
+in the choice of $G$. The largest and smallest singular values
+of the log observations now have orders $R$ and $G/R$,
+respectively, with all others of order one. In particular,
+for $G=R$ the inverse is uniformly Lipschitz in log probabilities.
+\end{proposition}
+\begin{proof}
+Use
+\[
+ T_{R,G}=\frac{\log(1+G/R)+z_s(R)-z_s(R+G)}{2G}
+\]
+in \eqref{eq:trans}. Equation~\eqref{eq:z} gives
+$T_{R,G}=T+O(R^{-2})$ with first derivatives, since
+$1/R-1/(R+G)\le G/R^2$. Apply the proof above. The inverse
+linear part after row subtraction now takes $(a,v)$ to
+$(2Ga,v-2Ra\one)$, up to a sign on the first component.
+The determinant on the two-dimensional plane has modulus
+$2G$, and the larger singular value still has order $R$.
+For $G=R$ the data transformation to the uniformly
+bi-Lipschitz coordinates has bounded norm.
+\end{proof}
+
+This improvement concerns \emph{relative} precision. The last
+probability is now of order $(R+G)e^{-2T(R+G)}$.
+
+\section{An unknown bounded degree}\label{sec:bounded}
+
+We now suppress successive exponentials with finite differences.
+The issue is uniformity when two different parameter choices
+approach the same decay rate as the window recedes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, part 2]
+It suffices to distinguish two fixed unequal degrees $n,\tilde n$.
+Set
+\[
+ p=\operatorname{lcm}(m,\tilde m),\qquad
+ h=\operatorname{lcm}(n,\tilde n),\qquad K=2h .
+\]
+We will use $4(K-1)+2$ observations spaced by $p$.
+Their span including both ends is $p(4K-3)+1\le8N^4$.
+
+Suppose there are coincidences of such blocks arbitrarily
+far in the lower tail. Along a subsequence take the largest
+label to be $i-pR$ with fixed $0\le i<p$ and $R\to\infty$.
+Take both sets of parameters convergent by compactness.
+Each system has the form
+\begin{equation}\label{eq:finiteq}
+ r_{i-pj}(0)=\sum_{k\ge1}(a_k j+d_k) q^{kj},\qquad
+ q=e^{-p\be},\quad a_k=\frac{np}{m}D_k>0
+\end{equation}
+by \eqref{eq:ray2}. The systems agree at
+$j=R,\ldots,R+4(K-1)+1$. Throughout this argument parameters
+and coefficients may vary with $R$. The $q$'s lie in a compact
+subinterval of $(0,1)$ and the coefficients are uniformly
+Gaussian bounded, with a positive lower bound on $a_k$ at
+each fixed $k$.
+
+In either system the second observation divided by the first is
+\[
+ \frac{r_{i-p(R+1)}(0)}{r_{i-pR}(0)}
+    =q\{1+1/R+O(R^{-2})\}.
+\]
+Hence $\tilde q/q=1+O(R^{-2})$. In particular
+$(\tilde q/q)^R\to1$ and the limiting values of $\be$ agree.
+For $1\le k\le K$ apply the polynomial in the forward shift $E$
+\[
+ Q_k(E)=\prod_{l=1}^{k-1}(E-q^l)^2(E-\tilde q^l)^2
+\]
+at $j=R$. It kills the first $k-1$ exponential terms in
+both systems, including their linear factors. Upon division
+by $Rq^{kR}$ the result for the first system is
+\[
+ a_k Q_k(q^k)+O(R^{-1})+O(q^R).
+\]
+Indeed shifting the affine factor a bounded number of times
+changes it by $O(1)$, and the tail starts at $k+1$.
+The second system gives the corresponding expression with
+$\tilde q,\tilde a_k$, multiplied by $(\tilde q/q)^{kR}$.
+Since the polynomial evaluations have the same nonzero
+limit, the limiting $a_k$ agree.
+
+Use just $k=h,2h$ in this conclusion. At multiples of $n$
+the ratio $P_k=1$ and $P_k'=0$, so
+\begin{equation}\label{eq:twoq}
+ \log\frac{a_k}{p\be k}=-\al k^2+2\al k u_i.
+\end{equation}
+The same holds for the second system at both indices.
+Subtract twice the first value from the second. This gives
+$-2\al h^2$ and hence equality of the limiting $\al$.
+But $2\al/\be=(n-1)/n$ distinguishes the two degrees.
+This contradiction, reflection and part 1 complete the proof.
+\end{proof}
+
+\section{A finite window for one threshold}\label{sec:threshold}
+
+There is a finite counterpart of the second sampling problem.
+The number of observations below is a sufficient bound.
+
+\begin{theorem}\label{thm:W}
+On \eqref{eq:box}, fix the label $i$. For given $n$, any $2n$
+consecutive integer samples of $\Pr(W_i>x)$ sufficiently far
+out in either tail determine the parameters. For $2\le n\le N$
+of unknown degree, $2N^2$ samples suffice. In fixed degree
+the inverse for the right tail has Lipschitz constant $O(R^2)$
+in the logarithms of the samples, where $R$ is the first
+integer in the block.
+\end{theorem}
+\begin{proof}
+Let $J$ be a multiple of $n$ and use $2J$ right tail samples.
+Take $A,B$ from \eqref{eq:two} and put $c(x)=B(x)/A(x)$.
+For $R\le x<R+2J$ set $g(x)=\log(r_i(x)/x)$. Then
+\[
+ g(x)=-\la x+\log A(x)+\log(1+c(x)/x)+O(e^{-\la x}).
+\]
+On compact sets the error and its parameter derivatives
+are exponentially small, allowing a smaller exponent, by
+the argument for \eqref{eq:z}. For each residue $0\le l<J$
+take its representative $x_l\in[R,R+J)$ and put
+\[
+ h_l=\frac{g(x_l)-g(x_l+J)}J
+     =\la+\frac{c(l)}{R^2}+O(R^{-3}).
+\]
+This expansion holds in $C^1$ since $A,c$ are periodic
+and the difference of the two logarithms has the displayed
+first term. The data transformation to
+\[
+ h_0,\qquad \big(g(x_l)+x_l h_0\big)_{0\le l<J},\qquad
+ \big(R^2(h_l-h_0)\big)_{1\le l<J}
+\]
+has linear part of norm $O(R^2)$ on the log samples.
+It converges as a function of the parameters in local $C^1$
+to
+\begin{equation}\label{eq:Wlim}
+ \la,\qquad (\log A(l))_{0\le l<J},\qquad
+ (c(l)-c(0))_{1\le l<J}.
+\end{equation}
+
+The missing common offset of the $c(l)$ does not obstruct
+recovery. In the scalar equation in Proposition~\ref{prop:two},
+replace $B(l)/A(l)$ by $c(l)-c(0)$ and solve for $h-c(0)$.
+This determines $h-c(l)$ for every $l$, with smooth dependence
+since the derivative of the scalar equation is strictly negative.
+Hence $CP_1=A(h-c)$ and the rest of that proof applies, recovering
+$u_i$ from $C$ as well. Thus \eqref{eq:Wlim} determines the degree
+and data, since the label is fixed.
+
+In fixed degree this recovery gives a left inverse locally
+analytic at each image point. To see this even at repeated
+angles, use Lemma~\ref{lem:sample} to recover the elementary
+symmetric functions of the full spectrum from the ratios
+by the inverse function theorem. Its velocity is recovered
+by differentiating that inverse. Equation~\eqref{eq:mark}
+gives the marked root. Take the local branch of its phase for
+$S$, and divide the characteristic polynomial by the monic
+linear factor of that root to recover the remaining coefficients.
+This division uses polynomial operations even at a multiple
+root. Removing the common phase and centering then gives $\xi$.
+Consequently the limit has injective differential in all charts.
+
+For $J=n$ the compactness proof in Section~\ref{sec:block},
+now using a left inverse for the differential, proves uniform
+bi-Lipschitz bounds after the data transformation. For different
+degrees take $J$ their least common multiple. The limiting
+images in \eqref{eq:Wlim} are disjoint compact sets, so uniform
+convergence separates them for all sufficiently large $R$.
+This proves the bound since $J\le N^2$. Reflection gives the
+other tail.
+\end{proof}
+
+\section*{Checks and disclosure}
+
+We compared the two observation designs using ball arithmetic
+for $2\le n\le10$ and $T=2,3,4$. The fixed turns were all zero,
+the list $1/n,\ldots,(n-1)/n$, and the list
+$((j^2\bmod 7)-3)/16$ for $0\le j<m$. For each of the
+81 data sets the code brackets all $m$ lower roots by signs
+in the Gaussian determinant. It independently evaluates
+$(P_k,P_k')$ at zero for $0\le k<n$ by finite Fourier inversion.
+Indeed evaluating the size $n$ determinant at the $n$th roots
+of unity groups the windings $k+n\ell$. Dividing out
+\[
+ \sum_{\ell\in\Z}
+  e^{-T\ell(n\ell+2(k+x-S))}
+\]
+and differentiating this division recovers the coefficient
+up to a common factor, which cancels. At a collision of the
+marked coordinate with $r$ fixed zeros, use Taylor orders
+$r,r+1$ after deleting the first $r$ zero coefficients.
+The script includes the Gaussian tails before taking determinants
+and before dividing.
+
+The 405 nonidentity candidate shifts of the paired samples
+all fail to preserve them. On the regular polygons the
+162 undifferentiated ratios enclose one. For $R=10^3,10^6$
+the two time estimates obey
+\begin{align*}
+ \left|R^2(T_R-T)-c_s/(2n)+1/4\right|&<32/R,\\
+ \left|R^2(T_{R,R}-T)-c_s/(4n)\right|&<32/R
+\end{align*}
+at every start $0\le s<m$. These leading constants follow
+by retaining the term $-c_l^2/(2n^2 R^2)$ in \eqref{eq:z}.
+The script checks 1,620 such values and 10,260 estimates
+for the $f_l$. It also tests the expansion for $h_l$ and the
+log amplitudes in Theorem~\ref{thm:W} on 972 pairs of threshold
+samples at label zero, with $J=n$ and $R=n\cdot 10^3,n\cdot 10^6$.
+These tests concern the formulas at selected
+points. They give no threshold distance for the entire
+parameter box.
+
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Z} C.~Caruso, \emph{Contraction and classification for the zeros of
+circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\end{thebibliography}
+\end{document}
