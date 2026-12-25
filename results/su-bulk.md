@@ -16,9 +16,10 @@ on regular compact sets, including $s=2$ away from the endpoints
 in $p$. Inversion gives the opposite edges.
 
 The theorem allows $p$ a single mesh step from the midpoint.
-There is no explicit degree threshold. Uniformity as
-$(p,s)\to(0,2)$ and at both ends of the time axis requires
-additional work. The [earlier finite theorem](su-motion.md)
+There is no explicit degree threshold. The subsequent
+[critical analysis](su-critical.md) treats the joint limit
+$(p,s)\to(0,2)$ and completes the compact scaled time intervals.
+Uniformity at both ends of the time axis is a separate issue. The [earlier finite theorem](su-motion.md)
 covers every time for degrees four through twelve.
 
 ## Computing the limiting curves

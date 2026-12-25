@@ -1,0 +1,1149 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Critical motion on the central edges of SU(n) and Painleve II},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ctr}{\operatorname{CT}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\Dt}{\partial_D}
+\newcommand{\Dh}{\delta_h}
+\newcommand{\Pp}{P_*}
+\newcommand{\Ss}{S_*}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\It}{\mathcal I}
+\newcommand{\ellp}{\ell^{(1)}}
+\newcommand{\Lm}{\mathcal L_m}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ac}{\mathfrak a}
+\newcommand{\ud}{\mathrm u}
+\newcommand{\ww}{\mathsf w}
+\begin{document}
+\title[Critical motion and Painlev\'e II]{Critical motion on the central edges of\\ $\SU(n)$ and Painlev\'e II}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 34M55. Secondary 60B20, 35J62, 60J65}
+\keywords{Heat kernel, special unitary group, Painlev\'e II, winding,
+Hastings--McLeod solutions, critical scaling}
+\begin{abstract}
+Near the transition in the heat kernel on central edges of
+$\SU(n)$ we express the zero of a mixed derivative by two
+neighboring solutions of Painlev\'e II. The approximation has
+relative error tending to zero for both location and velocity,
+without restrictions on how the label fraction and the time
+approach the transition. The minimum after removal of the
+shortest Gaussian has a different scale. Together with results
+away from the transition this gives strict motion of both points
+on all nonsymmetric inner edges in large degree, uniformly on
+compact intervals of scaled time. The proof uses the energy
+of the zeros of a winding determinant. A local identity obtained
+from a central vertex determines a constant of the limiting
+Toda equations and controls velocity differences even when the
+leading velocities coincide.
+\end{abstract}
+\maketitle
+
+\section{A transition in the location of a zero}
+
+Use heat density $K_t$ from the identity on $\SU(n)$ for Haar
+probability, metric $-\tr(XY)$ and generator $\Delta$. Put
+\[
+ m=n-1,\quad h=1/m,\quad p=jh,\quad T=\pi^2/t,\quad s=T/m.
+\]
+On the central edge from $z^j$ to $z^{j+1}$, $z=e^{2\pi\ii/n}I$,
+let $0\le D\le1$ be the fraction of the edge traversed, and put
+\begin{align*}
+ F_j&=K_t(z^j\exp(2\pi\ii D\diag(1/n,\ldots,1/n,-m/n))),\\
+ \Ft_j&=e^{Tm(D-p)^2/n}F_j,\qquad
+ I_j=-\frac1{2m}\partial_D\log\Ft_j,\qquad H_j=\partial_s I_j .
+\end{align*}
+The correction removes the shortest Gaussian up to a constant
+in $D$ on $0\le j\le m$, since the squared distance in turns
+is $j(m-j)/m+m(D-p)^2/n$. The projection of the identity onto
+the edge is at $D=p$. Use the unique zeros
+\[
+        I_j(s,d_j)=0,\qquad H_j(s,e_j)=0 .
+\]
+Thus $d_j$ minimizes the corrected profile and $e_j$ is the
+location at which an integer winding mean equals $j$. We
+suppress $m$ in this notation. By \cite[Theorems 1.1 and 2.1]{O}
+and the vanishing of heat slopes at vertices,
+\begin{equation}\label{eq:basic}
+ (H_j)_D<0,\quad H_j(s,0)=\frac jn,\quad
+ H_j(s,1)=\frac{j-m}n,\quad I_j(s,D)=\int_0^s H_j(u,D)\dd u.
+\end{equation}
+
+Here is the scaling function. For $i\ge0$ integer let
+$V_i(\tau)$ be the positive solution on the line of
+\begin{equation}\label{eq:PII}
+ V_i''=2V_i^3-\tau V_i-i-\tfrac12,\qquad
+ V_i(\tau)\sim
+ \begin{cases}
+ (i+1/2)/(-\tau),&\tau\to-\infty,\\
+ \sqrt{\tau/2},&\tau\to+\infty .
+ \end{cases}
+\end{equation}
+Equivalently this is the generalized Hastings--McLeod function
+of parameter $i+1/2$ at $-\tau$, in the convention of
+\cite[(1.16)--(1.18)]{Tac}. We give an existence and uniqueness
+argument below. Write
+\[
+       E_j(\tau)=\frac{V_{j-1}(\tau)+V_j(\tau)}4,\qquad
+       \tau=\frac{s-2}{h^{2/3}} .
+\]
+
+\begin{theorem}\label{thm:corner}
+In the joint limit $m\to\infty$, $1\le j=o(m)$, $s\to2$,
+\begin{align}
+ e_j &\sim h^{1/3} E_j(\tau),&
+       \partial_s e_j &\sim h^{-1/3} E_j'(\tau),\label{eq:e}\\
+ d_j &\sim \frac{12}{\pi^2}p,&
+       \partial_s d_j &\sim \frac6{\pi^2}p .\label{eq:d}
+\end{align}
+All four comparisons are relative. In particular $E_j'>0$.
+There is no boundedness assumption on $j$ or $\tau$.
+\end{theorem}
+
+\begin{theorem}\label{thm:all}
+Let $K$ be a compact subset of $(0,\infty)$. For all sufficiently
+large $m$, for every $s\in K$ and every $1\le j<m/2$,
+\[
+ p<d_j<e_j<1/2,\qquad \partial_s d_j>0,\quad \partial_s e_j>0.
+\]
+By inversion both points move toward the projection as heat
+time increases on all nonsymmetric inner edges. On the symmetric
+edge when present both stay at the midpoint.
+\end{theorem}
+
+For a version of Theorem~\ref{thm:corner} involving only a
+cubic outside a bounded critical window, write
+\begin{equation}\label{eq:scale}
+ A=|s-2|+p^{2/3},\qquad N=A^{3/2}/h,\qquad
+ r=j/N,\qquad \sigma=(s-2)/A .
+\end{equation}
+Let $v=v(r,\sigma)>0$ be the positive root of
+$2v^3-\sigma v=r$, and let
+\begin{equation}\label{eq:cubic}
+        Q=Q(r,\sigma)=\frac{2v^2-\sigma}{16},
+        \qquad R=R(r,\sigma)=\frac1{6v^2-\sigma}.
+\end{equation}
+On $r\ge0$ use the right limits at zero. Here $r^{2/3}+|\sigma|=1$,
+so $R$ is bounded above and away from zero.
+When $N\to\infty$ in Theorem~\ref{thm:corner} the equivalent
+formulas are
+\begin{equation}\label{eq:outer}
+      e_j\sim\frac{\sqrt A}{2}v,\qquad
+      \frac{\partial_s e_j}{e_j}\sim\frac{R}{A}.
+\end{equation}
+For instance at $s=2$, $j\to\infty$, $p\to0$,
+$e_j\sim(p/2)^{1/3}/2$ while $d_j$ has order $p$.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round]
+\begin{scope}[x=.87cm,y=5.25cm]
+ \foreach \x in {-3,...,3}{
+  \draw[black!12] (\x,.1)--(\x,.85);
+  \node[below] at (\x,.1) {$\x$};}
+ \foreach \y in {.2,.4,.6,.8}{
+  \draw[black!12] (-3,\y)--(3,\y);
+  \node[left] at (-3,\y) {$\y$};}
+ \draw[black!60] (-3,.85)--(-3,.1)--(3,.1);
+ \node[above=3pt] at (0,.85) {Scaled location $E_j$};
+ \node[below=14pt] at (0,.1) {Critical time parameter $\tau$};
+ \draw[blue!63!black,line width=.9pt] plot coordinates {
+   (-3,0.1567350) (-2.75,0.1680731) (-2.5,0.1806993) (-2.25,0.1947290)
+   (-2,0.2102618) (-1.75,0.2273699) (-1.5,0.2460858) (-1.25,0.2663906)
+   (-1,0.2882056) (-0.75,0.3113895) (-0.5,0.3357426) (-0.25,0.3610192)
+   (0,0.3869462) (0.25,0.4132455) (0.5,0.4396551) (0.75,0.4659462)
+   (1,0.4919341) (1.25,0.5174813) (1.5,0.5424952) (1.75,0.5669216)
+   (2,0.5907368) (2.25,0.6139390) (2.5,0.6365412) (2.75,0.6585654)
+   (3,0.6800385)};
+ \draw[teal!93!black,line width=.9pt] plot coordinates {
+   (-3,0.2761273) (-2.75,0.2906205) (-2.5,0.3059864) (-2.25,0.3222092)
+   (-2,0.3392562) (-1.75,0.3570775) (-1.5,0.3756070) (-1.25,0.3947643)
+   (-1,0.4144580) (-0.75,0.4345894) (-0.5,0.4550569) (-0.25,0.4757603)
+   (0,0.4966044) (0.25,0.5175022) (0.5,0.5383765) (0.75,0.5591615)
+   (1,0.5798026) (1.25,0.6002564) (1.5,0.6204889) (1.75,0.6404753)
+   (2,0.6601980) (2.25,0.6796453) (2.5,0.6988107) (2.75,0.7176913)
+   (3,0.7362873)};
+ \draw[orange!90!red!90!black,line width=.9pt] plot coordinates {
+   (-3,0.3667786) (-2.75,0.3816338) (-2.5,0.3970225) (-2.25,0.4129110)
+   (-2,0.4292589) (-1.75,0.4460207) (-1.5,0.4631467) (-1.25,0.4805846)
+   (-1,0.4982806) (-0.75,0.5161812) (-0.5,0.5342346) (-0.25,0.5523912)
+   (0,0.5706053) (0.25,0.5888350) (0.5,0.6070431) (0.75,0.6251969)
+   (1,0.6432680) (1.25,0.6612328) (1.5,0.6790712) (1.75,0.6967672)
+   (2,0.7143078) (2.25,0.7316827) (2.5,0.7488845) (2.75,0.7659076)
+   (3,0.7827482)};
+ \draw[blue!63!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.1606781) (0,0.3604217) (3,0.6365499)};
+ \draw[teal!93!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.2981013) (0,0.5024201) (3,0.7195202)};
+ \draw[orange!90!red!90!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.4132151) (0,0.6041008) (3,0.7897306)};
+\end{scope}
+\begin{scope}[shift={(6.62cm,-.35cm)},x=.87cm,y=43.75cm]
+ \foreach \x in {-3,...,3}{
+  \draw[black!12] (\x,.02)--(\x,.11);
+  \node[below] at (\x,.02) {$\x$};}
+ \foreach \y in {.02,.04,.06,.08,.10}{
+  \draw[black!12] (-3,\y)--(3,\y);
+  \node[left] at (-3,\y) {$\y$};}
+ \draw[black!60] (-3,.11)--(-3,.02)--(3,.02);
+ \node[above=3pt] at (0,.11) {Scaled velocity $E_j'$};
+ \node[below=14pt] at (0,.02) {Critical time parameter $\tau$};
+ \draw[blue!63!black,line width=.9pt] plot coordinates {
+   (-3,0.0429387) (-2.75,0.0478482) (-2.5,0.0532385) (-2.25,0.0590662)
+   (-2,0.0652454) (-1.75,0.0716421) (-1.5,0.0780730) (-1.25,0.0843130)
+   (-1,0.0901127) (-0.75,0.0952246) (-0.5,0.0994351) (-0.25,0.1025940)
+   (0,0.1046354) (0.25,0.1055831) (0.5,0.1055402) (0.75,0.1046656)
+   (1,0.1031463) (1.25,0.1011700) (1.5,0.0989054) (1.75,0.0964907)
+   (2,0.0940301) (2.25,0.0915965) (2.5,0.0892361) (2.75,0.0869757)
+   (3,0.0848277)};
+ \draw[teal!93!black,line width=.9pt] plot coordinates {
+   (-3,0.0562227) (-2.75,0.0597234) (-2.5,0.0631934) (-2.25,0.0665671)
+   (-2,0.0697754) (-1.75,0.0727508) (-1.5,0.0754314) (-1.25,0.0777660)
+   (-1,0.0797175) (-0.75,0.0812656) (-0.5,0.0824075) (-0.25,0.0831562)
+   (0,0.0835386) (0.25,0.0835918) (0.5,0.0833587) (0.75,0.0828849)
+   (1,0.0822154) (1.25,0.0813920) (1.5,0.0804520) (1.75,0.0794277)
+   (2,0.0783459) (2.25,0.0772285) (2.5,0.0760927) (2.75,0.0749522)
+   (3,0.0738170)};
+ \draw[orange!90!red!90!black,line width=.9pt] plot coordinates {
+   (-3,0.0583156) (-2.75,0.0605082) (-2.5,0.0625791) (-2.25,0.0645014)
+   (-2,0.0662514) (-1.75,0.0678100) (-1.5,0.0691634) (-1.25,0.0703036)
+   (-1,0.0712286) (-0.75,0.0719419) (-0.5,0.0724518) (-0.25,0.0727707)
+   (0,0.0729141) (0.25,0.0728991) (0.5,0.0727440) (0.75,0.0724671)
+   (1,0.0720863) (1.25,0.0716184) (1.5,0.0710785) (1.75,0.0704807)
+   (2,0.0698369) (2.25,0.0691579) (2.5,0.0684528) (2.75,0.0677293)
+   (3,0.0669938)};
+ \draw[blue!63!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.0352606) (0,0.0967749) (3,0.0769463)};
+ \draw[teal!93!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.0505097) (0,0.0783182) (3,0.0633428)};
+ \draw[orange!90!red!90!black,line width=.85pt] plot[only marks,mark=*,mark size=1.85pt,mark options={fill=white}] coordinates {
+   (-3,0.0545482) (0,0.0670132) (3,0.0552465)};
+\end{scope}
+\end{tikzpicture}
+\caption{The limiting curves for $j=1,2,3$ are blue, teal and
+orange, respectively, ordered from bottom to top in the left
+panel. Circles are the separate heat determinant calculations
+$m^{1/3} e_j$ and $m^{-1/3}\partial_s e_j$ at $m=64$.
+The segments connect values at intervals of $1/4$ in $\tau$.}
+\label{fig:crit}
+\end{figure}
+
+\subsection{Background}
+The unmarked determinant occurs for nonintersecting Brownian
+bridges on the circle. For $m$ bridges of variance rate $1/m$
+the return time is $2\pi^2/s$ in our parameters. The critical
+winding law at zero drift was obtained by Liechty and Wang
+\cite[Theorem 1.2]{LW}. In the presence of drift Buckingham
+and Liechty \cite{Tac} express the critical winding probabilities
+and a correlation kernel using Painlev\'e II. Their parameter
+in (1.12) tends to $2^{-1/3}\tau$ for bounded $\tau$. The
+change of argument in (1.23)--(1.24) then gives $-\tau$.
+Our observable has a marked angle $D$ and a specified winding
+coefficient. The neighboring half-integer parameters in
+\eqref{eq:e} enter through the velocities of two real zeros.
+The proof also compares the critical and growing-label limits
+for the derivative in time.
+
+Away from the corner we use the large-degree motion theorems
+of \cite{B,A}. Those results and Theorem~\ref{thm:corner}
+concern compact ranges of scaled time in Theorem~\ref{thm:all}.
+The degree threshold is not explicit. A different proof in
+\cite{M} gives the signs for all positive times in degrees
+four through twelve.
+
+\section{The lower row and its energy}\label{sec:energy}
+
+Here are the estimates we use from \cite{W,B,P}. We include
+their normalizations since the lower row has size $m$ exactly.
+Define
+\[
+ C(z)=\sum_{i\in\Z}e^{-Ti^2/m}K_t^{(m)}(e^{2\pi\ii i/m}I)z^i .
+\]
+The zeros are $-e^{Y_i}$ with increasing $Y_i$,
+$Y_{-1-i}=-Y_i$ and $Y_{i+m}=Y_i+2T$. Use dots for $T$
+derivatives and put
+\[
+ G_i=Y_i-Y_{i-1},\quad q_i=e^{-G_i},\quad
+ u_i=\dot Y_i,\quad b_i=\dot G_i=u_i-u_{i-1}.
+\]
+Thus $q_{-i}=q_i$, $b_{-i}=b_i$, $u_{-1-i}=-u_i$.
+The equations and inequalities we need are
+\begin{align}
+ \dot u_i&=\sum_{l\ge1}\big(f(Y_{i+l}-Y_i)-f(Y_i-Y_{i-l})\big),
+        \qquad f(v)=4\sum_{k\ge1} k^2e^{-kv},\label{eq:force}\\
+ b_i&\ge0,\qquad 0\le u_i\le1,\quad
+ \dot u_i\ge0 \qquad(0\le i\le(m-1)/2).\label{eq:order}
+\end{align}
+The gap inequality holds for all $i$.
+See \cite[Proposition 2.1]{W} and the folding and gap lemmas
+in \cite[Section 3]{P} at zero displacement. Also
+$G_i\ge G_{i+1}$ for $0\le i<(m-1)/2$. This follows by
+comparing the two nearest pair centers about a site in the
+folding lemma. For $s$ near $2$ all gaps are bounded below
+by a fixed positive number by comparison with $s=1$, using
+\cite[Theorem 4.1]{W} there. Thus $q_i\le q_*<1$.
+
+\subsection{Continuum comparison}
+Denote by $g(\xi,s),v_*(\xi,s)$ the functions of
+\cite[Section 3]{W}. They are found by choosing weights
+proportional to $\exp(-g M^2/2+y M)$ on $M\in\Z+1/2$ with
+\[
+ \frac{\cov(M,M^2)}{2\var M}=\xi,\qquad
+ \frac1{2\var M}=s,\qquad v_*=2\E M .
+\]
+They are regular for $0<\xi<1$ and extend at $\xi=0$
+when $s<2$. As $(\xi,s)\to(0,2)$ from this range, writing
+$w=e^{-g}$, the analytic relations are
+\begin{equation}\label{eq:normal}
+ \xi=16w v_*(1+O(w+v_*^2)),\qquad
+ s-2=2v_*^2-16w+O((w+v_*^2)^2).
+\end{equation}
+In particular $w+v_*^2\asymp |s-2|+\xi^{2/3}$. On setting
+$\xi=A^{3/2}x$, $s=2+A z$ we have locally
+\begin{equation}\label{eq:normal2}
+ e^{-g}/A\longrightarrow Q(x,z),\qquad
+ v_*/\sqrt A\longrightarrow v(x,z)
+\end{equation}
+away from $(x,z)=(0,0)$, for $x\ge0$. These limits use the
+cubic and \eqref{eq:cubic} at $r=x,\sigma=z$ without the
+normalization $r^{2/3}+|\sigma|=1$. The convergence is smooth
+by the implicit function theorem, using right limits at zero.
+At $x=0,z>0$ it is the quotient $e^{-g}/(Ax)$ that has
+a strictly positive smooth limit $1/(16v(0,z))$.
+At $x=0,z<0$ one can also use reflection in $x$.
+
+For comparison set $G_i^*=g(ih,s)$ for $1\le i<m$, and
+$G_0^*=2T-\sum_{i=1}^{m-1}G_i^*$. Put
+\[
+        u_i^*=h^{-1}\int_{ih}^{(i+1)h}v_*(\xi,s)\dd\xi .
+\]
+On a fixed small interval about $s=2$ the following bound
+holds, with integration in $T$.
+\begin{equation}\label{eq:energy}
+ \int\left[
+ \sum_{i=0}^{m-1}|u_i-u_i^*|^2+
+ \sum_{i\in\mathcal J} e^{-G_i^*}
+        \min(|G_i-G_i^*|^2,|G_i-G_i^*|)\right]\dd T\le C h^{1/3}.
+\end{equation}
+Here $\mathcal J$ contains $1,\ldots,m-1$ and includes $0$
+for $s<2-M_0 h^{2/3}$, with $M_0$ sufficiently large.
+This is the global energy estimate of \cite[Section 4]{W}
+on changing variables by $\dd s=h\dd T$, using the velocity
+error in Lemma 4.2 there to replace the differentiated comparison
+row by the cell averages and using $f(v)\ge4e^{-v}$.
+For the extra label in that estimate we use also
+\begin{equation}\label{eq:dist}
+ |G_0^*-g(0,s)|\le C h/(2-s)^{3/2}
+ \qquad(s<2-M_0h^{2/3})
+\end{equation}
+from \cite[Section 5]{W}.
+
+\subsection{Consequences of the energy bound}
+In all limits below we take $h\to0$. We record consequences
+for general scales $A\downarrow0$ with $N=A^{3/2}/h\to\infty$.
+The variable $z=(s-2)/A$ ranges in compact intervals.
+
+\begin{lemma}\label{lem:outer}
+Uniformly for $i\ge0$, $x=i/N$ on bounded intervals, off
+$(x,z)=(0,0)$ on compact sets,
+\[
+ u_i/\sqrt A=v(x,z)+o(1).
+\]
+Where $x>0$ or $z<0$ one also has
+$q_i/A=Q(x,z)+o(1)$ locally uniformly. Where $z>0$ and
+$1\le i=o(N)$,
+\begin{equation}\label{eq:upper}
+ q_i\sim \frac{A i}{16 N v(0,z)},\qquad
+ q_0\le C(A/N)e^{-cN}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each label, use $\dd T=(A/h)\dd z$ in \eqref{eq:energy}.
+The squared $L^2$ error in the scaled velocity is at most
+$C h^{4/3}/A^2=C N^{-4/3}$. The comparison averages converge
+uniformly on the stated compact sets by \eqref{eq:normal2}.
+The monotonicity of $u_i$ in time upgrades this to uniform
+convergence. Indeed a fixed error persists on a one-sided
+interval of fixed length on a slightly larger set.
+
+For the gaps the same argument gives an integral bound
+$C N^{-4/3}$ on the truncated squared difference where $Q>0$,
+using \eqref{eq:dist} at zero. For $1\le i=o(N)$, $z>0$,
+the bound is $C N^{-1/3}/i$ by the quotient statement after
+\eqref{eq:normal2}. Subtract from both gaps the constant
+$\log(1/A)$ in the first case or $\log(N/(Ai))$ in the
+second. The comparison is then uniformly convergent and the
+actual gap is nondecreasing. This proves the two assertions.
+For $q_0$ use $q_0\le q_1$ at $z/2$ and integrate
+$\dot G_0=2u_0\ge c\sqrt A$ from $z/2$ to $z$.
+\end{proof}
+
+\begin{lemma}\label{lem:inner}
+For each fixed nonnegative $i$, on compact $\tau$ intervals
+the quantities
+\[
+       h^{-2/3}q_i,\qquad h^{-1/3}u_i
+\]
+are bounded and the first is bounded away from zero.
+In any joint limit $ih\to0$, $s\to2$, one has
+\begin{equation}\label{eq:localbounds}
+ q_i\le C(|s-2|+((i+1)h)^{2/3}),\qquad
+ 0\le u_i\le C(\sqrt{|s-2|}+((i+1)h)^{1/3}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $\dd T=h^{-1/3}\dd\tau$ in \eqref{eq:energy}.
+For a fixed label the comparison velocity divided by $h^{1/3}$
+is bounded on a larger interval by \eqref{eq:normal}. The
+scaled velocity has bounded $L^2$ norm there, hence a pointwise
+bound inside by monotonicity. For $i\ge1$ the comparison gap
+minus $\frac23\log(1/h)$ is bounded there. The integral of
+the truncated squared difference is bounded, so monotonicity
+again gives the assertion. For $i=0$ first apply the argument
+on an earlier fixed interval below $-M_0$ using \eqref{eq:dist}.
+Integrate $\dot G_0=2u_0$ to the desired interval. Finally
+\eqref{eq:localbounds} follows by subsequences, using either
+these bounds or Lemma~\ref{lem:outer} at scale
+$|s-2|+((i+1)h)^{2/3}$, according as $N$ stays bounded
+or tends to infinity.
+\end{proof}
+
+\section{A local identity from the vertex}\label{sec:pin}
+
+The small parameter in this section is the exponential of
+minus a gap in the \emph{lower} row. We derive the first terms
+carefully, since both their constants will enter the scaling
+function.
+
+For a sequence $a$ put $[a]_i=\sum_k e^{-c|i-k|}|a_k|$ with
+$c>0$ sufficiently small. In successive estimates $c$ can
+decrease by fixed factors. Use $\Delta a_i=a_{i+1}-a_i$.
+We use estimates in a fixed sufficiently small neighborhood
+of the corner, $|s-2|,|D|\le\epsilon$ (one-sided in $D$),
+$1\le i\le\epsilon m$, for large $m$. We can shrink this
+neighborhood a fixed number of times. In the estimates local
+quantities can be restricted to a larger neighborhood with an
+additional error $O(e^{-c m})$. Write $L_i=[q]_i+[u]_i$.
+
+\begin{lemma}\label{lem:local}
+Define $W_i=H_i(s,0)/q_i$, $K_i(D)=-(H_i)_D(s,D)/q_i$.
+Then
+\begin{align}
+ \frac{ih}{1+h}&=q_i W_i,\qquad b_i W_i=\dot W_i,\label{eq:flux}\\
+ W_i&=8(u_i+u_{i-1})+B_i,\qquad
+ |B_i|\le C([q]_i+L_i^2),\label{eq:W}\\
+ |\Delta B_i|&\le C([\Delta q]_i+L_i[b]_i),\qquad
+ |\dot B_i|\le C([\dot q]_i+L_i[\dot u]_i),\label{eq:B}\\
+ K_i(D)&=32+O(|D|+L_i),\qquad
+ |\dot K_i(D)|\le C([\dot q]_i+[\dot u]_i).\label{eq:K}
+\end{align}
+In the estimates one may add $O(e^{-cm})$. Also
+\begin{equation}\label{eq:fapprox}
+       \dot u_i=4\Delta q_i+O([q]_i[\Delta q]_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two exact identities in \eqref{eq:flux} follow from
+\eqref{eq:basic}. To prove \eqref{eq:fapprox}, write
+$f(v)=4l(1+l)/(1-l)^3$ with $l=e^{-v}$ in \eqref{eq:force}.
+At length one subtract the linear part. At length $k\ge2$
+telescope the difference between the two products of $k$
+gap exponentials. Each term contains a difference bounded
+by the sum of nearby $|\Delta q|$, one further factor at
+most the local maximum of $q$, and at most $q_*^{k-2}$ from
+the other factors. This gives \eqref{eq:fapprox} by geometric
+summation.
+
+\subsection*{Adjacent coefficient ratios}
+Define the marked coefficients
+$A_i=e^{-T(i+D)^2/n}F_i$, and put
+\begin{gather*}
+ a_i=\log(A_{i+1}/A_i)+Y_i,\quad
+ M_{ik}=(A_{i+k}/A_i)e^{kY_i},\\
+ \theta_i=\tfrac12+u_i/2-D+
+ \sum_{l\ge1}\left(c_0(Y_i-Y_{i-l})-c_0(Y_{i+l}-Y_i)\right),
+\end{gather*}
+where $c_0(v)=1/(e^v-1)$. The pinning identity and the formula
+for the mixed derivative in \cite[Section 2]{B}, derived
+in \cite[Appendix B]{P}, are
+\begin{align}
+ 0&=\sum_{k\in\Z}(k-\theta_i)M_{ik},\label{eq:mean}\\
+ H_i&=-\partial_D\left(
+ \sum_{r<0,\ k>0}(k-r-\theta_{i+r})M_{ik}e^{k(Y_{i+r}-Y_i)}
+ \right.\notag\\[-3pt]
+ &\hspace{39mm}\left.+
+ \sum_{r\ge0,\ k<0}(r+\theta_{i+r}-k)M_{ik}e^{k(Y_{i+r}-Y_i)}
+                      \right).\label{eq:tails}
+\end{align}
+By Lemma~\ref{lem:inner}, $q_i$ and $|u_i|$ are uniformly
+as small as desired in a sufficiently small fixed neighborhood
+of the corner, including negative and zero labels by reflection.
+For $q_0$ we may always use $q_0\le q_1$. Thus
+$1/4\le\theta_i\le3/4$ there.
+
+The positive sequence $(A_i)$ is log concave by the Laurent
+product with negative real zeros, using convolution of
+Bernoulli laws and a limit. Thus $|a_i|\le\log 10$ in the
+indicated neighborhood. Indeed if $e^{a_i}\le1/10$, the
+positive terms of the mean are bounded by
+$\sum_{k\ge1}k 10^{-k}<1/4$ before division by the total
+which is at least one. Reflecting $k$ about $1/2$ gives the
+upper bound.
+
+Use $M_{i0}=1$ and, for $k>0$,
+\begin{align}
+ M_{ik}&=\exp\Big(\sum_{l=0}^{k-1}a_{i+l}\Big)
+                         \prod_{l=1}^{k-1}q_{i+l}^{k-l},\notag\\
+ M_{i,-k}&=\exp\Big(-\sum_{l=1}^k a_{i-l}\Big)
+                         \prod_{l=0}^{k-1}q_{i-l}^{k-l} .\label{eq:ratios}
+\end{align}
+We claim that, up to exponentially small errors, the ratios
+are analytic functions of the nearby data $q,u,D$ with
+exponentially decreasing influence of distant labels.
+Here and below the assertion about derivatives is needed
+only to fixed orders. We give the details.
+
+\subsection*{Localization}
+Extend the small data from a fixed larger neighborhood by
+zero to the whole line. For these extended data solve
+\begin{equation}\label{eq:contract}
+ a_i=\log\frac{\theta_i-
+         \sum_{k\ne0,1}(k-\theta_i)M_{ik}}{1-\theta_i}
+\end{equation}
+simultaneously on $\Z$, with the $M$ given by
+\eqref{eq:ratios}. In $\theta_i$ take $c_0(v)=l/(1-l)$
+with $l$ the relevant product of the $q$'s.
+For complex data of sufficiently small sup norm and
+$\|a\|_\infty\le3$ the right side maps into the unit ball,
+using the branch of logarithm at one. Its derivative in $a$
+satisfies
+\[
+             \sup_i\sum_k e^{c|k-i|}
+             |\partial_{a_k}\mathrm{RHS}_i|\le1/2
+\]
+for some $c>0$. Indeed for $k\ne0,1$ the total exponent
+of the $q$ factors in $M_{ik}$ is $k(k-1)/2$, whereas
+the exponential of the $a$ sum is bounded by $e^{3|k|}$.
+The derivative in the data has bounded weighted row sum by
+the same argument and the geometric series for $\theta_i$.
+Iteration gives a translation invariant rule for $a$,
+analytic by uniform convergence. Its first partial derivatives
+in $q_k,u_k$ are bounded by $C e^{-c|k-i|}$ by the geometric
+series for the inverse linearization. Cauchy's formula on a
+slightly larger polydisk preserves this bound under further
+fixed derivatives. For two label derivatives take the smaller
+of the two resulting bounds, hence a bound by
+$C e^{-c'(|k-i|+|l-i|)}$ for labels $k,l$. The same proof
+applies at every fixed order with a smaller exponent.
+
+Here is why the true ratios agree with this rule up to
+$O(e^{-cm})$ in a smaller interval. Start a distance at least
+$\epsilon_1 m$ from the boundary of the data interval for
+some fixed $\epsilon_1>0$. In \eqref{eq:mean} the actual terms
+reaching outside are exponentially small. Indeed successive
+ratios away from $0,1$ are already bounded by $1/2$ after
+the first step by \eqref{eq:ratios} and smallness, and log
+concavity propagates this bound. The same is true with any
+fixed polynomial weight in the indices. Extend the actual
+$a$ list by zero outside the data interval. Its residual
+in \eqref{eq:contract} is exponentially small in the interior
+and bounded elsewhere. The difference from the fixed point
+satisfies a linear equation with matrix the derivative of
+the right side averaged on the joining segment. The weighted
+inverse bound gives exponential accuracy on a further
+shrinking of the interval.
+
+This comparison holds also with up to two $D$ derivatives
+and one $T$ derivative, including mixed ones. To make explicit
+the bounds needed in discarding tails, $\dot a_k$ is bounded
+by a polynomial in $m,1+|k|$ since
+$\partial_T\log(F_{k+1}/F_k)$ is an integral of
+$\partial_T\partial_D\log F$ on two adjacent edges.
+Use \eqref{eq:basic}, periodicity and the velocity bound.
+Also $\partial_D\log F_k=O(m)$ by integration from zero
+inverse time. For higher turn derivatives use the polynomial
+bound argument of \cite[Section 4.3]{B} at time derivative
+order zero for $H_k$ and $\partial_D\log F_k$. Only the
+bounds on $H_k$ and the logarithmic slope are needed in
+that argument, so it holds here as well. In detail, on
+intervals of length $1/m$ the values of $F_k$ are comparable
+and bounded below by $e^{-Cm^2}$ by chaining from the
+identity. The character series bounds $F_k$, its turn
+derivative and $F_k^2 H_k$ for a reduced label on complex
+disks of radius two by $e^{C m^2\log m}$. Taylor truncation
+to degree $\lceil m^4\rceil$ and the polynomial Markov
+inequality on each real interval give polynomial losses
+relative to the respective powers of $F_k$. The quotient
+rule gives the required bounds. Thus derivatives of the
+discarded tails only cost polynomial factors. Differentiate
+the residual equation and use the same inverse bound
+inductively on smaller intervals. This proves the assertion.
+
+\subsection*{The two terms at a vertex}
+In \eqref{eq:tails} write the last exponential as a product
+of gap exponentials. Each term in parentheses contains a
+factor $q_i$, either from $Y_i-Y_{i+r}$ for $r<0$ or from
+$M_{ik}$ for $k<0$. Divide it out algebraically. The two
+series so obtained have the same analytic and localization
+properties as the rule for $a$. For the analytic bound use
+\eqref{eq:ratios} and the extra $|kr|$ powers of small
+$q$ from the last exponential. The series of first derivatives
+still have bounded exponentially weighted row sums. For the
+comparison with the true data, contributions outside any
+smaller interval cost exponentially little by the global
+bound $q_*<1$, log concavity and the preceding tail bounds.
+Division by $q_i$ is harmless for $i\ge1$ here. In fact
+$q_i\ge c h$ by Lemmas~\ref{lem:outer}--\ref{lem:inner}
+on approach to the corner, and by \cite[Theorem 4.1]{W}
+at other limiting points of positive label fraction.
+For fixed $s<2$ and limiting fraction zero use the same
+theorem. At limiting fraction zero and fixed $s>2$ the
+same lower bound follows directly from \eqref{eq:energy},
+since $e^{-g(ih,s)}\asymp ih$ on a time interval around
+that value by \cite[Lemma 3.3]{W}. The integral of the
+truncated squared gap error in $s$ is $O(h^{1/3}/i)$ there.
+Use monotonicity as in Lemma~\ref{lem:outer} after subtracting
+$\log(1/(ih))$. These subsequence arguments give the bound
+on a fixed small closed neighborhood.
+
+Set the $q$'s to zero after division. Only $(r,k)=(-1,1)$
+and $(0,-1)$ remain. Put $x_l=u_l/2-D$,
+$J(x)=(1/2+x)/(1/2-x)$. As $e^{a_l}=J(x_l)$ at zero data
+in $q$, the result before taking $-\partial_D$ is
+\begin{equation}\label{eq:pair}
+        (3/2-x_{i-1})J(x_i)+(3/2+x_i)J(-x_{i-1}).
+\end{equation}
+The negative derivative at $D=0$ starts with $8(u_i+u_{i-1})$,
+and the second derivative at $u=D=0$ is $32$.
+Taylor's formula with the exponentially decaying derivative
+bounds gives \eqref{eq:W} and \eqref{eq:K}. The derivative
+of $B_i$ in $q$ is bounded with the same weights, and that
+in $u$ has the extra factor $L_i$ by the linearization.
+This gives the time derivative in \eqref{eq:B} and also
+the spatial difference by translating the data one step and
+integrating on the segment between the two lists. This
+completes the proof.
+\end{proof}
+
+\section{The critical equations}\label{sec:inner}
+
+\begin{proposition}\label{prop:inner}
+For every fixed $i\ge0$, locally uniformly in $\tau$ with
+first derivatives,
+\[
+ h^{-1/3}u_i\to V_i(\tau),\qquad h^{-2/3}q_i\to Q_i(\tau)>0.
+\]
+The functions $V_i$ are given by \eqref{eq:PII}. They satisfy
+$V_i'>0$ and $V_i>V_{i-1}$ with $V_{-1}=-V_0$. For $i\ge1$,
+\begin{equation}\label{eq:fluxlimit}
+     8 Q_i(V_i+V_{i-1})=i,\qquad
+     \frac{E_i'}{E_i}=V_i-V_{i-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $\dd\tau/\dd T=h^{1/3}$, the equations
+$\dot q_i=-q_i b_i$ and \eqref{eq:fapprox} bound the first
+derivatives of the scaled sequences on each compact interval.
+Indeed \eqref{eq:localbounds} and reflection show that $[q]_i$
+and $[u]_i$ are $O(h^{2/3})$ and $O(h^{1/3})$ there at every
+fixed label. Take a common subsequential limit on the line
+for all fixed indices, denoted $Q_i,V_i$. We have $Q_i>0$
+by Lemma~\ref{lem:inner}. By the equations convergence is
+also in the first derivatives and
+\begin{equation}\label{eq:Toda}
+ V_i'=4(Q_{i+1}-Q_i),\qquad
+ Q_i'=-Q_i(V_i-V_{i-1}),\qquad
+ Q_{-i}=Q_i,\quad V_{-1-i}=-V_i .
+\end{equation}
+All functions are smooth by differentiation. Also $V_i,V_i'$
+and $V_i-V_{i-1}$ are nonnegative for $i\ge0$. Divide
+\eqref{eq:flux} by $h$ and apply \eqref{eq:W} to get the
+first identity of \eqref{eq:fluxlimit} for positive $i$.
+It holds also at $i=0$ with both sides zero. The second
+identity follows from the first and \eqref{eq:Toda}.
+
+For $i\ge0$ the equations now give
+\[
+ (Q_i+Q_{i+1})'=-1/8+2V_i(Q_{i+1}-Q_i)
+                         =-1/8+(V_i^2)'/4 .
+\]
+We must determine the integration constant. The energy bound
+is sufficient even though it need not tend to zero on this scale.
+For fixed $i$, in the scaled velocity part of \eqref{eq:energy}
+the comparison is the average of $v(x,\tau)$ from $i$ to
+$i+1$ by \eqref{eq:normal2}. The squared difference of $V_i$
+from this average is integrable on the line by passage to the
+limit on compact intervals. The comparison tends to zero at
+$-\infty$ and is asymptotic to $\sqrt{\tau/2}$ at $+\infty$.
+Hence $V_i(-\infty)=0$ and $V_i\sim\sqrt{\tau/2}$ at the
+other end by monotonicity, comparing on adjacent intervals
+of length one.
+
+For $i\ge1$ the scaled gap part gives, with
+$Q^*_i=Q(i,\tau)$ on $\tau<-1$,
+\begin{equation}\label{eq:tailen}
+ \int_{-\infty}^{-1} Q_i^*
+ \min\left(\log^2(Q_i/Q_i^*),|\log(Q_i/Q_i^*)|\right)
+                                      \dd\tau<\infty .
+\end{equation}
+Indeed $G_i-G_i^*$ converges to $-\log(Q_i/Q_i^*)$ and the
+scaling factors cancel. The cubic gives
+$Q_i^*=-\tau/16+O_i(|\tau|^{-2})$. On the dyadic interval
+$[-2L,-L]$ choose a common point for $i,i+1$ where the sum
+of their integrands is $o(1/L)$ as $L\to\infty$. There
+$Q_i-Q_i^*=o(1)$ and similarly at $i+1$. The constant is
+therefore zero and
+\begin{equation}\label{eq:energyidentity}
+             Q_i+Q_{i+1}=V_i^2/4-\tau/8 .
+\end{equation}
+This holds also at $i=0$, since differentiating
+$Q_1(V_1+V_0)=1/8$ gives
+$4(Q_2-Q_0)=V_1^2-V_0^2$.
+
+Differentiating the first equation in \eqref{eq:Toda} and
+using \eqref{eq:fluxlimit} gives
+\[
+ V_i''=8 V_i(Q_i+Q_{i+1})-(2i+1)/2 ,
+\]
+which is the equation in \eqref{eq:PII}. There is strict
+positivity of $V_i$ since at an interior zero its second
+derivative would be negative. At a zero of $V_i'$ we would
+have $V_i'''=-V_i<0$, also impossible at a minimum of $V_i'$.
+Finally if $V_i=V_{i-1}$ at some point for $i\ge1$, the
+second derivative of the difference is $-1$ there. This
+proves all the strict signs.
+
+For clarity the normalization at $-\infty$ follows directly
+from the equation. With $x=-\tau$, $\alpha=i+1/2$ the operator
+$-u''+xu+2u^3$ is increasing in its zeroth order argument
+for $x>0$. The functions $(\alpha\pm\epsilon)/x$ are upper
+and lower barriers for right side $\alpha$ sufficiently far
+out, respectively. Add or subtract $C e^{-(x-x_0)}$ to fit
+at $x_0>1$. This preserves the inequalities, and all functions
+tend to zero at infinity. Comparison and then $\epsilon\downarrow0$
+give the asserted normalization. For two positive solutions
+$V,U$ with the indicated asymptotics the ratio tends to one
+at both ends. At a maximum greater than one,
+\[
+        (V'U-VU')'=2VU(V^2-U^2)+\alpha(V-U)>0
+\]
+would contradict the second derivative test on $V/U$.
+Interchange the two functions for equality. Thus all
+subsequences give the same $V_i$ and then the same $Q_i$ by
+\eqref{eq:fluxlimit} and \eqref{eq:energyidentity}.
+\end{proof}
+
+In particular the positive half-integer solutions have arisen
+here from the equations of the real zeros with their own
+normalization at both ends. The finite-energy determination
+of the constant rules out a translation of the critical time.
+
+\section{Velocity differences outside a bounded window}\label{sec:outer}
+
+Use \eqref{eq:scale} throughout the joint limit of
+Theorem~\ref{thm:corner} with $N\to\infty$. The leading
+gap follows from Lemma~\ref{lem:outer}. The important issue
+is the relative error of its derivative.
+
+\begin{proposition}\label{prop:outer}
+In this limit, at the label $j$,
+\begin{equation}\label{eq:derivative}
+ q_j\sim A Q(r,\sigma),\qquad
+ b_j\sim (h/A) R(r,\sigma),\qquad
+       [\dot q]_j+[\dot u]_j=o(h/A).
+\end{equation}
+\end{proposition}
+
+\subsection{A positive limit of the scaled exponential}
+Pass to a subsequence where $(r,\sigma)$ converges with
+$r^{2/3}+|\sigma|=1$. First suppose $Q$ has positive limit.
+To estimate derivatives, hold $A$ fixed when varying the
+time on each member of the sequence. Use variables $x=i/N$,
+$z=(s-2)/A$ and let $L_i^*=G_i+\log A$ in this paragraph.
+On a neighborhood of the limiting point,
+\[
+                L_i^*\longrightarrow -\log Q(x,z)
+\]
+uniformly by Lemma~\ref{lem:outer}. Use reflection across
+zero for $z<0$ if needed. We claim this convergence holds
+also in the $z$ derivative and first normalized spatial difference.
+
+Here are details justifying use of the local estimate of
+\cite[Section 3]{B} in these variables. By taking the
+difference with a translate in \eqref{eq:force},
+\[
+ (L_i^*)_{zz}=N^2\sum_{l\ne0} a_{i,i+l}(L_i^*-L_{i+l}^*)
+\]
+with positive symmetric weights. For $l>0$ the weight is
+the average of $-f'/A$ between the sums of $l$ consecutive
+gaps starting at $i$ and at $i+1$, since $(A/h)^2=N^2/A$.
+The nearest weights are bounded above and away from zero
+locally. For pairs contained in the neighborhood, derivatives
+of all fixed orders of each coefficient in the two sums
+are bounded by $C_k e^{-c|l|}$. Indeed the minimum gap there is
+$\log(1/A)-C$, and before weakening to exponential decay the
+bound is $C_k(C A)^{|l|}/A$.
+
+Terms reaching outside a larger rectangle from a smaller one
+have negligible total even after fixed differences and
+derivatives. They contain a local stretch of at least $cN$
+gaps and the remaining gaps have a fixed positive lower bound.
+The loss from any fixed number of derivatives is polynomial
+in $m$ and $1+|l|$ by the original force equation and that
+lower bound. The factor $(C A)^{cN}$ absorbs every such power
+of $m$ since $m=N/A^{3/2}$. This reasoning works also for
+buffers as narrow as a constant times $1/\sqrt N$, using
+$c\sqrt N$ local gaps. In particular no uniform comparison
+across the distinguished gap at $z>0$ is required.
+
+The cutoff estimate and difference induction of
+\cite[Lemma 3.1]{B} therefore apply with mesh $1/N$.
+For clarity, the hypothesis needed for the absorption in
+that proof is small local oscillation of the gap field, which
+follows here from uniform convergence to the continuous limit
+on sufficiently small fixed rectangles. All coefficient moments
+are bounded independently of the sequence. The first cutoff
+test bounds the space and time energy. After $k-1$ spatial
+differences the commutator products have total order $k$
+in at least two factors. The interpolation inequality (22)
+of that paper bounds these in the local squared-integrable
+norm by a small oscillation times the enlarged top difference
+norm plus lower orders. On successively larger rectangles
+the coefficient of the top norm can be made arbitrarily
+small, and the iteration terminates at separation $1/\sqrt N$
+with trivial spatial bound $O(N^k)$. Pointwise bounds on all
+spatial differences then follow by the two one-dimensional
+Sobolev inequalities. The equation in divergence form gives
+the second time derivative and the higher derivatives as in
+that proof. Thus the asserted convergence of the first
+derivatives follows by interpolation, or compactness and
+uniqueness of the derivative of the smooth limit.
+
+Since $\partial_z(-\log Q)=R$ by the cubic, this gives the
+first two statements of \eqref{eq:derivative}. Locally
+$\Delta q_i=O(A/N)$ and $\dot q_i=O(Ah/A)=O(h)$.
+By \eqref{eq:fapprox} this gives $\dot u_i=O(A/N)$ on a
+slightly smaller neighborhood. To justify the weighted sums
+here, \eqref{eq:localbounds} bounds $q_i$ by
+$C A(1+|i|/N)^{2/3}$ on the larger corner neighborhood, and
+$|\dot q_i|\le C q_i$. The bound for $q$ extends to the
+whole line after increasing $C$, since $A/N^{2/3}=h^{2/3}$.
+Thus the omitted terms at distance at least $cN$ cost at
+most $C A e^{-c'N}$, using \eqref{eq:fapprox} also in the
+tails. Since $A/N=h/\sqrt A$, this proves the last statement.
+
+\subsection{Small labels above the transition}
+It remains to prove Proposition~\ref{prop:outer} when
+$r\to0$ and $\sigma\to1$. Write
+\[
+       a=\sqrt A,\qquad B=A/N=h/a,\qquad C_0=a/N=h/A,
+                   \qquad d=1/\sqrt2 .
+\]
+On $0\le i=o(N)$, Lemma~\ref{lem:outer} gives
+\begin{equation}\label{eq:top}
+ u_i\sim da,\quad q_i\sim Bi/(16d)\ (i\ge1),\quad
+ q_0=O(B e^{-cN}) .
+\end{equation}
+Thus $W_i\sim16da$ for $1\le i=o(N)$. The bounds
+\[
+ q_i\le C B(1+|i|),\qquad
+ |u_i|\le C a(1+|i|/N)
+\]
+hold on the entire extended row. For the first use
+\eqref{eq:top} near zero and the preceding global bound for
+$|i|\gtrsim N$. For the second use \eqref{eq:localbounds}
+near zero and the velocity translation rule elsewhere.
+
+Differences of two equivalents in \eqref{eq:top} need not
+give any precision for $b_i$. Instead take a spatial difference
+and a time derivative of the exact identity \eqref{eq:flux}.
+Fix a small $\gamma>0$, smaller than the exponential rates in
+Lemma~\ref{lem:local}, and put
+\[
+ M=\max_{i\ge0}e^{-\gamma|i-j|}|\Delta q_i|/B,\qquad
+ L=\max_{i\ge1}e^{-\gamma|i-j|} b_i/C_0 .
+\]
+Both maxima are attained. The crude bounds just given imply
+that the weighted quantities tend to zero uniformly for
+$i\ge\epsilon N$ for every $\epsilon>0$. Thus in proving
+inequalities for $M,L$ up to additive $o(1)$ one need only
+consider $i=o(N)$. Write $\omega_i=e^{\gamma|i-j|}$.
+
+For $1\le i=o(N)$ use reflection, the definitions of the
+maxima and geometric summation to get
+\begin{align*}
+ [\Delta q]_i&\le C B M\omega_i,\quad
+ [q]_i\le C B(1+i),\quad L_i\le C a,\\
+ [b]_i&\le C C_0 L\omega_i+C a e^{-ci},\\
+ [\dot q]_i&\le C B(1+i) C_0 L\omega_i+C B a e^{-cN},\\
+ [\dot u]_i&\le C B M\omega_i .
+\end{align*}
+The extra terms use $b_0=2u_0$ and the bound on $q_0$.
+For the last line use \eqref{eq:fapprox} and the global
+bound $q_*$. The estimates allow a fixed decrease of $c$
+in the sums and we choose $\gamma$ accordingly.
+
+From the time derivative identity $b_i W_i=\dot W_i$,
+\eqref{eq:W} and \eqref{eq:B} now give
+\[
+           L\le C M+o(1)(1+L) .
+\]
+Indeed $a C_0=B$, and $(1+i)C_0=O(a)$ at the indices under
+consideration. For the spatial difference, use
+\[
+ \frac h{1+h}=W_{i+1}\Delta q_i+q_i\Delta W_i,\qquad
+ |\Delta W_i|\le C\left((C_0 L+B M)\omega_i+a^2e^{-ci}\right).
+\]
+The leading difference uses only $b_i,b_{i+1}$, so that
+the possible term at zero from $[b]_i$ gains a factor $a$
+in the error. Dividing the contribution of $q_i\Delta W_i$
+by $h\omega_i$ costs at most
+\[
+      C\left(\frac iN L+\frac{ia}{N}M+i a e^{-ci}\right).
+\]
+At $i=0$ bound $\Delta q_0$ directly by \eqref{eq:top}.
+Consequently
+$M\le C+o(1)(1+M+L)$, and both maxima are bounded.
+This proves a local bound relative to the desired small
+differences, independent of how slowly $N$ diverges.
+
+At $i=j$ and its fixed neighbors with $i\ge1$ the spatial
+identity therefore gives $\Delta q_i\sim B/(16d)$, and this
+is true also at $i=0$ by \eqref{eq:top}. Equation
+\eqref{eq:fapprox} gives $\dot u_j,\dot u_{j-1}\sim B/(4d)$.
+Using \eqref{eq:B} and the time derivative identity again,
+\[
+       b_j\sim\frac{8\cdot 2B/(4d)}{16da}
+                      =C_0/2 .
+\]
+This is the required value since $R(0,1)=1/2$. The weighted
+bounds above give the remaining little-oh estimate. This
+proves Proposition~\ref{prop:outer}.
+
+\section{Location and velocity in the joint limit}\label{sec:location}
+
+In every joint limit under consideration,
+\begin{equation}\label{eq:join}
+ q_j\to0,\quad p/q_j\to0,\quad b_j>0,\quad
+     [\dot q]_j+[\dot u]_j=o(b_j)
+\end{equation}
+eventually for the strict sign. For $N\to\infty$ these follow
+from Proposition~\ref{prop:outer} and $r=16Qv$. For bounded
+$N$, $j$ and $\tau$ are bounded, so take $j$ fixed after
+passing to a subsequence. Then $b_j/h^{1/3}$ has positive
+limit along any subsequence with convergent $\tau$, by
+Proposition~\ref{prop:inner}. The weighted derivative sums
+are $O(h^{2/3})$ by \eqref{eq:localbounds},
+\eqref{eq:fapprox} and $\dot q_i=-b_i q_i$. This proves
+\eqref{eq:join} by subsequences.
+
+\subsection{The mixed zero}
+From \eqref{eq:basic} and \eqref{eq:K},
+\begin{equation}\label{eq:zero}
+ \frac{p}{1+h}=q_j\int_0^{e_j} K_j(D)\dd D,\qquad
+       e_j\sim\frac{p}{32 q_j}.
+\end{equation}
+In fact $L_j\to0$ and $K_j$ stays bounded below by a positive
+constant near zero, forcing $e_j\to0$ by \eqref{eq:join}.
+Thus $K_j=32+o(1)$ throughout the integral and $\dot K_j=o(b_j)$
+there. Differentiating the equality with respect to $T$ gives
+\begin{equation}\label{eq:speed}
+ \frac{\partial_s e_j}{e_j}
+ =\frac{b_j\int_0^{e_j}K_j(D)\dd D-\int_0^{e_j}\dot K_j(D)\dd D}
+                 {h e_j K_j(e_j)}
+                    \sim b_j/h .
+\end{equation}
+Equations \eqref{eq:zero}--\eqref{eq:speed} give \eqref{eq:e}
+for bounded $N$ by Proposition~\ref{prop:inner}. For
+$N\to\infty$ they give \eqref{eq:outer}.
+
+Here is why the same Painlev\'e expression holds with relative
+errors in this last case. Put $B=|\tau|+j^{2/3}$ so
+$A=h^{2/3} B$ and $N=B^{3/2}$. For $B\to\infty$,
+\begin{equation}\label{eq:match}
+ E_j(\tau)\sim\frac{\sqrt B}{2}v(j/B^{3/2},\tau/B),\qquad
+ \frac{E_j'(\tau)}{E_j(\tau)}\sim
+                   \frac1B R(j/B^{3/2},\tau/B) .
+\end{equation}
+To prove this take any diverging sequence $B_k$ with the
+corresponding $(j_k,\tau_k)$. For each pair separately
+the fixed-label result permits choosing an integer $m_k$ so
+large that both comparisons in \eqref{eq:e} have relative
+error at most $1/k$ for that pair, at $s_k=2+m_k^{-2/3}\tau_k$.
+Enlarge $m_k$ to make $m_k^{-2/3} B_k\le1/k$ and $j_k/m_k\le1/k$.
+Then \eqref{eq:outer} holds on this constructed sequence.
+Cancelling the powers of $m_k$ proves \eqref{eq:match} for
+the original pairs, since both sides now involve only $j_k,\tau_k$.
+Applying \eqref{eq:match} to any sequence in \eqref{eq:outer}
+gives \eqref{eq:e}. This procedure does not interchange a
+pointwise limit with a supremum.
+
+\subsection{The minimum}
+We need the angular derivative of $I_j$ near $D=0$.
+In the joint limit, uniformly as $D\downarrow0$,
+\begin{equation}\label{eq:minimum}
+        (I_j)_D\longrightarrow-\pi^2/6 .
+\end{equation}
+To see this, first stop at $s_0<2$ fixed and close to $2$.
+By \cite[Theorem 1.1]{B} the limit at $p=D=0$ is
+\[
+     -2\int_0^{s_0} S_g(g(0,u),0)\dd u
+      =-2\int_0^{g(0,s_0)} S_g(g,0)^2\dd g .
+\]
+Here $S$ is half the reciprocal variance at a specified
+mean as in that paper, and $S(g(0,u),0)=u$.
+As $s_0\uparrow2$, $g(0,s_0)\to\infty$ and the integral
+with its prefactor tends to $-\pi^2/6$ by
+\cite[Proposition 7.1]{B}. On the remaining interval between
+$s_0$ and $s$, $(H_j)_D$ is uniformly bounded for small $D$
+by \eqref{eq:K}. This proves \eqref{eq:minimum}.
+
+Now $I_j(s,0)=s p/(1+h)$, so the first formula of
+\eqref{eq:d} follows from \eqref{eq:minimum} by evaluating
+at fixed multiples of $p$ around the proposed root.
+In particular $d_j=o(e_j)$ by \eqref{eq:zero}.
+Thus $H_j(s,d_j)\sim p$ by \eqref{eq:K}, and the implicit
+derivative $-H_j(s,d_j)/(I_j)_D(s,d_j)$ gives the second
+formula. This proves Theorem~\ref{thm:corner}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+If the assertion fails, take a sequence of failures with
+$m\to\infty$, $p\to p_*\in[0,1/2]$ and $s\to s_*\in K$.
+When $p_*>0$ or $s_*<2$ use \cite[Theorem 1.2]{B}.
+When $p_*=0$, $s_*>2$ use \cite[Theorem 1.1]{A}.
+The remaining point is covered by Theorem~\ref{thm:corner}
+since $12/\pi^2>1$, $d_j=o(e_j)$ and $e_j\to0$.
+Each case contradicts failure.
+\end{proof}
+
+\section{Independent numerical comparisons}
+
+We compare the limiting equation and the finite determinants
+using separate enclosures. Figure~\ref{fig:crit} shows the
+locations and velocities from the two calculations. The checks illustrate the joint
+limit and are independent of the proof. For $j=1$, $\tau=0$
+the limiting coefficients are
+\[
+         E_1(0)=0.38694621\pm10^{-8},\qquad
+         E_1'(0)=0.1046354\pm 2\cdot10^{-7}.
+\]
+In particular a cubic approximation at a fixed small label
+can lose relative precision. Using $j=1$, $s=2$ in the
+growing-label formula would instead give $2^{-4/3}$
+for the first coefficient.
+
+\subsection{Enclosing the differential equation}
+The file \texttt{verify/check\_su\_critical.py} proposes jets
+of the four solutions with indices zero through three on a
+mesh of width $1/4$ in $[-64,64]$. A floating point solver
+is used only to select the jets. Between knots take the
+Taylor polynomial through degree 23 determined by the
+equation at the left jet. Add a cubic with zero value and
+slope there to fit the right jet. This defines a continuously
+differentiable piecewise polynomial $P$. On each interval the
+script certifies by coefficient bounds in ball arithmetic
+\[
+ |P''-2P^3+\tau P+i+1/2|\le10^{-9},\quad
+ 0<P<10,\qquad P>0.354\quad(\tau\ge-1/4).
+\]
+The true solution also lies between zero and ten. Indeed
+\eqref{eq:energyidentity} and \eqref{eq:fluxlimit} imply
+$V_i^2\le32+(i+1)/V_i$ there, using $Q_0\le Q_1$ at $i=0$.
+Also $2V_i^2>\tau$ by \eqref{eq:energyidentity}.
+Thus $z=V_i-P$ satisfies $|z''-c z|\le10^{-9}$ with
+\[
+        1/4\le c=2(V_i^2+V_i P+P^2)-\tau\le664 .
+\]
+Comparison on $[-64,64]$ with
+$4\cdot10^{-9}+20(e^{(\tau-64)/2}+e^{(-\tau-64)/2})$
+bounds $|z|$ by $\epsilon=4\cdot10^{-9}+40e^{-30}$ on
+$[-4,4]$. This works at the knots by the matching slopes
+or weak comparison. A centered difference with step $1/16$
+bounds $|z'|$ on $[-3,3]$ by
+$16\epsilon+(664\epsilon+10^{-9})/32<2\cdot10^{-7}$.
+
+\subsection{Finite determinants}
+For $j=1,2,3$, $\tau=-3,0,3$ and $m=27,64$, comparison
+with the finite roots gives the following bounded errors,
+\begin{align*}
+ \left|\frac{e_j}{h^{1/3}E_j}-1\right|&<1/3,&
+ \left|\frac{\partial_s e_j}{h^{-1/3}E_j'}-1\right|&<2/5,\\
+ \left|\frac{\pi^2 d_j}{12p}-1\right|&<1/5,&
+ 1/4<\frac{\pi^2\partial_s d_j}{6p}&<5/4 .
+\end{align*}
+For example, at $j=1$, $\tau=0$ and $m=64$ the two scaled
+observations are $0.360422$ and $0.096775$, respectively, to
+within $10^{-6}$. These finite tests are not uniform error
+bounds. The comparison uses the Gaussian determinant with
+tails enclosed as in \cite[Section 8]{B}, with tilt one.
+Both roots are bracketed by signs and the implicit derivatives
+are enclosed on their brackets. Run the script from the
+project root using Python 3.12, python-flint 0.9.0, NumPy,
+SciPy and SymPy.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{M} C.~Caruso, \emph{Two moving points on central edges of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d2f69104eb76a26e92ebd4020fae23fa3c991242/paper/su-motion.pdf}{revision \texttt{d2f6910}}.
+\bibitem{A} C.~Caruso, \emph{A moving angle and large winding numbers
+on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/27249767d6a3851d384f426ff3d345d6c8b9e756/paper/su-saddle.pdf}{revision \texttt{2724976}}.
+\bibitem{W} C.~Caruso, \emph{The winding transition for Brownian
+bridges on a circle}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6bb36d070e84892d4aaa7453fdc8fa610d8febaa/paper/winding-limit.pdf}{revision \texttt{6bb36d0}}.
+\bibitem{B} C.~Caruso, \emph{The first correction to heat on the central
+edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/e6c1966a116e9535d97e056601024577b85affe2/paper/su-bulk.pdf}{revision \texttt{e6c1966}}.
+\bibitem{Tac} R.~Buckingham and K.~Liechty,
+\emph{The $k$-tacnode process}, \arxiv{1709.07141}.
+\bibitem{LW} K.~Liechty and D.~Wang,
+\emph{Nonintersecting Brownian motions on the unit circle},
+\arxiv{1312.7390}.
+\end{thebibliography}
+\end{document}

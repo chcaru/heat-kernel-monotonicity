@@ -26,6 +26,10 @@ compact sets in the scaled variables. In combination the two
 large-degree results give strict motion on every nonsymmetric
 inner edge on compact scaled time ranges avoiding the transition.
 
+The subsequent [critical analysis](su-critical.md) includes the
+transition, giving all edges on every compact subinterval of
+positive scaled time in sufficiently large degree.
+
 ## What moves
 
 Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$

@@ -28,7 +28,8 @@ values for them. The earlier [finite-degree theorem](su-motion.md)
 covers **all** times for degrees 4 through 12. The [first
 correction paper](su-bulk.md) covers interior fractions at
 the transition and, together with this theorem, all edges
-on compact scaled time ranges avoiding the transition.
+on compact scaled time ranges avoiding the transition. The [critical analysis](su-critical.md)
+includes the transition on compact intervals of scaled time.
 
 Set $r=(1-\sqrt{1-4/c})/2$, $\delta=1-2r$,
 $a=\delta/(1-r)^2$ and $b=(1-r)((1-r)^3+r^3)/\delta^2$.

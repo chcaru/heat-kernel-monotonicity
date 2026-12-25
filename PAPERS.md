@@ -206,6 +206,26 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### Critical motion on the central edges of SU(n) and Painlevé II
+
+[Paper](paper/su-critical.pdf) · [Source](paper/su-critical.tex) · [Proof and checks](results/su-critical.md)
+
+A strong candidate for a separate probability and analysis
+submission after the winding and first correction arguments
+are reviewed. The new claim concerns one moving endpoint and
+relative errors for both location and velocity, with no fixed
+bound on the critical label or the scaled time displacement.
+Compare the observable carefully with the winding and tacnode
+laws of [Liechty and Wang](https://arxiv.org/abs/1312.7390)
+and [Buckingham and Liechty](https://arxiv.org/abs/1709.07141).
+
+Prioritize review of localization in Lemma 3.1, the integration
+constant in Proposition 4.1, the two weighted maxima in
+Section 5.2 and the matching argument in (35). For a single
+submission on motion, consider combining with the first
+correction paper below. Keep the distinction between compact
+intervals of scaled time and uniformity on the whole time axis.
+
 ### The first correction to heat on the central edges of SU(n)
 
 [Paper](paper/su-bulk.pdf) · [Source](paper/su-bulk.tex) · [Proof and checks](results/su-bulk.md)

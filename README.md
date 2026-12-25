@@ -79,6 +79,19 @@ A family of theta quotients connects it to the classical
 Mehler–Fock transform. The paper gives a sharp heat kernel
 supremum at every positive time.
 
+### Critical motion on the central edges of SU(n) and Painlevé II
+
+[Paper](paper/su-critical.pdf) · [Source](paper/su-critical.tex) · [Proof and checks](results/su-critical.md)
+
+On **any compact interval of positive scaled inverse time**
+$s=\pi^2/((n-1)t)$, including the transition at $2$, both
+moving points approach the projection in physical heat time
+on all nonsymmetric inner edges in sufficiently large degree.
+In the critical limit near the first edge the mixed zero
+is determined by two neighboring Hastings–McLeod solutions of
+Painlevé II. The approximation controls relative error in
+both location and velocity, also for growing labels.
+
 ### The first correction to heat on the central edges of SU(n)
 
 [Paper](paper/su-bulk.pdf) · [Source](paper/su-bulk.tex) · [Proof and checks](results/su-bulk.md)
