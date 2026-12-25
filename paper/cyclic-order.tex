@@ -1,0 +1,1466 @@
+% Compile with pdflatex from the paper directory.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.085in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cyclic variation and order-preserving couplings for circle heat zeros},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Cyc}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Cyclic variation and circle heat zeros]{Cyclic variation and order-preserving couplings for circle heat zeros}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 15B51, 34B40. Secondary 37K10, 60J27, 05C50}
+\keywords{Cyclic variation, graph Laplacian, monotone coupling,
+Calogero--Moser system, heat determinant}
+\begin{abstract}
+For a weighted graph on points of a circle we compute the best
+exponential rate for contraction of the sum of absolute successive
+differences. For an interaction given by a function of distance,
+the optimal rate per vertex over all finite configurations is the
+value at the antipode less twice the upward variation on the half
+circle. For decreasing interactions we represent the averaging by
+random maps preserving cyclic order, with an explicit probability
+of sending every vertex to one uniform vertex. The representation
+survives a second-order boundary problem on the half-line and
+holds for the transpose as well. Applied to elliptic
+Calogero--Moser trajectories, this contracts the difference of
+two gap distributions over unions of any prescribed number of
+arcs. Near the equally spaced row, all these distances have the
+same sharp expansion through the first term sensitive to the
+terminal spectrum. That term vanishes precisely in degrees
+congruent to two modulo four. We also prove strict increase of
+every unnormalized spacing.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Place $n\ge2$ distinct points on a circle of circumference $2a$.
+Label them in cyclic order by $\Z/n\Z$. For a list $v$ define
+\[
+ V(v)=\frac12\sum_i |v_{i+1}-v_i|,\qquad
+ (Lv)_i=\sum_{j\ne i} w_{ij}(v_i-v_j).
+\]
+We consider nonnegative weights
+$w_{ij}=k(d(i,j))$, where $d$ is the shorter circular distance.
+Let $k:(0,a]\to[0,\infty)$ be continuous. An unbounded kernel
+near zero is allowed. Define
+\[
+ U(k)=\sup_{0<t_0<\cdots<t_q=a}
+       \sum_{\ell=0}^{q-1}\big(k(t_{\ell+1})-k(t_\ell)\big)^+,
+ \qquad m=\inf_{0<t\le a} k(t).
+\]
+
+\begin{theorem}\label{thm:main}
+The largest $\lambda$ for which
+\begin{equation}\label{eq:tv}
+ V(\ee^{-tL}v)\le \ee^{-n\lambda t}V(v)
+\end{equation}
+for every finite configuration, every real list and every $t\ge0$
+is
+\[
+                    \lambda_*=k(a)-2U(k).
+\]
+An infinite upward variation means that no finite rate works.
+In particular the rate $m$ works if and only if $k$ is
+nonincreasing.
+\end{theorem}
+
+Even for positive weights the optimal rate can be negative.
+For $k(x)=c-b\cos(\pi x/a)$, $c\ge b\ge0$, it is $c-3b$.
+The result uses arbitrary sampling, including sampling concentrated
+near one point. A regular polygon gives a circulant matrix and
+always has contraction at rate at least $m$, by subtracting the
+constant weight $m$ and using translation invariance.
+
+For nonincreasing $k$ the contraction has a simultaneous
+probabilistic explanation. With probability $1-\ee^{-nmt}$
+send all labels to one uniformly chosen label. On the remaining
+event choose a random map that preserves cyclic order, allowing
+ties. The transition matrix of this construction can be taken
+to be $\ee^{-tL}$. In particular, the same map acts on all the
+entries of $v$. This property is stronger than a lower bound on
+individual matrix entries.
+
+Our main application requires an additional step. The matrix
+acting on the zeros of a heat determinant is specified by a
+\emph{second-order} boundary problem. Its graph Laplacians
+vary with the two rows under comparison and need not commute.
+Theorem~\ref{thm:boundary} proves the random map representation
+for the bounded solution operator and its transpose. Theorem~\ref{thm:heat}
+then controls the change in all the normalized gaps as the
+terminal spectrum varies. For a single row we also give an
+independent argument for growth of the distances, which has also
+been checked in Lean under explicit row hypotheses.
+
+Theorem~\ref{thm:optimal} identifies the optimal comparison
+factors asymptotically. In reciprocal time the limiting
+evolution is a fixed circular convolution~\cite{Z}. We show that
+a common finite set of arc tests remains sufficient for every
+discrepancy under the perturbations produced by the heat problem.
+We compute these perturbations through the first contribution
+of the terminal spectrum, and optimize over actual determinant
+data. At that order there is a distinction between the presence
+and absence of equidistant vertices on the cycle.
+
+\subsection*{Related questions}
+The cyclic variation in \eqref{eq:tv} measures magnitudes.
+Classical cyclic variation diminution concerns counts of sign
+changes, as in Schoenberg and Whitney~\cite{SW}. For the
+ordering of weights, the property that distance balls are arcs
+is studied in circular seriation. See Armstrong, Guzm\'an and
+Sing-Long~\cite{AGS} and Carmona, Chepoi, Naves and
+Pr\'ea~\cite{CCNP} on the corresponding Robinson conditions.
+Here the order is given. For simultaneous realizations by
+random maps on partially ordered sets see Fill and Machida~\cite{FM}
+and Dai Pra, Louis and Minelli~\cite{DLM}. The maps used here
+come from collapsing arcs of a cycle. The extremal calculation
+in Section~\ref{sec:sharp} uses two familiar objects. For the
+convex hull problem for binary sequences with a bound on the
+number of changes see Buchheim and H\"ugging~\cite{BH}.
+For the classical contraction coefficient for total variation
+and oscillation and its generalizations see Gaubert and
+Qu~\cite{GQ}. We require one family of maximizers that persists
+under perturbation for every intermediate arc norm. The earlier determinant
+argument~\cite{Z} supplies the ordered rows and a symmetric
+Markov evolution for their normalized difference. We prove the
+additional restrictions imposed by cyclic order directly.
+
+\section{An exact formula on a fixed cycle}\label{sec:fixed}
+
+For a nonempty finite path $b=(b_1,\ldots,b_p)$ put
+\[
+ E(b)=b_1-\sum_{i<p}(b_i-b_{i+1})^+
+     =\frac{b_1+b_p-\sum_{i<p}|b_i-b_{i+1}|}{2}.
+\]
+This functional is superadditive and positively homogeneous.
+Inserting a value anywhere, including either end, cannot
+increase $E$. This follows from the triangle inequality or the
+first expression. In particular $E(b)\le\min b_i$.
+
+A proper nonempty arc $I$ consists of consecutive vertices and
+is traversed starting immediately after its complement. Write
+\[
+ b(I)=\left(\sum_{j\notin I}w_{ij}\right)_{i\in I},
+ \qquad
+ \gamma(L)=\min_I\{E(b(I))+E(b(I^c))\}.
+\]
+These definitions also apply to arbitrary directed weights.
+
+\begin{proposition}\label{prop:fixed}
+The best exponent in $V(\ee^{-tL}v)\le
+\ee^{-\gamma t}V(v)$ is $\gamma(L)$.
+\end{proposition}
+\begin{proof}
+Modulo constants the unit ball for $V$ is generated by the
+indicators $\one_I$ of proper nonempty arcs. Indeed the
+difference map $D v=(v_{i+1}-v_i)_i$ identifies this ball with
+the zero-sum vectors of $\ell^1$ norm at most two. Match positive
+and negative mass. Each elementary difference $e_i-e_j$ comes
+from an arc and zero belongs to their convex hull.
+
+For $\epsilon>0$ small, $(I_n-\epsilon L)\one_I$ has entries
+$1-\epsilon b(I)$ on the arc and $\epsilon b(I^c)$ on its
+complement. The two boundary jumps have fixed signs. Summing
+the absolute increments gives exactly
+\[
+ V((I_n-\epsilon L)\one_I)=
+ 1-\epsilon\{E(b(I))+E(b(I^c))\}.
+\]
+Here $I_n$ denotes the identity matrix. There are finitely many
+arcs, so the operator norm on the quotient equals
+$1-\epsilon\gamma(L)$ for all sufficiently small $\epsilon$.
+Taking Euler powers proves the bound at arbitrary times.
+The expansion of the exponential at zero on a minimizing
+indicator proves optimality.
+\end{proof}
+
+\subsection*{The one-source test}
+Fix a source outside an arc and cut the circle there. Its
+contributions to $b(I)$ form a subsequence of
+\[
+ k(t_0),\ldots,k(t_{q-1}),k(a),
+                 k(t_{q-1}),\ldots,k(t_0)
+\]
+for some partition as in Section~1. Include all distances and
+reflect them, retaining the antipode only once. The cost of
+this whole path is
+\[
+ k(t_0)-\sum_{\ell<q}|k(t_{\ell+1})-k(t_\ell)|
+       = k(a)-2\sum_{\ell<q}(k(t_{\ell+1})-k(t_\ell))^+ .
+\]
+Thus each source contributes a path of cost at least
+$\lambda_*$. Superadditivity gives
+$E(b(I))\ge |I^c|\lambda_*$ when $U(k)$ is finite, and the
+same argument for the complement proves
+$\gamma(L)\ge n\lambda_*$.
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:main}]
+Use all the points on the displayed symmetric path as one arc
+of size $p$. Put $M$ distinct sources in a short arc about
+the cut. For each fixed $M$, as the source arc shrinks to the
+cut, the two path costs converge to
+\[
+ M E(b),\qquad \sum_{\ell=1}^p b_\ell ,
+\]
+where $b$ is the displayed path. Only interactions across the
+cut between the two sets enter these costs, so even a singular
+kernel at zero causes no problem. Divide by $p+M$, then let
+$M\to\infty$. The infimum of $\gamma(L)/n$ is at most $E(b)$.
+Taking the infimum over partitions proves the formula, including
+the case $U(k)=\infty$.
+
+Finally $k(a)-m\le U(k)$. If there is a strict rise then
+$\lambda_*<m$. With no rise, $\lambda_*=k(a)=m$.
+\end{proof}
+
+For a small example on a circle of length two, use $k(x)=1+2x$
+and vertices
+\[
+ \{\,\pm1,\pm3,\pm5,\pm7,500,10000,19500\,\}/10000 .
+\]
+The arc of the last three sites gives $\gamma=-5981/5000$
+in the cut formula, so its indicator initially gains variation.
+The finite calculation in Section~\ref{sec:checks} also checks
+that this cut minimizes the formula.
+
+\section{Simultaneous maps on a cycle}\label{sec:maps}
+
+A map $\phi$ on the labels preserves cyclic order if it admits
+a nondecreasing lift $\phi:\Z\to\Z$ with
+$\phi(i+n)=\phi(i)+n$. A constant map on residues is allowed.
+Write $A_\phi v=(v_{\phi(i)})_i$. For $j$ in an arc $I$, let
+$C_{Ij}$ be this matrix for the map sending $I$ to $j$ and
+fixing its complement. Include the full circle as an arc here.
+Let $\A$ be the finite collection of products of such collapses,
+including the identity. It is closed under multiplication, and
+$J=\one\one^{\mathsf T}/n$ is the average of the $n$ full
+collapses. All matrices in $\A$ fix constants.
+
+\begin{proposition}\label{prop:maps}
+Suppose that for each $j$ and each $c>m_0\ge0$ the set
+\[
+               \{j\}\cup\{i\ne j:w_{ij}\ge c\}
+\]
+is an arc and that $w_{ij}\ge m_0$ for $i\ne j$. Then
+\begin{equation}\label{eq:cone}
+ L=\alpha(I_n-J)+\sum_C a_C(I_n-C),\qquad
+              a_C\ge0,\quad \alpha=nm_0,
+\end{equation}
+where $C$ ranges over the collapses. In particular this decomposition
+is available for every nonincreasing radial kernel with $m_0=m$.
+Furthermore
+\begin{equation}\label{eq:mixture}
+ \ee^{-tL}=(1-\ee^{-\alpha t})J+\ee^{-\alpha t} R_t,
+                 \qquad R_t\in\co\A ,
+\end{equation}
+provided $L$ has zero column sums.
+\end{proposition}
+\begin{proof}
+For each column $j$, integrate $I_n-C_{I(c)j}$ over $c>m_0$,
+using the displayed arc $I(c)$. This is a finite sum over
+intervals between consecutive levels. Its action on row $i\ne j$
+is $(w_{ij}-m_0)(v_i-v_j)$. Sum over the columns and add the
+uniform term. For the radial assertion, each distance ball
+is an arc. When the column sums vanish, $LJ=JL=0$. The
+exponential of the negative of the sum over $C$ belongs to
+$\co\A$ by taking small Euler steps. Multiplication by
+$\ee^{-t\alpha(I_n-J)}$ gives \eqref{eq:mixture}.
+\end{proof}
+
+The decomposition with nonnegative coefficients also holds
+after adding several such Laplacians, or integrating them with
+a positive measure, adding or integrating the corresponding
+$\alpha$. Indeed the cone generated by the finitely many
+$I_n-C$ is closed. This observation will allow averaging over
+a nonlinear interpolation of two configurations.
+
+\begin{corollary}\label{cor:class}
+For a continuous nonnegative radial interaction the following
+are equivalent.
+\begin{enumerate}
+\item The interaction is nonincreasing in distance.
+\item The rate $m$ works in \eqref{eq:tv} for arbitrary samples.
+\item For arbitrary samples, \eqref{eq:mixture} holds with
+$\alpha=nm$ and $R_t$ a mixture of maps preserving cyclic order.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:maps} proves the third property from the first.
+Reading a list along a nondecreasing lift cannot increase its
+cyclic variation, by the triangle inequality on consecutive
+pieces of a full circuit. Convexity now proves the second
+property from the third. Theorem~\ref{thm:main} finishes the proof.
+\end{proof}
+
+For a fixed graph the largest uniform coefficient in
+\eqref{eq:cone}, under the arc condition with
+$m_0=\min_{i\ne j}w_{ij}$, is exactly $nm_0$ by inspecting an
+off-diagonal entry. The variation exponent for that particular
+graph can be larger. Equation~\eqref{eq:tv} is sharp over
+all configurations. For nonincreasing $k$ it is sharp even at
+each fixed size, by placing two groups in small opposite arcs
+and testing the indicator of one group in Proposition~\ref{prop:fixed}.
+
+\section{A second-order transfer theorem}\label{sec:boundary}
+
+On $[s_0,\infty)$ let $B$ be a continuous family of real
+symmetric positive semidefinite matrices annihilating constants.
+For $s\ge s_0$ consider the unique bounded matrix solution
+\[
+          P_{rr}(r,s)=B(r)P(r,s),\qquad P(s,s)=I_n .
+\]
+For a continuous scalar $\alpha\ge0$ let $q(r,s)$ be the
+corresponding bounded scalar solution
+$q_{rr}=\alpha(r)q$, $q(s,s)=1$.
+
+\begin{theorem}\label{thm:boundary}
+Suppose at every $r$ one has
+\begin{equation}\label{eq:coefficient}
+ B(r)=\alpha(r)(I_n-J)+\sum_{C\in\A}a_C(r)(I_n-C),
+ \qquad a_C(r)\ge0 .
+\end{equation}
+No regularity of the individual $a_C$ is needed.
+For all $r\ge s\ge s_0$,
+\begin{equation}\label{eq:transfer}
+ P(r,s)=(1-q(r,s))J+q(r,s)R(r,s),
+ \qquad R(r,s),\,R(r,s)^{\mathsf T}\in\co\A .
+\end{equation}
+Here $0<q(r,s)\le1$.
+Both $P$ and $R$ are doubly stochastic. Both compose in
+successive time intervals.
+\end{theorem}
+
+\begin{proof}
+We include details of the boundary problem. If $u''=B u$ then
+\[
+                 (|u|^2)''\ge2|u'|^2.
+\]
+A bounded solution is therefore unique given its initial value.
+For existence first prescribe that value at $s$ and zero at
+$H>s$. The linear map from initial derivative to final value
+with zero initial value is invertible by the same convexity.
+On this finite interval $|u|$ stays below its initial value.
+On fixed compact intervals this bounds $u''$ and then $u'$.
+A subsequential limit as $H\to\infty$ gives the bounded solution.
+The same construction gives $q$ in $[0,1]$, by scalar
+comparison or convexity on a negative component with reversed
+sign. An interior zero would also have zero derivative, proving
+strict positivity by uniqueness of the Cauchy problem.
+
+Restricting to a later starting point shows that $P$ and $q$
+compose. If $P(r,s)v=0$, uniqueness on the tail forces the
+solution to vanish there, hence everywhere. Thus $P(r,s)$ is
+invertible. Constants are fixed, and the mean of a bounded
+solution is constant since it is affine. In particular
+$JP=PJ=J$.
+
+Fix any real linear functional $\ell$ on matrices and put
+\[
+ h_A(r)=\ell\big(A(P(r,s)-J)\big),\qquad
+ H(r)=\max_{A\in\A}h_A(r).
+\]
+At an active $A$, using $AJ=J$ and $AC\in\A$, we have
+\begin{equation}\label{eq:active}
+ h_A''=\alpha h_A+\sum_C a_C(h_A-h_{AC})
+            \ \ge\ \alpha H .
+\end{equation}
+Consequently $H(r)\le q(r,s)H(s)$. To see this on the half-line,
+subtract $q(r,s)H(s)+\epsilon(r-s+1-\ee^{-(r-s)})$.
+A positive maximum would be interior because $H$ is bounded.
+At that point an active smooth branch minus the comparison
+function has strictly positive second derivative by
+\eqref{eq:active}, a contradiction. Let $\epsilon\downarrow0$.
+Using the identity as one branch gives
+\[
+ \ell(P(r,s)-J)\le q(r,s)\max_{A\in\A}\ell(A-J).
+\]
+Convex separation proves the first inclusion in
+\eqref{eq:transfer}. It follows that $R$ is doubly stochastic
+and the composition rule follows by multiplication.
+
+We explain the transpose assertion because products of symmetric
+generators can give nonsymmetric matrices. For fixed $s$, the
+matrix
+$P^{\mathsf T}P_r-P_r^{\mathsf T}P$ is constant by symmetry of
+$B$. The derivative of the squared norm of each column is
+nonpositive and increasing, so the displayed convexity estimate
+gives square integrability of every column derivative. Along
+a common sequence tending to infinity all derivatives tend to
+zero. The constant matrix vanishes and
+$P_rP^{-1}$ is symmetric.
+
+Fix a compact time interval and use $P(t,s_0)$ as a fundamental
+matrix. Composition shows that
+$P(t+h,t)=I_n+hP_r(t,s_0)P(t,s_0)^{-1}+o(h)$ uniformly there.
+The first-order term for $R(t+h,t)$ is symmetric too, by
+\eqref{eq:transfer} and the corresponding scalar expansion.
+Thus $R(t+h,t)^{\mathsf T}=R(t+h,t)+o(h)$ uniformly.
+In the transposed product over a fine partition, replace each
+factor by its untransposed version in that same reversed order.
+The operator norm error tends to zero by telescoping, since every
+doubly stochastic factor has Euclidean operator norm one.
+The replacement belongs to the closed multiplicative set
+$\co\A$. This proves the second inclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:tangent}
+Put $M(t)=-\partial_r P(r,t)|_{r=t}$ and
+$\beta(t)=-\partial_r q(r,t)|_{r=t}$. Then
+\[
+ M(t)=\beta(t)(I_n-J)+
+            \sum_{C\in\A} b_C(t)(I_n-C),\qquad b_C(t)\ge0 .
+\]
+\end{corollary}
+\begin{proof}
+Take the limit of $(I_n-R(t+h,t))/h$ in the closed finitely
+generated cone. The scalar derivative is nonpositive since
+$q$ is bounded and convex.
+\end{proof}
+
+\subsection*{What remains true without ordered maps}
+Even when \eqref{eq:coefficient} is unavailable we can use
+Proposition~\ref{prop:fixed}. Suppose $B(r)$ is a graph
+Laplacian satisfying $\gamma(B(r))\ge\alpha(r)\ge0$, with the
+same continuity and symmetry assumptions. Then
+\begin{equation}\label{eq:qV}
+                    V(P(r,s)v)\le q(r,s)V(v).
+\end{equation}
+Indeed $V$ is a finite maximum of linear functionals. At an
+active functional $\ell$ for $u$, the small Euler step estimate
+gives
+\[
+ \ell(u-\epsilon Bu)\le V(u-\epsilon Bu)
+       \le(1-\epsilon\alpha)V(u).
+\]
+It follows that $\ell(Bu)\ge\alpha V(u)$. Now apply the same
+branch comparison as in \eqref{eq:active} to $u(r)=P(r,s)v$.
+
+There is a converse for universal bounds of this kind. For
+a fixed $L$, require \eqref{eq:qV} for every continuous
+nonnegative compactly supported multiplier $g$ with
+$B(r)=g(r)L$ and $\alpha(r)=g(r)c$, $c\ge0$.
+Then necessarily $c\le\gamma(L)$. Take $g=\delta f$ supported in
+$[s,s+1]$, normalized by $\int_s^{s+1}(t-s)f(t)\dd t=1$.
+The derivative at $s+1$ vanishes by boundedness on the tail.
+Integration gives
+\[
+ P(s+1,s)=I_n-\delta\int_s^{s+1}(t-s)f(t)L P(t,s)\dd t
+          = I_n-\delta L+O(\delta^2).
+\]
+For the remainder, the bound on $P$ first gives
+$P(t,s)=I_n+O(\delta)$ uniformly by the same derivative
+formula. Likewise $q(s+1,s)=1-\delta c+O(\delta^2)$.
+Testing a minimizing arc gives the assertion. Thus
+$\lambda_*$ also determines the possible nonnegative rates per
+vertex for these second-order tests.
+
+\section{Arc discrepancies and the induced maps on edges}\label{sec:arc}
+
+For a zero-sum mass $u$ on the cycle set
+\[
+ \D_b(u)=\max\left\{\left|\sum_{i\in S}u_i\right|:
+       S\text{ is a union of at most }b\text{ arcs}\right\},
+ \qquad b=1,2,\ldots .
+\]
+For $b\ge\lfloor n/2\rfloor$ this equals $\|u\|_1/2$,
+since the positive set is a union of at most that many arcs.
+The preimage of an arc under a map preserving cyclic order
+is an arc, possibly empty or full. Thus $\D_b(A_\phi^{\mathsf T}u)
+\le \D_b(u)$.
+
+There is also a map on edge labels associated to $\phi$.
+Use a nondecreasing lift. Assign the edge from $j$ to $j+1$
+to the unique index $i$ for which
+$\phi(i)\le j<\phi(i+1)$. These half-open intervals cover the
+integer line once and empty pieces do not matter. The resulting
+map $\psi(j)=i$ descends modulo $n$ and preserves cyclic order.
+Telescoping gives
+\begin{equation}\label{eq:dual}
+                         D A_\phi=A_\psi^{\mathsf T}D.
+\end{equation}
+A constant map admits different choices of lift giving identical
+action on zero-sum gradients.
+
+\begin{corollary}\label{cor:arcs}
+Suppose $P$ satisfies \eqref{eq:transfer}. For $Q=P$ or
+$Q=P^{\mathsf T}$, any zero-sum $u$, and any list $v$,
+\[
+ \D_b(Qu)\le q\D_b(u),\qquad
+ \D_b(DQv)\le q\D_b(Dv).
+\]
+Every edge discrepancy uses the same column stochastic matrix
+in the representation $DQ=q W D$, where $W$ is an average of
+transposes of maps preserving cyclic order.
+\end{corollary}
+\begin{proof}
+For the first inequality use the representation of the transpose
+of $Q$ and the preimage property. For the second use the
+representation of $Q$ itself and \eqref{eq:dual}.
+\end{proof}
+
+The decomposition also acts on a list of points in any normed
+space. For instance the length of the closed polygon through
+$Qv$ is at most $q$ times that through $v$. Each individual map
+traverses a subsequence of one circuit, allowing repetitions, so
+this follows from the triangle inequality and convexity. The same
+proof applies to the maximum length of a polygon obtained by
+retaining at most $p$ vertices in cyclic order.
+
+\section{Application to circle heat zeros}\label{sec:heat}
+
+Consider a strictly increasing row $X_i(T)$, $i\in\Z$,
+normalized by $X_i(0)=0$ and satisfying for $T>0$
+\begin{equation}\label{eq:ode}
+ X_{i+n}=X_i+2T,\qquad
+ \ddot X_i=\sum_{j\ne i}f(X_j-X_i),\qquad
+ f(x)=\frac{\cosh(x/2)}{\sinh^3(x/2)} .
+\end{equation}
+The tails and their derivatives converge locally normally by
+periodicity and exponential decay. We assume $C^2$ regularity
+at positive times and continuity at zero. Write
+\[
+ p^X_i(T)=\frac{X_{i+1}(T)-X_i(T)}{2T}
+\]
+for the probability vector of normalized spacings. The order of
+the labels is fixed, including the gap across a period.
+
+One source of such rows is the circle heat determinant
+\[
+ \frac{1}{\prod_{i<j}\sin\pi(y_j-y_i)}
+ \det\left[\sum_{l\in\Z}((-1)^{n-1}w)^l(l+y_i)^b
+                   \ee^{-T(l+y_i)^2}\right]_{0\le i,b<n}
+\]
+for $y_0\le\cdots\le y_{n-1}<y_0+1$, with confluent limits.
+We recall the input from \cite[Section~6]{Z}, using the zero
+and product results of \cite{W}. The simple zeros $-\ee^{X_i}$
+with $\sum_{i=0}^{n-1}X_i=(n+2\sum_i y_i)T$ give
+\eqref{eq:ode} and $X_i(T)/T\to 1+2y_i$, $0\le i<n$.
+The limiting vector of $p^X$ is therefore the circular list of
+successive differences of the turns, with $y_n=y_0+1$.
+The rest of the argument only uses the row equation, with
+position limits required for comparisons at infinity.
+
+Let $Y$ be another such row of the same degree and let
+$0<S\le T$. Define
+\[
+ \rho(S,T)=
+ \exp\left[-2\sqrt{3n}\left(\coth(S/2)-\coth(T/2)\right)\right].
+\]
+
+\begin{theorem}\label{thm:heat}
+For every number $b$ of arcs,
+\begin{equation}\label{eq:heat}
+ \D_b\big(p^X(S)-p^Y(S)\big)
+       \le \rho(S,T)\,\D_b\big(p^X(T)-p^Y(T)\big).
+\end{equation}
+One may take $T=\infty$ when the terminal ratios exist,
+using $\coth(\infty)=1$. The factor can be replaced at finite
+times by $q(1/S,1/T)$ from \eqref{eq:heatq} below.
+For $b=1$ the discrepancy is half the oscillation of
+$(X-Y)/T$ at the corresponding time. At the other end of the
+hierarchy \eqref{eq:heat} contracts total variation distance
+between the two probability vectors of gaps.
+\end{theorem}
+
+\begin{proof}
+Set $\kappa=-f'$ and
+$K_T(x)=\sum_{l\in\Z}\kappa(x+2lT)$ away from the poles. On
+$x>0$,
+\[
+ \kappa(x)=\frac{3}{2\sinh^4(x/2)}+\frac1{\sinh^2(x/2)}
+          =4\sum_{l\ge1}l^3 \ee^{-lx}.
+\]
+The series follows by differentiating a geometric series.
+It gives strict convexity on the positive axis. Pair the
+images at $x+2lT$ and $2(l+1)T-x$ for $l\ge0$. On $(0,T)$
+their sum decreases strictly. Thus $K_T$ is nonincreasing in
+circular distance and $K_T(T)\ge2\kappa(T)$.
+
+For $0\le h\le1$ let $Z^h=(1-h)X+hY$. At fixed $T$ it is
+an ordered sample with the same period. Let $L(T)$ be the
+Laplacian with weights
+\[
+ w_{ij}(T)=\int_0^1 K_T(Z^h_j-Z^h_i)\dd h,\qquad i\ne j
+\]
+on one set of residues. Subtracting the two equations gives
+$(X-Y)''=L(T)(X-Y)$. Indeed the interpolation crosses no pole
+and self-images contribute no difference. In the reciprocal
+variable $r=1/T$, the vector
+$u(r)=r(X(1/r)-Y(1/r))$ satisfies
+\[
+                     u''=B(r)u,\qquad B(r)=r^{-4}L(1/r).
+\]
+The mean of $X-Y$ is affine by oddness and vanishes at zero,
+and both diameters are at most $2T$. Hence $u$ is bounded as
+$r\to\infty$. Proposition~\ref{prop:maps}, first at each $h$
+and then by averaging, gives \eqref{eq:coefficient} with
+\begin{equation}\label{eq:heatq}
+              \alpha(r)=n r^{-4} K_{1/r}(1/r).
+\end{equation}
+We have $D u(r)=2(p^X(T)-p^Y(T))$, since the affine shifts
+cancel. Apply Theorem~\ref{thm:boundary} and
+Corollary~\ref{cor:arcs}.
+
+For completeness set $c(t)=\coth(t/2)$,
+$z(t)=t\exp(-2\sqrt{3n}\,c(t))$ and
+$h(t)=\sqrt{3n}\csch^2(t/2)$. Then
+\[
+ \frac{z''}{z}=h^2+h(2/t-c(t))\le 2n\kappa(t).
+\]
+Here $2/t\le c(t)$ follows from $\tanh x\le x$.
+In reciprocal time $g(r)=\rho(1/r,1/s)$ therefore satisfies
+$g(s)=1$, $g''\le\alpha g$. Bounded comparison as in
+\eqref{eq:active} gives $q(r,s)\le g(r)$. This last scalar
+majorant is the one in \cite{Z}. Passage to terminal data uses
+only continuity of the discrepancies.
+\end{proof}
+
+In particular the map from a vector of terminal gaps to the
+observed normalized gaps is strictly contractive in each of
+these distances at every finite observation time. The absolute
+positions of the terminal turns need not be fixed. The estimate
+also shows that translating every turn by the same amount
+leaves the gaps unchanged.
+
+\section{Strict growth of unnormalized spacings}\label{sec:growth}
+
+We give a second comparison for \eqref{eq:ode}. It works
+directly on the infinite row. It also avoids imposing terminal
+conditions on derivatives.
+
+\begin{theorem}\label{thm:strict}
+Let $X$ and $Y$ be two ordered infinite rows satisfying the
+force equation in \eqref{eq:ode} with absolutely convergent sums,
+continuous at zero and twice differentiable at positive times.
+Only their difference $w=Y-X$ is required to have an additive
+period,
+\[
+                w_{i+n}(T)=w_i(T)+b(T),\qquad b(T)\ge0 .
+\]
+Suppose $w(0)$ is nondecreasing in the labels and for every
+$i<j$,
+\[
+                \limsup_{T\to\infty}\frac{w_i(T)-w_j(T)}{T}\le0 .
+\]
+Then $w(T)$ is nondecreasing for all $T>0$ and strictly
+increasing whenever $b(T)>0$.
+\end{theorem}
+
+\begin{proof}
+Fix a time when $w_i-w_j$ is a largest positive inversion over
+$i<j$. For every $k<j$ we have $w_k\le w_i$, and for $k>i$
+we have $w_k\ge w_j$. We claim
+$\ddot w_i-\ddot w_j>0$. For a source $k$ strictly between
+$i$ and $j$, the change of force at $i$ is nonnegative, and
+at $j$ it is nonpositive. The mutual interaction is strict
+since the distance has decreased.
+
+For a source $k<i$, put $x=X_i-X_k$, $y=X_j-X_k$,
+$u=w_i-w_k$, $v=w_j-w_k$. Thus
+$0<x<y$, $u\ge0$, $v\le u$ and $y+v>0$. The force changes
+are ordered since
+\[
+      f(y)-f(y+v)\le f(y)-f(y+u)\le f(x)-f(x+u).
+\]
+The second inequality uses convexity and is strict if $u>0$.
+For $k>j$ use $x=X_k-X_j$, $y=X_k-X_i$,
+$u=w_k-w_j$ and $v=w_k-w_i$. The same display compares
+the negatives of the force changes, now with the roles of
+the targets reversed. Sum over the sources.
+
+For fixed $\epsilon>0$, maximize
+$w_i(T)-w_j(T)-\epsilon T$ over $T\ge0$ and a finite family
+$0\le i<n$, $i\le j<i+n$. Simultaneous translation does not
+change a difference, and reducing $j-i$ modulo $n$ only
+increases the difference. Thus the family detects any positive
+maximum over all labels. Such a maximum must be interior in
+time by the boundary hypotheses, contradicting the claim.
+Let $\epsilon\downarrow0$.
+
+If $w_i=w_j$ at a positive time, the same termwise comparison
+gives nonnegative relative acceleration. When $b(T)>0$, the
+source $k=i-n$ gives a strict inequality since $u=b(T)>0$.
+This contradicts the local maximum of $w_i-w_j$ at zero.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+For a normalized row \eqref{eq:ode} admitting limits of
+$X_i(T)/T$, every distance $X_j-X_i$, $i<j$, increases strictly.
+In fact
+\[
+                    \dot X_{i+1}-\dot X_i>0
+\]
+at each positive time. These differences divided by two form
+a strictly positive probability vector on a period.
+\end{corollary}
+\begin{proof}
+Compare $Y_i(T)=X_i(T+c)$ with $X_i(T)$ for any $c>0$.
+The initial displacements are strictly increasing, the terminal
+displacement ratios are zero, and $b=2c$. This proves strict
+increase of distances and hence weak order of $v_i=\dot X_i$.
+
+For strict velocity order we use the individual periods.
+Differentiating \eqref{eq:ode} gives
+\[
+       \ddot v_i=\sum_{k\ne i}\kappa(X_k-X_i)(v_i-v_k).
+\]
+The factor $v_{k+n}-v_k=2$ gives only linear growth in the
+image index, absorbed by the exponential decay on compact
+time intervals. At a tie $v_i=v_{i+1}$, subtract the equation
+at $i+1$ from that at $i$. A source on the left has larger
+weight at $i$ and a nonnegative velocity difference. A source
+on the right has smaller weight there and a nonpositive
+difference. The term $k=i-n$ is strict. Thus
+$\ddot v_i-\ddot v_{i+1}>0$ at a local maximum, a contradiction.
+Summing the velocity increments proves the normalization.
+\end{proof}
+
+For the application to the ordered projections in \cite{P},
+only weak increase of the spacings was needed. The comparison
+by time translates proves this directly using just the
+hypotheses of the distance assertion of the corollary.
+
+\section{Sharp norms near a circular convolution}\label{sec:sharp}
+
+Here and below we take $n\ge4$. On lists modulo constants use
+\[
+                 N_b(v)=\D_b(Dv).
+\]
+The purpose of this section is to identify the maximizers of the
+operator norm for \emph{all} $N_b$ near the same family of
+matrices. In particular $N_1=\osc$ and $N_{\lfloor n/2\rfloor}=V$.
+
+\begin{lemma}\label{lem:arcball}
+The closed convex hull of the indicators of unions of at most $b$
+arcs, including the empty and full sets, is
+\[
+            \{v:0\le v_i\le1,\ V(v)\le b\}.
+\]
+In particular
+\[
+ N_b(v)=\max_{0\le u\le1,\ V(u)\le b}\langle u,Dv\rangle.
+\]
+The unit ball of $N_b$ modulo constants is the convex hull of
+$\one_I$ for single arcs $I$ and $b^{-1}\one_S$ for arbitrary
+subsets $S$.
+\end{lemma}
+\begin{proof}
+The indicated convex set is a polytope since $V$ is piecewise
+linear and convex. At a proposed vertex with nonintegral entries,
+consider the maximal constant runs at levels strictly between
+zero and one. Perturb each of these levels independently, one
+variable per run, holding the other entries fixed. For small
+perturbations $V$ is affine. With at least two variables one can
+hold $V$ fixed in a nontrivial direction. With one variable the
+slope is $0,1$ or $-1$. A nonzero slope gives an affine
+expression with integer intercept, by extending to level zero.
+Thus $V$ cannot equal the integer $b$ at an interior level.
+A constant list at such a level also admits a perturbation.
+This proves the first assertion. Complements remove the absolute
+value in the second.
+
+For the last assertion a linear functional on the quotient can
+be written $v\mapsto\langle u,Dv\rangle$, with $u$ determined
+up to constants. Its supremum on the proposed convex hull is
+$\max(\osc(u),V(u)/b)$ by telescoping and taking the positive
+part of $D^{\mathsf T}u$. The second assertion and polarity
+give the result.
+\end{proof}
+
+Put $d=\lfloor n/2\rfloor$, and write $|j|_n$ for the distance
+from $j$ to zero in steps around the cycle. We use the set of distances
+\[
+ \mathcal H_n=
+ \begin{cases}
+   \{d-1,d\}&4\mid n,\\
+   \{d\}&4\nmid n .
+ \end{cases}
+\]
+Define a finite set $\mathcal F_n$ of linear functionals on matrices
+by the rule
+\begin{equation}\label{eq:faces}
+ \ell(H)=(e_i-e_j)^{\mathsf T} H\one_I,\qquad
+ |i-j|_n\in\mathcal H_n,\quad
+ \{a:|a-i|_n<|a-j|_n\}\subseteq I
+       \subseteq\{a:|a-i|_n\le|a-j|_n\}.
+\end{equation}
+The closer points form an arc, with ties possible only at its
+two ends. Hence every $I$ allowed here is an arc.
+
+\begin{lemma}\label{lem:faces}
+Let $H$ be a real circulant stochastic matrix with entries
+$H_{ij}=p_{|i-j|_n}$ and $p_0>p_1>\cdots>p_d$. For any $b$,
+\begin{equation}\label{eq:dob}
+ \|H\|_{N_b}=\tau(H)
+   :=\frac12\sum_a |H_{0a}-H_{da}|.
+\end{equation}
+More precisely, the norm of a matrix fixing constants is a maximum
+of a fixed finite list of linear functionals, independent of $H$.
+At this $H$ the active functionals on that list are exactly
+$\mathcal F_n$, up to repetitions and equality on the subspace
+of matrices taking constants to constants.
+\end{lemma}
+\begin{proof}
+The total variation distance between two rows is one minus the
+sum of their entrywise minima. By summing over levels, the latter
+is the sum of $np_d$ and
+\[
+ \sum_{a=0}^{d-1}(p_a-p_{a+1})
+       \big((2a+1-h)^++(2a+1-n+h)^+\big),
+\]
+where $h$ is the distance between the centers. Indeed these are
+the intersection sizes of two arcs of length $2a+1$. Each
+intersection size is nonincreasing for $0\le h\le d$. Its minimum
+starts at $\min(2a+1,n-2a-1)$. The maximum of these starting
+points equals $d-1$ if $4\mid n$ and $d$ otherwise. Thus the
+largest distance between rows is precisely \eqref{eq:dob}, with
+the maximizing distances as in \eqref{eq:faces}.
+
+Use the last assertion of Lemma~\ref{lem:arcball} to obtain the
+finite list. For the inputs $\one_I$, $I$ a nontrivial arc,
+$D\one_I$ is a difference of point masses. Since $H$ commutes
+with $D$, the output gradient is the difference of two columns.
+Its positive set is an arc and its total variation distance is
+at most $\tau(H)$. At equality every maximizing output set is
+itself an arc, including any choices at ties. Its two boundary
+jumps give a difference of rows acting on $\one_I$, necessarily
+as in \eqref{eq:faces}. Conversely every functional there occurs
+and attains $\tau(H)$.
+
+For the other inputs use
+\[
+             b^{-1}N_b(H\one_S)\le \osc(H\one_S)\le\tau(H).
+\]
+Equality on the right forces $S$ to be one of the arcs in
+\eqref{eq:faces}. The first calculation then bounds the left
+side by $\tau(H)/b$. For $b>1$ this excludes equality.
+For $b=1$ the maximizing tests give exactly \eqref{eq:faces}.
+\end{proof}
+
+Take the circulant matrix and its semigroup
+\[
+ A_{ij}=-\frac{\pi^2}{2\sin^2(\pi(i-j)/n)}\quad(i\ne j),
+ \qquad A\one=0,\qquad H(t)=\ee^{-tA}.
+\]
+On $f_k(j)=\omega^{kj}$, $\omega=\exp(2\pi\mathrm i/n)$,
+the eigenvalues of $A$ are
+$\lambda_k=\pi^2 k(n-k)$, $0\le k<n$. This follows by summing
+$|\sum_{a=0}^{k-1}\omega^{ja}|^2$ over $1\le j<n$.
+Put $\lambda=\lambda_1$ and $\eta(t)=(1\wedge t)\ee^{-\lambda t}$.
+
+\begin{proposition}\label{prop:stable}
+There is $\epsilon_n>0$ such that for every $t>0$ and real
+matrix $P$ fixing constants with
+$\|P-H(t)\|_2\le\epsilon_n\eta(t)$,
+\[
+             \|P\|_{N_b}=\max_{\ell\in\mathcal F_n}\ell(P)
+                       \qquad\text{for every }b .
+\]
+\end{proposition}
+\begin{proof}
+Symmetric nonincreasing probability vectors on the cycle are
+closed under convolution. To see this, decompose both by levels.
+The overlap of two proper centered balls of radii $a,c< n/2$
+at distance $h$ is $F(h)+F(n-h)$, where
+\[
+                F(h)=\min(2a+1,2c+1,(a+c+1-h)^+).
+\]
+For $0\le h<d$, if the second term gains one in the next step
+then the first loses one, since $n\ge2\max(a,c)+1$.
+Full balls are immediate. Small Euler steps now give the
+nonincreasing property for $H(t)$. It is strict for small
+positive times by the entries of $A$. Strictness persists,
+since the product of two strictly decreasing convolutions
+includes a positive multiple of the first from the radius zero
+level of the second. Use equal small time steps.
+
+All the successive radial gaps of $H(t)$ are bounded below by
+$c_n\eta(t)$ for some $c_n>0$. This follows at zero from $-A$,
+at infinity from the leading nonconstant Fourier modes with
+profile $2\cos(2\pi j/n)/n$, and elsewhere by compactness.
+Every inactive functional in Lemma~\ref{lem:faces} loses to any
+active one by at least a fixed positive multiple of $\eta(t)$.
+Indeed subtract a small fixed multiple of $\eta(t)H(1)$ from
+$H(t)$. The successive gaps remain nonnegative. All functionals
+kill $J$, so we may add a constant matrix and rescale to a
+stochastic matrix. The weak comparison on this remainder follows
+from Lemma~\ref{lem:faces} by continuity. The strict loss on
+$H(1)$ proves the claim. Finiteness of the lists for
+$1\le b\le d$ proves stability, and larger $b$ give the same norm.
+\end{proof}
+
+\section{The optimal heat contraction near equal spacing}\label{sec:optimal}
+
+We now compute the best comparison factor for heat rows through
+the first term at which the terminal turns can affect the transfer.
+We use reciprocal time. For $s>0$, $t>0$ and $r=s+t$, define
+\[
+ L_{n,b}(s,t)=\sup_{X,Y}
+ \frac{\D_b\big(p^X(1/r)-p^Y(1/r)\big)}
+      {\D_b\big(p^X(1/s)-p^Y(1/s)\big)},
+\]
+where $X,Y$ come from the determinants of Section~\ref{sec:heat}
+and the denominator must be nonzero. Let $q_s=\exp(-\pi^2s)$.
+The following formula uses a finite number of terms in every
+degree. For $1\le k\le n/2$ let
+\begin{equation}\label{eq:polys}
+ h_k(z)=\sum_{a=0}^k
+       \frac{(-k)_a(n)_a}{a!\,(n-k+1)_a}z^a
+\end{equation}
+with rising factorials. For $1\le k<n$ put $k'=\min(k,n-k)$.
+Define $C(r,s)$ to fix constants and have Fourier multipliers
+\begin{equation}\label{eq:C}
+ C(r,s) f_k=\ee^{-\lambda_k t}
+       \frac{h_{k'}(q_r^{2k'})}{h_{k'}(q_s^{2k'})} f_k .
+\end{equation}
+Only large $s$ is needed. Write $g_j=\ee^{-\lambda_j t}$,
+$\theta=\pi/n$. The following real operator $W_z(t)$ is
+real linear in $z\in\mathbb C$. It kills constants and on the
+complex Fourier vectors acts by
+\begin{align}
+ W_z(t) f_k
+  ={}&\ee^{\mathrm i\theta}\bar z\,(n-k-1)
+       (g_{k+1}-g_1g_k) f_{k+1}\notag\\
+    &+\ee^{-\mathrm i\theta} z\,(k-1)
+       (g_{k-1}-g_1g_k) f_{k-1},\qquad 1\le k<n.
+       \label{eq:W}
+\end{align}
+Use cyclic indices. Define
+\[
+              \Gamma_n(t)=\max_{\ell\in\mathcal F_n}\ell(W_n(t)).
+\]
+Thus both terms in the next expansion are given by explicit
+matrices of size $n$.
+
+\begin{theorem}\label{thm:optimal}
+For $n\ge4$ and any $b\ge1$, uniformly in $t>0$ as $s\to\infty$,
+\begin{equation}\label{eq:optimal}
+ L_{n,b}(s,t)=\tau(C(s+t,s))+q_s^{n-1}\Gamma_n(t)
+                          +O_n(\eta(t)q_s^n).
+\end{equation}
+The coefficient $\Gamma_n(t)$ vanishes identically when
+$n\equiv2\pmod4$. In every other degree it is strictly positive
+for all $t>0$.
+
+In particular, with $\Pi$ the orthogonal projection onto
+the first two conjugate modes $f_1,f_{n-1}$, and
+$\beta_n=\ell(\Pi)>0$ for any $\ell\in\mathcal F_n$,
+\begin{equation}\label{eq:firstcor}
+ L_{n,b}(s,t)=\tau(H(t))+
+       \beta_n\ee^{-\lambda t}(1-\ee^{-2\pi^2 t})q_s^2
+             +O_n(\eta(t)q_s^{\min(4,n-1)}).
+\end{equation}
+\end{theorem}
+
+The error constant in \eqref{eq:optimal} is uniform even if the two
+observations coalesce or move arbitrarily far apart in reciprocal
+time. The same expansion holds if the supremum is restricted to
+distinct terminal turns of spread less than one. It gives sharp
+terms for actual pairs of rows, whereas \eqref{eq:heat} is a
+global bound available at every scale.
+
+\subsection{The transfer for an individual pair}
+
+For terminal turns $y$ put
+\[
+ Z(y)=\sum_j \exp(2\pi\mathrm i(y_j-\bar y)),\qquad
+ a_j(z)=-\frac2\pi\operatorname{Im}
+                  (\ee^{-\mathrm i\theta}\omega^{-j}z).
+\]
+We use two results of \cite[Sections~7--8]{Z}. First, uniformly
+in the turns as $r\to\infty$,
+\begin{equation}\label{eq:rowas}
+ r X_j(1/r)=2\bar y+(2j+1)/n+
+                 q_r^{n-1}a_j(Z(y))+O_n(q_r^n).
+\end{equation}
+Indeed the normally convergent zero equation there has initial
+zeros $(j+1/2)/n$ in the variable $r X_j/2-\bar y$.
+The expansion of these simple zeros is uniform on the compact
+set of centered turns by the analytic implicit function theorem.
+The first nonconstant coefficient comes from the two conjugate
+fundamental characters. Second, for distinct turns with spread
+less than one, fixing their mean, the map to the normalized row
+at any positive time is locally open in the hyperplane of fixed
+sum. This follows from the invertible differential there in the
+elementary symmetric coordinates, which are local coordinates
+at distinct roots. We use the first result to bound all pairs
+and the second to realize the extremizing directions.
+
+\begin{proposition}\label{prop:pair}
+For the two terminal lists $y,\tilde y$ set
+$z=(Z(y)+Z(\tilde y))/2$. In Euclidean operator norm the transfer
+of Section~\ref{sec:heat} satisfies
+\begin{equation}\label{eq:pair}
+ P(s+t,s)=C(s+t,s)+q_s^{n-1}W_z(t)+O_n(\eta(t)q_s^n),
+\end{equation}
+uniformly for $t>0$ and for all such pairs.
+\end{proposition}
+
+\begin{proof}
+We give the details in three steps. The first separates the
+remaining images of a regular row from a displacement of that row.
+
+\smallskip\noindent
+\emph{The coefficient of the equation.}
+For $u\notin2\Z$ one has
+\begin{equation}\label{eq:partial}
+ r^{-4}K_{1/r}(u/r)
+  =24\sum_{l\in\Z}(u+2l)^{-4}
+      +8\pi^4\sum_{m\ge1}m^3\cos(\pi m u)
+                                  \frac{q_r^{2m}}{1-q_r^{2m}} .
+\end{equation}
+For example, $\kappa(x)=24\sum_{l\in\Z}(x+2\pi\mathrm i l)^{-4}$
+by differentiating the partial fraction expansion of
+$\coth(x/2)$ three times. In the resulting absolutely convergent
+double sum separate the real images. For each positive imaginary
+level use
+\[
+   24\sum_{l\in\Z}(v+2l)^{-4}
+             =4\pi^4\sum_{m\ge1}m^3\exp(\pi\mathrm i m v),
+                          \qquad \operatorname{Im}v>0 ,
+\]
+from the cotangent expansion, and pair it with its conjugate.
+This proves \eqref{eq:partial} with locally uniform derivatives
+away from the real poles.
+
+Let $B_0(r)$ denote the Laplacian at the regular grid, with
+weights \eqref{eq:partial} at $u=2(j-i)/n$. Its Fourier
+eigenvalue at $k$ is
+\begin{equation}\label{eq:grid}
+ \lambda_k^2+8n\pi^4\sum_{m\ge1}m^3
+    \left(\mathbf1_{m\equiv0}-
+             \frac{\mathbf1_{m\equiv k}+\mathbf1_{m\equiv-k}}2\right)
+                      \frac{q_r^{2m}}{1-q_r^{2m}},
+\end{equation}
+where congruences are modulo $n$. For the constant term use
+$\sum_{m\ne0}(1-\cos(2\pi mx))/m^4=2\pi^4x^2(1-x)^2/3$
+on $[0,1]$ by Fourier expansion. The other terms follow by
+orthogonality on the cycle.
+
+For any periodic list $a$ define
+\[
+ (B_1[a]v)_i=-3n^5\sum_{l\in\Z\setminus\{0\}}
+          \frac{(a_{i+l}-a_i)(v_i-v_{i+l})}{l^5}.
+\]
+Taylor expansion of the first sum of \eqref{eq:partial}, using
+\eqref{eq:rowas} and the interpolation in Section~\ref{sec:heat},
+now gives
+\begin{equation}\label{eq:Bexp}
+ B(r)=B_0(r)+q_r^{n-1}B_1[a(z)]+O_n(q_r^n).
+\end{equation}
+Indeed the linear displacement averages to $a(z)$, the quadratic
+error is $O_n(q_r^{2n-2})$, and the other sum has derivative
+$O_n(q_r^2)$. All distinct residues stay away from the poles
+in scaled coordinates. A useful evaluation is
+\begin{equation}\label{eq:side}
+ B_1[f_1] f_k=-4\mathrm i\pi^5
+                    k(n-k-1)((k+1)(n-k)-1) f_{k+1}.
+\end{equation}
+To verify it, put $F(x)=x^5-5x^4/2+5x^3/3-x/6$. The
+Fourier sum of $\exp(2\pi\mathrm i lx)/l^5$ over $l\ne0$ is
+$-(2\pi\mathrm i)^5 F(x)/120$ on $[0,1]$, by integration
+of the preceding cosine series. In the product of differences
+one uses
+\[
+ F(1/n)+F(k/n)-F((k+1)/n)
+       =-5k(n-k-1)((k+1)(n-k)-1)/n^5.
+\]
+The lowering term follows by conjugation.
+
+\smallskip\noindent
+\emph{The scalar equations at the grid.}
+Define $\widetilde B$ by $C_{rr}=\widetilde B C$.
+It is independent of the starting point $s$ and
+\[
+                         B_0(r)-\widetilde B(r)=O_n(q_r^n).
+\]
+Indeed for $1\le k\le n/2$ the terms of order below $q_r^n$
+in \eqref{eq:grid} are those of
+\[
+      \lambda_k^2-4n\pi^4 k^3\frac{q_r^{2k}}{1-q_r^{2k}}.
+\]
+At $2k=n$ the entire correction displayed here is already of
+the allowed error size. With $v=q_r^{2k}$ an exact solution for
+this last coefficient is $\ee^{-\lambda_k r}h_k(v)$. Substituting
+$h_k(v)=\sum_{a\ge0}c_a v^a$ gives
+\[
+ a(n-k+a)c_a=-nk\sum_{j<a} c_j,\quad a\ge1,\quad c_0=1.
+\]
+Taking successive differences gives
+$a(n-k+a)c_a=(a-1-k)(n+a-1)c_{a-1}$, exactly
+\eqref{eq:polys}, including termination.
+
+\smallskip\noindent
+\emph{From the second-order problem to the transfer.}
+Put $M(r)=-P_rP^{-1}$ and $M_C(r)=-C_r C^{-1}$. Both
+are symmetric, independent of $s$, and annihilate constants.
+We have $M_C=A+O_n(q_r^2)$, and hence
+\[
+ \|C(s+t,s)-H(t)\|_2=O_n(\eta(t)q_s^2)
+\]
+directly from \eqref{eq:C}. The Wronskian identity, applied
+to $C^{\mathsf T}P_r-C_r^{\mathsf T}P$, gives
+\begin{equation}\label{eq:diffM}
+ M(s)-M_C(s)=\int_0^\infty C(s+v,s)^{\mathsf T}
+       (B-\widetilde B)(s+v)P(s+v,s)\dd v.
+\end{equation}
+The boundary term vanishes along a sequence as in
+Theorem~\ref{thm:boundary}. Both outside factors are uniformly
+bounded. Thus $M-M_C=O_n(q_s^{n-1})$. In particular $M=A+O_n(q_s^2)$.
+On the orthogonal complement of constants this yields
+$\|P(s+t,s)-J\|_2\le\exp(-\lambda t+O_n(q_s^2))$ by integrating
+the squared norm inequality. Variation of constants then gives
+$P(s+t,s)=H(t)+O_n(\eta(t)q_s^2)$, since
+$\int_0^t q_{s+v}^2\dd v=O((1\wedge t)q_s^2)$.
+Substitute both approximations back into \eqref{eq:diffM} to obtain
+\begin{align*}
+ M(s)-M_C(s)&=q_s^{n-1} R_z+O_n(q_s^n),\\
+ R_z&=\int_0^\infty\ee^{-\lambda v}H(v)B_1[a(z)]H(v)\dd v .
+\end{align*}
+A final variation of constants for $P-C$ gives the term
+$q_s^{n-1}$ times
+\[
+             -\int_0^t H(t-v)R_z H(v)\ee^{-\lambda v}\dd v .
+\]
+Indeed the exact integrand for $P-C$ is
+$-C(s+t,s+v)(M-M_C)(s+v)P(s+v,s)$. All errors act on the
+orthogonal complement, so the outside exponentials supply
+$\ee^{-\lambda t}$ and integration of the error supplies
+$O_n((1\wedge t)q_s^n)$.
+
+For the raising part of the last integral, \eqref{eq:side}
+is multiplied first by $-\mathrm i\ee^{\mathrm i\theta}\bar z/\pi$
+from $a(z)$ and divided by
+$\lambda+\lambda_k+\lambda_{k+1}=2\pi^2((k+1)(n-k)-1)$
+from $R_z$. The last integral uses
+$\lambda+\lambda_k-\lambda_{k+1}=2\pi^2 k$. Including its
+minus sign gives the first term of \eqref{eq:W}. Conjugation
+gives the second. This proves the proposition.
+\end{proof}
+
+\subsection{Taking the supremum over heat data}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal} except for the sign of $\Gamma_n$]
+In the notation of Section~\ref{sec:heat} the two discrepancies
+in the ratio defining $L_{n,b}$ are $N_b(u(r))/2$ and
+$N_b(u(s))/2$. By Proposition~\ref{prop:pair} the hypothesis of
+Proposition~\ref{prop:stable} holds for large $s$, uniformly in
+the pair and $t$. Also $C(s+t,s)$ is strictly decreasing in
+circular distance, since its error from $H(t)$ is
+$O_n(q_s^2\eta(t))$ and the successive radial gaps of $H(t)$
+are bounded below as in that proposition. All
+$\ell\in\mathcal F_n$ have the same value $\tau(C)$ there
+by \eqref{eq:faces}. This argument only uses radial gaps and
+row differences, so it applies after adding a constant matrix
+if necessary.
+
+The numbers $Z(y)$ lie in the polygon with vertices $n\omega^j$.
+Here is a short proof. Maximize a real linear functional of
+a sum of $n$ unit complex numbers with product one. After
+rotating the test direction, the sines of the angles at a
+maximum are equal by variations of sum zero. If one cosine
+is negative, their absolute values are all the same and
+nonzero. Vary that angle with speed one and the others with
+speed $-1/(n-1)$. The second derivative is strictly positive,
+which is impossible. Thus the phases agree and the product
+condition gives the vertices. Each vertex is a limit with
+distinct turns of spread less than one, by taking clusters near
+zero and one with the appropriate integer multiplicities.
+
+Consequently the supremum of $\ell(W_z(t))$ over the pairs
+can be bounded by a maximum over vertices. Translation of labels
+by a step rotates the parameter $z$ by an $n$th root of unity
+in \eqref{eq:W} and permutes $\mathcal F_n$. Therefore this
+maximum over vertices and tests is precisely $\Gamma_n(t)$.
+This proves the upper bound.
+
+For the reverse bound fix a maximizing $\ell$ with input arc
+$I$ in \eqref{eq:faces}. Take distinct turns arbitrarily near
+the vertex $Z=n$. By local openness we may choose a second list
+with the same mean, arbitrarily close to the first, such that
+their normalized position difference at $s$ is a nonzero
+multiple of $\one_I-|I|\one/n$. This direction has $N_b$ equal
+to one before multiplication. The output norm tests the
+difference of the two rows in $\ell$. Apply \eqref{eq:pair}
+and pass to the limit in its two explicit terms. The error
+bound is uniform in the pair and is multiplied by the same
+input scale before division. This proves \eqref{eq:optimal}.
+
+Finally $h_1(v)=1-v$. The other nonconstant modes outside
+$f_1,f_{n-1}$ differ from their limiting multipliers by
+$O_n(q_s^4\eta(t))$ in absolute value. Applying any active functional gives \eqref{eq:firstcor},
+since $\Gamma_n(t)=O_n(\eta(t))$. All those functionals agree
+on $\Pi$ and are strictly positive there by its cosine profile.
+\end{proof}
+
+\subsection{The effect of parity}
+
+When $n\equiv2\pmod4$, the only maximizing distance is $d=n/2$
+and there are no ties. A shift by $d$ negates the row difference
+in \eqref{eq:faces} and replaces the input arc by its complement.
+The same shift conjugates $W_z$ to $-W_z$, by \eqref{eq:W}.
+Since $W_z$ kills constants this gives $\ell(W_z)=0$ for every
+active test.
+
+In the other degrees put $a=\lfloor(n+1)/4\rfloor$ and
+$\phi=2\pi a/n$. The points $a,-a$ have maximizing distance,
+and zero is a tie. Thus we have two allowable tests whose
+difference is $H\mapsto (e_a-e_{-a})^{\mathsf T}He_0$.
+Using $e_0=n^{-1}\sum_k f_k$ in \eqref{eq:W} gives
+\begin{align}
+ (e_a-e_{-a})^{\mathsf T} W_z(t)e_0
+   &=\frac4n\operatorname{Re}(\mathrm i\ee^{\mathrm i\theta}\bar z)\,
+                       S_n(\pi^2 t),\label{eq:tie}\\
+ S_n(u)&=\sum_{j=1}^{n-1}(n-j)
+          \big(1-\ee^{-2(j-1)u}\big)
+           \ee^{-j(n-j)u}\sin(j\phi).\notag
+\end{align}
+We prove $S_n(u)<0$ below. Consequently at least one active
+test is nonzero as a real linear functional of $z$. The vertices
+$n\omega^j$ span the plane and average to zero, so the maximum
+over tests and vertices is strictly positive. This finishes
+the parity assertion of Theorem~\ref{thm:optimal}.
+
+\begin{lemma}\label{lem:sine}
+For $n\ge4$, $n\not\equiv2\pmod4$ and $u>0$ the sum in
+\eqref{eq:tie} is strictly negative.
+\end{lemma}
+\begin{proof}
+Write $c=\cos\phi$. For $n=5$ put $v=\ee^{-2u}$. Dividing the
+sum by $\sin\phi\,\ee^{-4u}(1-v)$ gives
+$-(1+v+v^2)+2cv(1-2v)<0$ since $0<c<1/3$.
+
+For the other degrees introduce a positive random variable
+$R$ with $\log R$ normal of mean $-nu$ and variance $2u$.
+Write $m=\ee^{-(n-1)u}$, $b=\ee^{2u}$. Its moments are
+$G_j=\mathbb E R^j=\ee^{-j(n-j)u}$. Completing the square gives
+\[
+ \mathbb E[R^n f(R)]=\mathbb E f(1/R),\qquad
+ \mathbb E[R f(R)]=m\mathbb E f(bR).
+\]
+Set $D(x)=1-2cx+x^2$ locally in this proof. We claim that
+\begin{align}
+ \frac{S_n(u)}{m\sin\phi}&=\mathbb E\big[H(bR)-F(R)\big],
+                 \label{eq:logtest}\\
+ F(v)&=\frac{n-1+v^2}{D(v)},\qquad
+ H(x)=\frac{n}{D(x)}-\frac{2(1-mc)(1-x^2)}{D(x)^2}.\notag
+\end{align}
+To check this, put $w=\ee^{\mathrm i\phi}$,
+$G=\sum_{j=0}^{n-1}G_jw^j$ and
+$Y=\sum_{j=1}^{n-1}(n-j)G_jw^j$.
+By $G_{n-j}=G_j$, $G$ is real and $\operatorname{Re}Y=n(G-1)/2$.
+Summing a geometric progression and using the first expectation
+identity gives
+\[
+ G=\mathbb E\,\frac{1-R^2}{D(R)},\qquad
+ \frac{\operatorname{Im}Y}{\sin\phi}
+   =\mathbb E\left[\frac{nR}{D(R)}-
+                         \frac{2R(1-R^2)}{D(R)^2}\right].
+\]
+For the second formula sum
+$n wR/(1-wR)+wR(R^n-1)/(1-wR)^2$ before taking the expectation.
+Since $G_j\ee^{-2(j-1)u}=mG_{j-1}$, the required sine sum is
+\[
+ (1-mc)\operatorname{Im}Y
+       -m\sin\phi\left(\frac n2+\left(\frac n2-1\right)G\right).
+\]
+Substitution and the second expectation identity give
+\eqref{eq:logtest}.
+
+We prove $F(v)>H(x)$ pointwise for $x=bv>v>0$.
+Let $p=(n-1)/2$, so $m=(v/x)^p$ and
+$1-m\le p(x-v)/x$. The two differences are
+\begin{align*}
+ F(v)-F(x)&=\frac{x-v}{D(v)D(x)}
+             \big((n-2)(x+v)-2c(n-1-xv)\big),\\
+ F(x)-H(x)&=\frac{1-x^2}{D(x)^2}
+                \big(2(1-c)-D(x)+2c(1-m)\big).
+\end{align*}
+Here $2(1-c)-D(x)=(1-x)(1+x-2c)$, so the only
+potential loss in the second line is the term with $1-m$.
+For $c=0$ the conclusion follows at once.
+
+If $c>0$ then $n\ge9$ and $c=\sin(\pi/(2n))\le\pi/(2n)$.
+For $x\le1$, $F(v)\ge\min(n-1,F(x))$ since the derivative
+of $F$ has the sign of $c(n-1-v^2)-(n-2)v$. Also $H(x)\le F(x)$
+and $H(x)<n-1$. To see the strict latter bound multiply
+$n-1-H(x)$ by $D(x)^2$ and bound it below by
+\[
+  1-2c+(n-4+2c)x^2-2c(n-2)x+(n-1)(x^2-2cx)^2 .
+\]
+The quadratic part is strictly positive since
+$(1-\pi/n)(n-4)>\pi^2/4$ for $n\ge9$. For $x<1$ the
+second difference is strict, and for $x=1$ the first is strict.
+For $x>1$ use $D(v)\le D(x)$ and
+\[
+  (n-2)x-2c(n-1)>c(n-1)(x-1/x),
+\]
+which follows from $n-2>2c(n-1)$ and $1+2/x-1/x^2\le2$.
+Thus the first difference dominates the possible loss in
+the second by the bound on $1-m$.
+
+If $c<0$ then $n\ge7$ and $|c|=\sin(\pi/(2n))<1/4$.
+Now $D(v)<D(x)$. For $x\le1/2$ use $D(x)<2$ so both
+differences are nonnegative and the first is strict.
+For $1/2<x<1$ the bracket in the first line is at least
+$2|c|(n-2)> |c|(n-1)(1/x-x)$, which suffices as before.
+For $1\le x\le(n-2)/(2|c|)$ the first difference is strict
+and the second nonnegative. For larger $x$,
+$H(x)\le(n+3)/x^2<1/2<F(v)$, using $x>2(n-2)$.
+This proves the pointwise inequality in every case.
+\end{proof}
+
+\section{Checks and scope}\label{sec:checks}
+
+The script \texttt{verify/check\_cyclic\_order.py} compares the
+cut formula with exact Euler steps on every sample of at least
+two sites containing a fixed vertex of an eight-point grid.
+It tests all $3^4$ choices of weights from $\{0,1,2\}$ at the
+four positive distances. Of $10\,287$ tests, $816$ give a
+negative optimal exponent on the fixed graph. For the $1\,905$
+monotone cases it also reconstructs the matrices by arc collapses.
+These checks include equal levels and zero interactions.
+
+A separate test uses four successive graphs in sizes two through
+six. For the discrete equation
+$u_{i+1}-2u_i+u_{i-1}=B_i u_i$, start with a constant tail.
+The transfer $u_i=P_i u_{i-1}$ is then given by
+\[
+ P_5=I_n,\qquad P_i=(2I_n+B_i-P_{i+1})^{-1}.
+\]
+Use the corresponding scalar recursion for the uniform term
+$\alpha_i$. For each of the twenty prefix products and its
+transpose the script checks a representation of the remainder
+as a mixture of compositions of elementary collapses. It verifies
+\eqref{eq:dual} as well. A linear program proposes the support,
+then the probabilities are solved for and checked over the
+rationals. Twelve of the twenty products are nonsymmetric.
+This tests a discrete model of the boundary problem. The proof
+of Theorem~\ref{thm:boundary} is continuous and independent of
+the tests.
+
+The script \texttt{verify/check\_cyclic\_modes.py} checks the
+norm calculation and the perturbation formulas separately.
+In degrees 4 through 10 it exhausts the two finite lists of
+indicator tests from Lemma~\ref{lem:arcball}, using the integral
+profile $p_j=d+1-j$ before normalizing. It tests $5\,130\,128$
+inequalities and identifies all $748$ equalities with
+multiplicity. In degrees 4 through 80 it substitutes the
+polynomials \eqref{eq:polys} in the full congruence expansion
+\eqref{eq:grid} through powers below $q_r^n$, and checks the
+polynomial and exponent identities for \eqref{eq:side}.
+These $170\,632$ coefficient checks and $3\,157$ mode checks
+are exact.
+
+The same script tests the parity conclusion numerically in 305
+cases. As an independent check of \eqref{eq:pair}, it
+differentiates the determinant in Section~\ref{sec:heat}
+directly. If $J_s$ is the Jacobian in the turns of $sX(1/s)$,
+the infinitesimal transfer is $J_{s+t}J_s^{-1}$. We compare this
+with the two explicit terms of \eqref{eq:pair} for 20 choices in
+degrees 4 through 8, using 205 decimal digits and truncating the
+Gaussian sums at $|l|\le24$. The largest absolute entry of the
+remainder divided by $\eta(t)q_s^n$ was below 52 on these tests.
+These last comparisons use floating point. They give no rigorous
+bound on the asymptotic constant.
+
+The analytic proof differentiates the evolution. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/50446a3206ec3961b3f0f84eef8bafd95117a479/lean/GapStatement.lean}{Lean~4 statement}
+also covers the pointwise strict velocity order, by a different
+argument. We describe the estimate because it needs no
+differentiation under the infinite sum.
+
+Fix $i<j$ and $T$, take $w=X(T+h)-X(T)$ for $h>0$, and write
+$v=\dot X$, $F=\ddot X$. Set $\delta=w_j-w_i\ge0$,
+$x=X_i(T)-X_{i-n}(T)$, $y=X_j(T)-X_{i-n}(T)$ and
+$D(z,u)=f(z)-f(z+u)$. Then
+\begin{align*}
+ &(F_i-F_j)(T+h)-(F_i-F_j)(T)\\
+ &\hspace{20mm}\ge D(x,2h)-D(y,2h)-C\delta
+\end{align*}
+for a finite $C$ depending only on the earlier row and the
+chosen pair. Indeed, for $k<i$ the two displacements relative
+to the source are $u$ and $u+\delta$ with $u\ge0$.
+First compare both at $u$ by convexity, retaining the difference
+for $k=i-n$. Increasing the second displacement by $\delta$
+costs at most $\kappa(X_j-X_k)\delta$. For $k>j$ apply the
+reflected argument. Between the two labels each displacement
+difference costs at most the stiffness times $\delta$ since
+the distances increase. We may sum the two rows of
+stiffness coefficients, omitting the diagonal.
+
+At a tie of velocities, $(F_i-F_j)(T)=0$ by maximality and
+$\delta=o(h)$. The right side has positive derivative at
+$h=0$ since $\kappa(x)>\kappa(y)$. Thus $v_i-v_j$ would
+increase strictly just after a zero maximum.
+
+The files also prove Theorem~\ref{thm:strict} for ordered limits
+of the displacement ratios. The main declarations belong to
+\texttt{HeatKernel.FirstFoot}.
+\begin{quote}\ttfamily
+GapOrder.Solution.compare\_slopes\\
+GapOrder.Solution.strict\_of\_order\\
+Trajectory.distance\_strict\\
+Trajectory.velocity\_strict
+\end{quote}
+The identification with the
+determinant, the graph results and the sharp expansion are
+analytic results outside this formalization.
+
+\section*{Disclosure}
+AI generated the arguments, text, Lean proofs and computational
+checks. This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{AGS} S.~Armstrong, C.~Guzm\'an and C.~A.~Sing-Long,
+\emph{An optimal algorithm for strict circular seriation},
+\arxiv{2106.05944}.
+\bibitem{BH} C.~Buchheim and M.~H\"ugging,
+\href{https://doi.org/10.1016/j.disopt.2023.100776}{\emph{The polytope of binary sequences with bounded variation}},
+Discrete Optim. (2023), 100776.
+\bibitem{CCNP} M.~Carmona, V.~Chepoi, G.~Naves and P.~Pr\'ea,
+\emph{A simple and optimal algorithm for strict circular seriation},
+\arxiv{2205.04694}.
+\bibitem{Z} C.~Caruso, \emph{Contraction and classification for the zeros of circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and the edges of $\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive central edges of $\mathrm{SU}(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8d7c03320c77c8a8e0b898ffc00b8a21845dfee6/paper/su-projections.pdf}{revision \texttt{8d7c033}}.
+\bibitem{DLM} P.~Dai Pra, P.-Y.~Louis and I.~Minelli,
+\emph{Realizable monotonicity for continuous-time Markov processes},
+\arxiv{1603.02223}.
+\bibitem{FM} J.~A.~Fill and M.~Machida, \emph{Stochastic
+monotonicity and realizable monotonicity}, \arxiv{math/0005267}.
+\bibitem{GQ} S.~Gaubert and Z.~Qu,
+\emph{Dobrushin's ergodicity coefficient for Markov operators on cones},
+\arxiv{1307.4649}.
+\bibitem{SW} I.~J.~Schoenberg and A.~Whitney,
+\href{https://www.numdam.org/item/CM_1951__9__141_0.pdf}{\emph{A theorem
+on polygons in $n$ dimensions with applications to variation-diminishing
+and cyclic variation-diminishing linear transformations}},
+Compositio Math. \textbf{9} (1951), 141--160.
+\end{thebibliography}
+\end{document}

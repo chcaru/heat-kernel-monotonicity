@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Cyclic variation and circle heat zeros](paper/cyclic-order.pdf) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,23 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### Cyclic variation and order-preserving couplings for circle heat zeros
+
+[Paper](paper/cyclic-order.pdf) · [Source](paper/cyclic-order.tex) · [Proof and checks](results/cyclic-order.md) · [Lean velocity theorem](lean/GapStatement.lean)
+
+For a graph on points of a circle, the optimal contraction rate
+per vertex for cyclic variation, over all finite samples, is the
+antipodal interaction minus twice its upward variation. Decreasing
+interactions admit a coupling by maps preserving cyclic order.
+For two heat determinants, the coupling contracts differences of
+the normalized gaps over unions of any number of arcs.
+
+Near equal spacing, all these discrepancies have the same sharp
+expansion through the first term sensitive to the spectrum. That
+term cancels in degrees congruent to two modulo four and is
+positive in the other degrees. A separate comparison proves that
+each individual unnormalized gap has strictly positive derivative.
 
 ### A convergent expansion at the cut locus of SU(n) uniform in the degree
 
@@ -151,7 +168,9 @@ For **j = 1**, [Lean verifies the full segment](lean/README.md#the-first-segment
 $0 < D \le 1/m$, the exact integral and the sharp slope and
 ratio bounds. The [standalone statements](lean/FirstFootStatement.lean)
 spell out the probability sums. The first-edge paper gives the short
-block estimate used in Lean. The higher-edge results are analytic.
+block estimate used in Lean. Lean also proves the [weighted
+inequality on a wider strip](lean/FirstFoot/WideStrip.lean) under
+the motion hypotheses. The higher-edge conclusions are analytic.
 
 ### Total positivity of the edge law and a Hessian inequality on SU(n)
 

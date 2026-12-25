@@ -6,6 +6,26 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Cyclic variation and order-preserving couplings for circle heat zeros
+
+[Paper](paper/cyclic-order.pdf) · [Source](paper/cyclic-order.tex) · [Proof and checks](results/cyclic-order.md) · [Lean velocity theorem](lean/GapStatement.lean)
+
+**Strong candidate for separate review after the zero classification.**
+The fixed-graph formula and the sharp all-samples criterion have a
+short independent proof. The second-order transfer and the sharp
+expansion near a regular row give the link to heat determinants.
+They address a different question from classification and inversion
+of the rows. Keep the exact asymptotics with the coupling theorem.
+
+Ask a reviewer to check the transpose argument in Theorem 4.1,
+the stability of the maximizing tests for very short intervals,
+the switch of frequencies in (24) and the sign calculation in
+Lemma 9.3. The sharp coefficient in Section 9 uses local openness
+in [the companion paper](paper/zero-contraction.pdf). Its lower
+bound requires realizable perturbations. The parity effect concerns
+the first contribution of the terminal spectrum to that optimum.
+The all-time bound in Section 6 is a separate estimate.
+
 ### A convergent expansion at the cut locus of SU(n) uniform in the degree
 
 [Paper](paper/cut-expansion.pdf) · [Source](paper/cut-expansion.tex) · [Proof and checks](results/cut-expansion.md)
