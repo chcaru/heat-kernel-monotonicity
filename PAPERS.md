@@ -32,7 +32,8 @@ a fixed pole. Check the paired-pole estimate and the weighted
 Dirichlet inequality in Section 7, the type-A multiplicities,
 the moving-alcove marginals and the pole argument in Section 8.
 Keep the full logarithm distinct from the stronger result after
-subtracting the cut-locus power.
+subtracting half the cut-locus power. The correction after the
+checks explains why the full upper bound was withdrawn.
 
 ### The winding transition for Brownian bridges on a circle
 

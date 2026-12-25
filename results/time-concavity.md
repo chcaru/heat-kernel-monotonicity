@@ -74,7 +74,7 @@ different information.
 - For group factors $c=h$, so the joint Hessian result
   already gives the optimal shift.
 
-For the joint Hessian and removal of the leading cut-locus
+For the joint Hessian and removal of half the leading cut-locus
 power, Theorems 1.4 and 1.5
 work for $b\ge c-\eta_*(c-h)$ where
 $\eta_*\approx0.5465949596$. The sharpness assertion for
@@ -84,11 +84,21 @@ in $T$ at a fixed point.
 
 In this latter range of shifts, at a cut point of nullity $m$, subtracting
 $(m/4)\log(T/(4\pi))$ from $Q_b$ still gives a strictly
-increasing, strictly concave function of $T$. Its limiting
-exponential is the volume of the family of shortest initial
-velocities divided by the square root Jacobian with vanishing
-factors omitted. On SU(n) this implies a strict lower bound
-for the [winding covariance](winding-flow.md) at all times.
+increasing, strictly concave function of $T$. The leading term
+of $Q_b$ itself is $(m/2)\log(T/(4\pi))$ plus the log of the
+volume of the family of shortest initial velocities divided
+by the square root Jacobian with vanishing factors omitted. On SU(n)
+the derivative inequality implies a strict lower bound for the [winding covariance](winding-flow.md) at all times.
+
+**Correction to fbfbabb and ccf5658.** For $m>0$ the residual
+in Theorem 1.5 still grows logarithmically. Its sublinear
+growth suffices for the derivative inequalities. We withdraw
+the earlier all-time upper bound by the full leading term at
+the cut. The comparison to that term in the finite sphere
+tests is numerical only. A separate check of the increments
+from inverse time 32 to 128 at the antipode of the unit
+3-sphere gives 1.39106 for $Q_c$ and 0.69792 for $R_c$
+(to five decimal places).
 
 ## Checks
 

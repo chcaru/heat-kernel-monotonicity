@@ -100,6 +100,24 @@ def volume(d):
     return 2 * arb.pi() ** (arb(d + 1) / 2) / (arb(d + 1) / 2).gamma()
 
 
+def check_cut_exponent():
+    # The leading m/2 and the concavity correction m/4 differ.
+    # Evaluate Q and the residual separately on the unit 3-sphere.
+    pi = arb.pi()
+    vals = []
+    for T in [32, 128]:
+        t = arb(1) / T
+        k = jets(3, t, pi)[0] / volume(3)
+        q = k.log() + arb(3) / 2 * (4 * pi * t).log() + pi**2 / (4 * t) - t
+        r = q + (4 * pi * t).log() / 2
+        ratio = (q + (4 * pi * t).log()).exp() / (volume(2) * pi**2)
+        assert abs(ratio - (1 - 2 * t / pi**2)) < arb(2) ** -128
+        vals.append((q, r))
+    dq, dr = [b - a for a, b in zip(*vals)]
+    assert 139 < 100 * dq < 140 and 69 < 100 * dr < 70
+    print("S^3, inverse times 32 to 128, Q and R increments", dq.str(12), dr.str(12))
+
+
 def positive(d, t, angle, eta, counts):
     pi = arb.pi()
     r = angle * pi
@@ -365,6 +383,7 @@ def check_drifts(counts):
 def main():
     ctx.prec = 920
     eta = fraction()
+    check_cut_exponent()
     counts = Counter()
     check_drifts(counts)
     for d in range(3, 11):

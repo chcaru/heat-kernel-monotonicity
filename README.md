@@ -31,7 +31,7 @@ is one sixth of scalar curvature. A change of clock also gives
 coordinatewise path order at different durations, including for
 the principal angles on quaternionic Grassmannians. At the
 spectral shift, concavity survives removal
-of the exact power of time contributed by the family of shortest
+of half the power of time contributed by the family of shortest
 geodesics at the cut locus.
 
 ### Heat on all consecutive central edges of SU(n)

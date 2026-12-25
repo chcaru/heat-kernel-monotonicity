@@ -67,8 +67,9 @@ gives coordinatewise order at
 different durations on quaternionic Grassmannians. For a
 second range of shifts we prove a negative definite joint
 Hessian in scaled normal coordinates. At a cut point
-concavity in this range survives removal of the exact power
-contributed by the family of minimizing geodesics.
+concavity in this range survives removal of half the power
+contributed by the family of minimizing geodesics. We compute
+the leading coefficient separately.
 \end{abstract}
 \maketitle
 
@@ -233,19 +234,19 @@ For $b\ge\bs$ define
          R_b(T,y)=Q_b(T,y)-\frac m4\log(T/(4\pi)).
 \end{equation}
 At every $y$, $R_b(\lambda^2,y)$ is concave in $\lambda$
-and tends at infinity to $\log(\Vol(\Gamma_y)/j_*(X))$.
+and has the asymptotic expansion
+\begin{equation}\label{eq:upper}
+ R_b(T,y)=\frac m4\log(T/(4\pi))
+           +\log(\Vol(\Gamma_y)/j_*(X))+o(1)
+                        \qquad(T\to\infty).
+\end{equation}
 In particular
 \begin{equation}\label{eq:signs}
  R_b'>0,\qquad 2T R_b''+R_b'\le0,\qquad
                       Q_b''<-\frac{m}{4T^2},
 \end{equation}
-where primes denote $T$ derivatives. There is a strict
-upper bound at every positive time,
-\begin{equation}\label{eq:upper}
- K_t(o,y)<\frac{\Vol(\Gamma_y)}{j_*(X)}
-               (4\pi t)^{-(d+m)/2}\exp(bt-r_y^2/(4t)),
-\end{equation}
-with sharp leading constant.
+where primes denote $T$ derivatives. Thus the concavity
+result removes half the logarithmic term in the expansion of $Q_b$.
 \end{theorem}
 
 
@@ -314,7 +315,7 @@ tangent space. We use Pr\'ekopa's marginal theorem \cite{Pr}
 in the spirit of Brascamp and Lieb \cite{BL}. The parameter
 in the convexity argument dilates both the domain and the
 potential. Restricting to a face after a parallel displacement
-extracts the power in \eqref{eq:cut}. The lower inequality
+extracts the correction in \eqref{eq:cut}. The lower inequality
 in \eqref{eq:sandwich} is a consequence of Hamilton's matrix
 Harnack estimate \cite{H}.
 
@@ -802,17 +803,16 @@ any face, by displacing $Z$ by $-\eps X_0$ for one fixed
 $X_0$ in that face. The limiting expression there includes
 $\log j_*(Z/\lambda)$.
 
-The finite limit at infinity follows from Lemma~\ref{lem:leading}.
-A differentiable concave function with finite limit at infinity
-has nonnegative derivative. A zero derivative would imply
-constancy on a final interval, hence everywhere by analyticity
-of manifold heat in positive time. But the term $-b/\lambda^2$
-forces divergence to minus infinity at zero, since $b>0$
-and heat tends to the reciprocal of the volume. This proves
-strict increase. Differentiating twice in $\lambda$ gives
-$2T R_b''+R_b'\le0$. Restoring the logarithm gives
-\eqref{eq:signs}, and the strict bound \eqref{eq:upper}
-follows from the limit.
+Lemma~\ref{lem:leading} gives \eqref{eq:upper}. In particular
+$R_b(\lambda^2,y)=o(\lambda)$. A negative derivative would
+force at least linear decrease by concavity. A zero derivative
+would imply constancy on a final interval, hence everywhere by
+analyticity of manifold heat in positive time. But the term
+$-b/\lambda^2$ forces divergence to minus infinity at zero,
+since $b>0$ and heat tends to the reciprocal of the volume.
+This proves strict increase. Differentiating twice in
+$\lambda$ gives $2T R_b''+R_b'\le0$. Restoring the
+logarithm gives \eqref{eq:signs}.
 \end{proof}
 
 
@@ -1657,7 +1657,9 @@ normalization for dimensions three through ten. In higher
 rank we test the off-diagonal signs and the contraction
 property in simple-root coordinates by direct rational
 summation on 40 root systems, including all exceptional types. These
-finite checks are separate from the proofs.
+finite checks are separate from the proofs. The comparison to
+the full leading term in the antipodal test is a numerical
+check only.
 
 At each of the $160$ spherical test points the curvature is
 strictly negative at $b=h$. Where Proposition~\ref{prop:kinetic}
@@ -1701,11 +1703,31 @@ derivatives through order two is
 \]
 The ratio of successive bounds is below $1/2$ for $t\ge1/16$.
 
+\clearpage
+\section*{Correction to the cut estimate}
+In revisions \texttt{fbfbabb} and \texttt{ccf5658} the
+conclusion after \eqref{eq:cut} missed the remaining logarithm
+in \eqref{eq:upper}. The displacement argument removes
+$(m/2)\log\lambda=(m/4)\log T$, whereas the full logarithmic
+term in $Q_b$ is $(m/2)\log T$. We withdraw the asserted
+all-time upper bound by the full leading term at the cut.
+The derivative inequalities \eqref{eq:signs} and the sharp
+leading asymptotic \eqref{eq:limit} are unchanged.
+
+At the antipode of the unit $S^3$, $m=2$ and $c=h=1$.
+For a check on the normalization independent of the time
+derivative tests, the zonal series above gives
+\begin{align*}
+ 1.39106 &< Q_c(128,y)-Q_c(32,y) < 1.39107,\\
+ 0.69791 &< R_c(128,y)-R_c(32,y) < 0.69792.
+\end{align*}
+In particular the second increment still includes a term
+$\tfrac12\log 4$ at leading order.
+
 \section*{Disclosure}
 AI generated the arguments, writing and computational checks.
 This research draft awaits independent peer review.
 
-\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{BL} H.~J.~Brascamp and E.~H.~Lieb,
