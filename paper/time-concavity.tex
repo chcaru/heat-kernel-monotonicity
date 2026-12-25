@@ -52,8 +52,9 @@ restricted root, Brownian bridge, cut locus}
 We classify the connected compact symmetric spaces on which
 the heat kernel divided by the shifted shortest Gaussian
 is increasing in inverse time at every point. Equivalently,
-its logarithm is concave in inverse time. The spaces are
-simply connected and the longest restricted roots of each
+its logarithm is concave in inverse time. The smallest
+shift for either property is one sixth of scalar curvature.
+The spaces are simply connected and the longest restricted roots of each
 irreducible factor have multiplicity at least two.
 On exactly these spaces the same quotient, multiplied by
 the square root of the exponential Jacobian, has its maximum
@@ -61,13 +62,13 @@ at the pole. Equivalently, the distance process of every
 Brownian bridge is stochastically dominated by that of the
 matching Euclidean bridge. We obtain pathwise dominance in a
 Weyl chamber, including strict majorization of logarithmic
-eigenangles on the special unitary group. We prove a negative definite joint Hessian in
-scaled normal coordinates. At a cut point concavity survives
-removal of the exact power contributed by the family of
-minimizing geodesics. The smallest shift for monotonicity
-is one sixth of scalar curvature. A second sharp constant
-controls joint log concavity for the associated Euclidean
-bridges with two free endpoints.
+eigenangles on the special unitary group. A change of clock
+gives coordinatewise order at
+different durations on quaternionic Grassmannians. For a
+second range of shifts we prove a negative definite joint
+Hessian in scaled normal coordinates. At a cut point
+concavity in this range survives removal of the exact power
+contributed by the family of minimizing geodesics.
 \end{abstract}
 \maketitle
 
@@ -113,7 +114,9 @@ factor the longest restricted roots have multiplicity at least two.
 Under (i) both derivative signs are strict at all positive
 times, and equality in \eqref{eq:max} holds only for $X=0$.
 The set of $b$ for which $Q_b$ is nondecreasing everywhere
-is exactly $[h,\infty)$, with positive derivative even at $h$.
+and the set for which it is concave everywhere are both
+$[h,\infty)$. At every such shift $Q_b'>0$ and $Q_b''<0$,
+including at cut points.
 If (i) fails, no finite $b$ gives either monotonicity or
 concavity at all points, even if one tests only $X\in\I$
 and sufficiently small heat times with a uniform time threshold.
@@ -258,6 +261,45 @@ Indeed $\partial_u^2 Q_c(u/\pi^2,y)=-4\cN_y(u)$. This
 strengthens the asymptotic equality in that paper. We do
 not use its determinant formula to prove the classification.
 
+\subsection{Comparison at different durations}
+A second path comparison is available in rank one and for
+restricted systems $C_l,BC_l$. Choose orthonormal flat
+coordinates after rescaling the metric so that in higher
+rank the positive roots are $e_i\pm e_j$ for $i<j$, $2e_i$
+and possibly $e_i$. In rank one take the positive coordinate
+with longest root $2e_1$. The closed alcove of representatives
+is
+\[
+              \overline A=\{\pi/2\ge x_1\ge\cdots\ge x_l\ge0\}.
+\]
+In this statement use ordinary coordinatewise order.
+For the bridge of duration $1/T$ to $y$ put
+\begin{equation}\label{eq:changed}
+          Z_s^{T,y}=(T+s)\mu(B_{1/T-1/(T+s)}),\qquad s\ge0 .
+\end{equation}
+
+\begin{theorem}\label{thm:changed}
+Assume (i) on one of the irreducible spaces just specified.
+If $T_1\le T_2$ and $\mu(y_1)\le\mu(y_2)$ coordinatewise,
+there is a coupling with
+\[
+            Z_s^{T_1,y_1}\le Z_s^{T_2,y_2}
+                          \quad\text{for every }s\ge0
+\]
+almost surely. For fixed $T,y$ there is also a coupling with
+\[
+           Z_s^{T,y}\le\mu_0(N_s+sX)\qquad(s\ge0),
+\]
+where $X$ is a shortest logarithm of $y$ and $N$ is ordinary
+Euclidean Brownian motion of variance rate two in $T_o M$.
+\end{theorem}
+
+In particular the comparison to the Euclidean bridge holds
+coordinate by coordinate, by undoing the time change. In a
+quaternionic Grassmannian these coordinates are the ordered
+principal angles by the double coset description in \cite{RV}. Theorem~\ref{thm:Weyl} gives a strict
+order for partial sums by a different coupling.
+
 \subsection{Method and background}
 The coincidence of cut and first conjugate loci is due to
 Crittenden, see Seco and Patr\~ao \cite[Theorem 6.3]{SP}.
@@ -285,6 +327,19 @@ difference in a chamber involves the derivative of
 \eqref{eq:F}. We prove pathwise order by matching the
 driving noises and controlling the resulting equation even
 at a singular initial point.
+
+The sharp shift for ordinary concavity needs a different
+argument. On a half-line obtained by changing the clock
+of the bridge, the Dirichlet energy pays for the negative
+part of a second variation. In type A the resulting estimate
+overlaps a direct spectral bound. For rank one and systems
+$C,BC$ the same time change gives a lattice inequality
+for paths in a moving alcove. We use the order-two
+total positivity framework of Karlin and Rinott \cite{KR}.
+For monotone couplings in a different class of Gibbsian
+line ensembles see Dimitrov and Wu \cite[Lemma 2.17]{DW}.
+Here the time parameter changes the killing potential,
+the outer boundary and the terminal position together.
 
 \section{The potential on the tangent space}\label{sec:potential}
 For the moment work on the simply connected cover. The flat
@@ -955,6 +1010,519 @@ expansion gives $\Pi_b(t,o)\to b-h$ as $t\downarrow0$
 shift, and all $b\ge h$ work under (i).
 
 
+\section{The optimal shift for inverse-time concavity}\label{sec:optimal}
+We prove the remaining positive assertion of
+Theorem~\ref{thm:class},
+\begin{equation}\label{eq:goal}
+                     Q_h''(T,y)<0 .
+\end{equation}
+This includes cut points and keeps the full logarithm in
+\eqref{eq:Q}. Removing the power as in \eqref{eq:cut} is
+a stronger question. Products reduce to the irreducible
+case since $Q_h$ adds, and constant rescaling of the metric
+only rescales time and the curvature constants. If $c=h$
+the result follows from Theorem~\ref{thm:cut}. In particular
+this handles every group factor.
+
+Here are the remaining possibilities in the Cartan classification,
+using restricted multiplicities on the dual spaces
+\cite{Hel,GH}. It suffices to consider
+\begin{enumerate}
+\item reduced $A_{N-1}$ with common multiplicity $p=4$
+or $8$, and
+\item rank one or $C_l,BC_l$ with nonnegative coefficients
+$a_\alpha$.
+\end{enumerate}
+Indeed the first case includes AII and EIV. Among classical
+higher-rank spaces the other positive nongroup cases are
+covered by CII. Among exceptional spaces the remaining
+reduced systems of more than one length with a multiplicity
+one fail by Lemma~\ref{lem:mult}, as do the simply laced
+systems with multiplicity one. All nonreduced systems are
+covered by the second case whenever (i) holds. This use of
+a containing list avoids any convention about the order
+of multiplicities in a nonreduced system.
+
+We first give a short-time argument in all types, using
+the energy of the path in addition to the killing potential.
+A spectral estimate overlaps it in the first case.
+Section~\ref{sec:clock} proves the second case at every
+time, with an additional comparison of bridges.
+
+\subsection{A path starting at zero}
+On the flat write
+\[
+             \sum_{\alpha>0}a_\alpha\,\alpha\otimes\alpha
+                      =\kappa I_{\fa}.
+\]
+The sum is scalar by Weyl invariance and irreducibility,
+and $\kappa>0$ when $c>h$.
+
+\begin{proposition}\label{prop:kinetic}
+Let $c>h$ and assume (i) on one irreducible space. If
+$0<\delta\le2$ and
+\[
+                       \pi^2 T^2>\frac{4(1+\delta)\kappa}{15},
+\]
+then for the manifold bridge of duration $t=1/T$ to $y$,
+\begin{equation}\label{eq:kinetic}
+    -Q_h''(T,y)\ \ge\ \frac{2\delta\kappa}{15}
+                 \int_0^t(t-u)^2\E\,d(o,B_u)^2\dd u>0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $q>0$, $Z\in q\D$ put
+\[
+              W(q,Z)=q^{-2}(V(Z/q)-V(0)).
+\]
+For any variation $(b,U)$ we claim
+\begin{equation}\label{eq:cost}
+ \dd^2 W[(b,U),(b,U)]\ge
+ \frac{2\kappa}{15q^4}
+       \left(\delta\,b^2|Z/q|^2-(1+\delta)|U|^2\right).
+\end{equation}
+On the flat pair the poles $\pm k\pi$, $k\ge1$, in
+\eqref{eq:series}. For one root set $a=k\pi$,
+$z=\alpha(Z)$, $u=\alpha(U)$, $x=z/(aq)$. The pair
+before subtraction of its value at zero gives the second
+variation
+\begin{align*}
+ 6\left(\frac{(ab-u)^2}{(aq-z)^4}+
+         \frac{(ab+u)^2}{(aq+z)^4}\right)
+ &\ge \frac{12}{a^2q^4}\frac{|b^2-u^2/a^2|}{(1-x^2)^2}\\
+ &\ge \frac{12}{a^2q^4}
+       \left(b^2(1+\delta x^2)-(1+\delta)u^2/a^2\right).
+\end{align*}
+Use the arithmetic-geometric mean inequality, then
+$(1-x^2)^{-2}\ge1+\delta x^2$ when $b^2\ge u^2/a^2$.
+Otherwise the final right side is nonpositive.
+The term $12b^2/(a^2q^4)$ is exactly the contribution
+subtracted. Sum using $\sum_{k\ge1}(k\pi)^{-4}=1/90$.
+For regular $Z$ decompose $U$ into flat and orbit directions.
+The mixed terms between these spaces vanish because the
+gradient stays in the flat on varying $q,Z$ within it.
+The orbit block is nonnegative by spatial convexity.
+This proves \eqref{eq:cost} everywhere by continuity.
+
+For an interior endpoint $y=\Exp_o X$ use the time change
+$q=T+s$, $u=t-1/q$. If $N_s$ is Euclidean Brownian motion
+of variance rate two starting at zero, put $Z_s=sX+N_s$.
+Then $Z_s/q$ at time $u$ is a Euclidean bridge from zero
+to $X$, by its Gaussian mean and covariance. It extends
+continuously to $u=t$ with value $X$. Consequently
+\begin{equation}\label{eq:infinite}
+ j(X)e^{Q_h(T,y)}=
+ \E\left[\mathbf 1_{\{Z_s\in (T+s)\D\ \forall s\ge0\}}
+    \exp\left(-\int_0^\infty W(T+s,Z_s)\dd s\right)\right].
+\end{equation}
+This is the same Dirichlet representation as in
+Lemma~\ref{lem:bridge}, valid here because $V-V(0)\ge0$.
+The identification by the stopped formula in that proof
+uses only nonnegativity and the boundary condition.
+
+First keep $0\le s\le L$ and replace $Z$ by its linear
+interpolant on a finite mesh. The negative log density
+of the mesh variables up to a constant independent of $T$
+and of the variables is
+\[
+       \mathcal A(T,Z)=\int_0^L
+              \left(\tfrac14|\dot Z_s-X|^2+W(T+s,Z_s)\right)\dd s
+\]
+on the convex set of paths staying inside, with infinite
+cost outside. For a variation $U$ of the path with $U_0=0$,
+\begin{equation}\label{eq:hardy}
+          \int_0^L|\dot U_s|^2\dd s
+             \ge \pi^2 T^2\int_0^L\frac{|U_s|^2}{(T+s)^4}\dd s .
+\end{equation}
+Indeed extend $U$ constantly past $L$, put $v=1/(T+s)$
+and $g(v)=vU_{1/v-T}$. The total energy is
+$\int_0^{1/T}|g'|^2\dd v$ by integration by parts.
+Both endpoints vanish, and $\int_0^{1/T}|g|^2\dd v$
+is the weighted integral on the whole half-line. Apply
+the Dirichlet interval inequality.
+
+Thus the kinetic second variation absorbs the negative
+term in \eqref{eq:cost}. The strict hypothesis keeps the
+estimate valid on a neighborhood of $T$. Along a segment
+from $(T-e,Z-U)$ to $(T+e,Z+U)$ with $e>0$ small, integrate
+the remaining lower bound with weight $1-|v|$ at parameter
+$-1\le v\le1$. The average of the two costs exceeds or
+equals
+\[
+  \mathcal A(T,Z)+\frac{\delta\kappa e^2}{15}
+                  \int_0^L\frac{|Z_s|^2}{(T+e+s)^6}\dd s .
+\]
+Here the cross term in $|Z_s+vU_s|^2$ integrates to zero
+after bounding the denominator. By Pr\'ekopa--Leindler
+\cite{BL} the integral of the exponential of minus this
+display is at least the geometric mean of the integrals
+at $T-e,T+e$, including the common Gaussian normalization.
+
+Refine the mesh at fixed $L$. To justify the open
+constraint one can throughout impose the closed constraint
+with $(1-\eps)\overline\D$ in place of $\D$, as in
+Lemma~\ref{lem:bridge}. For a nested mesh the constraint
+on the interpolant agrees with the one on the vertices
+by convexity of the cone. Continuity gives convergence of
+the integrals on paths satisfying the closed constraint.
+Let $\eps\downarrow0$ and then $L\to\infty$, using bounded
+convergence. This gives the integral inequality for
+\eqref{eq:infinite} with the extra midpoint factor. Taking
+logs, dividing the second difference by $e^2$ and letting
+$e\downarrow0$ gives
+\[
+        -Q_h''(T,y)\ge\frac{2\delta\kappa}{15}
+         \int_0^\infty\frac{\E_* |Z_s|^2}{(T+s)^6}\dd s ,
+\]
+where the expectation uses the normalized weight in
+\eqref{eq:infinite}. Differentiation of the extra factor
+is justified by boundedness of $|Z_s|/(T+s)$ on surviving
+paths.
+
+Under this weight the radial one-time marginal of $Z_s/q$
+is that of $B_u$. Indeed for any continuous isotropy-invariant
+test $f$ on $M$, the Dirichlet semigroup with potential
+$V-V(0)$ takes $j(f\circ\Exp_o)$ at time $v$ to
+$e^{-hv}j((e^{v\Delta_M}f)\circ\Exp_o)$ by the same
+conjugation and stopping argument. Insert the test at time
+$u$ between two kernels, using the identified kernel from
+zero in the first factor. This proves the marginal assertion.
+Use $f=d(o,\cdot)^2$ and $\dd u=\dd s/q^2$ to obtain
+\eqref{eq:kinetic}. Both sides extend continuously to each
+cut endpoint. For the integral use the bridge density at
+each interior time and bounded diameter. The integral is
+strictly positive by positivity of heat.
+\end{proof}
+
+\subsection{An overlapping estimate in type A}
+In the first case of the list use roots $e_i-e_j$ on the
+trace-zero subspace of $\R^N$. Then
+\begin{equation}\label{eq:Anormal}
+ d=(N-1)(pN+2)/2,\qquad h=dpN/6,\qquad
+ \kappa=p(p-2)N/2.
+\end{equation}
+Indeed $\sum_{i<j}(x_i-x_j)^2=N|x|^2$ on that subspace,
+so $\Ric=pN I$ and $a_\alpha=p(p-2)/2$. It remains by
+Proposition~\ref{prop:kinetic} to treat
+\[
+ t\ge\pi\sqrt{\frac{15}{2p(p-2)N}},\qquad
+                         tpN\ge\pi\sqrt{10N}>8\sqrt N ,
+\]
+where the second inequality uses $p=4,8$. The first inequality is the remaining range of heat times.
+
+Write $H(t,y)=\Vol(M)K_t(o,y)$. We show
+\begin{equation}\label{eq:Atail}
+              |t^j\partial_t^j(H-1)|<3/7,\qquad j=0,1,2 .
+\end{equation}
+For clarity we give the entire summation estimate. In the
+radial expansion normalized at the pole, a mode with weight
+$\lambda$ has decay $e^{-t\theta_\lambda}$, where
+$\theta_\lambda=\langle\lambda,\lambda+2\rho\rangle$.
+Its normalized polynomial has modulus at most one.
+The coefficients relative to the constant mode are
+\begin{equation}\label{eq:Amult}
+ d_\lambda=\prod_{i<j}
+ \frac{F_g(g(j-i)+L_{ij})}{F_g(g(j-i))},\qquad
+ F_g(z)=z\prod_{a=1-g}^{g-1}(z+a),\qquad g=p/2 .
+\end{equation}
+Here $\lambda=2\sum_{i=1}^{N-1}k_i\omega_i$ with
+$k_i\in\Z_{\ge0}$ and $\omega_i$ the orthogonal projection
+of $e_1+\cdots+e_i$ to the trace-zero subspace, and
+$L_{ij}=\sum_{h=i}^{j-1}k_h$.
+These are the compact radial heat expansion and norm formula
+of \cite[Definition 3.2, (3.2)--(3.3) and proof of Lemma 3.3]{RR}.
+In that notation $\lambda_\alpha=\langle\lambda,\alpha\rangle/
+|\alpha|^2=L_{ij}$ and $\rho_\alpha=g(j-i)$. The factor
+before normalization is
+$\Gamma(z+g)\Gamma(z+1)/(\Gamma(z)\Gamma(z-g+1))=F_g(z)$.
+The closed radial domain here is the full alcove, by simple
+connectivity. Equivalently one obtains the expansion by
+applying the radial operator to the invariant polynomials,
+which form an orthogonal basis on the alcove with weight
+$\prod_{i<j}|\sin(x_i-x_j)|^p$. Integration by parts has
+no boundary term, and normalization to probability divides
+by the constant-mode coefficient.
+
+Let $r_i=\min(i,N-i)$ and $b=\sum_i k_i r_i$. Then
+$\theta_\lambda\ge 2p\sum_i k_i i(N-i)\ge pNb$.
+The ratio $F_g(z+1)/F_g(z)$ decreases for $z\ge g$,
+and the product telescopes,
+\[
+ \prod_{h=1}^{N-1}\frac{F_g(gh+1)}{F_g(gh)}
+   =\prod_{h=1}^{N-1}\frac{gh+1}{gh}\frac{g(h+1)}{g(h-1)+1}
+   =N(1+g(N-1)).
+\]
+For each unit increase of $k_i$, only pairs across the
+split at $i$ contribute. At each distance $h$ there are
+at most $r_i$ of them. Thus $d_\lambda\le (4N^2)^b$.
+At most $N^b$ labels have this $b$, by encoding the $k_i$
+as consecutive runs of length $k_i r_i$ of symbol $i$.
+
+For $0\le j\le2$ and $v\ge0$ we have $v^j e^{-v/2}\le3$.
+Consequently the left side of \eqref{eq:Atail} is bounded by
+\[
+               3\sum_{b\ge1}(4N^3e^{-4\sqrt N})^b<3/7,
+\]
+since $4x^6 e^{-4x}$ is maximal at $x=3/2$ on $x\ge0$
+and its maximum is less than $1/8$. Finally
+\begin{equation}\label{eq:Ttest}
+ \frac{Q_h''(T,y)}{t^2}=
+ t^2\partial_t^2\log H+2t\partial_t\log H+d/2-2ht
+                    \le 9/4+d/2-dtpN/3 <0 .
+\end{equation}
+Here we used $H>4/7$ and dropped a negative square.
+This proves \eqref{eq:goal} in type A.
+
+\section{Order under a change of clock}\label{sec:clock}
+We prove Theorem~\ref{thm:changed} and finish the proof
+of \eqref{eq:goal}. Use the alcove $A$ and normalization
+in \eqref{eq:changed}. Set
+\[
+ w(x)=\prod_{\alpha>0}\sin(\alpha(x))^{m_\alpha/2},
+ \quad w_0(x)=\prod_{\alpha>0}\alpha(x)^{m_\alpha/2},
+ \quad U(x)=\sum_{\alpha>0}a_\alpha
+                        \big(\csc^2\alpha(x)-1/3\big).
+\]
+Let $\bar K_t(x,y)$ be the kernel averaged over the
+isotropy orbit of the final point, with initial point
+$\Exp_o x$. In this section a point in $\overline A$ also
+denotes its exponential. By polar integration the radial
+kernel with respect to $C_0 w(y)^2\dd y$ on $A$ is $\bar K_t$,
+where $C_0$ is a constant. Then
+\begin{equation}\label{eq:flatP}
+     P_t(x,y)=C_0 w(x)w(y)e^{-ht}\bar K_t(x,y)
+\end{equation}
+is the Dirichlet kernel for $\Delta_{\fa}-U$ in $A$
+with respect to Lebesgue measure. Indeed use the first
+half-density calculation in Lemma~\ref{lem:pot} and
+$c-h=\sum a_\alpha/3$. The stopped formula from
+Lemma~\ref{lem:bridge} applies since $U\ge0$ and $w$
+vanishes on the boundary. One may first evolve smooth
+test functions supported in the interior.
+
+For $0<a<b$, $z\in aA$, $z'\in bA$ put
+\begin{equation}\label{eq:appell}
+ q(a,z;b,z')=(ab)^{-l/2}
+  e^{|z|^2/(4a)-|z'|^2/(4b)} P_{1/a-1/b}(z/a,z'/b).
+\end{equation}
+This Appell transformation gives the Euclidean kernel
+on the moving alcove $vA$ with time-dependent killing
+\begin{equation}\label{eq:flatW}
+                       W_1(v,z)=v^{-2}U(z/v).
+\end{equation}
+Indeed the free Gaussians transform by \eqref{eq:appell}
+to the free Gaussian at time $b-a$. Under the change
+$v\mapsto1/a-1/v$ the Euclidean bridge scaled by $v$
+is a bridge from $z$ to $z'$ on $[a,b]$, as follows by
+matching the means and covariances. The integrated killing
+then agrees by change of variables, proving the assertion
+including the open boundary constraint.
+
+\subsection{A lattice inequality}
+For a nonnegative function of real variables, the lattice
+inequality is
+\begin{equation}\label{eq:lattice}
+                 f(x)f(y)\le f(x\wedge y)f(x\vee y)
+\end{equation}
+with coordinatewise minimum and maximum. This is multivariate
+total positivity of order two \cite{KR}. We will use it both
+in space and in the starting time of a fixed-length interval.
+
+\begin{lemma}\label{lem:q}
+For each $L>0$, $q(T,z;T+L,z')$ extended by zero outside
+its domain satisfies \eqref{eq:lattice} jointly in $T,z,z'$.
+\end{lemma}
+\begin{proof}
+First, $-W_1$ has nonnegative mixed derivatives in distinct
+coordinates. For two space coordinates only a pair of roots
+$e_i-e_j,e_i+e_j$ enters. Their coefficients agree. For
+$D(x)=\csc^2 x$,
+\[
+        D''(x)=6D(x)^2-4D(x).
+\]
+If $0<y<x<\pi/2$ then $\sin(x-y)\le\sin(x+y)$, so
+$D''(x-y)\ge D''(x+y)$. This is precisely the required
+sign. For the time derivative use
+\[
+ W_1(v,z)=\sum_\alpha a_\alpha/\alpha(z)^2+ W(v,z),
+\]
+where $W$ is the function in Proposition~\ref{prop:kinetic}.
+The first part drops out. The series for
+$\csc^2 x-x^{-2}-1/3$ on $|x|<\pi$ has positive even
+coefficients in every degree $2k\ge2$, by pairing poles.
+Thus $-\partial_v W$ has the same property in every root
+argument. Powers $z_i^{2k}$ and
+$(z_i-z_j)^{2k}+(z_i+z_j)^{2k}$ are increasing in every
+participating nonnegative coordinate. This proves the
+remaining signs.
+
+Use the path representation in \eqref{eq:appell} with
+a mesh in $[0,L]$ measured from $T$. Each Gaussian transition
+factor satisfies \eqref{eq:lattice} as a function of the two
+positions. Each Riemann factor from the potential satisfies
+it as a function of the starting time and the position.
+Indeed the cone and its translates are convex and closed
+under the two lattice operations. The parallelogram with
+vertices $x,y,x\wedge y,x\vee y$ lies inside when $x,y$
+do. Integrate the mixed derivative in the two nonnegative
+directions with disjoint supports. We may impose at every
+vertex a closed interior constraint by requiring gaps
+between adjacent coordinates, the bottom coordinate and
+the distance to the upper wall all to be at least $\eps$.
+These sets also have both closure properties.
+
+Products and marginals preserve \eqref{eq:lattice}. Here is
+the marginal argument in one integration variable. For
+$u<v$ let
+\[
+ \begin{array}{ll}
+ A=f(x,u)f(y,v),& B=f(x,v)f(y,u),\\
+ C=f(x\wedge y,u)f(x\vee y,v),&
+ D=f(x\wedge y,v)f(x\vee y,u).
+ \end{array}
+\]
+Then $A,B\le C$ and $AB\le CD$. Hence $A+B\le C+D$
+by expanding $(C-A)(C-B)\ge0$ when $C>0$. Integrate
+on $u<v$. After integrating out the mesh variables,
+refine dyadically and let $\eps$ decrease to zero.
+The continuity and bounded convergence argument of
+Lemma~\ref{lem:bridge} applies. This proves the lemma.
+\end{proof}
+
+\subsection{The inverse-time derivative at the pole}
+For $z\in T A$ set
+\begin{equation}\label{eq:theta}
+ \Theta(T,z,y)=T^{-d/2}e^{|z|^2/(4T)-h/T}
+                 j(z/T)\bar K_{1/T}(z/T,y).
+\end{equation}
+For $T_1<T_2$ the ratio $\Theta(T_2,z,y)/\Theta(T_1,z,y)$
+is coordinatewise nondecreasing in $z\in T_1 A$.
+To see this first take $y\in A$ and compare
+$q(T_i,z;T_i+L,(T_i+L)y)$ for $i=1,2$.
+Both the times and terminal coordinates are ordered,
+so Lemma~\ref{lem:q} gives the ratio assertion.
+Remove all factors independent of $z$ and divide each
+by the same $w_0(z)$. Using \eqref{eq:flatP} and
+$w(z/T)=T^{-(d-l)/2}w_0(z)j(z/T)$, the limit as
+$L\to\infty$ gives \eqref{eq:theta} up to factors
+independent of $z$. Continuity gives the ratio order also
+for $y\in\overline A$.
+
+View $\Theta$ as a smooth invariant function on $T\D$
+in the full tangent space, using the isotropy average in
+\eqref{eq:theta}. Write $f=\log\Theta$ and $D=f_T$.
+By the ratio order, $D(T,z,y)\ge D(T,0,y)$ throughout.
+Lemma~\ref{lem:pot} and differentiation of the change of
+variables give
+\begin{equation}\label{eq:appPDE}
+ -f_T=\Delta f+|\nabla f|^2-W(T,z),\qquad
+ -D_T=\Delta D+2\nabla f\cdot\nabla D-\partial_T W(T,z).
+\end{equation}
+Here the spatial derivatives are Euclidean in the full
+tangent space. Since $\nabla D$ and $\partial_T W$ vanish
+at zero,
+\[
+                 -Q_h''(T,y)=-D_T(T,0,y)=\Delta D(T,0,y)\ge0.
+\]
+For strictness suppose this last quantity vanishes at
+some $T$, with $c>h$. The spatial Hessian of $D$ at
+zero then vanishes by minimality. Its cubic term also
+vanishes. The quartic term is nonnegative, so
+$\Delta^2 D(T,0,y)\ge0$ by spherical averaging.
+Moreover $\partial_T\Delta D(T,0,y)=0$ by the
+nonnegativity just proved for all $T$. Apply $\Delta$
+to the second equation of \eqref{eq:appPDE} at zero.
+The drift term gives zero but
+\[
+                -\partial_T\Delta W(T,0)=
+                                     \frac{8d\kappa}{15 T^5}>0
+\]
+by the quadratic coefficient $1/15$ of $v$ in
+\eqref{eq:conj}. This is a contradiction. When $c=h$
+strictness already follows from Theorem~\ref{thm:cut}.
+This finishes \eqref{eq:goal} in all cases. Increasing
+$b$ above $h$ only subtracts a positive multiple of $1/T$
+in \eqref{eq:Q}. A smaller shift fails at the pole by
+the diagonal expansion and the finite limit at infinity.
+
+\subsection{Ordering the paths}
+\begin{proof}[Proof of Theorem~\ref{thm:changed}]
+We give the coupling argument since both endpoints of
+a radial bridge can lie on the walls. First work on an
+interval $[0,L]$ in the new variable with interior starting
+and ending positions. At times $0=s_0<s_1<\cdots<s_j=L$
+the conditional density of the intermediate positions is
+proportional to
+\[
+             \prod_{i=0}^{j-1}
+         q(T+s_i,z_i;T+s_{i+1},z_{i+1}).
+\]
+By \eqref{eq:appell} and \eqref{eq:flatP} this is the
+radial bridge for the compact kernel in the coordinates
+\eqref{eq:changed}. Indeed the exponential and shift factors
+telescope and each intermediate variable contributes
+$C_0 w(z_i/(T+s_i))^2\dd z_i/(T+s_i)^l$, exactly the radial
+volume element. The original time duration is
+$1/T-1/(T+L)$.
+
+Lemma~\ref{lem:q} gives a coupling ordered in every
+intermediate coordinate when $T$ and both endpoint vectors
+are ordered. For completeness sample one real coordinate
+at a time with common uniform quantiles. After integration
+of the remaining coordinates, \eqref{eq:lattice} shows that
+the two conditional densities $p_1,p_2$ for the current
+coordinate satisfy $p_1(u)p_2(v)\ge p_1(v)p_2(u)$ for
+$u<v$. Normalization of the two densities cancels. Integrate
+over $u\le a<v$ to obtain the order of distribution
+functions needed for the quantiles. Induct on the sampled
+coordinates. This proof handles different supports.
+
+Choose a common starting position in the scaled variables
+tending to zero, and take ending positions $(T_i+L)y_i$
+in alcove notation. Interior ordered endpoints suffice,
+since common convex interpolation with a fixed interior
+point approximates any ordered pair. Let $L\to\infty$
+with the interior observation times fixed. The limiting
+finite-dimensional distributions are those of
+\eqref{eq:changed}. This follows directly from the compact
+kernel product divided by the radial endpoint kernel,
+using continuity, positivity and the fixed radial volume
+in the unscaled positions. Starting at the pole makes
+conditioning on the radial endpoint equivalent for these
+observables to conditioning on any representative, by
+isotropy invariance. The weak limits preserve the coupling
+order. To obtain a single coupling take all positive rational
+times. The marginals are fixed on these countable products,
+so their couplings are tight. The closed constraints on
+finite lists have the finite intersection property, by
+extending finite couplings with conditional laws. Thus one
+coupling satisfies all rational constraints. Continuity
+gives the assertion on $[0,\infty)$, and disintegration
+lifts the coupling to the full bridges.
+
+For the Euclidean comparison first fix $y$ off the cut
+and let the larger inverse time tend to infinity with the
+same endpoint. At any finite list of positive times, the
+limiting law is that of $\mu_0(N_s+sX)$. To verify this,
+take normal coordinates $z_i/(T+s_i)$ of the intermediate
+points in the full tangent space. For bounded $z_i$ the
+short-time expansion makes the first transitions, including
+the volume factors, converge to free Gaussian transitions
+at time differences $s_i-s_{i-1}$. If $s$ is the last
+observation time, the remaining quotient satisfies
+\[
+ \frac{K_{1/(T+s)}(\Exp_o(z/(T+s)),y)}{K_{1/T}(o,y)}
+         \longrightarrow
+            \exp\big(\langle z,X\rangle/2-s|X|^2/4\big)
+\]
+by first variation of squared distance. This gives the
+Gaussian density with drift $X$. Its total mass is one,
+so local convergence suffices. Project to the chamber and
+pass to couplings as above. For a cut endpoint approximate
+along the shortest ray, using continuity of both sets of
+finite-dimensional laws. This proves the theorem.
+\end{proof}
+
 \section{Necessity}\label{sec:necessity}
 At any $X\in\I$ the local expansion takes the form
 \begin{equation}\label{eq:local}
@@ -1031,10 +1599,10 @@ This completes Theorems~\ref{thm:class} and \ref{thm:radius}.
 Indeed either obstruction rules out monotonicity even at
 $b=h$ and hence also (vi). The positive implications were
 proved in Theorems~\ref{thm:joint} and \ref{thm:cut} and
-Section~\ref{sec:bridge}.
+Sections~\ref{sec:bridge}--\ref{sec:clock}.
 
 
-\section*{Checks on spheres and a quotient}
+\section*{Computational checks}
 The accompanying \texttt{verify/check\_time\_concavity.py}
 uses ball arithmetic to check the bracket in
 Section~\ref{sec:constant} and to test the heat inequalities
@@ -1091,6 +1659,48 @@ property in simple-root coordinates by direct rational
 summation on 40 root systems, including all exceptional types. These
 finite checks are separate from the proofs.
 
+At each of the $160$ spherical test points the curvature is
+strictly negative at $b=h$. Where Proposition~\ref{prop:kinetic}
+applies with $\delta=2$ we also check its lower bound
+using the larger Euclidean moment in place of the manifold
+moment. The resulting integral is
+$t^3r_y^2/30+dt^4/10$. This stronger test is only asserted
+at the specified finite set. In type A we compare the
+restricted dimensions and rates with ordinary Weyl dimensions
+and Casimirs at $84$ weights in AII and $16$ in EIV.
+
+A second program, \texttt{verify/check\_changed\_clock.py},
+uses quaternionic two-planes in $\mathbb H^{p+2}$, $p=2,3$.
+The volume weight in $u_i=\sin^2 x_i$ is proportional to
+\[
+          (u_1-u_2)^4\prod_{i=1}^2u_i^{2p-3}(1-u_i).
+\]
+The program triangularizes the radial Laplacian on symmetric
+monomials and checks $840$ polynomial norms by rational
+integration against the product formula in \cite{RR}.
+For leading exponents $a\ge b\ge0$ the eigenvalue of
+$-\Delta$ is $4(a(a+2p+3)+b(b+2p-1))$. The computations
+verify \eqref{eq:goal} at $72$ points and the coordinate
+comparison of $\partial_T\log\Theta$ in $360$ cases, including
+singular terminal orbits.
+
+For the tail, write $k=a+b$. The reciprocal squared norm
+of a polynomial normalized at the pole, with probability
+volume, is at most $(1+2k)^{24}$. Indeed in the norm formula
+each positive root contributes two rising factorial ratios
+$(s+m_\alpha/2)_j/(s)_j$ with $s\ge1$, $j\le2k$.
+Each ratio is bounded by $(1+2k)^{\lceil m_\alpha/2\rceil}$,
+and there are at most six positive roots of multiplicities
+at most four. The normalized polynomials have modulus at
+most one and their radial scaling derivatives cost at most
+$4k(k+9)$ by the positive exponential expansion. Thus
+a bound per omitted degree $k\ge40$ including the time
+derivatives through order two is
+\[
+       (k+1)(1+2k)^{24}(4k(k+9))^2 e^{-2tk^2}.
+\]
+The ratio of successive bounds is below $1/2$ for $t\ge1/16$.
+
 \section*{Disclosure}
 AI generated the arguments, writing and computational checks.
 This research draft awaits independent peer review.
@@ -1112,6 +1722,19 @@ curvature on $\SU(n)$ and transport of winding laws}, research
 draft (2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/db9943b2d3415f97125048e9b206cbbb6ea1fbcd/paper/winding-flow.pdf}{revision \texttt{db9943b}}.
 \bibitem{DLMF} NIST, \emph{Digital Library of Mathematical
 Functions}, \href{https://dlmf.nist.gov/18.12.E4}{(18.12.4)}.
+\bibitem{DW} E.~Dimitrov and X.~Wu, \emph{Tightness of
+$(H,H^{RW})$-Gibbsian line ensembles}, \arxiv{2108.07484}.
+\bibitem{GH} S.~K.~Gupta and K.~E.~Hare,
+\emph{The smoothness of orbital measures on noncompact
+symmetric spaces}, \arxiv{2009.13976}, tables on p.~17.
+\bibitem{KR} S.~Karlin and Y.~Rinott,
+\href{https://doi.org/10.1016/0047-259X(80)90065-2}{\emph{Classes
+of orderings of measures and related correlation inequalities.
+I. Multivariate totally positive distributions}},
+J. Multivariate Anal. \textbf{10} (1980), 467--498.
+\bibitem{RV} M.~R\"osler and M.~Voit, \emph{A central limit
+theorem for random walks on the dual of a compact Grassmannian},
+\arxiv{1409.4213}.
 \bibitem{Gu} B.~G\"uneysu, \emph{On the semimartingale property
 of Brownian bridges on complete manifolds}, \arxiv{1604.08351}.
 \bibitem{H} R.~S.~Hamilton,

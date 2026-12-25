@@ -6,7 +6,9 @@ zonal heat kernels. It does not differentiate either kernel.
 """
 
 from collections import Counter
-from math import comb
+from math import comb, prod
+from itertools import product
+from flint import fmpq_mat
 from fractions import Fraction as Q
 from flint import arb, arb_poly, ctx
 
@@ -104,7 +106,16 @@ def positive(d, t, angle, eta, counts):
     k, ft, ftt, fr, ftr, frr = jets(d, t, r)
     h, c = arb(d * (d - 1)) / 6, arb((d - 1) ** 2) / 4
     b = c - eta * (c - h)
+    assert 2 * (ft - h) + t * ftt < 0
+    counts["sharp shift"] += 1
     assert ft < h, (d, t, angle, ft, h)
+    kappa = arb((d - 1) * (d - 3)) / 4
+    if d > 3 and arb.pi() ** 2 / t**2 > 4 * kappa / 5:
+        # Test even the larger RHS obtained by substituting the
+        # Euclidean second moment into Proposition 7.1 (delta=2).
+        upper = t**3 * r**2 / 30 + d * t**4 / 10
+        assert t**3 * (2 * (h - ft) - t * ftt) > 4 * kappa * upper / 15
+        counts["energy with Euclidean moment"] += 1
     if angle == 1:
         # m=d-1 vanishing Jacobi fields on a round sphere.
         m = d - 1
@@ -243,6 +254,42 @@ def dot(x, y):
     return sum(a * b for a, b in zip(x, y))
 
 
+def spectrum(M, roots, p, counts):
+    # Compare restricted A norms and rates with a full ordinary
+    # Weyl calculation. E6 has a 5-vertex chain and a branch at 3.
+    n = (len(M) + 1) // 2 if p == 4 else 3
+    inv = fmpq_mat(M).inv()
+    g = p // 2
+
+    def factor(z):
+        return z * prod(z + j for j in range(1 - g, g))
+
+    for k in product(range(4), repeat=n - 1):
+        a = [0] * len(M)
+        if p == 4:
+            a[1::2] = k
+        else:
+            a[0], a[4] = k
+        dim = prod(Q(sum(r) + dot(a, r), sum(r)) for r in roots)
+        rate = 2 * sum(
+            c * inv[i, j] * (d + 2) for i, c in enumerate(a) for j, d in enumerate(a)
+        )
+        v = [sum(k[i:]) for i in range(n)]
+        mean = Q(sum(v), n)
+        R = 4 * sum((t - mean) ** 2 for t in v) + 2 * p * sum(
+            (n - 1 - 2 * i) * t for i, t in enumerate(v)
+        )
+        D = prod(
+            Q(factor(g * (j - i) + v[i] - v[j]), factor(g * (j - i)))
+            for j in range(n)
+            for i in range(j)
+        )
+        assert Q(int(rate.numerator), int(rate.denominator)) == R and D == dim
+        b = sum(min(i, n - i) * w for i, w in enumerate(k, 1))
+        assert D <= (4 * n**2) ** b and R >= p * n * b
+        counts["AII modes" if p == 4 else "EIV modes"] += 1
+
+
 def drift(family, n, counts):
     # Generate the roots by reflections in simple-root coordinates.
     M = gram_matrix(family, n)
@@ -273,6 +320,8 @@ def drift(family, n, counts):
     }[family]
     pos = sorted(v for v in roots if min(v) >= 0)
     assert len(roots) == 2 * size and len(pos) == size
+    if family == "E" and n == 6 or family == "A" and n % 2 and n >= 3:
+        spectrum(M, pos, 8 if family == "E" else 4, counts)
     # Independent direct summation. Choose Weyl-invariant multiplicities
     # as a function of squared length. These need not be geometric.
     for x in ([1] * n, [i * i + 2 for i in range(n)]):

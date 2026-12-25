@@ -14,7 +14,9 @@ There is no claim of priority or independent peer review.
 This stands alone. The classification, the coupling in the Weyl
 chamber and the sharp time derivative belong together. The
 second moment identity connects the bridge comparison to the
-smallest possible shift. On SU(n) the coupling gives pathwise
+smallest shift for monotonicity. Sections 7–8 prove that
+exactly the same shift works for concavity at every point.
+On SU(n) the coupling gives pathwise
 majorization by a Hermitian bridge. The application to the
 winding covariance can stay as a short corollary.
 
@@ -26,7 +28,11 @@ of singular endpoints in Section 6. Check earlier work on
 semiclassical bridges, majorization and time concavity before
 making a priority claim. The sharp two-endpoint constant in
 Section 3 is a different question from the optimal shift at
-a fixed pole.
+a fixed pole. Check the paired-pole estimate and the weighted
+Dirichlet inequality in Section 7, the type-A multiplicities,
+the moving-alcove marginals and the pole argument in Section 8.
+Keep the full logarithm distinct from the stronger result after
+subtracting the cut-locus power.
 
 ### The winding transition for Brownian bridges on a circle
 

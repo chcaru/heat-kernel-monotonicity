@@ -26,8 +26,11 @@ keeps its distance from the pole smaller at all interior times.
 For SU(n) the coupling controls every proper partial sum of the
 ordered eigenangles of a shortest traceless logarithm.
 
-The smallest shift for monotonicity is one sixth of scalar
-curvature. At the spectral shift, concavity survives removal
+The smallest shift for **both monotonicity and log concavity**
+is one sixth of scalar curvature. A change of clock also gives
+coordinatewise path order at different durations, including for
+the principal angles on quaternionic Grassmannians. At the
+spectral shift, concavity survives removal
 of the exact power of time contributed by the family of shortest
 geodesics at the cut locus.
 

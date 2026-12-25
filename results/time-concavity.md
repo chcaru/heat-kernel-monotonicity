@@ -51,17 +51,38 @@ noises in reverse time. In simple-root coordinates the resulting
 linear equation preserves the positive cone. In Euclidean norm
 its homogeneous part contracts.
 
-For monotonicity in $T$ the optimal shift is
-$h=\mathrm{Scal}/6$. The proof uses an identity between two
-logarithmic time derivatives and a second moment gap. For the
-joint Hessian and the cut-point result, Theorems 1.4 and 1.5
+For both monotonicity and concavity in $T$ the optimal shift
+at a fixed pole is $h=\mathrm{Scal}/6$. This covers **every
+endpoint**, including the cut locus. The two proofs use
+different information.
+
+- For monotonicity an identity connects two logarithmic time
+  derivatives to a second moment gap.
+- For concavity in type A, Proposition 7.1 uses the energy of
+  a path starting at zero after a change of clock. It gives a
+  quantitative curvature bound involving a weighted second
+  moment. A telescoping product in the spherical expansion
+  covers the overlapping time range, uniformly in rank.
+- In rank one and types $C,BC$ under the geometric hypothesis,
+  Section 8 proves a lattice inequality for the radial paths.
+  Theorem 1.6 orders each coordinate at all times simultaneously
+  as the inverse duration and terminal coordinates increase.
+  The clock is $u=1/T-1/(T+s)$ and the scale factor on the
+  radial position is $T+s$. This includes the ordered principal
+  angles on quaternionic Grassmannians. The comparison also
+  proves the sharp time curvature sign in these cases.
+- For group factors $c=h$, so the joint Hessian result
+  already gives the optimal shift.
+
+For the joint Hessian and removal of the leading cut-locus
+power, Theorems 1.4 and 1.5
 work for $b\ge c-\eta_*(c-h)$ where
 $\eta_*\approx0.5465949596$. The sharpness assertion for
 $\eta_*$ concerns the Euclidean potential kernels with **two
-free endpoints**. It leaves the optimal shift for concavity
-of the fixed-pole kernel open when $c>h$.
+free endpoints**. This is a stronger property than concavity
+in $T$ at a fixed point.
 
-At a cut point of nullity $m$, subtracting
+In this latter range of shifts, at a cut point of nullity $m$, subtracting
 $(m/4)\log(T/(4\pi))$ from $Q_b$ still gives a strictly
 increasing, strictly concave function of $T$. Its limiting
 exponential is the volume of the family of shortest initial
@@ -75,6 +96,7 @@ Use Python 3.12 and python-flint 0.9.0.
 
 ```sh
 python verify/check_time_concavity.py
+python verify/check_changed_clock.py
 ```
 
 The verifier brackets the unique minimizer in Proposition 3.1.
@@ -88,5 +110,18 @@ density. The errors include the omitted spherical harmonics.
 The rational part checks 160 matrices on 40 root systems for
 the two properties used in the coupling. Multiplicity choices
 test the algebra and need not correspond to manifolds.
+It also compares the type-A formulas with the ordinary Weyl
+dimensions and Casimir eigenvalues on 84 AII and 16 EIV modes.
+All 160 spherical points pass the sharp curvature test. For
+135 points the check substitutes the larger Euclidean moment
+in Proposition 7.1. This strengthening is numerical only.
+
+The [rank-two verifier](../verify/check_changed_clock.py)
+constructs spherical polynomials for quaternionic two-planes
+directly from the radial generator. It checks 840 norms by
+exact integration, 72 curvature signs and 360 comparisons
+of the inverse-time derivative at ordered positions, with
+spectral tails included.
+
 These computations test the formulas at finite sets of inputs.
 The proofs are analytic and await independent review.
