@@ -1,0 +1,1545 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Convex log ratios of characters and the mixed Hessian of spherical functions},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\cv}{\operatorname{conv}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\suc}{\succeq}
+\newcommand{\pre}{\preceq}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LA}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\T}{\mathsf T}
+\newcommand{\M}{\mathsf M}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Convex log ratios of characters]{Convex log ratios of characters and the\\
+mixed Hessian of spherical functions}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 33C67, 22E30. Secondary 05E05, 35K08, 60E15}
+\keywords{Schur polynomial, Weyl character, orbital integral, covariance,
+Heckman--Opdam hypergeometric function, Dunkl kernel, heat equation}
+\begin{abstract}
+We characterize the pairs of Schur polynomials whose ratio
+is log convex in logarithmic variables. The difference of the
+two partitions must be weakly decreasing. The criterion holds
+for every Weyl character and, in a range of multiplicities,
+for generalized Bessel and Heckman--Opdam functions with
+continuous parameters. It gives strict covariance comparison
+for tilted weight and orbit measures. In the hypergeometric
+case the criterion works in both arguments. We also prove
+that the mixed Hessian of the logarithm lies in the interior
+of the convex hull of the reflection group. For unitary
+orbital integrals it is a positive doubly stochastic matrix
+after restoring the central direction. The proofs use heat on
+a product of chambers, estimates on second and third derivatives,
+and elliptic comparison up to intersections of walls.
+\end{abstract}
+\maketitle
+
+\section{Character ratios}
+
+For a partition $\lambda$ with at most $n$ parts, including
+trailing zeros, write $s_\lambda$ for the Schur polynomial.
+We use the real exponential coordinates $e^x=(e^{x_1},\ldots,e^{x_n})$.
+The following criterion compares the curvatures of two log
+partition functions.
+
+\begin{theorem}\label{thm:schur}
+For $n\ge2$ and partitions $\lambda,\mu$ the function
+\[
+       f(x)=\log\frac{s_\lambda(e^x)}{s_\mu(e^x)}
+                      \quad(x\in\R^n)
+\]
+is convex if and only if
+\begin{equation}\label{eq:gaps}
+   \lambda_i-\lambda_{i+1}\ge \mu_i-\mu_{i+1}
+                              \qquad(1\le i<n).
+\end{equation}
+Under \eqref{eq:gaps}, put $d=\lambda-\mu$. If $d$ is constant
+then $f(x)=d_1\sum x_i$. Otherwise $\nabla^2 f(x)$ is positive
+definite on $\one^\perp$ at every $x$, and $\nabla f$
+maps $\one^\perp$ diffeomorphically onto the relative interior
+of the convex hull of the permutations of $d$.
+\end{theorem}
+
+For example, increasing the first $1\le j<n$ rows by one box each
+in the sense $\lambda_i=\mu_i+\one_{\{i\le j\}}$ gives the
+gradient image
+\[
+                 0<p_i<1,\qquad \sum p_i=j .
+\]
+Under the probability on semistandard tableaux of a given
+shape proportional to $\exp(x\cdot N)$, let $N_i$ count the
+entries equal to $i$. The difference in the means of $N$
+for the two shapes is $\nabla f$. The difference in the
+covariances is $\nabla^2 f$. Thus adding this column strictly
+increases the variance of \emph{every} nonconstant linear
+statistic of the labels, at all finite tilts, including
+tilts with ties.
+
+The same result holds for the monic Jack polynomials
+$P_\lambda^{(\alpha)}$ in the usual convention with Schur at
+$\alpha=1$, for $0<\alpha\le1$. This range is sharp for a
+criterion valid for all pairs. Indeed for $\alpha>1$ take
+$\lambda=(2),\mu=(1)$ and $x=(r,0,\ldots,0)$. The log ratio is
+\[
+        r+(n-1)\left(\frac{2}{1+\alpha}-1\right)e^{-r}
+           +O(e^{-2r})
+\]
+by the degree two formula, so its second derivative is
+negative for large $r$. These are convergent expansions
+in $e^{-r}$ after the linear term.
+
+We evaluate a Weyl character $\chi_\lambda(e^x)$ by summing the
+real exponentials of the weights with their multiplicities.
+In particular the denominator in a ratio is positive. Identify
+the real Cartan space with its dual by an invariant metric.
+
+\begin{theorem}\label{thm:weyl}
+For an irreducible reduced crystallographic root system with Weyl group $W$ and dominant
+integral weights $\lambda,\mu$,
+\[
+     \log\frac{\chi_\lambda(e^x)}{\chi_\mu(e^x)}
+                \ \text{is convex on the Cartan space}
+       \quad\Longleftrightarrow\quad \lambda-\mu
+                     \ \text{is dominant}.
+\]
+For a nonzero dominant difference $d$ its Hessian is positive
+definite everywhere and its gradient is a diffeomorphism
+onto $\inter\cv(Wd)$. Products give the result factor by
+factor. A central character contributes a linear function.
+\end{theorem}
+
+\subsection*{Comparison with other orders}
+For a finite reflection group the usual majorization
+condition $\mu\in\cv(W\lambda)$ characterizes pointwise
+inequalities between various normalized characters and
+spherical functions. See McSwiggen and Novak \cite{MN}
+and McSwiggen and Sahi \cite{MS,MS2}. For log convexity
+of a ratio we need a cone of \emph{increments}. For instance
+$(3,0,0)$ majorizes $(2,1,0)$, yet subtracting the latter
+from the former violates \eqref{eq:gaps}. Componentwise
+monotonicity of Schur ratios and of generalized Vandermonde
+ratios is studied in \cite{BGKP}. Log concavity of
+normalized Schur polynomials \cite{HMM} involves different
+normalizations and coordinates. Our criterion compares two
+full covariance matrices.
+The proof treats a continuous spectral variable. A second
+result of the same argument has no ordering hypothesis.
+Let $U$ be Haar unitary, $X=\diag(x)$, $Y=\diag(y)$, and
+write
+\begin{equation}\label{eq:hciz}
+                 I(x,y)=\E\exp\tr(X U Y U^*).
+\end{equation}
+\begin{theorem}\label{thm:unitary}
+For all real $x,y\in\R^n$, every entry of the matrix
+\[
+                     \partial_{x_i}\partial_{y_j}\log I(x,y)
+\]
+is strictly positive and every row and column sums to one.
+If $y,z$ have decreasing entries, then $\log(I(x,z)/I(x,y))$
+is convex in $x$ exactly when $z-y$ has decreasing entries.
+The same criterion holds on the full space of Hermitian $X$.
+For a nonconstant decreasing difference the Hessian is positive
+definite on traceless Hermitian matrices.
+\end{theorem}
+Here and below decreasing allows ties. One can also write the
+entry using expectations tilted by the integrand in
+\eqref{eq:hciz}, as
+\[
+     \E_{x,y}|U_{ij}|^2+
+     \Cov_{x,y}\big((U Y U^*)_{ii},(U^*X U)_{jj}\big).
+\]
+In particular the strict sign is for the sum, including
+the response of the law to the tilt.
+
+A related compact heat comparison in \cite[Corollary 10.1]{HM}
+gave a non-strict covariance inequality for a class of orbit
+measures. We use a separate argument here. Smoothing a
+potential by quadratic infima preserves two cones of matrices
+and a sign of a third derivative. Free heat preserves them
+as well. Applying heat to both endpoints allows a sharp
+bound in the convex hull of the whole reflection group.
+Sections~\ref{sec:kernel}--\ref{sec:pass} give these arguments.
+Sections~\ref{sec:strict}--\ref{sec:wall} prove strictness.
+The last sections give the converses, sharp multiplicity
+tests and applications.
+
+\section{Spherical functions and statements}\label{sec:kernel}
+
+Let $E$ be Euclidean of dimension $l\ge1$ and $W$ a finite
+reflection group acting essentially. Take a root system $R$,
+positive roots $R_+$, closed chamber $C$ and open chamber
+$\Omega$. In the rational Dunkl theory we allow all
+finite reflection groups, with $R$ reduced. The hypergeometric
+case uses crystallographic $R$, possibly nonreduced. Write
+$\alpha(x)=\alpha\cdot x$. For a $W$-invariant nonnegative
+multiplicity $k$ set
+\[
+   \gamma=\sum_{\alpha>0}k_\alpha,\qquad
+   \rho=\tfrac12\sum_{\alpha>0} k_\alpha\alpha,\qquad
+   d_k=l+2\gamma .
+\]
+In the rational case we use $\rho=0$ instead. We use either
+of the following pairs $w,\Phi$, with real spectral argument $y$.
+\begin{align*}
+  w(x)&=\prod_{\alpha>0}\alpha(x)^{k_\alpha},
+      &\Phi(x,y)&=J_k(x,y) &&\text{(rational)},\\
+  w(x)&=\prod_{\alpha>0}(2\sinh(\alpha(x)/2))^{k_\alpha},
+      &\Phi(x,y)&=F_{k,y}(x) &&\text{(hypergeometric)}.
+\end{align*}
+Here $J$ is the average of the Dunkl kernel and $F$ the
+Heckman--Opdam function, with real exponent convention as
+in \cite[Sections 3 and 4]{An}. They are real analytic,
+strictly positive, separately $W$-invariant,
+$\Phi(0,y)=1$, and
+\begin{equation}\label{eq:pde}
+  \big(\Delta+2\nabla\log w\cdot\nabla\big)\Phi(\,\cdot\,,y)
+                           = (|y|^2-|\rho|^2)\Phi(\,\cdot\,,y)
+\end{equation}
+on $\Omega$. The kernels can also be specified by the
+ray equations in Lemma~\ref{lem:ray} below. We use
+$\ell(x,y)=\log\Phi(x,y)$ and
+$\bb=\nabla_x\nabla_y^\top\ell$, mapping variations
+in $y$ to variations of $\nabla_x\ell$.
+Write $k_\beta=0$ at absent roots.
+
+\subsection*{Range of multiplicities}
+On each indivisible positive root $\alpha$ put
+$b=k_{2\alpha}$, $s=k_\alpha+b$. Our hypothesis is
+\begin{equation}\label{eq:k}
+   s\ge1,\qquad
+   s(s-1)\ge \theta\,b(1-b),\qquad
+   \theta=\max_{0\le z\le 2/3}\frac{z^3(2-3z)}{3-2z}.
+\end{equation}
+Thus on a reduced system the condition is exactly $k\ge1$.
+We prove necessity of $s\ge1$ for a universal result.
+We leave open the small intervening range for nonreduced
+systems with $0<b<1$. The second inequality in
+\eqref{eq:k} is automatic for geometric multiplicities
+$k_\alpha=m_\alpha/2$ with $s\ge1$, since a nonzero short
+restricted root multiplicity on a doubled line is even.
+Indeed in the noncompact model, for nonzero $Z$ of root
+$2\alpha$, $X\mapsto [Z,\vartheta X]$ on the root space
+of $\alpha$ is skew for the Cartan inner product by
+invariance of the Killing form. Here $\vartheta$ is the Cartan
+involution. The map is injective by the raising operator
+of the $\mathfrak{sl}_2$ triple of $Z$, since
+$\vartheta X$ has negative weight \cite{Hel}. In particular for $b=1/2$ and $k_\alpha>0$
+one has $s\ge3/2$.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:k} and $W$ irreducible.
+For $y,z\in C$ each of the following is equivalent to $z-y\in C$.
+\begin{enumerate}
+\item $x\mapsto \ell(x,z)-\ell(x,y)$ is convex on $E$.
+\item $x\mapsto \ell(z,x)-\ell(y,x)$ is convex on $E$.
+\end{enumerate}
+For $0\ne z-y\in C$ each Hessian is positive definite
+everywhere. Each gradient is a real analytic diffeomorphism
+onto $\inter\cv(W(z-y))$. More precisely, for $y,v\in C\setminus\{0\}$, one has
+\begin{equation}\label{eq:increment}
+      D_v^y\nabla_x^2\ell(x,y)\succ0,\qquad
+      D_v^y\nabla_x^2\big[\ell(y,x)\big]\succ0
+                                     \qquad(x\in E),
+\end{equation}
+where the derivative in $y$ acts on its displayed occurrence.
+If $y=0$ these two derivatives vanish.
+
+Furthermore, without any gap order, for every $x,y\in E$,
+\begin{equation}\label{eq:group}
+                   \bb(x,y)\in\inter\KK,\qquad \KK=\cv W
+                                    \subset\operatorname{End}(E).
+\end{equation}
+For any fixed root system with any nonnegative multiplicities,
+each of the following universal assertions requires $s\ge1$
+on every line.
+\begin{itemize}
+\item The sufficiency of $z-y\in C$ in \textup{(1)}, or in
+\textup{(2)}, for every pair.
+\item $\bb(x,y)\in\KK$ for all $x,y$.
+\end{itemize}
+\end{theorem}
+
+If $W$ is reducible, apply these statements in each factor.
+In \eqref{eq:group} this gives relative interior in the space
+of block diagonal endomorphisms. The Hessians in
+\eqref{eq:increment} vanish in a factor where either input
+has zero projection. Notice that for $J$ the two ratio
+statements agree by symmetry. For $F$ the variables have
+different roles.
+
+For example \eqref{eq:group} implies
+\begin{equation}\label{eq:lip}
+   \nabla_x\ell(x,z)-\nabla_x\ell(x,y)
+                           \in\inter\cv(W(z-y))\qquad (z\ne y)
+\end{equation}
+for arbitrary $y,z$ in an irreducible system, by integration.
+The transpose statement holds as well. Indeed the linear
+span of the orbit of a nonzero vector is $E$, and its
+average is zero. The image of $\inter\KK$ under evaluation
+on the vector is inside the interior of its orbit hull.
+Consequently the two gradients are strict contractions
+in the opposite variable for every $W$-invariant norm.
+The assertion is pointwise, with no uniform constant
+smaller than one.
+
+Here and in the proofs, $\KK$ contains zero in its interior
+in the irreducible case. The average over $W$ is zero, and
+the span of $W$ is an algebra containing the projections
+onto the simple roots. Products along paths in the connected
+simple root diagram give all outer products of pairs of
+simple roots up to nonzero scalars. This proves the span
+assertion and hence the interior claim.
+
+\subsection*{A stronger joint inequality}
+Set $c(y)=1/w(y)$ in the rational case. In the hypergeometric
+case use the Harish-Chandra coefficient
+\begin{equation}\label{eq:c}
+     c(y)=c_0\prod_{\alpha>0}
+       \frac{\Gamma(\alpha^\vee\cdot y+k_{\alpha/2}/2)}
+       {\Gamma(\alpha^\vee\cdot y+k_{\alpha/2}/2+k_\alpha)},
+           \qquad \alpha^\vee=2\alpha/|\alpha|^2,
+\end{equation}
+with $c_0$ chosen so $c(\rho)=1$. On $\Omega^2$ write
+\[
+        L(x,y)=\log w(x)+\ell(x,y)-\log c(y).
+\]
+
+\begin{theorem}\label{thm:joint}
+Under the hypotheses of Theorem~\ref{thm:main}, on $\Omega^2$,
+\begin{equation}\label{eq:joint}
+     D_{(p,q)}\nabla^2 L\succ0
+      \qquad \big((p,q)\in C^2\setminus\{(0,0)\}\big).
+\end{equation}
+Also $\nabla^2(L-x\cdot y)\prec0$. Thus, on $\Omega^2$,
+\begin{equation}\label{eq:curv}
+    \nabla_x^2\ell\prec-\nabla^2\log w(x),\qquad
+    \nabla_y^2\ell\prec\nabla^2\log c(y).
+\end{equation}
+\end{theorem}
+The spectral upper bound in \eqref{eq:curv} is a covariance
+bound for the probability obtained by exponential tilting
+of a Laplace representation of $\Phi$. See
+\cite{Ro,MS2}. We prove the joint negative sign by
+normalizing the heat kernel by a free Gaussian before
+taking a limit.
+
+\section{Heat on a product of chambers}\label{sec:heat}
+
+Use unit inward simple normals $\beta_i$, the matrix $B$ with
+these rows, and the dual basis $v_j=B^{-1}e_j$. Write
+$\LL=\{\sum_{g\in W}a_g(g-I):a_g\ge0\}$, a closed convex cone.
+It consists of matrices $a(Q-I)$ with $a\ge0$ and $Q\in\KK$.
+Note that $\KK$ is closed under multiplication and transpose.
+Call a matrix Metzler if its off-diagonal entries
+are nonnegative. The exponential of such a matrix at
+nonnegative time has nonnegative entries, by first
+adding a large scalar matrix.
+
+Let $V$ be a nonnegative smooth potential on $\Omega$. Suppose
+\begin{align}
+ &D^2 V\suc0,\qquad -D^2 V\in\LL,\qquad
+          -B(D^2 V)B^{-1}\ \text{is Metzler},\label{eq:cond}\\
+ &-D_v D^2 V\suc0 \qquad(v\in C).\label{eq:cond3}
+\end{align}
+The sign $\pre0$ on a symmetric matrix in $\LL$ also follows
+from the orthogonality of $W$. Let $P_t(x,y)$ be Dirichlet
+heat for $\Delta-V$ with Lebesgue measure, and
+\[
+        G_t(u)=(4\pi t)^{-l/2}\exp(-|u|^2/(4t)).
+\]
+One may define $P_t/G_t(x-y)$ by the expectation of
+$\exp(-\int_0^t V)$ on a free bridge from $x$ to $y$,
+with zero weight if it leaves $\Omega$. All Brownian motions
+here have variance rate two. Interior smoothness and symmetry
+follow from the Dirichlet heat equation, or exhaustion by
+smooth interior domains.
+
+\begin{proposition}\label{prop:heat}
+For every $t>0$ put $u=\log P_t$ and $\widehat B=\diag(B,B)$.
+On $\Omega^2$ we have
+\begin{align}
+ &\nabla^2\big(u-\log G_t(x-y)\big)\pre0,\qquad
+  \widehat B(\nabla^2 u)\widehat B^{-1}\ \text{is Metzler},
+                                                        \label{eq:conc}\\
+ &D_{(p,q)}\nabla^2 u\suc0\qquad((p,q)\in C^2),            \label{eq:third}\\
+ &\nabla_x^2 u+I/(2t),\ \nabla_y^2 u+I/(2t)\in\LL,\qquad
+   2t\nabla_x\nabla_y^\top u\in\KK.                       \label{eq:block}
+\end{align}
+The last line holds using just $-D^2 V\in\LL$ for a
+nonnegative smooth $V$ on $\Omega$.
+\end{proposition}
+
+\subsection{A regularization preserving all the signs}
+
+First add $\delta\sum_i(\beta_i\cdot x)^{-2}$ to $V$ on
+$\Omega$, with value $+\infty$ elsewhere, and call the
+result $U$. For $\delta>0$ the extra terms satisfy
+\eqref{eq:cond}--\eqref{eq:cond3}. Indeed
+$-\beta_i\beta_i^\top$ is half a reflection minus half
+the identity, $\beta_j\cdot\beta_i\le0$ for $j\ne i$,
+and $\beta_i\cdot v_j=\delta_{ij}$.
+For $a>0$ put
+\[
+        U_a(x)=\min_z\{U(z)+|x-z|^2/(2a)\}.
+\]
+The unique minimizer $z$ lies inside. With $H=-D^2 U(z)$,
+let $A=(I-aH)^{-1}$. Differentiation of $z+a\nabla U(z)=x$
+gives
+\begin{align}
+        D_x z&=A,\qquad -D^2 U_a=(A-I)/a,\notag\\
+       D^3 U_a[h_1,h_2,h_3]&=D^3 U(z)[Ah_1,Ah_2,Ah_3].
+                                                         \label{eq:moreau}
+\end{align}
+For the tensor identity use $D A=A(a\,D H)A$.
+The matrix $A$ lies in $\KK$ and maps $C$ into $C$.
+Indeed
+\[
+                A=\int_0^\infty e^{-r}\exp(raH)\dd r.
+\]
+Exponentiating $H=c(Q-I)$ gives a convex series of powers
+of $Q\in\KK$, and $BHB^{-1}$ is Metzler.
+This proves all three signs in \eqref{eq:cond}, as well as
+\eqref{eq:cond3}, on the full space for $U_a$.
+Also $0\pre D^2 U_a\pre I/a$. Ordinary convolution of $U_a$
+with a nonnegative smooth compactly supported mollifier
+preserves these linear conditions and gives bounded derivatives
+of all orders at least two. When using just $-D^2 V\in\LL$
+we need only the convex series argument.
+
+\subsection{Free heat and convex constraints}
+
+In $E\oplus E$ consider the logarithm $u_r$ of free heat
+from $e^{u_0}$, where $u_0$ is smooth, concave, bounded above,
+and has bounded derivatives of orders at least two. Write
+$H=D^2u_r$, $T=D^3u_r$ and $\D=\partial_r-\Delta-2\nabla u_r\cdot\nabla$.
+The equations are
+\begin{align}
+ \D H&=2H^2,\label{eq:ric}\\
+ (\D T)[a,b,c]&=2T[Ha,b,c]+2T[a,Hb,c]+2T[a,b,Hc].
+                                                        \label{eq:tensor}
+\end{align}
+They follow by differentiation of
+$\partial_r u_r=\Delta u_r+|\nabla u_r|^2$.
+
+Here are details of the maximum principle we use. On any
+bounded time interval $H,T$ are bounded and $\nabla u_r$
+has at most linear growth, uniformly down to zero. Indeed
+the distribution with density proportional to
+\[
+             \exp\big(u_0(z)-|x-z|^2/(4r)\big)
+\]
+has all centered absolute moments of order $j$ bounded
+by $C_j r^{j/2}$. Around its mode the logarithm drops by
+between $|h|^2/(4r)$ and $(1/(4r)+\|D^2 u_0\|_\infty/2)|h|^2$
+at offset $h$. The mode grows at most linearly in $x$
+by the equation for its gradient and concavity.
+Differentiate the integral in translated coordinates.
+The gradient is the mean gradient of $u_0$ and the Hessian
+is the mean Hessian plus the covariance of the gradient.
+Third derivatives are sums of mean third derivatives, mixed
+covariances of Hessian and gradient and centered third
+moments of the gradient. The claimed bounds follow from
+the moment estimate and the Lipschitz gradient.
+
+For a bounded solution $Z$ with $\D Z=F(r,x,Z)$ a closed
+convex set is preserved if $F$ is tangent or inward at
+each boundary point. We use this when $F$ is uniformly
+Lipschitz on bounded sets in $Z$. For a proof bound the
+distance to the set by $\psi=\eps e^{Ar}(1+|x|^2)$.
+If first contact occurs, take the unit outward normal from
+the nearest point to $Z$ there. The corresponding supporting
+affine functional of $Z$ touches $\psi$ from below.
+Applying $\D$ gives $\D\psi\le C\psi$ from tangency and
+the Lipschitz bound. Linear growth of the drift precludes
+this for large $A$. Boundedness justifies first contact
+on the unbounded domain, and $\eps$ can decrease to zero.
+Tangency here means that every outward supporting normal
+has nonpositive pairing with $F$.
+
+Apply this observation first to \eqref{eq:ric}. If
+$\widehat B H\widehat B^{-1}$ is initially Metzler, this
+persists, since the square of a Metzler matrix has a
+nonnegative entry at any vanishing off-diagonal entry.
+Now consider the closed convex cone
+\[
+       T[h,e,e]\ge0\qquad (h\in C^2,\ e\in E\oplus E).
+\]
+With $H$ frozen, the reaction flow in \eqref{eq:tensor}
+composes each slot with $\exp(2rH)$, which preserves $C^2$.
+This proves tangency and preservation of the tensor cone.
+
+\subsection{The sharp block estimate}
+For an initial Gaussian with log equal up to a constant
+to $-|x-y|^2/(4\tau)$, let $a=1/(2(\tau+2r))$.
+During free heat the Hessian of this log Gaussian is
+\[
+                H^0=a\begin{pmatrix}-I&I\\ I&-I\end{pmatrix}.
+\]
+It solves $(H^0)'=2(H^0)^2$. The constraint $H-H^0\pre0$
+is preserved by \eqref{eq:ric}, since the quadratic form of
+$H^2-(H^0)^2$ vanishes on every vector annihilated by $H-H^0$.
+Indeed the normal cone of the negative semidefinite cone
+at a matrix consists of positive semidefinite matrices
+supported on its kernel.
+
+Define the more detailed variables
+\[
+         A_1=H_{11}+aI,\qquad A_2=H_{22}+aI,\qquad
+         N=H_{12}/a .
+\]
+We claim that $(A_1,A_2,N)\in\LL\times\LL\times\KK$
+is preserved. Using $a'=-4a^2$ gives
+\begin{align*}
+ \D A_1&=2A_1^2-4a A_1+2a^2(NN^\top-I),\\
+ \D A_2&=2A_2^2-4a A_2+2a^2(N^\top N-I),\\
+ \D N&=2(A_1N+NA_2).
+\end{align*}
+If $A=c(Q-I)\in\LL$ then $A^2=c^2(Q^2-I)-2cA$ is
+tangent or inward. The two product terms with $N$ in the
+first two equations belong to $\LL$ after subtracting $I$.
+For the last equation, left and right multiplication of
+$N$ by $\exp(2rA_i)$ preserve $\KK$. This proves the
+claim by the same maximum principle. In particular no
+third derivative sign enters this estimate.
+
+\subsection{The limit}
+\begin{proof}[Proof of Proposition~\ref{prop:heat}]
+Start with $G_\tau(x-y)$ and evolve by free heat on the
+product for total time $t/2$, interspersing multiplication
+by $\exp(-h(\widetilde U(x)+\widetilde U(y)))$ on a uniform
+mesh of width $h$, where $\widetilde U$ is the smooth
+regularization above. The free time alone enters $a$.
+The initial Hessian is $H^0$, with the Metzler property
+in the simple coordinates, and the third derivative is zero.
+All constraints just proved are preserved at multiplications
+by \eqref{eq:cond}--\eqref{eq:cond3}. In particular the
+functions remain log concave, with the growth bounds
+needed for the next free step. For higher bounded derivatives
+of $u_r$ use the same differentiation of translated
+integrals as for order three. In each cumulant of order
+at least two one can center the gradient factors.
+
+For fixed mesh first remove the ordinary mollification, then
+send the parameter of the quadratic infimum to zero and
+finally $\delta$ to zero. Indeed $U_a\uparrow U$ by lower
+semicontinuity and the quadratic penalty. At each mesh point
+the resulting weight is $\exp(-hV)$ inside and zero outside.
+Bounded convergence applies to the Gaussian integrals.
+On refining a dyadic mesh, the resulting function tends to
+\[
+    \int_{\Omega^2} P_{t/2}(x,z)\,G_\tau(z-z')\,
+                        P_{t/2}(y,z')\dd z\dd z'.
+\]
+This follows by using the two independent Brownian paths
+from $x,y$. A path that hits a wall before the final time
+crosses it almost surely, by the one-dimensional strong
+Markov property in a normal direction. A path staying
+inside has compact range there. Letting $\tau\downarrow0$
+gives $P_t(x,y)$ by the Gaussian approximate identity in
+$L^2$ and the semigroup property, since $P_{t/2}\le G_{t/2}$.
+
+At all stages the logarithms converge locally uniformly in
+$\Omega^2$ since they are concave with finite pointwise limit.
+The closed convex differential constraints therefore pass
+through these limits. For example test each supporting
+linear inequality against nonnegative compactly supported
+smooth functions, integrating derivatives by parts.
+The final function is smooth inside and $a$ tends to $1/(2t)$.
+If only the last line is desired one still has the comparison
+$H\pre H^0$ by concavity of the added log factors. This
+proves the proposition.
+\end{proof}
+
+\section{From heat to spherical functions}\label{sec:pass}
+
+\subsection{The potentials}
+For the two choices of $w$,
+$\Delta w/w=|\rho|^2+V$ with
+\begin{align}
+ V_{\rm rat}(x)&=\sum_{\alpha>0}
+    k_\alpha(k_\alpha-1)|\alpha|^2/\alpha(x)^2,\notag\\
+ V_{\rm hyp}(x)&=\sum_{\alpha>0}
+   \tfrac14|\alpha|^2 k_\alpha(k_\alpha+2k_{2\alpha}-1)
+             \csch^2(\alpha(x)/2).\label{eq:potential}
+\end{align}
+Here and below the rational multiplicity on a doubled line
+is the sum, using only the indivisible roots in the rational
+system. To see these formulas expand
+$\Delta\log w+|\nabla\log w|^2$. In the rational case the
+cross terms have at most simple poles on any root hyperplane,
+which disappear by reflection symmetry. Homogeneity then
+makes their sum zero. In the hypergeometric case the terms
+on a single line give the indicated double poles and a
+constant, using $2\coth r\coth(2r)=1+\coth^2 r$.
+The cross terms on distinct lines have at most simple
+poles along $\alpha(x)=2\pi\mathrm i m$, $m\in\mathbb Z$.
+Reflection in that affine plane preserves their sum
+by crystallographic integrality and periodicity.
+Thus the poles cancel. More explicitly, in exponential
+simple root variables the sum is rational with only
+binomial denominators. Cancellation at generic points
+of each divisor makes it a Laurent polynomial. Along
+any regular real ray all the hyperbolic cotangents stay bounded at infinity, so this polynomial is
+constant. Taking limits in the positive chamber gives
+the full constant $|\rho|^2$.
+
+\begin{lemma}\label{lem:potential}
+Under \eqref{eq:k} both potentials are nonnegative and
+satisfy \eqref{eq:cond}--\eqref{eq:cond3}.
+\end{lemma}
+\begin{proof}
+On a doubled line the hyperbolic contribution divided by
+$|\alpha|^2/4$ is, with $r=\alpha(x)/2$,
+\begin{equation}\label{eq:pair}
+     f(r)=s(s-1)\csch^2 r+b(1-b)\sech^2 r .
+\end{equation}
+If $b\ge1$, expand $\sech^2 r=\csch^2 r-4\csch^2(2r)$
+to obtain a nonnegative combination of two squared
+hyperbolic cosecants. If $0\le b<1$ the positive part
+of $(\sech^2 r)'''/(-(\csch^2 r)''')$ is exactly the
+positive part of the expression in \eqref{eq:k} at
+$z=\tanh^2 r$. Thus $f'''\le0$. Decay at infinity gives
+$f''\ge0$, $f'\le0$, $f\ge0$ as well. The rational terms
+have these signs immediately.
+
+Write the resulting sum as $\sum f_\alpha(\alpha(x))$ over
+indivisible positive roots. Then $-D^2 V\in\LL$ since
+$-\alpha\alpha^\top$ is a positive multiple of the root
+reflection minus the identity. The third derivative condition
+uses $\alpha(v)\ge0$. For the Metzler condition, fix $i\ne j$
+and compute $\beta_i\cdot D^2 V v_j$.
+The term along $\beta_i$ is zero. Pair every other root with
+its reflection in $\beta_i^\perp$, retaining positive roots.
+The reflected root has the same value on $v_j$, which is
+nonnegative. Of a pair, the root with larger value on $x$
+has positive inner product with $\beta_i$ and the smaller
+second derivative coefficient. Fixed roots give zero.
+Hence the desired off-diagonal entry of $B D^2 V B^{-1}$
+is nonpositive.
+\end{proof}
+
+\subsection{A ray estimate}
+We record some elementary estimates for the special
+functions, including when multiplicities vanish.
+For $x\in E$ write $x^+$ for its representative in $C$.
+
+\begin{lemma}\label{lem:ray}
+For both kernels and all nonnegative multiplicities,
+\begin{align}
+ |\ell(x,y)-\ell(x,z)|&\le |x|\,|y-z|,\label{eq:lips}\\
+ \lim_{R\to\infty}\ell(x,Ry)/R&=x^+\cdot y^+ .\label{eq:slope}
+\end{align}
+If $y_\eps\to y$, the hypergeometric functions satisfy
+\begin{equation}\label{eq:scale}
+      F_{k,y_\eps/\eps}(\eps x)\longrightarrow J_k(x,y)
+                  \qquad(\eps\downarrow0),
+\end{equation}
+with multiplicities combined on each rational line.
+\end{lemma}
+\begin{proof}
+Use the nonsymmetric kernels $G_y$ before taking their
+$W$-average in the first variable. Applied to $u_g(t)=G_y(tgx)$
+the first-order equations in \cite[Sections 3.1 and 4.1]{An}
+give, with $s_\alpha$ the reflection,
+\begin{align}
+ u_g'&=(y+\rho)\cdot gx\,u_g
+       +\sum_{\alpha>0} k_\alpha\,r_\alpha(t,gx)
+                           (u_{s_\alpha g}-u_g),\qquad u_g(0)=1,
+                           \label{eq:ray}\\
+ r_\alpha(t,a)&=1/t\quad\text{or}\quad
+                      \alpha(a)/(1-e^{-t\alpha(a)}),\notag
+\end{align}
+respectively, with value $1/t$ at $\alpha(a)=0$.
+All rates are nonnegative. Comparison with scalar
+exponentials gives upper and lower bounds from the
+largest and smallest diagonal growth rates $(y+\rho)\cdot gx$.
+One may start at any $\eta>0$ and then let $\eta\downarrow0$.
+This also gives uniqueness among solutions continuous at
+zero. Comparing after a change of $y$ by the factor
+$\exp(\pm t|x|\,|y-z|)$ proves \eqref{eq:lips}.
+
+For $Ry$ take a maximizing $g$ for $y\cdot gx$. Its
+component is bounded below by a positive constant at $t=1/R$
+for $R\ge1$. From $1/R$ to $1$ discard the incoming
+terms. The integral of the outgoing rates is at most
+$\gamma\log R+O_x(1)$, since each rate differs from
+$1/t$ by a bounded function. The lower bound from this
+component in the average, and the scalar upper bound,
+prove \eqref{eq:slope}. For \eqref{eq:scale} the diagonal
+growth rates converge to $y\cdot gx$ and the rates differ
+from $1/t$ by $O_x(\eps)$ uniformly for $0<t\le1$.
+Subtract the two systems. Their difference has zero initial
+data and uniformly vanishing forcing, so the same comparison
+gives uniform convergence.
+\end{proof}
+
+\subsection{Identification and passage to the limit}
+From now through Section~\ref{sec:wall} we impose \eqref{eq:k}.
+In particular $w$ vanishes on every wall. Equation
+\eqref{eq:pde} becomes
+\begin{equation}\label{eq:log}
+             \Delta_x L+|\nabla_x L|^2=V(x)+|y|^2.
+\end{equation}
+
+\begin{lemma}\label{lem:limit}
+On $\Omega^2$,
+\begin{equation}\label{eq:drift}
+        \lim_{t\to\infty}
+         \frac{P_t(x,2ty)}{G_t(x-2ty)}
+                        = A\exp\big(L(x,y)-x\cdot y\big).
+\end{equation}
+Here $A>0$ is constant, equal to one in the hypergeometric
+case.
+\end{lemma}
+\begin{proof}
+In the rational case the exact heat formula is
+\begin{equation}\label{eq:dunkl}
+    P_t(x,z)=a_k(2t)^{-d_k/2}w(x)w(z)
+       e^{-(|x|^2+|z|^2)/(4t)}J_k(x,z/(2t))
+\end{equation}
+for a positive normalization $a_k$. To justify the
+Dirichlet choice, take rational Dunkl heat on invariant
+functions, as in \cite[Proposition 3.15]{An}. The chamber
+measure is proportional to $w^2\dd x$ and the kernel is
+averaged over $W$. Conjugation by $w$ gives the right
+side of \eqref{eq:dunkl}, with the initial identity on
+smooth compactly supported functions in $\Omega$.
+For such initial data $f$ the solution is bounded by
+$w(x)\|f/w\|_\infty$, by positivity and preservation
+of constants before conjugation. It thus vanishes at
+the walls, with at most polynomial growth at infinity.
+Stopping Brownian motion on interior exhaustions with
+killing $V\ge0$ identifies it with Dirichlet heat.
+Substituting $z=2ty$ proves \eqref{eq:drift} even before
+taking a limit.
+
+For the hypergeometric potential, the bridge expectation
+on the left of \eqref{eq:drift} tends to
+\begin{equation}\label{eq:surv}
+ \E\left[\one_{\{X_r\in\Omega\ \forall r\ge0\}}
+       \exp\left(-\int_0^\infty V(X_r)\dd r\right)\right],
+       \qquad X_r=x+2ry+Z_r
+\end{equation}
+where $Z$ is Brownian motion starting at zero. Indeed
+use $x+(2y-x/t)r+Z_r-(r/t)Z_t$ up to $t$.
+There is uniform convergence on compact intervals.
+A path hitting a wall crosses it almost surely, and by
+$Z_r/r\to0$ all the simple root coordinates of both paths
+are at least a positive constant times $r$ for all large
+$r$ in their time intervals and large $t$. This gives
+integrable exponential tails for $V$ on surviving paths.
+It proves the assertion by bounded convergence.
+
+For generic $y\in\Omega$, put $h(x)=\exp(L(x,y)-x\cdot y)$.
+It vanishes continuously at the walls and satisfies
+$(\Delta+2y\cdot\nabla-V)h=0$ by \eqref{eq:log}.
+The Harish-Chandra expansion
+\cite[Proposition 4.7]{An} gives $h(x)\to1$ as the least
+simple gap of $x$ tends to infinity. Indeed
+$w(x)e^{-\rho\cdot x}\to1$, the leading term of
+$F_{k,y}(x)$ is $c(y)e^{(y-\rho)\cdot x}$, and the
+convergent series for the other exponents are suppressed
+by the gaps. On the whole chamber $h$ grows at most
+polynomially, by the ground function bound and exponential
+estimate in \cite[Proposition 4.8]{An}.
+Stopping at the walls or time $r$ thus gives $h(x)$
+as the expectation with the killing factor up to $r$
+and terminal value $h(X_r)$ on surviving paths.
+To let $r\to\infty$, the event that a simple gap at time
+$r$ is less than $r\min_i(\beta_i\cdot y)$ has exponentially
+small probability, which absorbs the polynomial bound.
+This gives \eqref{eq:surv}. It extends to every $y\in\Omega$
+by continuity. For the expectation, couple nearby drifts
+by the same Brownian motion and use the same crossing
+and tail arguments. This proves \eqref{eq:drift}.
+\end{proof}
+
+Consequently, in $\Omega^2$,
+\begin{align}
+ &\nabla^2(L-x\cdot y)\pre0,\qquad
+           D_{(p,q)}\nabla^2 L\suc0 \qquad(p,q\in C), \label{eq:weak}\\
+ &H=\nabla_x^2 L\in\LL,\qquad BHB^{-1}\ \text{is Metzler},
+       \qquad \bb\in\KK .                              \label{eq:weak2}
+\end{align}
+Indeed change the second variable in Proposition~\ref{prop:heat}
+by the factor $2t$ and subtract the free log Gaussian.
+The subtracted function is quadratic. The mixed derivative
+of the subtracted function in the new coordinates is $I$.
+Use local uniform convergence of the concave logarithms
+and the same distributional passage as before. In particular
+the inequalities involving derivatives of $\ell$ alone
+extend to closed chambers by continuity. The mixed matrix
+constraint extends to all $x,y$ because left and right
+multiplication by $W$ preserve $\KK$.
+
+\section{Strictness in the interior}\label{sec:strict}
+
+Assume $W$ irreducible. Any two nonzero vectors in $C$
+have strictly positive inner product. Indeed the Gram
+matrix of the simple normals is positive definite with
+nonpositive off-diagonal entries and connected diagram.
+Its inverse has strictly positive entries by expanding
+the inverse about a sufficiently large scalar matrix.
+This inverse is the Gram matrix of the $v_j$.
+
+It is convenient to use
+\[
+  \LA=\Delta_x+2\nabla_x L\cdot\nabla_x,\quad
+  \HH=D^2 L,\quad D=\diag(I,0),\quad
+  \T_v=D^x_v\HH .
+\]
+Here $\HH$ is the full Hessian in $(x,y)$. Both $\T_v$
+and the first block row $D\HH$ are smooth for $x\in\Omega$
+and all $y\in E$, since the term involving $c$ disappears.
+For these quantities we can always use
+$\log w(x)+\ell(x,y)$ instead of $L$. In particular
+$\T_v\suc0$ when $v\in C$ by \eqref{eq:weak} and symmetry
+in the spectral argument under $W$. Differentiating
+\eqref{eq:log} three times gives
+\begin{equation}\label{eq:T}
+   \LA\T_v+2\T_{Hv}
+      +2\big(\HH D\T_v+\T_v D\HH\big)
+                         =\diag(D_v\nabla^2 V,0)\pre0
+                       \qquad (v\in C).
+\end{equation}
+In the term $\T_{Hv}$ the direction is evaluated pointwise.
+
+\begin{lemma}\label{lem:interior}
+For $x\in\Omega$, $y\in E$, and $0\ne v\in C$ we have
+$\T_v\succ0$.
+\end{lemma}
+\begin{proof}
+The expansion at zero is
+\begin{equation}\label{eq:zero}
+       \ell(x,y)=\frac{|y|^2-|\rho|^2}{2d_k}|x|^2+O_y(|x|^3).
+\end{equation}
+The linear term vanishes and the quadratic term is scalar
+by invariance and irreducibility. Apply \eqref{eq:pde}
+along an interior ray to find the coefficient. Analyticity
+allows differentiation of this expansion.
+
+Fix $y$, $u\in\Omega$, and take $x=r u$ with $r$ small.
+The $xx$ block of $\T_v$ is
+\[
+   \frac{2}{r^3}\sum_{\alpha>0}
+     \frac{k_\alpha\alpha(v)}{\alpha(u)^3}\alpha\alpha^\top+O(1).
+\]
+The roots with $k_\alpha\alpha(v)>0$ span $E$.
+Their span contains a simple root direction, and is invariant
+under reflections fixing $v$. Every other simple direction
+on which $v$ is nonzero is already included. Thus the span
+is invariant under all simple reflections and is nonzero.
+The $yy$ block is $(2r\,u\cdot v/d_k)I+O(r^2)$
+and the off-diagonal blocks are bounded, by \eqref{eq:zero}.
+The Schur complement is therefore positive for small $r$.
+This gives a common interior ball of strictness for all
+$v=v_j$.
+
+We give the comparison argument, which will also be used
+near the walls. Center a closed ball of radius $R$ at a
+point $a$ where all these matrices are positive definite,
+keeping the ball inside $\Omega$. On a small concentric
+ball of radius $r_0>0$ the same holds. Put
+\begin{equation}\label{eq:bar}
+        \psi(x)=\eps\big(e^{-M|x-a|^2}-e^{-MR^2}\big).
+\end{equation}
+For any prescribed $K$, large $M$ gives
+\[
+       \Delta\psi>K(\psi+|\nabla\psi|)
+                  \qquad(r_0\le|x-a|\le R),
+\]
+since the exponential in $x$ has Laplacian factor
+$4M^2|x-a|^2-2Ml$. Take $\eps$ small enough for
+$\T_{v_j}\suc\psi I$ on the inner ball.
+
+If this comparison fails, minimize
+$e^\top\T_{v_j}e-\psi$ over the closed ball, unit vectors
+and indices. At a negative minimum $-\eta$ in the annulus
+we have $\T_{v_j}e=\lambda e$ with
+$\lambda=\psi-\eta\in[0,\psi]$. Since
+$Hv_j+K_1v_j\in C$ for a common constant $K_1$ on the ball
+by \eqref{eq:weak2}, $\T_{Hv_j}\suc-K_1\T_{v_j}$.
+Now \eqref{eq:T}, with $e$ held fixed, implies
+$\Delta\psi\le K_2(\psi+|\nabla\psi|)$, a contradiction
+for $M$ chosen large enough. Thus positivity extends
+to the open ball. A chain of balls along a segment inside
+$\Omega$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+For $q\in C\setminus\{0\}$ consider $g=D_q^y\ell(x,y)$,
+$y\in\Omega$. The $xx$ Hessian of $g$ is nonnegative on
+$E$ by \eqref{eq:weak} and reflections in $x$. Its value
+at $x=0$ is $2(y\cdot q)I/d_k\succ0$ by \eqref{eq:zero}.
+Thus $\nabla_x g=\bb q$ is nonzero for every $x\ne0$
+by integration along rays. For $x\in C$ it belongs to
+$C$, by convexity of $g$ and its reflection symmetry.
+Indeed the derivative normal to a reflecting plane
+vanishes on that plane and is nondecreasing along each
+normal line.
+
+Write $S=D_q^y\HH\suc0$. Its equation is
+\[
+     \LA S+2\T_{\bb q}+2(\HH D S+S D\HH)=0 .
+\]
+At a null vector of $S$ the last two products vanish
+as quadratic forms and the first term is nonnegative
+by a scalar minimum. The middle term is positive definite
+by Lemma~\ref{lem:interior}. This proves $S\succ0$ and
+hence \eqref{eq:joint}. The first inequality of
+\eqref{eq:weak} must now be strict, since moving a positive
+distance farther into the chamber strictly increases the
+Hessian. This proves all assertions.
+\end{proof}
+
+\section{Intersections of reflection walls}\label{sec:wall}
+
+We prove the strict derivative assertions and the mixed
+matrix assertion of Theorem~\ref{thm:main} on all faces.
+In the following formulas, sum over the distinct positive
+root directions. For each direction take the unit normal
+$n$, $h(x)=n\cdot x$ and $k_h$ the sum of the multiplicities
+on that line. On compact subsets of $C$, with fixed $y$,
+\begin{align}
+  \nabla_x L&=\sum_h k_h n/h(x)+O(1),&
+  H&=-\sum_h k_h nn^\top/h(x)^2+O(1).\label{eq:sing}
+\end{align}
+These identities are used in the interior, with smooth
+remainders up to the walls. They apply to all $y$ after
+discarding the $x$-independent term. In comparison arguments
+center the ball in \eqref{eq:bar} at $a\in\Omega$.
+Near any plane $h=0$, its contribution to
+$2\nabla_x L\cdot\nabla\psi$ is nonnegative when
+$0<h(x)\le h(a)$. In particular the full drift term is
+bounded below by $-K|\nabla\psi|$ on the ball in $\Omega$.
+
+\subsection{Derivatives in the spectral direction}
+
+Fix $y,q\in C$ both nonzero. Put $g=D_q^y\ell$, $P=\nabla_x^2 g$,
+$z=\nabla_x g$. We have $P\suc0$ everywhere by continuity,
+$P(0)\succ0$ and $z(x)\in C$ on $C$ as above. Also
+\begin{align}
+     \LA P+2(HP+PH)+R_z=0,\qquad R_v=2D^x_v H\suc0
+                                        \quad(v\in C),\label{eq:P}\\
+     h(z(x))=\int_0^{h(x)} n^\top P(p+r n)n\dd r,\qquad
+                          p=x-h(x)n .                  \label{eq:normal}
+\end{align}
+Equation \eqref{eq:P} is the first diagonal block of
+the spectral derivative equation, extended to the walls
+in $y$. Formula \eqref{eq:normal} uses reflection symmetry.
+
+Choose a center $a$ close enough to zero to have $P\succ0$
+on an inner ball. Use \eqref{eq:bar} with $R$ arbitrarily
+large. If $P\suc\psi I$ fails on the intersection of the
+closed ball with $C$, take a negative minimum $-\eta$ of
+$e^\top P e-\psi$ over this set and all unit $e$.
+Write $\chi=\psi-\eta$. Then $P\suc\chi I$ on the
+\emph{entire} space. Indeed folding a point into $C$
+can only decrease its distance to $a$, and the eigenvalues
+are preserved. One can successively reflect across a
+violated wall, strictly decreasing distance at each step
+on a finite orbit. Outside the ball $\chi<0$.
+A touching point cannot be on a wall. If it were,
+the reflected unit vector would touch as well.
+The gradients of the two scalar forms at the point
+are reflections of one another and both equal $\nabla\psi$,
+which has nonzero normal component there.
+
+At an interior minimum let $\lambda=\chi(x)\ge0$, so
+$P e=\lambda e$. We give the needed uniform bound as the
+minimum approaches any number of walls. By \eqref{eq:sing},
+\[
+      R_{v_j}=\sum_h
+        \frac{4k_h h(v_j)}{h(x)^3}nn^\top+O(1).
+\]
+Write $z=\sum_j b_j v_j$, $b_j\ge0$. Choose $K_0$ with
+$K_0 h(v_j)\ge\max_{C\cap\overline B(a,R)} h$ whenever
+$h(v_j)>0$. Put $\widetilde b_j=\min(b_j,K_0\lambda)$.
+For each $h$,
+\[
+    \sum_j\widetilde b_j h(v_j)
+                    \ge\min\{h(z),\lambda h(x)\}.
+\]
+Indeed if any positive contribution is reduced, its
+new value alone suffices. By positivity of $R_{v_j}$,
+retaining just these coefficients gives a lower bound,
+and now the bounded remainders cost only $O(\lambda)$.
+Thus
+\begin{equation}\label{eq:cap}
+ e^\top\big(2(HP+PH)+R_z\big)e
+ \ge -K_1\lambda-
+       \sum_h\frac{4k_h(n\cdot e)^2}{h(x)^3}
+                           \big(\lambda h(x)-h(z)\big)_+ .
+\end{equation}
+
+For $r=h(x)\le h(a)/2$, the function $\psi(p+s n)$
+is increasing and convex on $0\le s\le r$ for sufficiently
+large $M$, uniformly in $h$. By \eqref{eq:normal}
+and the comparison on the full space,
+\[
+  \lambda r-h(z)
+       \le\int_0^r\big(\chi(x)-\chi(p+s n)\big)\dd s
+       \le \tfrac12 r^2\partial_n\psi(x).
+\]
+The corresponding error in \eqref{eq:cap} is therefore
+at worst $-2k_h\partial_n\psi(x)/r$. It is compensated
+by the drift in $\LA$ from the same plane. All remaining
+terms in the drift and \eqref{eq:cap} cost at most
+$K_2(\psi+|\nabla\psi|)$. Using the scalar minimum in
+\eqref{eq:P} yields $\Delta\psi\le K_3(\psi+|\nabla\psi|)$
+on the annulus. The constants are independent of $M,\eps$.
+This is impossible for large $M$. Hence $P\succ0$
+everywhere, by arbitrary choice of $R$ and reflection.
+
+\subsection{Derivatives in the spatial direction}
+
+Fix $x_0\in C\setminus\{0\}$, $0\ne v\in C$, and arbitrary
+$y$. We seek strict positivity of the $yy$ block of
+$\T_v$ at $x_0$. Replace $v$ by its average under the
+stabilizer of $x_0$. This leaves that block unchanged
+at $x_0$, since $\ell$ is invariant in $x$. The average
+is nonzero by its positive inner product with $x_0$.
+It still lies in $C$. In fact it is the projection of
+$v$ onto the common tangent space of the simple walls
+through $x_0$. It subtracts from $v$ a nonnegative
+combination of their normals, by the inverse Gram matrix
+argument, hence increases or preserves all other simple
+coordinates. Write $v$ for this tangent vector.
+
+Use a ball as in \eqref{eq:bar} containing $x_0$ in its
+interior, small enough to meet only reflection planes
+through $x_0$. Then $\T_v$ is smooth up to the walls
+there, by \eqref{eq:sing} and tangency. Also $Hv$ is
+bounded, and $Hv+K_1 v\in C$ throughout the open chamber
+in the ball, for some finite $K_1$. Indeed on coordinates
+where $\beta_i\cdot v=0$ this follows from the Metzler
+condition. On the others use boundedness.
+
+Let $J=\diag(0,I)$ be the spectral projection in the
+product space. Compare $\T_v$ to $\psi J$, choosing
+the inner ball and $\eps$ by Lemma~\ref{lem:interior}.
+At a negative minimum $-\eta$ of the difference as a
+quadratic form on unit vectors, write $e=(u,b)$, so
+\[
+    \T_v e=\psi J e-\eta e,\qquad 0<\eta\le\psi |b|^2 .
+\]
+As before a wall minimum is impossible. Locally we can
+reflect across each wall through the touching point
+since $v$ is fixed by all those reflections. The
+comparison extends to a full neighborhood by folding,
+and the touching gradients would force $\nabla\psi$
+to be tangent to the wall since $b\ne0$.
+
+At an interior minimum,
+$\T_{Hv}\suc-K_1\T_v$ and
+\[
+  e^\top(\HH D\T_v+\T_v D\HH)e
+     =-2\eta\big(u^\top H u+u^\top\bb b\big)\ge-K_2\eta ,
+\]
+since $H\pre0$ and $\bb$ is bounded. Thus \eqref{eq:T}
+gives $(\LA\psi)|b|^2\le K_3\psi |b|^2$.
+Using the drift bound after \eqref{eq:sing} contradicts
+the choice of $M$. This proves the second strict sign in
+\eqref{eq:increment}, after exchanging variable names.
+When the differentiated argument is zero the derivative
+vanishes by invariance.
+
+\subsection{Interior of the group hull}
+We now prove \eqref{eq:group}. From \eqref{eq:log}
+\begin{equation}\label{eq:Bpde}
+                 \LA\bb+2H\bb=0 .
+\end{equation}
+Fix $y$. Let $\varphi$ be any nonzero linear functional
+on matrices with maximum $m$ on $\KK$. Then $m>0$ and
+$p=m-\varphi(\bb)\ge0$. On a compact interior set,
+write $H=\sum_g a_g(g-I)$ with $a_g\ge0$, $a_I=0$,
+using \eqref{eq:weak2}. The sum of the coefficients is
+bounded by a constant times $-\tr H$, because
+$\tr(I-g)>0$ for every $g\ne I$. Since $g\bb\in\KK$,
+\[
+            \LA p=2\varphi(H\bb)\le 2\sum_g a_g\,p .
+\]
+The strong minimum principle gives $p>0$ on $\Omega$
+since $p(0)=m$ by invariance and continuity.
+
+Suppose $\bb(x_0,y)$ is on the boundary for some
+$x_0\in C$. Take a supporting $\varphi$, then average
+it over left multiplications by the stabilizer $W_0$
+of $x_0$. This preserves the maximum $m$ and equality
+at $x_0$, since $g\bb(x_0,y)=\bb(x_0,y)$ for $g\in W_0$.
+Now only $g\notin W_0$ contribute to $\varphi(H\bb)$.
+Their total coefficient stays bounded near $x_0$.
+Indeed $-x_0^\top H x_0$ is bounded by \eqref{eq:sing},
+and $x_0^\top(I-g)x_0=|x_0-gx_0|^2/2>0$ for these
+finitely many $g$. Thus $\LA p\le Kp$ up to the walls
+from within, with bounded $K$.
+Apply \eqref{eq:bar} on a small ball as in the preceding
+subsection. A negative minimum of $p-\psi$ cannot be on
+a wall, since $p$ is invariant under $W_0$ and $\psi$
+has positive inward derivative there. An interior minimum
+gives $\LA\psi\le K\psi$, again impossible.
+We conclude $p(x_0)>0$, a contradiction.
+This proves \eqref{eq:group} by reflection in $x$.
+
+\section{Necessity, gradient images and sharpness}\label{sec:sharp}
+
+\subsection{Growth and the order on increments}
+We first complete the assertions for \eqref{eq:k}.
+For either log ratio $f$ in Theorem~\ref{thm:main},
+a nonzero difference $d=z-y\in C$ gives a positive definite
+Hessian by integrating \eqref{eq:increment} on the segment.
+Only the starting point could have zero differentiated
+argument. The assertion for zero difference is immediate.
+
+For arbitrary $y,z\in C$ we have for every $a\in E$
+\begin{equation}\label{eq:rec}
+                 \lim_{R\to\infty}\frac{f(Ra)}R
+                                                =a^+\cdot d .
+\end{equation}
+For the second ratio this is \eqref{eq:slope}, hence it
+also holds for the first rational ratio by symmetry.
+For the first hypergeometric ratio take $a$ regular and
+$y,z$ generic interior first. The Harish-Chandra expansion
+used in Lemma~\ref{lem:limit} gives \eqref{eq:rec} directly.
+Estimate \eqref{eq:lips} extends this to all $y,z\in C$.
+Finally \eqref{eq:group} gives a global Lipschitz constant
+$|d|$ for $f$ by integration. Thus the normalized functions
+in \eqref{eq:rec} are equi-Lipschitz, proving the extension
+to all $a$ and uniform convergence on the unit sphere.
+
+If $f$ is convex, \eqref{eq:rec} is a convex function of
+$a$. At a relative interior point of each simple wall its
+slope increases across the wall by $2\beta_i\cdot d$ in
+the inward unit direction. Thus $d\in C$ is necessary.
+If $0\ne d\in C$, the limit in \eqref{eq:rec} is the
+support function of $\cv(Wd)$. Each point $p$ of the
+interior of that body therefore makes $f(x)-p\cdot x$
+coercive. Its minimizer is unique and satisfies
+$\nabla f=p$. Conversely every gradient belongs to that
+interior by \eqref{eq:lip} and its transpose. Positive
+definiteness gives the asserted analytic inverse.
+In particular one obtains the identity
+\begin{equation}\label{eq:volume}
+             \int_E\det\nabla^2 f(x)\dd x
+                                  =\vol_l\big(\cv(Wd)\big).
+\end{equation}
+The support value in direction $d$ also rules out a uniform
+Lipschitz factor below one for the opposite-variable
+gradient comparison in Euclidean norm. The same argument
+uses a norming functional for $d$ for any $W$-invariant norm.
+
+\subsection{A failed wall test below multiplicity one}
+We now allow arbitrary nonnegative $k$. On a single
+rational line of multiplicity $0\le k<1$ put
+$A(r)=\log J_k(1,r)$. For $k=0$ this is $\log\cosh r$.
+For $0<k<1$,
+\[
+    A(r)=r-k\log r+\mathrm{const}
+                  -\frac{k(k-1)}{2r}+O(r^{-2})
+                                              \quad(r\to+\infty).
+\]
+The expansion holds with differentiated remainders. Indeed
+$J_k$ on this line is the normalized integral of
+$e^{ru}(1-u^2)^{k-1}$ on $[-1,1]$, as follows by
+integration by parts in the rank-one equation. After
+extracting $e^r$ expand $(2-(1-u))^{k-1}$ near $u=1$
+and integrate the resulting powers of $1-u$.
+Differentiating the remaining integral inserts powers of
+$u-1$, giving the corresponding extra powers of $1/r$.
+
+For $b>a>0$, the second derivative of
+$A(bx)-A(ax)$ is strictly negative for large $x$.
+Also $A'(r)+rA''(r)>1$ for large $r$. For $k>0$ its
+leading excess is $-k(k-1)/(2r^2)$, and for $k=0$
+these signs follow directly from the hyperbolic cosine.
+Thus both assertions fail in rank one.
+
+Here is the localization needed to detect a single deficient
+wall whatever the other multiplicities. The argument uses
+only rational heat.
+
+\begin{lemma}\label{lem:onewall}
+For general $k\ge0$ let $Q_t(x,z)$ be the right side
+of \eqref{eq:dunkl} with its rational Dunkl heat normalization.
+Let $n$ be an inward simple unit normal, $h(x)=n\cdot x$,
+and $u$ in the relative interior of that wall in rank at
+least two. For $h(x),h(z)>0$ and fixed $t>0$,
+\[
+              Q_t(Ru+x,Ru+z)\longrightarrow Q_t^*(x,z)
+                                               \qquad(R\to\infty),
+\]
+where $Q_t^*$ is the product of free tangential heat
+and the rank-one formula in the normal variable using
+the multiplicity $k_*$ of that wall.
+\end{lemma}
+\begin{proof}
+For small multiplicities we make no Dirichlet assumption.
+Divide $Q_t$ and $Q_t^*$ by the two factors
+$h(x)^{k_*}h(z)^{k_*}$ after translation. The kernels
+so obtained act with measure $h(z)^{2k_*}\dd z$.
+For a small fixed $c>0$, in $|x|\le cR$ the first solves
+the equation with generator
+\[
+        \Delta+2k_* h^{-1}\partial_n-W_R(x),
+                      \qquad |W_R(x)|\le K R^{-2},
+\]
+where $W_R$ is the sum of the other rational potential
+terms at $Ru+x$. The second uses the same generator with
+$W_R=0$. Both kernels are smooth and even across $h=0$
+within this ball. Indeed for the first kernel the change
+from invariant rational heat consists of conjugation by
+$w(Ru+x)/h(x)^{k_*}$ on the half-ball, smooth positive
+and even there after reflection. Constants from normalizing
+the chosen root are included in this conjugation. In
+particular the operators have identical initial data on
+smooth functions supported in a fixed compact subset
+of $h>0$ inside the ball. This follows also by applying
+the invariant heat approximate identity to the test
+function divided by that smooth factor.
+
+For nonnegative initial functions of mass one for the
+indicated measure, with those fixed support bounds,
+both solutions on $|x|=cR$ are bounded by $\eps_R\to0$
+uniformly over times $0<r\le t$. Indeed
+$J_k(x,z)\le e^{x\cdot z}$ in the chamber by
+\eqref{eq:ray} with $\rho=0$. After division the
+bound is therefore a polynomial in $R,1/r$ times
+$\exp(-c'R^2/r)$ on the spherical boundary, for a
+$c'>0$. Reflect evenly and compare the two solutions
+$U,U_*$ on the ball. With $b=K R^{-2}$ the bounds
+\[
+     e^{-br}U_*-\eps_R e^{br}\le U\le e^{br}(U_*+\eps_R)
+\]
+follow from the maximum principle. At $h=0$ the normal
+part of the operator is $(1+2k_*)\partial_n^2$ on smooth
+even functions, so the extremum test applies there as well.
+Approximate a point mass at $z$ within the same compact
+neighborhood and let $R$ tend to infinity. Restoring the
+normal factors proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Every reflection plane is conjugate to a simple one.
+Take such a plane with multiplicity $k_*<1$.
+In Lemma~\ref{lem:onewall} set $t=1/2$ and use the
+spatial points $Ru+rn$, $r>0$, and the two spectral
+points $Ru+an$ and $Ru+an+v$, where $v\in C$ has
+$h(v)=b-a>0$. All points lie in $\Omega$ for large
+$R$ on any fixed compact interval of $r>0$.
+By \eqref{eq:dunkl}, the logarithmic ratio in the
+spatial variable agrees with that for $Q_{1/2}$ up
+to an additive constant independent of $r$.
+The lemma shows that the second differences converge
+to those of $A(br)-A(ar)$, since tangential factors
+contribute only a constant. This contradicts convexity
+for every pair. Symmetry covers the other ordering.
+For the mixed bound take rectangular differences of
+$\log Q_{1/2}$ in the two normal coordinates.
+All one-variable factors cancel. Membership in $\KK$
+would bound each such difference above by the area
+of the rectangle, because $n^\top\bb n\le1$. This
+contradicts the rank-one excess on a small rectangle.
+These arguments work also in rank one without translation.
+
+Finally the two convexity assertions pass from hypergeometric
+to rational functions by \eqref{eq:scale}, with the
+dilations in the two arguments reciprocal. The rectangular
+inequality passes to that limit as well, since its area
+is unchanged. This proves necessity in all stated cases.
+\end{proof}
+
+The same localization proves the converse in the
+geometric hypergeometric case. In the conventions of
+\cite[Section 4.2]{An}, the spherical functions on a
+Riemannian symmetric space of noncompact type have
+$k_\alpha=m_\alpha/2$ after the corresponding scaling of
+the arguments. On each irreducible factor the universal
+condition in either variable, and also the mixed matrix
+condition, is exactly
+$m_\alpha+m_{2\alpha}\ge2$ on each indivisible line.
+
+The restriction on $s$ concerns a universal criterion.
+For example individual ratios involving the trivial
+character can have a convex logarithm far outside
+\eqref{eq:k}.
+
+\section{Characters, polynomials and orbital measures}\label{sec:apps}
+
+\subsection{Character and polynomial criteria}
+\begin{proof}[Proof of Theorems~\ref{thm:weyl} and \ref{thm:schur}]
+On a reduced crystallographic system take rational
+multiplicity one. The potential vanishes, so reflection
+of free heat gives, by \eqref{eq:dunkl} at $t=1/2$,
+\[
+        \sum_{g\in W}\det(g)e^{x\cdot g y}
+          =\mathrm{const}\ w(x)w(y) J_1(x,y).
+\]
+Indeed the alternating sum of free kernels solves the
+Dirichlet equation with the required initial mass.
+By the Weyl character formula, writing $\rho_W$ for
+the half sum of positive roots, we obtain
+\[
+      \frac{\chi_\lambda(e^x)}{\chi_\mu(e^x)}
+         =\frac{w(\lambda+\rho_W)}{w(\mu+\rho_W)}
+            \frac{J_1(x,\lambda+\rho_W)}{J_1(x,\mu+\rho_W)} .
+\]
+The identity extends to the walls. Theorem~\ref{thm:main}
+proves Theorem~\ref{thm:weyl}. In type A take
+$E=\one^\perp$, $W=S_n$ and $C$ the decreasing chamber.
+The Schur polynomial is the character with the central
+factor restored. Projection to $E$ leaves the gaps
+unchanged. In the gradient the central part translates
+the hull back by the mean of $d$ times $\one$.
+This proves Theorem~\ref{thm:schur}.
+\end{proof}
+
+For any crystallographic system take the normalized
+Heckman--Opdam Jacobi polynomial of dominant weight
+$\lambda$, evaluated in real exponential coordinates.
+It equals $F_{k,\lambda+\rho}(x)$
+\cite{RR,MS2}. In the doubled-exponent convention for
+Jacobi polynomials one rescales the roots and weights
+together to get this formula.
+Here $\lambda+\rho$ can equivalently be replaced by
+a Weyl conjugate, as in \cite[(2.8)--(2.9)]{MS2}.
+Theorem~\ref{thm:main} applies directly. In type A the
+monic version is the Jack polynomial with $\alpha=1/k$
+after restoring the central factor
+\cite[Section 4]{RKV}. This proves the Jack assertion in
+Section~1. For the universal Jacobi criterion the necessity
+of $s\ge1$ on each line holds even if only integral weights
+are tested. Choose dominant weights $\mu_N,\delta_N$ with
+$\mu_N/N\to y$, $\delta_N/N\to d$ for arbitrary $y,d\in C$,
+using a full lattice in the dominant cone. Test the weights
+$\mu_N+\delta_N,\mu_N$ at $x/N$ and apply \eqref{eq:scale}.
+Universal sufficiency would give the rational comparison.
+
+Here is another consequence of the mixed estimate,
+which makes sense even when \eqref{eq:gaps} fails.
+\begin{corollary}\label{cor:unord}
+For $P$ equal to Schur or Jack with $0<\alpha\le1$, put
+$f(x)=\log(P_\lambda(e^x)/P_\mu(e^x))$ and $d=\lambda-\mu$.
+For arbitrary partitions and all $x$,
+\[
+            \nabla f(x)\in\operatorname{relint}\cv(S_n d).
+\]
+The ratio on the positive orthant is nondecreasing in
+each coordinate exactly when $\lambda_i\ge\mu_i$ for all $i$.
+For distinct such partitions all its first partial
+derivatives are strictly positive.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:lip} on $E$ and restore the central part.
+A nonconstant nonnegative $d$ gives strict positivity
+since its permutations have a positive average in every
+coordinate. A constant difference gives the claim directly.
+For necessity, along any strictly decreasing ray the
+gradient tends to $d$ by the unique leading monomial
+of each polynomial. Indeed all other exponents have
+strictly smaller pairing with the ray by triangularity.
+\end{proof}
+
+\subsection{Orbit measures and matrix directions}
+
+For a symmetric space with isotropy group $K$ acting on
+the tangent space $\mathfrak p$ define
+\[
+              I(X,Y)=\int_K e^{X\cdot gY}\dd g
+\]
+with Haar probability. On a maximal flat the integral
+equals $J_k$ for the indivisible restricted roots with
+rational multiplicities $k_\alpha=(m_\alpha+m_{2\alpha})/2$
+\cite[Section 3.2]{An}. Thus for an irreducible factor
+the exact condition for all the ordered covariance
+comparisons of Theorem~\ref{thm:main} is
+\begin{equation}\label{eq:mult}
+                m_\alpha+m_{2\alpha}\ge2
+                            \quad\text{on every root line}.
+\end{equation}
+For the first ratio, with both arguments on the flat and
+$z,y\in C$, the Hessian on the full $\mathfrak p$ is the
+difference of the covariances of $g z$ and $g y$ under
+the respective exponential tilts by $X$.
+
+The sufficiency and strict sign on the full tangent space
+follow from the polar formula for an invariant function
+$f$. At a regular $x$ the Hessian splits into the flat
+Hessian and the entries
+\[
+                  \frac{\alpha(\nabla f(x))}{\alpha(x)}
+\]
+in the orbit directions of the restricted roots.
+Indeed orthogonality of the flat and the orbits and
+the linear length factor $|\alpha(x)|$ in each such
+direction give this formula by differentiating the
+orbit metric \cite{Hel}. As in \eqref{eq:normal} each
+quotient equals the average of the corresponding unit
+normal Hessian on the normal segment from the wall.
+Thus positive definiteness on the flat gives positive
+definiteness in all directions even at the walls, by
+a uniform lower bound on compact sets and continuity.
+The same argument applies to the derivative in an
+ordered spectral direction. Necessity follows by
+restriction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unitary}]
+For conjugation of traceless Hermitian matrices the type
+A multiplicity is $k=1$ \cite{Mc}. Thus the ratio assertion
+follows from the preceding argument. The scalar factor
+of the integral is $\exp((\sum x_i)(\sum y_j)/n)$.
+The mixed Hessian equals the map in \eqref{eq:group}
+on $\one^\perp$ and the identity on constants. Restoring
+that identity extends each element of $W$ to a permutation
+matrix on $\R^n$. Every entry is nonnegative, and an entry
+cannot vanish at a relative interior point since the uniform
+average has every entry $1/n$. The row and column sums are
+one.
+\end{proof}
+
+The mixed inequality also has a version for unrestricted
+matrix increments. In the following formula $I$ denotes
+\eqref{eq:hciz} with Hermitian arguments.
+\begin{corollary}\label{cor:four}
+Let $X,Y,A,D$ be any Hermitian matrices. If $a_i,d_i$ are
+the decreasing eigenvalues of $A,D$ then
+\[
+   \sum_i a_i d_{n+1-i}
+       \ \le\
+    \log\frac{I(X+A,Y+D)I(X,Y)}{I(X+A,Y)I(X,Y+D)}
+       \ \le\ \sum_i a_i d_i .
+\]
+Both inequalities are strict unless $A$ or $D$ is scalar.
+For positive semidefinite nonzero $A,D$ the logarithm
+is strictly positive.
+\end{corollary}
+\begin{proof}
+Diagonalize $X,Y$ independently. In these bases put
+$u_i=A_{ii}$ and $v_j=D_{jj}$. The mixed derivative
+of $\log I$ in the two given directions is $u^\top \bb v$
+with the full doubly stochastic matrix of
+Theorem~\ref{thm:unitary}. Indeed the separate diagonal
+unitary symmetries at $X,Y$ allow independent averaging
+of the two directions, even at repeated eigenvalues.
+Now $u=P a$, $v=Q d$ where $P,Q$ are doubly stochastic
+by the squared moduli of unitary entries. Thus
+$P^\top\bb Q$ is positive doubly stochastic. Use the
+rearrangement inequality and the convex representation
+by permutations. The uniform average can be included
+with positive weight since the matrix is positive,
+so both inequalities are strict for nonconstant $a,d$.
+Positive nonzero spectra give strictly positive pairing.
+Integrate over $X+rA,Y+sD$ for $0\le r,s\le1$.
+\end{proof}
+
+The mixed derivative as a map from $D$ to the variation
+of $\nabla_X\log I$ consequently has a concrete description.
+It first discards off-diagonal entries in an eigenbasis
+of $Y$, applies a positive doubly stochastic matrix,
+and returns a diagonal matrix in an eigenbasis of $X$.
+It is a convex average of unitary conjugations, since
+diagonal projection itself is an average over diagonal
+signs. It sends each nonzero positive semidefinite input
+to a positive definite output.
+
+\section{Independent computational checks}
+
+The program \texttt{verify/check\_character\_ratios.py} uses
+Python and python-flint 0.9.0. It generates Jacobi coefficients
+from the triangular action of the differential operator in
+\eqref{eq:pde}. For two reflected exponents $\nu,s_\alpha\nu$
+with $m=\alpha^\vee\cdot\nu>0$, the contribution to each
+intermediate term $\nu-j\alpha$, $1\le j<m$, is the common
+coefficient times $2k_\alpha(\alpha\cdot\nu)$. This follows
+by multiplying the difference of the two exponentials
+by $\coth(\alpha(x)/2)$. The squared norm drops by
+$|\alpha|^2 j(m-j)$, so the computation can proceed in order
+of decreasing norm.
+
+The exact tests compare 15 full Schur coefficient lists
+with horizontal strip enumeration and check 248 differences
+of covariance matrices on systems of types A, B, C, D, F, G
+and BC. The inputs include the origin and points on faces.
+The program also tests the two failures from Section~1.
+For the unitary integral, real ball arithmetic on the
+exponential determinant checks 5,680 positive entries,
+160 joint concavity matrices and 720 directional third
+derivative matrices in sizes two through nine. The scalar
+direction in each argument is removed. A separate
+hypergeometric calculation uses the rank-one Gauss series
+with a Cauchy bound on the remainder and tests the three
+joint matrix signs at 112 inputs. Two explicit rank-one
+tests violate the mixed upper bound below multiplicity one.
+These finite checks are independent of the proofs.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computations.
+This research draft awaits independent peer review.
+There is no machine verification of the theorems of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{An} J.-P.~Anker, \emph{An introduction to Dunkl theory
+and its analytic aspects}, \arxiv{1611.08213}.
+\bibitem{BGKP} A.~Belton, D.~Guillot, A.~Khare and M.~Putinar,
+\emph{Matrix positivity preservers in fixed dimension. II:
+positive definiteness and strict monotonicity of Schur function
+ratios}, \arxiv{2310.18020}.
+\bibitem{HM} C.~Caruso, \emph{Strict monotonicity of the matrix
+Harnack expression on compact symmetric spaces}, research
+draft (2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/424ac74d774e16a259726df75d69e5cdadf46b59/paper/heat-hessian.pdf}{revision \texttt{424ac74}}.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{HMM} J.~Huh, J.~P.~Matherne, K.~M\'esz\'aros and
+A.~St.~Dizier, \emph{Logarithmic concavity of Schur and related
+polynomials}, \arxiv{1906.09633}.
+\bibitem{Mc} C.~McSwiggen, \emph{The Harish-Chandra integral:
+an introduction with examples}, \arxiv{1806.11155}.
+\bibitem{MN} C.~McSwiggen and J.~Novak,
+\emph{Majorization and spherical functions}, \arxiv{2006.08541}.
+\bibitem{MS} C.~McSwiggen and S.~Sahi,
+\emph{Majorization inequalities from logarithmic convexity},
+\arxiv{2605.12680}.
+\bibitem{MS2} C.~McSwiggen and S.~Sahi,
+\emph{The Opdam-Cherednik kernel is the Laplace transform
+of a positive measure}, \arxiv{2606.15185}.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in
+the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\arxiv{1003.2992}.
+\bibitem{Ro} M.~R\"osler, \emph{Positivity of Dunkl's
+intertwining operator}, \arxiv{q-alg/9710029}.
+\bibitem{RKV} M.~R\"osler, T.~Koornwinder and M.~Voit,
+\emph{Limit transition between hypergeometric functions of
+type BC and type A}, \arxiv{1207.0487}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,21 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### Convex log ratios of characters and the mixed Hessian of spherical functions
+
+[Paper](paper/character-ratios.pdf) · [Source](paper/character-ratios.tex) · [Proof and checks](results/character-ratios.md)
+
+The ratio of two Schur polynomials is log convex in logarithmic
+variables **exactly when the difference of their partitions is
+weakly decreasing**. The result compares complete covariance
+matrices of tilted weights and extends to Weyl characters,
+Jack polynomials for 0 < α ≤ 1, and two continuous families
+of spherical functions.
+
+The mixed Hessian of the logarithm of the unitary orbital integral
+in its two spectra is a strictly positive doubly stochastic matrix.
+The general bound uses the convex hull of the reflection group.
 
 ### Strict monotonicity of the matrix Harnack expression on compact symmetric spaces
 

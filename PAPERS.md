@@ -6,6 +6,25 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Convex log ratios of characters and the mixed Hessian of spherical functions
+
+[Paper](paper/character-ratios.pdf) · [Source](paper/character-ratios.tex) · [Proof and checks](results/character-ratios.md)
+
+**High priority for independent review in representation theory
+and probability.** Treat this as a separate submission. The character
+test, the covariance comparison and the bound by the group hull
+share a single argument. The paper handles the two arguments of
+the Heckman–Opdam function independently.
+
+Check the quadratic infimum and the factor of two in Proposition 3.1,
+the normalization of the large-time limit in Lemma 4.3, and the
+two different strictness arguments at intersections of walls in
+Section 6. Check the conjugated boundary behavior below threshold
+in Lemma 7.1. Keep the remaining nonreduced parameter range explicit.
+Check prior work on Schur ratios, covariance order, majorization
+and derivative estimates for orbital integrals before assigning
+priority.
+
 ### Strict monotonicity of the matrix Harnack expression on compact symmetric spaces
 
 [Paper](paper/heat-hessian.pdf) · [Source](paper/heat-hessian.tex) · [Proof and checks](results/heat-hessian.md)
@@ -23,8 +42,8 @@ Proposition 3.1. Review the signs of both changes of scale in
 Theorem 4.1 and the cancellation at simultaneous walls in
 Theorem 5.1. Compare with the literature on matrix Harnack
 inequalities and on Brownian bridges in alcoves. The
-orbital integral result may warrant a separate treatment if
-the exact conditions for covariance order can be identified.
+[character paper](paper/character-ratios.pdf) develops the
+orbital integral result further with a separate proof.
 
 ### Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces
 
