@@ -6,6 +6,25 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Third derivatives of bridge probabilities and a time inequality on compact symmetric spaces
+
+[Paper](paper/gap-derivatives.pdf) · [Source](paper/gap-derivatives.tex) · [Proof and checks](results/gap-derivatives.md)
+
+**High priority for independent probability and geometric
+analysis review.** The graph theorem, temporal inequality
+and moving endpoints fit together in one paper. If shortening,
+keep the time classification and the moving endpoint application
+connected by the proof in scaled gaps.
+
+Check the weighted harmonic extension in Section 2, the
+quadratic regularization with only interior variables and
+the tensor cone under the reaction in (12). Check the shift
+constant against the two different constants for the second
+derivative in the earlier heat papers. In Section 5 verify
+the normal volume when both orbit endpoints are singular.
+In Section 7 distinguish the decrease of the covariance along
+the moving point from the sign of that point's velocity.
+
 ### Endpoint comparison for radial bridges on compact symmetric spaces
 
 [Paper](paper/radial-bridges.pdf) · [Source](paper/radial-bridges.tex) · [Proof and checks](results/radial-bridges.md)

@@ -1,0 +1,1441 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Third derivatives of bridge probabilities and a time inequality on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bs}{b_*}
+\newcommand{\M}{\mathsf M}
+\newcommand{\T}{\mathsf T}
+\newcommand{\J}{\mathsf J}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\mK}{\overline K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\grad}{\nabla}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\suc}{\succeq}
+\newcommand{\pre}{\preceq}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diagb}{\operatorname{diag}}
+\newcommand{\wa}{\omega}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\begin{document}
+\title[Third derivatives of bridge probabilities]{Third derivatives of bridge probabilities and a time\\
+inequality on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60J65, 58J35. Secondary 35K08, 53C35, 15A69}
+\keywords{Brownian bridge, Gaussian free field, completely positive tensor,
+heat kernel, symmetric space, winding number}
+\begin{abstract}
+For a Brownian bridge in a simplex with nonobtuse dihedral
+angles, let the simplex dilate linearly in time. We vary
+all the gaps at both ends independently. The third
+derivative of the log probability of staying inside is a
+sum of cubes of nonnegative linear forms. We prove this
+first on a finite graph by applying Gaussian convolution
+at all interior vertices at once. With an additional
+inverse-square potential, the result gives an inequality
+for a third time derivative of heat on compact symmetric
+spaces. We classify the spaces on which it holds. For
+orbit averages we find the sharp power and coefficient
+at every pair of faces. On the special unitary group the
+result orders a covariance of winding statistics in time
+and bounds the speed of the zero of a winding mean.
+\end{abstract}
+\maketitle
+
+\section{A time inequality and its probabilistic source}
+Use the heat kernel $K_t$ of $\Delta$ for Riemannian volume
+on a connected compact symmetric space $M$ of dimension
+$d>0$. Put $c=|\rho|^2$ for the half sum of the positive
+restricted roots counted with multiplicity, with
+$|\alpha(X)|$ the curvature frequencies.
+On the Euclidean part of the universal cover the
+contribution to $c$ is zero. For a point $y$ and pole $o$ set
+\begin{align}
+ f(t)&=\log K_t(o,y),\qquad T=1/t,\notag\\
+ Q_b(T)&=f(t)+\tfrac d2\log(4\pi t)+\dist(o,y)^2/(4t)-bt,\notag\\
+ C_b(T)&=-T^2 Q_b''(T)
+     =2bt-\tfrac d2-2t f'(t)-t^2 f''(t).\label{eq:time}
+\end{align}
+The subscript $b$ denotes a constant shift.
+
+\begin{theorem}\label{thm:main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is simply connected and the longest restricted
+roots in each irreducible factor have multiplicity at least two.
+\item[(ii)] For every $y$ and $t>0$,
+\begin{equation}\label{eq:classification}
+             t^2 f'''(t)+4t f''(t)+2f'(t)\le 2c .
+\end{equation}
+\item[(iii)] At every $y$, $C_c(T)$ decreases strictly
+on $0<T<\infty$.
+\end{enumerate}
+Under these conditions,
+\begin{equation}\label{eq:main}
+  C_c(T)> T Q_c'(T)>p,\qquad
+  C_c(T),\ T Q_c'(T)\longrightarrow p\quad (T\to\infty),
+\end{equation}
+where $2p$ is the nullity of the exponential at a shortest
+vector to $y$. The same assertions as in \textup{(ii)},
+\textup{(iii)} and \eqref{eq:main} hold with $c$
+replaced by any
+\begin{equation}\label{eq:shift}
+       b\ge b_3=c-\sigma(c-h),\qquad h=\Scal/6,\qquad
+                    0.51883<\sigma<0.51884 .
+\end{equation}
+\end{theorem}
+
+For example, at the pole give the eigenvalues $\lambda$ of
+$-\Delta$ probabilities proportional to their multiplicities
+times $e^{-t\lambda}$. Writing $R=\lambda+b$, we obtain
+\[
+ t^2 \E (R-\E R)^3-4t\var R+2\E R\ge0,\qquad
+            t^2\var R<t\E R,\qquad t\E R>d/2 .
+\]
+Indeed homogeneity gives the diagonal kernel from the trace.
+In \eqref{eq:classification} equality at isolated times is
+not excluded by strict monotonicity.
+
+The inequality \eqref{eq:classification} strengthens a
+second derivative test in \cite{HC}, where $Q_h''<0$
+under (i), and the sign after removing $p\log T$
+is proved for $b\ge c-0.54659(c-h)$. The new
+monotonicity concerns the curvature \emph{multiplied by}
+$T^2$. We do not assert that $b_3$ is the optimal shift.
+In particular, $h=c$ on compact groups with bi-invariant
+metric, but these constants can differ on other spaces.
+For the entire class (i) we will also obtain a two-orbit
+version of the time inequality. The two singular endpoints
+can contribute different powers. The new power counts
+their vanishing affine roots, with a shared zero counted once.
+
+\subsection*{An inequality on a simplex}
+Let $A$ be an open simplex in a Euclidean space $E$
+of dimension $l$. Write $v_i$ for its vertices and
+$g_i$ for its barycentric coordinates, $0\le i\le l$.
+Set
+\[
+    c_i=g_i(0),\qquad \beta_i=\nabla g_i,\qquad
+    G_i(q,z)=q c_i+\beta_i\cdot z.
+\]
+Thus $\sum_i G_i=q$ and $\sum_i G_i v_i=z$.
+We require $\beta_i\cdot\beta_j\le0$ for $i\ne j$.
+For independent positive vectors $a,b$ of $l+1$ gaps,
+write $u=\sum a_i$, $v=\sum b_i$, and take the bridge
+$Z_s$ for generator $\Delta$ in time one from
+$\sum a_i v_i$ to $\sum b_i v_i$.
+Let
+\begin{equation}\label{eq:bridge}
+     S(a,b)=\Pr\{ Z_s\in ((1-s)u+sv) A,\ 0\le s\le1\}.
+\end{equation}
+The use of $b$ for the second gap vector will always be
+clear from its argument.
+
+A symmetric $k$-tensor is \emph{completely positive} if
+it is a finite sum of $k$-th powers of linear forms with
+nonnegative coordinates \cite{Q}. For example, complete
+positivity of a third derivative gives nonnegative entries
+and a positive semidefinite matrix after contraction in
+any nonnegative direction.
+
+\begin{theorem}\label{thm:prob}
+On the open positive orthant of all $2(l+1)$ gaps,
+\begin{equation}\label{eq:tensors}
+           -D^2\log S,\qquad D^3\log S
+                 \quad\text{are completely positive.}
+\end{equation}
+In particular, for $e\ge0$ componentwise the function
+\[
+                   \log S(w+e)-\log S(w),\qquad w=(a,b),
+\]
+is nonnegative, decreasing in each coordinate and convex,
+with completely positive Hessian.
+\end{theorem}
+
+The order stops at three in this formulation. For the
+half-line the probability is $1-e^{-ab}$ by reflection.
+Its logarithm has expansion
+\[
+  \log a+\log b-ab/2+(ab)^2/24+O((ab)^4).
+\]
+The derivative with two differentiations in each variable
+is positive near zero. Sending the upper wall of an
+interval to infinity transfers any proposed universal
+fourth derivative sign to this example, by finite differences.
+
+The main point in the proof is to keep the sizes at the
+intermediate positions harmonic in the two end sizes.
+The correlations of different observations then enter a
+single matrix equation. This extends the one-step
+arguments in \cite{HH,CH}. Section~\ref{sec:graph} gives
+the graph result, Section~\ref{sec:potential} the
+admissible potentials and Section~\ref{sec:orb} the
+passage to heat. The leading term and the time
+comparison are proved in Sections~\ref{sec:leading}
+and~\ref{sec:time}. The application to winding laws is
+in Section~\ref{sec:su}.
+
+\section{Harmonic sizes on a graph}\label{sec:graph}
+
+Take a finite connected graph with positive edge conductances
+$k_{ij}$ and nonempty boundary $B$. Use $I$ for the remaining
+vertices. Prescribe at each $i\in B$ a size $q_i>0$
+and position $z_i\in E$. Extend the sizes by
+\[
+          \sum_{j\sim i}k_{ij}(q_j-q_i)=0\qquad(i\in I).
+\]
+On the interior positions use the probability distribution
+proportional to
+\begin{equation}\label{eq:kinetic}
+ \exp\left(-\tfrac12\sum_{\{i,j\}}k_{ij}|z_i-z_j|^2\right)
+                    \prod_{i\in I}\dd z_i .
+\end{equation}
+Each edge is counted once. The mean is the harmonic extension
+of the boundary positions. We allow all boundary sizes and
+positions to vary, using their gaps as independent coordinates.
+
+\begin{theorem}\label{thm:graph}
+For positive boundary gaps, the probability that $z_i\in q_i A$
+for all $i\in I$ has both properties \eqref{eq:tensors}.
+The conclusion also holds for the expectation on this event
+of a product of weights
+\[
+           \prod_{i\in I}\exp(-U_i(q_i,z_i))
+\]
+for the potentials specified below. A shifted version gives
+nonnegativity of all entries of the two tensors.
+\end{theorem}
+
+For the unweighted assertion on an interval this includes
+the probability that a scalar Gaussian free field with given
+boundary heights stays positive. Use the other endpoints
+of the intervals as upper bounds and send all upper gaps to
+infinity. The conclusions pass by distributional differentiation.
+For example the third derivative of the logarithm of this
+probability in the boundary heights is completely positive
+on the positive orthant, even on a graph with cycles.
+
+\subsection*{The hypotheses}
+For a cone $K$ in a finite dimensional real space let
+$\CP_k(K)$ be the cone generated by the tensors $L^{\otimes k}$
+for linear forms $L\ge0$ on $K$. It is closed for the cones
+used below. Indeed, normalize $L$ to be one at an interior point
+of $K$. The forms then range over a compact set, and so do the
+normalized powers and their convex hull.
+
+At one site write $K_0=\{(q,z):G(q,z)\ge0\}$.
+For $U=U_i$ use the following assumptions on the open cone.
+\begin{itemize}
+\item $U$ is smooth, nonnegative and convex. It is a finite
+sum or a locally smoothly convergent sum of terms
+$a/d^2$ with $a\ge0$ and nonzero linear $d\ge0$ on $K_0$.
+In the shifted version one may also subtract $\lambda/q^2$,
+provided the other hypotheses still hold and $D^3(-U)$ is
+nonnegative on triples from $K_0$.
+\item With $\partial_b$ denoting differentiation in the
+gap $G_b$, require
+\begin{equation}\label{eq:coop}
+        \beta_a\cdot\nabla_z\partial_b(-U)\ge0\qquad (a\ne b).
+\end{equation}
+\item For a countable sum, on bounded subsets with size
+bounded away from zero all but finitely many terms have
+a sum smooth up to the closed faces with bounded derivatives
+through order three.
+\end{itemize}
+Zero potentials are allowed. In the unshifted case
+$D^3(-U)$ belongs to $\CP_3(K_0)$ since each term gives
+$24a\,d^{-5}(\dd d)^{\otimes3}$. For either version
+one can add $\delta\sum_b G_b^{-2}$, $\delta>0$,
+to each $U_i$. This preserves \eqref{eq:coop} since
+$\beta_a\cdot\beta_b\le0$ for $a\ne b$.
+We make this addition until the last limit.
+
+\subsection*{An evolution preserving a cone}
+Use the full variables $(q_B,z_B,z_I)$ with the sizes
+$q_I$ determined by harmonic extension. Let $P$ be the
+orthogonal projection retaining just $z_I$. Define the
+cone $K$ of increments by nonnegativity of all gap
+increments, including at interior sites. It has interior
+since one can increase all sizes by one and displace all
+positions by the same interior point of $A$.
+
+Call a linear map $M$ a generator for $K$ if
+$e^{rM}K\subset K$ for $r\ge0$. For this polyhedral
+cone the equivalent condition is
+\[
+            (M+\lambda\,\mathrm{Id})K\subset K
+                   \quad\text{for some }\lambda\ge0 .
+\]
+Indeed the exponential condition gives the inward derivative
+at each active inequality. A large $\lambda$ then works
+on each of the finitely many extreme rays and hence on $K$.
+The converse follows by exponentiation. In particular these
+generators form a closed convex cone.
+
+Let $F$ be the logarithm of \eqref{eq:kinetic} before
+normalization minus $\sum_{i\in I}U_i(q_i,z_i)$. Its domain
+requires interior gaps strictly positive. Only the sizes
+have to be positive at the boundary of the graph. Then
+\begin{equation}\label{eq:structure}
+ H=D^2F\pre0,\qquad PH\text{ is a generator for }K,\qquad
+             D^3 F\in\CP_3(K).
+\end{equation}
+For the last assertion in the shifted case use instead the
+closed cone of trilinear forms nonnegative on $K^3$.
+To check the middle assertion take an increment in $K$
+with gap increments $d_{ia}$. The contribution of the
+kinetic term to gap $a$ at $i\in I$ under $PH$ is
+\[
+       \sum_{j\sim i}k_{ij}(d_{ja}-d_{ia}).
+\]
+In fact the size terms cancel by harmonicity. The potential
+contributes a linear combination of the $d_{ib}$ with
+nonnegative off-diagonal coefficients by \eqref{eq:coop}.
+The boundary increments under $PH$ are zero.
+
+\begin{lemma}\label{lem:preserve}
+The three conditions \eqref{eq:structure} persist when
+one takes the log of the integral of $e^F$ over the
+interior positions. For the second and third derivatives
+of the integral's logarithm we extend the function
+constantly in $z_I$.
+\end{lemma}
+
+\begin{proof}
+We include the details since the heat operator below is
+degenerate and the size variables affect many constraints
+at once.
+
+\emph{Quadratic regularization.}
+For $\eps>0$ maximize
+\[
+                F(q_B,z_B,y)-|z_I-y|^2/(2\eps)
+\]
+over $y$ and denote the result by $F_\eps$. The extra
+barriers give an interior maximizer, unique by strict
+concavity in $y$. Let $\xi=(q_B,z_B,y)$ denote the
+resulting point. Differentiation gives, with $H=D^2F(\xi)$,
+\begin{align}
+ A=D\xi&=(\mathrm{Id}-\eps PH)^{-1},&
+ D^2 F_\eps&=HA,&
+             P D^2F_\eps&=(A-\mathrm{Id})/\eps,\notag\\
+ D^3 F_\eps[r,s,t]&=D^3 F(\xi)[Ar,As,At].\label{eq:regular}
+\end{align}
+Indeed $\xi$ equals the input plus $\eps P\nabla F(\xi)$,
+$\nabla F_\eps=\nabla F(\xi)$, and
+$\dd(HA)=A^\top(\dd H)A$. We have
+$A=\int_0^\infty e^{-s}e^{\eps sPH}\dd s$, since the
+interior diagonal block of $PH$ is negative semidefinite
+and the other block rows vanish. Thus $AK\subset K$.
+The three signs follow, using concavity of the maximum
+of this jointly concave function over $y$.
+
+Here are uniform derivative bounds for fixed $\eps,\delta$,
+with boundary parameters in a compact neighborhood with
+positive sizes. For any unit increment $r$,
+\begin{equation}\label{eq:inf}
+ -D^2 F_\eps[r,r]=\min_{Pw=w}
+           \big\{-H[r+w,r+w]+|w|^2/\eps\big\}.
+\end{equation}
+The minimizing increment $r+w$ is $Ar$. To bound
+the minimum choose a test $w$ so at each interior
+vertex all its resulting gap increments are zero
+except at a largest gap, which receives the full
+size increment. This gives bounded $w$, and the largest
+gap is bounded below by the least boundary size divided
+by $l+1$. For each of the finitely many singular terms
+the directional derivative of the denominator is then
+zero or its value is bounded away from zero. Indeed the
+denominator is a nonnegative linear combination of gaps.
+Thus the Hessian is bounded independently of $z_I$.
+Equation \eqref{eq:inf} now gives bounded $A$ and
+$|\dd d(Ar)|\le C d^2$ for every singular term with
+positive coefficient. In this deduction the subtracted
+size terms have bounded Hessian. The third derivatives
+are bounded by \eqref{eq:regular} as well.
+
+\emph{Convolution.}
+Put $u=\log(e^{s\Delta_I} e^{F_\eps})$ for free heat
+in the interior positions and use derivatives in
+\emph{all} variables to define $H=D^2u$, $L=D^3u$.
+For $\mathcal L=\partial_s-\Delta_I-2\nabla_Iu\cdot\nabla_I$
+one has
+\begin{align}
+ \mathcal L H&=2HPH,\notag\\
+ (\mathcal L L)[a,b,c]&=
+  2L[PHa,b,c]+2L[a,PHb,c]+2L[a,b,PHc].\label{eq:ric}
+\end{align}
+These follow from $u_s=\Delta_I u+|\nabla_Iu|^2$.
+The first reaction preserves negative semidefiniteness
+by testing on kernel vectors. For $M=PH$ the reaction
+is $2M^2$. If $M+\lambda\,\mathrm{Id}$ maps $K$ into
+$K$, its square does too. Consequently $M^2$ is inward
+or tangent at every active inequality defining a generator,
+by expanding the square on a generating ray of $K$.
+For the last equation, at a fixed generator $M$ its
+reaction acts on all three arguments by $e^{2sM}$,
+preserving either cone of tensors.
+
+For precision, these tests apply by a convex set
+maximum principle on the entire interior position space.
+One may evolve $H,M,L$ as three variables with their
+displayed reactions, keeping $M=PH$ along the solution.
+The second and third derivatives are bounded at bounded
+times, and the drift has at most linear growth. To check
+this, the probability density in the convolution is
+proportional to
+\[
+           \exp\{F_\eps(q_B,z_B,y)-|y-z_I|^2/(4s)\}.
+\]
+Its log drops from the mode at offset $h_0$ by between
+$|h_0|^2/(4s)$ and $(1/(4s)+C)|h_0|^2$. The mode
+grows at most linearly in $z_I$ by concavity and its
+critical point equation. The centered absolute moments
+of order $j$ are bounded by $C_j s^{j/2}$.
+Differentiating in translated coordinates gives for $H$
+a mean Hessian and a covariance of gradients. For $L$
+it gives a mean third derivative, three covariances of
+a Hessian with a gradient, and a third centered product
+of gradients. The bounds just proved for $F_\eps$ give
+all the required estimates.
+
+In detail, for the product of the three closed convex
+sets bound the distance from $(H,M,L)$ by
+$\eta e^{A_0s}(1+|z_I|^2)$. At a first contact the
+supporting affine functional for the nearest point
+with unit outward normal touches this barrier from
+below. Its $\mathcal L$ is bounded above by a fixed
+multiple of the barrier by the inward tests and local
+Lipschitz continuity of the reactions. This contradicts
+the barrier inequality for $A_0$ large. The argument
+holds at fixed boundary parameters and uses boundedness
+to ensure contact at a finite position. Let $\eta\downarrow0$.
+
+\emph{Limits.}
+First let $\eps\downarrow0$. The exponentials are bounded
+by one and converge to $e^F$ extended by zero, by the
+maximization formula. Then let $s\to\infty$ after
+subtracting the log of the Gaussian normalization.
+This gives the integral in the assertion. All the log
+limits here are locally bounded with locally uniform
+lower bounds by restricting to small interior balls
+of positive measure. The upper bounds in the second
+limit follow from boundedness of the allowed positions
+locally in the boundary sizes. The convex cone conditions
+on derivatives pass by distributional differentiation,
+testing with nonnegative test functions and dual linear
+functionals. The final integral is smooth. For instance
+one can set $y_i=q_i \tilde y_i$ and integrate over fixed
+simplices, with the barriers controlling derivatives.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+In the normalized log expectation $F_*$, the log integral
+without weights and without constraints is subtracted.
+It is quadratic plus a constant and contributes no third
+derivative. A nonnegative boundary gap increment extends
+to an element of $K$ by harmonic extension of positions
+as well as sizes. Hence $D^3 F_*$ has the claimed sign
+in boundary gaps. Remove the extra barriers by dominated
+convergence. The derivatives pass as above. For smoothness
+one can again scale each variable to a fixed simplex.
+In the case of the stated potentials the singular terms
+then depend on sizes through $q_i^{-2}$ only. Polynomial
+factors in the potential caused by differentiation are
+absorbed by its exponential.
+
+Increase every boundary gap at unit speed, in direction
+$\one$. The law in \eqref{eq:kinetic} is a translation of
+a fixed Gaussian by the harmonic mean. At each site all
+the gaps of that mean grow at unit speed. Thus
+$F_*(w+r\one)\to0$ locally uniformly in $w$ as $r\to\infty$.
+The assertion follows by integrating the third derivative
+in this direction. Indeed
+\[
+   D^2F_*(w+r\one)-D^2F_*(w)=
+         \int_0^r D^3F_*(w+s\one)[\one,\cdot,\cdot]\dd s
+\]
+and the first term tends to zero in distributions.
+In the unshifted case contraction of each cube produces
+a nonnegative multiple of a square. The shifted case
+gives the entrywise sign. First derivatives are
+nonnegative by the same limit or by monotonicity of the
+integrand under harmonic translations in the unshifted
+case. For the shifted case, use the second derivative
+sign and the limit along $\one$.
+\end{proof}
+
+\section{Bridges and potentials}\label{sec:potential}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prob}]
+Take a path graph with the two ends as boundary and
+conductance $1/(2\Delta s)$ on a step of length $\Delta s$.
+Equation \eqref{eq:kinetic} gives exactly the observations
+of the bridge. The harmonic size is $q(s)=(1-s)u+sv$.
+Dyadic refinement gives the open constraint in \eqref{eq:bridge}
+almost surely. Indeed, a path meeting one of the linear
+walls without crossing has probability zero by the
+one-dimensional bridge minimum formula. One may insert
+the weight
+\begin{equation}\label{eq:potential}
+           \exp\left(-\int_0^1 U(q(s),Z_s)\dd s\right)
+\end{equation}
+by Riemann sums at interior nodes. A surviving path has
+strictly positive minimum gap and an exiting path is
+eventually excluded. This proves convergence by bounded
+convergence. The limits are locally bounded below by a
+positive constant, using a narrow tube about the straight
+path, so log derivatives pass in distributions.
+For the unweighted bridge and the potentials below,
+smoothness follows from the fixed-domain representation
+in \eqref{eq:scale}. The assertion on increments now follows
+by integration along a segment.
+\end{proof}
+
+One example uses the simplex of $n$ increasingly ordered
+coordinates of sum zero with spread less than one.
+The gaps are the consecutive differences and the remaining
+distance to spread one. Send both remaining gaps to
+infinity. This gives a consequence for the ordinary
+alternant.
+
+\begin{corollary}\label{cor:alt}
+For two strictly increasing real lists $x,y$ of equal
+length, in the consecutive differences of both lists
+the function
+\[
+        \log\det[e^{x_i y_j}]_{i,j=1}^n-\sum_i x_i y_i
+\]
+has completely positive negative Hessian and third derivative.
+\end{corollary}
+\begin{proof}
+The expression is unchanged by translating either list.
+By the reflection formula for Brownian motion killed at
+collisions \cite{Gr}, it is the logarithm of the probability
+of no collision for independent bridges from $\sqrt2 x$
+to $\sqrt2 y$ in time one. Removing the mean direction
+does not affect the event. Apply Theorem~\ref{thm:prob}
+and take the indicated limit. Nonnegative linear changes
+of gap variables preserve both signs.
+\end{proof}
+
+\subsection*{The trigonometric potential}
+For the remainder of the proof assume condition (i) and
+first take one irreducible factor. We recall the geometric
+data, with the normalization of \cite{HC,HH}.
+On a maximal flat the closed Weyl alcove $\overline A$
+represents the orbits of the connected isotropy group $L$
+at $o$. Its defining inequalities are
+$\alpha_i(x)>0$ for the simple roots and $\theta(x)<\pi$
+for the highest root, with strict inequalities for $A$.
+Its barycentric coordinates are
+\[
+       g_0(x)=1-\theta(x)/\pi,\qquad
+       g_i(x)=h_i\alpha_i(x)/\pi,\qquad
+                       \theta=\sum_i h_i\alpha_i .
+\]
+These have the required sign of the pairwise inner
+products by dominance of $\theta$ and the simple-root
+inequalities. Use $v_0=0$. Write
+\begin{align}
+ k_\alpha&=m_\alpha/2,\qquad
+ a_\alpha=|\alpha|^2 k_\alpha(k_\alpha+2k_{2\alpha}-1),\notag\\
+ \omega(x)&=\prod_{\alpha>0}\sin^{k_\alpha}\alpha(x),\qquad
+ V(x)=\sum_{\alpha>0}a_\alpha\csc^2\alpha(x),\qquad
+                         c-h=\tfrac13\sum_{\alpha>0}a_\alpha .
+ \label{eq:data}
+\end{align}
+Here $m_\alpha$ denotes restricted multiplicity, taken
+to be zero off the root system. All $a_\alpha\ge0$.
+For nonmultipliable roots this follows from (i) since
+shorter nonmultipliable roots have at least the
+multiplicity of a longest root. For multipliable roots
+use the term $2k_{2\alpha}$. For the multiplicity comparison
+and constant identity see \cite[Section 2]{HH}
+and \cite[Lemma 2.1]{HC}.
+
+For $0\le\eta\le1$ and $z\in qA$ set
+\[
+          U_\eta(q,z)=q^{-2}\big(V(z/q)-\eta(c-h)\big).
+\]
+The constant in \eqref{eq:shift} is
+\begin{equation}\label{eq:sigma}
+  \sigma=\frac3{\pi^2}\min_{0\le x\le1}
+         \sum_{j\in\Z\setminus\{0,-1\}}
+                       \frac{j^2(j+1)}{(j+x)^5}.
+\end{equation}
+
+\begin{proposition}\label{prop:potential}
+For $0\le\eta\le\sigma$, $U_\eta$ satisfies the
+hypotheses of Section~\ref{sec:graph}. For $\eta=0$
+it satisfies the unshifted version.
+Joint convexity in $q,z$ holds up to $\eta=1$.
+The constant $\sigma$ is optimal for the third derivative
+test on the potentials.
+\end{proposition}
+
+\begin{proof}
+For $f(x)=\csc^2 x$,
+\[
+       f-\tfrac32(f')^2/f''=1/(1+2\cos^2 x)\ge1/3 .
+\]
+Taking the Schur complement of the spatial entry in
+the two-variable Hessian of $q^{-2}(f(z/q)-\eta/3)$
+gives six times the difference of this expression and
+$\eta/3$, divided by $q^4$. This proves convexity.
+For the other tests use the partial fractions \cite{DLMF}
+\[
+       q^{-2}\csc^2(\alpha(z)/q)
+           =\sum_{j\in\Z}(\alpha(z)+j\pi q)^{-2}.
+\]
+Each denominator before squaring has a constant sign
+in the open cone. After choosing the positive sign it
+is a nonnegative combination of gaps. All but finitely
+many terms are smooth up to the faces with the required
+summability. To check \eqref{eq:coop}, pair the affine
+roots with their reflections at $G_a=0$, as in
+\cite[Lemma 2.1]{HH}. For a positive denominator $d$
+with spatial gradient $\gamma$, the reflected one is
+\[
+       d^*=d-2(\beta_a\cdot\gamma)G_a/|\beta_a|^2 .
+\]
+It occurs with the same coefficient by Weyl invariance
+and Cartan integrality, also for the highest-root wall.
+If $d$ vanishes on that wall, $\partial_b d=0$ for
+$b\ne a$. Otherwise $d^*$ stays positive inside the cone,
+by its value on the relative interior of the wall.
+The two contributions are proportional to
+\[
+       -(\partial_b d)(\beta_a\cdot\gamma)
+                    \big(d^{-4}-(d^*)^{-4}\big)\ge0 .
+\]
+The subtracted term contributes zero to \eqref{eq:coop}.
+
+For three gap derivatives let $r_i$ be the values of
+$\alpha/\pi$ at the corresponding three vertices, with
+repetitions allowed. They are in $[0,1]$. The root's
+contribution to the third derivative of $-U_\eta$ is
+$24a_\alpha/(\pi^2 q^5)$ times
+\[
+   \sum_{j\in\Z}
+        \frac{(j+r_1)(j+r_2)(j+r_3)}{(j+x)^5}
+              -\eta\pi^2/3,\qquad x=\alpha(z)/(\pi q).
+\]
+It suffices by separate affinity to test $r_i\in\{0,1\}$.
+When all are zero, pairing $j,-j$ and using convexity
+gives at least $\pi^2/3$ before subtraction. All ones
+follow by reflection. The two remaining choices up to
+permutation are \eqref{eq:sigma} and its reflection.
+Every nonzero summand in \eqref{eq:sigma} is strictly
+convex. There is an interior minimum since the end
+values exceed the value at $1/2$. In fact the end
+values after multiplication by $3/\pi^2$ are $1$ and
+$1+\pi^2/15$ and the middle value is
+$3-\pi^2/4$. A sphere of dimension four realizes the
+one-root test with $(0,0,1)$. This proves optimality.
+The numerical bracket is detailed in Section~\ref{sec:checks}.
+\end{proof}
+
+\section{From two sets of gaps to orbital heat}\label{sec:orb}
+
+Write $x,y\in\overline A$ also for the points on the
+flat obtained by exponentiation. Let
+\[
+       \mK_t(x,y)=\int_L K_t(x,k y)\dd k
+\]
+for probability Haar measure. This is also the average
+over the orbit of $y$ for its normalized volume. For the
+rest of the paper put
+\begin{equation}\label{eq:orb}
+ \begin{split}
+ Q_b(T;x,y)&=\log\mK_{1/T}(x,y)+
+   \tfrac l2\log(4\pi/T)+T|x-y|^2/4-b/T,\\
+ J_b(T;x,y)&=T\partial_T Q_b(T;x,y),\qquad
+ C_b(T;x,y)=-T^2\partial_T^2 Q_b(T;x,y).
+ \end{split}
+\end{equation}
+The dimension here is the rank $l$. At $x=0$ the change
+from $d$ to $l$ adds $(d-l)/2$ to both quantities $J_b,C_b$.
+
+To state the power, use the following positive roots:
+\[
+  H_x=\{\alpha:\alpha(x)=0\text{ or }\pi\},\quad
+  H_{xy}=\{\alpha\in H_x:\alpha(y)=\alpha(x)\}.
+\]
+Put $\gamma_x=\sum_{H_x} k_\alpha$, and similarly for
+$y$ and $xy$. Define
+\begin{equation}\label{eq:power}
+                     P=\gamma_x+\gamma_y-\gamma_{xy}.
+\end{equation}
+For instance, a root taking values $0$ and $\pi$ at the
+two ends contributes \emph{twice}. It corresponds to
+two different affine walls.
+
+\begin{theorem}\label{thm:orb}
+Assume (i) of Theorem~\ref{thm:main}. For $b\ge b_3$
+both $C_b(T;x,y)$ and $J_b(T;x,y)$ are strictly
+decreasing in $T>0$, and
+\begin{equation}\label{eq:orbstrict}
+              C_b(T;x,y)>J_b(T;x,y)>P .
+\end{equation}
+Both limits at infinity are $P$.
+In addition, fix $x$ and vary $T,y$ through the scaled
+gaps $w_i=Tg_i(y)$. Both quantities are nonincreasing
+in each $w_i$. At $b=c$ the function $J_c$ in these
+variables is convex with completely positive Hessian.
+The same holds on exchanging the endpoints.
+\end{theorem}
+
+There is a sharp bound at every pair. With $A(x,y)$
+as given in Section~\ref{sec:leading},
+\begin{equation}\label{eq:sharp}
+  \mK_t(x,y)<
+   A(x,y)(4\pi t)^{-l/2-P}\exp(bt-|x-y|^2/(4t)).
+\end{equation}
+The ratio increases to one as $t\downarrow0$.
+It is the power after the Gaussian and $e^{bt}$ have
+been taken out that gives the comparison at all times.
+For rank one compare the two-sided estimates of
+\cite{NSS,NPS} for Jacobi kernels.
+
+\subsection*{The change of variables}
+In the notation of \eqref{eq:bridge} denote the two
+gap lists by $a,w$, with sizes $u,v$ and normalized
+positions $x,y$. Use the weight \eqref{eq:potential}
+with $U_\eta$, where $b=c-\eta(c-h)$, and call the
+result $S_\eta$. For $x,y\in A$ we have
+\begin{equation}\label{eq:scale}
+       \log S_\eta(a,w)=
+       \log(C_0 \omega(x)\omega(y))+Q_b(uv;x,y).
+\end{equation}
+Here $\omega(\cdot)$ denotes the sine product in
+\eqref{eq:data} and $C_0 \omega(y)^2\dd y$ is the
+projection of Riemannian volume to $A$.
+Indeed the radial Laplacian is
+$\Delta+2\nabla\log \omega\cdot\nabla$, and
+$\Delta \omega/\omega=V-c$. Thus
+$C_0 \omega(x)\omega(y)e^{-bt}\mK_t(x,y)$ is the flat
+Dirichlet kernel with killing $V-\eta(c-h)$.
+For the radial setting see \cite{RR}, and for the root
+calculation and identification by stopping on interior
+exhaustions see \cite[Section 2]{HH}.
+The same stopping argument works with the smaller
+nonnegative potential. Dividing this kernel by the free
+Gaussian gives the constrained bridge expectation.
+If $Y$ is a flat bridge in time $1/(uv)$ from $x$ to $y$,
+then
+\[
+                  q(s)Y_{s/(u q(s))}
+\]
+has the law in \eqref{eq:bridge}, by its mean and
+centered covariance. The change of clock has derivative
+$q(s)^{-2}$, which gives the potential in
+\eqref{eq:potential}. This proves \eqref{eq:scale}.
+For a general unweighted open simplex the same formula
+uses the ratio of Dirichlet to free heat directly, which
+also proves the smoothness used above.
+
+\subsection*{The derivative signs}
+Fix $x$ and put $a=u g(x)$, $w=v g(y)$. Differentiating
+in $u$ at $u=1$ gives
+\begin{equation}\label{eq:polar}
+ \left.\partial_u\log S_\eta(u g(x),w)\right|_{1}
+          =J_b(v;x,y),\qquad
+ \left.\partial_u^2\log S_\eta(u g(x),w)\right|_{1}
+          =-C_b(v;x,y).
+\end{equation}
+The sine factors drop out. Theorems~\ref{thm:prob}
+and~\ref{thm:graph} with Proposition~\ref{prop:potential}
+give the componentwise monotonicity for $b_3\le b\le c$,
+and the Hessian assertion for $b=c$. For $b>c$ use
+$J_b=J_c+(b-c)/v$ and $C_b=C_c+2(b-c)/v$.
+All signs extend to the closed faces when $v>0$ by
+smoothness of manifold heat and the formula on the flat.
+In particular the Hessian assertion extends to restrictions
+to faces obtained by fixing some gaps at zero.
+
+For a product, use the same inverse time in all factors
+and add the conclusions. To vary gaps independently one
+uses the assertion separately in each factor with its
+own inverse time. The constants $P,c,h,b_3$ add, and
+the coefficients in \eqref{eq:sharp} multiply.
+
+\section{The sharp orbital coefficient}\label{sec:leading}
+
+Let $p_0$ be the point represented by $x$ in the chosen
+flat and $q_0$ the one represented by $y$ in the same flat.
+Let $\mathcal O=L q_0$ and
+$\mathcal B=L_{p_0} q_0$, where $L_{p_0}$ is the
+stabilizer in $L$. Let $\Gamma$ be the set of shortest
+vectors in $T_{p_0}M$ from $p_0$ to $q_0$. Volumes of
+submanifolds use the indicated ambient metrics, with
+counting measure in dimension zero. Put
+\[
+       a_\alpha'=\alpha(x),\qquad b_\alpha'=\alpha(y),
+       \qquad r_\alpha=b_\alpha'-a_\alpha'.
+\]
+In products below write $a,b,r$ for these three angles
+at a root, interpreting $r/\sin r$ at zero as one.
+Define $I$ to be the roots with $\sin a\sin b>0$
+and $D$ the roots with $|r|=\pi$. The coefficient is
+\begin{equation}\label{eq:coeff}
+ A(x,y)=\frac{\Vol(\mathcal B)\Vol(\Gamma)}{\Vol(\mathcal O)}
+       \prod_{\alpha\in I}\left(\frac{\sin b}{\sin a}\right)^{k_\alpha}
+       \prod_{\alpha\notin I\cup D}
+                    \left(\frac{r}{\sin r}\right)^{k_\alpha}.
+\end{equation}
+
+\begin{lemma}\label{lem:orb}
+As $t\downarrow0$,
+\begin{equation}\label{eq:leading}
+ (4\pi t)^{l/2+P}\exp(|x-y|^2/(4t))\,\mK_t(x,y)
+                        \longrightarrow A(x,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The orbit distance is $|x-y|$. The closest points to
+$p_0$ on $\mathcal O$ form exactly $\mathcal B$.
+Here are details for singular positions. A segment
+realizing the orbit distance is perpendicular to both
+orbits by the first variation. Its initial velocity
+is conjugate by $L_{p_0}$ into the flat, by the polar
+slice at $p_0$. To see this last statement directly,
+the normal space consists of flat directions and the
+root directions with $\sin a=0$. Choose a flat vector
+$U$ regular for these roots. At a maximum of the
+inner product with $U$ under the stabilizer action,
+the vector is orthogonal to the entire sum of those
+root directions. Indeed each is the differential of the
+action on $U$ of an infinitesimal rotation fixing $p_0$,
+with factor $\alpha(U)\cos a$, by the Jacobi formula for
+the isotropy action. The image of the segment in the closed alcove
+is the straight segment from $x$ to $y$. Reflections
+fixing $x$ put its initial direction in the inward
+sector. These reflections are realized by the
+stabilizer, using the finite Weyl reflections on the
+flat modulo the period lattice. The resulting segment
+starts in the direction $y-x$ and hence ends at $q_0$.
+These polar and Jacobi formulas use the standard
+description of the simply connected flat \cite{Hel,SP}.
+In particular the tangent of $\mathcal B$ at $q_0$
+consists of the root spaces with $\sin a=0,\sin b>0$.
+The tangent of $\mathcal O$ consists of those with
+$\sin b>0$.
+
+Use the semigroup integral with two times $t/2$ and
+average over $q\in\mathcal O$. The phase after the
+shortest Gaussian is removed is
+\[
+    \Psi(z,q)=\tfrac12\big(d(p_0,z)^2+d(z,q)^2\big)
+                      -|x-y|^2/4 .
+\]
+Its zero set consists of $q\in\mathcal B$ and the
+midpoints of the shortest segments to $q$. Over $\mathcal B$
+this is a smooth bundle by equivariance and local sections
+of the stabilizer action. In the fiber at $q_0$ the
+midpoints form a copy of $\Gamma$, of dimension
+$2\sum_D k_\alpha$, since the resonant curvature
+frequencies are precisely $|r|=\pi$.
+For the fiber assertion, the shortest vectors form
+one orbit under the identity component of the common
+isotropy of the two points \cite[Lemma 5.1]{HC}.
+Equivalently at a shortest vector the infinitesimal
+isotropy directions fixing its exponential span
+the full kernel of the exponential differential.
+One can also identify the midpoint bundle as the
+orbit of the pair of the flat midpoint and $q_0$
+under $L_{p_0}$ by the argument above.
+
+Both half segments are off the cut locus. The ordinary
+local expansion \cite{L} gives leading amplitude
+\[
+       (2\pi t)^{-d}
+        \prod_{\alpha>0}\left(\frac{r/2}{\sin(r/2)}
+                                          \right)^{2 k_\alpha}
+\]
+in the midpoint integral, with the additional divisor
+$\Vol(\mathcal O)$. Away from a tube of the minimum
+set the phase has a positive gap and the global
+Gaussian estimate in \cite{L} gives an exponentially
+smaller integral. We compute the Hessian normal to
+the minimum and the volume in the tube.
+
+In the flat directions of $z$ the Hessian is $2$.
+Put $H=r\cot(r/2)$ and $B=(r/2)/\sin(r/2)$ with
+the continuous conventions. In each root direction
+the $z$ entry is $H$ by the Jacobi equation. For
+$\sin b>0$ there is also a $q$ entry. In parallel
+unit frames the block is
+\begin{equation}\label{eq:block}
+       \begin{pmatrix}
+           H & -B\\
+          -B & H/2-(r/2)\cot b
+       \end{pmatrix}.
+\end{equation}
+Indeed the mixed and terminal entries before restriction
+to $\mathcal O$ are the standard endpoint derivatives
+for the half segment, obtained from the sine solution
+of the Jacobi equation. The normal acceleration in
+the orbit of a unit root tangent has flat component
+$-\cot b\,\alpha^\sharp$, by differentiation of its
+length factor $\sin b$ on parallel orbits. Pairing
+with the half displacement gives the correction.
+The normal component used here is diagonal in the
+root spaces, since the flat normal can be extended
+along the regular orbit by isotropy. At a singular
+orbit the same quadratic form on its tangent spaces
+follows by moving $y$ to a regular point and using
+isotropy generators for the nonvanishing root
+directions. The generating curves and their ambient
+accelerations converge.
+
+The determinant of \eqref{eq:block} is
+$B^2\sin a/\sin b$. On $I$ it is positive, and
+for $\sin a=0$ the block has one zero direction.
+If $\sin b=0$ the single entry $H$ vanishes exactly
+on $D$. These kernels have precisely the dimensions
+of $\mathcal B$ and the fiber, respectively.
+Hence there is a positive definite normal Hessian,
+uniformly on the bundle by compactness.
+
+We detail the volume factors. First integrate in
+the nonresonant midpoint directions, with Hessian
+$H$ per direction. With the factor $B$ from
+the leading amplitude this contributes, per dimension,
+\[
+         B\sqrt{2/H}=\sqrt{r/\sin r}
+\]
+relative to $(4\pi t)^{-d/2}$. For directions in $D$
+the midpoint volume relative to $\Gamma$ is $1/\pi$
+per direction, since the differential of the halfway
+exponential scales those directions by
+$\sin(\pi/2)/\pi$. Here $B=\pi/2$, giving exactly
+$(4\pi t)^{-1/2}$ extra per dimension.
+For the $q$ directions tangent to $\mathcal B$ the
+remaining volume is that of $\mathcal B$ itself.
+Indeed the shear completing the square in \eqref{eq:block}
+has determinant one. It replaces the midpoint variation
+by its difference from $(B/H)$ times the $q$ variation,
+zero along the null direction. This accounts for the
+metric factor from moving the fiber with $q$. Equivalently
+the length of a lift of a unit base tangent orthogonal
+to the fiber is $\sqrt{1+(B/H)^2}$, which cancels
+the same factor in the square root of the nonzero
+eigenvalue divided by $H$.
+On $I$ the Schur complement after integrating $z$ is
+\[
+               \frac{B^2}{H}\frac{\sin a}{\sin b}
+                   =\frac{r\sin a}{2\sin r\sin b}.
+\]
+Each such direction therefore gives an additional
+$\sqrt{4\pi t\,\sin r\sin b/(r\sin a)}$.
+Multiplying gives \eqref{eq:coeff}. The total
+power in the denominator is
+\[
+       d/2+\sum_D k_\alpha-\sum_I k_\alpha
+                     = l/2+P .
+\]
+The use of the leading Gaussian in the tube is
+justified by scaling the normal coordinates by $\sqrt t$
+and using the uniform positive lower bound for the
+normal Hessian. This proves the limit.
+\end{proof}
+
+When $x=0$, $\mathcal B=\mathcal O$ and $I$ is empty.
+The formula becomes $\Vol(\Gamma)$ divided by the square
+root Jacobian with the resonant factors omitted. For
+two regular orbits the coefficient is
+$1/(C_0 \omega(x)\omega(y))$, also obtained from \eqref{eq:scale}.
+On the unit sphere of dimension $d$ with two interior
+polar angles $a,b$, the coefficient is
+\[
+       \big(\Vol(S^{d-1})(\sin a\sin b)^{(d-1)/2}\big)^{-1}.
+\]
+
+\section{Time comparison and the scalar shift}\label{sec:time}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orb}]
+Along a fixed ray of positive time, Section~\ref{sec:orb}
+shows that $C_b$ and $J_b$ are nonincreasing.
+They are real analytic in $T>0$ by the heat expansion
+and both diverge at zero, since $b_3>0$ and
+$\mK_t$ tends exponentially to a positive constant
+as $t\to\infty$. Thus both are strictly decreasing.
+
+For the limits write $Q=Q_b(T;x,y)$.
+Lemma~\ref{lem:orb} gives
+$Q=P\log(T/(4\pi))+\log A(x,y)+o(1)$. For each
+$\lambda>1$,
+\[
+   \int_T^{\lambda T} J_b(s)\frac{\dd s}{s}
+                = Q(\lambda T)-Q(T)\longrightarrow P\log\lambda .
+\]
+Hence $J_b\to P$. Since $T J_b'=J_b-C_b$,
+the integral of $C_b$ on the same interval for
+measure $\dd s/s$ has the same limit. Monotonicity
+gives $C_b\to P$. In particular
+\begin{equation}\label{eq:average}
+          J_b(T)=\int_T^\infty C_b(s)\frac{T}{s^2}\dd s
+\end{equation}
+by integrating $-Q''$. This proves \eqref{eq:orbstrict}
+and the strict increase to the limiting coefficient in
+\eqref{eq:sharp}. No differentiation of a small-time
+remainder is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $x=0$ in the orbital assertion and subtract
+$(d-l)/2=\gamma_0$ from $J_b,C_b$. The remaining
+power is the sum of $k_\alpha$ over the roots with
+$\alpha(y)=\pi$, exactly $p$. The averaged kernel is
+then ordinary point heat. Differentiating \eqref{eq:time}
+in $t$ proves (ii). Conversely (ii) makes $C_c$
+nonincreasing in $T$. If $C_c(T_0)<0$ at a point off
+the cut, $Q_c''(T)\ge\delta/T^2$ for $T\ge T_0$ and
+some $\delta>0$. This is impossible since $Q_c$ has a
+finite limit there by the local heat expansion. Indeed
+the increasing derivative would tend to zero, hence be
+at most $-\delta/T$. Therefore $Q_c''\le0$ off the cut
+and by continuity everywhere, since the distance
+correction is linear in $T$. By \cite[Theorem 1.1]{HC}
+this implies (i). Finally (iii) implies (ii) directly.
+\end{proof}
+
+\subsection*{A shorter proof at the scalar curvature shift}
+For all pairs, with \eqref{eq:orb} and (i), one has
+\begin{equation}\label{eq:h}
+              C_h(T;x,y)\ge\max(\gamma_x,\gamma_y).
+\end{equation}
+In particular in the point convention of \eqref{eq:time}
+one obtains concavity for $Q_h$ on every factor at once.
+For this assertion use only the convexity part of
+Proposition~\ref{prop:potential} with $\eta=1$.
+Translate the mesh variables by linear interpolation
+of the two boundary positions. The centered Gaussian
+law is independent of the boundary gaps. The weights
+are jointly log concave in the gaps and these variables,
+on a convex constraint set. Pr\'ekopa's theorem \cite{Pr}
+and refinement give concavity of $\log S_1$.
+
+Take any $x_*,y_*\in A$. Substitute gap vectors
+$u g(x)+\eps g(x_*)$ and $v g(y)+\eps g(y_*)$ in
+\eqref{eq:scale}. As $\eps\downarrow0$, subtract
+$(\gamma_x+\gamma_y)\log\eps$ and a constant independent
+of $u,v$. At each vanishing factor the displacement is
+proportional to $\eps/(u+\eps)$ or $\eps/(v+\eps)$.
+Thus
+\[
+              Q_h(uv;x,y)-\gamma_x\log u-\gamma_y\log v
+\]
+is jointly concave. Its diagonal second derivatives give
+\eqref{eq:h}. Its determinant gives the additional bound
+\[
+    (C_h-\gamma_x)(C_h-\gamma_y)\ge (C_h-J_h)^2 .
+\]
+In fact \eqref{eq:h} is strict. Write $m_0=\max(\gamma_x,\gamma_y)$.
+The function $Q_h-m_0\log T$ is concave and bounded
+below near infinity by Lemma~\ref{lem:orb}, since $P\ge m_0$.
+Its derivative is positive. Otherwise it would have
+to be constant on a final interval, and hence everywhere
+by analyticity, which is impossible at zero because $h>0$.
+Thus $J_h>m_0$, and equality in \eqref{eq:h} is excluded
+by the determinant. At the pole this proves both strict
+scalar signs at the optimal shift. The leading diagonal
+coefficient of heat rules out any smaller shift, since
+in the convention \eqref{eq:time} at $o$ one has
+$Q_b(T)=(h-b)/T+O(T^{-2})$ and a concave function
+with a finite limit cannot exceed its limit. At two
+different faces \eqref{eq:h} can remove fewer powers
+than \eqref{eq:power}.
+
+\section{Moving endpoints and winding means}\label{sec:su}
+
+\subsection*{A comparison on every face}
+Write $J,C$ for \eqref{eq:orb} with $b=c$ and keep
+$x$ fixed. Consider the map of the whole flat
+\begin{equation}\label{eq:map}
+     \Phi_T(y)=y+2\partial_T\nabla_y\log\mK_{1/T}(x,y)
+             =x+\frac2T\nabla_y J(T;x,y).
+\end{equation}
+Write $R=-T\partial_T C$ with both endpoints fixed,
+and $H=D_y^2J$. The strict matrix inequality
+\cite[Theorem 1.1]{HH} gives $H\succ0$.
+In particular $\Phi_T$ is a diffeomorphism. Indeed it
+is a gradient with derivative bounded below by a positive
+multiple of the identity, by periodicity at fixed $T$.
+It commutes with all affine Weyl reflections. Hence it
+maps each face onto itself, preserving relative interiors.
+To see the side assertion, the normal component is strictly
+increasing on each line perpendicular to a wall and the
+wall itself is invariant. All these functions are real
+analytic in positive time and in the flat variables, by
+the analytic heat expansion on a compact symmetric space.
+
+\begin{theorem}\label{thm:moving}
+For every $a\in\overline A$ put $y(T)=\Phi_T^{-1}(a)$.
+Then $C(T;x,y(T))$ is strictly decreasing in $T$.
+At all endpoints and along this curve, respectively,
+\begin{align}
+  \nabla_y C^\top H^{-1}\nabla_y C&\le R,\label{eq:speed}\\
+  T H y'&=\nabla_y C,\qquad
+   -T\frac{\dd}{\dd T}C(T;x,y(T))
+                   =R-T^2(y')^\top H y'\ge0 .\label{eq:along}
+\end{align}
+If $a$ is the metric projection of $x$ onto a closed
+face $F$, then $y(T)$ is the unique minimizer of
+$J(T;x,\cdot)$ on $F$. Along this curve both $C$ and $J$
+decrease strictly to $P(x,y_*)$ for any $y_*$ in the
+relative interior of $F$.
+\end{theorem}
+
+\begin{proof}
+The variables $(T,z)=(T,Ty)$ are an invertible linear
+change from the scaled gaps at the second end. The
+Hessian of $J(T;x,z/T)$ is positive semidefinite by
+Theorem~\ref{thm:orb}. Along the affine increment
+$(T r,T r y+T e)$ its quadratic form is
+\[
+       R r^2 -2r\,\nabla_y C\cdot e+e^\top H e .
+\]
+In fact $T\partial_T J=J-C$,
+$T^2\partial_T^2 J=R$, and the second derivative of
+$z/T$ in the chosen increment is $-2r e$.
+This proves \eqref{eq:speed}, including at singular
+$y$ by continuity. Differentiating \eqref{eq:map}
+along the curve gives $TH y'=\nabla_y C$.
+The chain rule gives the remaining identity. Since $C$
+diverges uniformly as $T\downarrow0$ and the curve is
+analytic, decrease is strict.
+
+For a minimizer $y$ in $F$, strict convexity gives
+the characterization
+$(\Phi_T(y)-x)\cdot(z-y)\ge0$ for all $z\in F$.
+The vector $\Phi_T(y)-x$ is perpendicular to the minimal
+face containing $y$, which also contains $\Phi_T(y)$.
+Thus one may replace $z-y$ by $z-\Phi_T(y)$,
+so $\Phi_T(y)$ is exactly the projection. Conversely
+the minimizer exists by compactness, so the inverse
+image of that projection is the unique minimizer.
+Along it $\nabla_y J\cdot y'=0$, so
+\[
+   T\frac{\dd}{\dd T}J(T;x,y(T))=J-C<0.
+\]
+Throughout $F$ one has $P(x,y)\ge P(x,y_*)$, since
+passing to a subface only adds vanishing affine roots.
+The minimum is therefore squeezed between $P(x,y_*)$
+and $J(T;x,y_*)$, so tends to $P(x,y_*)$.
+Since $C$ also has a limit, the displayed derivative
+forces the two limits to agree.
+\end{proof}
+
+\subsection*{The special unitary group}
+Take $M=\SU(n)$, $n\ge2$, with metric $-\tr(XY)$.
+Use inverse time $U=\pi^2/t$, and the point convention
+of \eqref{eq:time}. For a group element $g$ put
+\[
+       q(U,g)=Q_c(U/\pi^2),\qquad
+       J=Uq_U,\quad C=-U^2 q_{UU},\quad R=-U C_U,
+       \qquad c=n(n^2-1)/12 .
+\]
+To identify the covariance, use the definition in
+\cite[Section 1]{WF}. Let $-e^{X_a}$, $a\in\Z$, be the
+negative zeros in order of increasing modulus of the
+series with coefficients
+\[
+      A_k=e^{-U k^2/n} K_t(z_n^{-k}g),\qquad
+                                  z_n=e^{2\pi\mathrm i/n} I.
+\]
+Use the indexing with $\sum_{a=0}^{n-1}X_a=nU$.
+Take independent bits $B_a$ with probabilities
+$(1+e^{X_a})^{-1}$ and condition on
+$\sum_a(B_a-\one_{\{a<0\}})=0$. For weights $W$
+write $B[W]=\sum_a W_a(B_a-\one_{\{a<0\}})$. Set
+\[
+ V_a^\pm=a+\tfrac12+
+       \sum_{k\ge1}\left(
+        \frac1{e^{X_a-X_{a-k}}-1}-
+        \frac1{e^{X_{a+k}-X_a}-1}\right)
+                       \ \pm\ \tfrac12\partial_U X_a .
+\]
+The covariance formula of \cite[Theorem 1.1]{WF} reads
+\begin{equation}\label{eq:cov}
+      C=4U^2\cN_g(U),\qquad
+         \cN_g(U)=\operatorname{Cov}(B[V^-],B[V^+]).
+\end{equation}
+The statement there includes existence of the conditioning
+and convergence. In taking derivatives in this definition
+the turns are fixed, even if the resulting statistic is
+later evaluated on a curve.
+
+Use decreasing turns in a shortest logarithm and write
+$w_j$ for the vertex with $j$ entries $1-j/n$ followed
+by $n-j$ entries $-j/n$, $0\le j<n$. On the trace-zero
+space the map \eqref{eq:map} at $x=0$ in these coordinates
+is
+\[
+        \theta\longmapsto\theta+
+         \tfrac12\partial_U\nabla_\theta
+           \log K_t(\diag(e^{2\pi\mathrm i\theta_i})).
+\]
+Its coordinates are the individual winding means of
+\cite[Section 9]{HH}.
+
+\begin{corollary}\label{cor:su}
+The scaled covariance in \eqref{eq:cov} decreases
+strictly at fixed $g$, and also along any curve on
+which the vector of winding means is fixed. In the
+first case its limit is zero if the spread is below
+one, and the product of the two extreme multiplicities
+if the spread is one.
+
+Let $F$ be any face with smallest and largest vertex
+indices $j<k$. Then the minimizer of $J$ on $F$
+lies on the edge $[w_j,w_k]$ for every $U$. Its
+winding means are fixed, equal to the coordinates of
+\begin{equation}\label{eq:projsu}
+        (1-\lambda)w_j+\lambda w_k,\qquad
+                              \lambda=j/(n-k+j).
+\end{equation}
+Along the minimizing curve both $C$ and $J$ decrease
+strictly to $j(n-k)$.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Theorems~\ref{thm:main}
+and~\ref{thm:moving} since the change of dimension
+in \eqref{eq:orb} adds a constant, and
+$p$ counts the pairs separated by a full turn.
+For the second assertion use
+$w_i\cdot w_l=\min(i,l)-il/n$.
+The vector \eqref{eq:projsu} has the same inner
+product with $w_i$ for every $j\le i\le k$.
+It is therefore the projection of zero onto $F$.
+When $j>0$ there are $j$ largest and $n-k$ smallest
+turns in the relative interior, with spread one.
+When $j=0$ there is no resonance there.
+Apply Theorem~\ref{thm:moving} once more.
+\end{proof}
+
+\subsection*{Speed on the consecutive edges}
+Take $1\le j<n-1$, $D\in(0,1)$ and use the point
+$(1-D)w_j+D w_{j+1}$. Write $F_j(U,D)$ for heat
+at this point and let
+\[
+      \widetilde F_j=e^{U(n-1)(D-j/(n-1))^2/n} F_j,\qquad
+      H_j=-\tfrac12\partial_U\partial_D\log\widetilde F_j .
+\]
+By \cite{O,P}, $H_j=j-\E L_j$ for the integer law
+defined there by differentiated Gaussian tails.
+One has $J_D=-2U H_j$, so the minimizer in
+Corollary~\ref{cor:su} is exactly the unique zero
+$D=e_j(U)$ of $H_j$. The scaled gaps along this edge
+are proportional to $U(1-D),UD$. In particular
+\begin{align}
+ -\frac{C-J}{1-D}\ \le\ 2U H_j
+                  &\ \le\ \frac{C-J}{D},\notag\\
+ -\frac RD\ \le\ C_D=2U^2\partial_U H_j
+                  &\ \le\ \frac R{1-D},\label{eq:edge}\\
+       C_D^2&\le R J_{DD},\notag\\
+       D(1-D) J_{DD}&\le R+(2D-1)C_D.\notag
+\end{align}
+Indeed nonpositive gap derivatives give the first two
+bounds. For the last two take the determinant and the
+off-diagonal entry of the gap Hessian of $J$,
+respectively. In the coordinates $U(1-D),UD$ that
+entry is
+\[
+       U^{-2}\big(R+(2D-1)C_D-D(1-D)J_{DD}\big).
+\]
+At the zero we obtain the identities and bound
+\begin{equation}\label{eq:velocity}
+       U e_j'(U)=\frac{C_D}{J_{DD}},\qquad
+       U^2 e_j'(U)^2 J_{DD}\le R,\qquad
+       \frac{\dd}{\dd U} C(U,e_j(U))
+                =-\frac{R-U^2 e_j'(U)^2 J_{DD}}{U}.
+\end{equation}
+For every degree, therefore, a change of the winding
+covariance along this moving point has a prescribed
+sign. The sign of $C_D$ itself at the zero is a further
+question. The motion results of \cite{M,T} give that
+sign through degree twelve and for sufficiently large
+degrees, respectively. Equations \eqref{eq:edge}--\eqref{eq:velocity}
+do not fill the possible finite gap between these results.
+
+\section{Computational checks}\label{sec:checks}
+
+The program \texttt{verify/check\_gap\_derivatives.py}
+checks the constant, the interval calculation and the
+orbital and edge formulas by real ball arithmetic.
+
+\emph{The shift.} Put $D_k=\sum_{j\in\Z}(j+x)^{-k}$,
+$k\ge2$. Use $D_2=\pi^2\csc^2(\pi x)$ and
+$D_{k+1}=-D_k'/k$. Before multiplication by $3/\pi^2$
+the sum in \eqref{eq:sigma} is
+\[
+          D_2+(1-3x)D_3+(3x^2-2x)D_4+x^2(1-x)D_5 .
+\]
+For the derivative replace each $D_k$ by $-5D_{k+1}$
+in this formula, by differentiating the original series.
+Its signs at $0.41386094930891432911$ and $10^{-20}$
+above that point are negative and positive.
+Strict convexity brackets the minimizer, and interval
+substitution gives $\sigma=0.51883521977\ldots$.
+
+\emph{Interval.} For an interval use all 81 choices
+of the four gaps from $\{1/2,1,3\}$. The image formula
+with $\alpha=a_1,\ \beta=b_1$ is
+\[
+ S=\sum_{k\in\Z}\left(
+       e^{-k^2uv-k(\alpha v-u\beta)}
+                  -e^{-(ku+\alpha)(kv+\beta)}\right).
+\]
+The code differentiates this formula through order three.
+For $|k|\ge34$ each differentiated term is bounded by
+$1000(|k|+1)^6e^{-(|k|-1)^2}$ using the quadratic
+exponents and $1\le u,v\le6$. We test positive
+definiteness and positive entries of 81 negative Hessians
+and 324 third derivative slices. The corresponding weak signs are necessary for
+complete positivity. The tests give strict margins at
+the specified inputs. They do not decide complete positivity
+in general.
+
+\emph{Orbit pairs.} For round spheres of dimensions
+$3,4,5,8,13$ take $t=1/2,1/8,1/32,1/128$ and both
+angles from $0,\pi/3,\pi/2,3\pi/5,\pi$. For each
+of the 500 pairs with time and dimension specified,
+the program tests \eqref{eq:orbstrict}, $-T\partial_T C_{b_3}>0$
+and \eqref{eq:sharp} at $b_3$. The zonal expansion
+uses the product of the two normalized Gegenbauer
+polynomials. Through three time derivatives a degree
+$k$ term is bounded by
+$2(k+d)^{d+6}\exp(-tk(k+d-1))$, using the dimension,
+the eigenvalue and boundedness by one of the normalized
+zonal functions.
+
+For $\SU(2)$ through $\SU(5)$ the check uses 324 orbit
+pairs with times, including coincident, central, wall
+and regular configurations. It tests \eqref{eq:orbstrict}
+and $R>0$ at $c$ by the character expansion. For 30
+additional consecutive edge cases it tests all four
+bounds in \eqref{eq:edge}. The code computes the
+characters by the elementary symmetric Pieri rule
+as in \cite{HH}. With largest partition entry $r$
+and last entry zero, the whole layer through three
+derivatives in time and edge position is bounded by
+\[
+        (7n)^3(r+n)^{n^2+6}
+              \exp[-t(r^2/2+(n-1)r)] .
+\]
+Indeed the number of partitions is at most
+$(1+r)^{n-2}$, the squared dimension at most
+$(1+r)^{n(n-1)}$, and the Casimir is between
+$r^2/2+(n-1)r$ and $n(r+n)^2$. A turn derivative
+costs at most $2\pi nr$ per weight.
+Both spectral checks truncate only where the majorants
+decrease at least geometrically, and include the tails.
+
+\section*{Disclosure}
+AI generated the arguments, manuscript and verification
+code. This research draft awaits independent review.
+The finite tests are separate from the analytic proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CH} C.~Caruso, \emph{Convex log ratios of characters and the mixed Hessian of spherical functions}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/982913cac0db5892e735b90e02e34f8d68be81dd/paper/character-ratios.pdf}{revision \texttt{982913c}}.
+\bibitem{HC} C.~Caruso, \emph{Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6c53cbb277a99ded43b8367e10cc349ea99fb746/paper/time-concavity.pdf}{revision \texttt{6c53cbb}}.
+\bibitem{HH} C.~Caruso, \emph{Strict monotonicity of the matrix Harnack expression on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/424ac74d774e16a259726df75d69e5cdadf46b59/paper/heat-hessian.pdf}{revision \texttt{424ac74}}.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}, \arxiv{1607.05152}.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in
+the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\arxiv{1003.2992}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\bibitem{WF} C.~Caruso, \emph{A covariance formula for inverse-time curvature on $\SU(n)$ and transport of winding laws}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/winding-flow.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/su-order.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/su-projections.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{M} C.~Caruso, \emph{Two moving points on central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/su-motion.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{T} C.~Caruso, \emph{Motion on the central edges of $\SU(n)$ at all heat times}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/su-times.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{Pr} A.~Pr\'ekopa,
+\href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{\emph{On logarithmic
+concave measures and functions}}, Acta Sci. Math. (Szeged)
+\textbf{34} (1973), 335--343.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/4.22}{Section 4.22}.
+\bibitem{Gr} D.~J.~Grabiner,
+\emph{Brownian motion in a Weyl chamber, non-colliding particles,
+and random matrices}, \arxiv{math/9708207}.
+\bibitem{NPS} A.~Nowak, P.~Plewa and T.~Z.~Szarek,
+\emph{A unified proof of sharp bounds for the Jacobi heat kernel
+with explicit tracking and estimates of multiplicative constants},
+\arxiv{2512.16306}.
+\bibitem{NSS} A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one
+symmetric spaces, for Jacobi expansions, on a ball and on a simplex},
+\arxiv{1905.10581}.
+\bibitem{Q} L.~Qi, C.~Xu and Y.~Xu,
+\href{https://doi.org/10.1137/13092232X}{\emph{Nonnegative tensor
+factorization, completely positive tensors, and a hierarchical
+elimination algorithm}}, SIAM J. Matrix Anal. Appl. (2014).
+\end{thebibliography}
+\end{document}
