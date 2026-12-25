@@ -213,6 +213,25 @@ precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
 classification. Review the passage to strictness for infinite
 products and the orientation of the partial turn independently.
 
+### The sharp four-point heat inequality at short times on compact symmetric spaces
+
+[Paper](paper/price-short.pdf) · [Source](paper/price-short.tex) · [Proof and checks](results/price-short.md)
+
+I recommend a separate geometry and analysis paper. Its main
+theorem gives a time interval uniform in all points on every
+locally irreducible symmetric space of compact type, including
+non-simply-connected spaces. The exact best constant, the
+strict remainder and the proof at the cut locus are reasons
+to present it independently of the character estimates at
+large times. The theorem applies to products factor by factor.
+
+For review, prioritize the normal-fiber Laplace expansion in
+Lemma 4.1, the moved tubes and the quarter-time calculation in
+Proposition 5.1 and the volume and energy comparisons in
+Lemmas 6.1 and 6.2. Check the sharp coefficient against the rank-one
+literature. This does not resolve the intermediate times in
+higher rank or quotients coupling different local factors.
+
 ### Price’s heat inequality on compact Lie groups at large times
 
 [Paper](paper/price-groups.pdf) · [Source](paper/price-groups.tex) · [Proof and checks](results/price-groups.md)

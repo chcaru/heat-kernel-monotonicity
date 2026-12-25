@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -66,6 +66,22 @@ and [reproduction steps](lean/README.md#build-and-audit). Check the
 `python verify/check_first_foot.py` from this directory. A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
 SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
+
+### The sharp four-point heat inequality at short times
+
+[Paper](paper/price-short.pdf) · [Source](paper/price-short.tex) · [Proof and checks](results/price-short.md)
+
+On **every locally irreducible symmetric space of compact type**,
+the four-point inequality in [Price’s question](https://arxiv.org/pdf/1612.07306#page=7)
+holds for all points at sufficiently small positive times.
+The optimal coefficient of the product of squared distances is a
+fourth derivative at the pole minimized over commuting directions.
+On SU(n) with the trace metric it tends to 1/120, 1/320 and 1/480
+in degrees 2, 3 and ≥ 4 respectively. A horizontal lift compares
+the energies of entire families of paths. A quarter-time heat
+integral controls the Hessian even at conjugate endpoints.
+Products follow by addition. Coupled quotients of distinct local
+factors and intermediate times in higher rank require further work.
 
 ### Price’s inequality on compact Lie groups at large times
 

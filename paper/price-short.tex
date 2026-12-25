@@ -1,0 +1,933 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp four-point heat inequality at short times on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Sharp four-point heat bounds at short times]{The sharp four-point heat inequality at short times\\ on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 53C22}
+\keywords{Heat kernel, compact symmetric space, matrix Harnack inequality,
+cut locus, horizontal lift, restricted root}
+\begin{abstract}
+On every locally irreducible Riemannian symmetric space of compact
+type we prove the four-point heat inequality asked about by Price,
+simultaneously for all points at sufficiently small positive times.
+We identify the optimal coefficient of the product of the squared
+distances. It is a fourth derivative at the pole minimized over
+commuting directions, with a positive limit given by restricted
+roots. We obtain a sharp matrix Harnack inequality with a distance
+remainder. The proof compares families of minimizing geodesics
+by horizontally lifting one path and acting on the other. Integrating
+at a quarter of the heat time retains a strict Hessian margin on the
+conjugate directions. The argument allows several components of
+minimizing geodesics, including components of different dimensions.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Let $M$ be a connected, locally irreducible Riemannian symmetric
+space of compact type, of dimension $d$. In particular we exclude
+flat spaces. No simple connectivity is assumed. Write $K_t$ for
+the heat kernel of $\Delta$ with respect to Riemannian volume,
+$o$ for a pole, $s_o$ for geodesic symmetry and $r_x=d(o,x)$,
+using $d$ also for distance. Define
+\begin{equation}\label{eq:L}
+ L_t(x,y)=\log\frac{K_t(o,o)\sqrt{K_t(x,y)K_t(x,s_o y)}}
+                         {K_t(o,x)K_t(o,y)} .
+\end{equation}
+This is symmetric in $x,y$. The four-point inequality proposed by Price
+\cite[Section~5]{P} is $L_t\ge0$.
+
+Use $\p=T_oM$ and the bracket from the symmetric pair.
+Let $u_t(X)=\log K_t(o,\Exp_o X)$ in normal coordinates. Define
+\begin{align}
+ b_t &=\tfrac14\min_{U,V}
+             \mathrm d^4 u_t(0)[U,U,V,V],\label{eq:bt}\\
+ b_* &=\tfrac1{60}\min_{U,V}\tr_{\p}(R_U R_V),
+             \qquad R_U W=R(W,U)U,\label{eq:star}
+\end{align}
+where both minima range over \emph{commuting} unit vectors, allowing
+$U=V$. Thus they can be taken on one maximal flat.
+
+\begin{theorem}\label{thm:main}
+There are $t_0,c>0$ depending on $M$ such that for $0<t\le t_0$
+and every $o,x,y$,
+\begin{equation}\label{eq:main}
+       L_t(x,y)\ \ge\
+       r_x^2 r_y^2\big(b_t+c(r_x^2+r_y^2)\big).
+\end{equation}
+Here $b_t=b_*+O(t)$ and $b_*>0$. For each such $t$,
+\[
+       \inf_{x,y\ne o}\frac{L_t(x,y)}{r_x^2r_y^2}=b_t .
+\]
+The four-point inequality is strict unless $x=o$ or $y=o$.
+\end{theorem}
+
+In particular this holds for every compact connected Lie group
+with simple Lie algebra and bi-invariant metric. It also gives
+the sum of \eqref{eq:main} over factors on a Riemannian product
+of the spaces in the theorem. There equality holds when the two
+displacements have disjoint factor supports. This includes all
+simply connected compact symmetric spaces of compact type.
+Quotients coupling different local factors are outside the theorem.
+
+Write $\lambda_t=-d^{-1}\partial_t\log K_t(o,o)$.
+
+\begin{corollary}\label{cor:harnack}
+In the time range of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:hess}
+ \Hess_y\log K_t(x,y)
+   \ \ge\ \big(-\lambda_t+2b_t d(x,y)^2+2c d(x,y)^4\big)g_y.
+\end{equation}
+The constant term and the quadratic coefficient are sharp.
+For any positive heat solution $v$ defined for all positive
+times,
+\[
+ \sqrt{v(t,y)v(t,s_o y)}
+     \ge v(t,o)\frac{K_t(o,y)}{K_t(o,o)},\qquad
+ \Hess_o\log v(t,\cdot)\ge-\lambda_t g_o .
+\]
+Equality for $y\ne o$ in the first bound or in any nonzero
+direction in the second requires and suffices that $v$ be a
+positive multiple of the heat kernel based at $o$.
+\end{corollary}
+
+\subsection*{Background}
+Regev and Stephens-Davidowitz \cite{RS} proved the four-point
+inequality on flat tori. For the all-time rank-one case see
+\cite{RO}. The large-time result for compact Lie groups
+\cite{LG} uses character estimates. Hamilton's matrix estimate
+\cite{H} gives the lower bound $-g/(2t)$ at every positive time
+here. Our argument is local in time and uniform in all points,
+and gives the sharp diagonal coefficient and its first spatial
+correction. In particular it does not require geodesic decrease
+of the heat kernel, which can fail even on simple groups.
+
+\subsection*{Method}
+Squared distance gives a nonnegative leading comparison. Its
+zero set includes commuting displacements of arbitrary relative
+size. Moreover the logarithm of the heat kernel has singular
+corrections near a cut point, and the two displacements may
+vanish at unrelated rates. We use three estimates.
+\begin{enumerate}
+\item At two small displacements the quartic Taylor term on
+commuting pairs controls the full problem. The bracket absorbs
+the error on other pairs. Sixth order gives a strict remainder.
+\item Near one axis we differentiate an integral over minimizing
+vectors. An asymmetric time split makes the smooth density in
+the integral large enough in the conjugate directions.
+\item With both distances bounded below we compare the two
+endpoint integrals with a product of integrals. Horizontal lift
+gives the energy inequality even after perturbing the endpoints.
+At a limiting distance equality it embeds the two families of
+minimizers isometrically into each target family.
+\end{enumerate}
+
+\section{Symmetric space geometry}\label{sec:geo}
+
+We recall the conventions, as in \cite{Hel,SP}. Write $M=G/K$
+using the compact transvection group and an invariant inner
+product on $\g=\kk\oplus\p$ making the splitting orthogonal.
+The isotropy may be disconnected. By local irreducibility the
+metric is given up to scale by the negative Killing form, so we
+normalize it to give the specified metric on $\p$. The involution
+$\sigma$ induced by $s_o$ is identity on $\kk$ and minus identity
+on $\p$ at the Lie algebra level. We use $\exp$ for the group
+exponential and $\Exp$ for the Riemannian one. Then
+\[
+ \Exp_o X=\exp(X)o,\qquad R_X=-\ad_X^2|_{\p}.
+\]
+Parallel transport along $s\mapsto\exp(sX)o$ is the differential
+of $\exp(sX)$ acting on $M$. For $Y\in\p$, let $Y^\#$ be the
+Killing field generated by $Y$. Its norm is at most $|Y|$, since
+at $go$ it is the norm of the $\p$-projection of $\Ad_{g^{-1}}Y$.
+In particular
+\begin{equation}\label{eq:loss}
+ |Y|^2-|Y^\#(\Exp_o sX)|^2
+       =|\sin(s\sqrt{R_X})Y|^2 .
+\end{equation}
+
+Take a maximal abelian subspace $\fa\subset\p$. The positive
+restricted roots $\alpha$ have multiplicities $m_\alpha$ and
+tangent spaces $\p_\alpha$. On these $R_X$ for $X\in\fa$ has
+eigenvalues $\alpha(X)^2$ and vanishes on $\fa$. The root system
+is irreducible, possibly nonreduced. The Jacobi equation gives
+the differential of $\Exp_o$ after parallel identification as
+$\sin\sqrt{R_X}/\sqrt{R_X}$, with value one at zero. Every
+minimizing $X$ satisfies $|\alpha(X)|\le\pi$ in a flat containing
+it, by the first conjugate point bound. We put
+\begin{equation}\label{eq:f}
+ f(z)=\log(z/\sin z)
+      =z^2/6+z^4/180+z^6/2835+\cdots,\qquad |z|<\pi .
+\end{equation}
+All even coefficients from degree two are positive by the Euler
+product for sine. Define
+\begin{equation}\label{eq:amplitude}
+ a(X)=\exp\left(\tfrac12
+      \sum_{|\alpha(X)|<\pi}m_\alpha f(\alpha(X))\right).
+\end{equation}
+All root sums here use positive roots. At a regular minimizing
+segment this is the inverse square root of the exponential
+Jacobian. At a conjugate endpoint the omitted factors will be
+accounted for by integration.
+
+\begin{lemma}\label{lem:overlap}
+If $X,Y$ commute and are nonzero then some restricted root in
+a common flat is nonzero on both. In particular $b_*>0$.
+\end{lemma}
+\begin{proof}
+Suppose the roots nonzero on $X$ all vanish on $Y$. Their
+span is invariant under all root reflections. Indeed a reflection
+in a root vanishing on $X$ permutes them, and a reflection
+in one of the spanning roots preserves their span. Irreducibility
+makes the span the full dual flat, contradicting $Y\ne0$.
+Now $\tr_{\p}(R_XR_Y)=\sum_\alpha
+m_\alpha\alpha(X)^2\alpha(Y)^2$ on the common flat. Use
+compactness.
+\end{proof}
+
+\subsection*{An inequality for paths}
+For a piecewise smooth path $a$ on $[0,1]$ use energy
+$E(a)=\int_0^1|\dot a|^2$. Let $a,b$ run from $o$ to $x,y$,
+respectively. Lift the \emph{reversed} path $b(1-u)$ to $B(u)$
+in $G$, horizontally for the above splitting, with $B(1)=e$.
+Thus $B^{-1}\dot B=Z(u)\in\p$. Form
+\begin{equation}\label{eq:lift}
+        c_+(u)=B(u)a(u),\qquad c_-(u)=\sigma(B(u))a(u).
+\end{equation}
+These run from $y,s_o y$, respectively, to $x$. After applying
+the inverse actions their velocities are $\dot a\pm Z^\#(a)$.
+Consequently
+\begin{equation}\label{eq:paths}
+ \tfrac12\big(E(c_+)+E(c_-)\big)
+   =E(a)+\int_0^1|Z(u)^\#(a(u))|^2\dd u
+   \le E(a)+E(b).
+\end{equation}
+
+For minimizing vectors $X,Y$ to $x,y$, apply this to the two
+geodesics. Then $B(u)=\exp((1-u)Y)$. By \eqref{eq:loss},
+\begin{align}
+ D(x,y)&=r_x^2+r_y^2-
+       \tfrac12\big(d(x,y)^2+d(x,s_o y)^2\big)\nonumber\\
+ &\ge\int_0^1|\sin(u\sqrt{R_X})Y|^2\dd u
+     \ \ge\ c_0 |[X,Y]|^2,\label{eq:D}
+\end{align}
+since $\int_0^1\sin^2(uv)\dd u/v^2$ has a positive continuous
+extension on $[0,\pi]$. At $D=0$ \emph{every} such pair commutes.
+The paths \eqref{eq:lift} are minimizing and are the translates
+by $\exp(\pm Y)$ of the segments with velocities $X\mp Y$.
+Thus for each root in the common flat,
+\begin{equation}\label{eq:diamond}
+                |\alpha(X)|+|\alpha(Y)|\le\pi .
+\end{equation}
+
+\section{Near the pole}\label{sec:near}
+
+We use the differentiated off-cut heat expansion and global
+Gaussian upper and lower bounds of Ludewig
+\cite[Theorems~1.1, 3.5 and 3.7]{L}. In particular uniformly on
+$M\times M$,
+\begin{equation}\label{eq:varadhan}
+       4t\log K_t(x,y)=-d(x,y)^2+O(t|\log t|).
+\end{equation}
+On a sufficiently small normal ball,
+\begin{equation}\label{eq:small}
+ v_t(X):=u_t(X)-u_t(0)+|X|^2/(4t)
+                  =\log a(X)+O_{C^8}(t).
+\end{equation}
+Thus $b_t=b_*+O(t)$ by \eqref{eq:f}. Here the contribution to
+the comparison from $(\alpha(X))^4$ on commuting pairs is
+$6\alpha(X)^2\alpha(Y)^2$.
+
+Write the degree two and degree four terms of the even invariant
+function $v_t$ as $a_t|X|^2$ and $P_t(X)$, using irreducibility.
+For the symmetric four-linear form $P_t^{[4]}$ of $P_t$ put
+\[
+       Q_t(U,V)=6P_t^{[4]}(U,U,V,V).
+\]
+It has minimum $b_t$ on commuting unit pairs.
+
+\begin{lemma}\label{lem:bracket}
+Uniformly for small $t$ and arbitrary unit $U,V$,
+\[
+                  Q_t(U,V)\ge b_t-C|[U,V]|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Take $U$ in $\fa$. As a quadratic form in $V$,
+$Q_t(U,V)=\tfrac12\Hess P_t(U)[V,V]$ has no cross terms between
+$\fa$ and the different $\p_\alpha$, and is scalar on each
+$\p_\alpha$. Indeed for regular $U$ its gradient $\nabla P_t(U)$
+lies in $\fa$ by invariance. Differentiate equivariance of this
+gradient along the isotropy orbit. For $A\in\kk_\alpha$ we have
+$[A,H]=\alpha(H)W$ for $H\in\fa$, with $W$ running over
+$\p_\alpha$. Hence the scalar for $Q_t$ on $\p_\alpha$ is
+\[
+                 \frac{\alpha(\nabla P_t(U))}{2\alpha(U)} .
+\]
+By reflection invariance the numerator is odd in the coordinate
+normal to the root hyperplane. The scalar extends as an even
+quadratic polynomial in that coordinate, and the splitting holds
+by continuity also for singular $U$.
+
+Write $U=U_0+U_1$ with $\alpha(U_0)=0$ and $U_1$ normal.
+The scalar at $U_0$ is at least $b_t |U_0|^2$ by commutation.
+Its change is bounded by $C|U_1|^2$ since the coefficients are
+uniformly bounded. Use $|U_1|^2=\alpha(U)^2/|\alpha|^2$ and
+sum over the components of $V$, with the bound $b_t$ on $\fa$.
+\end{proof}
+
+\begin{proposition}\label{prop:near}
+For some $\delta,c>0$ the bound \eqref{eq:main} holds for
+$r_x,r_y<\delta$ and all sufficiently small $t>0$.
+\end{proposition}
+\begin{proof}
+Put $X=rU,Y=sV$ with $U,V$ unit, $x=\Exp_o X$, $y=\Exp_o Y$.
+Remove $(1/(4t)-a_t)D(x,y)$ from $L_t$. The remaining smooth
+function is even in each scalar $r,s$, vanishes on both axes
+and has uniformly bounded derivatives through order eight by
+\eqref{eq:small}. To see this for the crossed terms, transport
+$x$ by $\exp(\mp Y)$ and use the smooth local logarithm at $o$.
+Its linear term is $X\mp Y$. Thus
+\begin{align}
+ L_t(x,y)={}&(1/(4t)-a_t)D(x,y)\nonumber\\
+  &+ r^2 s^2\big(Q_t(U,V)+r^2 A_t(U,V)+s^2 A_t(V,U)
+                    +O((r^2+s^2)^2)\big).\label{eq:taylor}
+\end{align}
+The uniform remainder follows by first integrating two derivatives
+in each variable, then Taylor expanding the quotient. The $A_t$
+converge uniformly to a continuous function $A_0$ by \eqref{eq:small}.
+On commuting pairs the logarithms are exactly $X\mp Y$, so
+\begin{equation}\label{eq:six}
+ A_0(U,V)=\tfrac1{378}\sum_\alpha
+                    m_\alpha\alpha(U)^4\alpha(V)^2>0
+\end{equation}
+by \eqref{eq:f} and Lemma~\ref{lem:overlap}.
+On a fixed neighborhood of the commuting unit pairs both sixth
+order coefficients are therefore bounded below by a positive
+constant for small $t$. Use \eqref{eq:D} to absorb the error
+in Lemma~\ref{lem:bracket}, and take $\delta$ small. On the
+compact complement the bracket norm is bounded below, so the
+distance term absorbs all bounded errors after division by
+$r^2s^2$. The axes themselves give equality.
+\end{proof}
+
+\section{Integration over the minimizing vectors}\label{sec:integral}
+
+We need a formula uniform for endpoints moving in any way toward
+a fixed pair $(p,q)$. Denote the set of minimizing initial
+velocities on $[0,1]$ by $\cM(p,q)\subset T_pM$. It is a finite
+disjoint union of compact connected submanifolds $S$.
+For $X\in S$ the tangent space is exactly the sum of the root
+spaces with $|\alpha(X)|=\pi$ in coordinates at $p$. We call
+these directions resonant.
+
+For clarity, the description follows from the orbit theorem
+of Seco and Patr\~ao \cite{SP}, or directly as follows. The
+kernel of $\mathrm d\Exp_p(X)$ is the stated sum. Each vector
+in it is $[A,X]$ for an infinitesimal isotropy $A$, by the
+root space formula. Then $A$ also fixes $q$ infinitesimally.
+The compact orbit for the identity component of the stabilizer
+of both endpoints has dimension the full nullity. Locally it
+exhausts the fiber, by applying the implicit function theorem
+to a maximal independent set of components of $\Exp_p$.
+Compactness gives the finite union. Different components need
+not have equal dimensions.
+
+Fix $0<\theta<1$, put $\eta=1-\theta$ and let
+\begin{equation}\label{eq:phase}
+ F_{p',q'}(z)=d(p',z)^2/\theta+d(z,q')^2/\eta .
+\end{equation}
+At the original pair its minima are $z_X=\Exp_p(\theta X)$ for
+$X\in\cM(p,q)$. The map $X\mapsto z_X$ is an embedding, since
+both open pieces are off the cut. Use disjoint small normal
+tubes of these embedded components, writing $z=z(X,N)$ for
+normal exponential coordinates, $N$ in the normal space at
+$z_X$. Integrate on $S$ with Euclidean induced volume $\dd X$
+in $T_pM$, including counting measure in dimension zero.
+
+\begin{lemma}\label{lem:integral}
+For endpoints $p',q'$ sufficiently near $p,q$ there is a unique
+nearby minimum in each normal fiber. Its location is smooth in
+$X,p',q'$, and we denote its phase value by $E_{p',q'}(X)$.
+With $m_S=\dim S$,
+\begin{align}
+ Z_t(p',q')&=(4\pi t)^{d/2}K_t(p',q')\nonumber\\
+ &=\sum_S(4\pi t)^{-m_S/2}
+       \int_S e^{-E_{p',q'}(X)/(4t)}
+           B_{p',q'}(t,X)\dd X+\mathcal E .\label{eq:integral}
+\end{align}
+The amplitudes are positive and have smooth leading coefficients
+with $O(t)$ remainder, with any fixed number of parameter
+derivatives. At $p,q$ the leading coefficient is precisely $a(X)$
+from \eqref{eq:amplitude}. The error $\mathcal E$ and its derivatives
+are exponentially small relative to $Z_t$. One may also apply
+a common smooth family of isometries to the tubes, equal to
+identity at the base parameters, using the moved fibers in all
+the assertions.
+\end{lemma}
+
+\begin{proof}
+Apply the heat semigroup at $\theta t,\eta t$, using cutoffs
+supported in the tubes and equal to one on smaller tubes. This
+is the hinged energy method, as in Neel \cite{N}. For a related
+midpoint calculation on a face of a maximal flat see \cite{SR}.
+The discarded region has a uniform phase gap at the base pair,
+hence also for all nearby parameters. By the Gaussian bounds
+\cite[Theorems~3.5 and 3.7]{L}, each differentiated error there
+is exponentially small relative to $Z_t$. Inside the tubes both
+segments are off the cut. In addition to the exponential and
+volume, the integrand for $Z_t$ has prefactor
+\[
+            (4\pi t)^{-d/2}(\theta\eta)^{-d/2}
+\]
+and smooth amplitude with differentiated expansion by
+\cite[Theorem~1.1]{L}. Its leading value at $z_X$ is the product
+of the inverse square roots of the segment Jacobians.
+
+Identify tangent spaces by parallel translation along the geodesic.
+On a curvature direction of frequency $v=|\alpha(X)|$ the
+eigenvalue of $\tfrac12\Hess_z F_{p,q}$ at $z_X$ is
+\begin{equation}\label{eq:H}
+ h_\theta(v)=v\big(\cot(\theta v)+\cot(\eta v)\big)
+     =\frac{v\sin v}{\sin(\theta v)\sin(\eta v)} .
+\end{equation}
+This follows by taking the terminal logarithmic derivative of
+the Jacobi field with zero initial value on each segment. Flat
+directions use $h_\theta(0)=1/(\theta\eta)$. Thus the kernel
+is tangent to the embedded component and the restriction to
+the normal space is positive definite. Uniform strict convexity
+in small normal coordinates gives the asserted minimum.
+
+Apply Laplace's method only in these normal variables. Explicitly,
+translate to the critical normal coordinate. The integrated
+second derivative in Taylor's formula gives a smooth positive
+quadratic matrix depending on the translated variable. Multiplying
+the variable by its positive square root reduces the phase
+difference to a squared norm. The Jacobian at zero contributes
+the inverse square root of the determinant of the normal half
+Hessian in these coordinates. Gaussian integration gives
+$(4\pi t)^{(d-m_S)/2}$ and an $O(t)$ amplitude error by symmetry.
+All steps are smooth in the parameters on a finite cover. One
+may include the rest of each cutoff integral in the amplitude,
+since after factoring out the fiber minimum it is exponentially
+small with derivatives. This construction uses no stationary
+phase approximation in the tangential variables.
+
+For each nonresonant direction the resulting leading factor at
+the base pair is
+\begin{equation}\label{eq:cancel}
+ \frac{\exp((f(\theta v)+f(\eta v))/2)}
+                  {\sqrt{\theta\eta\, h_\theta(v)}}
+                    =\exp(f(v)/2).
+\end{equation}
+On a resonant direction there is no normal determinant, and
+the Jacobian from $\dd X$ to volume at the split point is
+$\sin(\theta\pi)/\pi$. Thus the factor there is
+\[
+   \frac{\sin(\theta\pi)}{\pi\sqrt{\theta\eta}}\,
+        \exp\big((f(\theta\pi)+f(\eta\pi))/2\big)=1 .
+\]
+This gives \eqref{eq:amplitude}. Moving the tubes by an isometry
+preserves their volume coordinates, and all local assertions
+persist by smooth dependence.
+\end{proof}
+
+\section{One displacement tending to zero}\label{sec:axis}
+
+At $o$ the Hessian of $\log K_t(o,\cdot)$ is $-\lambda_t g$
+by isotropy, symmetry and the heat equation. From \eqref{eq:small}
+and \eqref{eq:f}, for unit $Y$,
+\begin{equation}\label{eq:lambda}
+          -\lambda_t=-\frac1{2t}+\frac{\Ric(Y,Y)}6+O(t).
+\end{equation}
+
+\begin{proposition}\label{prop:axis}
+For each $\delta>0$ there is $\epsilon>0$ such that for small
+enough $t$ and $r_x\ge\delta$,
+\begin{equation}\label{eq:axis}
+      \Hess_o\log K_t(x,\cdot)
+            \ \ge\ (-\lambda_t+2b_* r_x^2+\epsilon)g_o .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a limiting $x_0\ne o$ and let $Y$ be a variable unit vector
+at $o$. To differentiate at $s=0$ use
+\[
+       K_t(\Exp_o(-sY),x)=K_t(o,\exp(sY)x).
+\]
+Apply Lemma~\ref{lem:integral} at $(o,x_0)$ with $\theta=1/4$,
+with the tubes translated by $\exp(\theta s Y)$. Denote the phase
+by $E(s,X)$ and the amplitude by $B(s,t,X)$, suppressing $x,Y$. At $s=0$
+let $a$ be the two-piece minimizing interpolation from $o$ to
+$x$ through the constrained minimum in the fiber at $X$.
+It consists of geodesics on $[0,\theta]$ and $[\theta,1]$.
+The path $a_s(u)=\exp(usY)a(u)$ is admissible for the moved
+fiber since its split point lies there. Its energy bounds
+$E(s,X)$ from above, with equality at zero. Hence
+\begin{equation}\label{eq:move}
+    E''(0,X)\le 2\int_0^1|Y^\#(a(u))|^2\dd u\le 2.
+\end{equation}
+Indeed after removing the action its velocity is
+$\dot a+sY^\#(a)$. The last inequality is strict in the limit
+at $x_0$ if $[X,Y]\ne0$, by \eqref{eq:loss}.
+
+For the logarithm of a positive integral the second derivative
+is the average second log derivative plus a nonnegative variance.
+The exponentially small error of Lemma~\ref{lem:integral} costs
+$o(1)$ after two log derivatives, since the other relative
+derivatives are at most polynomial in $1/t$. It therefore suffices
+to bound from below, uniformly on the compact parameter sets,
+\begin{equation}\label{eq:integrand}
+ \frac{2-E''(0,X)}{4t}
+       +\partial_s^2\log B(0,t,X)-\frac{\Ric(Y,Y)}6 .
+\end{equation}
+The first term diverges for any noncommuting limiting pair. It
+is always nonnegative. It remains to compute the amplitude term
+at a commuting limit.
+
+At $x=x_0$ and $[X,Y]=0$ the moved split point is exactly
+$\Exp_o(\theta(X+sY))$. The segment of initial velocity $X+sY$
+joins the required endpoints. Its two pieces remain off the cut
+for small $s$, and their join is stationary for the full phase,
+so this is the constrained critical point by uniqueness. In a
+common flat put $v=\alpha(X)$, $w=\alpha(Y)$. Translation of
+the tube by $\exp(\theta sY)$ takes the original parallel frame
+along $X$ at the split point to the parallel frame along $X+sY$.
+This follows by composing the commuting transvections. The
+coordinate Jacobian at the center of the fiber is unchanged.
+Thus on the original normal space \eqref{eq:cancel} still holds
+with $v+sw$, and on the original tangent space only the two
+segment Jacobians vary. By \eqref{eq:lambda}, the limit of the
+last two terms of \eqref{eq:integrand} is
+\begin{equation}\label{eq:sens}
+       \tfrac12\sum_\alpha m_\alpha w^2
+                    \big(g_\theta(v)-\tfrac13\big),
+ \qquad
+ g_\theta(v)=
+ \begin{cases}
+ f''(v), & |v|<\pi,\\
+ \theta^2 f''(\theta\pi)+\eta^2 f''(\eta\pi), & |v|=\pi .
+ \end{cases}
+\end{equation}
+Here $\Ric(Y,Y)=\sum_\alpha m_\alpha w^2$. For $0<|v|<\pi$,
+\eqref{eq:f} gives $g_\theta(v)>1/3+v^2/15$. At resonance,
+$f''(z)=\csc^2 z-1/z^2$ and the chosen split gives
+\begin{equation}\label{eq:quarter}
+    g_{1/4}(\pi)=\frac{(1/4)^2+(3/4)^2}{\sin^2(\pi/4)}
+       -\frac2{\pi^2}
+       =\frac54-\frac2{\pi^2}>\frac13+\frac{\pi^2}{15}.
+\end{equation}
+For instance use $9<\pi^2<10$. At the midpoint the corresponding
+value $1/2-2/\pi^2$ would be below $1/3$.
+
+By Lemma~\ref{lem:overlap} the expression in \eqref{eq:sens} is
+strictly larger than $\tr_{\p}(R_X R_Y)/30\ge 2 b_* r_{x_0}^2$.
+This is a strict bound on the compact set of commuting pairs
+at $x_0$. The sequential argument in \eqref{eq:integrand}
+therefore gives a uniform strict margin for $x$ near $x_0$.
+Use \eqref{eq:lambda} and compactness away from the pole.
+\end{proof}
+
+Consequently if $r_x\ge\delta$ and $r_y$ is sufficiently small,
+then for small $t$ and some $\epsilon'>0$,
+\begin{equation}\label{eq:axisgap}
+             L_t(x,y)\ge(b_*+\epsilon')r_x^2r_y^2.
+\end{equation}
+Indeed integrate \eqref{eq:axis} on the geodesic from $s_o y$
+through $o$ to $y$, applying the estimate at each moving pole
+with distance from $x$ at least $\delta/2$. Those distances
+differ from $r_x$ by at most $r_y$. The centered second difference
+divided by two integrates a lower Hessian bound with total weight
+$r_y^2/2$. Subtract
+$\log K_t(o,y)-\log K_t(o,o)=-\lambda_t r_y^2/2+O(r_y^4)$
+uniformly by \eqref{eq:small}, and decrease the margin.
+
+\section{Pairs away from both axes}\label{sec:pair}
+
+Suppose $(x,y)$ tends to $(x_0,y_0)$ with both limits distinct
+from $o$. We will prove
+\begin{equation}\label{eq:liminf}
+       \liminf_{t\downarrow0,\ (x,y)\to(x_0,y_0)}
+       L_t(x,y)> b_* r_{x_0}^2 r_{y_0}^2 .
+\end{equation}
+If $D(x_0,y_0)>0$ this follows from \eqref{eq:varadhan}.
+Assume $D(x_0,y_0)=0$. For every $X\in\cM(o,x_0)$ and
+$Y\in\cM(o,y_0)$ the conclusions after \eqref{eq:D} hold.
+Put $y_+=y$, $y_-=s_o y$, and use $y_{0,\pm}$ for their limits.
+
+\begin{lemma}\label{lem:embed}
+For each sign the map
+\[
+ \Phi_\pm(X,Y)=\exp(\pm Y)_*(X\mp Y)
+       \ \in\ \cM(y_{0,\pm},x_0)
+\]
+is an isometric embedding for the induced Euclidean metrics
+on the velocity manifolds. The domain carries the product
+metric, and the images of distinct component pairs are disjoint.
+\end{lemma}
+
+\begin{proof}
+We give the proof for $+$, replacing $Y$ by $-Y$ for the other
+case. Since every $X$ commutes with every $Y$, $\exp(Y)_* X$
+is the fixed evaluation $X^\#(y_0)$, independent of $Y$.
+It is an isometry on the span of all the $X$ by fixing one
+$Y$. The vector $\exp(Y)_*Y$ is the terminal velocity $T(Y)$
+of the geodesic of initial velocity $Y$. The terminal velocity
+map is injective by reversal and has isometric differential.
+Indeed the varying Jacobi fields vanish at both ends and have
+frequency $\pi$, so their terminal derivatives are the negatives
+of the parallel translates of their initial derivatives.
+
+The inner product of $X^\#(y_0)$ with $T(Y)$ is
+$\langle X,Y\rangle$, constant on the entire product since
+$|X-Y|=d(x_0,y_0)$ and the two lengths are fixed. Hence
+differences in the first and second terms of
+$X^\#(y_0)-T(Y)$ are orthogonal. This proves both injectivity
+and the metric claim. Compactness gives the embedding.
+\end{proof}
+
+Take components $S,S'$ in the domain of Lemma~\ref{lem:embed}.
+Set $m=\dim S+\dim S'$. Let $N_\pm$ be the target components
+containing the images and let $\ell_\pm=\dim N_\pm-m\ge0$.
+The numbers $\ell_\pm$ count the additional resonances, with
+multiplicities, in $X\mp Y$. Indeed \eqref{eq:diamond} shows that
+any resonance of either input persists in both outputs, and the
+other input vanishes on that root.
+
+Use $\theta=1/2$ in Lemma~\ref{lem:integral} for all four pairs.
+For nearby $x,y$ and given $X,Y$ use the constrained minima in
+the two source fibers to construct paths $a,b$ from $o$ to $x,y$
+by the two geodesic pieces. Their energies are $E_{o,x}(X)$
+and $E_{o,y}(Y)$. Form $c_\pm$ by \eqref{eq:lift}. The split
+point of each $c_\pm$ lies in the target tube. Denote its fiber
+label by
+\[
+                   \phi_\pm(X,Y)\in N_\pm .
+\]
+At the limit these labels are $\Phi_\pm$. They depend smoothly
+on the endpoints and domain variables, since each piece and
+its horizontal lift do. Thus the maps are $C^2$ close to the
+isometric embeddings, with induced volume Jacobians tending
+uniformly to one. In particular they are embeddings, still
+with disjoint images for each sign. By the two-piece distance
+bound, constrained minimization and \eqref{eq:paths},
+\begin{equation}\label{eq:compareE}
+ \tfrac12\big(E_{y_+,x}(\phi_+)+E_{y_-,x}(\phi_-)\big)
+                   \le E_{o,x}(X)+E_{o,y}(Y).
+\end{equation}
+
+\begin{lemma}\label{lem:tube}
+For each fixed $A>0$ and either sign, the contribution available
+in $Z_t(y_\pm,x)$ for this component pair is bounded below by
+\begin{equation}\label{eq:tubebound}
+ (1-o(1))(4\pi t)^{-m/2}
+ \int_{S\times S'} e^{-E_{y_\pm,x}(\phi_\pm)/(4t)}
+            a(\Phi_\pm)\,v_{\ell_\pm}(A)\,\dd X\dd Y,
+\end{equation}
+where $v_\ell(A)$ is the volume of the Euclidean $\ell$-ball of
+radius $A$ and $v_0(A)=1$. The bounds may be summed over all
+component pairs. The errors tend to zero as $t\downarrow0$ and
+$(x,y)\to(x_0,y_0)$, with no relation between the rates.
+\end{lemma}
+
+\begin{proof}
+For codimension zero restrict the integral in
+\eqref{eq:integral} to the image and change variables. In
+positive codimension take normal tubes \emph{inside} $N_\pm$
+around the images, of radius $A\sqrt{4\pi t}$. These have
+uniformly valid coordinates and are disjoint for small parameters
+by compactness, disjointness at the limit and smooth dependence
+of the embeddings. Their volume densities relative to product
+and normal volume are $1+o(1)$, and the amplitudes on each
+normal disk are $(1+o(1))a(\Phi_\pm)$. At the original endpoints
+the phase restricted to $N_\pm$ is constant. Its intrinsic Hessian
+on $N_\pm$ therefore tends uniformly to zero as the endpoints
+approach. Average the exponential at opposite normal vectors
+of length at most $A\sqrt{4\pi t}$. By the arithmetic--geometric
+mean and Taylor's theorem the result is at least $e^{-o(1)}$
+times its central value. This cancels the linear term even if
+the gradient divided by $\sqrt t$ is large. The normal volume
+cancels the extra $(4\pi t)^{-\ell_\pm/2}$, proving the lemma
+using the positive localized integrals.
+\end{proof}
+
+If $\ell_+=\ell_-=0$, the resonant factors in \eqref{eq:amplitude}
+are omitted on both sides whenever one input is resonant and the
+other evaluates to zero. For the other roots put $v=\alpha(X)$,
+$w=\alpha(Y)$. Their contribution to
+\[
+       \log\frac{\sqrt{a(\Phi_+)a(\Phi_-)}}{a(X)a(Y)}
+\]
+is
+\[
+ \frac{m_\alpha}2\left(
+             \frac{f(v+w)+f(v-w)}2-f(v)-f(w)\right)
+             \ \ge\ \frac{m_\alpha}{60}v^2w^2.
+\]
+This follows by the positive series \eqref{eq:f}, strictly if
+$vw\ne0$. Thus the log ratio exceeds
+$b_* r_{x_0}^2 r_{y_0}^2$ by Lemma~\ref{lem:overlap}. The
+excess has a positive minimum by compactness on these component
+pairs. If either codimension is positive, the factor
+$\sqrt{v_{\ell_+}(A)v_{\ell_-}(A)}$ in the geometric mean of
+\eqref{eq:tubebound} can instead be made arbitrarily large.
+All amplitudes are positive and continuous on the fixed compact
+components. Choose one finite $A$ so the same strict bound,
+with some common margin $\epsilon>0$, holds for the log ratio
+including these volume factors on every component pair.
+
+Take the geometric mean of the two summed lower bounds.
+Cauchy--Schwarz bounds it below by the integral of the pointwise
+geometric means on the disjoint union of $S\times S'$. Using
+\eqref{eq:compareE} and the amplitude comparison gives
+\[
+ \sqrt{Z_t(y_+,x)Z_t(y_-,x)}
+ \ \ge\ (1-o(1))
+   e^{b_* r_{x_0}^2r_{y_0}^2+\epsilon} Z_t(o,x)Z_t(o,y)
+\]
+by \eqref{eq:integral} at the sources. Since $Z_t(o,o)\to1$,
+this proves \eqref{eq:liminf}.
+
+\section{Sharpness and the matrix inequality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Proposition~\ref{prop:near} when both distances are small.
+When one distance is bounded below and the other sufficiently
+small use \eqref{eq:axisgap}. On the remaining compact region
+\eqref{eq:liminf} gives a uniform strict margin above $b_*$
+after division by $r_x^2r_y^2$. Since $b_t\to b_*$ and the
+diameter is finite these estimates give \eqref{eq:main} with one
+$c>0$. Homogeneity handles all poles. For fixed $t$ use commuting
+unit vectors attaining \eqref{eq:bt} with $x=\Exp_o(rU)$ and
+$y=\Exp_o(sV)$. On this flat the two terms involve $rU\pm sV$,
+so the ratio tends to $b_t$ as $r,s\to0$ by Taylor expansion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:harnack}]
+Take a second derivative in $y$ at $o$ in \eqref{eq:main} and
+vary the pole. This gives \eqref{eq:hess}. At the diagonal we
+have equality. On a minimizing pair of directions from
+\eqref{eq:bt}, taking $s\to0$ first in the preceding Taylor
+calculation and then $r\to0$ gives sharpness of $2b_t$.
+
+A positive solution is heat applied to a nonzero finite positive
+measure, by conservation of mass and a weak limit of time slices
+approaching zero. Integrate the four-point comparison and apply
+Cauchy--Schwarz. For the Hessian, differentiate the log of the
+integral. The result is the weighted mean of the log Hessians
+plus a positive semidefinite covariance. In either case the
+strict remainder forces the initial measure to be supported at
+the pole for equality, and that support suffices.
+\end{proof}
+
+For example taking the trace in \eqref{eq:hess} and using the
+heat equation gives the quantitative normalized diffusion bound
+\[
+ \partial_t\log\frac{K_t(o,x)}{K_t(o,o)}
+    \ \ge\ 2d\,r_x^2(b_t+c r_x^2)
+               +|\nabla_x\log K_t(o,x)|^2 .
+\]
+
+\section{The limiting constant}\label{sec:constants}
+
+We evaluate $60b_*$ in the customary Euclidean realizations of
+the restricted roots. If the actual roots are scaled by a common
+factor $s$ in isometric flat coordinates, multiply these answers
+by $s^4$. Rank one gives $\sum_{\alpha>0}m_\alpha|\alpha|^4$
+immediately. In higher rank let $u,v$ be unit vectors in the
+flat, $p=\langle u,v\rangle$ and $I=\sum_i u_i^2 v_i^2$.
+
+\subsection*{Type A}
+For $e_i-e_j$ of multiplicity $a$ on the sum-zero subspace,
+expansion gives
+\[
+        \sum_{i<j}a(u_i-u_j)^2(v_i-v_j)^2
+                         =a(1+2p^2+nI).
+\]
+For $n\ge4$ the minimum is $a$, attained on disjoint coordinate
+differences. For $n=3$ we have $I=(1+2p^2)/6$ by polarization
+of $\sum u_i^4=|u|^4/2$, giving $3a/2$.
+
+\subsection*{Types B, C, D and BC}
+In rank $r$ give $e_i\pm e_j,e_i,2e_i$ multiplicities $a,b,c$ respectively,
+using zero for absent roots. The objective in \eqref{eq:star}
+before division by 60 is
+\[
+       2a(1+2p^2)+J I,\qquad J=2a(r-4)+b+16c .
+\]
+The minimum is $2a+\min(0,J/2)$. For $J\ge0$ take separate
+coordinate vectors. For $J<0$ use $2I\le1+p^2$, obtained by
+retaining just the diagonal in the squared Frobenius norm of
+$uv^t+vu^t$. The coefficient $4a+J/2$ of $p^2$ in the resulting
+lower bound is positive. Take $(e_1\pm e_2)/\sqrt2$.
+
+\subsection*{Exceptional types}
+For $G_2,F_4,E_6,E_7,E_8$ put $r=\dim\fa$. The only invariant
+quartic up to scale is the fourth power of the norm, by the basic
+invariant degrees in \cite[Table~1]{D}. Hence polarization and
+averaging over the unit sphere give
+\[
+ \tr_{\p}(R_uR_v)=\frac{1+2p^2}{r(r+2)}
+                              \sum_\alpha m_\alpha|\alpha|^4.
+\]
+The minimum is obtained at $p=0$.
+
+\subsection*{Example}
+On $\SU(n)$ with metric $-\tr(XY)$ the frequencies on diagonal
+skew-Hermitian matrices with entries $i u_j$ are
+$|u_i-u_j|/2$ of multiplicity two by the group curvature formula
+$R_U=-\ad_U^2/4$ in group coordinates. Thus
+\[
+             b_*=\begin{cases}
+              1/120,& n=2,\\
+              1/320,& n=3,\\
+              1/480,& n\ge4 .
+             \end{cases}
+\]
+The time threshold in Theorem~\ref{thm:main} can depend on $n$.
+
+\subsection*{A change of dimension at the cut}
+Here is a family realizing the positive codimensions in
+Lemma~\ref{lem:tube}. Fix $1\le k<n/2$. In the trace metric on
+$\SU(n)$ take $x=\exp X,y=\exp Y$, with
+\[
+ X=i\pi\operatorname{diag}(I_k,-I_k,0_{n-2k}),\qquad
+ Y=i\pi\operatorname{diag}\big((1-2k/n)I_{2k},-(2k/n)I_{n-2k}\big).
+\]
+Then $x$ is an involution and $xy^{\pm1}$ are central. Put
+$h=k(n-2k)$. As $t\downarrow0$ we have
+\begin{equation}\label{eq:example}
+ L_t(x,y)=h\log\frac{32}{\pi^2 t}
+             +\sum_{j=0}^{k-1}\log\frac{(k+j)!}{(n-k+j)!}
+             +O(t).
+\end{equation}
+
+Indeed the angles for $X,Y,X\pm Y$ all have spread at most
+$2\pi$, so they minimize, giving $D=0$. To see the criterion,
+a traceless shift by integer multiples of $2\pi$ transfers
+whole turns between coordinates. Pair its positive and negative
+units. Each transfer costs a nonnegative change of squared norm,
+with equality only for a transfer from an original maximum to
+an original minimum at spread $2\pi$. Every logarithm commutes
+with its exponential, allowing this calculation inside each
+spectral decomposition.
+
+The minimizing manifold at $x$ is the complex Grassmannian of
+$k$-planes in $\C^{2k}$. At $y$ there is one minimizing vector.
+At each of $xy^{\pm1}$ the manifold is the Grassmannian of
+$k$-planes in $\C^n$, since the two angles differ by $2\pi$
+and have multiplicities $k,n-k$. The nonresonant factors are
+$a(X)=a(Y)=(\pi/2)^{2h}$ and $a(X\pm Y)=1$.
+
+In the velocity metric the Grassmannian of $k$-planes in $\C^m$
+in this calculation has volume
+\[
+           (8\pi^3)^{k(m-k)}
+                 \prod_{j=0}^{k-1}\frac{j!}{(m-k+j)!}.
+\]
+Indeed each velocity orbit is a translation of $2\pi i$ times
+the rank-$k$ projections, up to sign. The projection metric
+before scaling agrees with the trace quotient metric of
+$U(m)/(U(k)\times U(m-k))$, by taking the commutator with
+the projection on off-diagonal blocks. In the same metric
+$\operatorname{vol}U(j)/\operatorname{vol}U(j-1)=(2\pi)^j/(j-1)!$.
+The last-column sphere has its usual metric multiplied by two
+in the $2j-2$ real directions orthogonal to the complex line
+of the column, and unchanged on the phase direction. The volume
+formula follows. Inserting the volumes and amplitudes into
+\eqref{eq:integral} gives \eqref{eq:example}. In particular for
+$n=3,k=1$ the leading expression is $\log(16/(\pi^2 t))$.
+
+\subsection*{Numerical check}
+For a comparison independent of the orbit calculation, the
+companion code evaluates the Weyl character sum in the trace
+metric. The following entries are rounded \emph{absolute}
+differences between $L_t$ and the two displayed terms on the
+right of \eqref{eq:example}.
+\[
+\begin{array}{c|cc}
+ (n,k)&t=1/4&t=1/8\\ \hline
+ (3,1)&0.00104&0.00025\\
+ (4,1)&0.02270&0.01206\\
+ (5,2)&0.03102&0.01402
+\end{array}
+\]
+On the shell of partitions of width $l$ with last part zero,
+the number is at most $(l+1)^{n-2}$, dimension at most
+$(l+1)^{n(n-1)/2}$ and Casimir at least $l^2/2+(n-1)l$.
+The latter follows from the centered norm and the sum of pairwise
+differences, using the two extreme entries. These bounds give a
+summable tail for the heat kernel, included before taking logs.
+The computations use Haar probability, which cancels from
+\eqref{eq:L}. They give no time threshold for the theorem.
+
+\subsection*{Scope and disclosure}
+These are analytic proofs. The accompanying checks test the
+root polynomials, pole derivatives and cut-locus behavior.
+The intermediate-time question in higher rank remains open
+here. AI generated the arguments, writing and code for this
+research draft. It awaits independent peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{RO} C.~Caruso, \emph{A sharp matrix heat inequality and
+a question of Price in compact rank one}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93b5ed763f44e87bb68071b9a658fae8bf953561/paper/rank-one.pdf}{revision \texttt{93b5ed7}}.
+\bibitem{SR} C.~Caruso, \emph{Where the heat kernel can increase
+at short times on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93b5ed763f44e87bb68071b9a658fae8bf953561/paper/short-rises.pdf}{revision \texttt{93b5ed7}}.
+\bibitem{LG} C.~Caruso, \emph{The four-point heat inequality at
+large times on every compact connected Lie group}, research draft
+(2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/afa9ff72abfee49dc329c749351e7656bec80bec/paper/price-quotients.pdf}{revision \texttt{afa9ff7}}.
+\bibitem{D} B.~Dubrovin, \emph{Differential geometry of the space
+of orbits of a Coxeter group}, \arxiv{hep-th/9303152}.
+\bibitem{H} R.~S.~Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix
+Harnack estimate for the heat equation}}, Comm. Anal. Geom.
+\textbf{1} (1993), 113--126.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \href{https://arxiv.org/abs/1607.05152}{\emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}}, Theorems~1.1,
+3.5 and 3.7 in arXiv:1607.05152.
+\bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat
+kernel at the cut locus}, \arxiv{math/0605700}.
+\bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306}.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\end{thebibliography}
+\end{document}
