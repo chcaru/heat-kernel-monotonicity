@@ -22,6 +22,7 @@ assembles the following results.
 | `Edge.coeff_unique`, `Edge.coeff_pos`, `Edge.h_spec` | The raw determinant defines its unshifted coefficients uniquely. Each is positive throughout 0 < D < 1. Their tilted mean is the logarithmic slope. |
 | `paper_law`, `paper_cdf`, `paper_mean` | The [unshifted law](FirstFoot/EdgeLaw.lean) uses the sum over k ≤ 1 differentiated at D = 1/(n−1). It gives the same strict bound for every admissible scalar normalization. |
 | `mixed_identity`, `mixed_neg`, `spatial_strictAntiOn` | The [log slope of the normalized coefficient](#the-mixed-derivative) has inverse-time derivative 2(E[L₁]−1) < 0. |
+| `spatial_zero_limit`, `spatial_negative`, `profile_negative`, `profile_rise` | The [slope decreases from zero](#the-zero-limit-and-strict-slope). Just to the left of the foot the product of displacement and ordinary derivative is positive. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -626,14 +627,53 @@ give the strict sign and the orders in T and t = π²/T respectively.
 | Control the moving zeros | On a neighborhood of T, [the odds at T/4](FirstFoot/MixedMajorant.lean) dominate the product of velocity and odds up to a constant. This justifies [time differentiation](FirstFoot/MixedEnergy.lean) and the [two Laurent expansions](FirstFoot/MixedTransport.lean). |
 | Sum over the labels | The [two tails of the law](FirstFoot/MixedTest.lean) leave [twice one minus the mean](FirstFoot/MixedCancel.lean). The [raw score](FirstFoot/MixedIdentity.lean) has derivative 2(E[L₁]−1−1/m). The Gaussian normalization adds 2/m. |
 
+### The zero limit and strict slope
+
+The proof of the endpoint limit uses Gaussian sums throughout. It
+also bounds the variation of the log slope across winding labels.
+Write Aⱼ for the raw coefficient and
+
+```
+gⱼ = ∂D log Aⱼ + (2T/n)(j+D)
+ρ  = exp(−2√(3n)(coth(T/2)−1)).
+```
+
+The derivative of the log of the normalized edge value is
+gⱼ − mπ cot(πD). Here m = n−1, D is any interior turn and T > 0.
+
+1. At w = 1, the [ordinary Poisson expansion](FirstFoot/SlopeDet.lean)
+   has [one surviving frequency per row](FirstFoot/SlopeModes.lean).
+   [Summation by parts](FirstFoot/SlopeMoment.lean) on the [cofactor vector](FirstFoot/SlopeCofactor.lean)
+   gives the [limiting log derivative](FirstFoot/SlopeBulk.lean) mπ cot(πD).
+2. The [entrywise comparison](FirstFoot/SlopeOrder.lean) from centered
+   majorization gives a [common lower bound](FirstFoot/SlopeShift.lean)
+   (2T/n)(1−ρ) on the displacement of each zero per unit turn.
+   Comparing [tilted Bernoulli laws](FirstFoot/SlopeTilt.lean) yields
+   a [quantitative ratio inequality](FirstFoot/SlopeRatio.lean).
+   If j ≥ i then gⱼ − gᵢ ≤ (j−i)(2T/n)ρ. The [period is n](FirstFoot/SlopeAdjusted.lean),
+   so every pair of normalized log derivatives differs by at most
+   [2Tmρ/n](FirstFoot/SlopeProfile.lean).
+3. The log derivative at w = 1 is the [positive weighted average](FirstFoot/SlopeAverage.lean)
+   of the **raw** scores. Evaluating the Gaussian series at
+   [both adjacent translates](FirstFoot/SlopeBalance.lean) bounds
+   its difference from [any gⱼ by 3T](FirstFoot/SlopeError.lean).
+   Thus the normalized slopes [tend to zero](FirstFoot/SlopeLimit.lean)
+   at each interior D, uniformly over j.
+4. At D = 1/m and n ≥ 4, strict decrease from zero makes the log
+   slope negative. The profile is positive, so its ordinary slope
+   is negative too. [Continuity](FirstFoot/SlopeSmooth.lean) gives
+   [(D−1/m) ∂D G > 0](FirstFoot/SlopeRise.lean) for D close to 1/m
+   on the left. The product vanishes at 1/m itself.
+
 ### Scope boundary
 
-Lean proves the mean bound for the Gaussian determinant law and the
-mixed derivative identity and strict sign for G. The identification
-with the SU(n) heat kernel, the limit as T tends to zero and the
-interpretation along minimizing geodesics are analytic arguments
-in the papers. The full classification and the stronger total positivity
-statements are outside this formal claim.
+Lean proves the mean inequality, the mixed derivative identity,
+the zero limit, strict negativity of the first-foot slope and the
+nearby positive product for the normalized Gaussian coefficient.
+Identifying this coefficient with the SU(n) heat kernel up to a
+scalar and interpreting the product along minimizing geodesics
+are analytic arguments in the paper. The full classification
+and the stronger total positivity statements are outside this formal claim.
 
 ## Earlier bounds
 
@@ -699,7 +739,8 @@ lake env lean RankOne.lean
 The first command fetches mathlib binaries on a fresh checkout.
 [FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
 consumer that expands the ordered zeros, CDF, full support, normalization,
-absolute convergence, strict sum and mixed derivative. Its six checks allow you
+absolute convergence, strict sum, mixed derivative, zero limit and
+strict signs. Its seven checks allow you
 to inspect the theorem without reading the intermediate reductions.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
@@ -714,7 +755,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 872 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 919 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

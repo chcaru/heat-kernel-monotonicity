@@ -73,8 +73,17 @@ has the Gaussian correction and the sine denominator used in the paper.
 Lean proves [the exact mixed identity](../lean/README.md#the-mixed-derivative)
 for this function and strict monotonicity of its log slope in both
 time conventions. This includes estimates for differentiating the
-infinite lower product in time. The group interpretation uses the
-analytic argument of Appendix A.
+infinite lower product in time. It also proves the [large physical time
+limit](../lean/README.md#the-zero-limit-and-strict-slope) directly
+from the Gaussian sums. This gives a negative slope for all positive
+times and a positive product of displacement and derivative near the
+foot on the left. The group interpretation uses Appendix A.
+
+A separate consequence holds at every interior turn and degree n ≥ 2.
+The [log slopes](../lean/FirstFoot/SlopeProfile.lean) of any two
+normalized winding coefficients differ by at most
+(2Tm/n) exp(−2√(3n)(coth(T/2)−1)). This controls differences across
+labels. It gives no automatic sign for a single label.
 
 Lean derives the [adjacent bilinear equation](../lean/FirstFoot/WrBilinear.lean)
 from scalar heat solutions and the [coefficient identity](../lean/FirstFoot/WrBracket.lean)

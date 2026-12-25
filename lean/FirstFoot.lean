@@ -5,7 +5,7 @@ The unconditional results begin in section FirstFootTheorem below.
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
-import FirstFoot.MixedProfile
+import FirstFoot.SlopeRise
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -393,6 +393,37 @@ theorem spatial_strictMonoOn (hn : 4 ≤ n) :
   have hp := pow_pos Real.pi_pos 2
   exact spatial_strictAntiOn hn (div_pos hp hb) (div_pos hp ha)
     (div_lt_div_of_pos_left hp ha hab)
+
+/-- All the normalized edge slopes tend to zero at the large physical time end.
+This particular limit is uniform over integer labels for each interior turn. -/
+theorem edge_limit (hn : 2 ≤ n) {y ε : ℝ} (hy : 0 < y) (hu : y < 1) (hε : 0 < ε) :
+    ∀ᶠ s in nhdsWithin 0 (Set.Ioi 0), ∀ j : ℤ, |SlopeLimit.angular (n-1) y j s| < ε :=
+  SlopeLimit.uniform_limit (by omega) hy hu hε
+
+theorem spatial_zero_limit (hn : 3 ≤ n) :
+    Tendsto (Mixed.spatial (n-1)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
+  SlopeLimit.foot_limit (by omega)
+
+theorem spatial_negative (hn : 4 ≤ n) (ht : 0 < T) : Mixed.spatial (n-1) T < 0 :=
+  SlopeLimit.spatial_neg (by omega) (spatial_strictAntiOn hn) ht
+
+/-- The ordinary slope has the same sign as the logarithmic slope. -/
+theorem profile_negative (hn : 4 ≤ n) (ht : 0 < T) :
+    deriv (Mixed.profile (n-1) T) (1/((n-1:ℕ):ℝ)) < 0 := by
+  obtain ⟨h0,h1⟩ := Mixed.foot_open (show 2 ≤ n-1 by omega)
+  have hm : 0 < n-1 := by omega
+  rw [← Mixed.foot_eq,(SlopeLimit.profile_slope hm ht h0 h1).deriv]
+  exact mul_neg_of_pos_of_neg (Mixed.positive hm ht h0 h1) (spatial_negative hn ht)
+
+/-- The positive product which occurs in the dilation formula holds
+throughout a left neighborhood of the foot. -/
+theorem profile_rise (hn : 4 ≤ n) (ht : 0 < T) :
+    let p := 1/((n-1:ℕ):ℝ)
+    ∀ᶠ y in nhdsWithin p (Set.Iio p), 0 < y ∧ y < p ∧
+      0 < (y-p) * deriv (Mixed.profile (n-1) T) y := by
+  dsimp only
+  rw [← Mixed.foot_eq]
+  exact SlopeLimit.rising (by omega) ht (spatial_negative hn ht)
 
 end FirstFootTheorem
 

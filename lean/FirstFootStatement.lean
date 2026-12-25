@@ -5,7 +5,7 @@ Run from lean/ with lake env lean FirstFootStatement.lean.
 -/
 import FirstFoot
 
-open Finset
+open Finset Filter
 open HeatKernel.FirstFoot HeatKernel.FirstFoot.ThetaRows
 
 namespace FirstFootStatement
@@ -68,11 +68,31 @@ theorem mixed (hn : 4 ≤ n) (ht : 0 < T) :
   rw [← Mixed.foot_eq]
   exact ⟨mixed_identity hn ht,mixed_neg hn ht,spatial_strictAntiOn hn⟩
 
+/-- The selected coefficient has a strictly negative log slope from zero
+at T = 0+, with positive dilation derivative on a left neighborhood. -/
+theorem slope_and_rise (hn : 4 ≤ n) (ht : 0 < T) :
+    let m := n-1
+    let p := 1/(m:ℝ)
+    let G := fun s y : ℝ => Real.exp (s*(1+y)^2/(m+1:ℝ)) *
+      Edge.coeff m s y 1 / Real.sin (Real.pi*y)^m
+    let slope := fun s => deriv (fun y => Real.log (G s y)) p
+    Filter.Tendsto slope (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+      slope T < 0 ∧ deriv (G T) p < 0 ∧
+      ∀ᶠ y in nhdsWithin p (Set.Iio p), 0 < y ∧ y < p ∧ 0 < (y-p) * deriv (G T) y := by
+  refine ⟨?_,?_,profile_negative hn ht,profile_rise hn ht⟩
+  · dsimp only
+    rw [← Mixed.foot_eq]
+    exact spatial_zero_limit (by omega : 3 ≤ n)
+  dsimp only
+  rw [← Mixed.foot_eq]
+  exact spatial_negative hn ht
+
 #print axioms existence
 #print axioms cdf
 #print axioms coefficients
 #print axioms original_cdf
 #print axioms conclusion
 #print axioms mixed
+#print axioms slope_and_rise
 
 end FirstFootStatement

@@ -36,6 +36,10 @@ for alternating cycles, [canonical products](lean/FirstFoot/ZeroRoots.lean),
 The [formal mixed identity](lean/README.md#the-mixed-derivative)
 then proves that the log slope of the normalized first coefficient has
 inverse-time derivative 2(E[L₁]−1) < 0.
+The [zero limit and strict signs](lean/README.md#the-zero-limit-and-strict-slope)
+also follow directly from the Gaussian sums. This proves strict negativity
+of the first-foot slope and positivity of (D−1/m) times the ordinary
+derivative in a left neighborhood.
 The heat-kernel interpretation and geometric conclusions are proved
 in the papers. See the [formal scope](lean/README.md#scope-boundary)
 and [reproduction steps](lean/README.md#build-and-audit). Check the
