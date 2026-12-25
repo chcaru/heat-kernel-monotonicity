@@ -1,0 +1,103 @@
+# Two moving points on central edges of SU(n)
+
+[Paper](../paper/su-motion.pdf) · [Source](../paper/su-motion.tex) · [Sign verifier](../verify/check_su_motion.py) · [Figure](../verify/check_su_motion_plot.py)
+
+**Computer-assisted theorem.** On SU(4) through SU(12) the
+minimum of the corrected heat profile on every nonsymmetric
+inner edge moves strictly toward the perpendicular projection as
+physical time increases. The point where the winding mean equals
+its index moves in the same direction, staying farther from the
+projection. The result covers every positive time and all 25 left
+edges, with inversion giving the other 25.
+
+## What moves
+
+Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$
+and set $p=j/m$. For heat from the identity at fraction $D$
+of the edge from vertex j to j+1 define
+
+$$
+U(T,D)=\partial_D\log\!\big(e^{Tm(D-p)^2/n} F(T,D)\big),\qquad
+H(T,D)=-\tfrac12\partial_T U(T,D)=j-\mathbb E L_j.
+$$
+
+The [all-degree sign theorem](su-projections.md) reaches $D=p$.
+Here the test is on the **other** interval $p\le D\le1/2$.
+Write $d(T)$ for the zero of U and $e(T)$ for the zero of H
+in that interval. Theorem 1.1 proves
+
+$$
+p<d(T)<e(T)<1/2,\qquad d'(T)>0,\qquad e'(T)>0 .
+$$
+
+In particular **E[Lⱼ] < j at the moving minimum**.
+Both locations start at p. As T tends to infinity the second
+reaches the midpoint while the first tends to the unique solution
+of $1-\xi-\pi\xi(1-\xi)\cot(\pi\xi)=p$ between p and 1/2.
+For instance in SU(4) at T = 8 the locations are 0.346317
+and 0.396291 to within 0.000001.
+
+At any fixed interior D the corrected slope U has a unique
+maximum in inverse time. It crosses zero later exactly when
+$D<\xi$. Theorem 2.1 gives an interpolation between the two
+motions. The zero of the weighted integral
+$\int_0^T s^a H(s,D)\,ds$ moves strictly through $(p,e(T))$
+as $a$ increases from −1 to infinity. At $a=0$ it gives d.
+At $a=1$ and $a=2$ logarithms enter the rates of approach to
+the midpoint.
+
+## What the calculation proves
+
+On the entire rectangle Theorem 1.2 gives $H_D<0$ and strict
+increase of $\max(1,(T/(2n))^{9/4}) H(T,D)$ in T.
+The latter starts at zero for $D=p$ and ends at zero for $D=1/2$.
+It gives the sign of $H_T$ at every zero and hence strict motion
+of e. Integrating gives d and the ordering. Root tracking is
+unnecessary for this argument.
+
+1. For $T\le0.9n$ the character proof bounds all remaining
+   representations by a finite product over the possible column
+   heights. After division by the leading term the bounds are
+   largest at a single endpoint in each degree.
+2. For $T\ge0.9n$ the script collects the lifts as exact
+   polynomials in T and the free coordinate. Jacobi's determinant
+   identity gives two recurrences. Every omitted term, including
+   derivatives, is bounded by Cauchy estimates and a product of
+   one-dimensional Gaussian tails.
+3. On 225 rectangles in $(n/T,D)$ the tests reduce to Bernstein
+   coefficients of the interpolants of two cubic expressions.
+   The verifier requires each coefficient to exceed 700 times
+   the sum of the lift and interpolation error bounds.
+4. For $T\ge512n$ the shortest term is polynomial in $n/T$ after
+   normalization. Each sign expression has a factor $n/T$.
+   One remaining coefficient at the limiting corner is zero by
+   the midpoint cancellation. All other coefficients stay strictly
+   positive after subtracting a linear error allowance.
+
+## Reproduce
+
+Use Python 3.12 with python-flint 0.9.0 and mpmath 1.3.0.
+From the repository root run
+
+```text
+python verify/check_su_motion.py
+python verify/check_su_motion_plot.py
+```
+
+Expect 1,419,955 strict Bernstein tests over both regions.
+Every sign comparison uses integers or real balls at 1152 bits in
+the main check. The second script brackets 66 locations for
+Figure 1 using separate evaluations at 270 bits, with lift tails.
+Its lines give twice T followed by the two rounded locations
+in millionths.
+
+The verifier accepts a list of degrees for a partial run.
+For an additional, slower check, pass `--direct` to compare every
+required lift polynomial against independent expansion by column
+subsets from [the earlier audit](../verify/audit_su_projections.py).
+By default the comparison uses costs zero and one.
+
+This certificate is separate from the [Lean proof](../lean/README.md)
+at the first projection. Neither the general degree extension of
+the moving-point theorem nor a formal verification of these sign
+certificates is claimed.

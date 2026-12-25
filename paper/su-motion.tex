@@ -1,0 +1,781 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two moving points on central edges of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\emax}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Two moving points on central edges]{Two moving points on central edges of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 65G20}
+\keywords{Heat kernel, special unitary group, matrix Harnack inequality,
+Weyl alcove, winding, interval arithmetic}
+\begin{abstract}
+Consider the heat kernel on a consecutive central edge with the
+shortest Gaussian removed. We prove that its minimum moves strictly
+with time for $4\le n\le12$ on every inner edge except the symmetric
+one. On a left edge it moves from the perpendicular projection toward
+a limiting point short of the midpoint as physical time decreases.
+The zero of the mixed logarithmic derivative moves strictly ahead
+and tends to the midpoint. We order the zeros of all power-weighted
+time averages between these two points and compute their limiting
+rates, including two logarithmic cases. The proof uses a differential
+criterion with one weight for every edge, a character estimate and
+a computer-assisted sign proof for two functions of two variables.
+\end{abstract}
+\maketitle
+
+\section{Two motions}
+
+Let $K_t$ be the heat kernel from the identity on $\SU(n)$ for
+the metric $-\tr(XY)$, generator $\Delta$ and Haar probability.
+We use \emph{inverse} time $T=\pi^2/t$. Write $m=n-1$,
+$z=e^{2\pi i/n}I$ and $Y=\diag(1/n,\ldots,1/n,-m/n)$.
+For $1\le j<m$ put
+\[
+ F(T,D)=K_t(z^j\exp(2\pi i D Y)),\qquad
+ \Ft(T,D)=e^{Tm(D-p)^2/n}F(T,D),\qquad p=\frac jm.
+\]
+The segment $0\le D\le1$ joins $z^j$ to $z^{j+1}$ in the
+alcove. In turns, a shortest logarithm has squared norm
+$j(m-j)/m+m(D-p)^2/n$. Thus $p$ is the projection of the
+identity vertex and the correction removes the shortest Gaussian
+up to a factor independent of $D$.
+
+Write
+\[
+ U(T,D)=\partial_D\log\Ft(T,D),\qquad
+ H(T,D)=-\tfrac12\partial_T U(T,D).
+\]
+Hamilton's matrix estimate \cite{Ham} gives the convexity of
+$\log\Ft$ in $D$, since this bi-invariant metric has nonnegative
+sectional curvature and parallel Ricci tensor. Indeed the squared speed of the edge is
+$4\pi^2m/n$ and its contribution divided by $2t$ is exactly the
+second derivative of the correction in the logarithm.
+The zero $d(T)$ of $U$ is unique. The minimum and its motion
+near both ends of time were studied in \cite{W}. In the
+terminology of \cite{A}, $H=j-\E L_j$ is the deficit in an
+integer winding mean. That paper proves $H>0$ up to and including
+$p$ on each left edge for all $n\ge4$, and studies the next zero
+near both ends of time.
+
+Here is our main result. All derivatives in its statement are
+with respect to $T$ unless indicated otherwise.
+
+\begin{theorem}\label{thm:order}
+Suppose $4\le n\le12$ and $1\le j<m/2$. At every positive
+time $H(T,\cdot)$ has exactly one zero $e(T)$ in $[p,1/2]$.
+Both points are real analytic and satisfy
+\[
+ p<d(T)<e(T)<1/2,\qquad d'(T)>0,\qquad e'(T)>0.
+\]
+Their limits as $T\downarrow0$ are $p$. As $T\to\infty$ they
+tend to $\xi$ and $1/2$ respectively, where
+\[
+ p<\xi<1/2,\qquad 1-\xi-\pi\xi(1-\xi)\cot(\pi\xi)=p.
+\]
+\end{theorem}
+
+The opposite edges follow by replacing $j,D$ by $m-j,1-D$.
+For $j=m/2$ the midpoint stays fixed by inversion.
+
+Thus in physical time the minimum moves strictly \emph{toward}
+the projection. For $p<D<1/2$ the slope $U(T,D)$ has a unique
+maximum in $T$, at $e^{-1}(D)$. It passes through zero at a
+positive time precisely for $D<\xi$, and then the crossing is
+strictly after that maximum. Here $e^{-1}$ denotes the inverse
+of the location function.
+
+The proof does not track the roots. We certify the following signs
+on a rectangle with an unbounded time axis.
+
+\begin{theorem}\label{thm:sign}
+In the same degrees and on the same left edges, for $p\le D\le1/2$,
+\begin{align}
+ H_D&<0 &&(T>0),\label{eq:spatial}\\
+ (T\partial_T+\lambda)H&>0
+ &&\begin{cases}
+       \lambda=0& (0<T\le2n),\\
+       \lambda=9/4& (2n\le T<\infty).
+   \end{cases}\label{eq:time}
+\end{align}
+Both time tests hold at the common endpoint.
+\end{theorem}
+
+Equation \eqref{eq:spatial} says that the corrected logarithmic
+curvature $U_D$ increases strictly with inverse time on this part
+of the edge. A bound on its sign alone would not give that conclusion.
+Sections~\ref{sec:spectrum}--\ref{sec:certificate} give the proof,
+including the finite calculations needed to control every real
+argument. For power-weighted time averages see Theorem~\ref{thm:family} and
+\eqref{eq:rates}. We have no all-degree proof of the two signs.
+
+
+\begin{figure}[tp]
+\centering
+\definecolor{navy}{RGB}{18,73,105}
+\definecolor{rededge}{RGB}{164,63,27}
+\begin{tikzpicture}[x=.288cm,y=25cm,font=\small]
+  \foreach \y in {0.35,0.40,0.45,0.50} {
+    \draw[black!15] (3.25,\y)--(37,\y);
+    \node[left] at (3.25,\y) {\y};
+  }
+  \foreach \x in {4,8,12,16,20,24,28,32,36} {
+    \draw[black!20] (\x,0.333333)--(\x,0.5);
+    \node[below] at (\x,0.330) {$\x$};
+  }
+  \draw[black!65] (3.25,.5)--(3.25,0.333333)--(37,0.333333);
+  \node[left] at (3.25,0.333333) {$p$};
+  \node[above] at (3.25,.5) {$D$};
+  \node[right] at (37,0.333333) {$T$};
+  \draw[navy,line width=.9pt] plot[mark=*,mark size=1pt] coordinates {
+        (4,0.333785) (4.5,0.334387) (5,0.335349) (5.5,0.336672)
+        (6,0.338305) (6.5,0.340170) (7,0.342179) (7.5,0.344249)
+        (8,0.346317) (8.5,0.348332) (9,0.350262) (9.5,0.352086)
+        (10,0.353796) (10.5,0.355388) (11,0.356864) (11.5,0.358229)
+        (12,0.359490) (13,0.361729) (14,0.363641) (15,0.365283)
+        (16,0.366702) (17,0.367937) (18,0.369018) (19,0.369972)
+        (20,0.370818) (22,0.372253) (24,0.373421) (26,0.374389)
+        (28,0.375204) (30,0.375899) (32,0.376499) (34,0.377021)
+        (36,0.377481)
+  };
+  \draw[rededge,line width=.9pt] plot[mark=square*,mark size=1pt] coordinates {
+        (4,0.337365) (4.5,0.341656) (5,0.347645) (5.5,0.354975)
+        (6,0.363156) (6.5,0.371709) (7,0.380248) (7.5,0.388499)
+        (8,0.396291) (8.5,0.403535) (9,0.410199) (9.5,0.416285)
+        (10,0.421819) (10.5,0.426835) (11,0.431377) (11.5,0.435487)
+        (12,0.439207) (13,0.445633) (14,0.450936) (15,0.455349)
+        (16,0.459056) (17,0.462203) (18,0.464902) (19,0.467240)
+        (20,0.469283) (22,0.472683) (24,0.475400) (26,0.477621)
+        (28,0.479471) (30,0.481037) (32,0.482381) (34,0.483545)
+        (36,0.484565)
+  };
+  \node[right,navy] at (36,.3775) {$d$};
+  \node[right,rededge] at (36,.4845) {$e$};
+\end{tikzpicture}
+\caption{The first edge of $\SU(4)$. The lower points minimize
+the corrected profile. The upper points solve $\E L_1=1$.
+Each marker uses a location checked to within $10^{-6}$.
+The straight segments guide the eye.}
+\label{fig:locations}
+\end{figure}
+
+
+\section{A criterion and a family of averages}\label{sec:order}
+
+The rest of the argument for Theorem~\ref{thm:order} works
+in every degree in which Theorem~\ref{thm:sign} holds.
+Put $b=j(m-j)$, $\delta=m-2j>0$, $\alpha=\pi^2(n-1/n)$ and
+\[
+ Q(D)=m\pi\cot(\pi D)-\frac{m-j}{D}+\frac{j}{1-D},\qquad
+ R(D)=\frac{b(1-2D)}{4D^2(1-D)^2}.
+\]
+We recall the endpoint data of \cite[Corollary 1.2, Proposition 1.3
+and Appendix A.4]{A}. Uniformly on $[p,1/2]$ with one spatial
+derivative, one has
+\begin{align}
+ H(T,D)&=\frac{j-mD}{n}+4\pi m\alpha T^{-2}e^{-\alpha/T}
+        \sin(\pi D)\cos\theta+O(e^{-\beta/T})\quad(T\downarrow0),
+        \label{eq:start}\\
+ H(T,D)&=R(D)T^{-2}+O(T^{-3})\quad(T\to\infty),\label{eq:end}\\
+ H(T,1/2)&=-4b\delta T^{-3}+O(T^{-4})\quad(T\to\infty),\label{eq:middle}
+\end{align}
+where $\theta=\pi(2(j+D)/n-D)$ and $\beta>\alpha$.
+The first estimate follows directly from the fundamental character
+and its dual, as in Section~\ref{sec:spectrum}. Since $U(0+,D)=0$
+and $U(\infty,D)=-Q(D)$, we have
+\begin{equation}\label{eq:total}
+ -\tfrac12 U(T,D)=\int_0^T H(s,D)\dd s,\qquad
+ \int_0^\infty H(s,D)\dd s=\tfrac12 Q(D).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order} from Theorem~\ref{thm:sign}]
+Define $w(T)=\max(1,(T/(2n))^{9/4})$.
+By \eqref{eq:time}, $wH$ increases strictly at fixed $D$.
+At $D=p$ it starts at zero, so $H(T,p)>0$. At $D=1/2$ it
+ends at zero by \eqref{eq:middle}, so $H(T,1/2)<0$.
+This explains why a weight exponent below three works at
+the midpoint. At interior $D$ the leading decay rate in
+\eqref{eq:end} instead suggests an exponent above two.
+
+By \eqref{eq:spatial} we obtain the unique zero $e(T)$.
+At that zero $H_T>0$ by \eqref{eq:time}, giving $e'(T)>0$.
+The endpoint limits follow from \eqref{eq:start}--\eqref{eq:end}.
+Now integrate $H$. The integral up to $T$ decreases strictly in
+$D$ with negative derivative. It is positive at $p$ and strictly
+negative at $e(T)$ since $e(s)<e(T)$ for $s<T$. Thus
+\eqref{eq:total} gives $p<d(T)<e(T)$, and
+\[
+ d'(T)=-\frac{H(T,d(T))}
+                 {\int_0^T H_D(s,d(T))\dd s}>0 .
+\]
+This interior root indeed gives the unique global minimum on
+the edge by convexity and strictness near the root. Analyticity
+follows by the implicit function theorem. The first limit for $d$
+follows by squeezing. The second follows from \eqref{eq:total},
+since $Q$ is strictly decreasing, $Q(p)>0$ and $Q(1/2)=-2\delta$.
+Finally at any fixed interior $D$, $H$ passes exactly once from
+negative to positive. This proves the assertions on the maximum
+of $U$ and the crossing of zero.
+\end{proof}
+
+\subsection{Giving more weight to later inverse times}
+For $a>-1$ write
+\[
+ I_a(T,D)=\int_0^T s^a H(s,D)\dd s,\qquad
+ M_a=-\int_0^\infty s^a H(s,1/2)\dd s\quad(-1<a<2).
+\]
+The constants $M_a$ are finite and positive, with $M_0=\delta$.
+
+\begin{theorem}\label{thm:family}
+Under Theorem~\ref{thm:sign}, $I_a(T,\cdot)$ has exactly one zero
+$d_a(T)$ in $[p,1/2]$. It has strictly positive derivatives in
+$T$ and in $a$. At fixed $T$, as $a$ increases from $-1$ to
+infinity, the zero traverses $(p,e(T))$ with $d_0=d$. At fixed
+$a$ one has
+\[
+ d_a(T)-p\sim 4\pi n(a+1)\sin(\pi p)\cos(\pi p)
+                       T^{-1}e^{-\alpha/T}\quad(T\downarrow0).
+\]
+For $-1<a<1$ let $\xi_a$ be the unique zero of $I_a(\infty,\cdot)$
+in $(p,1/2)$. Then $\xi_0=\xi$, and
+\[
+ \xi_a-d_a(T)\sim
+ \frac{R(\xi_a)T^{a-1}}{(1-a)(-\partial_D I_a(\infty,\xi_a))}
+ \qquad(T\to\infty).
+\]
+For $a\ge1$ the corresponding asymptotics as $T\to\infty$ are
+\begin{equation}\label{eq:rates}
+ \frac12-d_a(T)\sim
+ \begin{cases}
+ M_1/(8b\log T) & a=1,\\[2pt]
+ (a-1)M_a T^{1-a}/(8b) & 1<a<2,\\[2pt]
+ \delta(\log T)/(2T) & a=2,\\[2pt]
+ \displaystyle\frac{\delta}{2T}\frac{a-1}{a-2} & a>2.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Existence, uniqueness and the strict time derivative follow from
+the integral argument above. At $D=d_a(T)$ let $s_0$ be the time
+at which $H(s_0,D)=0$. We have
+\[
+ \partial_a I_a(T,D)
+   =\int_0^T s^a\log(s/s_0)H(s,D)\dd s>0
+\]
+by the single crossing. This proves the other derivative sign.
+The probability measure proportional to $s^a\dd s$ on $(0,T)$
+concentrates at zero as $a\downarrow-1$ and at $T$ as $a\to\infty$.
+The corresponding limits of its average of $H$ are uniform in $D$
+by continuity. For small $T$, \eqref{eq:start} gives the result
+using
+$\int_0^T s^{a-2}e^{-\alpha/s}\dd s
+ \sim T^a e^{-\alpha/T}/\alpha$, by l'H\^opital's rule.
+
+For $a<1$ the integral to infinity converges uniformly with one
+$D$ derivative by \eqref{eq:end}. It has opposite signs at the
+endpoints and strictly negative derivative. The omitted integral
+at $\xi_a$ is asymptotic to $R(\xi_a)T^{a-1}/(1-a)$, giving the
+claim by the mean value theorem. The same crossing argument also
+gives $\partial_a\xi_a>0$.
+
+For $a\ge1$, \eqref{eq:end} implies divergence to positive
+infinity at each $D<1/2$ in the interval, hence $d_a\to1/2$.
+Write $N_a(T)=\int_1^T s^{a-2}\dd s$. Then
+$\partial_D I_a(T,D)/N_a(T)\to R'(D)$ uniformly and
+$R'(1/2)=-8b$. Thus $1/2-d_a(T)$ is asymptotic to
+$-I_a(T,1/2)/(8bN_a(T))$. The numerator tends to $M_a$ for
+$a<2$, and for $a\ge2$ it is asymptotic to
+$4b\delta\int_1^T s^{a-3}\dd s$ by \eqref{eq:middle}.
+This gives all four cases.
+\end{proof}
+
+
+\section{The character estimate}\label{sec:spectrum}
+
+We prove both tests for $T\le 9n/10$. Set
+\[
+ c=n-1/n,\qquad y=c\pi^2/T,\qquad q=e^{-y},
+ \qquad f(y,D)=F(T,D).
+\]
+In this region $y>4$. In particular
+\begin{equation}\label{eq:early}
+ H=\frac{j-mD}n+\frac{y}{2T}\partial_y\partial_D\log f,\qquad
+ H_T=-\frac{y}{2T^2}(y\partial_y^2+2\partial_y)\partial_D\log f .
+\end{equation}
+
+\subsection{A finite majorant for the entire spectrum}
+Use the character sum of \cite[Appendix D]{A}. For a highest
+weight $\lambda_1\ge\cdots\ge\lambda_n=0$ let $k_h=\lambda_h-
+\lambda_{h+1}$ and $a=C_\lambda/c$ be its relative Casimir.
+Writing $r_h=h(n-h)/m$, we have
+\[
+ a\ge\sum_{h=1}^{n-1}r_h k_h,\qquad
+ d_\lambda\le\prod_{h=1}^{n-1}\binom nh^{k_h}.
+\]
+Indeed $C_\lambda=\sum_{i<l}[(\lambda_i-\lambda_l)+
+(\lambda_i-\lambda_l)^2/n]$, and an integer square dominates
+its argument. The dimension bound follows by taking the tensor
+product of the fundamental representations with these multiplicities.
+
+The summand in $f$ is $e^{-ay}d_\lambda\chi_\lambda$.
+For $v=0,1,2$ and $R_0=2\pi\sqrt m/n$ one has
+\[
+ |\partial_D^v\chi_\lambda|\le d_\lambda R_0^v a^{v/2}.
+\]
+The sum of the squared frequencies here equals $(2\pi)^2 d_\lambda C_\lambda(m/n)/(n^2-1)$.
+The trace form on the simple algebra is proportional to the metric.
+Summing it over an orthonormal basis gives the Casimir times the
+dimension, and $\|iY\|^2=m/n$. This proves the second derivative
+bound and Cauchy--Schwarz gives the first.
+
+Remove the constant term and the fundamental and dual terms
+from $f$. For the remainder put
+\begin{align*}
+ B&=\prod_{h=1}^{n-1}\big(1-\tbinom nh^2 e^{-r_h y}\big)^{-1},
+ & A&=2n^2 q,\\
+ M_k&=(-\partial_y)^k(B-1-A), &&0\le k\le3 .
+\end{align*}
+The ratios in the product are below one as checked at the smallest
+$y$. The sum of the remaining $a^k d_\lambda^2e^{-ay}$ is at most
+$M_k$ since $u^ke^{-uy}$ decreases for $u\ge1$. This comparison
+is termwise in the geometric series. Define
+\[
+ b_{k0}=M_k,\qquad b_{k1}=R_0\sqrt{M_k M_{k+1}},\qquad
+ b_{k2}=R_0^2 M_{k+1},\qquad u_{kv}=b_{kv}+A R_0^v .
+\]
+Then $|\partial_y^k\partial_D^v(f-1)|\le u_{kv}$ in the
+orders used below. The smaller bounds $b_{kv}$ apply to the
+remainder. For $v=1$ we used Cauchy--Schwarz again.
+
+\subsection{The two tests}
+Let $z_0=1-A-M_0$. We check $f\ge z_0>0$.
+An upper bound for the absolute correction in $H_D$ divided
+by $m/n$ is
+\begin{equation}\label{eq:earlyD}
+ \frac{ny}{2mT}\left(
+  \frac{u_{12}}{z_0}+
+  \frac{2u_{01}u_{11}+u_{02}u_{10}}{z_0^2}+
+  \frac{2u_{01}^2 u_{10}}{z_0^3}\right).
+\end{equation}
+For the time derivative, the leading pair in $f_D$ is
+$-8\pi m q\sin(\pi D)\cos\theta$. Its negative is bounded below by
+\[
+ L=8\pi m q\min\left(\sin(\pi p)\cos(\pi p),
+                          \sin\frac{\pi(2j+1)}n\right)>0 .
+\]
+Indeed the two factors depending on $D$ are positive and log
+concave, so one can use their product at the two endpoints.
+
+Write $\mathcal B=y\partial_y^2+2\partial_y$. Expanding
+$f\mathcal B\partial_D\log f$ gives
+\[
+ \mathcal B f_D-
+ \frac{f_D\mathcal B f+2y f_y f_{yD}}{f}
+ +\frac{2y f_y^2 f_D}{f^2}.
+\]
+The leading pair in the first term contributes at most $-(y-2)L$.
+Since $0<a(ya-2)<ya^2$ for $a\ge1$, the absolute error divided
+by $(y-2)L$ is at most
+\begin{equation}\label{eq:earlyT}
+ \frac{y}{y-2}\left[\frac{b_{21}}{L}
+ +\left(1+\frac{b_{01}}L\right)
+          \left(\frac{u_{20}}{z_0}+\frac{2u_{10}^2}{z_0^2}\right)
+ +2\left(1+\frac{b_{11}}{L}\right)\frac{u_{10}}{z_0}\right].
+\end{equation}
+Both bounds are largest at $T=9n/10$.
+Indeed $M_k/q$ is nonincreasing in $y$ by the positive expansion
+after deleting the three terms, and $y^2q$ decreases.
+At this single value of $T$ per degree, \texttt{early} in the
+verification script bounds \eqref{eq:earlyD} by $0.017$ and
+\eqref{eq:earlyT} by $0.686$ across the stated range. This proves
+\eqref{eq:spatial} and \eqref{eq:time} in the first region.
+
+
+\section{The lift calculation}\label{sec:lifts}
+
+We turn to $T\ge9n/10$. The following formulas keep the lift
+calculation in integer polynomials until evaluation. Set
+$d_*=\binom m2$ and $g(k)=k(k-1)/2$. Introduce indeterminates
+$w,q$ independent of $T$, and form the first $m$ rows of a matrix
+with columns $c=0,\ldots,m$,
+\[
+ M_{ic}=\sum_{k\in\Z}w^k q^{g(k)}
+    \left.\partial_s^i\big[(k+s)^c e^{-2Tks}\big]\right|_{s=0},
+                     \qquad 0\le i<m .
+\]
+Append the row $(1,Z,\ldots,Z^m)$. Denote the determinant by
+$C_m(Z)$ and write $P_{r,u}(Z)=[w^r q^u]C_m(Z)$.
+These are polynomials in $Z,T$ of respective degrees at most
+$m,d_*$. Put $c_*=\big|[T^b Z^{m-j}]P_{j,0}\big|$,
+which is positive by the leading term in \cite[Appendix A.4]{A}.
+
+We evaluate the positive function
+\begin{equation}\label{eq:lifts}
+ W=\frac{(-1)^{jm}}{c_*T^b}
+ \sum_{\ell\in\Z,\,u\ge0}
+ e^{-2T(h+\ell D)} P_{j-\ell,u}(\ell+D),\qquad h=u+g(\ell).
+\end{equation}
+In fact $\Ft$ equals $W/\sin^m(\pi D)$ times a positive factor
+independent of $D$. To see this, take the Gaussian determinant in
+\cite[Section 1 and Appendix A]{A} at coefficient $j$, with
+$m$ turns zero and last turn $D$, and expand in the last row.
+Extract the common $e^{-T(j+D^2)}$ and take consecutive derivatives
+to remove the collisions in the first $m$ rows. The omitted
+$e^{-Ts^2}$ in those rows gives only lower rows. The sign is
+$(-1)^{jm}$ and the other collision factors are positive constants.
+Consequently only $\log W$ contributes to the mixed derivative.
+We retain all terms of cost
+\[
+ G=h+\min(\ell,0)=u+\tfrac12|\ell|(|\ell|-1)\le K .
+\]
+For real $D$ in the test interval,
+$h+\ell D\ge G+|\ell|/m$.
+
+\subsection{Two exact recursions}
+Here are details of the faster of two ways to obtain the
+coefficients. Let $J_i$ be the leading square minor of size $i$
+of the rows above and define $C_i$ by appending the row of powers
+through $Z^i$ after the first $i$ rows. Thus $J_0=C_0=1$.
+With $E=w\partial_w$ one has
+\begin{align}
+ J_{i+1}J_{i-1}&=i J_i^2-2T\big(J_i E^2 J_i-(E J_i)^2\big),
+                  &&i\ge1,\label{eq:J}\\
+ C_{i+1}J_i&=J_{i+1}(Z+E)C_i-(E J_{i+1})C_i,
+                  &&i\ge0.\label{eq:C}
+\end{align}
+Use $x_0=\log w$ temporarily and take the mixed derivatives
+in $s,x_0$ of
+\[
+ \psi(s,x_0)=e^{s x_0}
+               \sum_k e^{kx_0}q^{g(k)}e^{-2Tks}.
+\]
+At zero in $s$ the factors from differentiating $e^{sx_0}$
+after the $x_0$ derivatives drop out by triangular row operations.
+At general $s$ the minor is $e^{i s x_0}J_i(e^{x_0-2Ts},q)$,
+by triangular column and row operations. Jacobi's identity
+for neighboring minors gives \eqref{eq:J}, since each derivative
+can only advance the final row or column. Appending $e^{Zx_0}$
+and its derivatives gives $e^{Zx_0}C_i$. Applying the same identity
+to the last two rows and last two columns, differentiating in
+$x_0$ for the skipped column, gives \eqref{eq:C}.
+
+For either determinant of size parameter $i$, it suffices to
+compute coefficients of winding $0\le r\le i/2$. Shifting all
+lifts by $s\in\Z$ sends
+\[
+ (r,u)\ \longmapsto\
+ (r+is,u+sr+i s(s-1)/2).
+\]
+It leaves the coefficient of $J_i$ unchanged and replaces
+$P(Z)$ in $C_i$ by $P(Z-s)$. Reflection $k\mapsto1-k$ gives
+$(i-r,u)$ and $(-1)^iP(1-Z)$, again leaving the $J_i$ coefficient
+unchanged. These rules follow by translating or reversing the
+polynomial columns and removing the common exponential in the
+row jets. Under reversal the column and row signs together
+give the stated parity. Thus each computed entry fills a full orbit.
+
+Division in \eqref{eq:J} and \eqref{eq:C} is triangular in
+increasing cost and then increasing winding on this reduced list.
+The coefficient of $J_i$ at $(0,0)$ is $\prod_{l=0}^{i-1}l!$
+from the all-zero lifts. At cost zero the other windings of the
+divisor are positive. A negative winding $r$ required at cost
+$u$ in the quotient is already available from a smaller cost,
+since shifting toward the fundamental interval by one adds $r$ to
+the cost. Every shift out of $[0,i]$ from a representative in that
+interval has cost at least the starting cost. This proves the
+recursion used in \texttt{rec\_coef}. The independent expansion
+\texttt{cofactors} instead uses column subsets, winding and cost.
+
+
+\section{Uniform sign certificates}\label{sec:certificate}
+
+Put $x=n/T$ and $\emax=T\partial_T=-x\partial_x$. In this
+section write
+\[
+ (P,U_1,U_2)=(W,\emax W,\emax^2 W),\qquad
+ (D_0,D_1,D_2)=\partial_D(P,U_1,U_2),\qquad
+ (R_0,R_1)=\partial_D^2(P,U_1).
+\]
+This notation is local to this calculation. Two cubics in these
+eight entries suffice,
+\begin{align}
+ \calA&=P(PR_1-U_1R_0)-2D_0(PD_1-D_0U_1),\label{eq:cubic1}\\
+ \calB&=P(D_0 U_2-P D_2)+
+        ((\lambda-1)P-2U_1)(D_0 U_1-PD_1).\label{eq:cubic2}
+\end{align}
+Indeed these equal $-2T W^3 H_D$ and
+$2T W^3(\emax+\lambda)H$ respectively. The coefficient absolute
+sum of each cubic is at most ten. Every monomial uses at most
+three differentiations in total.
+
+We describe the bounds for both cubics. Writing $a$ for the total
+order of an entry, suppose the retained entries have bounds
+$J_0^{1-a/3}J_3^{a/3}$, where $0<J_0\le J_3$. A bound on each
+cubic is $10J_0^2 J_3$. If each entry changes by at most $\epsilon$,
+then the change in either cubic is at most
+\begin{equation}\label{eq:perturb}
+ 30\epsilon (J_0+\epsilon)(J_3+\epsilon).
+\end{equation}
+To see this, telescope each product. A pair of its original
+factors has bound $J_0J_3$ and either single factor has bound
+$J_3$. Alternatively use H\"older after adding the same error
+majorant at both orders.
+
+\subsection{An infinite tail bound on the real rectangle}
+Let $T\ge T_0\ge9n/10$. To bound all eight errors use complex
+discs in $\log T,D$ of radii $1/64,1/(4m)$ about the real
+parameters. Denote their perturbed variables by $T',D'$.
+Then
+\[
+ |T'|<1.02T,\quad \Re T'>0.98T,\quad |D'|\le1,\qquad
+ \Re(T'D'),\,\Re(T'(1-D'))\ \ge\ 0.7T/m.
+\]
+These follow from $|T'/T-1|<0.02$, $D\ge1/m$ and $1-D\ge1/2$.
+Hence the modulus of the exponential in \eqref{eq:lifts} is at most
+$\exp(-1.96TG-1.4T|\ell|/m)$.
+
+For $A>0$ introduce the one-dimensional sums
+\[
+ S_i=\sum_{k\in\Z} e^{-A g(k)}
+    \max(1,|k|)^m(2.05|k|+1.12)^i,\qquad
+ Z=\sum_{\ell\in\Z}e^{-A|\ell|(|\ell|-1)/2}(1+|\ell|)^m .
+\]
+By Leibniz's rule the absolute contribution of row $i$ at
+lift $k$, before the exponential, is at most
+$T^i\max(1,|k|)^m(2.05|k|+1.12)^i$.
+Indeed use $m/T<1.12$ for derivatives of the powers.
+There are $n!$ products in the determinant. Dropping the winding
+constraint and assigning $e^{-AG}$ to the separate sums gives
+the common bound at $T_0$ for the omitted entries,
+\begin{equation}\label{eq:epsilon}
+ \epsilon=
+ \frac{4(64+4m)^3 n!\, Z\prod_{i=0}^{m-1}S_i}
+      {c_*\,0.98^b}
+ T_0^{d_*-b} \exp\big(-(1.96T_0-A)(K+1)\big).
+\end{equation}
+The leading factor includes the Cauchy bounds through total order
+three with at most two derivatives in each variable. Each choice
+has $A<1.96T_0$ and $d_*-b+2<1.96T_0(K+1)$, so the bound decreases
+at least as fast as $T^{-2}$. We take the best of the bounds for
+$A=1,\ldots,n$. In the sums we double the terms at absolute index
+20 and stop there. On either side the subsequent ratios are bounded
+by $(21/20)^{2m}e^{-20A}<1/2$.
+
+\subsection{A finite rectangle and its ellipses}
+For $i=1,\ldots,9$ take the rectangles
+\begin{equation}\label{eq:panels}
+ x\in[2^{-i},x_i^+],\qquad p\le D\le1/2,\qquad
+ x_i^+=\begin{cases}10/9&i=1,\\2^{1-i}&i>1.\end{cases}
+\end{equation}
+Use $\lambda=0$ on the first and $9/4$ on the others.
+Apply \eqref{eq:epsilon} with $T_0=n/x_i^+$.
+
+For interpolation of the retained sum use a Bernstein ellipse
+in one variable at a time. If $[a,b']$ is the interval and
+$\rho>1$ the ellipse parameter, its center is the midpoint and
+its major semiaxis is $(b'-a)(\rho+\rho^{-1})/4$. Use $\rho=1$
+for the unchanged real variable. Let $X_-,X_+$ be the left and
+right extremes for $x$ and $D_c,R_c$ the center and major
+semiaxis for $D$. We check $X_->0$. Thus
+\[
+ t_-=n/X_+\le\Re T\le |T|\le n/X_-=t_+ .
+\]
+Indeed the $x$ ellipse lies in the disk with diameter
+$[X_-,X_+]$, and inversion maps this disk to the disk with
+reciprocal endpoints.
+
+For each pair $h,\ell$ put
+\[
+ z_\ell=|\ell+D_c|+R_c,\qquad
+ v=h+\ell D_c-|\ell|R_c,\qquad f_*=\min(t_- v,t_+ v).
+\]
+Then $\Re[T(h+\ell D)]\ge f_*$ since at most one variable is
+complex. For a coefficient $c_{ku}T^k Z^u$ in $P_{j-\ell,h-g(\ell)}$,
+a bound on its normalized summand is
+\[
+ M_{ku}=\frac{|c_{ku}|}{c_*} z_\ell^u
+        \max(t_-^{k-b},t_+^{k-b})e^{-2 f_*}.
+\]
+Use the multiplier
+\[
+ L=d_*+m+4+2t_+\big(h+|\ell|(1+D_c+R_c)\big)+m/z_\ell .
+\]
+An entry of order $a$ has bound $\sum M_{ku} L^a$ summing also
+over the retained pairs. Indeed take $D$ derivatives first,
+using the binomial theorem with costs $m/z_\ell$ and
+$2t_+|\ell|$. The resulting powers $T^r$ have $|r|\le d_*+2$.
+One Euler derivative gives a factor $r-2T(h+\ell D)$ and the
+second gives its square minus $2T(h+\ell D)$. The displayed
+$L$ covers both. Taking $J_0=\sum M_{ku}$ and
+$J_3=\sum M_{ku}L^3$ now gives the stated bounds for the entries
+by H\"older.
+
+\subsection{The polynomial certificate}
+For each retained cubic use tensor interpolation at the roots
+of the Chebyshev polynomials of degrees $N_x,N_D$ in the two
+coordinates, scaled to the intervals. For either coordinate
+let $M=10 J_0^2 J_3$ evaluated with just that ellipse enlarged.
+Define
+\[
+ B_x=\frac{4 M_x}{\rho_x^{N_x-1}(\rho_x-1)},\qquad
+ B_D=\frac{4 M_D}{\rho_D^{N_D-1}(\rho_D-1)}.
+\]
+Then the total uniform error for the full cubic is at most
+\begin{equation}\label{eq:err}
+ 30\epsilon(J_0+\epsilon)(J_3+\epsilon)+B_x+2N_x B_D ,
+\end{equation}
+using the real bounds in the first term. Indeed Chebyshev
+coefficients on a single interval are bounded by $2M\rho^{-k}$
+at index $k$ by Cauchy's formula after the cosine substitution.
+Each omitted mode interpolates to zero or a signed mode of
+lower degree, by evaluation at the roots. Summing the two tails
+gives the displayed single-variable error. The interpolation
+operator has norm at most $2N$ since discrete cosine orthogonality
+bounds each coefficient by twice the largest input modulus.
+First estimate the error in $x$ alone, then apply this operator
+to the error in $D$.
+
+We compare \emph{all} tensor Bernstein coefficients of each
+interpolant to \eqref{eq:err}. On $[0,1]$ with nodes $t_i$,
+the coefficient in row $k$, column $i$ of the conversion matrix is
+\[
+ \binom{N-1}{k}^{-1}[z^k]\,
+          \prod_{l\ne i}\frac{-t_l+(1-t_l)z}{t_i-t_l}.
+\]
+This is the Lagrange polynomial at $z/(1+z)$ multiplied by
+$(1+z)^{N-1}$, with the binomial normalization. Matrix
+multiplication on both axes gives the required coefficients.
+They all strictly exceed 700 times \eqref{eq:err}. The basis is nonnegative
+and sums to one, so the two signs hold on each closed rectangle.
+
+\subsection{The last interval, including the limiting cancellation}
+Write $x_*=1/512$ and $T_*=n/x_*$. For $0<x\le x_*$
+keep only $h=\ell=0$. This leaves a polynomial in $x,D$ of
+degrees at most $b,m$ by \cite[Appendix A.4]{A}.
+For the other terms either $G\ge1$ or $|\ell|\ge1$.
+Use \eqref{eq:epsilon} at $T_0=T_*$, $A=n$ with its final
+exponential replaced by $\exp(-1.4T_*/m)$. This gives a bound
+$\epsilon_*$ at $T_*$, since $1.96T_*-n>1.4T_*/m$. For larger
+$T$ the bound is at most $\epsilon_*(x/x_*)^2$ by
+$1.4T_*/m>d_*+b+2$.
+
+For the retained polynomial we can use
+\[
+ J_0=c_*^{-1}\sum_{k,u}|c_{ku}| T_*^{k-b},\qquad
+ J_3=J_0(b+d_*+m+1)^3
+\]
+using the coefficients of $P_{j,0}$. Both retained cubics have
+a factor $x$ since every Euler derivative kills the constant
+term in $x$. After division by $x$ the error is at most
+\[
+       30\epsilon_*(J_0+\epsilon_*)(J_3+\epsilon_*)x/x_*^2.
+\]
+Compute the tensor Bernstein coefficients on $[0,x_*]\times[p,1/2]$
+of each divided polynomial less this linear bound. Now $3b$
+and $3m+1$ nodes suffice for exact interpolation, since the
+bidegree is at most $(3b-1,3m)$.
+
+One coefficient is exactly zero. It is the corner $x=0,D=1/2$
+for the second cubic. Indeed the leading term there in $H$ loses
+its $T^{-2}$ coefficient by \eqref{eq:end}, with differentiable
+error. Equivalently $2TW^3(\emax+9/4)H=O(x^2)$ at that point
+before dividing. The tail bound leaves this vanishing unchanged.
+All other coefficients in both arrays are strictly positive.
+The tensor basis assigns positive weight to at least one of
+these other entries for $x>0$. This proves the remaining signs.
+
+
+\subsection{Reproduction}
+The file \texttt{verify/check\_su\_motion.py} supplies the
+integer parameters and verifies the bounds. Its companion
+\texttt{audit\_su\_projections.py} supplies the direct expansion and
+lift indices.
+Use Python 3.12 with python-flint 0.9.0 and mpmath 1.3.0. Run the verifier with
+assertions enabled and no arguments for all degrees. It computes
+the polynomials with exact integers and the inequalities with
+Arb real balls \cite{Joh} at 1152 bits. The printed decimal
+approximations are for reporting only. All 225 finite rectangles
+and 25 limiting intervals pass. The table gives per-degree
+maxima for the finite parameters and the number of strictly
+positive coefficients required over both parts of the test.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Edges & $K$ & $N_x$ & $N_D$ & Strict tests\\
+\midrule
+ 4 & 1 & 12 & 37 & 23 & 8303 \\
+ 5 & 1 & 13 & 53 & 36 & 14153 \\
+ 6 & 2 & 15 & 74 & 48 & 34436 \\
+ 7 & 2 & 16 & 98 & 62 & 53390 \\
+ 8 & 3 & 18 & 129 & 79 & 100101 \\
+ 9 & 3 & 20 & 164 & 94 & 148235 \\
+ 10 & 4 & 22 & 203 & 110 & 238038 \\
+ 11 & 4 & 24 & 246 & 128 & 326186 \\
+ 12 & 5 & 27 & 294 & 150 & 497113 \\
+\midrule
+ &25&&&&1419955\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier compares the two determinant algorithms through
+cost one. The option \texttt{-{}-direct} repeats the comparison
+through the largest required cost. The signed derivative theorem
+uses the recurrence and its proof above. The direct calculation
+provides a separate check.
+
+For Figure~\ref{fig:locations},
+\texttt{verify/check\_su\_motion\_plot.py} uses $K=18$,
+$A=1$ in \eqref{eq:epsilon} and 270-bit balls. At each marked
+time it brackets the zeros of
+$W_D-m\pi\cot(\pi D)W$ and $W\emax W_D-W_D\emax W$
+at adjacent multiples of $10^{-7}$. Their signs are those of
+$U$ and $-H$ respectively. The table of parameters and
+the sign calculations for the theorem are independent of this plot.
+
+\section*{Scope and disclosure}
+The argument for the moving points is computer-assisted.
+The proof in Lean in the accompanying repository concerns the
+first projection in \cite{A}. It does not include the present
+two-variable sign tests. The analytic question is whether
+\eqref{eq:spatial} and \eqref{eq:time}, or a criterion with a
+different weight, hold in arbitrary degree.
+AI generated the arguments, writing and computational checks in
+this research draft, which awaits independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{A} C.~Caruso, \emph{A mixed derivative of heat on all
+consecutive central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ab70e02a9348c9f45bf968d6dce35167b231140e/paper/su-projections.pdf}{revision \texttt{ab70e02}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants
+and the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{Ham} R.~S.~Hamilton, \emph{A matrix Harnack estimate for
+the heat equation}, \href{https://doi.org/10.4310/cag.1993.v1.n1.a6}{Comm. Anal. Geom. \textbf{1} (1993), 113--126}.
+\bibitem{Joh} F.~Johansson, \emph{Arb: Efficient arbitrary-precision
+midpoint-radius interval arithmetic},
+\href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\end{thebibliography}
+\end{document}

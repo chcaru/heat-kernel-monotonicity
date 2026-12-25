@@ -129,6 +129,20 @@ d! πᵈ in the interior quotient. The [independent character check](verify/chec
 includes an explicit SU(4) example.
 Check the literature before making a priority claim.
 
+#### Two moving points on central edges of SU(n)
+
+[Paper](paper/su-motion.pdf) · [Source](paper/su-motion.tex) · [Proof and checks](results/su-motion.md)
+
+Keep this as a computational companion to the combined analysis
+paper. It controls the moving minimum and a separate zero of the
+winding deficit for every positive time in degrees 4 through 12.
+The weighted integrals in Theorem 2.1 yield a family of strictly
+ordered locations and two logarithmic rates. Review the two
+Wronskian recurrences, the spectral product, the interpolation
+error and the exact zero in the limiting Bernstein array.
+A uniform analytic proof of the sign criterion would give this
+follow-up a stronger case for an independent submission.
+
 #### One edge detects heat kernel increase on SU(n)
 
 [Paper](paper/su-fixed.pdf) · [Source](paper/su-fixed.tex) · [Proof and checks](results/su-fixed.md)
@@ -158,7 +172,9 @@ Count the work with classical groups for now. Check the projection
 argument at confluent knots, the derivative of each logarithmic zero,
 the first correction to each minimum and the projection in Section 9.
 The note has a single argument for the ordering of the corrected
-minima. It has no such proof of displacement in the middle time range.
+minima. The [combined paper](paper/su-projections.pdf) gives
+strict displacement in all degrees. The [two moving points](paper/su-motion.pdf)
+companion gives all-time monotonicity through degree twelve.
 
 #### Neighboring circle heat determinants and a spatial derivative on SU(n)
 
@@ -668,11 +684,10 @@ and the interval primitives they import.
   image of a central quotient is nontrivial, what is its separation
   profile before the uniform density window?
 - The [comparison at every foot](paper/su-projections.pdf) controls
-  E[Lⱼ] up to D = j/(n−1) on the left half. Can it be extended
-  to the minimizer dⱼ of the corrected profile?
-  Is each dⱼ strictly decreasing in physical time for 1 ≤ j < (n−1)/2?
-  Does the unique mixed derivative zero in Proposition 1.3 persist
-  with the same motion for all positive times?
+  E[Lⱼ] up to D = j/(n−1) on the left half. Can the
+  [moving minimum and single crossing](paper/su-motion.pdf)
+  theorem be proved analytically in all degrees? Are its two
+  differential inequalities valid for n ≥ 13?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?

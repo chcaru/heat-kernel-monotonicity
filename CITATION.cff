@@ -21,7 +21,8 @@ abstract: >-
   every degree at least four and every positive time, the sign at all
   perpendicular projections onto consecutive central edges, the total
   variation of the corrected slope and the leading displacement of its
-  mixed derivative zero at both ends of time, a Lean 4
+  mixed derivative zero at both ends of time, strict motion of two
+  points on central edges in degrees four through twelve, a Lean 4
   proof of the first-foot winding mean inequality and the mixed derivative identity
   for the normalized Gaussian coefficient, a formal proof of increase
   along a minimal segment for the traceless Gaussian sum, winding probability
