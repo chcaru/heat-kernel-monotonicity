@@ -52,8 +52,11 @@ a fixed pole. Check the paired-pole estimate and the weighted
 Dirichlet inequality in Section 7, the type-A multiplicities,
 the moving-alcove marginals and the pole argument in Section 8.
 Keep the full logarithm distinct from the stronger result after
-subtracting half the cut-locus power. The correction after the
-checks explains why the full upper bound was withdrawn.
+subtracting the full cut-locus power in inverse time.
+The new proof uses unequal scales at the two endpoints of the
+bridge. Check (7), the transformed time in Section 4 and the
+limit in Section 5. The revision note explains the earlier
+factor of two.
 
 ### The winding transition for Brownian bridges on a circle
 

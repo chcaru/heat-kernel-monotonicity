@@ -27,6 +27,8 @@ square root Jacobian. At a cut point with smallest and largest
 turns of multiplicities $r,l$, respectively,
 $4T^2\mathcal N_g(T)\to rl$. The [symmetric space classification](time-concavity.md)
 strengthens this to $4T^2\mathcal N_g(T)>rl$ at every finite $T>0$.
+The proof uses **both** endpoint scales in Theorems 1.4–1.5
+of that paper. Restricting to equal scales loses a factor of two.
 
 The two ingredients that fix the constant are the constant
 Laurent coefficient of the bilinear KP equation in Lemma 3.1

@@ -35,6 +35,7 @@
 \newcommand{\I}{\mathcal I}
 \newcommand{\D}{\mathcal D}
 \newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
 \newcommand{\cU}{\mathcal U}
 \newcommand{\cN}{\mathcal N}
 \newcommand{\cH}{\mathcal H}
@@ -67,9 +68,10 @@ gives coordinatewise order at
 different durations on quaternionic Grassmannians. For a
 second range of shifts we prove a negative definite joint
 Hessian in scaled normal coordinates. At a cut point
-concavity in this range survives removal of half the power
-contributed by the family of minimizing geodesics. We compute
-the leading coefficient separately.
+concavity in inverse time survives removal of the full power
+contributed by the family of minimizing geodesics. Using two
+independent scales yields a strict bound by the shifted
+leading term, with the exact coefficient.
 \end{abstract}
 \maketitle
 
@@ -209,6 +211,12 @@ Section~\ref{sec:constant}, gives a shift
 \begin{theorem}\label{thm:joint}
 The domain in \eqref{eq:F} is convex and
 the full Hessian of $\cF_b$ is negative definite for $b\ge\bs$.
+More generally, with two independent scales $u,v>0$,
+\begin{equation}\label{eq:two}
+   \cG_b(u,v,Z)=Q_b(uv,\Exp_o(Z/v))+\log j(Z/v)
+                          \qquad (Z\in v\I)
+\end{equation}
+has negative definite Hessian in $(u,v,Z)$ for $b\ge\bs$.
 For every $t>0$ the normal-coordinate inequality is
 \begin{equation}\label{eq:sandwich}
  0\ \preceq\ \nabla_X^2\log K_t(o,\Exp_o X)+\frac{I}{2t}\
@@ -229,26 +237,32 @@ the metric of $T_oM$. At an ordinary point take $m=0$ and
 volume one.
 
 \begin{theorem}\label{thm:cut}
-For $b\ge\bs$ define
+For $b\ge\bs$ put $p=m/2$ and
 \begin{equation}\label{eq:cut}
-         R_b(T,y)=Q_b(T,y)-\frac m4\log(T/(4\pi)).
+        R_b(T,y)=Q_b(T,y)-p\log(T/(4\pi)).
 \end{equation}
-At every $y$, $R_b(\lambda^2,y)$ is concave in $\lambda$
-and has the asymptotic expansion
+Then at every $y$,
+\begin{align}
+ \lim_{T\to\infty}R_b(T,y)&=\log(\Vol(\Gamma_y)/j_*(X)),
+                                                    \label{eq:cutlim}\\
+ R_b'&>0,\qquad
+       R_b''\le -\frac{(R_b')^2}{p+2T R_b'}<0,
+       \qquad Q_b''<-\frac p{T^2}.                 \label{eq:signs}
+\end{align}
+Here primes denote $T$ derivatives. In particular the full
+leading term with the shift gives a strict upper bound,
 \begin{equation}\label{eq:upper}
- R_b(T,y)=\frac m4\log(T/(4\pi))
-           +\log(\Vol(\Gamma_y)/j_*(X))+o(1)
-                        \qquad(T\to\infty).
+ K_t(o,y)<\frac{\Vol(\Gamma_y)}{j_*(X)}
+               (4\pi t)^{-(d+m)/2}\exp(bt-r_y^2/(4t)).
 \end{equation}
-In particular
-\begin{equation}\label{eq:signs}
- R_b'>0,\qquad 2T R_b''+R_b'\le0,\qquad
-                      Q_b''<-\frac{m}{4T^2},
-\end{equation}
-where primes denote $T$ derivatives. Thus the concavity
-result removes half the logarithmic term in the expansion of $Q_b$.
 \end{theorem}
 
+The independent scales in \eqref{eq:two} are important at
+the cut. The function $Q_b(uv,y)-p\log v$ is jointly
+concave in $u,v>0$. Variation of $v$ alone removes
+the full power $p$. Setting $u=v=\sqrt T$ removes only
+half of it. We make no assertion of concavity of
+$R_b(\lambda^2,y)$ in $\lambda$ at a cut point.
 
 For $M=\SU(n)$ with metric $-\tr(UV)$ one has
 $c=h=n(n^2-1)/12$. If the extreme turns at a cut point have
@@ -312,9 +326,8 @@ sign at the outer wall decides the classification. For the
 positive cases the conjugated heat kernel from the origin is
 a Dirichlet kernel with nonnegative potential in the full
 tangent space. We use Pr\'ekopa's marginal theorem \cite{Pr}
-in the spirit of Brascamp and Lieb \cite{BL}. The parameter
-in the convexity argument dilates both the domain and the
-potential. Restricting to a face after a parallel displacement
+in the spirit of Brascamp and Lieb \cite{BL}. The interpolated scale in the convexity argument
+dilates both the domain and the potential. Restricting to a face after a parallel displacement
 extracts the correction in \eqref{eq:cut}. The lower inequality
 in \eqref{eq:sandwich} is a consequence of Hamilton's matrix
 Harnack estimate \cite{H}.
@@ -649,47 +662,75 @@ $s$ suffices by simultaneous scaling of $\lambda,A,B$.
 \end{proof}
 
 
+\subsection{Independent scales at the two ends}
+Let $u,v>0$, $q(r)=(1-r)u+rv$ and $0<s\le1$.
+Use the kernel $\mathcal P(s;0,B)$ from the origin for
+the time-dependent domain $q(r)\D$ with potential
+$W_b(q(r),\cdot)$. Its ratio to free heat satisfies
+\begin{equation}\label{eq:newscale}
+ \frac{\mathcal P(s;0,B)}{G_s(B)}
+ =\frac{P_1(s/(u q(s));0,B/q(s))}
+                  {G_{s/(u q(s))}(B/q(s))}.
+\end{equation}
+Indeed let $Y$ be a Euclidean bridge from zero to $B/q(s)$
+in time $s/(u q(s))$. Then $q(r)Y_{r/(u q(r))}$ has the
+law of the bridge from zero to $B$ in time $s$. The
+means are $rB/s$ and the centered covariance at
+$r\le r'\le s$ is $2r(1-r'/s)I$ in the new variables.
+The time change has derivative $1/q(r)^2$, so the
+integrated potentials and domain constraints match exactly.
+This proves \eqref{eq:newscale}.
+
+The same marginal argument as in Lemma~\ref{lem:bridge}
+gives joint concavity of the logarithm in $u,v,B$, because
+$q(r)$ is affine in $u,v$ at every mesh time. At $s=1$
+this is the function $\cG_b$ in \eqref{eq:two}.
+The change of clock is the full tangent-space version of
+the moving-alcove calculation in \cite[Section 2]{HM}.
+
 \begin{proof}[Proof of Theorem~\ref{thm:joint}]
 Use an endpoint of fixed velocity and write
 \[
-         f(s,\lambda,Z)=\log\frac{P_\lambda(s;0,sZ)}{G_s(sZ)} .
+     f(s,u,v,Z)=\log\frac{\mathcal P(s;0,sZ)}{G_s(sZ)} .
 \]
-It is smooth inside by \eqref{eq:scaling} and concave in
-$\lambda,Z$ by Lemma~\ref{lem:bridge}. The choice $sZ$
-cancels the drift from division by the Gaussian, giving
+It is smooth inside by \eqref{eq:newscale} and concave in
+$u,v,Z$. The choice $sZ$ cancels the drift from division
+by the Gaussian, giving
 \begin{equation}\label{eq:velocity}
- f_s=s^{-2}(\Delta_Z f+|\nabla_Z f|^2)-W_b(\lambda,sZ).
+ f_s=s^{-2}(\Delta_Z f+|\nabla_Z f|^2)-W_b(q(s),sZ).
 \end{equation}
-For any constant direction $v=(a,B)\ne0$ in the joint
-variables let $H=-\partial_v^2 f\ge0$. Then
+For any constant direction $d_0=(a_0,a_1,B)\ne0$ in the
+joint variables let $H=-\partial_{d_0}^2 f\ge0$. Then
 \[
  H_s-s^{-2}(\Delta_Z H+2\nabla_Z f\cdot\nabla_Z H)
-       =\partial_v^2 W_b(\lambda,sZ)
-                        -2s^{-2}|\nabla_Z\partial_v f|^2 .
+       =\partial_{d_0}^2 W_b(q(s),sZ)
+                        -2s^{-2}|\nabla_Z\partial_{d_0} f|^2 .
 \]
 The first term on the right is nonnegative. On compact
-interior sets $|\nabla_Z\partial_v f|^2\le C H$ by the
+interior sets $|\nabla_Z\partial_{d_0} f|^2\le C H$ by the
 positive semidefinite full matrix $-\nabla^2 f$, with
-derivatives here in $(\lambda,Z)$. Thus an interior zero of
+derivatives here in $(u,v,Z)$. Thus an interior zero of
 $H$ would imply, by the strong minimum principle at fixed
-$\lambda$, that $H$ vanishes throughout every earlier slice
-$0<s<s_0$. Indeed from any earlier point one can reach the
-zero by a path increasing in time inside the domain, since
-the slices $s^{-1}\lambda\D$ are convex and nested.
+$u,v$, that $H$ vanishes throughout every earlier slice
+$0<s<s_0$. Indeed from any earlier point one can reach
+the zero by a path increasing in time inside the domain,
+since the slices $s^{-1}q(s)\D$ are convex and nested.
 
-This is impossible. Take a flat containing $B$. On an earlier
-slice choose an outer facet $\alpha(sZ)=\pi\lambda$ with
-$\pi a-s\alpha(B)\ne0$, allowing either sign of a root.
-Such a facet exists since the flat domain is a bounded
-polytope with opposite facets. As one approaches a relative
-interior point from this flat, $\log j(sZ/\lambda)$ contains
-a positive multiple of $\log(\pi\lambda-s\alpha(Z))$
+This is impossible. Take a flat containing $B$ and choose an
+earlier $s$ for which $((1-s)a_0+sa_1,B)\ne0$. On that slice
+choose an outer facet $\alpha(sZ)=\pi q(s)$ with
+$\pi((1-s)a_0+sa_1)-s\alpha(B)\ne0$, allowing either sign
+of a root. Such a facet exists since the flat domain is a
+bounded polytope with opposite facets. As one approaches a
+relative interior point from this flat, $\log j(sZ/q(s))$
+contains a positive multiple of $\log(\pi q(s)-s\alpha(Z))$
 and the remaining terms have bounded second derivatives in
-the direction $v$. The other terms in \eqref{eq:scaling}
-are smooth there since the Gaussian is evaluated with
-$|sZ/\lambda|$ and the manifold heat kernel is smooth and
+the direction $d_0$. The other terms in the log ratio
+\eqref{eq:newscale} are smooth there since the Gaussian is
+evaluated at $sZ/q(s)$ and manifold heat is smooth and
 positive. Thus $H$ is unbounded there. Taking $s=1$ proves
-negative definiteness.
+negative definiteness for $\cG_b$ and hence for its diagonal
+restriction $\cF_b$.
 
 At fixed time we obtain the strict upper bound in
 \eqref{eq:sandwich}. For the lower bound Hamilton's estimate
@@ -783,36 +824,39 @@ For $w=\pi$ it is $2(\pi/2)\pi^{-1}=1$. This gives
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cut}]
-Take a shortest $X$ on a flat and follow the affine line
+For $\eps>0$ restrict \eqref{eq:two} to the affine set
+$Z=(v-\eps)X$, $v>\eps$, where $X$ is a shortest vector
+to $y$. At each resonant root the corresponding sine
+quotient in \eqref{eq:D} is asymptotic to $\eps/v$.
+Consequently
 \[
-               (\lambda,Z)=(\lambda,(\lambda-\eps)X),
-                                      \qquad\lambda>\eps .
+ \cG_b(u,v,(v-\eps)X)-p\log\eps
+       \ \longrightarrow\ Q_b(uv,y)-p\log v+\log j_*(X).
 \]
-The displacement in $Z$ is fixed as $\lambda$ varies.
-As $\eps\downarrow0$, each resonant sine quotient in
-\eqref{eq:D} is asymptotic to $\eps/\lambda$. Thus
-\[
- \cF_b(\lambda,(\lambda-\eps)X)-\tfrac m2\log\eps
- \longrightarrow Q_b(\lambda^2,y)-\tfrac m2\log\lambda
-                                       +\log j_*(X).
-\]
-The left side is concave in $\lambda$. Passing to the limit
-proves the same for $R_b(\lambda^2,y)$. In fact the argument
-works jointly on the cone over the relative interior of
-any face, by displacing $Z$ by $-\eps X_0$ for one fixed
-$X_0$ in that face. The limiting expression there includes
-$\log j_*(Z/\lambda)$.
+This proves concavity in the two independent scales.
+The same displacement gives a joint comparison over the
+relative interior of any face in a flat. For that statement
+translate $Z$ by $-\eps X_0$ for one fixed $X_0$ in
+the face, taking the limit on compact subsets of its cone.
 
-Lemma~\ref{lem:leading} gives \eqref{eq:upper}. In particular
-$R_b(\lambda^2,y)=o(\lambda)$. A negative derivative would
-force at least linear decrease by concavity. A zero derivative
-would imply constancy on a final interval, hence everywhere by
-analyticity of manifold heat in positive time. But the term
-$-b/\lambda^2$ forces divergence to minus infinity at zero,
-since $b>0$ and heat tends to the reciprocal of the volume.
-This proves strict increase. Differentiating twice in
-$\lambda$ gives $2T R_b''+R_b'\le0$. Restoring the
-logarithm gives \eqref{eq:signs}.
+Fixing $u=1$ proves concavity of $R_b$ in $T$.
+Lemma~\ref{lem:leading} gives exactly \eqref{eq:cutlim}.
+A negative derivative would force at least linear decrease.
+A zero derivative would imply constancy on a final interval,
+hence everywhere by analyticity of manifold heat in positive
+time. But the term $-b/T$ forces divergence to minus infinity
+at zero, since $b>0$ and heat tends to the reciprocal of
+the volume. This proves strict increase and \eqref{eq:upper}.
+
+For the quantitative assertion write $R=R_b(\cdot,y)$.
+Up to a constant the two-variable function is
+$R(uv)+p\log u$. With $T=uv$, the determinant condition
+for its Hessian reads
+\[
+     (v^2R''-p/u^2)u^2R''-(R'+T R'')^2
+       =-(p+2T R')R''-(R')^2\ge0.
+\]
+This gives all the assertions in \eqref{eq:signs}.
 \end{proof}
 
 
@@ -1657,9 +1701,10 @@ normalization for dimensions three through ten. In higher
 rank we test the off-diagonal signs and the contraction
 property in simple-root coordinates by direct rational
 summation on 40 root systems, including all exceptional types. These
-finite checks are separate from the proofs. The comparison to
-the full leading term in the antipodal test is a numerical
-check only.
+finite checks are separate from the proofs. The interior checks
+include separate variations of $u,v$ and the radial position
+in \eqref{eq:two}. At each antipode we also check the determinant inequality
+in Section~\ref{sec:boundary} for the full correction.
 
 At each of the $160$ spherical test points the curvature is
 strictly negative at $b=h$. Where Proposition~\ref{prop:kinetic}
@@ -1704,25 +1749,28 @@ derivatives through order two is
 The ratio of successive bounds is below $1/2$ for $t\ge1/16$.
 
 \clearpage
-\section*{Correction to the cut estimate}
-In revisions \texttt{fbfbabb} and \texttt{ccf5658} the
-conclusion after \eqref{eq:cut} missed the remaining logarithm
-in \eqref{eq:upper}. The displacement argument removes
-$(m/2)\log\lambda=(m/4)\log T$, whereas the full logarithmic
-term in $Q_b$ is $(m/2)\log T$. We withdraw the asserted
-all-time upper bound by the full leading term at the cut.
-The derivative inequalities \eqref{eq:signs} and the sharp
-leading asymptotic \eqref{eq:limit} are unchanged.
+\section*{Revision of the cut estimate}
+Revisions \texttt{fbfbabb} and \texttt{ccf5658} omitted a
+remaining logarithm in the limit of the corrected quantity.
+The equal-scale displacement removes only
+$(m/2)\log\lambda=(m/4)\log T$. Revision \texttt{afd5dde}
+corrected that limit and withdrew the upper bound by the
+full leading term. The present revision uses independent
+scales in \eqref{eq:two} and \eqref{eq:newscale}.
+Theorem~\ref{thm:cut} now removes $(m/2)\log T$ in
+\emph{inverse time} and proves \eqref{eq:upper}. It also
+justifies the factor in the covariance comparison
+\eqref{eq:su}, which needs the full power.
 
 At the antipode of the unit $S^3$, $m=2$ and $c=h=1$.
 For a check on the normalization independent of the time
 derivative tests, the zonal series above gives
 \begin{align*}
  1.39106 &< Q_c(128,y)-Q_c(32,y) < 1.39107,\\
- 0.69791 &< R_c(128,y)-R_c(32,y) < 0.69792.
+ 0.00476 &< R_c(128,y)-R_c(32,y) < 0.00478.
 \end{align*}
-In particular the second increment still includes a term
-$\tfrac12\log 4$ at leading order.
+With only the half-power correction the second increment
+would instead lie between $0.69791$ and $0.69792$.
 
 \section*{Disclosure}
 AI generated the arguments, writing and computational checks.
@@ -1742,6 +1790,9 @@ at short times on compact symmetric spaces}, research draft (2026),
 \bibitem{WF} C.~Caruso, \emph{A covariance formula for inverse-time
 curvature on $\SU(n)$ and transport of winding laws}, research
 draft (2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/db9943b2d3415f97125048e9b206cbbb6ea1fbcd/paper/winding-flow.pdf}{revision \texttt{db9943b}}.
+\bibitem{HM} C.~Caruso, \emph{Strict monotonicity of the matrix
+Harnack expression on compact symmetric spaces}, research
+draft (2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/424ac74d774e16a259726df75d69e5cdadf46b59/paper/heat-hessian.pdf}{revision \texttt{424ac74}}.
 \bibitem{DLMF} NIST, \emph{Digital Library of Mathematical
 Functions}, \href{https://dlmf.nist.gov/18.12.E4}{(18.12.4)}.
 \bibitem{DW} E.~Dimitrov and X.~Wu, \emph{Tightness of

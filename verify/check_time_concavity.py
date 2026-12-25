@@ -101,7 +101,7 @@ def volume(d):
 
 
 def check_cut_exponent():
-    # The leading m/2 and the concavity correction m/4 differ.
+    # Compare the full m/2 correction with the earlier m/4 correction.
     # Evaluate Q and the residual separately on the unit 3-sphere.
     pi = arb.pi()
     vals = []
@@ -109,12 +109,14 @@ def check_cut_exponent():
         t = arb(1) / T
         k = jets(3, t, pi)[0] / volume(3)
         q = k.log() + arb(3) / 2 * (4 * pi * t).log() + pi**2 / (4 * t) - t
-        r = q + (4 * pi * t).log() / 2
+        r = q + (4 * pi * t).log()
         ratio = (q + (4 * pi * t).log()).exp() / (volume(2) * pi**2)
         assert abs(ratio - (1 - 2 * t / pi**2)) < arb(2) ** -128
         vals.append((q, r))
     dq, dr = [b - a for a, b in zip(*vals)]
-    assert 139 < 100 * dq < 140 and 69 < 100 * dr < 70
+    assert 139106 < 100000 * dq < 139107 and 476 < 100000 * dr < 478
+    half = (dq + dr) / 2
+    assert 69791 < 100000 * half < 69792
     print("S^3, inverse times 32 to 128, Q and R increments", dq.str(12), dr.str(12))
 
 
@@ -137,9 +139,14 @@ def positive(d, t, angle, eta, counts):
     if angle == 1:
         # m=d-1 vanishing Jacobi fields on a round sphere.
         m = d - 1
-        ft += m / (4 * t)
-        ftt -= m / (4 * t**2)
-        assert ft < b and 4 * t**2 * ftt + 6 * t * (ft - b) < 0
+        p = arb(m) / 2
+        a = ft - b + p / t
+        rp = -(t**2) * a
+        rpp = t**3 * (2 * a + t * ftt - p / t)
+        assert rp > 0 and -rpp * (p + 2 * rp / t) > rp**2
+        # Equal-scale restriction with the half-power correction.
+        assert 4 * t**2 * ftt + 6 * t * (ft - b) + p < 0
+        counts["full cut determinants"] += 1
         lhs = (
             (4 * pi * t) ** (arb(d + m) / 2)
             * (r**2 / (4 * t) - b * t).exp()
@@ -164,6 +171,17 @@ def positive(d, t, angle, eta, counts):
         x = -2 * t * ftr - fr
         assert frr < 0 and a < 0 and a * frr - x * x > 0, (d, t, angle, a, x, frr)
         counts["joint Hessians"] += 1
+        # Vary u,v and radial position with relative scale increments
+        # du/u,dv/v and dZ/v = r*dv/v + dr, keeping Z affine.
+        A = t**2 * ftt + 2 * t * (ft - b)
+        B = t**2 * ftt + t * (ft - b)
+        C = -t * ftr
+        D = C - fr
+        assert A < 0 and A**2 > B**2
+        # C and D enclose zero at the pole. Use interval products there.
+        det = (A**2 - B**2) * frr + 2 * B * C * D - A * (C * C + D * D)
+        assert det < 0
+        counts["independent scales"] += 1
 
 
 def failure(d, t, r, proj):

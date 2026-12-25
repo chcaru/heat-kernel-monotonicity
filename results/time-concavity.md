@@ -74,31 +74,39 @@ different information.
 - For group factors $c=h$, so the joint Hessian result
   already gives the optimal shift.
 
-For the joint Hessian and removal of half the leading cut-locus
-power, Theorems 1.4 and 1.5
-work for $b\ge c-\eta_*(c-h)$ where
+For the joint Hessian and removal of the full leading cut-locus
+power, Theorems 1.4 and 1.5 work for $b\ge c-\eta_*(c-h)$ where
 $\eta_*\approx0.5465949596$. The sharpness assertion for
 $\eta_*$ concerns the Euclidean potential kernels with **two
 free endpoints**. This is a stronger property than concavity
 in $T$ at a fixed point.
 
-In this latter range of shifts, at a cut point of nullity $m$, subtracting
-$(m/4)\log(T/(4\pi))$ from $Q_b$ still gives a strictly
-increasing, strictly concave function of $T$. The leading term
-of $Q_b$ itself is $(m/2)\log(T/(4\pi))$ plus the log of the
-volume of the family of shortest initial velocities divided
-by the square root Jacobian with vanishing factors omitted. On SU(n)
-the derivative inequality implies a strict lower bound for the [winding covariance](winding-flow.md) at all times.
+In this range of shifts, let $m$ be the nullity of the
+exponential at a shortest vector, $p=m/2$ and
 
-**Correction to fbfbabb and ccf5658.** For $m>0$ the residual
-in Theorem 1.5 still grows logarithmically. Its sublinear
-growth suffices for the derivative inequalities. We withdraw
-the earlier all-time upper bound by the full leading term at
-the cut. The comparison to that term in the finite sphere
-tests is numerical only. A separate check of the increments
-from inverse time 32 to 128 at the antipode of the unit
-3-sphere gives 1.39106 for $Q_c$ and 0.69792 for $R_c$
-(to five decimal places).
+$
+R_b(T,y)=Q_b(T,y)-p\log(T/(4\pi)).
+$
+
+Then $R_b'>0$ and $R_b''\le -(R_b')^2/(p+2TR_b')<0$.
+The limiting exponential of $R_b$ is the volume of the family
+of shortest initial velocities divided by the square root
+Jacobian with vanishing factors omitted. This gives a strict
+all-time upper bound with the sharp leading coefficient.
+For SU(n) it implies the strict lower bound for the
+[winding covariance](winding-flow.md) at all times.
+
+**Revision history.** The proof in fbfbabb and ccf5658 used
+a single scale and subtracted only half the logarithmic term.
+Revision afd5dde corrected the limit and withdrew the full
+bound. The new proof uses two independent endpoint scales
+$u,v$. At fixed $y$ it gives joint concavity of
+$Q_b(uv,y)-p\log v$. Taking $u=1$ proves the full assertion
+in inverse time. Taking $u=v$ gives only the earlier half-power
+correction as a concave function of the square root of inverse
+time. From inverse time 32 to 128 at the antipode of the unit
+3-sphere, the increments are 1.39106 for $Q_c$, 0.69792 for
+the half-power correction and 0.00477 for $R_c$.
 
 The [matrix time derivative paper](heat-hessian.md) gives a
 common proof of sharp scalar concavity across the root systems
@@ -114,7 +122,8 @@ python verify/check_changed_clock.py
 ```
 
 The verifier brackets the unique minimizer in Proposition 3.1.
-It checks 128 interior Hessians, 32 antipodal bounds, 72
+It checks 128 interior Hessians with independent scales, 32 antipodal
+bounds and determinant inequalities, 72
 positive and six negative second moment gaps by interval
 arithmetic. It integrates two zonal kernels by trigonometric
 polynomial multiplication for the bridge test. The integrated

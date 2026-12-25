@@ -47,10 +47,11 @@ ordered eigenangles of a shortest traceless logarithm.
 The smallest shift for **both monotonicity and log concavity**
 is one sixth of scalar curvature. A change of clock also gives
 coordinatewise path order at different durations, including for
-the principal angles on quaternionic Grassmannians. At the
-spectral shift, concavity survives removal
-of half the power of time contributed by the family of shortest
-geodesics at the cut locus.
+the principal angles on quaternionic Grassmannians.
+At the spectral shift, inverse-time log concavity survives
+removal of the **full** power contributed by the shortest
+geodesics at the cut locus. Two independent endpoint scales
+give the sharp leading coefficient as a strict upper bound.
 
 ### Heat on all consecutive central edges of SU(n)
 
