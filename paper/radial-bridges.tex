@@ -1,0 +1,1026 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Endpoint comparison for radial bridges on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bs}{b_*}
+\newcommand{\M}{\mathsf M}
+\newcommand{\T}{\mathsf T}
+\newcommand{\J}{\mathsf J}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\mK}{\overline K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\grad}{\nabla}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\suc}{\succeq}
+\newcommand{\pre}{\preceq}
+\newcommand{\cv}{\operatorname{conv}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\bb}{\mathsf B}
+\begin{document}
+\title[Endpoint comparison for radial bridges]{Endpoint comparison for radial bridges\\
+on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 60J65, 60J60, 15B51}
+\keywords{Heat kernel, Brownian bridge, isotropy orbit, Weyl alcove,
+matrix inequality, winding, doubly stochastic matrix}
+\begin{abstract}
+We classify compact symmetric spaces on which radial Brownian
+bridges can be coupled with distance at every time bounded
+by linear interpolation of their endpoint distances. The
+condition is simple connectivity and multiplicity at least two
+for the longest restricted roots of each factor. It is equivalent
+to a mixed Hessian bound for orbit-averaged heat. In the positive
+cases one common coupling works for every pair of endpoints
+and bounds the entire displacement by orbit polytopes of the
+reflection group. We give a sharp diameter estimate and a
+comparison of two-time covariances. On the special unitary group
+we couple all winding classes of circular noncolliding bridges.
+The increments between successive windings form a path of doubly
+stochastic matrices with an explicit limit at the initial time.
+\end{abstract}
+\maketitle
+
+\section{Distances between radial bridges}
+
+Let $M$ be a connected compact Riemannian symmetric space of
+positive dimension, $o$ a pole and $L$ the identity component of the isotropy
+group at $o$ in the transvection group. We use generator
+$\Delta$ and denote heat for Riemannian volume by $K_t$.
+Write $\QQ=M/L$ and give it the distance $d$ between orbits.
+A variable in $\QQ$ can be represented by any point of the
+corresponding orbit. The kernel
+\begin{equation}\label{eq:orbit}
+             U_t(x,y)=\int_L K_t(x,k y)\dd k
+\end{equation}
+with Haar probability on $L$ is a transition density on
+$\QQ$ with respect to projected volume.
+We call its bridges \emph{radial bridges}. For instance
+a radial bridge starting at the pole is the radial image
+of a Brownian bridge to any representative of the final
+orbit. For two general orbits the correct law averages
+the terminal representative with density proportional
+to its heat from the starting point.
+
+\begin{theorem}\label{thm:main}
+The following properties are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is simply connected and in each irreducible
+factor every longest restricted root has multiplicity at
+least two.
+\item[(ii)] For every $t>0$ and any $x,y,x',y'\in\QQ$
+the radial bridges $X,X'$ over time $t$ between the
+respective endpoints admit a coupling with
+\begin{equation}\label{eq:metric}
+     d(X_s,X'_s)\le(1-s/t)d(x,x')+(s/t)d(y,y')
+                          \qquad(0\le s\le t)
+\end{equation}
+simultaneously almost surely.
+\item[(iii)] For every $t>0$ and any four orbits,
+\begin{equation}\label{eq:rect}
+  \left|\log\frac{U_t(x',y')U_t(x,y)}
+                   {U_t(x',y)U_t(x,y')}\right|
+                   \le \frac{d(x,x')d(y,y')}{2t}.
+\end{equation}
+\item[(iv)] Along some sequence $t\downarrow0$ one has
+\begin{equation}\label{eq:op}
+              \|2t\nabla_x\nabla_y^\top\log U_t(x,y)\|_{\op}\le1
+\end{equation}
+at all pairs of regular orbits, in local Euclidean coordinates.
+\end{enumerate}
+In \textup{(ii)} it suffices to have the following weaker
+hypothesis along some sequence $t\downarrow0$. At each
+$0<s<t$, for bridges with a common start and terminal
+orbits $y,y'$, expectations of every $1$-Lipschitz observable
+at $s$ differ by at most $(s/t)d(y,y')$.
+\end{theorem}
+
+Under (i) the orbit space is the closed product $\overline A$
+of Weyl alcoves in a Euclidean space $E$ with its ordinary
+metric. Write $W$ for the finite restricted Weyl group,
+$\KK=\cv W$ for its convex hull as linear maps,
+and $\mathcal O(a)=\cv(Wa)$ for the orbit polytope of $a$.
+For products the interior of $\KK$ is relative to block
+diagonal matrices. The space in \eqref{eq:rect} is the
+space of orbits, and the two differences are taken in
+different arguments of the kernel. This comparison is
+distinct from the midpoint inequality for unaveraged heat
+in Price's question \cite{Price}.
+
+\begin{theorem}\label{thm:strong}
+Under \textup{(i)} the normalized mixed derivative satisfies
+\begin{equation}\label{eq:group}
+       \bb_t(x,y)=2t\nabla_x\nabla_y^\top\log U_t(x,y)
+                             \in\inter\KK
+                         \qquad(x,y\in\overline A).
+\end{equation}
+For each fixed duration $t$ one can realize the radial bridges
+$X^{x,y}$ for \emph{all} $x,y\in\overline A$ simultaneously
+on one probability space, continuously in the endpoints.
+Almost surely, for every pair and every $0\le s\le t$,
+\begin{equation}\label{eq:hull}
+ X_s^{x',y'}-X_s^{x,y}\ \in\
+      (1-s/t)\mathcal O(x'-x)+(s/t)\mathcal O(y'-y).
+\end{equation}
+Here the sum is a Minkowski sum. In particular
+\eqref{eq:metric} holds in every $W$-invariant norm on $E$.
+For the Euclidean norm it is strict at all $0<s<t$
+if at least one endpoint changes.
+\end{theorem}
+
+The result about norms uses the flat coordinates. The
+Euclidean assertion and \eqref{eq:rect} use the original
+quotient metric. We will also bound the operator norm in
+\eqref{eq:op} by an explicit constant strictly below one.
+The constant is best possible for given diameter, being
+attained on a round three-sphere.
+
+The geometric condition in (i) occurs for derivatives in
+heat time in \cite{HC,HH}. Here we hold time fixed and
+allow independent changes of the two endpoints.
+The two main analytic inputs are the convex hull estimate
+of \cite[Proposition 3.1]{CH} and the interval comparisons
+of \cite{DC}. We prove directly why they apply and give
+the converse. There are three obstructions to distinguish.
+A nontrivial quotient with finite deck group may fold the
+orbit space even along a mirror. A Euclidean factor in
+the universal cover gives a different obstruction. In
+the simply connected case a multiplicity-one outer wall
+is detected by a two-dimensional radial limit.
+
+\section{Radial coordinates and mixed derivatives}\label{sec:bound}
+
+\subsection{Polar facts}
+We recall the normalizations. See \cite{Hel,SP,Y} for the
+compact symmetric space structure and \cite{RR} for
+the corresponding Jacobi heat semigroup. On a simply
+connected irreducible factor take a maximal flat in the
+tangent space at the pole. Roots are normalized so that
+the curvature eigenvalues in direction $x$ are $\alpha(x)^2$.
+Choose simple roots $\alpha_i$ and highest root $\theta$.
+In these coordinates
+\[
+        A=\{x:\alpha_i(x)>0,\ \theta(x)<\pi\},\qquad
+        w(x)=\prod_{\alpha>0}\sin^{k_\alpha}\alpha(x),
+                  \qquad k_\alpha=m_\alpha/2
+\]
+with restricted multiplicity $m_\alpha$, zero at absent
+roots. Products use the Cartesian product of alcoves
+and the product weight. The orbit representatives are
+$\Exp_o x$, $x\in\overline A$. The orbit metric is the
+Euclidean metric there. In fact the action is polar,
+with section the maximal flat, and the affine reflection
+group tiles the flat by alcoves. On the regular part the
+orthogonal quotient metric is flat. One can also minimize
+by a geodesic perpendicular to the first regular orbit,
+hence lying in the flat, and fold into the closed alcove,
+a distance nonincreasing operation. Continuity gives
+the distance formula on the faces. On the entire flat
+$U_t$ extends smoothly in both arguments by the exponential
+map, with separate affine reflection symmetries.
+
+In the next three sections assume (i). Projected volume
+is $c_0 w(x)^2\dd x$ for some $c_0>0$, and the radial
+Laplacian is $\Delta+2\nabla\log w\cdot\nabla$.
+The conjugated kernel
+\begin{equation}\label{eq:conj}
+          P_t(x,y)=c_0 e^{-ct}w(x)w(y)U_t(x,y),\qquad
+                 c=\left|\sum_{\alpha>0}k_\alpha\alpha\right|^2
+\end{equation}
+is Dirichlet heat on $A$ for $\Delta-V$ with
+\begin{equation}\label{eq:pot}
+   V(x)=\sum_{\alpha>0}
+      |\alpha|^2 k_\alpha(k_\alpha+2k_{2\alpha}-1)
+                                         \csc^2\alpha(x).
+\end{equation}
+Indeed $\Delta w/w=V-c$ by the trigonometric radial
+conjugation formula. For a derivation including
+proportional roots see \cite[Section 2]{HH}. The coefficients
+in \eqref{eq:pot} are nonnegative. On a doubled root
+line the short root term has $2k_{2\alpha}\ge1$.
+In the reduced system of nonmultipliable roots the
+shorter multiplicity is at least the longest one. For
+example take adjacent long and short simple roots
+$\beta,\gamma$ there. In the noncompact dual any nonzero
+raising vector of root $\gamma$ maps the space of root
+$\beta$ injectively to that of $\beta+\gamma$ by the
+negative $\gamma$-weight. The latter root is conjugate
+to $\gamma$. This proves the assertion for two lengths.
+Solutions after conjugation from compactly supported
+interior data vanish continuously on the boundary.
+Since $V\ge0$, stopping on interior exhaustions gives
+the Dirichlet heat representation.
+In products of kernels representing a bridge the gauge
+factors cancel against the reference measures. Thus for
+interior endpoints this radial bridge is exactly the flat
+Dirichlet bridge with exponential weight from $V$.
+
+\subsection{Two bounds with different information}
+Put $\LL=\{\sum_{g\in W}a_g(g-I):a_g\ge0\}$ and
+$H_t=\nabla_x^2\log P_t$. The zero matrix belongs to
+$\KK$ since $W$ has no common fixed vectors other than
+zero. The matrices in $\KK$ have operator norm at
+most one, and $\KK$ is closed under multiplication.
+The cone $\LL$ consists of $a(Q-I)$ with $a\ge0$,
+$Q\in\KK$. In particular $\exp(\LL)\subseteq\KK$.
+
+\begin{lemma}\label{lem:mat}
+In $A^2$,
+\begin{equation}\label{eq:weak}
+            H_t+I/(2t)\in\LL,\qquad \bb_t\in\KK .
+\end{equation}
+Also, with $D=\diam\overline A$,
+\begin{equation}\label{eq:op2}
+     H_t\pre -a_D(t) I,\qquad
+     \|\bb_t\|_{\op}\le 2t B_D(t),\qquad
+        a_D(t)>1/(2t)>B_D(t)>0 .
+\end{equation}
+Here, for Dirichlet heat $p^D$ on $(-D/2,D/2)$,
+\begin{align}
+ a_D(t)&=-\partial_1^2\log p^D_t(0,0),\notag\\
+ B_D(t)&=\partial_1\partial_2\log p^D_t(0,0)
+       =\frac{\pi^2}{D^2}
+           \frac{\sum_{j\ge1}4j^2 e^{-4j^2\pi^2 t/D^2}}
+                {\sum_{j\ge0}e^{-(2j+1)^2\pi^2 t/D^2}} .
+                                                        \label{eq:B}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Each term of $V$ is a convex function of a root on $A$.
+Consequently $-\nabla^2 V\in\LL$, since
+$-nn^\top$ for the corresponding unit normal is
+half the reflection minus half the identity. The mixed
+block of the log of \eqref{eq:conj} is the mixed block
+for $\log U_t$. We use the last assertion of
+\cite[Proposition 3.1]{CH}. We detail the adaptation
+from a chamber to a bounded polytope here.
+
+The proof starts with a Gaussian of time $\tau>0$ in
+$x-y$, applies free heat on both variables for total
+time $t/2$ on the product and inserts potential weights
+at the mesh times. The only use of the chamber in the block
+estimate is for the regularization of the potential and
+the limit. Add $\delta\sum h_i^{-2}$ to $V$ in $A$,
+infinite outside, with $h_i$ inward affine wall distances.
+All wall reflections have linear parts in $W$, so the
+negative Hessian stays in $\LL$. Quadratic infimum with
+cost $|x-z|^2/(2b)$ preserves this condition. Indeed the
+new negative Hessian is $((I-bH)^{-1}-I)/b$, where $H$
+is the old negative Hessian at the minimizer.
+The resolvent is an average of $\exp(rbH)$ for exponential
+$r$ of mean one. Ordinary mollification preserves the sign.
+
+For clarity, if $F$ is the log of the density on a free
+step, put $a=1/(2(\tau+2r))$ at cumulative free time $r$.
+Let $A_1,A_2$ be the two diagonal blocks of $\nabla^2 F$
+plus $aI$ and $N$ the mixed block divided by $a$.
+Under $\partial_r-\Delta-2\nabla F\cdot\nabla$ their
+right sides are
+\[
+ 2A_1^2-4aA_1+2a^2(NN^\top-I),\quad
+ 2A_2^2-4aA_2+2a^2(N^\top N-I),\quad
+ 2(A_1N+NA_2).
+\]
+These preserve $\LL\times\LL\times\KK$ by the convex
+set maximum principle in \cite[Section 3]{CH}.
+For instance $A^2=c^2(Q^2-I)-2cA$ for $A=c(Q-I)$,
+and the last flow multiplies $N$ on either side by
+members of $\KK$. The initial triple is $(0,0,I)$.
+Removing the regularization at fixed mesh then refining
+the mesh gives Dirichlet heat on the product, since a
+Brownian path hitting a wall crosses it almost surely.
+Taking $\tau\downarrow0$ gives $P_t$ by the semigroup
+law. Concavity of the logarithms gives local uniform
+convergence from pointwise convergence, so the convex
+constraints on their Hessians pass distributionally.
+This proves \eqref{eq:weak}.
+
+For \eqref{eq:op2} use the log concavity estimate of Ni
+\cite[Theorem 4.1]{Ni} and the mixed estimate of
+\cite[Theorem 1.2]{DC} on the same Dirichlet kernel.
+The former gives the first Hessian bound by taking an
+infinitesimal spatial increment. The sign for $a_D(t)$
+also follows from the Gaussian times product formula in
+\cite[Lemma 3.1]{DC}. These comparisons hold for the
+singular potential by smooth convex interior approximation
+as in \cite[Sections 3--4]{DC}. For the Hessian estimate
+one may first use the concavity of
+$\log P_t(x,y)+a_D(t)|x|^2/2$ on approximating domains,
+which passes by pointwise convergence.
+\end{proof}
+
+By smoothness the estimates on $\bb_t$ pass to all faces.
+Integrating on a pair of segments proves \eqref{eq:rect}
+with $B_D(t)$ replacing $1/(2t)$. For the sphere of
+dimension three, with the radius chosen to give diameter
+$D$, the alcove is an interval of that length and
+\eqref{eq:pot} vanishes. Its midpoint in both arguments
+gives equality in the mixed derivative estimate. The
+improved coefficient in the rectangular inequality
+is therefore optimal by taking small rectangles.
+
+\section{Excluding supporting faces of the group hull}\label{sec:interior}
+
+\begin{proof}[Proof of \eqref{eq:group}]
+It suffices to treat one irreducible system. The span of
+$W$ contains all matrix units in a pair of dual bases.
+Indeed it is an algebra containing the orthogonal
+projections onto simple roots. Products along paths
+in the connected diagram give nonzero multiples of
+all outer products of the simple roots. Since the average
+over $W$ vanishes, $0\in\inter\KK$.
+
+Fix the second variable $y$. In the interior in $x$,
+set $f_t(x)=\log w(x)+\log U_t(x,y)-ct$,
+$\D=\partial_t-\Delta_x-2\nabla f_t\cdot\nabla_x$.
+Then
+\begin{equation}\label{eq:evolve}
+               \D\bb_t=2(H_t+I/(2t))\bb_t .
+\end{equation}
+Indeed $f_t$ satisfies the log heat equation with potential
+$V$ up to a time-independent additive normalization, by
+\eqref{eq:conj}. Differentiate once in each variable
+and use $\partial_t(2t)=2$. This works even for $y$
+on a face by continuity in the second variable.
+
+For a nonzero linear functional $\varphi$ on matrices with
+maximum $m>0$ on $\KK$ put $p=m-\varphi(\bb_t)\ge0$.
+Write
+\[
+          H_t+I/(2t)=\sum_{g\in W} b_g(g-I),\qquad b_g\ge0,\quad b_I=0.
+\]
+On compact interior sets with time bounded away from zero
+the coefficients are bounded by taking a trace, since
+$\tr(I-g)>0$ for $g\ne I$. As $g\bb_t\in\KK$,
+\begin{equation}\label{eq:scalar}
+                  \D p\ge -2\left(\sum_g b_g\right)p .
+\end{equation}
+Thus $p>0$ inside by the strong minimum principle.
+It cannot vanish identically at earlier times, since
+$\bb_t(0,y)=0$ by the finite reflection symmetries at zero.
+
+Suppose at a boundary point $x_0$ and time $t_*>0$ there
+is equality for a supporting functional. Average it under
+left multiplication by the group of linear parts of the
+wall reflections fixing $x_0$ and their products. This
+preserves the maximum $m$ and equality since every such
+matrix fixes $\bb_{t_*}(x_0,y)$ by left multiplication.
+Let $F$ be the common fixed subspace and $\Pi$ orthogonal
+projection onto $F$. The averaged functional now satisfies
+$\varphi(M)=\varphi(\Pi M)$. In particular it is unchanged
+by left multiplication by \emph{any} $g$ fixing $F$
+pointwise. Thus the sum in \eqref{eq:scalar} can be restricted
+to the other $g$.
+
+The restricted sum is bounded in a neighborhood of the
+contact from within, uniformly for times near $t_*$.
+Indeed
+\[
+   \sum_g b_g\tr(\Pi(I-g)\Pi)=-\tr(\Pi(H_t+I/(2t))\Pi).
+\]
+The weights on the left are strictly positive for every
+remaining $g$, as seen in an orthonormal basis of $F$.
+For the right side, any singular term of $\log w$ is a
+constant times $\log h$ up to a smooth term, with $h$
+an affine distance vanishing at $x_0$. Its normal is
+perpendicular to $F$, since the corresponding reflection
+belongs to the affine stabilizer generated by the incident
+walls. This proves the bound.
+
+Here are boundary details of the strict minimum argument.
+Take a small closed ball of radius $R$ centered at $a\in A$,
+containing $x_0$ strictly and meeting only reflection planes
+through $x_0$. Work on its intersection with the closed
+alcove. For $0<s=t-t_*+\delta\le\delta$ compare $p$ with
+\[
+          \psi=\eps\big(e^{-M|x-a|^2/s}-e^{-MR^2/s}\big),
+                                               \qquad M>1/4 .
+\]
+Choose $\eps>0$ small so the comparison holds on an inner
+ball about $a$ at times near $t_*$. Outside this inner
+ball $(\D+K)\psi<0$ for all sufficiently small $\delta$,
+where $\D p\ge-Kp$. In fact before subtraction the factor
+for $\partial_t-\Delta$ on the Gaussian is
+$-(4M^2-M)|x-a|^2/s^2+2M\dim(E)/s$. The time derivative
+of the subtracted term helps. In the drift the potentially
+singular terms are
+$-2k\nabla h\cdot\nabla\psi/h$ with $k>0$ and inward
+affine distances $h$. Their sign is favorable for
+$h(x)\le h(a)$, and all other drift contributions cost
+at most a bounded multiple of $|\nabla\psi|$.
+
+A negative minimum of $p-\psi$ would be away from
+$s=0$ and the spherical boundary. It cannot be at an
+alcove wall. At such a point the gradient of $p$ is fixed
+by the local reflections and has zero derivative on
+the active normal space, whereas $\psi$ increases on
+moving into the chamber along the normal projection of
+$a-x$. This direction increases all active gaps.
+An interior minimum contradicts the differential
+inequality. Thus $p\ge\psi$ at $x_0,t_*$, which is
+impossible. This excludes all supporting faces.
+\end{proof}
+
+\section{One coupling for all endpoints}\label{sec:couple}
+
+\begin{proof}[Proof of the coupling assertions of Theorem~\ref{thm:strong}]
+For fixed interior $x,y$ realize the radial bridge by
+\begin{equation}\label{eq:sde}
+       \dd X_s=\sqrt2\,\dd W_s+
+          2\nabla_x\log P_{t-s}(X_s,y)\dd s,\qquad X_0=x ,
+\end{equation}
+where $W_s$ denotes standard Brownian motion in $E$.
+Indeed the transition kernels of the bridge are obtained
+by multiplication by the ratio of remaining heat kernels,
+giving the indicated drift. The weighted free bridge
+description proves nonexit up to time $t$ and convergence
+to $y$. Smoothness on interior compact sets before $t$
+gives pathwise uniqueness up to the corresponding stops.
+Thus we can solve simultaneously with the same noise
+for any countable dense collection of interior pairs.
+
+For two such solutions let $Z_s=X'_s-X_s$, $d_0=x'-x$
+and $d_1=y'-y$. Average $H_{t-s}+I/(2(t-s))$ and
+$\bb_{t-s}$ on the segment between $(X_s,y)$ and $(X'_s,y')$,
+calling the results $A_s,N_s$. The noise cancels and
+\begin{equation}\label{eq:diff}
+          \dot Z_s=-Z_s/(t-s)+2A_s Z_s+N_s d_1/(t-s).
+\end{equation}
+By Lemma~\ref{lem:mat}, $A_s\in\LL$, $N_s\in\KK$.
+Let $R(s,r)$ be evolution for the matrix $2A_s$ from $r$
+to $s$. Then $R(s,r)\in\KK$ by products of exponentials.
+Variation of constants yields
+\begin{equation}\label{eq:evolution}
+ Z_s=\frac{t-s}{t} R(s,0)d_0+
+             \int_0^s\frac{t-s}{(t-r)^2}R(s,r)N_r d_1\dd r .
+\end{equation}
+The integral of the scalar weight is $s/t$. This proves
+\eqref{eq:hull}, since $R(s,r)N_r\in\KK$.
+For $0<s<t$ the quantitative estimates
+\begin{align}
+  \|R(s,r)\|_{\op}
+      &\le\exp\left(-\int_r^s(2a_D(t-v)-1/(t-v))\dd v\right),
+          \label{eq:Rbound}\\
+  \|N_r\|_{\op}&\le 2(t-r)B_D(t-r)<1\notag
+\end{align}
+give the strict Euclidean inequality, with improved
+coefficients independent of the endpoints. Furthermore
+for each such $s$, if $d_0=0$ the integral in
+\eqref{eq:evolution} belongs to
+\begin{equation}\label{eq:stronger}
+                  (s/t)\rho_s\mathcal O(d_1)
+                              \quad\text{for some }\rho_s<1
+\end{equation}
+uniformly over all endpoint choices. Indeed \eqref{eq:group}
+and compactness over times in $[t-s,t]$ give
+$N_r\in\rho_s\KK$, since zero is in the relative interior.
+The latter follows from the average over the finite group.
+This proves \eqref{eq:stronger} by multiplication.
+
+The Lipschitz bound uniform in time \eqref{eq:metric}
+on the countable family gives a continuous extension
+in the endpoints, using the uniform norm on paths, on
+an event of probability one. All bounds hold on this
+extension by closedness, using the improved coefficients
+for strictness. The finite-dimensional distributions
+converge to the correct ones by the bridge formula from
+$U_t$, smooth and strictly positive on all faces at
+positive times. Compactness and finiteness of projected
+volume suffice for each fixed list of interior times.
+This proves the simultaneous assertion. Equation
+\eqref{eq:sde} on interior time intervals still holds
+almost surely for each fixed pair of possibly singular
+endpoints, with the derivative of $\log P$ interpreted
+as $\nabla\log w+\nabla_x\log U$. In fact the radial
+path at each interior time is in $A$ almost surely.
+Conditional on two such positions it is the interior
+bridge on the intervening interval. Thus it stays inside
+on every compact subinterval of $(0,t)$, and the integral
+equation passes by uniform convergence there.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+For fixed $x,y,y'\in\overline A$, in this coupling
+almost surely
+\begin{equation}\label{eq:start}
+   \lim_{s\downarrow0}
+       \frac{X_s^{x,y'}-X_s^{x,y}}{s}
+             =2\nabla_x\log\frac{U_t(x,y')}{U_t(x,y)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $v$ for the right side. By reflection symmetry $v$
+is tangent to all incident walls at $x$.
+Near $x$ split $\log w$ into a smooth term and a sum
+of terms $k_h\log h$ from vanishing affine distances.
+On subtracting the two integral equations for $s>0$
+we obtain for $Z_s=X_s^{x,y'}-X_s^{x,y}$
+\[
+             \dot Z_s=M_s Z_s+v+o(1)
+                                         \qquad(s\downarrow0),
+\]
+where $M_s$ is twice the segment average of the Hessian
+of the singular sum. Thus $M_s\pre0$ and $M_s v=0$.
+The derivative of $|Z_s-sv|$ is bounded above by $o(1)$
+wherever the norm is nonzero. Integrate from a positive
+time and use continuity at zero. This proves \eqref{eq:start}.
+\end{proof}
+
+\subsection{A covariance consequence}
+For $0\le r,s\le t$ let $C_{D,t}(r,s)$ be the expected
+product of the two coordinates at $r,s$ of a Brownian
+bridge from zero to zero in $(-D/2,D/2)$ conditioned to
+stay inside. By \cite[Theorem 1.1]{DC},
+\begin{equation}\label{eq:cov}
+       |\operatorname{Cov}(f(X_r),g(X_s))|
+                           \le C_{D,t}(r,s)
+\end{equation}
+for every pair of $1$-Lipschitz functions on $\QQ$ and
+all radial bridge endpoints under (i). This uses the
+weighted bridge description for interior endpoints,
+then continuity in the endpoints. It is sharp by the same
+three-sphere example, taking the radial coordinate measured
+from the middle of the interval. With $x=o$ the bound
+applies in particular to two observations of distance
+from $o$ on an ordinary manifold bridge to any point.
+
+\section{The converse}\label{sec:converse}
+
+\subsection{From first moments to the mixed test}
+Either \eqref{eq:rect} or the weaker moment hypothesis in
+Theorem~\ref{thm:main} implies \eqref{eq:op} at the same
+time. For \eqref{eq:rect} take small rectangles in two
+regular charts. For the other implication fix a common
+regular start $x$, a unit vector $a$ in a small Euclidean
+chart and a $1$-Lipschitz observable equal to the linear
+coordinate with gradient $a$ near $x$. Such an extension
+exists by the infimum of the prescribed values plus the
+distance, restricting first to a small isometric ball.
+The derivative at $s=0$ of its expectation along the
+bridge to $y$ is
+\[
+             \mathcal L f(x)+2a\cdot\nabla_x\log U_t(x,y),
+\]
+where $\mathcal L$ is the unconditioned radial generator.
+This follows from the bridge transition by differentiating
+the heat semigroup at zero. Only local smoothness of $f$
+is needed, since the probability of leaving the small
+ball is exponentially small in $1/s$ by the manifold
+heat estimate, and the bridge density ratio stays bounded.
+Subtract the expressions for $y',y$, divide the asserted
+moment bound by $s$ and take $s\downarrow0$. Infinitesimal
+variation of the terminal point in any regular chart
+gives \eqref{eq:op}.
+
+We will use the mixed test also after taking limits.
+For example in Euclidean coordinates scaling both
+variables by $\sqrt{2t}$ translates \eqref{eq:op} to
+a bound of one on the operator norm of the mixed
+logarithmic derivative in the scaled variables.
+On rectangles this bounds the absolute mixed difference
+by the product of the two side lengths. Thus pointwise
+convergence of positive kernels, allowing factors in
+one variable at a time, suffices to test a smooth limit.
+
+\subsection{Deck transformations}
+We recall the description of the covering used below,
+see \cite{Hel,Y} and \cite[Section 8]{CL}.
+The universal cover has the form $V_0\times M_1\times
+\cdots\times M_k$, with $V_0$ Euclidean and $M_i$ simply
+connected irreducible of compact type. The connected
+transvection group on the cover normalizes and thus
+centralizes the discrete deck group $\Gamma$. Indeed
+symmetries lift and descend and their products give
+the transvections. Commuting with the independent
+transitive actions implies translations on $V_0$
+and central isometries on the compact factors.
+On a compact factor these form a finite group,
+determined by the image of the pole, which is fixed
+by the connected isotropy. Such fixed points are isolated
+by the isotropy representation. Noncompact-type factors
+are excluded by compactness and trivial center there.
+
+On the product of compact orbit spaces $\overline A$
+the central actions induce affine isometries preserving
+$\overline A$, because they commute with isotropy and
+the orbit metric is Euclidean. Their action on the
+orbit space is faithful, since a central map inducing
+the identity fixes the pole. All of them fix a common
+interior point $p$, for example the barycenter of the
+polytope. The orbit space downstairs is the quotient of
+$V_0\times\overline A$ by the deck actions. The radial
+kernel is the sum over these actions in the second
+argument of the radial kernel upstairs, by lifting
+manifold heat and averaging. The connected isotropy
+downstairs lifts to the connected isotropy fixing the
+chosen pole lift. The projected translations on $V_0$
+form a full lattice when $V_0\ne0$. These statements
+include a point as empty product if the space is flat.
+Regular quotient charts lift locally isometrically on
+an open dense subset of $V_0\times A$. By smoothness
+the mixed test there implies the same derivative bound
+throughout the interiors on the cover, applied to the
+lift of the \emph{downstairs} kernel.
+
+If $V_0\ne0$, restrict both compact arguments to $p$.
+All terms in the sum have the same compact factor, so
+the remaining kernel is proportional to
+\[
+         \sum_{\lambda\in\Lambda}
+                          e^{-|x-y-\lambda|^2/(4t)}
+\]
+for the projected lattice $\Lambda$, since every fiber
+of the translation homomorphism has the same finite size.
+The normalized mixed block is
+$I-\operatorname{Cov}(\lambda)/(2t)$ in the indicated
+weights. At $x-y$ equal to half a shortest nonzero lattice
+vector, exactly the two endpoints of that vector are
+nearest, by the triangle inequality and its equality
+case. The covariance has a nonzero limit. This contradicts
+\eqref{eq:op} at small times.
+
+Suppose now $\Gamma$ is finite and nontrivial with
+$V_0=0$. At $p$ it acts by a nontrivial finite orthogonal
+group $G$ in centered coordinates. The small-time radial
+kernel downstairs at $p+\sqrt{2t}\,x,p+\sqrt{2t}\,y$,
+after a common normalization, tends to
+\begin{equation}\label{eq:finite}
+                   \sum_{g\in G} e^{-|x-g y|^2/2}.
+\end{equation}
+Upstairs this is the local Gaussian limit around a regular
+point, also a special case of the orbit calculation below.
+Choose a unit vector $a$ with nontrivial orbit. At $x=r a$,
+$y=s a$, the mixed derivative of the limiting log kernel is
+\[
+                \E d+rs\operatorname{Var}(d),\qquad
+      d=a\cdot ga,\qquad\Pr(g)\propto e^{rs d}.
+\]
+This exceeds one for $rs$ sufficiently large. Indeed the
+maximum is $1$, and for gap $\delta>0$ to the next value
+we have
+$\operatorname{Var}(d)/(1-\E d)\to\delta$ by a finite sum.
+A fixed small rectangle of strict excess contradicts the
+mixed test. In particular a quotient acting by just a
+reflection is detected even when the quotient metric
+itself is that of a convex body.
+
+\subsection{The limit at a singular orbit}
+Here is the local calculation for the remaining obstruction.
+On a simply connected compact factor fix $a$ in a maximal flat
+on the manifold, and let $L_a$ be the stabilizer. Denote
+the dimension of the orbit $L a$ by $m$ and the manifold
+dimension by $d_M$. For fixed vectors $u,v$ normal to $La$
+at $a$, put $\sigma=\sqrt{2t}$. Then
+\begin{align}
+ &(4\pi t)^{(d_M-m)/2}
+     U_t(\Exp_a(\sigma u),\Exp_a(\sigma v))\notag\\
+ &\hspace{30mm}\longrightarrow
+           c_a\int_{L_a} e^{-|u-hv|^2/2}\dd h ,
+                                \qquad c_a>0 .            \label{eq:slice}
+\end{align}
+To see this, fiber Haar measure over the orbit and take
+local coordinates for the orbit with differential at zero
+an isometry onto $T_a(La)$. Use a smooth lift of this
+chart to $L$ equal to the identity at zero. At orbit
+coordinate $\sigma z$ the displacement in normal coordinates
+on the manifold divided by $\sigma$ tends to $z+hv-u$.
+The square length splits as $|z|^2+|u-hv|^2$.
+The local heat expansion gives the Gaussian limit
+\cite{L}. To justify integration choose the chart small
+enough for all the heat arguments near $a$ to lie within
+a normal neighborhood of one another. There the usual
+uniform Gaussian times smooth amplitude estimate bounds
+the rescaled integrand by $C e^{-c|z|^2}$ using the triangle
+inequality. Away from the orbit chart the two arguments
+stay separated by a fixed distance and the contribution
+is exponentially small by the compact heat estimate.
+Integration in $z$ yields \eqref{eq:slice}, including
+the constant from the volume of the orbit. At a regular
+alcove point $L_a$ fixes the whole normal space, giving
+the Gaussian limit used for \eqref{eq:finite}.
+
+Suppose a longest restricted root has multiplicity one.
+Take $a$ at a relative interior point of the outer wall
+$\theta(x)=\pi$ in that factor and $e$ an inward unit
+normal in the flat. The highest root is long. The orbit
+dimension drops by $m_\theta=1$ since the only vanishing
+root length factor there is $\sin\theta$.
+The stabilizer $L_a$ fixes all flat directions tangent to
+the wall. Indeed for a tangent $w$ the small opposite
+displacements $\Exp_a(\pm\eps w)$ have orbit distance
+$2\eps |w|$ by the metric formula. Acting by any $h\in L_a$
+on one of them shows $|w+hw|\ge2|w|$, hence $hw=w$.
+The same argument explains the regular case above.
+
+The remaining normal space has dimension two and $L_a$
+acts transitively on its unit circle. In fact the stabilizer
+at $\Exp_a(\eps e)$ for small positive $\eps$ is precisely
+the stabilizer of $e$ inside $L_a$, by uniqueness of the
+nearest point on $La$ in a tubular neighborhood.
+The dimension drop therefore gives a compact orbit of
+dimension one on the circle, necessarily the whole circle.
+For $u=r e$, $v=s e$, $r,s>0$, the right side of
+\eqref{eq:slice} is
+\[
+       c_a e^{-(r^2+s^2)/2} I_0(rs),\qquad
+       I_0(z)=\frac1{2\pi}\int_0^{2\pi}e^{z\cos v}\dd v.
+\]
+At $r=s=2$ its mixed log derivative equals
+\[
+                    4\big(1-(I_1(4)/I_0(4))^2\big)>1 ,
+\]
+by $I_1=I'_0$ and $I_0''+I'_0/z=I_0$.
+For example $I_0(4)>11.30$ and $I_1(4)<9.76$ by
+the terms $2^{2j+i}/(j!(j+i)!)$ in $I_i(4)$ for
+$0\le j\le7$, bounding the remaining tail by twice the
+first omitted term. The strict excess contradicts the
+mixed test on a small rectangle in the scaled variables.
+Other simply connected factors can be held fixed by
+factorization. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{All winding classes on a circle}\label{sec:su}
+
+Use radians and the trace metric $-\tr(XY)$ on $\SU(n)$,
+$n\ge2$. Put $\bar x=\sum_i x_i/n$ and
+$x^\circ=x-\bar x\one$. The closed alcove in $\one^\perp$
+is given by increasing coordinates of spread at most
+$2\pi$, where increasing allows ties. For arbitrary
+increasing lifts $x,y$ of spread at most $2\pi$ let
+\[
+    U_t(x^\circ,y^\circ)=\int_{\SU(n)}
+       K_t\big(a,h b h^{-1}\big)\dd h,\qquad
+   a=\diag(e^{\mathrm i x_i^\circ}),\quad
+   b=\diag(e^{\mathrm i y_i^\circ}).
+\]
+A constant change of volume has no effect below.
+The finite group permutes coordinates and
+\eqref{eq:pot} vanishes. In particular the mixed derivative
+with the mean direction restored is a positive doubly
+stochastic matrix
+\begin{equation}\label{eq:ds}
+ D_t(x,y)=\frac1n\one\one^\top+
+          2t\nabla_x\nabla_y^\top\log U_t(x^\circ,y^\circ).
+\end{equation}
+Indeed \eqref{eq:group} on $\one^\perp$ extends by the
+identity on the constants to a relative interior point
+of the convex hull of the permutation matrices. None of
+its entries can vanish since the average of the vertices
+has all entries positive. In view of \eqref{eq:op2} the
+norm on $\one^\perp$ is at most $2t B_D(t)$, with
+\[
+              D=2\pi\sqrt{\lfloor n^2/4\rfloor/n}.
+\]
+The distances between the alcove vertices are
+$2\pi\sqrt{j(n-j)/n}$ where $j$ is the index difference,
+and the diameter is attained at vertices.
+
+For example the function
+\[
+    Q_t(x,y)=e^{-n(\bar x-\bar y)^2/(4t)}
+                                      U_t(x^\circ,y^\circ)
+\]
+has all mixed log derivatives strictly positive.
+This holds on $\R^n\times\R^n$ by affine reflections and
+periodicity, which only permute the entries of
+\eqref{eq:ds}. Thus $Q_t(x',y')Q_t(x,y)>
+Q_t(x',y)Q_t(x,y')$ whenever both increments are
+coordinatewise nonnegative and both are nonzero.
+Here the scalar Gaussian is essential.
+
+\subsection{The coupling}
+Extend the two lists by $x_{i+n}=x_i+2\pi$,
+$y_{i+n}=y_i+2\pi$, and put
+\[
+       y^j=(y_{1+j},\ldots,y_{n+j}),\qquad j\in\mathbb Z .
+\]
+A circular noncolliding bridge in winding class $j$ means
+$n$ independent real Brownian bridges from the coordinates
+of $x$ to the corresponding coordinates of $y^j$, conditioned
+on
+\[
+         Y_1(s)<\cdots<Y_n(s)<Y_1(s)+2\pi
+                                          \qquad (0<s<t).
+\]
+This fixes the lifts, including the cyclic matching of the
+terminal labels. The sum of the terminal lifts increases
+by $2\pi j$ relative to the reference list.
+At collisions at either end use the limit from strict data.
+
+\begin{theorem}\label{thm:winding}
+All these bridges $Y^j$ admit a coupling in which
+\[
+  Y^{j+n}_s=Y^j_s+2\pi(s/t)\one,\qquad
+  M_{ij}(s)=\frac{t}{2\pi s}\big((Y^{j+1}_s)_i-(Y^j_s)_i\big)
+                       \quad (1\le i\le n,\ 0\le j<n)
+\]
+defines a continuous path of doubly stochastic matrices
+on $0<s\le t$ with strictly positive entries for $0<s<t$.
+Its two endpoint values, the first by continuous extension,
+are deterministic. With $U_j=U_t(x^\circ,(y^j)^\circ)$
+they are
+\begin{equation}\label{eq:ends}
+        M_{ij}(0)=\frac1n+\frac t\pi
+              \partial_{x_i}\log\frac{U_{j+1}}{U_j},
+          \qquad M_{ij}(t)=\frac{y_{i+j+1}-y_{i+j}}{2\pi}.
+\end{equation}
+All entries at zero are strictly positive as well.
+Here the derivative includes the projection of $x$.
+\end{theorem}
+
+\begin{proof}
+Take the common radial bridges of Theorem~\ref{thm:strong}
+and add their scalar components using
+\[
+       Y_s^j=X_s^{x^\circ,(y^j)^\circ}
+        +\big((1-s/t)\bar x+(s/t)\bar y^j+\zeta_s\big)\one ,
+\]
+where $\zeta$ is a single independent real bridge from zero
+to zero of variance rate $2/n$. For strict endpoints the
+conditioning concerns only the projection onto $\one^\perp$.
+Since $V=0$, this gives exactly the conditioned law by
+\eqref{eq:conj}. Continuity gives existence and uniqueness
+of the indicated limits at collisions. The asserted identity
+under $j\mapsto j+n$ follows by construction.
+
+By \eqref{eq:stronger} the $j$th column before division
+by $2\pi$ belongs to
+\[
+       (2\pi/n)\one+\rho_s\,
+                \cv\big(S_n (y^{j+1}-y^j)^\circ\big).
+\]
+The entries of $y^{j+1}-y^j$ are nonnegative with sum
+$2\pi$. This proves positivity and unit column sums,
+and the shift by $n$ gives unit row sums. For the
+limit at zero use Proposition~\ref{prop:limit} in
+each column. Equivalently the initial column is
+\[
+       \int_0^1 D_t(x,(1-r)y^j+r y^{j+1})
+                         \frac{y^{j+1}-y^j}{2\pi}\dd r ,
+\]
+which proves strict positivity there. The formula for
+the terminal value is immediate.
+\end{proof}
+
+The initial column formula involves the central translates
+of the terminal class by $e^{-2\pi\mathrm i j/n}I$.
+For a point source it recovers a strict sign of central
+log ratio gradients from \cite[Section 6]{Cent}, with the
+sign of the gradient reversed when the two arguments are
+interchanged using group inversion. That work also provides
+a quantitative entry bound for the point source by circle
+determinants. The coupling here includes arbitrary terminal
+classes and all intermediate times.
+
+\section{Reproducible checks}
+
+The script \texttt{verify/check\_radial\_bridges.py} uses
+python-flint 0.9.0. On a unit sphere of dimension $d$
+the averaged kernel for probability volume is the sum of
+products of the normalized zonal polynomials at the two
+radii, weighted by the harmonic dimensions and
+$e^{-t j(j+d-1)}$ at degree $j$. On real projective space
+retain only even degrees. We use the recurrence and
+exponential tail bounds in \cite{HC}, since one
+derivative on either factor costs at most $j$ by its
+positive cosine expansion. At $t=1/32$ the normalized
+mixed entry on the two-sphere with both radii
+$\pi-2\sqrt{2t}$ is between $1.01732$ and $1.01734$.
+On real projective three-space at radii
+$\pi/2-\sqrt{2t}$ it is between $1.18156$ and $1.18158$.
+The script checks eight failures and twelve sphere bounds.
+
+For $\SU(n)$ use the orbital character expansion with
+Haar probability and the elementary symmetric Pieri rule
+as in \cite[Independent checks]{HH}. The terminal shift by $j$
+multiplies the conjugate character of highest partition
+$\lambda$ by $e^{2\pi\mathrm i j|\lambda|/n}$.
+At level $r=\lambda_1$, $\lambda_n=0$, the absolute
+tail majorant per level used for all derivatives in
+the script is
+\[
+                 n^2(1+r)^{n^2+4}e^{-t(r^2/2+(n-1)r)}.
+\]
+This follows from the dimension and Casimir bounds in
+\cite{HH}. The first omitted $r$ is at most $31,33,23,16$
+in degrees two through five respectively, with subsequent
+ratios less than $1/2$. For each of nine degree and time
+pairs take six lists for each argument, including repeated
+angles and cut points. All 324 mixed matrices and 324
+initial winding matrices pass the positivity and stochasticity
+tests. In 321 cases the norm is strictly below the interval
+bound by ball elimination on the difference of squares.
+Three midpoint cases in degree two test the equality
+formula to absolute tolerance $2^{-110}$. These finite
+checks are separate from the proofs.
+
+
+The matrices at time zero in the winding construction
+can be checked without sampling any paths. If $L_{ij}$
+are the derivatives of the logarithms of the orbital
+expansions for class $j$ in directions $e_i-e_n$,
+append $L_{nj}=0$ and subtract the column mean. This
+gives the traceless gradients in \eqref{eq:ends}.
+For the mixed derivative apply the same transformation
+on both indices before adding the scalar direction.
+The interval bound is evaluated from below using 511
+modes and a geometric upper bound on the denominator
+tail. For clarity the counts by degree are
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $t$ & input pairs & strict norm tests\\
+\midrule
+$2$ & $1/4,\ 1/2,\ 1$ & $108$ & $105$\\
+$3$ & $1/4,\ 1/2,\ 1$ & $108$ & $108$\\
+$4$ & $1/2,\ 1$ & $72$ & $72$\\
+$5$ & $1$ & $36$ & $36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Disclosure}
+AI generated the arguments, writing and computations.
+This research draft awaits independent peer review.
+There is no machine verification of the theorems of this paper.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DC} C.~Caruso, \emph{Sharp covariance comparison for Dirichlet bridges and ground states}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/25e0aa0ed3a74e13614ff68e3f7d69afb7ad10fc/paper/bridge-covariance.pdf}{revision \texttt{25e0aa0}}.
+\bibitem{CH} C.~Caruso, \emph{Convex log ratios of characters and the mixed Hessian of spherical functions}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/982913cac0db5892e735b90e02e34f8d68be81dd/paper/character-ratios.pdf}{revision \texttt{982913c}}.
+\bibitem{CL} C.~Caruso, \emph{Geodesic heat kernel monotonicity on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/25e0aa0ed3a74e13614ff68e3f7d69afb7ad10fc/paper/classification.pdf}{revision \texttt{25e0aa0}}.
+\bibitem{HC} C.~Caruso, \emph{Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6c53cbb277a99ded43b8367e10cc349ea99fb746/paper/time-concavity.pdf}{revision \texttt{6c53cbb}}.
+\bibitem{Cent} C.~Caruso, \emph{Positive interpolation of central heat values}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/25e0aa0ed3a74e13614ff68e3f7d69afb7ad10fc/paper/central-heat.pdf}{revision \texttt{25e0aa0}}.
+\bibitem{HH} C.~Caruso, \emph{Strict monotonicity of the matrix Harnack expression on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/424ac74d774e16a259726df75d69e5cdadf46b59/paper/heat-hessian.pdf}{revision \texttt{424ac74}}.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}, \arxiv{1607.05152}.
+\bibitem{Ni} L.~Ni,
+\emph{Estimates on the modulus of expansion for vector fields
+solving nonlinear equations}, \arxiv{1107.2351}.
+\bibitem{Price} T.~M.~Price,
+\emph{An inequality for the heat kernel on an Abelian Cayley graph},
+\arxiv{1612.07306}.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in
+the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\arxiv{1003.2992}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\bibitem{Y} L.~Yang, \emph{Injectivity radius for non-simply connected
+symmetric spaces via Cartan polyhedron}, \arxiv{math/0703521}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,23 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Endpoint comparison for radial bridges on compact symmetric spaces
+
+[Paper](paper/radial-bridges.pdf) · [Source](paper/radial-bridges.tex) · [Proof and checks](results/radial-bridges.md)
+
+**Candidate for a geometric probability paper.** The endpoint
+classification, the common coupling and the winding interpretation
+belong together. The argument uses specific estimates from the
+next two drafts. Review the three papers together before deciding
+whether to repeat those estimates or cite them.
+
+Check the extension of the chamber argument to an affine wall,
+the stabilizer average in Section 3, and the simultaneous coupling
+through singular endpoints. In the converse check the scaling in
+the finite quotient and the orbit integral at the outer wall.
+Distinguish the orbital rectangle estimate from the unaveraged
+midpoint question.
+
 ### Sharp covariance comparison for Dirichlet bridges and ground states
 
 [Paper](paper/bridge-covariance.pdf) · [Source](paper/bridge-covariance.tex) · [Proof and checks](results/bridge-covariance.md)
