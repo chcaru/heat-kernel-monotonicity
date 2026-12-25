@@ -43,7 +43,9 @@ abstract: >-
   on flat tori for all times, a strict relative entropy comparison for
   centered Gaussians at matched covariances, fourth-order stability,
   correlation expansions for maximum entropy laws, a strictness criterion
-  for Hurwitz minors, signed heat minors, ordered minima for corrected
+  for Hurwitz minors, signed heat minors, strict total positivity with a
+  free endpoint, a cyclic determinant criterion, randomized rounding
+  of tilted winding laws, ordered minima for corrected
   special unitary edge profiles and a projection preserving their foot slopes,
   an angular estimate and a comparison of two heat times giving a
   common obstruction to geodesic decrease from degree ten,

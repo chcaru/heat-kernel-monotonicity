@@ -1,0 +1,685 @@
+% Build in paper/ with pdflatex twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict total positivity of winding coefficients on a continuous line},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\orb}{\mathcal K}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Total positivity of winding coefficients]{Strict total positivity of winding coefficients\\ on a continuous line}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 15B48. Secondary 35K08, 41A50, 60J65}
+\keywords{Total positivity, winding number, heat determinant, Chebyshev system, variation diminution}
+\begin{abstract}
+In the heat determinant of $n$ particles on a circle, fix both
+configurations except for one endpoint. As a function of its real
+lift and the integer winding index, the coefficients form a strictly
+totally positive kernel of all orders, including arbitrary confluence
+in the real variable. Thus the sign changes of a finite linear
+combination's coefficients bound all its real zeros with multiplicity.
+We prove the result by identifying a determinant on a circle of
+length $R$ and size $nR$, then recovering ordinary minors as
+$R$ tends to infinity. The passage from cyclic to ordinary minors
+also gives a criterion for integer translates of a Gaussian times
+a periodic function. In the mean coordinate the winding law
+is randomized rounding after subtraction of a centered random variable,
+whose density inherits the same determinant inequalities.
+\end{abstract}
+\maketitle
+
+\section{One moving endpoint}
+
+Write $\delta(u)=\prod_{a<b}\sin\pi(u_b-u_a)$,
+$\eps_n=(-1)^{n-1}$. For $n\ge1$, $T>0$, $u,v\in\R^n$ define
+\begin{equation}\label{eq:heat}
+ \frac{\det\left[\sum_{k\in\Z}(\eps_n w)^k
+       e^{-T(v_i-u_l+k)^2}\right]_{1\le i,l\le n}}
+      {\delta(u)\delta(v)}
+   =\sum_{j\in\Z} C_j(u,v) w^j,\qquad w\in\C^\times .
+\end{equation}
+Take continuous limits at all coincidences modulo one.
+The series are locally normally convergent. Alternation removes
+coincidences within one turn. Increasing a target turn by one
+multiplies the quotient by $w^{-1}$, and increasing a source
+turn by one multiplies it by $w$. These rules also give the
+removability at translated walls.
+
+Fix $u$ and $y\in\R^{n-1}$. The last target moves in the negative
+direction. Put
+\[
+ P(s,j)=C_j(u,(y,-s)),\qquad s\in\R,\ j\in\Z .
+\]
+In particular $P(s,j)=P(s-j,0)$.
+
+\begin{theorem}\label{thm:main}
+For every $n,T,u,y$, let $s_1<\cdots<s_l$ be real,
+$m_i\ge1$ integers of sum $r$, and $j_1<\cdots<j_r$ integers.
+Then
+\begin{equation}\label{eq:main}
+ \det\left[\frac{1}{k!}\partial_s^k P(s_i,j_b)\right]_{
+                  (i,k),\, b}>0 ,
+ \qquad 1\le i\le l,\quad 0\le k<m_i ,
+\end{equation}
+with the rows ordered first by $i$, then by $k$.
+There is no upper bound on $r$ in terms of the particle number.
+The same holds for a moving source in the positive direction.
+\end{theorem}
+
+Integer translates of a single point give a Toeplitz matrix.
+Two translates per period give the interlaced rows of a Hurwitz
+matrix. The corresponding two-row comparisons and strict Hurwitz
+minors appear in \cite{W,H}. Here the offsets can all be different,
+and each can carry an arbitrarily long list of consecutive derivatives.
+Only the moving endpoint is differentiated.
+For general context on circle windings see Liechty and Wang
+\cite{LW}, and on determinantal tests see Fomin and Zelevinsky
+\cite{FZ}. We use neither a factorization of the infinite matrix
+nor a theorem about zeros of its generating series.
+
+\begin{corollary}\label{cor:sign}
+Let $(c_j)$ be a nonzero finitely supported real sequence.
+The number of real zeros of $\sum c_j P(s,j)$, counted with
+multiplicity, is at most the number of sign changes of $(c_j)$
+after zeros are omitted. For every prescribed sign pattern on a
+finite support this bound can be attained with prescribed real
+zeros, including their multiplicities.
+\end{corollary}
+\begin{proof}
+Group the columns into successive runs of equal coefficient sign,
+taking positive linear combinations with weights $|c_j|$ in each
+run. All the stated minors remain positive by multilinearity.
+If there are $d$ runs, $d$ vanishing conditions would contradict
+invertibility. Conversely choose any positive weights within the
+runs and impose $d-1$ vanishing conditions, in blocks starting
+with order zero. The $d$ maximal minors are positive, so the
+alternating cofactor vector gives the desired signs up to global
+negation. This includes $d=1$ with the empty determinant.
+\end{proof}
+
+\subsection{Heat on the special unitary group}
+For later use we record the positivity and the periodic factor in
+\eqref{eq:heat}. Let $S=\sum(v_i-u_i)$, let $\bar v$ denote
+subtraction of the coordinate average, $g(v)=\operatorname{diag}
+(e^{2\pi i v_i})$ and $z=e^{2\pi i/n}I$. With metric
+$-\operatorname{tr}(XY)$, generator $\Delta$ and Haar probability,
+write $K_t$ for the heat density from the identity and
+$\orb_t(a,b)=\int_{\SU(n)} K_t(a^{-1}hbh^{-1})\,dh$. Then
+\begin{equation}\label{eq:orb}
+ C_j(u,v)=c_{n,T} e^{-T(j+S)^2/n}
+   \orb_{\pi^2/T}\big(g(\bar u), z^{-j}g(\bar v)\big),
+ \qquad c_{n,T}>0 .
+\end{equation}
+Use $\orb_t=1$ for $n=1$. Thus the theorem applies to the central
+translates of an orbital heat density with the displayed Gaussian
+weights, including the ordinary heat kernel at $u=0$.
+
+Here is a verification of the normalization up to the scalar
+\cite{W,Me}. For distinct turns modulo one, expand the determinant
+and split off the average in the squared norm. In the hyperplane of
+sum zero this leaves an alternating Gaussian sum over permutations
+of $\bar u$ and translates of $\bar v+je_1-(j/n)\one$ by the
+integer lattice of sum zero. The extra sign $\eps_n^j$ is absorbed
+by the sine product of this shifted target. Poisson summation gives
+the dual weight lattice with weights $\exp(-\pi^2|\mu|^2/T)$.
+Alternation kills singular frequencies. Each regular orbit gives
+the product of a target alternant and a conjugate source alternant
+at the dominant representative $\mu=\lambda+\rho$, with $\rho$
+the half sum of positive roots. The two denominator alternants
+are conjugate scalar multiples of the respective sine products.
+By the Weyl character formula the resulting terms are
+$\overline{\chi_\lambda(g(\bar u))}\chi_\lambda(z^{-j}g(\bar v))$,
+with the heat weights for the Casimirs
+$|\lambda+\rho|^2-|\rho|^2$ after removing a common factor.
+Schur orthogonality gives \eqref{eq:orb}, and continuity gives the
+formula at collisions. In particular all coefficients are strictly
+positive.
+
+Set $\sigma=\sum y_i-\sum u_i$, $a=T/n$. It follows that
+\begin{equation}\label{eq:envelope}
+ P(s,j)=e^{-a(s-\sigma-j)^2} F(s-\sigma-j)
+\end{equation}
+with $F$ positive on $\R$, entire and of period $n$.
+Indeed the group arguments repeat after $n$ turns, and the
+determinant with its removable sine factors gives the entire
+extension. Negating and exchanging the two tuples preserves
+\eqref{eq:heat} by transposition, which gives the source assertion
+of Theorem~\ref{thm:main}.
+
+\section{A cyclic determinant}\label{sec:cyc}
+
+Let $R\ge1$ be an integer. Use the sign $\eps_R$ for a full turn
+of length $R$, and form the $R$ columns
+\begin{equation}\label{eq:fold}
+ B_j(s)=\sum_{k\in\Z}\eps_R^k P(s,j+kR),\qquad 0\le j<R .
+\end{equation}
+A determinant of these columns has one sign even when the rows
+range through a whole period.
+
+\begin{proposition}\label{prop:cyc}
+If $s_1<\cdots<s_R<s_1+R$ then $\det[B_j(s_i)]>0$.
+\end{proposition}
+\begin{proof}
+First take distinct turns within each fixed configuration modulo
+one and avoid collisions with the moving points. Let $U$ consist
+of the $u_l+b$ for $0\le b<R$. Let $V$ consist of the
+$y_i+d$ for $0\le d<R$ followed by $-s_1,\ldots,-s_R$.
+Both lists have length $nR$. Consider the determinant with entries
+\[
+ \sum_{k\in\Z}\eps_{nR}^k e^{-T(V_i-U_l+kR)^2}.
+\]
+After dividing by $\delta(U/R)\delta(V/R)$ its value is positive
+by \eqref{eq:orb} in size $nR$, at parameter $TR^2$ and $w=1$.
+
+For each of the $R$ roots $w^R=\eps_R$ put $\xi=\eps_n w$.
+Then $\xi^R=\eps_{nR}$. Combine the columns with sources $u_l+b$
+using the weights $\xi^{-b}$. The entries become
+\[
+ f_\xi(V_i-u_l),\qquad f_\xi(x)=\sum_{h\in\Z}\xi^h e^{-T(x+h)^2}.
+\]
+These are invertible Fourier operations. On the fixed rows one has
+$f_\xi(y_i+d-u_l)=\xi^{-d} f_\xi(y_i-u_l)$. Fourier operations
+in $d$ therefore leave $R$ separate blocks of $n-1$ fixed rows,
+each supported on its own $n$ columns. The last $R$ rows still
+have all column blocks.
+
+Expanding on the fixed rows gives, up to a fixed nonzero factor,
+the $R$ by $R$ determinant whose $(i,w)$ entry is the
+size-$n$ numerator of \eqref{eq:heat} at $(y,-s_i)$ and $w$.
+Indeed in each block one column remains for the last $R$ rows.
+Summing over that column takes the cofactor expansion in the last
+row of the size-$n$ determinant. The permutation of the $R$
+remaining columns gives exactly the outer determinant sign.
+This argument does not divide by a minor.
+
+Divide each free row by its small sine factors. The resulting
+entries are $\sum_{j=0}^{R-1}w^j B_j(s_i)$. In the large sine
+product, the interactions of $-s_i$ with the $R$ copies of a
+fixed $y_b$ give a constant times $\sin\pi(-s_i-y_b)$ by
+the sine multiplication formula. Consequently
+\begin{equation}\label{eq:large}
+ \det[B_j(s_i)]=c\,\prod_{i<l}\sin\frac{\pi(s_l-s_i)}R
+    \sum_{k\in\Z} C_k^{(nR,TR^2)}(U/R,V/R),
+\end{equation}
+where $c\ne0$ is independent of the $s_i$. This extends through
+collisions with fixed turns. To determine the sign take the rows
+at $s_i=i-1$. The columns diagonalize by the same Fourier matrix
+$(w^j)_{j,w}$, with eigenvalues $\sum_k P(0,k)w^k$. The nonreal
+roots occur in conjugate pairs, $-1$ is absent, and the possible
+root $1$ gives a positive value. Since the determinant is nonzero,
+it is positive.
+
+For coincident fixed turns the fixed sine ratios in the calculation
+have nonzero limits. Indeed interactions between two full families
+of $R$ copies give a nonzero constant times the $R$th power of
+their original sine by the same multiplication formula. These powers
+cancel those from the small determinants. The interactions within
+each family are nonzero constants. This proves the claim also in
+the confluent case.
+\end{proof}
+
+\section{From complete periods to minors on the line}\label{sec:transfer}
+
+Here we work with
+\[
+ K(x,j)=e^{-a(x-j)^2} F(x-j),\qquad a>0,\quad x\in\R,\quad j\in\Z ,
+\]
+where $F$ is entire of positive integer period $n$ and positive
+on the real axis. For this kernel use \eqref{eq:fold} with $P$
+replaced by $K$. Call the cyclic condition of order $R$ the
+nonnegativity of $\det[B_j(x_i)]$ for all $x_1<\cdots<x_R<x_1+R$.
+It tests just the determinant using a complete period of columns.
+
+\begin{theorem}\label{thm:transfer}
+Suppose the entire determinant
+\begin{equation}\label{eq:test}
+ \det\left[F(z-r+i\pi l/a)\right]_{0\le l,r<n}
+\end{equation}
+is not identically zero. Then the following are equivalent.
+\begin{enumerate}
+\item The cyclic condition holds for an unbounded set of orders.
+\item All minors of $K$ are strictly positive, including the
+derivative blocks of \eqref{eq:main}.
+\item The cyclic condition holds for every order.
+\end{enumerate}
+The implication from ordinary total nonnegativity to the strict
+assertion in (2), and from (2) to (3), holds without the assumption
+on \eqref{eq:test}.
+\end{theorem}
+
+We start with the direction from cyclic to ordinary minors. Directly
+sending $R$ to infinity in a full determinant would also send its
+size to infinity. Instead we keep the desired rows in a fixed
+region and choose the other rows in a shorter interval in the
+middle of the remaining arc.
+
+\begin{lemma}\label{lem:stable}
+Assume \eqref{eq:test} is not identically zero. Fix $0<b<1$.
+There is $\eta>0$ such that on any interval $I=[p,q]$ with
+integer endpoints $p<q$, for any real $d$ and scalars $v_j$,
+\[
+ \sup_{u\in I}\left|\sum_{j=p}^q
+    v_j e^{-ab(u-j)^2} F(bu+d-j)\right|
+     \ge\eta\max_j |v_j|.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise normalize the largest modulus to one and translate
+both $u$ and the indices to put such a coefficient at zero.
+Only the phase $d$ changes, and we can take it modulo $n$.
+Extend the coefficients by zero, take a subsequence converging
+at every integer and let the phase converge. The limiting coefficient
+at zero still has modulus one. After a further subsequence the
+translated intervals all contain either $[-1,0]$ or $[0,1]$.
+Gaussian domination on compact subsets shows that the limiting
+entire function vanishes on that interval, hence everywhere.
+
+Multiply the identity by $e^{ab u^2}$ and use $z=bu$. Splitting
+the sum into residue classes gives
+\[
+ 0=\sum_{r=0}^{n-1} F(z+d-r) H_r(z),\qquad
+ H_r(z)=\sum_{j\equiv r\bmod n} v_j e^{-abj^2}e^{2ajz}.
+\]
+Each $H_r$ is entire and has period $i\pi/a$. Evaluating at
+$z+i\pi l/a$ yields a linear system invertible on an open set
+by \eqref{eq:test}. Thus each $H_r$ vanishes identically,
+contradicting uniqueness of the Laurent coefficients.
+\end{proof}
+
+\begin{lemma}\label{lem:columns}
+Under (1) and the hypothesis on \eqref{eq:test}, every minor with
+consecutive columns and distinct increasing rows is nonnegative.
+\end{lemma}
+\begin{proof}
+By translation take the columns $0,\ldots,r-1$. Let $R$ increase
+through the given orders and put
+\[
+ I=[r,R-1],\qquad c=(r+R-1)/2,\qquad
+ x=c+b(u-c),\quad u\in I,
+\]
+with fixed $0<b<1$. The auxiliary columns are the integers of
+$I$. For any integer $j$ one has
+\begin{align}
+ K(x,j)&=A(u)D_j\,L(u,j),\label{eq:squeeze}\\
+ A(u)&=e^{ab(1-b)(u-c)^2},\qquad
+ D_j=e^{-a(1-b)(j-c)^2},\notag\\
+ L(u,j)&=e^{-ab(u-j)^2} F(bu+(1-b)c-j).\notag
+\end{align}
+For $j\in I\cap\Z$ set $M_j(u)=B_j(x)/(A(u)D_j)$.
+Uniformly on $I$,
+\[
+ \max_{j\in I\cap\Z}\|M_j-L(\cdot,j)\|_\infty
+       \le C e^{-\gamma R},\qquad
+ \max_{0\le j<r}\|B_j(x)/A(u)\|_\infty
+       \le C e^{-\gamma R} D_*,
+ \quad D_*=\min_{j\in I\cap\Z}D_j .
+\]
+Indeed $|j-c|\le(R-r-1)/2$ for the auxiliary columns. All
+indices outside $I$ have distance at least $(R-r+1)/2$.
+The sum of $D_j$ over them is at most $C e^{-\gamma R}D_*$
+by a geometric bound, and $L$ is uniformly bounded on real
+arguments. Constants may depend on $r,a,b,F$.
+
+Lemma~\ref{lem:stable} now gives the same estimate with constant
+$\eta/2$ for the $M_j$, since the number of columns is $O(R)$.
+In particular they are independent. Choose $R-r$ points of $I$
+maximizing the absolute determinant of their evaluation matrix
+$M$ and sort the points. The maximum is nonzero. Every function
+in the span with values bounded by one at these points is bounded
+by $R-r$ on $I$. In fact each cardinal function is bounded by
+one by the row replacement formula for determinants. The estimate
+with constant $\eta/2$ gives
+\begin{equation}\label{eq:inv}
+ \|M^{-1}\|_{\infty\to\infty}\le 2(R-r)/\eta .
+\end{equation}
+
+Use these auxiliary points in the $x$ variable after the given
+$r$ fixed rows. For all large $R$ the complete list is increasing
+and spans less than $R$. Write the resulting folded matrix as
+\[
+ \begin{pmatrix} P_R&Q_R\\ U_R&V_R\end{pmatrix}.
+\]
+Then $V_R=\operatorname{diag}(A) M\operatorname{diag}(D)$.
+By the two exponential bounds and \eqref{eq:inv},
+$\|V_R^{-1} U_R\|_\infty=O_r(R e^{-\gamma R})$ in row sum norm.
+The row sums of absolute values of $Q_R$ are bounded by sums of
+integer translates of a Gaussian times $\sup_\R F$. Hence
+\[
+ P_R-Q_R V_R^{-1}U_R\ \longrightarrow\
+       [K(x_i,j)]_{1\le i\le r,\ 0\le j<r}.
+\]
+The auxiliary block has been chosen independently of the first
+$r$ rows. Use the same block first with $x_i=ni$, when the
+limiting determinant is strictly positive. In fact factoring
+rows and columns leaves the Vandermonde matrix in $e^{2ani}$.
+The cyclic condition and the Schur complement formula imply
+$\det V_R>0$ for all sufficiently large selected orders. It
+follows that the limiting determinant for any fixed rows is
+nonnegative.
+\end{proof}
+
+\subsection{Missing columns and strictness}
+We give the details to handle possible vanishing determinants in
+the limit. First suppose all minors on consecutive columns and
+arbitrary increasing distinct rows are nonnegative. In any finite
+rectangle of rows and consecutive columns, a generic small
+perturbation of the row coordinates makes all these minors
+positive. Indeed each is real analytic and nonzero somewhere
+by the same Vandermonde example.
+
+In this perturbed rectangle all ordered minors are positive.
+One can use the usual test by solid minors \cite{FZ}, or argue
+by induction on order and then column span. Let $D$ use the
+chosen rows, $d$ omit the last row and $J$ consist of the chosen
+columns except the extremes $p,q$. For any missing $p<k<q$
+the ordered minors satisfy
+\[
+ D(J,p,q)\,d(J,k)=D(J,p,k)\,d(J,q)+D(J,k,q)\,d(J,p).
+\]
+All column sets here are sorted. This is the three-column
+Pl\"ucker identity, obtained by expanding after elimination on
+$J$. The two determinants of full order on the right have
+smaller span. Taking the limit gives total nonnegativity.
+Replacing successive rows by divided differences and taking
+limits gives nonnegativity for the confluent minors too.
+
+To prove strictness, suppose there is a zero minor of least
+order $r$. For fixed rows of that minor take any integer
+$k>j_r$ and append column $k$ and a value row at $x$ to the
+right of all row arguments. Expand the enlarged nonnegative
+determinant in that last row as $x\to+\infty$. The coefficient
+of $K(x,k)$ is zero. The next term is
+\[
+ -K(x,j_r)\,D(j_1,\ldots,j_{r-1},k).
+\]
+All earlier terms are $o(K(x,j_r))$ by the Gaussian and the
+positive upper and lower bounds on $F$. Thus the displayed
+minor vanishes for every such $k$. The first $r-1$ columns
+are independent by minimality, deleting the last derivative
+of a block. So all sufficiently far columns lie in a fixed proper
+subspace on the selected rows. But at $r$ consecutive multiples
+of $n$ arbitrarily far to the right we have
+\[
+ K(x,nl)=e^{-ax^2}F(x)\, e^{-an^2l^2} e^{2anlx}.
+\]
+After removing nonzero factors the derivative determinant is
+a confluent Vandermonde in $e^{2anx}$, hence nonsingular.
+Here multiplication by a positive function acts by a triangular
+matrix with positive diagonal on each block. The case $r=1$
+also follows directly from positivity. This proves (2).
+
+\subsection{The converse}
+Assume (2) and fix $R$. A linear combination $g=\sum v_j B_j$
+cannot alternate in sign on $R+1$ successive points spanning less
+than $R$. Indeed extend $v$ by $v_{j+R}=\eps_R v_j$.
+The extended sequence has at most $R-1$ sign changes per period,
+counting the step to the next period and omitting zero entries.
+For a full list of nonzero entries this follows by parity, and
+a shorter list already gives the bound. Repeat the test points on
+$N$ successive periods. Since $g(x+R)=\eps_R g(x)$, there are
+at least $NR$ sign changes. Truncating the series to those periods
+with a fixed number of additional periods at either end preserves
+the signs, by uniform Gaussian decay and the positive minimum
+modulus at the test points. The finite variation bound proved in
+Corollary~\ref{cor:sign} using only (2) gives at most
+$N(R-1)+O(1)$ changes, a contradiction.
+
+In any open interval of length $R$ all nonzero maximal evaluation
+minors of the $B_j$ have the same sign. For two bases differing
+in one point take their $R+1$ rows in order. The unique relation
+up to scale has the alternating maximal cofactors as coefficients.
+If two nonzero minors had opposite signs, one could choose
+strictly positive magnitudes for alternating values satisfying
+that relation, contradicting the preceding paragraph. Any two
+bases can be connected by such exchanges, increasing the number
+of common elements at each step.
+
+If the functions are dependent there is nothing to prove.
+Otherwise each Fourier column $\sum_{j=0}^{R-1} w^j B_j(x)$,
+$w^R=\eps_R$, is nonzero as a function. Choose $x$ so that
+$x,x+1,\ldots,x+R-1$ are inside the interval and no Fourier column
+vanishes at $x$, using analyticity. Their evaluation determinant
+is positive by conjugate pairing just as in
+Proposition~\ref{prop:cyc}. This proves (3), and (3) implies (1).
+\qed
+
+\section{The imaginary translates of the heat coefficients}
+
+We verify the auxiliary hypothesis on the periodic factor of
+\eqref{eq:envelope} on a dense set of parameters. We avoid the
+need for any uniform estimate as configurations coalesce.
+
+\begin{lemma}\label{lem:ind}
+Suppose that $0<u_1<\cdots<u_n<1$, that the numbers $n u_i$
+are distinct modulo one, and that
+$0<y_1<\cdots<y_{n-1}<D<1$. For these fixed configurations
+\eqref{eq:test} at $z_0=-D-\sigma$ is nonzero except possibly at
+isolated $T>0$.
+\end{lemma}
+\begin{proof}
+For $0\le r<n$ expand $P(-D,r)$ in permutations $\pi$ of the
+source coordinates and integral lifts $k$ of sum $r$. Write
+$v=(y,D)$. Up to the common denominators and signs, the terms are
+\begin{equation}\label{eq:lifts}
+ \operatorname{sgn}(\pi)
+ \exp\left(-T\sum_{i=1}^n(v_i-u_{\pi(i)}+k_i)^2\right).
+\end{equation}
+Put $h=i\pi l/a$, where here $i=\sqrt{-1}$. To compute
+$F(z_0-r+h)$ replace $D$ by $D-h$ and multiply the coefficient
+by $e^{a(z_0-r+h)^2}$. In the last Gaussian this inserts the
+common factor $e^{2ThD-Th^2}$ and the phase
+$e^{-2\pi i n l u_{\pi(n)}}$, since $e^{2Th k_n}=1$.
+The sine denominator change is common to the row. The change
+in the exponential prefactor is also common since $e^{-2ahr}=1$.
+After nonzero row and column scalings the matrix in
+\eqref{eq:test} therefore consists of the sums \eqref{eq:lifts}
+with these phases inserted, divided by the same sums without phases.
+
+In column $r$ there is a unique least squared distance. For a
+minimizer the list $b_i=u_{\pi(i)}-k_i$ must be increasing, by
+exchanging any inverted pair. Also $b_n-b_1<1$. Otherwise the
+operation $(b_1,b_n)\mapsto(b_n-1,b_1+1)$ would save
+$2(b_n-b_1-1)(1-v_n+v_1)>0$, with equality of the spread to
+one excluded by distinctness modulo one. The increasing lifts of
+spread less than one are consecutive segments of the periodic
+extension $u_{i+n}=u_i+1$. Their sums differ by one at each step.
+Since the sum is $\sum u_i-r$, the last element must be $u_{n-r}$.
+
+As $T\to\infty$ the scaled entries thus tend to
+$e^{-2\pi i n l u_{n-r}}$. The gap above the unique minimum is
+positive and the tails are Gaussian, justifying the limit.
+The limiting determinant is a nonzero Vandermonde by hypothesis.
+The scaled entries are real analytic in $T>0$, with denominators
+nonzero by \eqref{eq:orb}. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:cyc} is unchanged on translating all real
+row arguments by $\sigma$. Lemma~\ref{lem:ind} and
+Theorem~\ref{thm:transfer} prove the assertion for the indicated
+configurations and a dense set of times. Permutations and integral
+changes in the fixed turns only relabel the winding indices by
+a common shift or leave them unchanged. Thus the ordinary minors
+are nonnegative for all configurations and times by continuity.
+The strictness argument of Section~\ref{sec:transfer} applies
+directly at each limiting configuration by \eqref{eq:envelope}.
+\end{proof}
+
+\section{Three consecutive derivative rows}
+
+In the configuration $u=0$, $y=0$, put
+\[
+ f_j(D)=K_{\pi^2/T}\left(z^j\exp(2\pi i D
+   \operatorname{diag}(1/n,\ldots,1/n,-(n-1)/n))\right),
+ \quad A_j(D)=e^{-T(j+D)^2/n} f_j(D).
+\]
+Then $P(-D,j)=c_{n,T} A_j(D)$ by inversion.
+In particular for $i<j<k$, set
+$U=A_i/A_j$, $V=A_k/A_j$. As $D$ increases,
+$U'>0$ and $V'<0$. Furthermore
+\begin{equation}\label{eq:curve}
+ U'V''-V'U''>0,\qquad \frac{d^2 V}{d U^2}>0 .
+\end{equation}
+Indeed divide by the middle column's function in the three
+derivative rows. The determinant for the $D$ derivatives has
+negative sign and reduces, up to a positive factor, to
+$V'U''-U'V''$. Thus the adjacent ratios give a strictly convex
+curve with no flat tangent contact of order three.
+
+
+\section{A density behind the winding probabilities}\label{sec:round}
+
+Fix any $b>0$ and normalize $b^j P(s,j)$ to probabilities. Use
+their mean $x=x(s)$ as parameter and write $p_j(x)$ for the
+resulting law. This is a global real analytic change of variable.
+Indeed $x'(s)>0$ by the strict order-two derivative minors,
+summing them with the positive factors $(k-j)b^{j+k}$ over
+$j<k$ and dividing by the squared normalizer. The shift rule
+gives $x(s+1)=x(s)+1$, $p_j(x)=p_0(x-j)$. All the strict
+minors remain strict. The normalization and increasing
+reparametrization act by triangular matrices with positive
+diagonal on the derivative blocks. On a unit interval the
+probabilities, with any fixed number of derivatives, have
+Gaussian tails in the index by \eqref{eq:envelope}.
+
+\begin{theorem}\label{thm:round}
+There is a unique distribution of a real, integrable random
+variable $Z$, independent of the parameter $x$, with the following
+property. For each $x$ take $v=x-Z$ and round it to
+$\lfloor v\rfloor$ or $\lfloor v\rfloor+1$, choosing the upper
+value with probability $v-\lfloor v\rfloor$. The resulting
+integer has law $p_j(x)$.
+
+The variable $Z$ is centered, with a strictly positive real
+analytic density $r$ having Gaussian tails. For every $x$,
+\begin{equation}\label{eq:density}
+ r(x)=\frac{d^2}{dx^2}\sum_{k>0} k\,p_k(x),\qquad
+ p_0(x)=\int_\R (1-|x-z|)_+ r(z)\,dz .
+\end{equation}
+The kernel $r(x-j)$ has all the strict minors of
+\eqref{eq:main}, including derivatives.
+\end{theorem}
+
+\begin{proof}
+Let $C(x)=\sum_{k>0} k p_k(x)$. Then
+\[
+ C(x-j)=\sum_k (k-j)_+ p_k(x).
+\]
+The series are locally real analytic by normal convergence
+in a complex neighborhood of each real argument. The shift rule
+gives Gaussian decay of $C$ at $-\infty$ and of
+$C(x)-x=\sum_{k<0}(-k)p_k(x)$ at $+\infty$, including fixed
+derivatives.
+
+We prove that for any integers $j_1<\cdots<j_l$ the Wronskian
+with columns
+\begin{equation}\label{eq:stop}
+ 1,\quad x,\quad C(x-j_1),\ldots,C(x-j_l)
+\end{equation}
+is positive everywhere. Write each function as an average against
+$p_k(x)$. By Cauchy--Binet the determinant sums the positive
+derivative minors of $p_k$ times the evaluation determinants
+of
+$1,k,(k-j_1)_+,\ldots,(k-j_l)_+$
+on $l+2$ increasing integers. Absolute convergence follows from
+the tails. These last determinants are nonnegative. Replace each
+row after the first by its difference from the preceding row,
+starting at the bottom, and expand on the first column.
+The resulting rows are integrals over successive intervals of
+\[
+ (1,\one_{\{u>j_1\}},\ldots,\one_{\{u>j_l\}}).
+\]
+Every integrand determinant is zero or one. Choosing the integers
+$j_1-1,j_1,j_2,\ldots,j_l,j_l+1$ gives a strictly positive term.
+
+Expanding the Wronskian on its first two columns leaves precisely
+the Wronskian of $r(x-j_1),\ldots,r(x-j_l)$ for $r=C''$.
+In particular $r>0$. All initial Wronskians are positive,
+so all ordered evaluation minors, with multiplicities, are
+positive as well. To recall the argument, divide by the first
+function and differentiate the remaining quotients. Each initial
+Wronskian of this shorter list is the corresponding longer
+Wronskian of the old list divided by a positive power of the first
+function. Rolle's theorem with multiplicities now proves by induction
+that a nonzero combination of $l$ functions has at most $l-1$
+zeros. Thus determinants for distinct nodes are nonzero with the
+sign obtained by bringing all nodes together. Divided differences
+and the same zero count give strictness at repeated nodes.
+
+The limits of $C'$ at the two ends are zero and one. Hence $r$
+integrates to one, and the limits of $C$ give
+$C(x)=\int(x-z)_+r(z)\,dz$ and $\int zr(z)\,dz=0$.
+Taking the second difference $C(x+1)-2C(x)+C(x-1)$ gives
+\eqref{eq:density}. This is the stated rounding procedure.
+Conversely the conditional expectation of the positive part of
+the rounded integer is exactly $v_+$, by linear interpolation
+between consecutive integers. Consequently $C$ determines
+the law of $Z$ by its right derivative, proving uniqueness.
+\end{proof}
+
+For any convex function $h$ on $\Z$ of at most exponential growth
+one obtains
+\[
+ \frac{d^2}{dx^2}\sum_k h(k)p_k(x)
+  =\sum_j\big(h(j+1)-2h(j)+h(j-1)\big)r(x-j).
+\]
+Indeed differentiate the second difference just used and shift
+indices. This derivative is strictly positive unless $h$ is
+affine. Another consequence is the strict bound
+\[
+ \int_0^1\sum_j(j-x)^2p_j(x)\,dx
+     =\operatorname{Var}(Z)+\tfrac16>\tfrac16 .
+\]
+The conditional rounding variance averages to
+$\int_0^1 u(1-u)\,du$ over a unit interval.
+
+For $u=y=0$, $s=-D$ and $b$ the absolute value of a zero
+of the size-$(n-1)$ central determinant, the pinning identity
+of \cite{N} gives $x=v_b-D$ with constant $v_b$. In particular
+the strict convexity then holds in $D$ itself.
+The winding statistic $L_j$ of \cite{N} uses a truncated
+first moment divided by a single mass. The convexity assertion
+above is for expectations and by itself gives no sign for the
+second derivative of that quotient.
+
+\section*{Verification and disclosure}
+The accompanying ball calculation checks 55,405 minors of orders
+one through nine, including collisions in both fixed lists and
+derivatives at a moving collision. It bounds the omitted Gaussian
+tails. A separate calculation compares ratios in
+\eqref{eq:large} in 24 cases. Neither check enters the proofs.
+AI generated the arguments, text and verification code.
+This research draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{H} C.~Caruso, \emph{Strict minors of doubly infinite
+Hurwitz matrices}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f1fb8748f33e094b131b741f2d1ba36db406b6f6/paper/strict-hurwitz.pdf}{revision \texttt{f1fb874}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-neighbors.pdf}{revision \texttt{0d11ce1}}.
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{FZ} S.~Fomin and A.~Zelevinsky, \emph{Total positivity:
+tests and parametrizations}, \arxiv{math/9912128}.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian
+motions on the unit circle}, \arxiv{1312.7390}.
+\bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for
+Brownian motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
+\end{thebibliography}
+\end{document}

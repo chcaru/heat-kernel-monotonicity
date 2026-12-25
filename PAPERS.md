@@ -194,6 +194,26 @@ generator and the uniformity argument in Theorem 8.1 before
 submission. The Lean checks cover the comparison, uniqueness and
 initial velocities under the hypotheses named in the proof guide.
 
+### Strict total positivity of winding coefficients on a continuous line
+
+[Paper](paper/winding-tp.pdf) · [Source](paper/winding-tp.tex) · [Proof and checks](results/winding-tp.md)
+
+A stand-alone candidate in total positivity and probability.
+Theorem 1.1 treats every number of offsets and all confluent
+derivative blocks of a single moving coordinate. Theorem 3.1
+gives a criterion using larger circles. Theorem 6.1 gives a
+centered noise law with a strictly totally positive density
+under integer translates.
+
+The two-offset application overlaps with the Hurwitz paper.
+If submitting both, keep the common-factor classification there
+and present the many-offset heat theorem here. Review the
+uniform interpolation bound, the Schur complement and the
+imaginary shifts independently. Check prior work on cyclic
+variation diminution, integer translates and probabilistic
+representations of positive approximation operators before
+claiming priority. This draft has no Lean verification.
+
 ### Strict minors of doubly infinite Hurwitz matrices
 
 [Paper](paper/strict-hurwitz.pdf) · [Source](paper/strict-hurwitz.tex) · [Proof and checks](results/strict-hurwitz.md)
