@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,25 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces
+
+[Paper](paper/time-concavity.pdf) · [Source](paper/time-concavity.tex) · [Proof and checks](results/time-concavity.md)
+
+The heat kernel divided by the shifted shortest Gaussian
+is strictly increasing and strictly log concave in inverse time
+at every point exactly when the space is simply connected and
+the longest restricted roots of every irreducible factor have
+multiplicity at least two. Equivalently, every Brownian bridge
+admits a coupling with the matching Euclidean bridge that
+keeps its distance from the pole smaller at all interior times.
+For SU(n) the coupling controls every proper partial sum of the
+ordered eigenangles of a shortest traceless logarithm.
+
+The smallest shift for monotonicity is one sixth of scalar
+curvature. At the spectral shift, concavity survives removal
+of the exact power of time contributed by the family of shortest
+geodesics at the cut locus.
 
 ### Heat on all consecutive central edges of SU(n)
 

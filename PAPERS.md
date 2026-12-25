@@ -6,11 +6,33 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces
+
+[Paper](paper/time-concavity.pdf) · [Source](paper/time-concavity.tex) · [Proof and checks](results/time-concavity.md)
+
+**First choice for independent geometry and probability review.**
+This stands alone. The classification, the coupling in the Weyl
+chamber and the sharp time derivative belong together. The
+second moment identity connects the bridge comparison to the
+smallest possible shift. On SU(n) the coupling gives pathwise
+majorization by a Hermitian bridge. The application to the
+winding covariance can stay as a short corollary.
+
+For review, check the nonreduced root terms in Lemma 2.1, the
+singular Dirichlet boundary in Lemma 4.1, the full Hessian and
+the shortest-geodesic volume in Section 5. Have a probabilist
+audit the conditioning on Brownian increments and the treatment
+of singular endpoints in Section 6. Check earlier work on
+semiclassical bridges, majorization and time concavity before
+making a priority claim. The sharp two-endpoint constant in
+Section 3 is a different question from the optimal shift at
+a fixed pole.
+
 ### The winding transition for Brownian bridges on a circle
 
 [Paper](paper/winding-limit.pdf) · [Source](paper/winding-limit.tex) · [Proof and checks](results/winding-limit.md)
 
-**Highest priority for independent probability review.** Submit
+**High priority for independent probability review.** Submit
 separately if the main estimate holds up. This gives a proposed
 solution of the winding transition in
 [Buckingham and Liechty, Figure 4](https://arxiv.org/pdf/1707.07211#page=6).
@@ -62,7 +84,7 @@ Section 7. Its proof is independent of the asymptotic peak papers.
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
-My first choice for a geometry preprint after independent review. The time
+A separate geometry preprint after independent review. The time
 quantifier is the main point. For every n ≥ 4 and **every** positive
 time, some minimizing geodesic in SU(n) has an interval of increase.
 The proof is analytic by cases. It includes finite arithmetic in

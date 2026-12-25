@@ -25,7 +25,8 @@ weight sequences applied to the same conditioned Bernoulli
 family. Before the cut, $Q_g$ tends to the log of the inverse
 square root Jacobian. At a cut point with smallest and largest
 turns of multiplicities $r,l$, respectively,
-$4T^2\mathcal N_g(T)\to rl$.
+$4T^2\mathcal N_g(T)\to rl$. The [symmetric space classification](time-concavity.md)
+strengthens this to $4T^2\mathcal N_g(T)>rl$ at every finite $T>0$.
 
 The two ingredients that fix the constant are the constant
 Laurent coefficient of the bilinear KP equation in Lemma 3.1

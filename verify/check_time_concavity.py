@@ -1,0 +1,350 @@
+"""Independent ball checks for time-concavity.tex (python-flint 0.9.0).
+
+All densities below refer to probability volume unless otherwise stated.
+The bridge computation integrates finite Fourier series of the two
+zonal heat kernels. It does not differentiate either kernel.
+"""
+
+from collections import Counter
+from math import comb
+from fractions import Fraction as Q
+from flint import arb, arb_poly, ctx
+
+
+def scalar(a):
+    pi = arb.pi()
+    u = pi * a
+    c = 1 / u.sin() ** 2
+    q = u.cos() / u.sin()
+    s2 = pi**2 * c - 1 / a**2
+    s3 = -(pi**3) * c * q + 1 / a**3
+    s4 = pi**4 * c * (c - arb(2) / 3) - 1 / a**4
+    s5 = -(pi**5) * c * q * (c - arb(1) / 3) + 1 / a**5
+    return s3 * s5 - s4**2, 3 * (s2 - s3**2 / s4) / pi**2
+
+
+def fraction():
+    lft = arb(70607280956326037) / 10**17
+    rgt = arb(70607280956326038) / 10**17
+    assert scalar(lft)[0] < 0 and scalar(rgt)[0] > 0
+    eta = scalar(lft.union(rgt))[1]
+    assert 54659495959 < eta * 10**11 < 54659495960
+    print("eta", eta.str(17))
+    return eta
+
+
+def cutoff(d, t):
+    # First omitted degree N. Each dimension is <= 2(degree+d)^d.
+    # Two derivatives in any combination of radius and time cost
+    # <= (degree+d)^4 by the positive cosine expansion and eigenvalues.
+    n = max(4, d)
+    while True:
+        b = 2 * arb(n + d) ** (d + 4) * (-t * n * (n + d - 1)).exp()
+        if t * (2 * n + d) > 1 + arb(d + 4) / (n + d) and b < arb(2) ** -670:
+            return n, (2 * b).upper()
+        n += 4
+
+
+def series(d, t, proj=False):
+    n, err = cutoff(d, t)
+    w = []
+    for degree in range(n):
+        mult = comb(degree + d, d) - comb(degree + d - 2, d)
+        if proj and degree % 2:
+            mult = 0
+        lam = degree * (degree + d - 1)
+        w.append((mult * (-t * lam).exp(), lam))
+    return w, err
+
+
+def harmonics(d, r, n):
+    # P_l(cos r) and radial derivatives. Normalization P_l(1) = 1.
+    x, y = r.cos(), -r.sin()
+    prev = [arb(0)] * 3
+    cur = [arb(1), arb(0), arb(0)]
+    for degree in range(n):
+        yield cur
+        f, g, h = cur
+        z = [x * f, x * g + y * f, x * h + 2 * y * g - x * f]
+        prev, cur = (
+            cur,
+            [
+                ((2 * degree + d - 1) * a - degree * b) / (degree + d - 1)
+                for a, b in zip(z, prev)
+            ],
+        )
+
+
+def jets(d, t, r, proj=False):
+    w, err = series(d, t, proj)
+    jet = [arb(0, err) for _ in range(6)]
+    for (val, lam), (f, g, h) in zip(w, harmonics(d, r, len(w))):
+        dx = [f, -lam * f, lam**2 * f, g, -lam * g, h]
+        jet = [a + val * b for a, b in zip(jet, dx)]
+    k, dt, dtt, dr, dtr, drr = jet
+    assert k > 0
+    u, v = dt / k, dr / k
+    return (
+        k,
+        u + d / (2 * t) - r**2 / (4 * t**2),
+        dtt / k - u * u - d / (2 * t**2) + r**2 / (2 * t**3),
+        v + r / (2 * t),
+        dtr / k - u * v - r / (2 * t**2),
+        drr / k - v * v + 1 / (2 * t),
+    )
+
+
+def volume(d):
+    return 2 * arb.pi() ** (arb(d + 1) / 2) / (arb(d + 1) / 2).gamma()
+
+
+def positive(d, t, angle, eta, counts):
+    pi = arb.pi()
+    r = angle * pi
+    k, ft, ftt, fr, ftr, frr = jets(d, t, r)
+    h, c = arb(d * (d - 1)) / 6, arb((d - 1) ** 2) / 4
+    b = c - eta * (c - h)
+    assert ft < h, (d, t, angle, ft, h)
+    if angle == 1:
+        # m=d-1 vanishing Jacobi fields on a round sphere.
+        m = d - 1
+        ft += m / (4 * t)
+        ftt -= m / (4 * t**2)
+        assert ft < b and 4 * t**2 * ftt + 6 * t * (ft - b) < 0
+        lhs = (
+            (4 * pi * t) ** (arb(d + m) / 2)
+            * (r**2 / (4 * t) - b * t).exp()
+            * k
+            / volume(d)
+        )
+        assert lhs < volume(m) * pi**m
+        counts["cut"] += 1
+    else:
+        assert frr > 0
+        k0 = jets(d, t, arb(0))[0]
+        if angle == 0:
+            frr -= arb(d - 1) / 6
+        else:
+            j = (r.sin() / r) ** (arb(d - 1) / 2)
+            assert k * j * (r**2 / (4 * t)).exp() < k0
+            fr += (d - 1) * (r.cos() / r.sin() - 1 / r) / 2
+            frr += (d - 1) * (1 / r**2 - 1 / r.sin() ** 2) / 2
+            assert fr < 0
+        # Joint Hessian on directions (lambda,lambda*r), (0,lambda).
+        a = 4 * t**2 * ftt + 6 * t * (ft - b)
+        x = -2 * t * ftr - fr
+        assert frr < 0 and a < 0 and a * frr - x * x > 0, (d, t, angle, a, x, frr)
+        counts["joint Hessians"] += 1
+
+
+def failure(d, t, r, proj):
+    k, ft, *_ = jets(d, t, r, proj)
+    j = (r.sin() / r) ** (arb(d - 1) / 2)
+    ratio = k * j * (r**2 / (4 * t)).exp() / jets(d, t, arb(0), proj)[0]
+    assert ratio > 1 and ft > arb((d - 1) ** 2) / 4, (d, t, r, ratio, ft)
+    return ratio
+
+
+def fourier(d, t, proj, r=None):
+    """Laurent polynomial in exp(i*angle), shifted by n and real valued.
+
+    Optional r averages the transition to radius r over a whole shell.
+    This inserts P_l(cos r) by the zonal addition formula.
+    """
+    w, err = series(d, t, proj)
+    n = len(w)
+    coef = [arb(0)] * (2 * n + 1)
+    # A[k] = ((d-1)/2)_k/k! from the Gegenbauer generating function.
+    A = [arb(1)]
+    for k in range(1, n):
+        A.append(A[-1] * (d - 3 + 2 * k) / (2 * k))
+    phi = [v[0] for v in harmonics(d, r, n)] if r is not None else [arb(1)] * n
+    for degree, ((weight, _), value) in enumerate(zip(w, phi)):
+        c = weight * value / comb(degree + d - 2, d - 2)
+        for k in range(degree + 1):
+            coef[n + degree - 2 * k] += c * A[k] * A[degree - k]
+    # sup norm of the finite series is at most the sum of dimensions
+    # with heat weights, since both zonal polynomials are bounded by one.
+    return arb_poly(coef), n, sum(v for v, _ in w), err
+
+
+def integrate(d, proj, poly, offset):
+    """Integrate 1 and x^2 times the polynomial against radial volume."""
+    m = d - 1
+    p = arb.pi()
+    a = p / 2 if proj else p
+    # Multiply by sin^m(x), retaining the common factor i^(-m) outside.
+    sine = arb_poly([-1, 0, 1]) ** m
+    raw = (poly * sine).coeffs()
+    shift = offset + m
+    mass, second = arb(0), arb(0)
+    for j, c in enumerate(raw):
+        k = j - shift
+        if c.is_zero():
+            continue
+        if k:
+            # cos(ka) and sin(ka) at a=pi or pi/2.
+            w = (k if proj else 2 * k) % 4
+            co = [1, 0, -1, 0][w]
+            si = [0, 1, 0, -1][w]
+            ic = arb(si) / k
+            ix = arb(1 - co) / k
+            cc = a**2 * ic + 2 * a * co / k**2 - 2 * ic / k**2
+            cx = -(a**2) * co / k + 2 * a * si / k**2 - 2 * ix / k**2
+        else:
+            ic, ix, cc, cx = a, arb(0), a**3 / 3, arb(0)
+        mass += c * (ix if m % 2 else ic)
+        second += c * (cx if m % 2 else cc)
+    scale = (-1) ** (m // 2) * volume(d - 1) / volume(d) / (2**m)
+    if proj:
+        scale *= 2
+    return mass * scale, second * scale
+
+
+def gap(d, t, s, r, proj=False):
+    f, i, b, e = fourier(d, s, proj)
+    g, j, c, h = fourier(d, t - s, proj, r)
+    z, y = integrate(d, proj, f * g, i + j)
+    err = (b * h + c * e + e * h).upper()
+    z += arb(0, err)
+    y += arb(0, (err * arb.pi() ** 2).upper())
+    expected = jets(d, t, r, proj)[0]
+    assert abs(z / expected - 1) < arb(2) ** -105 and (z - expected).contains(0), (
+        z,
+        expected,
+    )
+    euclidean = (s / t) ** 2 * r**2 + 2 * d * s * (1 - s / t)
+    return euclidean - y / expected
+
+
+def gram_matrix(family, n):
+    diag = [2] * n
+    edges = [(i, i + 1, -1) for i in range(n - 1)]
+    if family in ("B", "BC"):
+        diag[-1] = 1
+    if family == "C":
+        diag[-1] = 4
+        edges[-1] = (n - 2, n - 1, -2)
+    if family in ("D", "E"):
+        edges[-1] = (n - 3 if family == "D" else 2, n - 1, -1)
+    if family == "F":
+        diag = [4, 4, 2, 2]
+        edges = [(0, 1, -2), (1, 2, -2), (2, 3, -1)]
+    if family == "G":
+        diag = [2, 6]
+        edges = [(0, 1, -3)]
+    M = [[x * int(i == j) for j in range(n)] for i, x in enumerate(diag)]
+    for i, j, z in edges:
+        M[i][j] = M[j][i] = z
+    return M
+
+
+def dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def drift(family, n, counts):
+    # Generate the roots by reflections in simple-root coordinates.
+    M = gram_matrix(family, n)
+    pending = [tuple(int(i == j) for i in range(n)) for j in range(n)]
+    if family == "BC":
+        pending.append(tuple(2 * a for a in pending[-1]))
+    roots = set(pending)
+    while pending:
+        v = pending.pop()
+        for j in range(n):
+            a, b = divmod(2 * dot(v, M[j]), M[j][j])
+            assert b == 0
+            w = list(v)
+            w[j] -= a
+            w = tuple(w)
+            if w not in roots:
+                roots.add(w)
+                pending.append(w)
+    size = {
+        "A": n * (n + 1) // 2,
+        "B": n * n,
+        "C": n * n,
+        "D": n * (n - 1),
+        "BC": n * (n + 1),
+        "E": {6: 36, 7: 63, 8: 120}.get(n),
+        "F": 24,
+        "G": 6,
+    }[family]
+    pos = sorted(v for v in roots if min(v) >= 0)
+    assert len(roots) == 2 * size and len(pos) == size
+    # Independent direct summation. Choose Weyl-invariant multiplicities
+    # as a function of squared length. These need not be geometric.
+    for x in ([1] * n, [i * i + 2 for i in range(n)]):
+        for law in (0, 1):
+            J = [[Q(0)] * n for _ in range(n)]
+            for v in pos:
+                g = [dot(row, v) for row in M]
+                mult = 2 + law * dot(v, g)
+                scale = Q(-mult, dot(v, x) ** 2)
+                for i in range(n):
+                    for j in range(n):
+                        J[i][j] += v[i] * g[j] * scale
+            assert all(J[i][j] >= 0 for i in range(n) for j in range(n) if i != j)
+            # Check positive definiteness of -M J by exact LDL elimination.
+            B = [[-dot(row, col) for col in zip(*J)] for row in M]
+            assert B == list(map(list, zip(*B)))
+            for i in range(n):
+                assert B[i][i] > 0
+                for k in range(i + 1, n):
+                    for h in range(i + 1, n):
+                        B[k][h] -= B[k][i] * B[i][h] / B[i][i]
+            counts["drift matrices"] += 1
+
+
+def check_drifts(counts):
+    for family, lo, hi in [
+        ("A", 1, 8),
+        ("B", 2, 8),
+        ("C", 2, 8),
+        ("D", 4, 8),
+        ("BC", 1, 8),
+        ("E", 6, 8),
+        ("F", 4, 4),
+        ("G", 2, 2),
+    ]:
+        for n in range(lo, hi + 1):
+            drift(family, n, counts)
+            counts["root systems"] += 1
+
+
+def main():
+    ctx.prec = 920
+    eta = fraction()
+    counts = Counter()
+    check_drifts(counts)
+    for d in range(3, 11):
+        for denom in (32, 8, 2, 1):
+            for a in (0, 2, 4, 7, 8):
+                positive(d, arb(1) / denom, arb(a) / 8, eta, counts)
+    for d in range(3, 11):
+        t = arb(1) / 32
+        for a in (0, 7, 8):
+            r = arb.pi() * a / 8
+            for h in (2, 8, 16):
+                diff = gap(d, t, t / h, r)
+                assert diff > 0, (d, t, h, a, diff)
+                if a == 7 and h == 2 and d < 5:
+                    print("sphere", d, "midpoint difference", diff.str(14))
+                counts["positive bridge gaps"] += 1
+    for d, proj in [(2, False), (3, True)]:
+        t = arb(1) / 32
+        r = arb.pi() / 2 - t / 2 if proj else 7 * arb.pi() / 8
+        ratio = failure(d, t, r, proj)
+        print("failure", d, "projective", proj, "ratio", ratio.str(14))
+        for h in (2, 8, 16):
+            diff = gap(d, t, t / h, r, proj)
+            assert diff < 0
+            if h == 2:
+                print("midpoint difference", diff.str(14))
+            counts["negative bridge gaps"] += 1
+    print(dict(counts))
+
+
+if __name__ == "__main__":
+    main()

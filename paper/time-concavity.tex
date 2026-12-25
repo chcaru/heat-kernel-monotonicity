@@ -1,0 +1,1142 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat kernel concavity and Brownian bridge comparison on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\bs}{b_*}
+\begin{document}
+\title[Inverse-time concavity of heat kernels]{Heat kernel concavity and Brownian bridge\\ comparison
+on compact symmetric spaces}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 60J65, 52A41}
+\keywords{Heat kernel, compact symmetric space, log concavity,
+restricted root, Brownian bridge, cut locus}
+\begin{abstract}
+We classify the connected compact symmetric spaces on which
+the heat kernel divided by the shifted shortest Gaussian
+is increasing in inverse time at every point. Equivalently,
+its logarithm is concave in inverse time. The spaces are
+simply connected and the longest restricted roots of each
+irreducible factor have multiplicity at least two.
+On exactly these spaces the same quotient, multiplied by
+the square root of the exponential Jacobian, has its maximum
+at the pole. Equivalently, the distance process of every
+Brownian bridge is stochastically dominated by that of the
+matching Euclidean bridge. We obtain pathwise dominance in a
+Weyl chamber, including strict majorization of logarithmic
+eigenangles on the special unitary group. We prove a negative definite joint Hessian in
+scaled normal coordinates. At a cut point concavity survives
+removal of the exact power contributed by the family of
+minimizing geodesics. The smallest shift for monotonicity
+is one sixth of scalar curvature. A second sharp constant
+controls joint log concavity for the associated Euclidean
+bridges with two free endpoints.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+Let $M$ be a connected compact Riemannian symmetric space
+of dimension $d>0$. Let $K_t(o,y)$ be its heat kernel for
+generator $\Delta$ and Riemannian volume, and set $r_y=d(o,y)$.
+For $T=1/t$ and a constant $b$ define
+\begin{equation}\label{eq:Q}
+ Q_b(T,y)=\log\left((4\pi t)^{d/2}
+                     e^{r_y^2/(4t)-bt}K_t(o,y)\right).
+\end{equation}
+Our two geometric constants are
+\[
+ h=\Scal/6,\qquad c=|\rho|^2,\qquad
+                 \rho=\tfrac12\sum_{\alpha>0}m_\alpha\alpha .
+\]
+Here $\alpha$ runs over positive restricted roots and
+$m_\alpha$ denotes multiplicity. We use the normalization in
+which $\alpha(X)^2$ are the curvature eigenvalues along
+$X$ in a maximal flat. Flat factors contribute zero.
+Write $\I$ for the open injectivity domain at $o$ and
+$j(X)>0$ for the square root of the Jacobian of $\Exp_o$
+on $\I$. The small-time limit for $X\in\I$ is
+\[
+              Q_b(T,\Exp_o X)\longrightarrow -\log j(X)
+                        \qquad (T\to\infty).
+\]
+
+\begin{theorem}\label{thm:class}
+The following properties are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is simply connected and in every irreducible
+factor the longest restricted roots have multiplicity at least two.
+\item[(ii)] $Q_c(T,y)$ is nondecreasing in $T$ at every $y$.
+\item[(iii)] $Q_c(T,y)$ is concave in $T$ at every $y$.
+\item[(iv)] For all $t>0$ and $X\in\I$,
+\begin{equation}\label{eq:max}
+                j(X)e^{|X|^2/(4t)} K_t(o,\Exp_o X)
+                                \le K_t(o,o).
+\end{equation}
+\end{enumerate}
+Under (i) both derivative signs are strict at all positive
+times, and equality in \eqref{eq:max} holds only for $X=0$.
+The set of $b$ for which $Q_b$ is nondecreasing everywhere
+is exactly $[h,\infty)$, with positive derivative even at $h$.
+If (i) fails, no finite $b$ gives either monotonicity or
+concavity at all points, even if one tests only $X\in\I$
+and sufficiently small heat times with a uniform time threshold.
+\end{theorem}
+
+For instance all compact simply connected Lie groups with
+bi-invariant metric satisfy (i), as do round spheres of dimension
+at least three. The two-sphere fails the root condition.
+Every nontrivial Riemannian covering onto a compact symmetric
+quotient creates a topological obstruction on the quotient.
+The comparison is in time at a fixed point. The question
+whether uncorrected heat decreases as the point moves along
+a minimizing geodesic is different.
+
+
+\subsection{A Brownian bridge criterion}
+Take a Brownian bridge $(B_s)_{0\le s\le t}$ on $M$ from
+$o$ to $y$ and a Euclidean bridge $(E_s)_{0\le s\le t}$
+in $\R^d$ from zero to any vector of length $r_y$, both
+with generator convention $\Delta$.
+
+\begin{theorem}\label{thm:radius}
+Each of the following conditions, required at every $t>0$
+and every endpoint $y$, is equivalent to (i).
+\begin{enumerate}
+\item[(v)] The bridges admit a coupling such that almost surely
+\[
+                    d(o,B_s)\le |E_s|\qquad(0\le s\le t).
+\]
+\item[(vi)] At each $0<s<t$,
+\begin{equation}\label{eq:moment}
+ \E\,d(o,B_s)^2\le (s/t)^2 r_y^2 +2d s(1-s/t) .
+\end{equation}
+\end{enumerate}
+Under (i) the coupling can be chosen with strict inequality
+simultaneously at all interior times, and \eqref{eq:moment}
+is strict.
+\end{theorem}
+
+We prove a stronger result in a maximal flat $\fa$. Under (i)
+fix a closed positive Weyl chamber $C$ with simple roots
+$\alpha_1,\ldots,\alpha_l$, identifying roots with vectors
+using the metric. Write $x\preceq_W z$ if $z-x$ is a
+nonnegative linear combination of these simple roots, and
+$x\prec_W z$ if all coefficients are positive. Write
+$\mu(y)\in C$ for the representative of a shortest logarithm
+of $y$ under isotropy, and $\mu_0(X)\in C$ for the analogous
+representative of a vector in $T_oM$.
+
+\begin{theorem}\label{thm:Weyl}
+Under (i), let the Euclidean bridge in $T_oM$ have endpoint
+$A$ with $\mu(y)\preceq_W\mu_0(A)$. There is a coupling
+for which almost surely
+\begin{equation}\label{eq:dom}
+         \mu(B_s)\prec_W\mu_0(E_s)\qquad(0<s<t)
+\end{equation}
+simultaneously. Both endpoints may be singular.
+\end{theorem}
+
+For $\SU(n)$ take $A$ a shortest logarithm of $y$ and
+identify the Lie algebra with traceless Hermitian matrices
+by multiplication by $-\mathrm i$. Then at every interior
+time, each sum of the $k$ largest angles of a shortest
+traceless logarithm of the group bridge is strictly below
+the sum of the $k$ largest eigenvalues of the matrix bridge,
+$1\le k<n$. Indeed the simple roots in decreasing coordinates
+are $e_i-e_{i+1}$, so the coefficients of a trace-zero
+difference in this basis are its partial sums.
+
+Condition (v) follows by taking $\mu_0(A)=\mu(y)$ and
+rotating the Euclidean bridge if needed. The second moment
+comparison will give the sharp shift $h$ in
+Theorem~\ref{thm:class}.
+
+\subsection{Joint and boundary estimates}
+For $\lambda=t^{-1/2}$ and $Z=\lambda X$ put
+\begin{equation}\label{eq:F}
+ \cF_b(\lambda,Z)=Q_b(\lambda^2,\Exp_o(Z/\lambda))
+                            +\log j(Z/\lambda),\qquad
+ \lambda>0,\quad Z\in\lambda\I .
+\end{equation}
+In the following results assume (i). Then $c\ge h>0$.
+An absolute constant $\eta_*$, determined in
+Section~\ref{sec:constant}, gives a shift
+\begin{equation}\label{eq:b}
+       \bs=c-\eta_*(c-h),\qquad 0.54659<\eta_*<0.54660 .
+\end{equation}
+
+\begin{theorem}\label{thm:joint}
+The domain in \eqref{eq:F} is convex and
+the full Hessian of $\cF_b$ is negative definite for $b\ge\bs$.
+For every $t>0$ the normal-coordinate inequality is
+\begin{equation}\label{eq:sandwich}
+ 0\ \preceq\ \nabla_X^2\log K_t(o,\Exp_o X)+\frac{I}{2t}\
+           \prec\ -\nabla_X^2\log j(X),\qquad X\in\I .
+\end{equation}
+These are Euclidean Hessians on $T_oM$.
+\end{theorem}
+
+For a shortest $X$ to $y$, including a cut point, let
+\[
+ \Gamma_y=\{U\in T_o M:\Exp_o U=y,\ |U|=r_y\},\qquad
+ m=\dim\ker(\dd\Exp_o)_X=\sum_{\alpha(X)=\pm\pi}m_\alpha .
+\]
+All sums and products in root expressions use positive roots.
+Write $j_*(X)$ for $j$ with the vanishing factors omitted.
+The manifold $\Gamma_y$ has dimension $m$ and its volume uses
+the metric of $T_oM$. At an ordinary point take $m=0$ and
+volume one.
+
+\begin{theorem}\label{thm:cut}
+For $b\ge\bs$ define
+\begin{equation}\label{eq:cut}
+         R_b(T,y)=Q_b(T,y)-\frac m4\log(T/(4\pi)).
+\end{equation}
+At every $y$, $R_b(\lambda^2,y)$ is concave in $\lambda$
+and tends at infinity to $\log(\Vol(\Gamma_y)/j_*(X))$.
+In particular
+\begin{equation}\label{eq:signs}
+ R_b'>0,\qquad 2T R_b''+R_b'\le0,\qquad
+                      Q_b''<-\frac{m}{4T^2},
+\end{equation}
+where primes denote $T$ derivatives. There is a strict
+upper bound at every positive time,
+\begin{equation}\label{eq:upper}
+ K_t(o,y)<\frac{\Vol(\Gamma_y)}{j_*(X)}
+               (4\pi t)^{-(d+m)/2}\exp(bt-r_y^2/(4t)),
+\end{equation}
+with sharp leading constant.
+\end{theorem}
+
+
+For $M=\SU(n)$ with metric $-\tr(UV)$ one has
+$c=h=n(n^2-1)/12$. If the extreme turns at a cut point have
+multiplicities $p,q$ in a shortest traceless logarithm,
+then $m=2pq$. In the notation $u=\pi^2/t$ of \cite{WF},
+the covariance there satisfies
+\begin{equation}\label{eq:su}
+               \cN_y(u)>\frac{pq}{4u^2}.
+\end{equation}
+Indeed $\partial_u^2 Q_c(u/\pi^2,y)=-4\cN_y(u)$. This
+strengthens the asymptotic equality in that paper. We do
+not use its determinant formula to prove the classification.
+
+\subsection{Method and background}
+The coincidence of cut and first conjugate loci is due to
+Crittenden, see Seco and Patr\~ao \cite[Theorem 6.3]{SP}.
+We use the radial Laplacian and the conjugation by $j$ that
+occurs in the wrapping method of Maher
+\cite[Section 7]{Maher}. We give the root calculation,
+including the terms for proportional roots, because the
+sign at the outer wall decides the classification. For the
+positive cases the conjugated heat kernel from the origin is
+a Dirichlet kernel with nonnegative potential in the full
+tangent space. We use Pr\'ekopa's marginal theorem \cite{Pr}
+in the spirit of Brascamp and Lieb \cite{BL}. The parameter
+in the convexity argument dilates both the domain and the
+potential. Restricting to a face after a parallel displacement
+extracts the power in \eqref{eq:cut}. The lower inequality
+in \eqref{eq:sandwich} is a consequence of Hamilton's matrix
+Harnack estimate \cite{H}.
+
+There is also a useful comparison with semiclassical
+bridges. In that construction a Gaussian and Jacobian enter
+the drift directly, giving the Euclidean radial bridge law
+in the setting of \cite[Proposition 4.1.2]{Th}. Our processes
+are conditioned by the actual heat kernels. Their drift
+difference in a chamber involves the derivative of
+\eqref{eq:F}. We prove pathwise order by matching the
+driving noises and controlling the resulting equation even
+at a singular initial point.
+
+\section{The potential on the tangent space}\label{sec:potential}
+For the moment work on the simply connected cover. The flat
+directions in a Euclidean factor have the usual Laplacian.
+Use the symmetric decomposition $\g=\kk\oplus\p$ on the
+compact factors, with $\p$ the tangent space and $K$ the
+isotropy group. Take an invariant inner product matching
+the metric. For the standard structure and radial integration
+facts see \cite{Hel,RR,SP}. On a maximal flat $\fa$, the
+curvature endomorphism $-\ad_X^2|_{\p}$ has eigenvalues
+$\alpha(X)^2$ with multiplicities $m_\alpha$ besides the flat
+directions. Every vector is conjugate into $\fa$. Thus the
+first conjugate domain $\D$ and the Jacobian are given there by
+\begin{equation}\label{eq:D}
+  |\alpha(X)|<\pi\quad\text{for all }\alpha,\qquad
+  j(X)=\prod_{\alpha>0}
+        \left(\frac{\sin\alpha(X)}{\alpha(X)}\right)^{m_\alpha/2}.
+\end{equation}
+On a simply connected compact space $\D=\I$ by the cut
+locus theorem. In the full tangent space $\D$ is convex
+since $\|\ad_X\|_{\rm op}<\pi$ gives its defining condition.
+It is bounded in the absence of a flat factor. The function
+$j$ is smooth inside and extends continuously by zero on
+the boundary.
+
+We recall a convexity fact we will use also with an auxiliary
+real variable. An isotropy-invariant function on this domain
+is convex if its restriction to $\fa$ is convex. This holds
+also on the cone over the domain in \eqref{eq:F}. Indeed
+each supporting affine function on the flat can be maximized
+over the isotropy action on its slope. For a regular slope
+$U\in\fa$ and $X\in\fa$, maximizing $\langle U,kX\rangle$
+forces $[U,kX]=0$ by differentiation. Thus $kX\in\fa$
+and is in the Weyl orbit of $X$. The same maximum formula
+holds for singular $U$ by continuity. The resulting supremum
+of affine functions agrees with the given function on the
+flat and hence everywhere. The auxiliary coordinate is
+unchanged in this argument.
+
+\begin{lemma}\label{lem:pot}
+For invariant functions on $\D$,
+\begin{equation}\label{eq:conj}
+ j(\Delta_M-c)j^{-1}=\Delta_{\p}-V,\qquad
+ V(X)=\sum_{\alpha>0}a_\alpha v(\alpha(X)),\qquad
+ v(x)=\csc^2 x-\frac1{x^2},
+\end{equation}
+using exponential coordinates and
+\[
+ a_\alpha=\frac{|\alpha|^2}{4}
+                 m_\alpha(m_\alpha+2m_{2\alpha}-2),
+ \qquad v(0)=\tfrac13 .
+\]
+Take missing multiplicities to be zero. The invariant
+extension satisfies $V=c+j^{-1}\Delta_{\p}j$ and
+$V(0)=c-h$.
+\end{lemma}
+\begin{proof}
+On regular points of the flat the two radial operators,
+before the shift, have first-order terms
+$\sum m_\alpha\cot\alpha\,\partial_\alpha$ and
+$\sum m_\alpha\alpha^{-1}\partial_\alpha$, respectively,
+where $\partial_\alpha$ differentiates in the metric dual
+direction. These follow by taking divergence with densities
+$\prod|\sin\alpha|^{m_\alpha}$ and $\prod|\alpha|^{m_\alpha}$.
+Writing $w$ for the square root of either density, conjugation
+by $w$ gives $\Delta_{\fa}-(\Delta_{\fa}w)/w$.
+The potentials for these two choices are respectively
+\[
+     -c+\sum a_\alpha\csc^2\alpha,\qquad
+            \sum a_\alpha/\alpha^2.
+\]
+
+Here are details of the cancellation in this calculation.
+In the first expression put $k_\alpha=m_\alpha/2$.
+The diagonal terms in $\Delta w/w$ are
+$|\alpha|^2(k_\alpha(k_\alpha-1)\csc^2\alpha-k_\alpha^2)$.
+The cross term between $\alpha$ and $2\alpha$ uses
+$\cot x\cot(2x)=\tfrac12\csc^2 x-1$.
+For nonproportional roots the sum
+\[
+ \sum_{\alpha,\beta>0,\ \alpha\not\parallel\beta}
+ k_\alpha k_\beta\langle\alpha,\beta\rangle
+                       (\cot\alpha\cot\beta+1)
+\]
+vanishes. To verify it, the only possible poles are simple
+along the hyperplanes $\alpha=\ell\pi$ after grouping
+proportional factors. Their residues cancel by reflection
+of $\beta$ across the $\alpha$ wall. Indeed the Cartan
+integer shifts its value on that hyperplane by a multiple
+of $\pi$, and the signed product is unchanged by choosing
+the positive representative of the reflected root.
+Apply this argument to each singular factor when both
+$\alpha$ and $2\alpha$ give the same wall. In the variables
+$e^{2\mathrm i\alpha_j}$ for simple roots the sum is rational
+with Laurent polynomial numerator and binomial denominators.
+Cancellation along every component removes the denominators,
+leaving a Laurent polynomial. It tends to zero along every
+regular imaginary ray in the positive chamber, and by Weyl
+invariance along all regular imaginary rays. A nonzero
+Laurent polynomial cannot have this property, by taking a
+generic ray exposing a largest exponent. This proves the
+identity. The constants now add up to $-|\rho|^2$ and the
+remaining coefficients to $a_\alpha$. Scaling the variable
+to zero gives the second potential as the term of degree
+$-2$. The ratio of the two half densities is $j$, proving
+\eqref{eq:conj} by subtraction and continuity. Applying
+the identity to $j$ gives the formula with $\Delta_{\p}$.
+At zero use $j(X)=1-\Ric(X,X)/12+O(|X|^4)$.
+\end{proof}
+
+
+\begin{lemma}\label{lem:mult}
+On an irreducible compact factor all $a_\alpha$ are
+nonnegative exactly when the longest roots have multiplicity
+at least two.
+\end{lemma}
+\begin{proof}
+A longest root cannot be doubled. For the converse, if
+$2\alpha$ is present then $a_\alpha>0$. For the roots that
+cannot be doubled, it suffices to show that their multiplicities
+are at least the longest-root multiplicity.
+
+Use the reduced system of nonmultipliable roots. In the
+two-length case take adjacent simple roots $\beta$ long and
+$\gamma$ short with negative inner product. Then
+$\beta+\gamma=s_\beta\gamma$ is short. In the restricted
+root decomposition of the noncompact dual choose a nonzero
+$A\in\g_\gamma$. With Cartan involution $\theta$ and the
+usual positive Cartan inner product, for $B\in\g_\beta$ one has
+\[
+ \|[A,B]\|^2-\|[\theta A,B]\|^2
+    =\langle [[A,\theta A],B],B\rangle
+    =-\|A\|^2\langle\gamma,\beta\rangle\|B\|^2 .
+\]
+Indeed the adjoint of $\ad_A$ is $-\ad_{\theta A}$, and
+$[A,\theta A]$ lies in the split Cartan subspace with value
+$-\|A\|^2\gamma^\sharp$. Thus the bracket is injective into
+$\g_{\beta+\gamma}$. Weyl transitivity on each length proves
+the claim. The one-length case is immediate. This argument
+also covers nonreduced systems, for which the roots that
+cannot be doubled form a system of type $C$.
+\end{proof}
+
+In particular under (i), $V\ge V(0)\ge0$ by
+\begin{equation}\label{eq:series}
+          v(x)=\sum_{k\in\Z\setminus\{0\}}(x-\pi k)^{-2}
+                               \qquad (|x|<\pi).
+\end{equation}
+This is the logarithmic derivative expansion of sine,
+differentiated once. The function is even and strictly convex.
+
+
+\section{A sharp dilation constant}\label{sec:constant}
+The scaled potential on the cone is
+\begin{equation}\label{eq:scaled}
+ W_b(\lambda,Z)=\lambda^{-2}\big(V(Z/\lambda)+b-c\big).
+\end{equation}
+In particular $W_c$ is jointly convex by \eqref{eq:series},
+since each summand on a flat is an inverse square of a
+nonzero linear form of fixed sign. We will need the largest
+uniform fraction of $V(0)$ that one can subtract inside
+the parentheses.
+
+\begin{proposition}\label{prop:sharp}
+For $0\le a<1$ set
+\[
+ S_k(a)=\sum_{l\in\Z\setminus\{0\}}\frac1{(l-a)^k}
+                 \quad(k\ge2),\qquad
+ D(a)=S_3(a)S_5(a)-S_4(a)^2.
+\]
+There is a unique root $a_*$ of $D$ in $(0,1)$. Set
+\begin{equation}\label{eq:eta}
+ \eta_*=\frac{3}{\pi^2}
+    \left(S_2(a_*)-\frac{S_3(a_*)^2}{S_4(a_*)}\right).
+\end{equation}
+Under (i), $W_b$ is nonnegative and jointly convex for
+$b\ge\bs$. The constant $\eta_*$ is best possible
+simultaneously for all such spaces.
+\end{proposition}
+\begin{proof}
+For a single root consider
+$\lambda^{-2}(v(z/\lambda)-\eta/3)$. At $x=z/\lambda$,
+the $zz$ Hessian entry is $\lambda^{-4}v''(x)>0$.
+The Schur complement in the $\lambda$ direction, multiplied
+by $\lambda^4$, is
+\[
+ 6(v(x)-\eta/3)-9v'(x)^2/v''(x).
+\]
+Thus the largest $\eta$ is the minimum of
+$3(v-\tfrac32 v'^2/v'')$, the function of $a=|x|/\pi$
+in \eqref{eq:eta}. It is positive by strict Cauchy--Schwarz.
+The derivative of $S_2-S_3^2/S_4$ is $4S_3D/S_4^2$.
+For $a>0$, $S_3,S_5>0$ by pairing opposite labels.
+At zero $D<0$, and $(1-a)^5 D\to1$ at one, since after
+removing the pole $l=1$ the regular part of $S_3$ tends to
+$\sum_{k\ne0,-1}k^{-3}=1$. At any zero in $(0,1)$,
+\[
+ D'=5(S_3 S_6-S_4 S_5)
+           =5\frac{S_4}{S_5}(S_4 S_6-S_5^2)>0 .
+\]
+This proves uniqueness and strict minimality. The value
+at zero before minimization is one, so $0<\eta_*<1$.
+
+Since $V(0)=\sum a_\alpha/3$, sum the scalar inequalities
+and use the invariant extension on the cone. An increase
+in $b$ adds a nonnegative multiple of $\lambda^{-2}$.
+For optimality, on the unit four-sphere the single positive
+root has multiplicity three and $a_\alpha>0$. The scalar
+test on one flat is necessary there.
+\end{proof}
+
+For reference,
+\[
+       0.70607280956<a_*<0.70607280957,\qquad
+       0.54659495959<\eta_*<0.54659495960 .
+\]
+These numerical bounds can be checked using
+$S_2(a)=\pi^2\csc^2(\pi a)-a^{-2}$ and
+$S_{k+1}=S_k'/k$. Use the two test points
+$70607280956326037/10^{17}$ and
+$70607280956326038/10^{17}$ for the signs of $D$
+and then the intervening interval for \eqref{eq:eta}.
+Only the exact characterization is needed below.
+
+\section{Bridges and the joint Hessian}\label{sec:joint}
+Assume (i) and $b\ge\bs$. For fixed $\lambda$ let
+$P_\lambda(s;A,B)$ be the heat kernel of
+$\Delta-W_b(\lambda,\cdot)$ with Dirichlet boundary on
+$\lambda\D$. Write $G_s(X)=(4\pi s)^{-d/2}e^{-|X|^2/(4s)}$.
+
+\begin{lemma}\label{lem:bridge}
+For every $s>0$ the function
+\begin{equation}\label{eq:bridge}
+   \log \frac{P_\lambda(s;A,B)}{G_s(B-A)}
+\end{equation}
+is jointly concave in $\lambda,A,B$ on the two-endpoint
+cone. For $s=1$, $A=0$ this function is
+$\cF_b(\lambda,B)$. The fraction $\eta_*$ in \eqref{eq:b}
+cannot be enlarged in the two-endpoint assertion.
+\end{lemma}
+\begin{proof}
+The ratio is the expectation
+\[
+ \E\left[\exp\left(-\int_0^s W_b(\lambda,X_u)\dd u\right)
+       \mathbf 1_{\{X_{[0,s]}\subset\lambda\D\}}\right],
+ \qquad X_u=(1-u/s)A+(u/s)B+\xi_u,
+\]
+where $\xi$ is a centered Euclidean bridge of variance rate
+two. This is the Dirichlet Feynman--Kac formula. One may
+first stop in a smooth interior exhaustion, where the
+potential is bounded, and pass to the limit by monotone
+convergence. The event of staying inside means that the whole
+compact path lies in one member of the exhaustion.
+
+For a direct marginal argument first require membership
+at dyadic mesh times in the closed set
+$(1-\eps)\lambda\overline{\D}$, $0<\eps<1$. Use Riemann sums
+on that mesh. The centered mesh values at interior times have
+a nonsingular Gaussian density. Multiplying it by the indicator
+and exponential gives a jointly log concave function of the
+parameters and mesh values by Proposition~\ref{prop:sharp}.
+Pr\'ekopa's theorem \cite[Theorem 6]{Pr} gives log concavity
+after integration. Refine the mesh at fixed $\eps$ and then
+let $\eps$ decrease to zero. By continuity of paths the first
+limit uses exactly the closed constraint, and on that event
+the potential is continuous along the path. The second limit
+uses exactly the open constraint. Bounded convergence and
+positivity on the interior prove the assertion.
+
+We justify the identification with manifold heat. On $\D$ put
+\[
+             U(t,X)=e^{-bt}j(X)K_t(o,\Exp_o X).
+\]
+It solves the potential equation for $\lambda=1$ by
+Lemma~\ref{lem:pot}, extends by zero on the boundary and
+starts at a unit mass at zero for Euclidean volume. For this
+last assertion use $\dd\Vol_M=j^2\dd X$ near zero. Off a
+neighborhood of zero $U$ tends to zero uniformly, by the
+Gaussian estimate \cite[Theorem 3.5]{L} and minimality of
+the vectors in $\overline\D$. For $0<\delta<t$, the stopped
+formula back to time $\delta$ has a vanishing boundary term
+in the exhaustion limit, by uniform boundary continuity on
+$[\delta,t]$ and nonnegative potential. Hence
+\[
+ U(t,X)=\int_{\D}P_1(t-\delta;X,Y)U(\delta,Y)\dd Y.
+\]
+The kernel is bounded by the free kernel and is continuous
+in the interior by local parabolic regularity. Letting
+$\delta\downarrow0$ proves $U(t,X)=P_1(t;0,X)$ by symmetry.
+Scaling now gives
+\begin{equation}\label{eq:scaling}
+ \frac{P_\lambda(s;0,B)}{G_s(B)}
+     =\frac{U(s/\lambda^2,B/\lambda)}
+                    {G_{s/\lambda^2}(B/\lambda)}.
+\end{equation}
+
+For optimality, on the diagonal the log ratio divided by
+$s$ tends to $-W_b(\lambda,A)$ as $s\downarrow0$.
+Indeed a fixed interior neighborhood is left with probability
+exponentially small in $1/s$, and inside it the claim follows
+from continuity and boundedness. This argument works for
+any $b$, since $W_b$ is bounded below at fixed $\lambda$.
+Concavity for all $s$ implies convexity of $W_b$, so
+Proposition~\ref{prop:sharp} applies. In fact any one time
+$s$ suffices by simultaneous scaling of $\lambda,A,B$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Use an endpoint of fixed velocity and write
+\[
+         f(s,\lambda,Z)=\log\frac{P_\lambda(s;0,sZ)}{G_s(sZ)} .
+\]
+It is smooth inside by \eqref{eq:scaling} and concave in
+$\lambda,Z$ by Lemma~\ref{lem:bridge}. The choice $sZ$
+cancels the drift from division by the Gaussian, giving
+\begin{equation}\label{eq:velocity}
+ f_s=s^{-2}(\Delta_Z f+|\nabla_Z f|^2)-W_b(\lambda,sZ).
+\end{equation}
+For any constant direction $v=(a,B)\ne0$ in the joint
+variables let $H=-\partial_v^2 f\ge0$. Then
+\[
+ H_s-s^{-2}(\Delta_Z H+2\nabla_Z f\cdot\nabla_Z H)
+       =\partial_v^2 W_b(\lambda,sZ)
+                        -2s^{-2}|\nabla_Z\partial_v f|^2 .
+\]
+The first term on the right is nonnegative. On compact
+interior sets $|\nabla_Z\partial_v f|^2\le C H$ by the
+positive semidefinite full matrix $-\nabla^2 f$, with
+derivatives here in $(\lambda,Z)$. Thus an interior zero of
+$H$ would imply, by the strong minimum principle at fixed
+$\lambda$, that $H$ vanishes throughout every earlier slice
+$0<s<s_0$. Indeed from any earlier point one can reach the
+zero by a path increasing in time inside the domain, since
+the slices $s^{-1}\lambda\D$ are convex and nested.
+
+This is impossible. Take a flat containing $B$. On an earlier
+slice choose an outer facet $\alpha(sZ)=\pi\lambda$ with
+$\pi a-s\alpha(B)\ne0$, allowing either sign of a root.
+Such a facet exists since the flat domain is a bounded
+polytope with opposite facets. As one approaches a relative
+interior point from this flat, $\log j(sZ/\lambda)$ contains
+a positive multiple of $\log(\pi\lambda-s\alpha(Z))$
+and the remaining terms have bounded second derivatives in
+the direction $v$. The other terms in \eqref{eq:scaling}
+are smooth there since the Gaussian is evaluated with
+$|sZ/\lambda|$ and the manifold heat kernel is smooth and
+positive. Thus $H$ is unbounded there. Taking $s=1$ proves
+negative definiteness.
+
+At fixed time we obtain the strict upper bound in
+\eqref{eq:sandwich}. For the lower bound Hamilton's estimate
+\cite{H} gives $\Hess_M\log K_t\ge-g/(2t)$ since sectional
+curvature is nonnegative and Ricci is parallel. One may
+start the solution at a positive time and pass to the limit.
+On a totally geodesic flat this makes
+$\log K_t(o,\Exp_o X)+|X|^2/(4t)$ convex. The invariant
+extension argument of Section~\ref{sec:potential} gives
+convexity on the whole tangent domain. Finally
+$\cF_b(\lambda,\cdot)$ is even by the point symmetry at $o$.
+Strict concavity gives \eqref{eq:max} with the stated equality
+case.
+\end{proof}
+
+
+\section{Removing the power at a cut point}\label{sec:boundary}
+\begin{lemma}\label{lem:leading}
+For a simply connected compact symmetric space, the minimizing
+vectors to $y$ form one compact isotropy orbit under the
+stabilizer of both endpoints. Its tangent space at $X$ is
+$\ker(\dd\Exp_o)_X$. With the notation of Theorem~\ref{thm:cut},
+\begin{equation}\label{eq:limit}
+   (4\pi t)^{(d+m)/2}e^{r_y^2/(4t)}K_t(o,y)
+                \longrightarrow \Vol(\Gamma_y)/j_*(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give details of the orbit argument and the constant.
+Compare \cite{SP} and the integration over minimizing vectors
+in \cite{PS}. Each vector in the stated kernel belongs to
+the sum of the root spaces with $|\alpha(X)|=\pi$. It is of
+the form $[A,X]$ for an infinitesimal isotropy $A$ at $o$.
+By equivariance $A$ fixes $y$ infinitesimally too. Thus
+the orbit has the full tangent kernel. It locally exhausts
+the fiber by applying the implicit function theorem to a
+maximal independent set of components of $\Exp_o$.
+
+For connectedness, the cut locus has zero Hausdorff measure
+in dimension $d-1$. Indeed parametrize it by the exponential
+of the boundary faces on a flat acted on by the isotropy
+modulo the centralizer of the flat. These parameter spaces
+have dimension at most $d-1$. At least one nonzero orbit
+direction is killed by the exponential at each outer face,
+so the assertion follows from the area formula. Every small
+coordinate ball about $y$ has connected complement of the
+cut locus within the ball. In Euclidean ball coordinates
+one can join any two points of the complement by two line
+segments, since the cones of intervening bad points from
+either endpoint have zero volume by radial projection.
+The closures in $\overline\D$ of the unique logarithms on
+these punctured neighborhoods are compact connected sets.
+Their nested intersection is $\Gamma_y$, as every minimizing
+vector is approached from inside its own ray. Hence there
+is only one orbit. In particular $m$ and $j_*(X)$ are
+independent of the minimizing vector.
+
+Use the semigroup integral at $t/2,t/2$. The phase after
+removing the shortest Gaussian is
+\[
+    \Psi(z)=\tfrac12(d(o,z)^2+d(z,y)^2)-r_y^2/4
+\]
+in the exponent $-\Psi/t$. Its minima are precisely
+$z=\Exp_o(X/2)$, an embedded copy of $\Gamma_y$. Both
+halves are off the cut and the complementary region outside
+a small tube has a phase gap. Use the local expansion and
+the Gaussian upper bound in \cite[Theorems 1.1 and 3.5]{L}.
+The leading amplitude at $z$ is $j(X/2)^{-2}$ with prefactor
+$(2\pi t)^{-d}$. In a curvature direction of frequency
+$w=|\alpha(X)|$ the Hessian of $\Psi$ has eigenvalue
+$w\cot(w/2)$ by the Jacobi equation, with limit two on
+flat directions. Its kernel is exactly tangent to the
+midpoint manifold. The volume factor on this manifold
+relative to $\dd\Vol_{\Gamma_y}$ is $\pi^{-m}$, since
+the differential of $X\mapsto\Exp_o(X/2)$ scales a resonant
+direction by $\sin(\pi/2)/\pi$.
+
+Integrating the normal Gaussian now multiplies by
+$(2\pi t)^{(d-m)/2}$ divided by the square root of the
+normal determinant. This is the usual Laplace calculation
+in a tube, justified by scaling the normal variable by
+$\sqrt t$ and using a uniform positive lower Hessian bound
+in those variables. For $w<\pi$ the resulting factor in
+\eqref{eq:limit} is
+\[
+       \sqrt2\,\frac{w}{2\sin(w/2)}
+                  (w\cot(w/2))^{-1/2}=\sqrt{w/\sin w}.
+\]
+For $w=\pi$ it is $2(\pi/2)\pi^{-1}=1$. This gives
+\eqref{eq:limit}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}]
+Take a shortest $X$ on a flat and follow the affine line
+\[
+               (\lambda,Z)=(\lambda,(\lambda-\eps)X),
+                                      \qquad\lambda>\eps .
+\]
+The displacement in $Z$ is fixed as $\lambda$ varies.
+As $\eps\downarrow0$, each resonant sine quotient in
+\eqref{eq:D} is asymptotic to $\eps/\lambda$. Thus
+\[
+ \cF_b(\lambda,(\lambda-\eps)X)-\tfrac m2\log\eps
+ \longrightarrow Q_b(\lambda^2,y)-\tfrac m2\log\lambda
+                                       +\log j_*(X).
+\]
+The left side is concave in $\lambda$. Passing to the limit
+proves the same for $R_b(\lambda^2,y)$. In fact the argument
+works jointly on the cone over the relative interior of
+any face, by displacing $Z$ by $-\eps X_0$ for one fixed
+$X_0$ in that face. The limiting expression there includes
+$\log j_*(Z/\lambda)$.
+
+The finite limit at infinity follows from Lemma~\ref{lem:leading}.
+A differentiable concave function with finite limit at infinity
+has nonnegative derivative. A zero derivative would imply
+constancy on a final interval, hence everywhere by analyticity
+of manifold heat in positive time. But the term $-b/\lambda^2$
+forces divergence to minus infinity at zero, since $b>0$
+and heat tends to the reciprocal of the volume. This proves
+strict increase. Differentiating twice in $\lambda$ gives
+$2T R_b''+R_b'\le0$. Restoring the logarithm gives
+\eqref{eq:signs}, and the strict bound \eqref{eq:upper}
+follows from the limit.
+\end{proof}
+
+
+\section{Domination of the entire bridge}\label{sec:bridge}
+We prove Theorem~\ref{thm:Weyl} using a coupling in reverse
+time. A key point is to compare the drifts in simple-root
+coordinates, where the order is coordinatewise, but to
+control the initial error in the Euclidean norm on the flat.
+
+\subsection{The two radial processes}
+The maps $\mu,\mu_0$ are well defined and continuous. For
+$\mu$ use Lemma~\ref{lem:leading} and the fact that an
+isotropy orbit of vectors meets $C$ exactly once. Continuity
+follows by taking subsequences of representatives, which
+on the manifold lie in the compact set $C\cap\overline\D$.
+
+We record why at all interior times, almost surely, the
+two representatives avoid the walls and the first one
+lies in $\D$. In both spaces the singular sets are covered
+by countably many compact patches of smooth submanifolds
+of codimension at least three. Indeed parametrize each
+wall stratum on the flat by its relative interior and
+the action of the isotropy modulo the centralizer of the
+flat. Each root with $\alpha=0$ on that stratum kills its
+$m_\alpha$ orbit directions. For the manifold there are
+also the roots with $|\alpha|=\pi$, with the same loss by
+the Jacobi formula. The rank is constant after separating
+strata by the vanishing conditions. At least one flat
+dimension is lost, and at least two orbit dimensions by
+Lemma~\ref{lem:mult} and (i). For a zero of a multipliable
+root count also its double. More explicitly, the bracket
+argument in Lemma~\ref{lem:mult} gives multiplicity at least
+two for every root that cannot be doubled.
+
+We use the usual continuous bridge laws, see for example
+\cite[Section 2]{Gu}, rescaling Brownian time for generator
+$\Delta$. For a compact patch of codimension $k\ge3$ the expected
+time ordinary Brownian motion spends in its $\delta$-tube
+on a closed time interval away from zero is $O(\delta^k)$
+by boundedness of its transition density there. A hit before
+the end of a slightly shorter interval would give an expected
+occupation at least $c_0\delta^2$ after the hit, conditionally
+by the strong Markov property. Indeed on the compact patch
+there is a uniform positive probability of staying within
+$\delta$ of the hit point for that long, by the local
+coordinate diffusion with bounded coefficients and the
+martingale maximal inequality. Thus the hit probability is
+zero. A bridge is absolutely continuous with respect to
+ordinary Brownian motion up to any time short of its terminal
+time, so the assertion follows on exhausting the interior
+by compact intervals.
+
+Write $\xi_u=\mu(B_{t-u})$, $\zeta_u=\mu_0(E_{t-u})$
+for $0<u<t$, and set
+\[
+ b_0(x)=\sum_{\alpha>0}\frac{m_\alpha\alpha}{\alpha(x)},
+ \qquad F(s,x)=\cF_c(s^{-1/2},s^{-1/2}x).
+\]
+Their stochastic equations in the open chamber have
+respective drifts
+\begin{align}
+ b_M(u,x)&=b_0(x)-\frac{x}{t-u}+2\nabla_x F(t-u,x),\notag\\
+ b_E(u,x)&=b_0(x)-\frac{x}{t-u},\label{eq:drift}
+\end{align}
+and noise $\sqrt2$ times standard Brownian motion in $\fa$.
+Indeed in reverse time each bridge goes to its pole.
+Its generator is the ordinary Laplacian plus twice the
+gradient of the log kernel to the pole at the remaining
+time, acting by directional differentiation. This follows
+by differentiating the transition density
+$K_{v-u}(x,z)K_{t-v}(z,o)/K_{t-u}(x,o)$ at $v=u$.
+Apply the radial operators of Lemma~\ref{lem:pot} to functions
+supported inside the chamber. The compact radial first-order term
+is $b_0+2\nabla\log j$, giving \eqref{eq:drift}. The
+second-order parts are both $\Delta_{\fa}$, which gives
+the stated noise by the Brownian martingale characterization.
+
+We can realize the two processes with exactly the same
+noise. On each path subtract the integrated drift from
+the increments in \eqref{eq:drift} and divide by $\sqrt2$.
+Do this only on compact subintervals of $(0,t)$ and anchor
+the resulting continuous function at $t/2$. Its law for
+each bridge is the law of Brownian increments relative
+to $t/2$, by the calculation on every such interval.
+Disintegrate the two full path laws over this common law
+and take the product of the conditional laws at the same
+noise path. This is possible on the continuous path spaces
+with the topology of locally uniform convergence. The
+noise is a measurable function of each path, and the marginal
+bridge laws are unchanged. This construction requires no
+integrability of either singular drift at the endpoints
+and no assumption about uniqueness for a singular initial
+value.
+
+\subsection{A contracting order-preserving equation}
+Let $C^*=\sum_i\R_{\ge0}\alpha_i$. In the open chamber,
+\[
+       \dd b_0(x)=-\sum_{\alpha>0}
+              m_\alpha\,\frac{\alpha\otimes\alpha}{\alpha(x)^2}
+\]
+is symmetric negative semidefinite. In the basis of simple
+roots it has nonnegative off-diagonal entries. To check
+entry $i,j$ with $i\ne j$, pair the positive roots not
+parallel to $\alpha_j$ by reflection in its wall. In each
+nontrivial pair take $\alpha$ with
+$\langle\alpha,\alpha_j\rangle>0$. Its reflection $\beta$
+is positive with the same $i$th coefficient and multiplicity.
+The inner products with $\alpha_j$ have opposite signs and
+$\alpha(x)>\beta(x)>0$. Thus the pair contributes a
+nonnegative number. Parallel roots have zero $i$th
+coefficient.
+
+By Theorem~\ref{thm:joint}, $F$ is strictly concave in the
+flat variable with negative definite Hessian. It is invariant
+under simple reflections. Along the segment to the reflected
+point the normal derivative vanishes at the midpoint.
+Consequently $-\nabla F(s,x)$ lies in the interior of $C$
+for all interior $x$. Also $\operatorname{int}C\subset
+\operatorname{int}C^*$. Indeed the Gram matrix of the
+simple roots is positive definite with nonpositive
+off-diagonal entries, hence its inverse has nonnegative
+entries and positive diagonal. This follows by expanding
+the inverse in a geometric series after division by a
+sufficiently large positive scalar.
+
+In the coupling above $w=\zeta-\xi$ is continuously
+differentiable on $(0,t)$ and satisfies
+\[
+ w'=A(u)w-2\nabla F(t-u,\xi_u),\qquad
+ A(u)=\int_0^1\dd b_0(\xi_u+v w_u)\dd v-\frac I{t-u}.
+\]
+The homogeneous evolution on every compact interior
+interval is a contraction by the Euclidean squared norm
+identity. It preserves $C^*$ by the off-diagonal signs,
+as is seen by adding a large scalar to the diagonal and
+iterating the integral equation, then removing the scalar.
+Since $w_0\in C^*$, variation of constants starting at
+$\eps$ shows that the distance of $w_u$ from $C^*$ is
+at most $|w_\eps-w_0|$ for every $\eps<u$. Letting $\eps$
+decrease to zero proves membership for every interior
+time on the same event. On $[u/2,u]$ the forcing is
+strictly inside the cone, so variation of constants gives
+strict membership. This proves \eqref{eq:dom}.
+
+Finally $|\zeta|^2-|\xi|^2=\langle\zeta+\xi,w\rangle>0$
+in the interior. The squared norm of the Euclidean bridge
+at original time $s$ has mean $(s/t)^2|A|^2+2ds(1-s/t)$
+by Gaussian conditioning. This proves the assertions in
+(v) and (vi) under (i).
+
+\subsection{The sharp time derivative}
+For any compact symmetric space and real $b$, write
+\begin{equation}\label{eq:shortP}
+ \Pi_b(t,y)=-\partial_t Q_b(1/t,y)
+       = b-\frac{d}{2t}+\frac{r_y^2}{4t^2}
+                                      -\partial_t\log K_t(o,y).
+\end{equation}
+The bridge density and the semigroup law give
+\begin{equation}\label{eq:exactmoment}
+ \Pi_b(t,y)-\E \Pi_b(s,B_s)
+   =\frac{(s/t)^2 r_y^2+2d s(1-s/t)-\E\,d(o,B_s)^2}{4s^2}.
+\end{equation}
+Indeed the last term of \eqref{eq:shortP} at $(s,B_s)$
+has expectation equal to that at $(t,y)$, since acting
+with the Laplacian on the first kernel in a convolution
+differentiates the total heat time.
+
+We also have, for fixed $t,y$ as $s\downarrow0$,
+\begin{equation}\label{eq:early}
+ \E\,d(o,B_s)^2
+      =2ds+4s^2(\partial_t\log K_t(o,y)-h)+o(s^2).
+\end{equation}
+For clarity work in normal coordinates $A$ about $o$.
+Outside a fixed small ball the contribution is exponentially
+small. Inside, after extracting $G_s(A)$ and the endpoint
+normalization, the density is proportional to
+\[
+    j(A)(1+s\,a_1(A)+O(s^2))K_{t-s}(\Exp_o A,y)
+\]
+with smooth $a_1$, by the local heat expansion. Subtract
+$2ds$ before integration. Odd terms vanish and
+\[
+ \int G_s(A)(|A|^2-2ds)A_i A_k\dd A=8s^2\delta_{ik}.
+\]
+The quadratic terms of $K_t$ give $4s^2\Delta_o K_t/K_t$,
+and those of $j$ give $-2s^2\Scal/3$. Taylor remainders
+are $o(s^2)$ by Gaussian moment bounds. This proves
+\eqref{eq:early} also when the final endpoint is on the cut.
+
+Under (vi), \eqref{eq:early} implies $\Pi_h(t,y)\ge0$
+everywhere. Under (i), \eqref{eq:exactmoment} then gives
+$\Pi_h(t,y)>0$ by the strict second moment bound. The diagonal
+expansion gives $\Pi_b(t,o)\to b-h$ as $t\downarrow0$
+(also proved below). Thus $h$ is the smallest possible
+shift, and all $b\ge h$ work under (i).
+
+
+\section{Necessity}\label{sec:necessity}
+At any $X\in\I$ the local expansion takes the form
+\begin{equation}\label{eq:local}
+ Q_b(1/t,\Exp_o X)+\log j(X)
+      = t\left(c-b-\int_0^1 V(uX)\dd u\right)+O(t^2).
+\end{equation}
+Indeed the expansion exists with derivatives by
+\cite[Theorem 1.1]{L}. Locally the conjugated heat equation
+of Lemma~\ref{lem:pot} still applies, irrespective of the
+sign of the potential. Division by the free Gaussian gives
+the drift $-X/t$, so the first coefficient $A$ satisfies
+$(1+X\cdot\nabla)A=c-b-V(X)$. Integration along rays
+proves \eqref{eq:local}. At zero this gives the diagonal
+coefficient $h-b$.
+
+\subsection{Multiplicity one}
+Suppose $M$ is simply connected and a longest root $\beta$
+has multiplicity one on some factor. Its coefficient
+$a_\beta=-|\beta|^2/4$ is negative. Approach the outer face
+$\beta(X)=\pi$ from within $\D$, with other positive roots
+bounded away from $\pm\pi$. For example approach
+$\pi\beta^\sharp/|\beta|^2$ on its radius and take zero
+in other factors. Longest length and Cauchy--Schwarz give
+the required separation. Since
+\[
+         \int_0^1 v(ux)\dd u=\frac1{x^2}-\frac{\cot x}{x},
+\]
+the integral of $V$ in \eqref{eq:local} tends to minus
+infinity. For any fixed $b$ one can therefore choose a
+single interior point with coefficient larger than both
+zero and $h-b$. For all sufficiently small $t$ the left
+side of \eqref{eq:local} is positive and exceeds its
+value at zero. This disproves \eqref{eq:max} as well as
+monotonicity in $T$, because the limit at this point is
+zero after adding $\log j$. Concavity would force
+monotonicity on any terminal interval with finite limit.
+
+\subsection{Two shortest lifts}
+Suppose $M$ is not simply connected. In its universal
+cover take two lifts of $o$ at the shortest positive
+separation $2r$ and a minimizing segment between them.
+The distance is attained by discreteness, properness and
+transitivity of the deck group on the fiber. Let $\tilde y$
+be its midpoint. Both half segments lie strictly before the
+cut on the cover. No lift of $o$ can be closer to $\tilde y$
+than $r$. Up to but excluding the midpoint, the first lift
+is the unique nearest lift, by the triangle inequality.
+
+Write $X$ for the velocity of the first half on $[0,1]$
+projected to $T_o M$. Then $j(X)>0$ and $uX\in\I$ for
+$0\le u<1$. At the projected midpoint $y$ we have
+\[
+       \liminf_{t\downarrow0} j(X)\exp Q_b(1/t,y)\ge2 .
+\]
+Indeed the quotient kernel dominates the two lifted terms
+by periodization, and each has the ordinary local expansion.
+The two half-segment Jacobians agree by the symmetry about
+the midpoint. The expansion on the cover follows also from
+the product of Euclidean and compact factors. For the
+lower bound alone one can use projection of Brownian motion,
+summing the transition measures over two local sheets and
+then using continuity of their densities.
+
+For any fixed sufficiently small $t$, continuity now gives
+$u<1$ near one with
+\[
+ j(uX)\exp Q_b(1/t,\Exp_o(uX))>
+                     \max(1,\exp Q_b(1/t,o)).
+\]
+As before this rules out \eqref{eq:max} and both time
+properties. The point can depend on $t$ in this argument.
+
+This completes Theorems~\ref{thm:class} and \ref{thm:radius}.
+Indeed either obstruction rules out monotonicity even at
+$b=h$ and hence also (vi). The positive implications were
+proved in Theorems~\ref{thm:joint} and \ref{thm:cut} and
+Section~\ref{sec:bridge}.
+
+
+\section*{Checks on spheres and a quotient}
+The accompanying \texttt{verify/check\_time\_concavity.py}
+uses ball arithmetic to check the bracket in
+Section~\ref{sec:constant} and to test the heat inequalities
+independently. On the unit sphere $S^d$,
+\[
+ h=\frac{d(d-1)}6,\qquad c=\frac{(d-1)^2}4,\qquad
+ j(r)=\left(\frac{\sin r}{r}\right)^{(d-1)/2}.
+\]
+Use the spherical harmonic expansion for probability volume
+\[
+ \sum_{l\ge0}
+ \left(\binom{l+d}{d}-\binom{l+d-2}{d}\right)
+ e^{-t l(l+d-1)} P_l(\cos r)
+\]
+with Gegenbauer parameter $(d-1)/2$ and $P_l(1)=1$,
+and only even degrees for real projective space. See
+\cite{NSS,DLMF}. The generating function factors into
+two binomial series at $e^{\pm\mathrm i r}$, so the normalized
+Fourier coefficients are nonnegative with sum one.
+Thus all terms through two derivatives in radius and heat
+time are bounded by
+$2(l+d)^{d+4}e^{-t l(l+d-1)}$, giving geometric tail bounds
+past the selected cutoff.
+
+For the second moment we integrate the product of two
+finite series with an explicit tail error. Averaging the
+second transition over the sphere of radius $x$ about $o$
+replaces $P_l$ by $P_l(\cos x)P_l(\cos r_y)$ by zonal
+projection. Multiply by $\sin^{d-1}x$ and integrate both
+$1$ and $x^2$ against the resulting trigonometric polynomial,
+up to $\pi$ on the sphere or $\pi/2$ on the quotient.
+The first integral with normalized radial volume is checked
+against the endpoint heat kernel.
+
+At $t=1/32$, $s=t/2$, the difference between the right and
+left sides of \eqref{eq:moment} lies in the following
+intervals.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Space & $r_y$ & Second moment difference\\
+\midrule
+$S^2$ & $7\pi/8$ & $(-1.645,-1.644)\,10^{-4}$\\
+$S^3$ & $7\pi/8$ & $(1.135,1.136)\,10^{-17}$\\
+$S^4$ & $7\pi/8$ & $(4.997,4.998)\,10^{-4}$\\
+$\R\mathrm P^3$ & $\pi/2-1/64$ & $(-7.792,-7.791)\,10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checks also cover the Hessian and the antipodal
+normalization for dimensions three through ten. In higher
+rank we test the off-diagonal signs and the contraction
+property in simple-root coordinates by direct rational
+summation on 40 root systems, including all exceptional types. These
+finite checks are separate from the proofs.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This research draft awaits independent peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BL} H.~J.~Brascamp and E.~H.~Lieb,
+\href{https://doi.org/10.1016/0022-1236(76)90004-5}{\emph{On extensions of the
+Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including
+inequalities for log concave functions, and with an application
+to the diffusion equation}}, J. Funct. Anal. \textbf{22}
+(1976), 366--389.
+\bibitem{PS} C.~Caruso, \emph{The sharp four-point heat inequality
+at short times on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f3685438b5fc884b4e450cfa97087648819797ae/paper/price-short.pdf}{revision \texttt{f368543}}.
+\bibitem{WF} C.~Caruso, \emph{A covariance formula for inverse-time
+curvature on $\SU(n)$ and transport of winding laws}, research
+draft (2026), \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/db9943b2d3415f97125048e9b206cbbb6ea1fbcd/paper/winding-flow.pdf}{revision \texttt{db9943b}}.
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical
+Functions}, \href{https://dlmf.nist.gov/18.12.E4}{(18.12.4)}.
+\bibitem{Gu} B.~G\"uneysu, \emph{On the semimartingale property
+of Brownian bridges on complete manifolds}, \arxiv{1604.08351}.
+\bibitem{H} R.~S.~Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix
+Harnack estimate for the heat equation}}, Comm. Anal. Geom.
+\textbf{1} (1993), 113--126.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and
+convolution approximation of the heat kernel}, \arxiv{1607.05152}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels II: symmetric spaces}, \arxiv{1005.4747}.
+\bibitem{NSS} A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
+\emph{Sharp estimates of the spherical heat kernel}, \arxiv{1802.09385}.
+\bibitem{Pr} A.~Pr\'ekopa,
+\href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{\emph{On logarithmic
+concave measures and functions}}, Acta Sci. Math. (Szeged)
+\textbf{34} (1973), 335--343.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in
+the compact Heckman--Opdam setting and the Segal--Bargmann transform},
+\arxiv{1003.2992}.
+\bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
+compact symmetric spaces}, \arxiv{2204.11984}.
+\bibitem{Th} J.~Thompson,
+\href{https://wrap.warwick.ac.uk/id/eprint/79558/1/WRAP_THESIS_Thompson_2015.pdf}{\emph{Submanifold Bridge Processes}},
+Ph.D. thesis, University of Warwick, 2015.
+\end{thebibliography}
+\end{document}
