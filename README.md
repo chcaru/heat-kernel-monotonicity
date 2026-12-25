@@ -119,7 +119,9 @@ embedded SU(m). At **every positive time**, the logarithmic edge
 slope and its inverse-time derivative both have sign **2j−m**.
 The proof compares consecutive degrees and controls simultaneous
 reversals of reflected weights by a differential inequality for
-blocks of zeros. It also bounds the winding mean on a whole
+blocks of zeros. Theorem 7.1 bounds the smallest gap $d$ by
+$3d+\sinh d\ge 8T/n$ and the spread of the interaction potentials
+by **1/8**. The paper bounds the winding mean on a whole
 segment before each left foot, with the reversed comparison
 on the right.
 

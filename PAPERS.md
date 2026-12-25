@@ -253,7 +253,10 @@ After removing the shortest Gaussian, the strict comparison extends
 to an entire segment. The paper computes the exact total change
 of slope, then locates the sign change of the mixed derivative at
 both ends of time. The zero theorem, probability law, contour and
-uniform block estimates are included.
+uniform block estimates are included. Theorem 7.1 sums future
+accelerations to replace the earlier approximation by an equally
+spaced grid. The [gap checks](verify/check_zero_gaps.py) test this
+estimate directly on the Gaussian determinant.
 
 The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
 on the first segment and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)

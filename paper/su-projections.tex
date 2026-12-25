@@ -65,7 +65,8 @@ after removal of the shortest Gaussian and compute the total
 change in slope. We locate the sign change of the mixed derivative
 asymptotically at both ends of time. A single argument in all degrees uses conditional
 winding means, a contour in a strip and estimates for blocks of
-moving zeros. For $j=1$ a Lean~4 proof establishes $\E L_1<1$ up to
+moving zeros. We bound the spread of the interaction potentials
+by summing future accelerations over half a period. For $j=1$ a Lean~4 proof establishes $\E L_1<1$ up to
 and including the projection, its mixed derivative identity
 and the sharp slope and ratio ranges for the normalized
 Gaussian coefficient. It also gives a strict rise of the
@@ -337,9 +338,9 @@ integrals on a contour where a primitive takes real values. This allows us to co
 zeros with a common kernel. Several reflected pairs may have
 weights in the unfavorable order. Lemma~\ref{lem:cost} uses the force across the boundary
 of the same block to bound the cost of each such reversal. The
-final estimates hold uniformly in the degree, using a quantitative
-approximation near the uniform grid and monotonicity of the gaps
-to continue the bound.
+final estimates hold uniformly in the degree, using a
+bound on the spread of the gaps obtained by summing the forces
+over half the sites and integrating to infinity.
 
 This paper combines the earlier first-edge and multiple-edge
 arguments \cite{M,Feet}. The proof below includes the determinant,
@@ -1680,6 +1681,88 @@ $\dot U_s\ge0$. From the endpoint velocities,
  0\le U_s\le \frac{(2s-1+e)(1-2D)}n<1 .
 \end{equation}
 
+\subsection*{A bound from future accelerations}
+We first give estimates uniform in the number of sites. Set
+\[
+ d_-=X_{h+1}-X_h,\qquad d_+=X_0-X_{-1},\qquad
+ L(y)=\frac{e^{-y}}{(1-e^{-y})^2}=\frac1{4\sinh^2(y/2)} .
+\]
+Thus $-4L'=f$. The gaps $d_-,d_+$ are respectively the smallest
+and largest in the period. Indeed reflection at each singleton
+in $0,\ldots,h$ makes its right gap at most its left one.
+At the remaining singletons the comparisons reverse.
+The same statements hold for distances to the $k$th neighbors,
+for every $k\ge1$. In particular $d_-$ is concave and $d_+$ convex,
+by the signs of the accelerations.
+
+\begin{theorem}\label{thm:pressure}
+The gap estimates
+\begin{equation}\label{eq:press}
+ L(d_-)-L(d_+)\le\frac{1}{2n}\sum_{i=0}^h(1-\dot X_i)
+     \le\frac18,\qquad
+           3d_-+\sinh d_-\ge 8T/n
+\end{equation}
+hold at every positive time. For all $i$,
+$|g_i-i-1/2|\le L(d_-)-L(d_+)$. For $0\le l\le h$ one has
+\begin{equation}\label{eq:press2}
+ 0\le n b_{h-l}\le\frac18+
+ \min\left(l+\frac{1+e}2-D,\ (l+1)\min\left(1,\frac1{8L(d_-)}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Sum the accelerations over $i=0,\ldots,h$.
+Every difference of forces in \eqref{eq:force} is nonnegative.
+The terms with $k=1$ telescope, giving
+\[
+                  \sum_{i=0}^h \ddot X_i\ge f(d_-)-f(d_+).
+\]
+Fix $T$ and consider any positive differentiable concave function $a$ on the
+positive time axis with $d_-\le a\le d_+$, including $d_-$ itself.
+Undated values and derivatives below refer to $T$.
+At $T+r$, $r\ge0$, the lower gap is at most $a+r\dot a$,
+and the upper gap at least $d_++r\dot d_+$, where $\dot d_+\ge 2/n$
+by the initial data. Necessarily $\dot a\ge0$, and equality
+would make the integral of the displayed lower bound infinite.
+Integration to infinity now gives
+\begin{equation}\label{eq:future}
+ 4\left(\frac{L(a)}{\dot a}-\frac{L(d_+)}{\dot d_+}\right)
+ \le \sum_{i=0}^h (1-\dot X_i)
+ \le \frac{(h+1)(n-h-1-2D)}{n}\le \frac n4 .
+\end{equation}
+The middle inequality uses the initial velocities.
+Taking $a=d_-$ and using $\dot d_-\le2/n$ proves the
+first comparison in \eqref{eq:press}. More generally,
+\[
+ \frac{n\dot a}2\ge\frac{L(a)}{L(d_+)+1/8}
+                  \ge\frac{L(a)}{L(a)+1/8}.
+\]
+For $a=d_-$ this gives
+$(3+\cosh d_-)\dot d_-\ge 8/n$, proving the other bound
+by integration from zero.
+
+Take $a=(X_{h+1}-X_{h-l})/(l+1)$.
+It is concave by the singleton signs, and lies between
+$d_-$ and $d_+$. Since $u_{h+1}\le0$, \eqref{eq:future} yields
+\[
+ \frac{n u_{h-l}}{2(l+1)}
+ \le 1-\frac{n\dot a}2
+ \le \frac{1/8}{L(d_+)+1/8}\le\min\left(1,\frac1{8L(d_-)}\right).
+\]
+Also $\dot X_{h-l}\le1$. It remains to bound the regular part.
+Each distance to a $k$th neighbor lies between $kd_-$ and $kd_+$,
+so the absolute correction in \eqref{eq:g} is at most
+\[
+ \sum_{k\ge1}\big(c_0(kd_-)-c_0(kd_+)\big)
+   =\sum_{r\ge1}\#\{k\ge1:k\mid r\}(e^{-rd_-}-e^{-rd_+})
+   \le L(d_-)-L(d_+)
+\]
+by geometric expansion. The correction is nonpositive on
+the left, giving \eqref{eq:press2}.
+\end{proof}
+
+\subsection*{An estimate from past accelerations}
+
 \begin{lemma}\label{lem:cost}
 For $1\le s\le h$, put $z_s=e^{-G_s}$ and
 $\nu_s=2+\one_{\{s=1,\ e=0\}}$. Then
@@ -1688,8 +1771,6 @@ $\nu_s=2+\one_{\{s=1,\ e=0\}}$. Then
  \frac{\sqrt{z_s(1+2z_s)}}{\sqrt{\nu_s}(1-z_s)^2}
             (1-e^{-\delta_s}).
 \end{equation}
-If $z_s\le1/6$, the factor $1+2z_s$ may be replaced by
-$1+7z_s/2$.
 \end{lemma}
 
 \begin{proof}
@@ -1726,44 +1807,24 @@ The same block whose weights
 gain from the right gap controls the excess length of its
 reflected gap.
 
-Put $z=e^{-g}$. For an integer $k\ge1$,
+Put $z=e^{-g}$, $p=c_0(g)$, $u=1-e^{-d}$, so
+$L(g)=p(1+p)$ and $c_0(g+d)=p(1-u)/(1+pu)$.
+Since $g,g+d$ are gaps, Theorem~\ref{thm:pressure} gives
 \[
- 2\int_0^d(1-e^{-ky})\dd y
-    \ge \min(k,3)(1-e^{-d})^2 .
+ p-c_0(g+d)\le L(g)-L(g+d)\le 1/8,\qquad
+ 1+pu=\frac{1+p}{1+c_0(g+d)}\le9/8 .
 \]
-It suffices to differentiate for $k=1,2,3$, using
-$1-u^3\ge3u(1-u)$ on $[0,1]$, and then use monotonicity in $k$.
-By \eqref{eq:force} the right side of \eqref{eq:energy} is at least
-\[
- 4(1-e^{-d})^2\sum_{k\ge1}k^2\min(k,3)z^k
- =\frac{4z(1-e^{-d})^2}{(1-z)^4}
-      (1+4z+z^2-16z^3+14z^4-4z^5).
-\]
-On $[0,1/2]$ the polynomial exceeds or equals $1+2z$, since
-the difference factors as $z(1-2z)(2+5z-6z^2+2z^3)$.
-On $[0,1/6]$ it is at least $1+7z/2$ by dropping the positive
-fourth power and bounding the negative terms. Since $B_s\ge U_s/2$,
-this proves both claims for $z\le1/2$.
-
-For $z>1/2$, $0<g<\log 2$. The function $g^3 f(g)$ is
-decreasing, as follows by differentiating
-$v^3\cosh v/\sinh^3 v$ at $v=g/2$.
-Indeed $3\sinh v\cosh v-3v-2v\sinh^2v$ has derivative
-$4\sinh v(\sinh v-v\cosh v)<0$ and vanishes at zero.
-Thus $g^3 f(g)\ge24(\log2)^3>79/10$. Put $r=d/g$.
-Using $f(g+y)\le f(g)(1+y/g)^{-3}$ gives
-\[
- \nu_s U_s^2\ge g f(g)\frac{r^2(3+2r)}{(1+r)^2}.
-\]
-The last fraction increases with $r$. At $r=1/3$ the right
-side is at least $(79/10)(11/48)/(7/10)^2>3$,
-impossible by \eqref{eq:ub}. Hence $(3+2r)/(1+r)^2\ge33/16$,
-so $\nu_s U_s^2\ge16d^2/g^4$. Finally
-\[
- \frac{4z(1+2z)g^4}{(1-z)^4}
- =4(e^g+2)\left(\frac{g}{2\sinh(g/2)}\right)^4\le16 .
-\]
-Use $1-e^{-d}\le d$ to finish.
+Using $d\ge u+u^2/2$, evaluate the integral to obtain
+\begin{align*}
+ \frac1{4L(g)}\int_0^d(f(g)-f(g+y))\dd y
+ &= (1+2p)d-1+\frac{1-u}{(1+pu)^2}\\
+ &\ge u^2\left(\frac{1+2p}2+
+    \frac{2p+3p^2+(1+2p)p^2u}{(1+pu)^2}\right)\\
+ &\ge \frac{u^2}2(1+p)(1+3p).
+\end{align*}
+In the last line $(1+pu)^2\le2$ suffices.
+Since $(1+p)(1+3p)=(1+2z)/(1-z)^2$ and $B_s\ge U_s/2$,
+\eqref{eq:energy} proves \eqref{eq:price}.
 \end{proof}
 
 \section{From blocks to a scalar inequality}\label{sec:reduce}
@@ -1850,232 +1911,58 @@ for \eqref{eq:layers} to prove
  2\sqrt{\nu_s}\, \mathfrak h(v,z)\sum_{l=s}^h (n b_{h-l}) M_{l-s}\le n
  \qquad (1\le s\le h).
 \end{equation}
-When $z\le1/6$ we may replace $1+2z$ by $1+7z/2$ in
-\eqref{eq:H}. We always have
-\[
- \mathfrak h(v,z)\le 2\sqrt{\frac{z}{1+2z}},
- \qquad \mathfrak h(v,z)\le \frac{(1+v)^2}{2}\sqrt{\frac{z}{1+2z}} .
-\]
-
-\section{A bound at the uniform grid}\label{sec:grid}
-
-We now supply the estimates in \eqref{eq:scalar}. This section
-is a quantitative version of the two-mode limit for the zeros.
-Set
-\[
- \tau=\frac{\pi^2(n-1)}{T},\quad A_*=2\log n+5,\quad
- N=n^2e^{-\tau},\quad G_{\min}=\min_i(X_{i+1}-X_i).
-\]
-
-\begin{lemma}\label{lem:grid}
-If $N\le e^{-4}$, then
-\[
- \left|X_i-\frac{2i+1+2D}{n}T\right|\le\frac{2T}n N .
-\]
-In particular for all $T>0$,
-\begin{equation}\label{eq:mingap}
- G_{\min}\ge\frac{\gamma_n}{\max(\tau,A_*)},
- \qquad \gamma_n=\begin{cases}14&n=4,5,\\16&n\ge6.\end{cases}
-\end{equation}
-For $\tau\ge A_*$ one has $0\le n b_{h-l}\le4\tau N$
-for $1\le l\le h$.
-\end{lemma}
-
-\begin{proof}
-At a zero write $\xi=X_i/(2T)-D/n$. The alternant expansion
-of \cite[Section 7]{ZC} gives
-\begin{equation}\label{eq:alternant}
- 0=\sum_{d_0\le\cdots\le d_{n-1}} c_d S_d\,
- e^{-\pi^2 \mathcal D(d)/T}\exp(-2\pi i\xi\sum d_i)
-\end{equation}
-with integer $d_i$, where
-\begin{align*}
- c_d&=\prod_{i<k}\left(1+\frac{d_k-d_i}{k-i}\right),\qquad
- |S_d|\le c_d,\\
- \mathcal D(d)&=\sum_i d_i(d_i-1)+
-               \sum_{l=1}^{n-1}l(n-l)(d_l-d_{l-1}).
-\end{align*}
-Here is the normalization explicitly. First take distinct turns
-$y_k$, center them by subtracting their mean and put
-$u_k=\exp(2\pi i (y_k-\bar y))$. A common shift of the turns
-by $b$ translates the log zeros by $2Tb$ by completing the
-square. At a zero Poisson summation as in
-Appendix~\ref{sec:detproof} gives ordered frequencies
-$\nu_i=-n/2+i+d_i$. The Wronskian of the frequency exponentials
-contributes their Vandermonde, whose ratio to the one at $d=0$
-is $c_d$. The difference of the squared norms is $\mathcal D(d)$.
-Dividing the determinant in the turns by the same leading term
-leaves
-\[
- S_d=\frac{\det[u_k^{i+d_i}]_{i,k=0}^{n-1}}
-           {\det[u_k^i]_{i,k=0}^{n-1}} ,
-\]
-a Schur polynomial times a determinant power.
-Its modulus is at most its value $c_d$ at all ones, by
-nonnegative coefficients. Thus these bounds hold at confluence.
-The two constant lists $0,1$ contribute $1+e^{-2\pi i n\xi}$.
-
-Let $a_l=l(n-l)/(n-1)$. Then
-\[
- c_d\le\prod_{l=1}^{n-1}\binom nl^{d_l-d_{l-1}},\qquad
- \binom nl\le n^{a_l}.
-\]
-For the first bound split $d$ into a constant and unit steps
-and use $1+x+y\le(1+x)(1+y)$ in each factor. A single step
-telescopes to $\binom nl$. For the second bound the sequence
-$\log\binom nl-a_l\log n$ vanishes at zero and one, is
-symmetric, and its second differences
-$2\log(n)/(n-1)-\log(1+1/l)-\log(1+1/(n-l))$
-increase up to the middle. Thus its first differences start
-at zero and decrease then increase up to the middle, where the
-central one is zero in odd degree. In even degree the first
-difference into the middle cannot be positive, since then the
-second difference at the middle would be negative and hence
-all earlier ones negative. This proves the bound.
-
-For fixed jumps $d_l-d_{l-1}$ sum over the common integer shift.
-By H\"older the contribution from $\sum_i d_i(d_i-1)$ is
-bounded by
-\[
- \sum_{k\in\Z}e^{-\pi^2 n k(k-1)/T}
- \le 2+\frac{2e^{-2\tau}}{1-e^{-2\tau}}\le 2.001.
-\]
-The nonconstant lists therefore have total absolute contribution
-at most $2.001(\prod_l(1-N^{a_l})^{-1}-1)$. For $l\le n/2$
-one has $a_l\ge(l+2)/3$ for $n\ge4$. Consequently
-\[
- \log\prod_l(1-N^{a_l})^{-1}
- \le\frac{2N}{(1-N^{1/3})(1-N)}<2.78 N
- \qquad(0<N\le e^{-4}).
-\]
-The remaining constant lists contribute at most
-$2e^{-2\tau}/(1-e^{-2\tau})$. Adding the two bounds, using
-$e^{2.78N}-1\le 2.78N/(1-2.78N)$ and $n\ge4$, gives a
-total below $6N$. Thus $|\cos(\pi n\xi)|\le3N<\sin(\pi N)$.
-Since the limiting grid point is $(i+1/2)/n$ and the neighborhoods
-are disjoint, continuity fixes the label and proves the first claim.
-
-When $\tau\ge A_*$, $N\le e^{-5}$. Thus
-$G_{\min}\ge(1-2N)2T/n\ge\gamma_n/\tau$. For larger $T$
-use Lemma~\ref{lem:gaps} from the time with $\tau=A_*$.
-For $i=h-l$ write $p_i=X_i-(2i+1+2D)T/n$. This displacement
-is convex, nonnegative and has derivative $u_i\ge0$. Evaluate
-at $T'=T\tau/(\tau-1)$, where $N$ becomes $\exp(1)N$, to get
-\[
- \tfrac n2 u_i\le\frac{n p_i(T')}{2(T'-T)}
-                        \le\exp(1)\tau N .
-\]
-For the regular part in \eqref{eq:b}, the left and right
-distances to the $k$th site differ by at most $4(2T/n)N$
-and both are at least $kG_{\min}$. Since
-$|c_0'(v)|=1/(4\sinh^2(v/2))\le1/v^2$,
-\[
- |g_i-i-1/2|\le 4(2T/n)N\sum_{k\ge1}(kG_{\min})^{-2}
-             \le 7N/G_{\min}.
-\]
-Together with \eqref{eq:mingap} this gives the stated estimate.
-\end{proof}
+We will use $\mathfrak h(v,z)\le2\sqrt{z/(1+2z)}$.
 
 \section{The uniform comparison}\label{sec:sum}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-It remains to verify \eqref{eq:scalar}. Suppose first that
-$\tau\ge A_*$. Then $2\sqrt{\nu_s}\,\mathfrak h(v,z)\le4$ and
-$\sum M_i\le1+4/(\exp(G_{\min})-1)\le 1+4\tau/14$.
-By Lemma~\ref{lem:grid} the left side divided by $n$ is at most
+We verify \eqref{eq:scalar} directly from
+Theorem~\ref{thm:pressure}. Fix $s$, abbreviate $z=z_s$ and put
 \[
- 16\tau n e^{-\tau}(1+4\tau/14)<1.
+ A=\min\left(1,\frac{(1-z)^2}{8z}\right),\quad
+ B=4\sqrt{\frac{\nu_s z}{1+2z}}\le4,\qquad
+ W_0=1,\quad W_r=(1+z)^2z^r\quad(r\ge1).
 \]
-Indeed this decreases for $\tau\ge A_*$, and at $A_*$ it
-decreases with $n\ge4$ and is below $7/10$ at four.
+Since $G_s\ge d_-$, \eqref{eq:press2} gives
+\[
+ n b_{h-s-r}\le (s-1)A+(r+2)A+1/8
+ \qquad(0\le r\le h-s).
+\]
+Multiply by $B W_r$, which dominates the corresponding factor
+in \eqref{eq:scalar}. We allocate $2(s-1)$ to the first term
+over all $r$, then $4$ at $r=0$ and $2$ at every $r\ge1$
+for the rest. The total is $2(s-1)+4+2(h-s)=n-e\le n$.
 
-For $\tau\le A_*$ put
+For the first term we need only consider $s\ge2$,
+so $\nu_s=2$. Then
 \[
- Q=\exp(-\gamma_n/A_*),\qquad p=\frac{Q}{1-Q},\qquad
- C=\frac{Q}{(1-Q)^2},
+ B A\sum_{r\ge0}W_r
+   =4\sqrt{\frac{2z}{1+2z}}\,A\frac{1+2z^2+z^3}{1-z}<2 .
 \]
-\[
- J(a)=(a+C)(1+(1+Q)^2p)+(1+Q)^2 C .
-\]
-Here $Q$ denotes a scalar. By \eqref{eq:mingap},
-$z\le Q$ and $v\le Q^{s-1+e/2}$. Since
-$\dot X_{h-l}\le1$, the regular part of \eqref{eq:b} gives
-\begin{equation}\label{eq:cap}
- n b_{h-l}\le l+\frac{1+e}2-D+
-       \sum_{k\ge1}\frac{Q^k}{1-Q^k}\le l+\frac{1+e}2+C .
-\end{equation}
-Thus the sum in \eqref{eq:scalar} is at most
-$J(s+(1+e)/2)$ by geometric summation.
+Indeed for $z\le1/9$ put $A\le1$ and evaluate the increasing
+upper bound at $1/9$. For $z\ge1/9$ use the other bound for $A$
+and $(1-z)(1+2z^2+z^3)=1-z(1-z)^2-z^4\le1$ to obtain
+$1/\sqrt{2z(1+2z)}\le9/\sqrt{22}$.
 
-In degrees four and five $h=1$, so only the first term occurs.
-At four $Q<1/6$, and the sharpened version of \eqref{eq:H}
-gives a left side at most
-\[
- 4\sqrt{3}\sqrt{\frac{1/6}{1+7/12}}\,(3/2+6/25)<4.
-\]
-At five $Q<1/5$, $v\le\sqrt Q$.
-Using $\mathfrak h(v,z)\le(1+v)^2\sqrt{z/(1+2z)}/2$ gives the
-upper bound $\sqrt{2}(3/2)^2(2+5/16)/\sqrt7<5$.
+At $r=0$ the remaining bound on $n b_{h-s}$ after
+subtracting $(s-1)A$ is $2A+1/8$. It is also
+at most $1/(4z)$ since $2(1-z)^2+z\le2$.
+For $\nu_s=2$ and $z\le1/8$ use $B\le4/\sqrt5$ and
+$2A+1/8\le17/8$. At $z\ge1/8$ we have $B/(4z)\le8/\sqrt5$ in this case. For $\nu_s=3$ we have $s=1$, $e=0$.
+In this case \eqref{eq:press2} gives $n b_{h-1}\le13/8$.
+When $z\le1/6$ multiply by $B\le\sqrt6$ to get a value below $4$.
+When $z\ge1/6$ the bound $B/(4z)\le\sqrt{27/2}$ already suffices.
 
-For $n\ge6$ we use three elementary bounds, whose verification follows.
-\begin{align}
- 4\sqrt{3}\sqrt{Q/(1+2Q)}\,J(3/2)&< n
-                    &&(n\ge6),\label{eq:one}\\
- 4\sqrt{2}\sqrt{Q/(1+2Q)}\,J\left(2+\frac{5(1+Q)}{6(1-Q)}\right)
-                    &< n &&(n\ge12),\label{eq:two}\\
- C+p &< 3n/50 &&(n\ge12).\label{eq:three}
-\end{align}
-
-If $s=1$ and $e=0$, use \eqref{eq:one} directly. If $s=1$
-and $e=1$, we have $v\le\sqrt Q$ and $\nu_s=2$.
-When $Q\le1/2$, the factor $(1+v)^2/4$ is at most $3/4$,
-and $J(2)/J(3/2)\le4/3$, so \eqref{eq:one} still suffices.
-When $Q>1/2$ we have $C>2$, whence
-$J(2)/J(3/2)\le8/7$ and $(8/7)\sqrt{2/3}<1$.
-
-Let $s\ge2$. When $v\le1/5$, use $M_i\le(1+vz)^2 z^i$
-even at $i=0$. By \eqref{eq:cap} and \eqref{eq:H} the left
-side of \eqref{eq:scalar} is at most
-\[
- \sqrt{\frac{2z}{1+2z}}\frac{(1+v)^2(1+vz)^2}{1-v^2z}
-   \left(s+1+C+\frac z{1-z}\right).
-\]
-Since $s+1\le n/2$, for $n\ge12$ use \eqref{eq:three} and
-$\sqrt{2/3}(6/5)^4(25/24)(1/2+3/50)<1$.
-For $6\le n\le11$ one has $z\le Q<1/5$ and $C+p<9/16$.
-The same bound with $\sqrt{2/7}$ in place of $\sqrt{2/3}$
-and $9/(16n)$ in place of $3/50$ suffices.
-Finally $v>1/5$ requires $n\ge12$. Since $v\le Q^{s-1}$,
-\[
- s+1<2+\frac{\log 5}{-\log Q}
- \le 2+\frac{5(1+Q)}{6(1-Q)}
-\]
-by $\log5<5/3$ and $-\log Q\ge2(1-Q)/(1+Q)$.
-Now \eqref{eq:two} proves the assertion.
-
-For completeness we check the three scalar bounds for real
-$n$ on the indicated rays. Put $x=Q$, so $x>3/20$ and
-\[
- \frac{\dd x}{\dd\log n}=\frac{x(\log x)^2}{8}
-                   \le\frac{(1-x)^2}{8}.
-\]
-For the square $B(x)$ of each left side it suffices to check
-$16-(1-x)^2B'(x)/B(x)>0$, so the ratio to $n$ decreases
-before squaring as well. For the first two, after clearing
-positive denominators, the signs are the signs of
+Finally, for $r\ge1$ one has
 \begin{align*}
- &42x-3-4x^2+155x^3+307x^4-290x^5+36x^6+165x^7-24x^8,\\
- &240x-17+46x^2+571x^3+1433x^4-1084x^5-406x^6+425x^7-56x^8.
+  B W_r\big((r+2)A+1/8\big)
+  &\le \frac{(1+z)^2}2\big((r+2)z^{r-1}(1-z)^2+z^r\big)\\
+  &\le \frac{(1+z)^2}2\big(3(1-z)^2+z\big)\le 2 .
 \end{align*}
-Both are positive by grouping powers on $3/20\le x\le1$.
-For the second, $571x^3+1433x^4$ alone dominates all the
-negative powers of degrees five through eight. For the third
-the sign is that of $9x-4x^2-1>0$.
-At $n=6$ use $Q<156/1000$ in \eqref{eq:one} to get a
-left side below $5.83$. At $n=12$ use $Q<202/1000$ in
-\eqref{eq:two} and \eqref{eq:three} to get left sides below
-$11.46$ and $0.58$. All decimal bounds here are outward
-rational inequalities.
+The expression in the first parentheses involving $r$ decreases
+with $r$, since $((r+3)z-(r+2))(1-z)\le z$.
+The last inequality follows from
+$4-(1+z)^2(3(1-z)^2+z)=(1-z)(1+4z^2+3z^3)$.
 
 We have proved \eqref{eq:scalar}, hence \eqref{eq:target}.
 By Theorem~\ref{thm:arc} the weighted sum in
@@ -2973,8 +2860,23 @@ displayed quotient.
 
 On the shell $\lambda_0=L$ we have $P\ge(n-1)L$,
 $L^2/2+P\le C_\lambda\le nL(L+n)$ and
-$\log d_\lambda\le P\log(n)/(n-1)$ by the unit-step bound of
-Lemma~\ref{lem:grid}. By the Schur monomials
+$\log d_\lambda\le P\log(n)/(n-1)$.
+Indeed, decompose the list $\lambda$ into initial segments of ones.
+The bound $1+a+b\le(1+a)(1+b)$ for $a,b\ge0$ shows that
+the dimensions multiply to an upper bound on $d_\lambda$,
+while $P$ adds. For a single segment of length $l$, the
+dimension telescopes to $\binom nl$, and $P=l(n-l)$. Put
+$a_l=l(n-l)/(n-1)$. The sequence
+$\log\binom nl-a_l\log n$ vanishes at zero and one, is
+symmetric, and its second differences
+$2\log(n)/(n-1)-\log(1+1/l)-\log(1+1/(n-l))$
+increase up to the middle. Thus its first differences start
+at zero and decrease then increase up to the middle, where the
+central one is zero in odd degree. In even degree the first
+difference into the middle cannot be positive, since then the
+second difference at the middle would be negative and hence
+all earlier ones negative. This proves the bound.
+By the Schur monomials
 $|\partial_D\chi_\lambda|\le2\pi n L d_\lambda$.
 There are at most $(L+1)^{n-2}$ terms. Thus for
 $a=t(n-1)-2\log n>0$ a common shell bound for heat and its

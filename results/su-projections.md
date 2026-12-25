@@ -1,6 +1,6 @@
 # A mixed derivative of heat on all consecutive central edges of SU(n)
 
-[Paper](../paper/su-projections.pdf) · [Source](../paper/su-projections.tex) · [Lean statements](../lean/FirstFootStatement.lean) · [Integral and coefficient checks](../verify/audit_su_projections.py)
+[Paper](../paper/su-projections.pdf) · [Source](../paper/su-projections.tex) · [Lean statements](../lean/FirstFootStatement.lean) · [Integral and coefficient checks](../verify/audit_su_projections.py) · [Gap checks](../verify/check_zero_gaps.py)
 
 This combines the [first projection](su-mean.md) and the
 [extension to every projection](su-feet.md) in one paper.
@@ -49,6 +49,26 @@ The [order theorem](su-order.md) gives uniqueness of each location
 on the entire edge for every degree and time. Their strict ordering
 and motion are proved in [degrees 4 through 12](su-motion.md).
 
+## Spacing of the zeros
+
+Theorem 7.1 takes the smallest and largest gaps $d_-,d_+$ between
+consecutive logarithmic zeros. With $L(y)=1/(4\sinh^2(y/2))$ it gives
+
+$
+L(d_-)-L(d_+)\le 1/8,\qquad 3d_-+\sinh d_-\ge 8T/n .
+$
+
+These bounds hold for every $0<D<1/2$. Summing the accelerations
+on the left of the row makes the nearest forces telescope.
+The two extreme gaps bend in opposite directions. Integrating
+the force bound along their tangent lines to infinity gives a
+bound on the potential difference in terms of the remaining
+change in velocity. Combining it with the energy accumulated by
+a reflected block up to the same time bounds the losses where
+the reflected weights reverse order. This
+replaces the grid approximation and the degree estimates of the
+[previous proof](https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf).
+
 ## Proof map
 
 1. Appendix A derives positivity, real zeros and their equations of
@@ -62,7 +82,7 @@ and motion are proved in [degrees 4 through 12](su-motion.md).
 3. Sections 4–6 turn the order into phase bounds and a contour for
    the weights. Sections 5–6 temporarily shift the coefficient of
    interest to index one. The residuals keep their original values.
-4. Sections 7–10 compare blocks of reflected pairs. The force on a
+4. Sections 7–9 compare blocks of reflected pairs. The force on a
    block bounds the sum of the losses where the reflected weights
    have the unfavorable order. The final inequality is uniform in n.
 5. Appendix A.4 computes three powers of T in the shortest lifts.
@@ -77,6 +97,7 @@ Run from the repository root with Python 3.12, python-flint 0.9.0,
 mpmath 1.3.0 and SymPy 1.14.0.
 
 ```text
+python verify/check_zero_gaps.py
 python verify/audit_su_projections.py
 python verify/check_su_feet_bounds.py
 python verify/check_su_feet_characters.py
@@ -86,7 +107,16 @@ python verify/audit_su_mean.py
 python verify/audit_su_feet.py
 ```
 
-The new script expands the first m rows of the confluent determinant
+The gap check verifies the algebra in the energy and the final
+comparison, then brackets 792 zeros on 96 rows in degrees
+4, 5, 6, 7, 8, 9, 12 and 15. It tests the pressure and speed
+inequalities for 372 spans and the weighted bounds for 276 blocks.
+It uses Arb with tail estimates and the zero count in the paper.
+The velocities and regular parts are evaluated directly from the
+determinant and its derivatives. The older `check_su_feet_bounds.py`
+checks the grid argument of the earlier extension.
+
+The integral script expands the first m rows of the confluent determinant
 by a column mask, the sum of lifts and the sum of $k(k-1)/2$.
 For a mark $l$ in the last row and total cost $h$ from all rows
 a term is an integer polynomial in $T,l+D$ times
