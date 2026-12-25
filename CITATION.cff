@@ -32,7 +32,7 @@ abstract: >-
   on coroot tori, strictly positive jump rates on the center,
   bounds on central log ratios and their gradients, a large-time
   proof of Price's four-point inequality on compact connected groups
-  with simple Lie algebra and on semisimple central quotients,
+  with arbitrary bi-invariant metrics, including central quotients,
   the leading logarithmic comparison and its sharp matrix Harnack bound,
   the optimal error exponent, a strictness criterion
   for Hurwitz minors, signed heat minors, ordered minima for corrected

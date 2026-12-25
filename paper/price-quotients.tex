@@ -3,7 +3,7 @@
 \usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Four-point heat inequalities on central quotients of compact groups},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={The four-point heat inequality at large times on every compact connected Lie group},pdfauthor={Chris Caruso}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -14,7 +14,7 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \begin{document}
-\title[Heat inequalities on central quotients]{Four-point heat inequalities on central quotients\\ of compact groups}
+\title[Heat inequalities on compact connected groups]{The four-point heat inequality at large times\\ on every compact connected Lie group}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
@@ -31,19 +31,19 @@ character expansion, four-point inequality}
 \newcommand{\cL}{\mathcal L}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
 \begin{abstract}
-We prove the four-point heat inequality asked about by Price for
-all sufficiently large heat times on compact connected semisimple
-Lie groups with arbitrary bi-invariant metrics. This includes
-quotients in which several simple factors are coupled through
-the center. The proof also allows a connected center of dimension
-one, and of higher dimension for almost every central metric.
-We identify the equality cases and obtain a sharp matrix Harnack
-inequality. The leading expression for the logarithmic comparison
-is a positive sum over representations which cannot be split over
-disjoint sets of factors. The proof combines a strict Casimir
-estimate, two disjoint paths in a graph of factorizations, and
-a character expansion of the logarithm.
+For every compact connected Lie group with bi-invariant metric
+we prove the four-point inequality asked about by Price for all
+sufficiently large heat times, simultaneously for all points.
+We characterize equality by the metric product decomposition
+and obtain a sharp matrix Harnack inequality. The logarithmic
+comparison is asymptotic, with uniform exponentially small relative
+error, to a positive sum over representations that cannot be
+factored at equal or lower total Casimir. The main cancellation
+argument uses cuts of a graph of representations. It allows
+arbitrary central quotients, including those coupling several
+simple factors to a torus with orthogonal frequencies.
 \end{abstract}
 \maketitle
 
@@ -61,25 +61,13 @@ simply connected cover of the derived group. The metric lifts
 to a product since distinct ideals in this decomposition are
 orthogonal by invariance.
 
-We allow any metric on the simple factors. On the torus we
-assume that
-\begin{equation}\label{eq:generic}
-       \langle \nu,\mu\rangle\ne0
-       \quad\text{for all nonzero dual lattice vectors }\nu,\mu .
-\end{equation}
-The pairing is the inverse metric on frequencies. There is no
-condition in center dimension zero or one. In higher dimensions
-the excluded inverse metrics lie in countably many proper
-hyperplanes, a set of measure zero.
-
-Split the indices of \eqref{eq:cover} into the finest blocks
-over which $F$ is a direct product of subgroups on the individual
-blocks. Equivalently, draw a hyperedge for the support of each
-irreducible representation of $G$ that cannot be factored
-nontrivially over disjoint supports, and take connected components.
-We prove this description below. Write $G_B$ for the group on
-block $B$ and $g_B$ for a point's projection there. Thus
-$G=\prod_B G_B$ is a metric product.
+There is no restriction on the inverse metric on torus
+frequencies or on the scales of the simple factors. Write
+$G=\prod_B G_B$ for the finest decomposition as a metric
+direct product of connected Lie groups. The blocks are
+indecomposable for such products. We give the intrinsic
+description in Section~2. Write $x_B$ for the projection
+of a point $x$ and $d_B$ for distance on the block.
 
 Let $K_t$ be the heat kernel from $e$ for the generator $\Delta$
 with Haar probability measure. Define
@@ -96,7 +84,7 @@ The two products on the left then use $c$ and its geodesic
 reflection $bc^{-1}b$ about $b$.
 
 \begin{theorem}\label{thm:main}
-Under \eqref{eq:generic} there is $t_0<\infty$ such that for
+For every $G$ as above there is $t_0<\infty$ such that for
 every $t\ge t_0$ and $x,y\in G$, \eqref{eq:price} holds.
 Equality holds exactly when for each block $B$ at least one
 of $x_B,y_B$ is the identity. In fact there are $c,C>0$ such
@@ -107,10 +95,8 @@ that for those times
 \end{equation}
 \end{theorem}
 
-No commutativity condition on the two displacements is needed.
-In particular the theorem covers every compact connected
-semisimple group, all its central quotients, and all unitary groups.
-It does not give a uniform starting time over metrics or groups.
+No commutativity condition on the displacements is needed.
+The starting time can depend on the group and the metric.
 
 \begin{corollary}\label{cor:matrix}
 In this time range every positive heat solution defined for
@@ -137,20 +123,28 @@ tori at every time. The proof in \cite{S} works at large times
 for simple Lie algebras. It retains the linear terms from
 the character expansion of heat. Here a central quotient can
 make that approximation unsuitable even at arbitrarily large
-times. For example, two representations on disjoint supports
+times. For example, two representations that do not meet
 may have a tensor product at precisely the sum of their Casimirs.
 Its contribution cancels a term from the logarithm. Such
 cancellations can involve several factorizations of the same
 representation.
 
-We use the real tensor product idea of \cite{S} at an intersection
-of supports. A graph argument then passes to chains of such
-intersections. We give the details, including the representation
-comparison, so the present argument can be read independently.
-We leave open the unrestricted time range in higher rank
-and the general case with orthogonal central frequencies coupled
-to nonabelian factors.
+We use the real tensor product idea of \cite{S} to compare
+representations with a common simple factor or nonorthogonal
+frequencies. Section~4 treats paths of these interactions.
+Sections~5 and~6 use inclusion--exclusion over cuts to prove
+that the only surviving terms at leading order are single
+representations of a specified kind. The argument does not
+assume that orthogonality to a frequency persists on splitting
+it into orthogonal summands. Such an assumption would fail even
+for simple examples on a square lattice. A previous version
+\cite{Q} treated semisimple quotients and generic central metrics
+by a different partition argument. The present proof is
+self-contained apart from standard representation and heat theory.
 
+The theorem leaves open the full positive time range on compact
+groups in general, and the large-time question for arbitrary
+compact symmetric spaces.
 \section{The leading sum}
 
 Use $\pi,\sigma,\lambda$ for complex irreducible unitary
@@ -167,29 +161,84 @@ example \cite[Section~2]{Me}. We use discreteness with finite
 multiplicities and convergence of the heat trace and its time
 derivatives at each positive time.
 
-On the cover each representation is a tensor product.
-Its labels are the nontrivial factor representations, a frequency
-for the torus if present. Its support consists of the corresponding
-indices. The product of the label characters on $F$ must be
-trivial for descent. Here a label character on $F$ is the scalar
-central action, pulled back to $F$ by the appropriate projection.
-A subset of the labels is called admissible when it meets this
-same descent condition. Dimensions, normalized characters and
-Casimirs respectively multiply, multiply and add on disjoint
-supports. Call $\pi\ne\one$ an \emph{atom} if the full label set
-has no nonempty proper admissible subset. Every nonempty
-admissible set partitions into atoms. We allow several such
-partitions.
+\subsection*{Factorizations and costs}
+On the cover each irreducible has one frequency $\nu_\pi$
+of $G_0$ and a label at each simple site where it acts
+nontrivially. A label is an irreducible representation of that
+simple factor. Denote the set of such sites by $I_\pi$.
+On $F$ all these actions are scalar. The condition for descent
+is that their scalar characters, including the frequency, have
+product one. Frequencies include the $2\pi$ in the exponential,
+so the cost is
+\begin{equation}\label{eq:cost}
+          c_\pi=|\nu_\pi|^2+\sum_{i\in I_\pi}c_{\pi_i}.
+\end{equation}
+A factorization of $\lambda$ is a list of nontrivial descending
+irreducibles with pairwise disjoint \emph{simple} sites,
+whose simple labels together give those of $\lambda$ and
+whose frequencies sum to $\nu_\lambda$. It realizes $\lambda$
+as a tensor product. Its cost is the sum of the individual
+Casimirs and need not equal $c_\lambda$.
 
-This proves the block description in Section~1. Indeed $F$ is
-the intersection of kernels on the cover of the descending
-representations, since representations separate points.
-The atoms suffice for this intersection. Thus if their supports
-fall in separate blocks, $F$ splits accordingly. Conversely if
-$F$ splits, the labels in any single block of a descending
-representation are admissible. Each index occurs since the
-quotient has finite kernel on the cover. These arguments also
-prove existence and uniqueness of the finest splitting.
+Call $\lambda\ne\one$ an \emph{atom} if there is no factorization
+of length at least two and cost at most $c_\lambda$. For a
+two-factor split this cost condition says that the two frequencies
+have nonnegative inner product. It suffices to test pairs. Indeed
+in any forbidden longer list with frequencies $v_i$ one has
+$\sum_i\langle v_i,\nu_\lambda-v_i\rangle\ge0$ by
+\eqref{eq:cost}. Split off a member with nonnegative pairing.
+The remaining product cannot be trivial since then that one
+member would already have cost $c_\lambda$.
+On a flat torus the atoms are exactly
+the nonzero frequencies which cannot split into two nonzero
+frequencies having nonnegative inner product. In the semisimple
+case the test is simply the absence of a nonempty proper
+subset of the labels satisfying descent.
+
+For a nontrivial $\lambda$ choose a factorization of least cost
+and among those one of greatest length. Both choices are finite
+problems by discreteness and the positive first cost. Call such
+a list optimal. Each member is an atom by substitution. Moreover
+the different members have pairwise nonnegative frequency inner
+products, since two with negative inner product could be combined
+at strictly less cost, deleting the trivial representation if it
+occurs. A trivial $\lambda$ has the empty optimal list.
+
+Say that $\pi$ and $\sigma$ \emph{meet} if
+\[
+ I_\pi\cap I_\sigma\ne\varnothing\qquad\text{or}\qquad
+                    \langle\nu_\pi,\nu_\sigma\rangle\ne0 .
+\]
+In particular every nontrivial irreducible meets itself.
+
+\subsection*{Blocks}
+Take the connected components of the graph of atoms joined
+when they meet. A simple site can occur in only one component.
+The spans of frequencies of different components are orthogonal.
+Every simple site occurs, and these spans fill the dual of the
+central Lie algebra. Indeed all irreducibles factor into atoms,
+and the descending representations separate points of $G$.
+
+To see the metric product assertion, use the universal cover,
+replacing $G_0$ in \eqref{eq:cover} by its Lie algebra. Split
+this Euclidean factor according to the frequency spans under
+the metric identification, grouping each space with the simple
+sites in its component. Each atom acts on just one block.
+The kernel of the covering is the intersection of all atom
+kernels by point separation and factorization. Thus it is the
+direct product of the respective block kernels. Taking the
+quotient gives the asserted metric product, with compact factors.
+There are only finitely many blocks.
+
+Conversely any metric direct product of connected groups splits
+the simple ideals and the central space orthogonally. Its
+irreducible representations factor over the product with
+additive costs, and these factors have disjoint simple sites.
+Hence each atom acts on only one factor. Atoms on distinct
+factors cannot meet, proving fineness and uniqueness of the
+block description. This argument uses intrinsic central
+frequencies on the universal cover, so it is independent of
+the choice of finite cover.
 
 Define, for any unitary representation,
 \[
@@ -233,16 +282,10 @@ We work with one block for the proof. Both sides add over blocks.
 The key point is the restriction to atoms, even though the
 expansion \eqref{eq:pw} uses all representations.
 
-\section{An intersection of two supports}\label{sec:pair}
-
-Two nontrivial representations in this section are irreducibles
-whose supports intersect. A representation may be paired with
-itself. The strict sign in the next result uses
-\eqref{eq:generic} only if the intersection consists of the
-torus index alone.
+\section{A comparison for two representations}\label{sec:pair}
 
 \begin{proposition}\label{prop:pair}
-Let $\pi,\sigma$ have intersecting supports. Let $\mathcal D$
+Suppose $\pi,\sigma$ meet. Let $\mathcal D$
 be the constituents with $c_\lambda<c_\pi+c_\sigma$ of the four
 tensor products obtained by taking $\pi$ or its dual and
 $\sigma$ or its dual. Then $\mathcal D$ is nonempty and
@@ -255,8 +298,8 @@ For each $\lambda\in\mathcal D$ we have
 \begin{equation}\label{eq:pass}
                     a_\pi(x)\lesssim a_\sigma(x)+a_\lambda(x).
 \end{equation}
-If $\pi,\sigma$ are atoms, every atomic part of a partition
-of any such $\lambda$ meets both $\supp\pi$ and $\supp\sigma$.
+If $\pi,\sigma$ are atoms, every member of an optimal
+factorization of such a $\lambda$ meets both $\pi$ and $\sigma$.
 \end{proposition}
 
 Use $V,W$ for the realifications. Write $\lieG$ for the Lie
@@ -328,7 +371,8 @@ the lines of the two frequencies under the metric identification.
 This follows because a toral action is scalar and kills the
 nonzero space in question exactly at frequency zero on that
 direction. The other projections lie on disjoint simple supports.
-Condition \eqref{eq:generic} proves the claim again.
+The two frequencies have nonzero inner product by hypothesis,
+which proves the claim again.
 
 Identifying functionals with vectors, the maps
 $H\mapsto\langle a',\dd\pi(H)a\rangle$ for $a\in S,a'\in V$
@@ -386,22 +430,31 @@ $\lambda$ displacement, the second is bounded by the full
 second-factor displacement times $\sqrt{d_\pi}$. This gives
 \eqref{eq:pass} since duals leave $a_\pi$ unchanged.
 
-Finally, on a site used only by $\pi$ the constituent retains
-the $\pi$ label, with the same global choice of dual. If an
-atomic part missed $\sigma$, it would therefore be an admissible
-nonempty subset of $\pi$ or its dual, proper because the
-supports intersect. This contradicts atomicity. Interchange
-the inputs for the other assertion.
+Finally suppose $\pi,\sigma$ are atoms. Any constituent $\lambda$
+has frequency $\alpha+\beta$, with $\alpha,\beta$ those of one
+choice of $\pi$ or its dual and $\sigma$ or its dual.
+Suppose an optimal factor $\delta$ of $\lambda$ misses $\sigma$.
+Its simple sites occur only in the first input and retain the
+corresponding labels. Its frequency $v$ satisfies
+\[
+        \langle v,\alpha-v\rangle
+          =\langle v,\nu_\lambda-v\rangle\ge0
+\]
+by orthogonality to $\beta$ and optimality. The remaining simple
+labels of the first input with frequency $\alpha-v$ descend,
+by cancellation on $F$. They and that frequency cannot together
+give the trivial representation, since the first input meets
+$\sigma$. This splits the first input at no greater cost,
+contrary to atomicity. Interchange the inputs to finish.
 \end{proof}
-
 \section{Chains of atoms}\label{sec:paths}
 
 A path is a list $P_1,\ldots,P_k$ of atoms with consecutive
-supports intersecting. Repetitions are allowed. Its cost is
+atoms meeting. Repetitions are allowed. Its cost is
 $\sum c_{P_i}$. In a single block the graph of atoms is
-connected. A finite family of atoms has faithful direct sum:
-take a finite faithful family of irreducibles and partition each
-into atoms. Such a family exists by compact Lie group linearity,
+connected. To obtain a faithful direct sum of finitely many
+atoms, factor each member of a finite faithful family of
+irreducibles. Such a family exists by compact Lie group linearity,
 or by Peter--Weyl, first separating the Lie algebra and then
 the remaining finite kernel.
 
@@ -443,8 +496,10 @@ Suppose first that the path has at least three vertices, starting
 $A,B,D$. If $A$ meets $D$, remove $B$ and improve the cost by a
 fixed amount without changing endpoints. This is impossible.
 Otherwise take a lower constituent $\lambda$ for $A,B$ in
-Proposition~\ref{prop:pair}. Since $B$ meets $D$ at a site missed
-by $A$, $\lambda$ retains this site. Partition $\lambda$ into
+Proposition~\ref{prop:pair}. It meets $D$. Indeed it retains any
+simple site shared by $B,D$, since $A$ misses $D$. In the
+frequency case its pairing with $\nu_D$ is that of $\nu_B$
+up to sign. Choose an optimal factorization of $\lambda$ into
 atoms $Q_i$. All meet both $A,B$, and some $Q_j$ meets $D$.
 
 If some $Q_i$ misses $D$ with $c_{Q_i}\ge c_A$, then $i\ne j$
@@ -460,8 +515,7 @@ The maximizing expression would be at most a constant times
 $e^{-\eta t}M$, a contradiction for large $t$.
 
 It remains to treat a maximizing pair $A,B$, of cost $s=c_A+c_B$.
-Apply \eqref{eq:pair} and partition each lower constituent into
-atoms. In \eqref{eq:basic}, all single $l$ terms after multiplication
+Apply \eqref{eq:pair} and choose an optimal factorization of each lower constituent. In \eqref{eq:basic}, all single $l$ terms after multiplication
 by $e^{-st}$ contribute at most a constant times $e^{-\eta t}H$.
 This includes $l_A,l_B$. The trivial constituent contributes zero.
 For two distinct parts $Q_i,Q_j$ of one lower constituent, put
@@ -472,216 +526,239 @@ $W=e^{-st} a_{Q_i}(x)a_{Q_j}(y)$. Then
           \big(e^{-(c_A+c_{Q_j})t}a_A(x)a_{Q_j}(y)\big).
 \end{align*}
 The two parentheses are path expressions, since each part meets
-both original supports. Each is bounded by a constant times $M$,
+both original atoms. Each is bounded by a constant times $M$,
 using \eqref{eq:far} if the new path costs more than $R$.
 The first factor is at most $e^{-\eta t}$. Divide by $M$ to get
 $W\lesssim e^{-\eta t}M$. Sum and absorb this last contribution
 to conclude.
 \end{proof}
 
-\section{Several partitions of the same labels}\label{sec:graph}
 
-Fix a nontrivial irreducible $\lambda$ with index set $I$ and
-the labels on that set. An atom on $I$ now means an admissible
-atomic subset with these particular labels. Consider the graph
-of all such atoms, with edges at nonempty intersections. In
-this section assume this graph is connected. Use $s=c_\lambda$.
+\section{Cancellation by cuts}\label{sec:cuts}
 
-A mark will be either a designated site in $I$ or a list of
-unit complex numbers $u_i$ on $I$. For a subset $A$ put
+Expand the formal logarithm using \eqref{eq:pw}. Each ordered list
+of $k$ nontrivial irreducibles contributes a product of characters
+and dimensions with coefficient $(-1)^{k-1}/k$ and cost the sum
+of the $k$ costs. At each bounded cost there are finitely many
+terms. Group terms with the same cost $s$, total frequency $\nu$
+and multiset of simple labels, recording the site of each label.
+The listed representations can repeat a site. At fixed data
+the product of dimensions and the product of normalized
+characters are each fixed. The latter is a normalized character
+$\phi$ of a possibly reducible tensor product with one frequency
+$\nu$. Denote the sum of the numerical coefficients by $b$.
+
+If the data at cost $s$ come from a single atom of that cost,
+then $b=1$. Any other contributing list would have to give a
+factorization of that atom at cost $s$, since there is at most
+one occurrence per simple site in this case. We now analyze
+every other group of terms with $b\ne0$.
+
+\subsection*{An additive group for the labels}
+Distinguish all occurrences of simple labels, even equal ones,
+by indices $1,\ldots,N$. Let $\Lambda$ be the frequency lattice.
+In $\Lambda\oplus\Z^N$ take the subgroup $\mathcal A$ defined by
+the descent condition. This means that the torus character times
+the product of the $N$ central label characters raised to the
+respective integer powers is trivial on $F$.
+The total is $h=(\nu,1,\ldots,1)\in\mathcal A$.
+
+Call $u\in\mathcal A$ allowed if the last $N$ entries are zero
+or one, with at most one entry equal to one per simple site.
+An allowed element specifies an irreducible, with its occurrences
+now distinguished. Its cost $c(u)$ is given by \eqref{eq:cost}.
+In particular zero is allowed at cost zero. Use formal symbols
+$X^u$ with multiplication by addition of indices, and put
+\begin{equation}\label{eq:series}
+       Z=\sum_{u\ {\rm allowed}} q^{c(u)}X^u .
+\end{equation}
+The real powers of $q$ simply record cost. In $\log Z$ the
+coefficient of $q^s X^h$ is $b$ times the product of the
+factorials of the multiplicities of equal labels at the same
+site. Indeed for every ordered list there are precisely this
+many bijections to its occurrences. This also covers $N=0$.
+
+Let $\mathcal P$ consist of all allowed elements specifying
+atoms of cost strictly below $s$, with their chosen occurrences.
+This set is finite. For every list contributing to $q^s X^h$
+each member can be replaced by an optimal factorization,
+assigning its occurrences to the resulting parts. All parts
+lie in $\mathcal P$, and the sum of their costs is at most $s$.
+Indeed this is clear for a list of length at least two.
+A singleton in the cases under consideration is not an atom,
+so it too has a proper optimal factorization.
+
+\begin{lemma}\label{lem:cuts}
+Let $\mathcal X,\mathcal Y\subset\mathcal P$ have the property
 \[
- f_A(u)=1-\Rea\prod_{i\in A}u_i .
+ h\notin\langle\mathcal P\setminus\mathcal X\rangle,\qquad
+ h\notin\langle\mathcal P\setminus\mathcal Y\rangle ,
 \]
-For a site mark $p$ the score of $A$ is $\one_{\{p\in A\}}$.
-For a phase mark it is $f_A(u)$. Use $f_A$ for either score
-when the mark is specified. For each partition of $I$ into
-atoms some part has score at least $f_I/|I|^2$. For phases
-this follows from $2f_A=|1-\prod_{i\in A}u_i|^2$ and telescoping.
-
-\begin{lemma}\label{lem:two}
-For two marks with positive scores on $I$ there is a path
-of atoms on $I$, possibly a single atom, with cost at most $s$.
-The first and last atoms have respective scores at least a
-fixed positive fraction of the two full scores. The fraction
-depends only on $|I|$.
+where brackets denote the subgroup generated in $\mathcal A$.
+If the coefficient of $q^s X^h$ in $\log Z$ is nonzero then
+there is an atom path in $\mathcal P$ from $\mathcal X$ to
+$\mathcal Y$ of cost at most $s$. A single vertex is permitted.
 \end{lemma}
 
 \begin{proof}
-Choose a partition and a part for each mark as just described.
-If the parts agree we are done. Otherwise join them by a path
-with the fewest vertices in the intersection graph.
-Nonconsecutive vertices are disjoint. Thus the odd vertices
-can all be included in one partition of $I$ into atoms, and
-the even vertices in another. Indeed the remaining labels on
-each side have product character one on $F$, so can be partitioned.
-
-Draw a bipartite graph on the two partitions with an edge for
-each shared site between a left part and a right part. Take
-the component containing the chosen path. Its left and right
-parts cover the same site set $J$, so the total cost of the
-vertices, counting both sides, is $2c_J\le 2s$.
-
-Removing any one vertex leaves this component connected. For
-example remove a left part $A$. In any remaining component,
-the right parts cover all sites of its left parts together with
-a subset of $A$. That subset is nonempty since the component
-was attached to $A$. It is admissible by cancelling the central
-characters of the left parts against the right parts. Two
-components would therefore split $A$, contrary to atomicity.
-The proof for the other side is identical.
-
-Each mark has at least two vertices of score at least a fixed
-fraction of its full score in this component. For sites use the
-two ends of the site edge. For phases start with the selected
-vertex. The phase product over the left parts equals that over
-the right parts, both being the phase of $J$. The phase of
-the selected vertex is therefore a product of those on the
-other vertices or their inverses. Another vertex has score at
-least the selected score divided by $(2|I|)^2$.
-
-If these two sets of high scoring vertices intersect, use the
-common vertex alone. Otherwise there are two vertex-disjoint
-paths from one set to the other. Indeed no single vertex can
-separate the two sets, even allowing deletion of endpoints.
-This is the two-path case of the vertex form of Menger's theorem.
-For an elementary proof, split each vertex into an entrance and
-an exit with one unit of capacity between them. Give the graph
-arcs in both directions capacity two, as well as the arcs from
-a new source to the first set and from the second set to a new
-sink. Augment by unit paths using reverse arcs for flow already
-sent. If the flow stops below two, the vertices reachable in
-the residual network give a cut of capacity at most one,
-contradicting the deletion property. Extract two paths from
-the integral flow. Their costs sum to at most $2s$, so one
-costs at most $s$.
-\end{proof}
-
-\subsection*{From two elements to phases}
-Fix lifts of $x,y$ to the cover. For a site choose orthonormal
-eigenbases $u'_i,v'_j$ of the label matrices at $x,y$, with
-eigenvalues $u_i,v_j$, respectively. For dimension $d$ choose
-a pair of eigenvalues with probability
-$|\langle u'_i,v'_j\rangle|^2/d$ on the index pair $(i,j)$.
-The marginal laws on indices are uniform. Make these choices
-independently at each site, writing $u,v$ for the resulting
-two phase lists. For any admissible subset $A$ the normalized
-trace identities are
-\begin{equation}\label{eq:coupling}
- \mathbb E f_A(u)=a_A(x),\qquad
- \mathbb E f_A(v)=a_A(y),\qquad
- \mathbb E\big[f_A(u) f_A(v)\big]=l_A(x,y) .
-\end{equation}
-Indeed the tensor eigenbases have squared overlaps given by
-the products of the individual squared overlaps. The normalized
-trace of the product of the two Hermitian deficits is $l_A$,
-by \eqref{eq:HS}. For different subsets $A,B$ we also have
+Suppose no such path exists. For $P\in\mathcal P$ let $d(P)$
+be the minimum cost from $\mathcal X$ to $P$, excluding the
+last vertex $P$. Use $+\infty$ for an unreachable vertex.
+The interval
 \[
-             \mathbb E\big[f_A(u)f_B(v)\big]
-                          \le d_\lambda a_A(x)a_B(y)
+                       [d(P),d(P)+c(P)]
 \]
-since the joint law is bounded by $d_\lambda$ times the product
-of its marginals. The use of squared overlaps is what permits
-noncommuting $x,y$.
+is taken to be empty in the latter case. Meeting vertices are
+either both unreachable or have intersecting intervals, by
+appending one to a path ending at the other. Every
+$P\in\mathcal X$ has $d(P)=0$, and every $P\in\mathcal Y$
+has $d(P)+c(P)>s$.
 
-\begin{corollary}\label{cor:passage}
-When the graph on $I$ is connected the following hold.
-\begin{enumerate}
- \item For any two sites there is an atom path of cost at most
- $s$ with endpoints containing the prescribed sites.
- \item For a given site $p$, $a_\lambda(x)$ is bounded up to
- a constant by the sum of $a_A(x)$ over atoms $A$ from which
- some atom path of cost at most $s$ ends at a part containing $p$.
- \item If $\lambda$ is not an atom and $s\le R$, then for some
- $\epsilon>0$,
- \[
-                    e^{-st} l_\lambda(x,y)\lesssim e^{-\epsilon t}H
- \]
- for all sufficiently large times, in the setting of Section~4.
-\end{enumerate}
-\end{corollary}
-\begin{proof}
-For the first assertion take site marks. For the second use
-one phase mark and one site mark, bounding the selected score
-by a sum over all possible first vertices before taking expectation.
-For the third use two phase marks. Bound the product of the two
-full scores by a constant times the sum of endpoint score products
-over possible paths. Single vertices give $l_A$ by
-\eqref{eq:coupling}. All have $c_A<s$ since $\lambda$ splits.
-For longer paths with distinct endpoints use the bound by product
-marginals and then \eqref{eq:M} and Lemma~\ref{lem:chain}.
-Only finitely many paths enter. When the two scores are witnessed
-on the same atom a single vertex always suffices.
+Take a finite set of cuts in $(0,s)$, one in each open component
+remaining after removing all interval endpoints. For a cut $r$
+put
+\[
+ U_r=\langle P:d(P)+c(P)<r\rangle,\qquad
+ V_r=\langle P:d(P)>r\rangle ,
+\]
+using vertices of $\mathcal P$. The simple sites used by the
+generators on the two sides are disjoint and their frequencies
+mutually orthogonal. Thus $U_r+V_r$ is a direct sum. Neither
+side contains $h$, by the conditions on the two terminal sets.
+Also $U_r$ increases and $V_r$ decreases with $r$.
+
+For every ordered list contributing to the coefficient, the
+intervals of its optimal parts cannot cover $(0,s)$. Indeed
+they have total length at most $s$, and some part lies in
+$\mathcal Y$ because the parts sum to $h$. Its interval is
+either empty or has positive length outside $(0,s)$. Thus the
+length available inside is strictly below $s$. Some chosen cut
+lies in a gap. At this cut every original list member belongs
+to $U_r+V_r$, by summing the parts on the two sides.
+We have used optimal factors only to establish coverage by
+events of the form
+\[
+   \text{every member of the original list belongs to }U_r+V_r .
+\]
+Membership allows an arbitrary split in the two subgroups.
+
+Restrict \eqref{eq:series} to a subgroup $W$ by retaining allowed
+elements in $W$, and denote the result by $Z_W$. For one cut
+we have $Z_{U_r+V_r}=Z_{U_r}Z_{V_r}$. In fact the two components
+of an allowed element are allowed separately, since they use
+disjoint simple sites and already satisfy descent. Conversely
+every such pair sums to an allowed element. Costs add by
+orthogonality. This factorization persists for intersections.
+For cuts $r_1<\cdots<r_k$ write $U_i=U_{r_i}$, $V_i=V_{r_i}$.
+Then
+\begin{equation}\label{eq:refine}
+ \bigcap_{i=1}^k (U_i+V_i)
+   =U_1\ \oplus\
+          \bigoplus_{i=1}^{k-1}(V_i\cap U_{i+1})\
+                    \oplus\ V_k .
+\end{equation}
+Indeed if $w=u_i+v_i$ for every $i$, then
+$u_{i+1}-u_i=v_i-v_{i+1}$ lies in $V_i\cap U_{i+1}$
+by nesting. Telescope. The reverse inclusion follows by summing
+on either side of each cut. Any two summands are separated by
+one cut, so they have disjoint simple sites and orthogonal
+frequencies. This proves directness as well as factorization of
+the restricted series into the series for the summands.
+
+Now apply ordinary inclusion--exclusion to the cut events on
+ordered lists with the signed logarithm weights. The sum for
+any nonempty intersection of events is the coefficient of
+$q^s X^h$ in $\log Z_W$ for the left side $W$ of
+\eqref{eq:refine}. By the factorization, this logarithm is
+a sum of logarithms for the summands. No summand contains $h$,
+so every such coefficient vanishes. All lists were covered,
+a contradiction.
 \end{proof}
 
-\section{Expansion of the logarithm}\label{sec:log}
+\section{From phases to heat}\label{sec:heat}
 
-For a nontrivial irreducible $\lambda$ with label set $I$ as
-above define the integer
-\begin{equation}\label{eq:weights}
- b_\lambda=[z_I]\log\left(\sum_{A\ {\rm admissible}} z_A\right),
- \qquad z_A=\prod_{i\in A}z_i ,
+We explain how the subgroup condition in Lemma~\ref{lem:cuts}
+applies to the real character comparison. Continue with fixed
+data $s,h$ of a group of terms with $b\ne0$, other than the
+single atom case. For a character $\theta$ of the additive
+group $\mathcal A$ put
+\[
+                         f_\theta(u)=1-\Rea\theta(u).
+\]
+There is a constant $\kappa>0$ depending only on the data so
+that if $f_\theta(h)>0$, the set
+\[
+         \mathcal X_\theta
+             =\{P\in\mathcal P:f_\theta(P)\ge\kappa f_\theta(h)\}
+\]
+satisfies $h\notin\langle\mathcal P\setminus\mathcal X_\theta\rangle$.
+Indeed for each subset of $\mathcal P$ generating $h$ choose
+one integer expression for $h$. Let $J\ge1$ bound the sums of
+absolute coefficients in these finitely many expressions.
+For each expression,
+\[
+      |1-\theta(h)|\le J\max_{P\ {\rm used}}|1-\theta(P)|
+\]
+by telescoping on the unit circle, so $\kappa=J^{-2}$ works.
+
+Apply Lemma~\ref{lem:cuts} to two such phase tests. For any
+$\theta,\psi$,
+\begin{equation}\label{eq:paths}
+ f_\theta(h) f_\psi(h)
+ \le \kappa^{-2}\sum_{P_1,\ldots,P_k}
+            f_\theta(P_1) f_\psi(P_k),
 \end{equation}
-using a formal logarithm with constant term zero. The empty set
-is admissible. Expanding the logarithm gives a sum over partitions
-into admissible sets with weight $(-1)^{k-1}(k-1)!$ for $k$ parts.
-In particular $b_\lambda=1$ for an atom. If the graph of all
-atomic subsets of $I$ is disconnected, then $b_\lambda=0$.
-Indeed each admissible set is a union of disjoint atoms, so
-the polynomial factors over the disjoint site sets of the
-components, and its logarithm has no term using every site.
+summing over paths in $\mathcal P$ of cost at most $s$.
+Zero on the left is harmless. This estimate precedes averaging
+and has no dependence on the sizes of the two deficits.
 
-Conversely, by exponentiating \eqref{eq:weights} and extracting
-the square-free coefficient, the sum over all admissible
-partitions of $I$ of the products of the $b$'s of their parts
-is one. Thus with $z(\lambda)=b_\lambda d_\lambda^2
-e^{-c_\lambda t}\phi_\lambda$ one has the expansion
-\begin{equation}\label{eq:gas}
- K_t=\sum_{\mathcal U}\ \prod_{\lambda\in\mathcal U}z(\lambda),
+\subsection*{Squared overlaps}
+Fix lifts of $x,y$ to the cover. At each simple label occurrence
+choose orthonormal eigenbases $a_i,b_j$ for the two actions,
+with eigenvalues $u_i,v_j$. In dimension $d$ select an index
+pair $(i,j)$ with probability $|\langle a_i,b_j\rangle|^2/d$.
+The marginal laws are uniform. Make the choices independently
+at all occurrences, including repeated labels at the same site.
+Let $\theta,\psi$ evaluate a frequency at the two lifted torus
+points respectively, and use the selected eigenvalues $u_i,v_j$
+on the corresponding integer coordinates. This defines two
+random characters of $\mathcal A$ by restriction.
+
+For any allowed $P$ the normalized trace identities are
+\begin{equation}\label{eq:coupling}
+ \mathbb E f_\theta(P)=a_P(x),\qquad
+ \mathbb E f_\psi(P)=a_P(y),\qquad
+ \mathbb E\big[f_\theta(P)f_\psi(P)\big]=l_P(x,y).
 \end{equation}
-including the empty family and otherwise using unordered
-families of nontrivial irreducibles with pairwise disjoint supports.
-Indeed a family labels one irreducible and the coefficients
-for a fixed labeling sum to its weight in \eqref{eq:pw}.
-One may use the identity formally to any bounded total cost.
-
-In the formal logarithm of \eqref{eq:gas}, with $z(\lambda)$
-first treated as independent variables, every nonzero monomial
-uses a connected list for the support intersection graph,
-allowing repetitions. To prove this, set all unused variables to
-zero. If the graph splits, the new sum factors and the logarithm
-has no mixed coefficient. The coefficient of any single
-variable is one.
+The last identity follows because tensor eigenbases have
+squared overlaps given by products of the individual squared
+overlaps. In each representation the normalized trace of the
+product of the two Hermitian deficits $I-\Rea U$ is the
+quantity $l$ of \eqref{eq:HS}, with $\Rea U=(U+U^*)/2$.
+At $h$ the same calculation gives
+$\mathbb E[f_\theta(h)f_\psi(h)]=\cL_{x,y}\phi$, even if $h$
+repeats a site. For any allowed $P,Q$ we also have
+\[
+             \mathbb E\big[f_\theta(P)f_\psi(Q)\big]
+                 \le d\, a_P(x)a_Q(y),
+\]
+where $d$ is the product of all simple label dimensions in
+the data. Indeed the joint law of all the index pairs is bounded
+by $d$ times the product of its two marginal laws. This coupling
+is what allows the proof to handle noncommuting $x,y$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:leading}]
-First work through cost $R$. For one variable the atom terms
-give $H$ exactly. The other surviving one-variable terms
-are bounded by a constant times $e^{-\epsilon t}H$ after
-applying $\cL_{x,y}$, by Corollary~\ref{cor:passage}.
-For a connected list $\lambda_1,\ldots,\lambda_k$ with
-$k\ge2$ and all $b_{\lambda_i}\ne0$, write $s=\sum c_{\lambda_i}$.
-Applying $\cL_{x,y}$ to the product of normalized characters
-gives $l$ for the tensor product. Use \eqref{eq:basic}.
-Every single $l_{\lambda_i}$ costs strictly less than $s$,
-and the one-variable estimates apply.
-
-For a term $a_{\lambda_i}(x)a_{\lambda_j}(y)$, $i\ne j$,
-choose a simple path of occurrences between these vertices
-in the list graph. At each consecutive intersection mark one
-shared site. In each internal representation the two marks
-can be joined by an atom path of cost at most the Casimir of
-that representation. At the first representation use the second
-part of Corollary~\ref{cor:passage} to bound $a_{\lambda_i}(x)$
-by the indicated sum. Do the same at the last representation
-for $y$, reversing those paths. Concatenation gives atom paths
-with at least two vertices and cost at most $s$, because both
-sides of each joining step contain the shared site. We retain
-both occurrences even if equal. Hence
-\[
-     e^{-st}a_{\lambda_i}(x)a_{\lambda_j}(y)\lesssim M.
-\]
-Lemma~\ref{lem:chain} again applies. Since there are only
-finitely many terms up to $R$, the errors have a common
-exponential gain.
+Work in a single block, and first through cost $R$.
+The single atom terms give $H$ exactly. For any other group
+of terms of cost $s\le R$ with $b\ne0$ use \eqref{eq:paths}
+and take expectations. For a one-vertex path $P$, after
+multiplication by $e^{-st}$, \eqref{eq:coupling} gives
+$e^{-st}l_P$. This is exponentially small relative to $H$
+since $c_P<s$. For longer paths the product marginal bound
+and $s\ge\sum_i c_{P_i}$ give at most a constant times $M$,
+so Lemma~\ref{lem:chain} applies. All constants, multiplicities
+and strict gaps involve finite sets at this cutoff, so there
+is a common exponential gain.
 
 For completeness, truncate the true logarithm by cost using
 the power series in $K_t-1$ and \eqref{eq:pw}. This is absolutely
@@ -699,9 +776,7 @@ The tail beyond $R$ at $t>t_*$ is therefore
                   O(e^{-Rt})d(e,x)^2d(e,y)^2 .
 \]
 This is exponentially small relative to $H$ by \eqref{eq:far}
-and Lemma~\ref{lem:chain}. At each fixed cost the formal
-calculation agrees with this expansion by \eqref{eq:gas}.
-The same tail bound allows the atom sum to be extended to
+and Lemma~\ref{lem:chain}. The same tail bound allows the atom sum to be extended to
 infinity. This proves \eqref{eq:asym}.
 \end{proof}
 
@@ -778,13 +853,33 @@ It is absent from the leading comparison for $\log K_t$.
 Another type of cancellation occurs on the quotient of four
 copies by the simultaneous sign. For the labeling $(1,1,1,1)$
 there are three atomic partitions, one for each pairing.
-The coefficient \eqref{eq:weights} is $1-3=-2$. The graph
-argument allows this negative term without losing uniformity.
+The numerical coefficient in the formal logarithm at cost six
+is $1-3=-2$, counting the single list member and the three
+splittings into pairs. The cut argument allows this negative
+term without losing uniformity.
+
+\subsection*{The exponent at a given pair}
+More generally suppose $x,y$ have nonidentity projections in a
+common block. Then
+\[
+ c(x,y)=\min\{c_P:P\text{ an atom},\
+                    (I-P(x))(I-P(y))\ne0\}
+\]
+is finite. The cutoff $R$ of Section~4 in each block suffices
+by \eqref{eq:far} and Lemma~\ref{lem:chain}. For this fixed pair
+\[
+ \lim_{t\to\infty} e^{c(x,y)t}\cL_{x,y}\log K_t
+        =\sum_{P\ {\rm atom},\,c_P=c(x,y)}d_P^2 l_P(x,y)>0.
+\]
+This follows directly from \eqref{eq:asym}, discreteness and
+convergence of the heat trace. The formula selects a first
+surviving cost without computing any signed coefficients of
+the logarithm.
 
 \subsection*{Scope and disclosure}
 The proofs are analytic. The accompanying code checks the finite
-partition and path arguments on sample central quotients, and
-tests the leading comparison by independent heat evaluations.
+cut and path arguments, including orthogonal torus frequencies,
+and tests the leading comparison by independent heat evaluations.
 AI generated the arguments, writing and code in this research
 draft. It awaits independent peer review.
 
@@ -792,6 +887,9 @@ draft. It awaits independent peer review.
 \bibitem{S} C.~Caruso, \emph{Price's heat inequality on compact Lie
 groups at large times}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/490354e4f1319651fd757419ad07f79e456d674e/paper/price-groups.pdf}{revision \texttt{490354e}}.
+\bibitem{Q} C.~Caruso, \emph{Four-point heat inequalities on
+central quotients of compact groups}, earlier draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bba5959d3cea963235da4dc3876295ac59609880/paper/price-quotients.pdf}{revision \texttt{bba5959}}.
 \bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for
 Brownian motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
 \bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel

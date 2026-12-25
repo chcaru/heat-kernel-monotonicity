@@ -1,66 +1,99 @@
-# Four-point heat inequalities on central quotients
+# The four-point heat inequality at large times on every compact connected Lie group
 
-[Paper](../paper/price-quotients.pdf) · [Source](../paper/price-quotients.tex) · [Reproduction code](../verify/check_price_quotients.py) · [Simple groups and explicit bounds](price-groups.md)
+[Paper](../paper/price-quotients.pdf) · [Source](../paper/price-quotients.tex) · [Exact and ball checks](../verify/check_price_cuts.py) · [Simple groups and explicit bounds](price-groups.md)
 
 ## Scope
 
-For all sufficiently large t the four-point inequality of
+For **every compact connected Lie group with any bi-invariant
+metric**, the four-point inequality of
 [Price, equation (2)](https://arxiv.org/pdf/1612.07306#page=7)
-holds simultaneously for every pair of displacements on the
-following compact connected groups with bi-invariant metrics.
+holds for every pair of displacements at all sufficiently large
+times. The time threshold can depend on the group and metric.
+It remains open here whether the inequality holds throughout
+the full positive time range in general.
 
-* Every semisimple group, including quotients coupling arbitrarily
-  many simple factors.
-* Every group with one-dimensional connected center, including U(n).
-* In higher center dimension, every metric for which no two nonzero
-  torus frequencies are orthogonal. This holds for almost every
-  choice of the central metric.
+Split the group into the finest metric direct product of connected
+groups. Equality holds precisely when on every factor at least one
+displacement is the identity. The comparison gives a sharp matrix
+lower bound for the Hessian of log u for every positive heat
+solution, with the translated log heat Hessian at the identity
+as the sharp form. Off the identity, heat divided by its
+value at the identity has strictly positive time derivative.
 
-The starting time can depend on the group and metric. The theorem
-does not give the full positive time range. The paper also leaves
-open the case of a higher-dimensional center with orthogonal
-frequencies coupled to simple factors. The result of
-[Regev and Stephens-Davidowitz](https://arxiv.org/abs/1502.04796)
-covers flat tori for every metric and time.
+The result of [Regev and Stephens-Davidowitz](https://arxiv.org/abs/1502.04796)
+on flat tori holds at all times. The present argument treats
+arbitrary central quotients even when several simple groups are
+coupled to a torus with orthogonal frequencies.
 
-For the stated groups, first split the finite central subgroup over
-as many disjoint sets of factors as possible. Equality holds exactly
-when the two displacements are on disjoint blocks. This gives a
-sharp Hessian bound for positive heat solutions. The form at the
-identity can have different eigenvalues in different directions.
+## Structure of the proof
 
-## What drives the estimate
+Theorem 2.1 identifies the leading sum for the four-point
+comparison of log heat with **uniform exponentially small relative
+error**, including a bound that vanishes at the equality set.
+Keep one positive term for each irreducible representation that
+cannot split over disjoint simple sites at equal or lower total
+Casimir. Frequencies on the torus can split as well.
 
-Normalize the irreducible characters to value one at the identity.
-For each character its four-point difference is a squared matrix
-norm. Theorem 2.1 says that for log heat the sum over just the
-representations that admit no splitting over disjoint supports
-gives the leading expression with exponentially small relative
-error, uniformly up to the equality set.
-
-Proposition 3.1 uses a real tensor product to lower the Casimir at
-an intersection of supports. Lemma 4.1 propagates this estimate
-down chains. The partition argument of Section 5 uses two disjoint
-paths to keep the total cost within the original Casimir. Sampling
-eigenvalue pairs with squared overlaps takes care of noncommuting
-points. Section 6 treats the cancellations when several partitions
-give the same representation.
+Proposition 3.1 lowers the cost where two representations meet,
+by using the positive spectral projection of the coupling in
+a real tensor product. Lemma 4.1 controls whole paths of such
+interactions. The step which handles the exceptional metrics
+is Lemma 5.1. It distinguishes repeated occurrences of each
+simple label and assigns cost intervals to the representations.
+A cut not covered by those intervals supplies a factorization
+of a restricted heat series. Intersections of cut events also
+factor by (19), so finite inclusion–exclusion gives exact
+cancellation. This avoids assuming that splitting one frequency
+preserves its orthogonality to another. Squared overlaps of
+eigenvectors handle noncommuting group elements.
 
 On r copies of SU(2) divided by the subgroup changing an even
-number of signs, take the two displacements on separate factors.
+number of signs, take two displacements on separate factors.
 The first term of the logarithmic comparison has energy 3r/2.
 A term of energy 8 from the additive comparison cancels when
-r ≥ 6. This rules out using a fixed low energy cutoff independent
-of the number of factors for this family.
+r ≥ 6. Section 7 also gives the exact first exponent for a
+fixed pair in the general theorem.
 
-## Independent checks
+## Exact cut tests and coupled heat values
 
 From the repository root with Python 3.12 run
 
 ```
 python -m pip install python-flint==0.9.0
+python verify/check_price_cuts.py
 python verify/check_price_quotients.py
 ```
+
+The [cut checks](../verify/check_price_cuts.py) expand a finite
+cost range by logarithmic differentiation with integer arithmetic.
+They keep frequency pairs and label multiplicities, including
+several occurrences at one site. The cases use four integral
+positive binary quadratic forms and five central constraints.
+At costs through 12 the program tested 2,266,366 ordered pairs of
+terminal sets generated by phases of orders two and three.
+All 1,112 cases with a detected obstruction to an affordable path
+had exactly vanishing logarithm coefficients. Of 2,959 surviving
+terms tested, 1,465 had a negative coefficient and 737 repeated
+a site. These tests permit simple labels in the defining
+representation and formally set variables for the other
+simple labels to zero.
+
+Independently, the script averages the heat kernel on a two-torus
+times SU(2) over the order two subgroup translating both torus
+angles by π and multiplying the matrix by −I. The torus energies
+are x²+y², x²+2y², 2x²+2xy+2y² and 2x²−2xy+3y².
+The SU(2) energy of label j is j(j+2). The atomic frequencies
+are found by a bounded exact search. The kernel and leading sum
+include all tails by geometric majorants and 720-bit real balls.
+All 72 strict comparisons passed at t = 4, 8, 16. At t = 16
+the largest relative discrepancy was below 2.45 × 10⁻¹³.
+
+## Further quotient checks
+
+The [earlier version](https://github.com/chcaru/heat-kernel-monotonicity/blob/bba5959d3cea963235da4dc3876295ac59609880/paper/price-quotients.pdf)
+gave an alternative argument for semisimple groups and generic
+central metrics. Its [tests](../verify/check_price_quotients.py)
+are retained.
 
 The partition tests use exact integers and finite characters on
 products of cyclic groups. For each selected labeling of total
@@ -92,7 +125,7 @@ All 240 comparisons at t = 3, 6, 12 gave strictly positive values,
 120 on semisimple groups and 120 with a circle. At t = 12 the
 largest observed relative discrepancies from Theorem 2.1 were
 below 2.02 × 10⁻¹⁰ and 1.23 × 10⁻⁵ respectively. For the even sign
-subgroup in Section 7 the relative discrepancies from (21) at
+subgroup in Section 7 the relative discrepancies from (22) at
 r = 6 and r = 8 were below 1.3 × 10⁻¹⁹. The code uses the
 first and last sites in place of the first two by symmetry.
 
