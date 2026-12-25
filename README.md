@@ -55,6 +55,18 @@ for all times**. The proof removes any finite list of roots in
 a walk model before taking a Gaussian limit. It uses no degree
 cutoff or sign certificate.
 
+### A moving angle and large winding numbers on SU(n)
+
+[Paper](paper/su-saddle.pdf) · [Source](paper/su-saddle.tex) · [Proof and checks](results/su-saddle.md)
+
+A uniform motion theorem for a **positive fraction of the edges**
+at large degree. For every fixed $\epsilon>0$ the estimates hold
+throughout $c=2\pi^2/((n-1)t)\ge4+\epsilon$. For fixed index and
+fixed $c>4$, the zero of the mixed derivative approaches
+$\tfrac12\sqrt{1-4/c}$. The paper computes its first correction
+and the spacing of adjacent zeros. It also connects two-site and
+discrete Gaussian laws for the total winding under a tilt.
+
 ### Recovery from one tail of a heat law on SU(n)
 
 [Paper](paper/su-recovery.pdf) · [Source](paper/su-recovery.tex) · [Proof and checks](results/su-recovery.md)

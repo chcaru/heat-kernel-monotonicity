@@ -170,6 +170,27 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### A moving angle and large winding numbers on SU(n)
+
+[Paper](paper/su-saddle.pdf) · [Source](paper/su-saddle.tex) · [Proof and checks](results/su-saddle.md)
+
+A separate large-degree analysis candidate. This gives time
+monotonicity on a positive fraction of edges for scaled inverse
+time above the transition by any fixed amount. It estimates the
+individual winding coefficients, their ratios and log zeros, and
+the tilt that changes a two-site distribution into a discrete
+Gaussian. Include the movement of the mixed zero and the minimum
+as applications of the same estimate.
+
+For review, compare the coincident contour to Ochiai (14)–(15)
+and the fixed-index coefficient to Buckingham and Liechty (1.21).
+Check the uniform disk in Lemma 4.1, centering including diagonal
+terms, the clipped trace estimates, the relative errors in
+Section 6 and the argument index in Theorem 7.1. Check the
+difference of adjacent locations via (17), including the
+finite-size term. The degree and edge-fraction thresholds
+are nonexplicit and depend on distance from the transition.
+
 #### Two moving points on central edges of SU(n)
 
 [Paper](paper/su-motion.pdf) · [Source](paper/su-motion.tex) · [Proof and checks](results/su-motion.md)
@@ -746,8 +767,9 @@ and the interval primitives they import.
   E[Lⱼ] up to D = j/(n−1) on the left half.
   [Total positivity](paper/su-order.pdf) gives unique locations
   for all times. Can their [strict ordering and motion](paper/su-motion.pdf)
-  be proved analytically in all degrees? Are the two differential
-  inequalities for motion valid for n ≥ 13?
+  be proved analytically in all degrees? The [growing-degree theorem](paper/su-saddle.pdf)
+  covers a positive fraction of the edges above the scaled transition.
+  Can the time inequality be extended through the transition?
   Does the sharp Hessian bound extend to every torus direction?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact

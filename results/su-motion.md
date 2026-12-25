@@ -16,6 +16,11 @@ increase of the winding mean is in the spatial variable. The
 additional comparison and strict motion in time here use the
 finite-degree estimates.
 
+The [growing-degree paper](su-saddle.md) treats a positive fraction
+of the left edges for $2T/(n-1)\ge4+\epsilon$, with $\epsilon>0$
+fixed and degree sufficiently large. It also gives uniform
+expansions and the spacing of adjacent mixed zeros.
+
 ## What moves
 
 Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$
@@ -120,3 +125,16 @@ This certificate is separate from the [Lean proof](../lean/README.md)
 on the first segment through its projection. Neither the general degree extension of
 the moving-point theorem nor a formal verification of these sign
 certificates is claimed.
+
+## Independent point checks
+
+[Fourier check](../verify/check_su_motion_fourier.py) · [Extraction](../verify/edge_fourier.py)
+
+The separate ball calculation checks 4,818 points in degrees
+12, 13, 16, 18, 21, 24, 28 and 32, and 570 vertex evaluations
+in degrees 2 through 16 on the listed grid. It evaluates the
+full determinants at roots of unity, with Gaussian tail bounds
+and exact division by the sum of winding aliases. See Section 8
+of the [growing-degree paper](../paper/su-saddle.pdf) for the
+bounds. These checks do not interpolate and do not extend
+the finite-degree certificate.

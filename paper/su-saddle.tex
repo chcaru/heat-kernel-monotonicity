@@ -1,0 +1,1210 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A moving angle and large winding numbers on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\vD}{\partial_D}
+\newcommand{\vr}{\partial_r}
+\newcommand{\scm}{\mu}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\title[A moving angle and large windings]{A moving angle and large winding numbers on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 60B20. Secondary 22E30, 30E15, 60J65}
+\keywords{Heat kernel, special unitary group, winding number, Gaussian
+unitary ensemble, steepest descent, discrete Gaussian}
+\begin{abstract}
+On a central edge of $\SU(n)$ two points of interest are the
+minimum of heat after removal of the shortest Gaussian and the
+zero of its mixed logarithmic derivative in space and inverse
+time. We prove strict motion and ordering of these points on a
+positive fraction of the edges when $2\pi^2/((n-1)t)\ge4+\eps$
+and $n$ is sufficiently large. All estimates are uniform down
+to arbitrarily small heat times $t$. For a fixed edge index
+the mixed zero has a square-root profile in scaled time, while
+the minimum changes spatial scale. We compute the spacing of
+adjacent mixed zeros. The proof estimates a winding coefficient
+with one angle free. A holomorphic change of contour leaves a
+Gaussian matrix integral with an interaction of centered linear
+statistics. We also obtain an asymptotic formula for neighboring
+winding ratios and a transition from a two-site law to a discrete
+Gaussian under exponential tilting.
+\end{abstract}
+\maketitle
+
+\section{Two motions in growing degree}
+
+Let $K_t$ denote heat from the identity of $\SU(n)$, with metric
+$-\tr(XY)$, generator $\Delta$ and Haar probability. Put
+$m=n-1$, $T=\pi^2/t$, $z=e^{2\pi\ii/n}I$ and
+$Y=\diag(1/n,\ldots,1/n,-m/n)$. Consider the central edge
+\[
+ F_j(T,D)=K_t(z^j\exp(2\pi\ii D Y)),\qquad 0\le D\le 1.
+\]
+It runs from vertex $j$ to vertex $j+1$. For $0\le j\le m$ let
+$p=j/m$. In turns, a shortest lift has squared length
+\[
+ j+D^2-\frac{(j+D)^2}n=\frac{j(m-j)}m+\frac mn(D-p)^2 .
+\]
+The perpendicular from the identity meets the edge at $p$.
+We remove the shortest Gaussian up to a constant in $D$ by setting
+\[
+ \Ft_j=e^{Tm(D-p)^2/n}F_j,\qquad
+ U_j=\vD\log\Ft_j,\qquad H_j=-\tfrac12\partial_T U_j .
+\]
+We use the global order theorem \cite[Theorem 1.1]{O},
+$\vD H_j<0$ at every positive time. It gives $\vD U_j>0$ by
+integration from $T=0$. At $D=0,1$ the uncorrected heat slope
+vanishes by conjugation invariance. Thus for $1\le j<m$ there
+are unique points
+\[
+ U_j(T,d_j)=0,\qquad H_j(T,e_j)=0
+\]
+in $(0,1)$. In the probability interpretation of \cite{O},
+$H_j=j-\E L_j$ for the integer edge law. This law differs
+from the distribution of the total winding used later.
+
+The comparison at $p$ in \cite{P} puts both points strictly
+to its right on every left inner edge $j<m/2$. Their strict
+motion in inverse time was proved for $4\le n\le12$ in
+\cite{M}. Here we consider large $n$. Write
+\begin{equation}\label{eq:params}
+ c=\frac{2T}m,\quad
+ r=\frac{1-\sqrt{1-4/c}}2,\quad \delta=1-2r,\quad
+ a=\frac{\delta}{(1-r)^2},\quad
+ b=\frac{(1-r)((1-r)^3+r^3)}{\delta^2}.
+\end{equation}
+In particular $c=1/(r(1-r))$. Fix $0<r_0<1/2$.
+The range $0<r\le r_0$ is equivalent to $c\ge4+\eps$
+for a fixed $\eps>0$. All constants below may depend on $r_0$.
+
+\begin{theorem}\label{thm:motion}
+There are $p_0>0$ and $m_0$ such that whenever $m\ge m_0$,
+$1\le j\le p_0m$ and $0<r\le r_0$,
+\begin{align}
+ p<d_j(T)<e_j(T)<1/2,\qquad
+ &d_j'(T)>0,\quad e_j'(T)>0, \label{eq:motion}\\
+ (T\partial_T+2)H_j(T,D)&>0\qquad(0\le D\le1/2).
+ \label{eq:time}
+\end{align}
+The uniform location formulas are
+\begin{align}
+ d_j&=\frac{\sqrt{r^2+12p/(\pi^2(1-r))}-r}{2}
+             \big(1+O(\sqrt p)\big),\label{eq:d}\\
+ e_j&=\frac\delta2+2rbp-\frac{4r^2}{am}+O(rp^2).
+ \label{eq:e}
+\end{align}
+Moreover, when $j+1\le p_0m$,
+\begin{equation}\label{eq:gaps}
+ e_{j+1}-e_j=\frac{2rb}{m}\big(1+O(p)\big)>0.
+\end{equation}
+\end{theorem}
+
+Each prime in \eqref{eq:motion} denotes differentiation in $T$.
+In heat time both points move toward $p$.
+For example, when $p\to0$ at fixed $c>4$,
+\[
+ d_j\sim\frac{3c}{\pi^2}p,\qquad
+ e_j\longrightarrow \frac12\sqrt{1-4/c}.
+\]
+For $r=o(\sqrt p)$ the minimum instead satisfies
+$d_j\sim\sqrt{3p}/\pi$. Formula~\eqref{eq:d} interpolates
+between the scales. At the other end of the interval in $r$,
+the theorem gives no uniform estimate as $c\downarrow4$.
+The right edges follow by $j\mapsto m-j,\ D\mapsto1-D$.
+
+\subsection{Context}
+
+The winding problem with all angles coincident occurs in
+nonintersecting Brownian bridges on a circle and in two-dimensional
+Yang--Mills theory. Liechty and Wang \cite{LW} established the
+winding transition for returning paths. Buckingham and Liechty
+\cite[Theorem 1.2]{BL} obtained neighboring winding probabilities
+in the Hermite regime with drift and a fixed index. In their
+normalization the return time is $2\pi^2 n/T$ here, with
+critical value $\pi^2$. The distinction between $m$ and $n$
+will matter in finite-size constants. At coincidence, the
+contour determinant in Section~\ref{sec:contour} is the
+one in Ochiai \cite[(14)--(15)]{Oc}, after scaling each
+contour variable by its integer shift. We derive it directly
+with a moving angle and keep that angle through the estimates.
+
+We need uniform logarithmic derivatives through order three,
+including at $D=0$, and windings up to a fixed fraction of the
+degree. The use of a change of variables to leave a quadratic
+interaction of centered statistics has a precedent for real
+matrix models in Shcherbina \cite{Sh}. We construct a complex
+contour by a local analytic equation at a saddle. Its change of
+Vandermonde includes the full diagonal, which accounts for the
+Jacobian. A small ratio $j/m$ controls the residual interaction,
+even for $j$ proportional to $m$. The leading correction to a
+linear statistic affects the location at order $1/m$.
+Section~\ref{sec:zeros} gives a consequence for the winding
+ratios, the zeros and the tilted law.
+
+\section{A coefficient estimate and its consequences}\label{sec:use}
+
+For a list $y$ of size $n$ put $\Delta(y)=\prod_{i<l}(y_l-y_i)$.
+Let $W_j$ denote the following expression at $y=(0,\ldots,0,D)$,
+using confluence.
+\begin{equation}\label{eq:W}
+ W_j=(-1)^{mj}\!
+   \sum_{\substack{k\in\Z^n\\\sum k_l=j}}
+   e^{-T\sum_l(k_l^2+2k_l y_l)}
+      \frac{\Delta(y+k)}{\Delta(y)} .
+\end{equation}
+At a coincidence take the sum before division. The normalized heat
+determinant \cite[Appendix A.1]{P} gives $W_j>0$ and
+\begin{equation}\label{eq:heat}
+ \Ft_j=\mathrm{const}_{m,T,j}
+       \left(\frac{\pi D}{\sin\pi D}\right)^m W_j .
+\end{equation}
+Indeed restoring $e^{-TD^2}$ and the sine denominator gives
+a multiple of $e^{-T(j+D)^2/n}F_j$. The remaining Gaussian
+after correction is constant in $D$.
+
+Write
+\begin{align*}
+ I&=\frac{c\delta}{2}-\log\frac{1-r}r,\qquad
+ B=\frac{1-D-r}{D+r},\qquad
+ \kappa(s)=\frac1{s(1-s)},\\
+ Z_j&=\frac{\prod_{l=0}^{j-1}l!}{(2\pi)^{j/2}m^{j^2/2}},
+ &N_j&=Z_j e^{-mj I}(r/\sqrt a)^{j^2} B^j .
+\end{align*}
+Here $I>0$, as also shown in Section~\ref{sec:contour}.
+Write $O_*(q)$ for a function bounded by $Cq$ together with
+its derivatives $\vr^\alpha\vD^\beta$ of any fixed orders,
+after multiplying the derivatives by $(r+D)^{\alpha+\beta}$.
+Constants can depend on the orders. All estimates hold for
+$0\le D\le1/2$, $0<r\le r_0$.
+
+\begin{theorem}\label{thm:asym}
+For sufficiently small fixed $p_0>0$, $1\le j\le p_0m$
+and large $m$, one has
+\begin{equation}\label{eq:mainexp}
+ \log(W_j/N_j)=m^2\Psi(p,r)+j\,d(p,r,D)
+                            +R_{j,m}(r,D).
+\end{equation}
+The function $\Psi$ is real analytic up to $r=0$ and $O(p^3)$.
+The function $d=O_*(p)$ is analytic in $p$ near zero uniformly
+with these derivative bounds. With $s=D+r$ one has
+\begin{align}
+ K(p,r,D)&:=\kappa(s)-\vD d(p,r,D)\notag\\
+ &=\kappa(s)-p\left(rb\kappa'(s)
+                   +\frac{r^2}{2a}\kappa''(s)\right)
+                     +s^{-1}O_*(p^2),\label{eq:K}\\
+ R_{j,m}&=p\left(L_{11}(r)-\frac{r^2}{2a}\kappa(s)^2\right)
+                         +O_*(p^2),\label{eq:R}\\
+ R_{j+1,m}-R_{j,m}&=o(1) .\label{eq:diffR}
+\end{align}
+The last estimate is uniform when both indices are in range.
+The function $L_{11}$ is independent of $D$. The definitions
+of all three analytic coefficients are given in
+Section~\ref{sec:map}. For $j=0$, $W_0=1+O_*(e^{-\gamma m/r})$
+with $\gamma>0$.
+\end{theorem}
+
+In the notation $s^{-1}O_*(p^2)$, the derivatives of $s^{-1}$
+itself have the indicated scaling. It matters for
+\eqref{eq:gaps} that the first correction in \eqref{eq:R}
+has a coefficient independent of the integer $j$.
+
+\subsection{The time sign}
+
+Put $L(D)=1/D-\pi\cot(\pi D)$, with $L(0)=0$.
+By \eqref{eq:heat} and Theorem~\ref{thm:asym},
+\begin{align}
+ U_j&=m L(D)-j K(p,r,D)
+       -p\frac{r^2}{a}\kappa(s)\kappa'(s)+s^{-1}O_*(p^2),
+       \label{eq:U}\\
+ U_j&=m L(D)-j\kappa(s)+\frac{j}{s}O_*(p).
+ \label{eq:U0}
+\end{align}
+Since $r_c=-1/(c^2\delta)$,
+\begin{equation}\label{eq:H}
+ c^2 H_j=\frac{\vr U_j}{m\delta}.
+\end{equation}
+The $r$ derivative of $\vr U_j/(j\delta)$ is therefore
+\[
+ \partial_r\frac{\delta-2D}{\delta s^2(1-s)^2}
+   +s^{-3}O(p)
+ =
+ -\frac{1}{s^2(1-s)^2}
+ \left(\frac{4D}{\delta^2}
+       +\frac{2(\delta-2D)^2}{\delta s(1-s)}\right)
+       +s^{-3}O(p) .
+\]
+After multiplication by $s^3$ the leading term is bounded
+away from zero on the negative side, since $s\le r_0+1/2<1$
+and $D$ and $\delta-2D$ cannot vanish together. This proves
+\eqref{eq:time} for small enough $p_0$.
+
+\subsection{The mixed zero}
+
+On any fixed sufficiently small neighborhood of $D=\delta/2$
+all variables in \eqref{eq:U} stay away from the singularities.
+In that neighborhood the equation $\vr U_j=0$ is
+\begin{equation}\label{eq:implicit}
+ K_r(p,r,D)+\frac1m
+    \partial_r\left(\frac{r^2}{a}\kappa(s)\kappa'(s)\right)
+       +O_*(p/m)=0 .
+\end{equation}
+Here $K_r=\kappa'(s)+O_*(p)$, with
+$\kappa'(1/2)=0$ and $\kappa''(1/2)=32$. Thus each equation,
+including $K_r=0$ alone, has a unique root there for small
+$p_0$, by the derivative bound and opposite endpoint signs.
+The first root is $e_j$ by global uniqueness.
+Denote the root of $K_r=0$ by $E(p,r)$. It extends analytically
+to the compact interval $0\le r\le r_0$ by the local construction
+in Section~\ref{sec:map}. Formula~\eqref{eq:K} yields
+\[
+ E(p,r)=\frac\delta2+
+ p\left(rb+\partial_r\frac{r^2}{2a}\right)+O(p^2)
+       =\frac\delta2+2rbp+O(p^2)
+\]
+with fixed-order derivatives in $r$, using $\kappa'''(1/2)=0$.
+Also $E(p,0)=1/2$, since the representation \eqref{eq:intK}
+below gives $K_r(p,0,D)$ proportional to $\kappa'(D)$.
+
+Taylor expansion at $E$ in \eqref{eq:implicit} gives
+\begin{equation}\label{eq:cmp}
+ e_j=E(p,r)-\frac{4r^2}{am}+O(p/m)
+\end{equation}
+also with one $r$ derivative. Indeed the coefficient of $1/m$
+in the implicit equation can be evaluated at $p=0,D=\delta/2$
+up to $O(p)$, and $1/m\le p$. The same estimate after
+differentiation follows by implicit differentiation and the
+uniform lower bound on the spatial derivative.
+For each fixed $m,j$, $e_j\to1/2$ as $r\downarrow0$ by
+\cite[Proposition 1.3]{P}. Hence the error in \eqref{eq:cmp}
+is $O(rp/m)$ by integration. Likewise the error in the expansion
+of $E$ is $O(rp^2)$, also after one $p$ derivative with
+$p^2$ replaced by $p$. This proves \eqref{eq:e}. For
+\eqref{eq:gaps}, difference \eqref{eq:cmp} and use
+$E_p=2rb+O(rp)$. The explicit $1/m$ correction cancels.
+Since $b$ is bounded away from zero, the spacing is positive.
+We have $\partial_r e_j=-1+O(p)$, so $e_j<1/2$ and $e_j'(T)>0$.
+
+\subsection{The minimum}
+
+By \eqref{eq:U0} the sign of $U_j$ changes by
+$D=C\sqrt p$ for a sufficiently large constant $C$, since
+$L(D)=\pi^2 D/3+O(D^3)$ and $s\ge D$. Thus $d_j=O(\sqrt p)$.
+The equation there reduces to
+\[
+ d_j(r+d_j)=\frac{3p}{\pi^2(1-r)}\big(1+O(\sqrt p)\big).
+\]
+Taking the positive solution gives \eqref{eq:d}, since the
+logarithmic derivative of $x(r+x)$ in $\log x$ is at least one.
+In particular $d_j>p$ for small enough $p_0$, using
+$r(1-r)\le1/4<3/\pi^2$. Also $d_j<e_j$, since $e_j$ is
+bounded away from zero. Finally
+$d_j'(T)=2H_j(T,d_j)/\vD U_j(T,d_j)>0$ by spatial order.
+This proves Theorem~\ref{thm:motion} given the estimate.
+
+\section{The contour and the individual shifts}\label{sec:contour}
+
+Take a positively oriented contour $\Gamma$ enclosing $0,D$
+whose closed interior has real width less than one. Define
+\[
+ G_l(z)=e^{-c(l^2/2+lz)}\frac{z+l}{z},\qquad
+ B_l(z)=\frac{z+l-D}{z-D}\qquad(0\ne l\in\Z).
+\]
+
+\begin{lemma}\label{lem:cont}
+The quantity $W_j$ in \eqref{eq:W} is
+\begin{equation}\label{eq:fred}
+ (-1)^{mj}\sum_{h=0}^{n}\frac1{h!}
+ \sum_{\substack{l_1,\ldots,l_h\ne0\\\sum l_i=j}}
+ \oint_{\Gamma^h}
+ \det\left[\frac1{z_i+l_i-z_k}\right]_{i,k=1}^h
+ \prod_{i=1}^h G_{l_i}(z_i)^m B_{l_i}(z_i)
+             \frac{\dd z_i}{2\pi\ii}.
+\end{equation}
+The empty term contributes one for $j=0$ only.
+\end{lemma}
+\begin{proof}
+For distinct nodes $y_a$ inside $\Gamma$ replace
+$((z+l)/z)^m B_l(z)$ by $Q(z+l)/Q(z)$ with
+$Q(z)=\prod_a(z-y_a)$. By the width assumption all poles
+inside come from $Q(z_i)$. Repeating a node gives identical
+columns of the Cauchy matrix, hence zero. At distinct selected
+nodes the Cauchy determinant and the product of residues
+$\prod_i Q(y_{a_i}+l_i)/Q'(y_{a_i})$ give precisely the
+ratio of Vandermondes for shifting these nodes by $l_i$.
+Indeed the shifted rows in the interpolation basis have entries
+\[
+ \frac{Q(y_{a_i}+l_i)}
+ {(y_{a_i}+l_i-y_{a_k})Q'(y_{a_k})}
+\]
+on the selected columns, and the other rows are identity rows.
+Summing and dividing by $h!$ counts every choice once.
+The Gaussian factors are the remaining exponentials in
+\eqref{eq:W}. The shift sums converge normally on the contours,
+also when nodes merge. This gives \eqref{eq:fred}.
+\end{proof}
+
+At $D=0$ the substitution $z_i=l_i t_i$ gives the determinant
+of \cite[(14)--(15)]{Oc}, with transposition and the differential
+factors included. The factor $B_l$ keeps the moving turn visible.
+
+\subsection{A contour with room for the angle}
+
+Use the circle $|z|=r$, replacing the arc $|\arg z|<\theta$
+by the two radial segments and the intervening arc of radius
+$R=1/2+\eta$. Choose $\theta,\eta>0$ sufficiently small in
+terms of $r_0$ alone. This gives real width at most
+$1-\eta_1$ with some $\eta_1>0$, and
+\begin{equation}\label{eq:dist}
+ |z-D|\ge \eta_1 (D+|z|).
+\end{equation}
+Here and below we decrease positive constants when necessary.
+In particular $|B_l|\le C(1+|l|)/r$.
+
+\begin{lemma}\label{lem:cost}
+There is $\gamma>0$, independent of $r,D$, such that on this contour
+\begin{align}
+ \log|G_l(z)|&\le -l I-\gamma l^2/r\qquad(l\ne0,1),\label{eq:cost}\\
+ \log|G_1(z)|&\le-I .\label{eq:cost1}
+\end{align}
+Equality in \eqref{eq:cost1} occurs only at $-r$. Outside
+any fixed neighborhood of $-1$ in $u=z/r$ the last bound
+improves to $-I-\gamma'(1+|u|)$, with $\gamma'>0$
+depending on the neighborhood.
+\end{lemma}
+\begin{proof}
+The identity $I_c=\delta/2$ and $I(4)=0$ give $I>0$,
+and $I/c$ is bounded below for $0<r\le r_0$ since it tends
+to $1/2$ at zero. On the circle the maximum for $|l|=q$
+is at $z=-r\operatorname{sgn} l$. Indeed the derivative in $\cos\arg z$
+is $lr(|z+l|^{-2}-c)$ with $|z+l|^{-2}\le (1-r)^{-2}<c$.
+The maximum is
+\[
+ \log((q-r)/r)-c(q^2/2-qr).
+\]
+At $q=1$ it is $-I$. For $q\ge2$ it is bounded by
+$-qI+\log(2q)-cq(q-1)/2$, as required.
+
+On the added pieces, $x=|z|\ge r$. For $l=q>0$ use
+$\log((q+x)/x)-c(q^2/2+qx\cos\theta)$.
+At $q\ge2$ this is at most
+$-qI+\log(2q+1)-cq(q-1)/2$. At $q=1$ subtracting $-I$
+gives an upper bound
+\[
+ \log((1+r)/(1-r))-cr(1+\cos\theta)-c(x-r)\cos\theta .
+\]
+Since $\log((1+r)/(1-r))\le\log 3$ and $cr\ge1$ this
+gives the stronger bound. On the remaining circle away from
+the saddle use strictness and compactness, including $r=0$
+after dividing $G_1$ by its value at the saddle,
+as in \eqref{eq:phase} below.
+
+For $l=-q$ first use the positive real interval $r\le x\le1/2$.
+There $\log((q-x)/x)-c(q^2/2-qx)$ is increasing since
+$c\ge1/(x(q-x))$. It is at most
+$\log(2q-1)-cq(q-1)/2$, zero for $q=1$.
+Extension to $R$ and the small sector costs at most
+$C(\eta+\theta)cq$ by direct differentiation. Since the target
+in \eqref{eq:cost} is $qI-\gamma q^2/r$, sufficiently small
+$\eta,\theta,\gamma$ work for all $q$.
+\end{proof}
+
+The sign of $l$ in \eqref{eq:cost} is important. A negative
+shift at the moving point near $D=1/2$ can have small cost
+by itself, but then the prescribed sum forces further positive
+shifts.
+
+\subsection{The equal positive shifts}
+
+For $h$ shifts all equal to one the Cauchy determinant is
+\[
+ \prod_{i<k}\frac{-(z_i-z_k)^2}{1-(z_i-z_k)^2}.
+\]
+Set $z=r u$ and write
+\begin{equation}\label{eq:phase}
+ \frac{G_1(ru)}{G_1(-r)}
+ =-\frac{1+r u}{(1-r)u}\exp\left(-\frac{u+1}{1-r}\right)
+ =e^{f_r(u)} .
+\end{equation}
+Take the logarithm locally with $f_r(-1)=0$.
+We have $f_r'(-1)=0$ and $f_r''(-1)=a>0$. Also
+$G_1(-r)=-e^{-I}$ and
+\begin{equation}\label{eq:mark}
+ \frac{B_1(ru)}{-B}=
+ \frac{1-D+r u}{1-D-r}\frac{D+r}{D-r u}.
+\end{equation}
+Both \eqref{eq:phase} and \eqref{eq:mark} have uniform analytic
+bounds near $u=-1$, the latter after scaling its parameter
+derivatives by powers of $s$. The factors $(r+D)/(D-r u)$
+extend with parameter $r/(r+D)$ even as both $r,D$ tend to zero.
+
+\section{A contour determined by the semicircle law}\label{sec:map}
+
+Denote by $\scm_p$ the semicircle probability of variance $p$,
+with density $\sqrt{4p-w^2}/(2\pi p)$ on $[-2\sqrt p,2\sqrt p]$.
+At zero use a point mass. Put $A=-\ii/\sqrt a$. For a holomorphic
+map $V$ near zero define
+\begin{equation}\label{eq:L}
+ \LL_V(w,v)=
+ \log\frac{V(w)-V(v)}{A(w-v)}
+ -\frac12\log\big(1-r^2(V(w)-V(v))^2\big).
+\end{equation}
+On the diagonal the first quotient is $V'(w)/A$. We use
+logarithms near one.
+
+\begin{lemma}\label{lem:map}
+There is a uniform disk about zero on which, for small $p\ge0$,
+we have a holomorphic $V=V_{p,r}$ close to $V_{0,r}$ and a
+constant $\lambda=\lambda(p,r)$ satisfying
+\begin{equation}\label{eq:map}
+ f_r(V(w))+\frac{w^2}2+
+       2p\int\LL_V(w,v)\dd\scm_p(v)=\lambda ,
+\end{equation}
+where $V_{0,r}(0)=-1$, $V_{0,r}'(0)=A$. The solution is
+analytic in $p,r$ near $p=0$, $0\le r\le r_0$. For real
+parameters $V(-\bar w)=\overline{V(w)}$ and $\lambda$ is real.
+\end{lemma}
+\begin{proof}
+At $p=0$ use the analytic square root at the double zero
+to solve $f_r(V_{0,r}(w))=-w^2/2$ with the specified orientation.
+These maps and their local inverses are uniform by compactness.
+Use the Banach algebra of functions holomorphic on a disk
+$|w|<\rho$ and continuous on its closure, with supremum norm.
+Choose $\rho$ small enough. For $|v|\le\rho/3$ the divided
+difference with $v$ fixed has operator norm at most $3/\rho$,
+by checking the boundary. Thus both logarithms are analytic
+functions of $V$ in a neighborhood of the starting map.
+The semicircle integral against a function analytic in $v$ there
+extends analytically to small complex $p$. Indeed its odd moments
+vanish and the $2k$th moment is
+$p^k\binom{2k}k/(k+1)$, by an elementary beta integral.
+
+The derivative of the left side minus the right side of
+\eqref{eq:map} in $(V,\lambda)$ at the starting point is
+\[
+ (Y,\alpha)\longmapsto f_r'(V_{0,r}(w))Y(w)-\alpha.
+\]
+This has bounded inverse since the multiplier has just one
+simple zero, at zero. Evaluate there to get $\alpha$, then
+divide. The analytic implicit function theorem gives the
+solution, with a uniform neighborhood by compactness and
+local uniqueness. Conjugation and reflection give the symmetry
+by that uniqueness. On a smaller disk the divided differences
+stay close to $A$ in both variables, so $V$ is univalent.
+\end{proof}
+
+Write $\LL=\LL_V$ and
+\begin{align}
+ h(w)&=\log\left(\frac{1-D+rV(w)}{1-D-r}
+                            \frac{D+r}{D-rV(w)}\right),\notag\\
+ \Psi&=p\lambda-p^2\iint\LL(w,v)\dd\scm_p(w)\dd\scm_p(v),
+ &d&=\int h(w)\dd\scm_p(w).\label{eq:def}
+\end{align}
+Let $L_{11}(r)$ be the coefficient of $wv$ in $\LL_{V_{0,r}}$.
+These definitions are real by reflection. All estimates on $h,d$
+extend holomorphically to disks in $(r,D)$ of radii $\eta_2(r+D)$
+about the real parameters for a fixed sufficiently small $\eta_2$.
+This follows from \eqref{eq:mark}, $1-D-r\ge1/2-r_0$ and the
+uniform disk of the lemma. In particular Cauchy estimates give
+the $O_*$ bounds. At $p=0$, $\LL(0,0)=h(0)=0$.
+Differentiating \eqref{eq:map} in $p$ at $w=0,p=0$ gives
+$\lambda_p(0,r)=0$. Hence $\Psi=O(p^3)$ and $d=O_*(p)$.
+
+\subsection{The mean field of the moving angle}
+
+Differentiating \eqref{eq:def} gives
+\begin{equation}\label{eq:intK}
+ K=\int\kappa(D-rV(w))\,\dd\scm_p(w).
+\end{equation}
+We record the first perturbation of the change of variables.
+\[
+ V_{0,r}(w)=-1+A w+q w^2+O(w^3),\qquad
+ q=\frac{f_r'''(-1)}{6a^2}=\frac b3,\qquad
+ \left.\partial_p V_{p,r}(0)\right|_{p=0}=2q.
+\]
+The first expansion follows at cubic order in the phase.
+For the last identity differentiate \eqref{eq:map} at $p=0$
+and compare linear terms in $w$. They give
+$aA\,\partial_p V(0)+2q/A=0$. Thus
+\[
+ \int (V+1)\dd\scm_p=bp+O(p^2),\qquad
+ \int (V+1)^2\dd\scm_p=-p/a+O(p^2).
+\]
+Taylor expansion of \eqref{eq:intK} proves \eqref{eq:K}.
+For uniformity one can expand $s K$ in $p$ on a fixed small
+complex disk, using the bounded scaled denominators just described.
+
+\subsection{The local integral}
+
+Take a small fixed $\rho_1>0$ such that all functions above
+have uniform bounds on disks of radius $12\rho_1$ in $w,v$.
+Deform the circle near the saddle into the path
+\begin{equation}\label{eq:local}
+ z=r V(w),\qquad -\rho_1\le w\le\rho_1 .
+\end{equation}
+At $p=0$ the endpoints have imaginary parts in the $u$ variable
+of size comparable to $\rho_1$ and real parts $-1+O(\rho_1^2)$.
+Join them horizontally to the nearby unit circle in $u$.
+The real part of the phase on these joins is at most
+$-c_1\rho_1^2$ for $c_1>0$, by the second derivative at the
+saddle. For sufficiently small $p_0$ we can use the original
+circle endpoints and straight joins, preserving this estimate
+with a smaller constant by continuity. The whole deformation
+preserves \eqref{eq:dist} and the strict width bound, after a
+possible decrease of $\eta_1$. Off the local path the improved
+estimate of Lemma~\ref{lem:cost} therefore holds. This deformation
+will be used only for variables of shift one.
+
+First take $h=j$ variables of shift one in \eqref{eq:fred},
+all on \eqref{eq:local}. In the next formulas let $w_i$ be
+the eigenvalues of a $j$ by $j$ Gaussian Hermitian matrix $X$
+with density proportional to $e^{-m\tr X^2/2}$ in the real
+Euclidean space with norm squared $\tr X^2$. Put
+\[
+ \nu=\sum_{i=1}^j\delta_{w_i}-j\scm_p,\qquad
+ \langle g,\nu\rangle=\int g\,\dd\nu,\qquad
+ \LL[\nu,\nu]=\iint\LL(w,v)\dd\nu(w)\dd\nu(v).
+\]
+Here $\delta_{w_i}$ denotes a point mass. The local contribution
+to $W_j$ equals
+\begin{align}
+ &N_j\exp(m^2\Psi+jd)\,E_{j,m},\label{eq:loc}\\
+ &E_{j,m}=\E\!\left[\one_{\{\|X\|_{\rm op}\le\rho_1\}}
+           \exp\{\LL[\nu,\nu]+\langle h,\nu\rangle\}\right].
+ \label{eq:osc}
+\end{align}
+
+To check the formula, each pair in the Cauchy determinant
+contributes $r^2(w_i-w_k)^2 e^{2\LL(w_i,w_k)}/a$.
+The differential divided by $2\pi\ii$ contributes
+$-r e^{\LL(w_i,w_i)}\dd w_i/(2\pi\sqrt a)$.
+The negative sign cancels that of $B_1(-r)$ and the parity
+in \eqref{eq:fred} cancels the signs from $G_1(-r)^m$.
+In particular the interaction is a sum over \emph{all} ordered
+pairs, including the diagonal. Substitute \eqref{eq:map} and
+complete the quadratic expression in the empirical measure.
+The linear terms cancel because $mp=j$. The remaining constants
+are those in \eqref{eq:def}. Finally
+\[
+ \frac1{j!(2\pi)^j}\int_{\R^j}
+    e^{-m\sum w_i^2/2}\Delta(w)^2\prod_i\dd w_i=Z_j .
+\]
+Indeed expand the Vandermondes in monic Hermite polynomials
+of squared norms $\sqrt{2\pi}\,l!\,m^{-l-1/2}$ for this
+weight. Diagonalization gives the indicated Gaussian expectation,
+since on an off-diagonal complex direction $i,k$ the orbit
+differential multiplies area by $(w_i-w_k)^2$.
+
+\section{Control of the centered integral}\label{sec:gue}
+
+We give details of the uniform Gaussian estimate, since a
+bound on the interaction before centering would cost an
+exponential in $j^2$.
+
+\begin{lemma}\label{lem:gauss}
+Let $1\le j\le p_0m$ and clip the eigenvalues individually
+to $[-\rho_1,\rho_1]$, writing $\widehat w_i$ for the result.
+Use
+\[
+ \nu_k=\sum_i\widehat w_i^k-j\int w^k\dd\scm_p(w),\qquad
+ Y_l=\sum_{k\ge l}\frac{|\nu_k|}{(4\rho_1)^k}.
+\]
+Then for all $q\ge2$,
+\begin{align}
+ \|Y_1\|_q&\le C\sqrt{qp},&
+ |\E\nu_k|&\le C (p/m)(2\rho_1)^{k-2}\quad(k\ge2).
+ \label{eq:moment}
+\end{align}
+For each fixed $q\ge2$ and $l=2,3$ one has
+$\|Y_l\|_q\le C_q p^{l/2}$. The probability that any clipping
+is needed is at most $C e^{-\gamma m}$.
+\end{lemma}
+\begin{proof}
+For a unit complex vector $v$ the real Gaussian $v^*Xv$
+has variance $1/m$. A $1/4$-net of size at most $9^{2j}$
+on the unit sphere, obtained by packing balls, gives
+\[
+ \Pr(\|X\|_{\rm op}>u)\le 2\cdot 9^{2j}e^{-mu^2/8}.
+\]
+Indeed a vector where the absolute quadratic form attains
+its maximum has a net point giving at least half that value.
+This proves the clipping bound for small $p_0$.
+
+For a locally Lipschitz real function $F$ with bounded gradient,
+\begin{equation}\label{eq:rot}
+ \|F(X)-\E F(X)\|_q\le C\sqrt{q/m}\,
+             \big\|\,|\nabla F(X)|\,\big\|_q .
+\end{equation}
+Subtract its value at an independent copy and use Jensen's
+inequality. Join the two matrices by
+$X\cos\theta+X'\sin\theta$ for $0\le\theta\le\pi/2$.
+At each $\theta$ the velocity is an independent copy of the
+matrix, so integration and the scalar Gaussian moment bound
+give \eqref{eq:rot}. The gradient norm for the clipped trace
+of power $k$ is bounded by $k\rho_1^{k-1}\sqrt j$, by
+differentiating in an eigenbasis off a null set. In particular
+the centered moments have $L^q$ norm at most
+$Ck\rho_1^{k-1}\sqrt{qp}$.
+
+For the bias use $T_k=\sum_i\widehat w_i^k$ and
+$M_k=\int w^k\dd\scm_p(w)$. For $k\ge2$ integration by parts
+in the Gaussian eigenvalue density gives
+\begin{equation}\label{eq:loop}
+ \E T_k=\frac1m\sum_{l=0}^{k-2}\E(T_l T_{k-2-l})
+        +O\big(k m^2 \rho_1^{k-2}e^{-\gamma m}\big).
+\end{equation}
+In fact for the test function $g(w)=\widehat w^{k-1}$ it
+gives $m\E\sum_i w_i g(w_i)$ equal to the expected sum of
+$(g(w_i)-g(w_h))/(w_i-w_h)$ over all ordered pairs, taking
+the derivative on the diagonal. Pairing the off-diagonal
+fractions removes the singularity. These quotients and their
+clipped polynomial counterparts are bounded by
+$(k-1)\rho_1^{k-2}$. They agree off the clipping event.
+The left side error follows by integrating the net bound.
+
+Now $M_k=p\sum_{l=0}^{k-2}M_lM_{k-2-l}$.
+Subtract $jM_k$ in \eqref{eq:loop}. The sum of covariances
+divided by $m$ has absolute value at most
+$C(p/m)k^3\rho_1^{k-2}$, by \eqref{eq:rot}, allowing constants
+depending on $\rho_1$. The other terms are bounded by
+\[
+ 2p\sum_{l=0}^{k-2}\rho_1^{k-2-l}|\E\nu_l|.
+\]
+Here $\nu_0=0$, $\E\nu_1=0$ and $2\sqrt p<\rho_1$.
+Induction gives the stated bias bound since
+$k^3/2^k$ is bounded and $p_0$ can be decreased so that
+$4p_0/(2\rho_1)^2<1/2$. Summation gives the $Y_1$ bound.
+
+For $k\ge l$, $l=2,3$, the gradient norm is also bounded by
+$k\rho_1^{k-l}(\sum_i |w_i|^{2l-2})^{1/2}$.
+The net estimate, integrated starting at a large constant times
+$\sqrt p$, gives $\|\|X\|_{\rm op}\|_q\le C_q\sqrt p$.
+Use \eqref{eq:rot} again and sum, noting $p/m\le p^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:osc}
+In \eqref{eq:osc} the expectation of the modulus of the integrand
+is bounded. Furthermore
+\begin{equation}\label{eq:eval}
+ \log E_{j,m}
+    =p\left(L_{11}(r)-\frac{r^2}{2a}\kappa(s)^2\right)+O_*(p^2),
+ \qquad E_{j+1,m}-E_{j,m}=o(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand the kernels on disks of radius $8\rho_1$. On clipped
+eigenvalues the exponent $Q=\LL[\nu,\nu]+\langle h,\nu\rangle$
+is bounded in modulus by $C(Y_1^2+Y_1)$ since $\nu_0=0$.
+The moment estimates imply $\E\exp(\eta Y_1^2/p)\le C$
+for small fixed $\eta$ by summing the power series. Thus
+$\E\exp(4|Q|)$ is uniformly bounded after decreasing $p_0$,
+also on the complex parameter disks for $r,D$ above.
+The clipping event can be removed from the clipped expectation
+at exponentially small cost by Cauchy--Schwarz.
+
+Denote power series coefficients by subscripts. In fixed
+$L^q$ norms we have
+\[
+ Q=h_1\nu_1+h_2\nu_2+\LL_{11}\nu_1^2+O_{L^q}(p^{3/2}).
+\]
+The expectation of the entire linear part is $O(p/m)$
+by \eqref{eq:moment}. The only quadratic terms of total
+degree three are multiples of $\nu_1\nu_2$, with expectation
+zero by symmetry. All higher terms together are $O_{L^1}(p^2)$
+by the bounds on $Y_1Y_3+Y_2^2$. Since $\tr X$ has variance
+$p$ and clipping costs exponentially little, this gives
+$\E Q=p\LL_{11}+O(p^2)$. Likewise
+$\E Q^2=p h_1^2+O(p^2)$ and $\E Q^3=O(p^2)$ by symmetry.
+The fourth-order remainder for the exponential costs $O(p^2)$
+by the exponential bound and H\"older's inequality.
+At $p=0$ we have $h_1=rA\kappa(s)$ and $\LL_{11}=L_{11}(r)$.
+Taking logarithms gives the expansion, with the derivative
+estimates by Cauchy's inequalities.
+
+We give the compactness argument for successive sizes.
+Along any sequence with $p\to0$ the result follows already.
+Otherwise take a subsequence with $p\to p_*>0$ and with
+$r,D,r/(r+D)$ convergent. All kernel coefficients have limits
+by \eqref{eq:mark} and Lemma~\ref{lem:map}. For each fixed
+number of powers the centered traces have a joint Gaussian
+limit depending only on $p_*$. Here are details. Clipping
+changes fixed moments by exponentially little by the net bound.
+For $X=\sqrt p\,Y$ one has
+$\E Y_{ab}Y_{cd}=j^{-1}\delta_{ad}\delta_{bc}$.
+In a joint cumulant of $h$ traces of positive powers of $Y$,
+Gaussian pairings connecting all traces remain. Indeed a
+pairing factors over the connected components of its graph
+of traces, giving the moment--cumulant formula. Regard the
+traces as oriented polygons and glue paired sides in opposite
+directions. For $e$ pairs and $v$ resulting vertices there
+are $j^v$ index assignments before the covariance factors,
+so the weight is $j^{v-e}=j^{2-h-2g}$, with $g\ge0$ the
+genus of the connected orientable surface. Hence the second
+cumulants have limits and all higher ones vanish. The centering
+error tends to zero by \eqref{eq:moment}. This proves the claim
+by moments.
+
+Truncating the analytic kernels at increasing degrees gives
+uniformly vanishing errors in $L^2$ for the exponent by the
+geometric coefficient bounds and \eqref{eq:moment}. The
+exponential bound then gives convergence of the expectations
+to the same limit for $j$ and $j+1$, since both have the same
+limiting parameters. This proves the uniform difference by
+subsequences.
+\end{proof}
+
+\section{The remaining contour integrals}\label{sec:rest}
+
+This section completes the proof of Theorem~\ref{thm:asym}.
+We give relative bounds. An absolute error of order
+$e^{-\gamma m}$ alone would not control a rare winding.
+
+Write
+\[
+ \mathcal A_j=N_j\exp\{m^2\Psi(p,r)+j d(p,r,D)\},\qquad
+ \mathcal A_0=1 .
+\]
+We allow a slightly larger range than $p_0$ in the local
+construction and the Gaussian estimates, decreasing the final
+$p_0$ as needed. Throughout $C,\gamma$ are positive constants,
+which can change between inequalities.
+
+\subsection{Variables of shift one}
+
+First consider an integral with $j$ variables of shift one
+and prefactor $1/j!$, on the contour deformed as in
+\eqref{eq:local}. The integral of the absolute value is at
+most $C\mathcal A_j$, and the part with at least one variable
+off the local path is at most $C\mathcal A_j e^{-\gamma m}$.
+For the all-local part this follows from Proposition~\ref{prop:osc}.
+
+For the rest, let $l$ variables be off the local path and
+$k=j-l$. Scale all variables by $z=r u$. Extract the factors
+$e^{-mjI} B^j r^{j^2}$, including the powers of $r$ from
+all pairs of the Cauchy determinant. On the scaled contour
+the denominators $|1\pm r(u_i-u_h)|$ are bounded away from
+zero. In pairs involving an outside variable, bound each
+difference in the numerator by
+$(1+|u_i|)(1+|u_h|)$. By \eqref{eq:dist} and \eqref{eq:mark}
+the scaled marked factor is bounded. Thus the outside variables
+and all their pairs cost at most
+\begin{equation}\label{eq:out}
+ e^{Cjl}\left(
+ \int_{\rm outside} (1+|u|)^{2j}
+      e^{-\gamma m(1+|u|)}|\dd u|
+              \right)^l\le e^{Cjl-\gamma' ml}.
+\end{equation}
+The scaled contour has radial segments, bounded inner arcs
+and joins, and an outer arc of length at most $2\pi R/r$ at
+radius $R/r$. This proves the integral estimate for small $p_0$
+even as $r\to0$.
+
+Keep the original map, with $p=j/m$, on the $k$ local
+variables. The Gaussian factor is now $Z_k a^{-k^2/2}$.
+The choice of positions and the $1/j!$ leave the factors
+$1/k!$ used here and $1/l!\le1$. The constant from the phase
+and marked factor on these variables is
+\[
+ \exp\left\{mk\lambda-j^2\iint\LL\dd\scm_p\dd\scm_p+j d\right\}.
+\]
+Indeed the centered measure in \eqref{eq:osc} is now
+$\sum_{i=1}^k\delta_{w_i}-j\scm_p$. Its deterministic difference
+from centering at $k\scm_{k/m}$ has moments bounded by
+$C l(2\rho_1)^d$ in order $d\ge0$ (here $d$ denotes an integer
+order only). This follows by differentiating
+$x\int w^d\dd\scm_{x/m}$ on $[0,j]$, using $2\sqrt p\le\rho_1$.
+Thus the absolute Gaussian expectation costs at most
+$C e^{C(l+l^2)}$ by the proof of Proposition~\ref{prop:osc}
+and $lY_1\le l^2+Y_1^2$. For $k=0$ the same bound holds
+directly. Since $\lambda=O(p^2)$, changing the constant
+from $mj\lambda$ costs at most $e^{Cjl}$.
+
+Finally
+\begin{equation}\label{eq:normZ}
+ |\log Z_j-\log Z_k|\le C jl(1+|\log p|).
+\end{equation}
+Indeed $Z_{i+1}/Z_i=i!/(\sqrt{2\pi}m^{i+1/2})$.
+For $i\ge1$ use $i!\ge(i/e)^i$ and monotonicity of
+$x(1+\log(m/x))$ up to $m$. The term $\log m$ is also
+bounded by $Cj(1+|\log p|)$. Powers of $a$ in the ratio
+cost at most $e^{Cjl}$. Combining with \eqref{eq:out} and
+choosing $p_0$ so that $C p(1+|\log p|)$ is small gives a
+relative bound $C e^{-\gamma ml}$, summable over $l$.
+
+\subsection{Terms with other shifts}
+
+Call a shift exceptional if $l_i\ne1$. Let $P$ be the number
+of shifts one and set
+\[
+ M=\sum_{\rm exceptional}|l_i|,\qquad
+ Q=\sum_{\rm exceptional} l_i^2 .
+\]
+Then $|P-j|\le M$, $h\le j+2M$, $Q\ge M$. First use
+$M\ge j/4$, $M>0$, on the original contour. By
+Lemma~\ref{lem:cost} the exponential bound is
+$e^{-mj I-\gamma m Q/r}$. All Cauchy entries are bounded,
+so Hadamard's bound for the determinant is $(C\sqrt h)^h$.
+The lengths of the original contours are bounded. The
+marked factors cost at most $(C/r)^h e^M$. The number of lists
+at fixed $M$ is at most $e^{C(j+M)}$ by compositions, signs
+and choices of positions. These factors are absorbed by
+$e^{\gamma m M/(4r)}$ for large $m$, since $h\le n$ and
+$h\le6M$ here. For $j>0$ the additional cost of dividing
+by $\mathcal A_j$ after canceling $e^{-mj I}$ is at most
+\[
+ \exp\{Cj^2(1+|\log p|+|\log r|)\}
+\]
+by \eqref{eq:normZ} and \eqref{eq:def}. The sum over $M$ is then geometric after absorbing this last cost
+and decreasing $p_0$, since $r|\log r|$ is bounded.
+This treats $j=0$ as well, with no additional cost.
+For later use, the same estimates at total shift $-1$
+give $W_{-1}\le C e^{m I-\gamma m/r}$, since then
+$P\le M$ and $M>0$.
+
+For $0<M<j/4$ deform the $P$ variables of shift one by
+the map for $P/m$, leaving the others on the original contour.
+All contours still have a common real width less than one.
+In the Cauchy determinant the absolute value of a pair factor
+is
+\[
+ \frac{|(z_i-z_k)(z_i+l_i-z_k-l_k)|}
+ {|z_i+l_i-z_k|\,|z_k+l_k-z_i|}.
+\]
+It is bounded by a constant uniformly in the shifts, since
+each denominator is at least $\eta_1$ times the absolute
+shift associated to it. The single factors are $1/|l_i|$.
+Thus the pairs involving exceptional variables cost at most
+$e^{CjM}$. Keep the entire determinant on the $P$ ordinary
+variables. Choosing their positions leaves $1/P!$ and the
+reciprocal factorial of the number of exceptional variables.
+The bound just proved for the integral of the absolute value
+gives $C\mathcal A_P$. Combine with the exceptional exponentials
+in \eqref{eq:cost}. The comparison needed after extracting the
+total exponential is
+\[
+ \left|\log\frac{\mathcal A_P e^{mPI}}{\mathcal A_j e^{mjI}}\right|
+       \le CjM(1+|\log p|+|\log r|).
+\]
+This follows from the consecutive ratios of $Z_j$, from
+$\Psi_p=O(p^2)$ and from the bounded derivative in $p$ of $d$.
+All other factors including the number of lists are bounded
+by $\exp(CjM+C M|\log r|)$. As before we can absorb all
+losses into half the gain $\gamma m M/r$. Summation gives
+$O(e^{-\gamma' m/r})$ relative to $\mathcal A_j$.
+
+\subsection{Differentiating the errors}\label{sec:errors}
+
+Here are details ensuring uniformity of the derivatives at
+small $r$. For terms with exceptional variables we can afford
+fixed powers of $m/r$. For a fixed list, use Cauchy estimates
+on parameter disks of radii $\eta_3 r/m^4$ about the real
+$r,D$. In the case $M\ge j/4$ keep the original physical
+contour fixed at its real value. The logarithmic change in
+the Gaussian exponent is bounded in modulus by
+$C m (Q+j)r^{-2}\eta_3 r/m^4$. The rational marked factors
+retain their bounds by \eqref{eq:dist}; the same estimate
+without $Q$ and with $j$ replaced by $m$ controls changes
+of the normalizing exponential $e^{-mjI}$. Thus the small
+loss is absorbed by the exponential gain. The remaining
+normalizations are analytic with the explicit bounds above.
+For smaller $M$ apply the same estimates to the exceptional
+variables. Use the varying analytic map in the scaled
+coordinates of the ordinary variables. The local Gaussian
+bound holds on these disks, the pair denominators still have
+uniform separation, and adjusting the contour off the local
+path is justified next.
+
+For the terms with only shifts one we need derivatives at
+scale $s=r+D$, which can be much larger than $r$. Use the
+scaled integral \emph{after} removing $e^{-mjI}B^j r^{j^2}$.
+Locally in the parameters keep the outside arcs and rays
+fixed in $u$, varying just the endpoints of the local path
+and their straight joins analytically. This represents the
+same integral for nearby real parameters by contour deformation.
+The estimate for the local Gaussian expectation uses the fixed
+$w$ interval and holds in complex parameter disks of radii
+$\eta_3 s/m^4$. Changes of its constant exponential in the
+ratio are bounded by the analytic estimates for
+$\lambda,\Psi,d,a$. On the outside pieces evaluate derivatives
+at the real parameters. In \eqref{eq:phase} and \eqref{eq:mark},
+$|1+ru|$ and $|1-D+ru|$ are bounded below by positive constants,
+and $|D-ru|\ge\eta_1(D+r|u|)$. A fixed number of scaled
+derivatives of the powers in \eqref{eq:out} thus costs only a
+fixed polynomial in $m,1+|u|$. The same holds for the
+denominators $1\pm r(u_i-u_k)$ at the real parameters.
+For differences involving outside variables differentiate
+their numerator polynomials directly and use the same bound
+by $(1+|u_i|)(1+|u_k|)$ up to a constant, without dividing
+by a difference that could vanish. The straight joins have
+uniformly bounded parameter derivatives in scaled variables.
+The product rule costs only a fixed power of $m$. Such losses
+are absorbed in \eqref{eq:out}, since every outside variable
+has exponential decay also in $|u|$. These arguments justify
+the differentiations termwise by summable majorants and
+prove the required scaled estimates. They apply to the
+ordinary variables in the mixed integrals on the smaller
+disks as well, since there $|u|\le C/r$.
+
+We have proved
+$W_j/\mathcal A_j=E_{j,m}+O_*(e^{-\gamma m})$ for $j>0$,
+and the asserted bound at zero. The expectation is close
+to one by Proposition~\ref{prop:osc}, so taking logarithms
+completes Theorem~\ref{thm:asym}.
+
+\section{Winding ratios and the zeros}\label{sec:zeros}
+
+Let $\FF(w)=\sum_{k\in\Z} W_k w^k$. In particular for
+$D=0$ these coefficients up to normalization give the winding
+probabilities of nonintersecting Brownian bridges on the circle
+\cite{LW}. Use the zeros $-e^{X_l}$ of $\FF$, indexed by
+\[
+ X_l<X_{l+1},\qquad X_{l+n}=X_l+2T,\qquad
+ \sum_{l=0}^{n-1}X_l=(n+2D)T.
+\]
+We use the zero theorem and product in \cite[Appendix A]{P}.
+\begin{equation}\label{eq:prod}
+ \FF(w)=C\prod_{l\ge0}(1+w e^{-X_l})
+             \prod_{l<0}(1+e^{X_l}/w),\qquad C>0 .
+\end{equation}
+The coefficient sequence is log concave, by the two-term
+factors and passage to the limit. Indeed a positive sequence
+with interval support is log concave precisely when its
+Toeplitz matrix has nonnegative minors of order two.
+Convolution preserves this property by Cauchy--Binet.
+
+For $0\le j\le p_0m$ let
+\[
+ x_j=\log\frac{W_j}{W_{j+1}},\qquad
+ q(p,r)=\frac{p r^2}{a}\exp(\Psi_{pp}(p,r)).
+\]
+Decrease $p_0$ so that $0\le q<1/32$ and the estimates above
+apply also at $j+1$. In particular, $q$ has no dependence
+on the moving angle.
+
+\begin{theorem}\label{thm:zeros}
+Uniformly in the indicated range,
+\begin{align}
+ X_j=x_j+o(1),\qquad
+ x_j={}&mI+(j+\tfrac12)\log\frac{ma}{r^2}
+        -\log(j!)+\tfrac12\log(2\pi)-\log B\notag\\
+ &-m\Psi_p-\tfrac12\Psi_{pp}
+             -d-pd_p+o(1),\label{eq:X}\\
+ X_{j+1}-X_j={}&\log\frac{ma}{(j+1)r^2}-\Psi_{pp}+o(1).
+ \label{eq:Xgap}
+\end{align}
+Take an integer $J$ with probabilities proportional to
+$W_k\exp((x_j+u)k)$ for bounded real $u$. Its translate $J-j$
+differs in total variation by $o(1)$ from the law
+\begin{equation}\label{eq:law}
+ \Pr(K=k)\ \propto\ e^{uk}q(p,r)^{\,k(k-1)/2},\qquad k\in\Z .
+\end{equation}
+The differences of exponential moments tend to zero uniformly
+on compact real intervals
+and with $X_j$ in place of $x_j$. At $q=0$ use the two values
+$k=0,1$ with weights $1,e^u$.
+\end{theorem}
+\begin{proof}
+Consecutive differences of \eqref{eq:mainexp} give the formula
+for $x_j$, using \eqref{eq:diffR}, Taylor expansion and the
+analytic bounds. Include $j=0$ by $\Psi(0,r)=d(0,r,D)=0$
+and $R_{1,m}=O(p)$ there with $p=1/m$. One more difference
+gives \eqref{eq:Xgap} first for $x_{j+1}-x_j$.
+
+Take any subsequence on which $q(p,r)\to q_*$. Consider the
+Laurent series
+\[
+ G_j(w)=\frac{\FF(e^{x_j} w)}{W_j e^{jx_j}w^j}.
+\]
+The coefficients at zero and one are both one. When $q_*>0$,
+$j\to\infty$ and the gaps of the $x_l$ at any fixed distance
+from $j$ tend to $-\log q_*$. Therefore at every fixed $k$
+the coefficient tends to $q_*^{k(k-1)/2}$. If $q_*=0$,
+the coefficients at $-1$ and $2$ tend to zero by the gap
+formula. For the coefficient at $-1$ when $j=0$, use
+$W_{-1}W_1/W_0^2=o(1)$ from Section~\ref{sec:rest}.
+In both cases convergence is locally uniform on $\C^\times$
+by log concavity. Indeed on a given compact annulus one can
+choose a fixed index on each side where the limiting ratio
+outward, including the radius factor, is less than $1/2$,
+and use geometric tails thereafter. This gives \eqref{eq:law}
+and the moment statement by normalization, uniformly by
+subsequences.
+
+The limiting series has a zero at $-1$ by pairing $k$ and
+$1-k$. On each of $|w|=1/2,2$ the terms $1+w$ dominate
+the sum of the absolute values of all the other terms, since
+$q_*\le1/32$. Thus the winding indices on those circles
+are zero and one, respectively, also for $G_j$ for large $m$.
+By \eqref{eq:prod} the unique intervening zero has index $j$
+in the original series. Its scaled location tends to $-1$ by
+local uniform convergence. This proves $X_j-x_j=o(1)$, and
+finishes the proof.
+\end{proof}
+
+For $j=o(m)$ the local limit in \eqref{eq:law} is a two-site
+law. At fixed $p>0$ and fixed $c$ in the range of the theorem
+it is a discrete Gaussian. The angle changes the center of the
+tilt in \eqref{eq:X}, while its effect drops out of the limiting
+spacing. For fixed $j$ and $D=0$ one can equivalently treat
+all $n$ nodes as unmarked, replacing $m$ by $n$, $c$ by
+$2T/n$ and omitting $B,d,h$. Indeed the local estimates apply
+unchanged with the marked rational factor replaced by one.
+In that notation the adjacent ratio for fixed $j$ is asymptotic to
+\[
+ \frac{j!}{\sqrt{2\pi}\,n^{j+1/2}}\,
+ \left(\frac1{c\sqrt{\delta}}\right)^{2j+1}e^{-nI}.
+\]
+The coefficient here agrees with \cite[(1.17), (1.21)]{BL}
+upon substituting their return time $4\pi^2/c$ and undoing the
+exponential tilt. In fact their critical drift is $I/(2\pi)$.
+This fixed-index comparison concerns fixed $c>4$. The estimates above also allow $j$ to grow
+proportionally to degree and keep the marked angle free.
+
+\section{Finite checks and scope}
+
+Table~\ref{tab:sample} compares the first mixed zero with
+\eqref{eq:e} through its term of order $1/m$ and gives two
+more roots at each degree. The limiting value in this example
+is $1/4$. The checks use the original heat determinant and
+are independent of the contour estimates.
+
+\begin{table}[ht]
+\centering
+\caption{Mixed zeros at $r=1/4$, or $T=8(n-1)/3$.
+The last column is $1/4+3/(8m)$. Values are rounded
+to six decimal places.}\label{tab:sample}
+\begin{tabular}{rcccc}
+\toprule
+$n$&$e_1$&$e_2$&$e_3$&Expansion for $e_1$\\
+\midrule
+12&0.282900&0.337970&0.386961&0.284091\\
+20&0.269111&0.301602&0.331324&0.269737\\
+32&0.261824&0.282058&0.301037&0.262097\\
+48&0.257850&0.271356&0.284246&0.257979\\
+64&0.255878&0.266025&0.275804&0.255952\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We check the five degrees in the table at $r=1/3,1/4,1/8,1/32$.
+For each of $j=1,2,3$ the verifier brackets $e_j$ by signs
+and tests \eqref{eq:time} and $-\vD H_j>0$ at seven
+equally spaced points from $p$ to $1/2$. It also evaluates
+the first three log winding ratios at $D=1/4,1/2$.
+It checks 60 brackets, 420 grid points and 120 ratios.
+A symbolic check recomputes the correction to order $1/m$
+for fixed $j$ directly on the unperturbed path.
+Indeed the Gaussian variance of $\sum w_i$ is $j/m$ and
+$\E\sum w_i^2=j^2/m$. The quadratic mark and the cross term
+between the linear mark and the linear interaction give
+\[
+ \frac{j^2}m\left(h_2+2\frac{q}{A}h_1\right),
+\]
+with the coefficients at $p=0$ from Section~\ref{sec:map}
+and $q=b/3$. The additional variance term is $jh_1^2/(2m)$.
+Their sum is the $D$-dependent correction to the logarithm.
+The recorded sign checks concern only the listed finite samples.
+
+\subsection{Numerical method}
+
+In the confluent determinant for \eqref{eq:W}, evaluate the
+winding variable at the $n$th roots of unity after multiplying
+lift $l$ by $e^{(1-\beta)Tl}$. For the four values of $r$
+above, in that order, use $\beta=1,1,3/4,1/3$. The real scaling
+improves the balance of the winding coefficients. Its value
+is held fixed in time differentiation. Inverse finite Fourier
+transformation sums all indices $j+n l$. To obtain the scaled
+coefficient at $j$ divide the result, including the Taylor
+coefficients of this division, by
+\[
+ \sum_{l\in\Z}
+ e^{-Tl(n(l-1+\beta)+2(j+D))}.
+\]
+The factor $e^{(1-\beta)Tj}$ cancels in the spatial slope
+and is explicitly removed for the winding ratios. Use the
+first $m$ Taylor coefficients in the fixed turn and evaluate
+the last row at $D$. The common alternating denominator
+contributes nothing to the mixed derivative.
+
+For clarity the discarded terms of a row of the determinant
+come from the functions
+\[
+ (l+y)^k\exp(-Tl(l-1+\beta+2y)),\qquad
+ k<n,\quad y=0\ \text{or}\ D.
+\]
+For $u=|l|\ge2$ a common bound for coefficients through
+turn order $n+1$ and time order two is
+\[
+ (u+2)^n(1+2Tu)^{n+1}\{n(u^2+5u)\}^2
+                         e^{-T(u^2-u)} .
+\]
+This follows by expanding the polynomial and the turn
+exponential and bounding the two time factors on the unit
+turn disk, using $|\beta-1+2y|\le1$ at the expansion point.
+For the alias divisor use $nT$ in the final exponential since
+$|\beta-1+2(j+D)/n|\le1$. The bound also covers the usual
+unit-circle extraction after removing the linear cost with $\beta=0$, $0\le D\le1$
+and $0\le j<n$. For $\alpha=T,nT$ respectively, successive
+ratios of the bounds are at most
+$\exp((2n+5)/u-2\alpha u)$. Once this is below $e^{-1}$,
+four times the first omitted bound covers both tails.
+The implementation uses real and complex balls.
+
+Theorem~\ref{thm:motion} is an existence theorem for $p_0,m_0$
+at each $r_0$. It does not certify that particular numerical
+examples are in that asymptotic range. A proof of strict motion
+simultaneously at every degree and every positive time
+remains open here.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{BL} R.~Buckingham and K.~Liechty,
+\emph{Nonintersecting Brownian bridges on the unit circle with drift},
+\arxiv{1707.07211}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{M} C.~Caruso, \emph{Two moving points on central edges of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d2f69104eb76a26e92ebd4020fae23fa3c991242/paper/su-motion.pdf}{revision \texttt{d2f6910}}.
+\bibitem{LW} K.~Liechty and D.~Wang,
+\emph{Nonintersecting Brownian motions on the unit circle},
+\arxiv{1312.7390}.
+\bibitem{Oc} T.~Ochiai, \emph{Neutral multi-instanton as a bridge
+from weak to strong coupling phase in two dimensional QCD},
+\arxiv{hep-th/9512009}.
+\bibitem{Sh} M.~Shcherbina,
+\emph{Change of variables as a method to study general $\beta$-models:
+bulk universality}, \arxiv{1310.7835}.
+\end{thebibliography}
+\end{document}
