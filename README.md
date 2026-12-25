@@ -79,6 +79,19 @@ A family of theta quotients connects it to the classical
 Mehler–Fock transform. The paper gives a sharp heat kernel
 supremum at every positive time.
 
+### The first correction to heat on the central edges of SU(n)
+
+[Paper](paper/su-bulk.pdf) · [Source](paper/su-bulk.tex) · [Proof and checks](results/su-bulk.md)
+
+For $s=\pi^2/((n-1)t)$ in a compact range of positive values
+away from $2$, **all nonsymmetric inner edges in sufficiently
+large degree** exhibit strict motion of both the corrected minimum
+and the mixed zero. The argument combines two large-degree
+results. On regular compact sets a discrete Gaussian gives the
+limiting locations and the first correction for each. The
+correction equals a delay in $s$ determined by the variance.
+The regular region includes $s=2$ at interior edge fractions.
+
 ### A moving angle and large winding numbers on SU(n)
 
 [Paper](paper/su-saddle.pdf) · [Source](paper/su-saddle.tex) · [Proof and checks](results/su-saddle.md)

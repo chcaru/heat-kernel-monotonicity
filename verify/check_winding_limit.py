@@ -84,7 +84,7 @@ def eq(g, y, p, s):
     return f, jac
 
 
-def solve(p, s):
+def solve(p, s, *, return_tilt=False):
     if s < 2:
         g, y = 2 * s, 2 * s * p
     else:
@@ -107,7 +107,7 @@ def solve(p, s):
     assert (abs(-c * aa + a * cc) + abs(z + c * bb - a * dd)) / abs(z) < arb(1) / 2
     assert 0 < y and 2 * y < g
     x = p * g + 2 * s * moments(g, y)[1] - y
-    return g, x
+    return (g, x, y) if return_tilt else (g, x)
 
 
 def plot_check():

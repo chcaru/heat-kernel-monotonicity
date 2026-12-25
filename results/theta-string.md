@@ -41,6 +41,10 @@ condenser problem has a substantial prior literature. See
 [Karp, Section 1](https://arxiv.org/pdf/math/0604033#page=2)
 for context on parallel segments.
 
+The [first correction paper](su-bulk.md) applies the divisor-sum
+transform to an integral of the inverse mean and to convergence
+over the whole time axis. See Proposition 7.1 there.
+
 ## Independent review
 
 - In Section 2 check the quartic elliptic identity and cancellation

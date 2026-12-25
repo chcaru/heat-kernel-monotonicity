@@ -206,6 +206,27 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### The first correction to heat on the central edges of SU(n)
+
+[Paper](paper/su-bulk.pdf) · [Source](paper/su-bulk.tex) · [Proof and checks](results/su-bulk.md)
+
+A follow-up to the winding paper. The common first correction
+for two moving points and the proof by adjacent coefficient
+ratios warrant a separate analysis submission after review.
+The zero estimates in the winding paper and the finite angular
+order theorem should be checked first. Combine with the growing
+winding estimates below for a review of all edges away from
+scaled inverse time two. The spectral integral in Section 7
+uses the theta transform separately.
+
+Ask for particular scrutiny of the semidiscrete estimates in
+Lemma 3.1, the passage to turn derivatives in Lemma 4.1, and
+the argument eliminating a function of time and angle in
+Section 5. The estimates prove strict signs arbitrarily close
+to the two regular symmetry points. They leave a separate
+critical corner where both degree and proximity to the end
+of the range matter.
+
 ### A moving angle and large winding numbers on SU(n)
 
 [Paper](paper/su-saddle.pdf) · [Source](paper/su-saddle.tex) · [Proof and checks](results/su-saddle.md)

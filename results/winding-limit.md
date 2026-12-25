@@ -92,6 +92,13 @@ replace the Hermite or tacnode limits.
    fractional part of $np$. The comparison of integer laws also
    controls the centered second moment.
 
+## A moving endpoint
+
+The [first correction paper](su-bulk.md) uses the individual
+log zero estimate here to analyze a marked endpoint. It computes
+the first correction to a pair of limiting curves and proves
+a strict sign for their motion on regular compact sets.
+
 ## A related spectral problem
 
 The [string paper](theta-string.md) gives the full spectral measure

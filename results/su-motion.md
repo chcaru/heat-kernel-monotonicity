@@ -21,6 +21,11 @@ of the left edges for $2T/(n-1)\ge4+\epsilon$, with $\epsilon>0$
 fixed and degree sufficiently large. It also gives uniform
 expansions and the spacing of adjacent mixed zeros.
 
+The [first correction paper](su-bulk.md) adds all regular
+compact sets in the scaled variables. In combination the two
+large-degree results give strict motion on every nonsymmetric
+inner edge on compact scaled time ranges avoiding the transition.
+
 ## What moves
 
 Use inverse time $T=\pi^2/t$, put $m=n-1$, take $1\le j<m/2$

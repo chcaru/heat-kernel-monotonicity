@@ -1,0 +1,1246 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first correction to heat on the central edges of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ctr}{\operatorname{CT}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\Dt}{\partial_D}
+\newcommand{\Dh}{\delta_h}
+\newcommand{\Pp}{P_*}
+\newcommand{\Ss}{S_*}
+\newcommand{\Ht}{\mathcal H}
+\newcommand{\It}{\mathcal I}
+\newcommand{\ellp}{\ell^{(1)}}
+\newcommand{\Lm}{\mathcal L_m}
+\begin{document}
+\title[The first correction on central edges]{The first correction to heat on the\\ central edges of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 60B20. Secondary 33E05, 35J62, 60J65}
+\keywords{Heat kernel, special unitary group, winding, discrete Gaussian,
+theta function, elliptic estimates}
+\begin{abstract}
+On each edge between consecutive central elements of $\SU(n)$
+consider two locations, the minimum of heat after removing its
+shortest Gaussian and the zero of the time derivative of the
+corrected logarithmic slope. We give both limiting curves and
+their first corrections on the scale of heat time proportional
+to $1/n$. Each point follows its limiting curve with a delay in
+scaled inverse time. The delay is determined by the variance of
+a discrete Gaussian. The estimates give strict motion even on
+the edges one step from symmetry. We use the equations of the
+zeros of two winding determinants, a local expansion at a fixed
+mean and an exact identity between adjacent coefficients.
+A spectral integral identifies the mass over all times of the
+limiting mixed derivative.
+\end{abstract}
+\maketitle
+
+\section{Locations and velocities}
+
+Let $K_t$ be heat from the identity for the metric $-\tr(UV)$
+on $\SU(n)$, generator $\Delta$ and Haar probability. Set
+\[
+ m=n-1,\qquad h=1/m,\qquad T=\pi^2/t,\qquad s=T/m,\qquad p=j/m .
+\]
+For $z=e^{2\pi\ii/n}I$ and $B=\diag(1/n,\ldots,1/n,-m/n)$
+put
+\[
+ F_j=K_t(z^j e^{2\pi\ii D B}),\qquad
+ \Ft_j=e^{Tm(D-p)^2/n}F_j .
+\]
+For $0\le j\le m$ the point $D$ on the edge $[0,1]$ has squared distance
+from the identity, in turns,
+\[
+         j+D^2-(j+D)^2/n=j(m-j)/m+m(D-p)^2/n .
+\]
+Thus $p$ is the projection of the identity onto this edge.
+
+Write
+\begin{equation}\label{eq:fields}
+ I_m(p,s,D)=-\frac1{2m}\Dt\log\Ft_j,\qquad
+ H_m(p,s,D)=\partial_s I_m=-\frac12\partial_T\Dt\log\Ft_j .
+\end{equation}
+By \cite[Theorem 1.1]{O}, $\Dt H_m<0$. Integrating from $s=0$,
+where heat tends smoothly to one, gives $\Dt I_m<0$.
+At a vertex the derivative of heat vanishes by conjugation
+invariance and simplicity of the Lie algebra. Thus
+\begin{equation}\label{eq:bd}
+ H_m(p,s,0)=\frac{p}{1+h},\qquad
+ H_m(p,s,1)=\frac{p-1}{1+h}.
+\end{equation}
+Denote the unique zeros in $D$ of $I_m,H_m$ on the edge by
+$d_m,e_m$, respectively. The first is the minimum of $\Ft_j$.
+In the terminology of \cite[Theorem 2.1]{O}, $H_m=j-\E L_j$
+for the integer edge law. It is useful to allow all integer $j$
+when working with the fields.
+
+\subsection{Computing the limits}
+On $\Z+1/2$ let $M$ have weights proportional to
+$\exp(-gM^2/2+yM)$, $g>0$. Invert $v=2\E M$ to define
+$y=Y(g,v)$. Set
+\begin{equation}\label{eq:theta}
+ P(g,v)=Y_g=\frac{\cov(M,M^2)}{2\var M},\qquad
+ S(g,v)=Y_v=\frac1{2\var M}.
+\end{equation}
+Solve $P(g,v)=p$, $S(g,v)=s$ for $g=g(p,s)$, $v=v(p,s)$.
+This determines a unique pair on
+\[
+ \GG=\{(p,s):s>0,\ p\notin\Z\ \text{or}\ s<2\}.
+\]
+In particular $0<v<1$ when $0<p<1/2$. The functions needed
+at turn $D$ are evaluated with the same $g$ and shifted mean,
+\[
+ w=v-2D,\qquad \Pp=P(g,w),\qquad \Ss=S(g,w),\qquad
+ \It(p,s,D)=\int_0^s \Pp(p,u,D)\dd u .
+\]
+The integration variable replaces $s$ in \emph{both} $g$ and $v$.
+Denote by $d=d(p,s)$ the unique zero of $\It$ and put
+$e=e(p,s)=v/2$, the zero of $\Pp$. For the locations we
+use $0\le p\le1$. Define the discrete derivative
+$\Dh f(p)=(f(p+h)-f(p))/h$.
+
+\begin{theorem}\label{thm:bulk}
+On compact subsets of $\GG$, uniformly for $0\le D\le1$,
+\begin{align}
+ H_m&=\Pp-h\partial_s(\Pp\Ss)+O(h^{1+\eta}),\label{eq:H}\\
+ I_m&=\It-h\Pp\Ss+O(h^{1+\eta}).\label{eq:I}
+\end{align}
+The estimates hold for every $\eta<1/6$ with $\eta>0$,
+also after any fixed number of operations $\Dh,\partial_s,\Dt$
+on the entire identities. Moreover $\partial_p\It=\Ss$.
+\end{theorem}
+
+\begin{theorem}\label{thm:motion}
+For $0<p<1/2$,
+\[
+       p<d<e<1/2,\qquad d_s,e_s,d_p,e_p>0 .
+\]
+On each compact subset of $\GG$ with $0\le p\le1/2$,
+for all sufficiently large $m$ and all $0<j<m/2$ there,
+\begin{align}
+ p<d_m<d,\qquad d_m<e_m<e,\qquad
+ &\partial_s d_m,\partial_s e_m>0,\label{eq:motion}\\
+ d_m&=d-h S(g,v-2d)d_s+O(h^{1+\eta}p(1-2p)),\label{eq:d}\\
+ e_m&=e-h S(g,0)e_s+O(h^{1+\eta}p(1-2p)).\label{eq:e}
+\end{align}
+The two expansions also hold after any fixed number of $s$
+derivatives. Both locations increase strictly from one edge
+to the next in the regular region, locally uniformly as $m$
+grows. For $p=0$ or $1/2$ the corresponding points are fixed at
+$p$. The other half follows by $p\mapsto1-p$, $D\mapsto1-D$.
+\end{theorem}
+
+In particular both points move toward the projection in heat
+time. Formulas \eqref{eq:d} and \eqref{eq:e} are first order
+delays in $s$, equal to $h$ divided by twice the variance at
+the respective means. The factor $p(1-2p)$ in the error matters.
+For instance the delay in location can be of order $h^2$ just
+below the midpoint.
+
+\begin{corollary}\label{cor:full}
+For $s$ in any compact subset of $(0,\infty)\setminus\{2\}$,
+for all sufficiently large degrees and all $0<j<m/2$,
+\[
+ p<d_m<e_m<1/2,\qquad
+ \partial_s d_m,\partial_s e_m>0 .
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:motion} below $2$. Above $2$ use
+\cite[Theorem 1.1]{A} for $p$ at most a small fixed constant
+and Theorem~\ref{thm:motion} on the remaining compact set.
+\end{proof}
+
+\subsection{Scope}
+The strict inequality at the projection, valid at every time
+and degree on left inner edges, comes from \cite{P}.
+Strict motion for all times is proved in degrees four through
+twelve in \cite{M}. Our conclusions concern large degrees.
+Theorem~\ref{thm:motion} crosses $s=2$ away from integral $p$.
+It leaves open simultaneous approach to $(p,s)=(0,2)$ and
+the reflected corner, as well as uniformity of the signs to
+both ends of the time axis.
+
+The unmarked model is related to the return problem for
+nonintersecting Brownian motions on the circle. In the
+normalization of Liechty and Wang \cite{LW}, the return time
+at degree $n$ is $2\pi^2 n/T$, so the critical time $\pi^2$
+corresponds to $s=2$ in the limit. Buckingham and Liechty
+study finite winding at nonzero drift \cite{BL} and simultaneous
+scaling of time and drift \cite{Tac}. Here we work with a
+specified winding index in a coefficient and a marked endpoint.
+The endpoint changes one angle relative to the other $n-1$.
+Taking only the limiting empirical distribution of angles
+would lose this variable. Another setting for asymptotics of
+heat in growing degree is the cylinder problem of Zelditch
+\cite{Z}, with a principal element at one boundary.
+
+The starting point for our proof is the individual zero estimate
+for the unmarked winding determinant of \cite{W}. For a moving
+turn, the logarithmic derivative at each zero of the lower row
+fixes a mean. Using all these conditions locally gives a smooth
+approximation that we can differentiate. The first correction
+to $H_m$ is initially a pair of series. We identify it from
+the correction to just one coefficient ratio and the values
+at $D=0$. The last part of the paper connects the resulting
+profile to the unitary transform of \cite{S}. It gives
+convergence in integrated absolute error up to both ends of
+time for fixed interior parameters.
+
+\section{Two rows of zeros}\label{sec:rows}
+We recall the inputs and fix indexing. Put
+\[
+ a(g)=4\sum_{k\ge1} k^2\sigma_1(k)e^{-kg},\qquad
+ \sigma_1(k)=\sum_{r\mid k}r,\qquad x(p,s)=p g+s v-Y(g,v).
+\]
+By \cite[Lemma 3.1 and Proposition 3.2]{W},
+\begin{gather}
+ P_v=S_g>0,\qquad P_g=-aS_v,\qquad x_p=g,\quad x_s=v,
+ \label{eq:thetaPDE}\\
+ \begin{pmatrix}g_p&g_s\\v_p&v_s\end{pmatrix}
+ =\frac1{S_g^2+aS_v^2}\begin{pmatrix}-S_v&S_g\\S_g&aS_v\end{pmatrix}
+ \qquad\text{at }(g,v).\label{eq:jac}
+\end{gather}
+The functions are analytic in the indicated open regions.
+The function $S(g,\cdot)$ is even and of period two,
+$P(g,\cdot)$ is odd and gains one in a period. On $0<v<1$,
+$S_v>0$ with simple zeros at $0,1$. The simplicity follows
+from the count of three zeros of the derivative of the
+elliptic variance in the proof of the cited lemma.
+At $s\downarrow0$, $g=2s+O(e^{-c/s})$, $v=2p+O(e^{-c/s})$
+on bounded label intervals. On bounded $w$ intervals,
+$Y(g,w)=gw/2+O(e^{-c/g})$. These estimates include derivatives
+of any fixed order with a possible decrease of $c$, by Poisson
+summation and inversion.
+
+\subsection{Finite products and pinning}
+Use the positive series
+\[
+ A(z,D)=\sum_{k\in\Z} A_k z^k,\quad
+ A_k=e^{-T(k+D)^2/n} F_k,\qquad
+ C(z)=\sum_{k\in\Z} e^{-Tk^2/m} K_t^{(m)}(e^{2\pi\ii k/m}I)z^k ,
+\]
+where the superscript means degree $m$. The use of $z$ as
+a series variable will be local. Write $-e^{X_i},-e^{Y_i}$
+for their respective zeros and $Z_i=X_i|_{D=0}$. The subscript
+distinguishes $Y_i$ from the inverse mean. We use the product
+and equations from \cite[Section 3 and Appendices A--B]{P}
+and \cite[Section 2]{O}. Up to a positive scalar,
+\begin{equation}\label{eq:prod}
+ A(z,D)=z^j\prod_{i\ge j}(1+z e^{-X_i})
+            \prod_{i<j}(1+z^{-1}e^{X_i}) .
+\end{equation}
+The sites are strictly increasing, $X_{i+n}=X_i+2T$ and
+$\sum_{i=0}^{n-1}X_i=(n+2D)T$. The analogous statements
+hold for $Y_i$ at size $m$, displacement zero. In all rows
+a dot denotes a derivative in $T$, and
+\begin{equation}\label{eq:force}
+ \ddot X_i=\sum_{l\ge1}\left(f(X_{i+l}-X_i)-f(X_i-X_{i-l})\right),
+ \qquad f(u)=4\sum_{k\ge1} k^2e^{-ku}\quad(u>0).
+\end{equation}
+Also $\Dt X_i>0$ by the Wronskian identity. In particular
+\begin{equation}\label{eq:trap}
+ Z_i\le X_i\le Z_{i+1},\qquad 0<\Dt X_i\le2T ,
+\end{equation}
+by shifting at $D=1$ and differentiating the trace.
+All gaps are nondecreasing in $T$ by \cite[Lemma 3.2]{P}.
+For clarity, the argument there uses sorted limiting velocities.
+At $D<1/2$ the signs of the accelerations obtained by folding
+in that paper give the limiting velocities from the terminal
+ratios. At $D=1/2$ use continuity for the gap inequality and
+above $1/2$ use $X_i(1-D)=2T-X_{n-2-i}(D)$.
+Consequently $\dot X_i$ is bounded on the first period, by
+ordering, the trace and $\dot X_{i+n}=\dot X_i+2$.
+
+At $z=e^{Y_i}$ the following quantity is independent of $D$.
+We use $c(u)=(e^u-1)^{-1}$.
+\begin{align}
+ \mu_i&=D+(z\partial_z\log A)(e^{Y_i},D)\notag\\
+ &=i+\tfrac12+\tfrac12\dot Y_i+
+    \sum_{l\ge1}\big(c(Y_i-Y_{i-l})-c(Y_{i+l}-Y_i)\big).
+ \label{eq:pin}
+\end{align}
+Indeed at the zero of $C(-z)$ the residue formula of
+\cite[Appendix B]{P} gives half the second logarithmic-coordinate
+derivative of $C(-z)$ divided by the first, plus $\dot Y_i/2$.
+Removing the vanishing factor gives the sum in \eqref{eq:pin}.
+Set
+\[
+ B_k=\frac{A_{j+k}}{A_j}e^{kY_j},\qquad
+ \ell_j=\log B_1,\qquad t_r=\mu_{j+r}-j-D .
+\]
+The same appendix, or the two tail formulas of
+\cite[Theorem 2.1]{O}, gives
+\begin{equation}\label{eq:tail}
+ H_m=-\Dt\left(
+ \sum_{r<0,\ k>0}(k-t_r)B_k e^{k(Y_{j+r}-Y_j)}
+ +\sum_{r\ge0,\ k<0}(t_r-k)B_k e^{k(Y_{j+r}-Y_j)}\right).
+\end{equation}
+In the second sum the term $k=0$ was subtracted before taking
+the derivative. This centers the mean at $j$. We will also use
+the exact identity
+\begin{equation}\label{eq:ratio}
+            \Dh I_m=-\tfrac12\Dt\ell_j,\qquad
+            \Dh H_m=-\tfrac12\partial_s\Dt\ell_j .
+\end{equation}
+It follows from $\Ft_j=\exp(T(D^2+j^2/m))A_j$.
+
+\subsection{Uniformity of the estimates}
+Besides fixed compact subsets of $\GG$ we shall work on
+\begin{equation}\label{eq:small}
+ |p|\le b,\qquad c_0/\log m\le s\le 1
+\end{equation}
+for any fixed $c_0,b>0$. In local estimates one can enlarge
+the rectangles, in particular replacing $c_0$ by $c_0/2$ and
+$1$ by a slightly larger number below $2$. A bound $O_*(h^a)$
+allows multiplication by $C(1+\log m)^C$ with constants
+depending on the rectangles and the fixed derivative orders.
+Errors $O(h^N)$ for every $N$ will be called negligible.
+We use $\partial_s$ at fixed $p,D$ throughout.
+
+By \cite[Theorem 4.1]{W} applied at sizes $m,n$,
+\begin{align}
+ Y_i&=m x((i+1/2)/m,s)+O_*(h^{1/6}),\notag\\
+ Z_i&=n x((i+1/2)/n,ms/n)+O_*(h^{1/6}).\label{eq:pos}
+\end{align}
+This is uniform also on \eqref{eq:small}. To see the extension,
+use the global energy estimate in Section 4 of \cite{W}.
+In its notation the sampled gaps $G_i$ are bounded above
+throughout $0<s\le3/2$, including the cut by periodic quadrature.
+Thus the lower bound on $f(G_i)$ is uniform. The two pointwise
+arguments there apply with only powers of $\log m$ lost in
+cutoff derivatives. In detail the velocity and truncated
+quadratic gap bounds for a single label are $O(h^{-2/3})$
+and $O(h^{4/3})$ in the squared norms used there. A gap error
+of size one would persist at size at least $1/2$ for length
+$\gtrsim h^{2/3}$, so the full quadratic bound applies.
+After a time cutoff the squared energy is then $O_*(h^{1/3})$
+and the discrete Fourier trace costs $O(\sqrt{\log m})$ in
+norm. The quadrature errors are uniform by smoothness at
+$s=0$. This proves the asserted extension.
+
+In particular $Y_i-Z_i=Y(g,v)+O_*(h^{1/6})$ at $p=i/m$,
+by differentiating $d x((i+1/2)/d,T/d)$ in the size $d$.
+All unmarked gaps between labels $i-1$ and $i$ equal
+$g(p,s)+O_*(h^{1/6})$ locally. We next show that the marked
+gaps have the same estimate and justify differentiation.
+
+\section{Interior regularity}\label{sec:regularity}
+
+\begin{lemma}\label{lem:regularity}
+Let $p=i/m$, $G_i^X=X_i-X_{i-1}$, $G_i^Y=Y_i-Y_{i-1}$ and
+$q_i=Y_i-X_i$. On the sets just specified all
+$\Dh^r\partial_s^b$ of $G_i^X,G_i^Y,q_i$ are $O_*(1)$.
+For every $0<\eta<1/6$,
+\begin{equation}\label{eq:gapaccurate}
+ G_i^Y=g(p,s)+O(h^{1+\eta}),\qquad
+ \dot Y_i=v(p+h/2,s)+O(h^{1+\eta})
+\end{equation}
+also after those operations.
+\end{lemma}
+\begin{proof}
+We give details of the regularity argument. It is important that
+the error in \eqref{eq:pos} is for individual positions.
+
+\subsection*{Comparison of the gaps}
+Differences $u$ of solutions of \eqref{eq:force} satisfy
+\begin{equation}\label{eq:lin}
+ u_{i,ss}=h^{-2}\sum_{l\ne0} b_{i,i+l}(u_i-u_{i+l}),
+ \quad b_{ij}=b_{ji}>0,
+\end{equation}
+where $b_{ij}$ is the average of $-f'$ between the two positive
+distances at $i,j$. This applies also to a difference with
+a translate of the same solution. In particular each gap solves
+such an equation. For $u=X-Z$ use the whole period first on
+\eqref{eq:small}. By \eqref{eq:trap} and \eqref{eq:pos}, $u$
+and the gaps are bounded there and on slightly larger intervals.
+Thus $b_{i,i+1}$ is bounded below, independently of the lower
+bound on the gaps. Testing by $\chi^2 u$ for a time cutoff
+on the enlarged interval, summing with weight $h$ and integrating
+in $s$ gives
+\[
+ \int h\sum_i\chi^2\left(|u_{i,s}|^2+|\Dh u_i|^2\right)\dd s
+            \le C\int h\sum_i |\chi'|^2 u_i^2\dd s=O_*(1).
+\]
+Here $\chi=1$ on the interval of interest. The spatial part
+is a sum of nonnegative squared differences with symmetric
+weights. Thus for each gap the integral of its squared difference
+from the unmarked gap is $O_*(h)$.
+
+The marked gap is nondecreasing in $s$, whereas the unmarked
+one is within $O_*(h^{1/6})$ of the smooth $g$ with bounded
+derivative. Comparing averages over intervals of length $h^{1/3}$
+on both sides shows that $G_i^X=g(p,s)+O_*(h^{1/6})$.
+Consequently the gaps in both rows are bounded below globally
+in the label by $c/\log m$ on \eqref{eq:small} and by a positive
+constant on every fixed compact time interval away from zero,
+using monotonicity from an earlier time below $1$.
+
+For larger $s$ use a space and time cutoff in a regular
+rectangle. For each pair the testing identity is
+\[
+ (u_i-u_j)(\chi_i^2u_i-\chi_j^2u_j)
+ =(\chi_i u_i-\chi_j u_j)^2-u_i u_j(\chi_i-\chi_j)^2 .
+\]
+The last term costs $O(1)$ after summation and integration,
+since $b_{ij}\le C e^{-c|i-j|}$, $u$ is bounded on an enlarged
+rectangle by \eqref{eq:trap}, and $|u|\le2T$ everywhere.
+Pairs reaching outside the enlargement have a negligible total.
+The same averaging proof now gives the local marked gap estimate
+throughout $\GG$.
+
+\subsection*{Spatial differences}
+For the rest of this proof a fixed power of $\log m$ is
+allowed in all local bounds. Both gap fields solve
+\eqref{eq:lin} with coefficients depending on the gaps.
+For $l>0$, write $D_l u_i=(u_{i+l}-u_i)/h$ and
+$b_{i,l}^+=b_{i,i+l}$. The spatial operator in \eqref{eq:lin}
+is $\sum_{l>0}D_l^* b_{\cdot,l}^+ D_l$, where $D_l^*=D_{-l}$.
+Each coefficient is a smooth function of two sums of $l$
+successive gaps. Its derivatives of every fixed order in these
+two arguments, including order zero, are bounded by
+\begin{equation}\label{eq:wt}
+ C(1+\log m)^C e^{-c l/(1+\log m)} .
+\end{equation}
+This follows by the lower gap bound and the exponential series
+in \eqref{eq:force}. Thus every fixed moment in $l$ costs
+at most a power of $1+\log m$.
+
+Let $G$ denote either gap field. Write $\|\cdot\|_2$ for
+the local norm with measure $h\sum_i\dd s$, and set
+\[
+ E_r(R)=\|\Dh^r G\|_{2,R}+
+             \|\partial_s\Dh^{r-1}G\|_{2,R},\qquad r\ge1
+\]
+on a rectangle $R$. We prove $E_r=O_*(1)$ by induction on
+smaller rectangles. For $r=1$ use the preceding cutoff test
+on $G$. Here and in the induction, distances between rectangles
+can be inverse powers of $1+\log m$. Tails outside a buffer of
+width $\ge\sqrt h$ in the label coordinate are negligible
+even after fixed polynomial losses in $m$. Indeed all positions
+in a period are $O(m)$, the velocities are bounded in $T$,
+and any fixed number of further derivatives is polynomially
+bounded by \eqref{eq:force} and \eqref{eq:wt}.
+
+We include the interpolation step in the induction. For a
+finitely supported sequence $z$ and $0<j<r$ one has
+\begin{equation}\label{eq:GN}
+ \|\Dh^j z\|_{2r/j}\le C_r
+       \|z\|_\infty^{1-j/r}\|\Dh^r z\|_2^{j/r}
+\end{equation}
+in spatial norms with weight $h$. To prove this, sum by parts
+one difference in $\sum h|\Dh^j z|^a$, $a=2r/j$.
+Use
+\[
+ \big||u|^{a-2}u-|v|^{a-2}v\big|
+ \le C_a |u-v|(|u|^{a-2}+|v|^{a-2})
+\]
+and H\"older with reciprocal exponents
+$(j-1)/(2r),(j+1)/(2r),(a-2)/a$. The squared norm at $j$
+is bounded by a constant times the product at $j-1,j+1$.
+Iteration, or convexity after adding a quadratic to the
+logarithms, gives \eqref{eq:GN}.
+
+Apply $\Dh^{r-1}$ to \eqref{eq:lin} for $G$, $r\ge2$.
+Keep the term with all differences on $G$ as the principal
+part, with translated positive coefficients. The other terms
+are $\sum_l D_l^* C_l$. Each $C_l$ is bounded by a sum of
+products of at least two translated positive-order spatial
+differences of $G$, of total order $r$, times \eqref{eq:wt}
+and a fixed polynomial in $l$. Indeed $D_l$ telescopes into
+$l$ translates of $\Dh$. A difference of a smooth coefficient
+is the sum of the differences of its arguments times integrated
+partial derivatives on the joining segment. Iteration gives
+the asserted products with shifts bounded by $l+r$.
+All intermediate arguments have the same lower distance bound.
+
+For precision, take nested squares $R\subset R'$ with separation
+$d\ge C_r\sqrt h$ between corresponding sides, and cutoff
+derivatives of order $j$ bounded by $C_j d^{-j}$. Work in a
+small neighborhood on which the oscillation of $G$ is at most
+$\epsilon$. To estimate the products use \eqref{eq:GN} at
+each time on $G$ minus a constant in its range, times a spatial
+cutoff in $R'$. Leave buffers of width $d/5$ and discard
+$l>d/(10h)$ using \eqref{eq:wt}. H\"older with exponents
+$2r/j$ for factors of order $j$, followed by the time norm,
+bounds the sum of the local norms of $C_l$ by
+\[
+ C(1+\log m)^C
+       \left(\epsilon\|\Dh^r G\|_{2,R'}+d^{-C_r}\right).
+\]
+In fact the exponents on the top norm sum to one, and those
+on $\epsilon$ to at least one. Derivatives on the added cutoff
+use only lower norms, bounded by the induction hypothesis on
+a surrounding rectangle.
+
+Testing the differentiated equation with the squared cutoff
+times $\Dh^{r-1}G$ now gives
+\begin{equation}\label{eq:iterate}
+ E_r(R)\le C(1+\log m)^C
+          \left(\epsilon E_r(R')+d^{-C_r}\right).
+\end{equation}
+To detail the test, after summation by parts the error pairs
+$C_l$ with $D_l(\chi^2\Dh^{r-1}G)$. Its norm on the relevant
+pairs is at most
+$C l(\|\Dh(\chi\Dh^{r-1}G)\|_2+d^{-1}\|\Dh^{r-1}G\|_2)$
+by telescoping. The first norm is controlled by the nearest
+pair in the positive part. Absorb by Cauchy--Schwarz and use
+the same product estimate with the extra factor $l$.
+The remaining cutoff terms use the previous norms.
+
+Choose the outer square of radius $(1+\log m)^{-A}$ with $A$
+sufficiently large. The gap estimate and the bounded derivatives
+of $g$ allow the coefficient of $E_r(R')$ to be made smaller
+than $2^{-B}$ for any fixed $B$. Take successive separations
+comparable to $(1+\log m)^{-A}2^{-j}$ up to the last one of
+size at least $C_r\sqrt h$. Iterating \eqref{eq:iterate} gives
+$O_*(1)$ for $B>C_r+2r+4$, since the top spatial norm at the
+last step is at most $O_*(h^{-r})$. One can use just this
+spatial norm in the first term on the right of
+\eqref{eq:iterate}. A covering costs at most a power of
+$1+\log m$. This proves the induction.
+
+\subsection*{Time derivatives and position errors}
+All spatial differences are now locally bounded pointwise by
+$O_*(1)$, using the one-dimensional Sobolev inequality successively
+in label and time. For the label use linear interpolation. The
+needed mixed first derivatives are among the norms just bounded.
+Equation \eqref{eq:lin} in divergence form bounds the second
+time derivatives pointwise with any spatial differences, since
+both $D_l$ and $D_l^*$ telescope and \eqref{eq:wt} controls
+the sums. First time derivatives follow by interpolation on
+an interior interval. Further time differentiation of the same
+equation gives all orders inductively. The field $q_i$ also
+satisfies \eqref{eq:lin}, with coefficients using the two rows.
+It is locally bounded by \eqref{eq:trap} and \eqref{eq:pos}.
+The same proof is simpler since the coefficient derivatives
+are now bounded with \eqref{eq:wt} and polynomial factors
+in $l$. In the test for $E_r$ the commutators then use only
+orders at most $r-1$ of $q$. The different row periods cause
+no problem, since the local tests use the infinite arrays and
+the distant values grow at most linearly in the label.
+
+Finally $h Y_i-x(p+h/2,s)=O_*(h^{7/6})$, with all differences
+and derivatives $O_*(1)$ by the gap bounds, the velocity bound
+and \eqref{eq:force}. For the latter use the difference of the
+two sums of $l$ gaps in a force pair, which supplies a factor
+$h$ through the spatial difference. Interpolating gives
+$O(h^{1+\eta})$ for any fixed mixed derivative or difference.
+Explicitly, a derivative of order $j<N$ on scale $L$ is bounded
+by $C_N(L^{-j}\|u\|_\infty+L^{N-j}\|u^{(N)}\|_\infty)$.
+For differences use the discrete Taylor formula with binomial
+coefficients at $N$ mesh sites separated by $\lfloor L/h\rfloor$
+steps. The scaled interpolation matrix has bounded inverse
+when $L/h$ is large, and repeated summation bounds the remainder
+by $C_N L^N\|\Dh^N u\|_\infty$. Apply the inequalities in turn
+with $L=h^\gamma$ for small $\gamma>0$ and then $N$ sufficiently
+large. Centering the label difference at $p$ gives
+\eqref{eq:gapaccurate}.
+\end{proof}
+
+\section{Reconstructing the moving row}\label{sec:local}
+
+In this section $p=j/m$. Bounds are called smooth if they
+also hold after every fixed combination of $\Dh,\partial_s,\Dt$.
+We specify smoothness in $p,s$ when omitting $\Dt$. Factors
+$O_*(1)$ multiplying errors of order $h^{1+\eta}$ are absorbed
+by first working with slightly larger $\eta<1/6$.
+
+\begin{lemma}\label{lem:exp}
+Put $y=Y(g,w)$, $w=v-2D$. With smooth errors we have
+\begin{align}
+ \ell_j &= y+h\ellp+O(h^{1+\eta}),\label{eq:expell}\\
+ H_m &= \Pp+h H^{(1)}+O(h^{1+\eta}).\label{eq:expH}
+\end{align}
+Each first correction is a linear combination of $g_p,v_p$
+with analytic coefficients depending only on $g,w$.
+In particular the coefficients depend on $v,D$ only
+through $w$.
+\end{lemma}
+
+We prove the lemma in steps. The range \eqref{eq:small}
+requires care since a bound on the product in \eqref{eq:prod}
+before normalization could grow exponentially in $1/s$.
+
+\subsection{A local inverse}
+Write $L(u)=(1+e^{-u})^{-1}$, $b_{jl}=Y_{j+l}-Y_j$,
+$N=\lfloor(1+\log m)^3\rfloor$. Equations \eqref{eq:prod}
+and \eqref{eq:pin} give
+\begin{equation}\label{eq:implicit}
+ \sum_{l\in\Z}\big(L(q_{j+l}-b_{jl})-\one_{\{l<0\}}\big)=t_0 .
+\end{equation}
+The sum outside $|l|\le N$ is negligible with $p,s$ derivatives.
+Indeed $Y_j-X_j$ is locally bounded and $X_{j+l}-X_j$ has
+magnitude at least $c|l|/(1+\log m)$ with the sign of $l$.
+Derivatives cost only powers of $m,1+|l|$. Similarly one can
+truncate the series for $\mu_j$. By Lemma~\ref{lem:regularity},
+for $|r|,|l|\le N$ we have smooth expansions
+\begin{align}
+ b_{jl}&=lg+h\,l(l+1)g_p/2+O(h^{1+\eta}),\label{eq:bb}\\
+ t_r&=r+\frac{1+w}2+h\left(\frac{r+1/2}{2}v_p+
+                           \kappa(g)g_p\right)+O(h^{1+\eta}),\label{eq:tt}\\
+ \kappa(g)&=-\sum_{k\ge1}k^2 c'(kg)=\sum_{k\ge1} k\sigma_1(k)e^{-kg} .
+ \notag
+\end{align}
+The distances to the left and right of $Y_i$ have first
+corrections differing by $-k^2g_p$ in units of $h$.
+Derivatives of $c$ in the retained terms cost at most powers
+of $1+\log m$.
+
+Define
+\[
+ \Phi_j(b)=\sum_{|l|\le N}\big(L(b-b_{jl})-\one_{\{l<0\}}\big).
+\]
+For bounded $b$, $\Phi'_j(b)$ is bounded below by its term at
+zero. Freeze the $q$ argument in \eqref{eq:implicit} at $q_j$.
+The change is $O_*(h)$ smoothly in $p,s$ by
+Lemma~\ref{lem:regularity}. The limiting frozen equation is
+\begin{equation}\label{eq:frozen}
+ \sum_{l\in\Z}\big(L(b-lg)-\one_{\{l<0\}}\big)=\frac{1+w}2 .
+\end{equation}
+Its solution is $b=y$. Indeed the equal-gap product has
+coefficients proportional to $\exp(bk-gk(k-1)/2)$ by shifting
+one factor, so its mean is $1/2+\E M$ with parameters $g,b$.
+This proves $q_j=y+O_*(h)$ smoothly in $p,s$ by inversion.
+
+We can approximate $q_j$ to any fixed power of $h$ using
+smooth functions of $D$. Start with $q_j^{[0]}=y$ and set
+\begin{equation}\label{eq:step}
+ \Phi_j(q_j^{[a+1]})=t_0-
+ \sum_{|l|\le N}\left(L(q^{[a]}_{j+l}-b_{jl})
+                         -L(q^{[a]}_j-b_{jl})\right).
+\end{equation}
+For every fixed $a$ these iterates are defined on slightly
+smaller rectangles and have smooth bounds $O_*(1)$ including
+turn derivatives. Moreover
+\begin{equation}\label{eq:itererror}
+        q_j^{[a]}-q_j=O_*(h^{a+1})\qquad\text{smoothly in }p,s .
+\end{equation}
+To check the induction subtract the same equation with $q$
+on both sides, valid up to the negligible tail. Each difference
+of two $L$ values is an integrated derivative times a spatial
+increment. The error in the increment gains a factor $O_*(h)$
+by telescoping the error one order higher in $\Dh$. The error
+in the integrated derivative multiplies an increment already
+$O_*(h)$. Invert on a bounded neighborhood using the lower
+derivative bound. Spatial differences use the same integrated
+derivatives at each step. Ordinary implicit differentiation
+gives the smooth bounds of the iterates. No estimate on
+the $D$ derivative of the error is assumed in \eqref{eq:itererror}.
+
+For $a\ge1$ the iterates have a smooth expansion beginning with
+$y$ and a first correction linear in $g_p,v_p$ with coefficients
+depending only on $g,w$. This follows by expanding
+\eqref{eq:step} using \eqref{eq:bb}--\eqref{eq:tt} and
+$y_p=\Pp g_p+\Ss v_p$. All leading sums and their derivatives
+have exponentially decreasing tails for fixed $g>0$. Their
+versions without a cutoff are analytic by normal convergence
+in a small complex neighborhood of each real point. The
+denominators used in inversion are positive at the real point.
+The remainders are $O(h^{1+\eta})$ also on \eqref{eq:small}
+by the bounds just given.
+
+\subsection{From products to individual coefficients}
+At tilt $e^{Y_j}$ divide each factor in \eqref{eq:prod} by
+its value there. The random exponent relative to $j$ is the
+sum of independent Bernoulli variables of parameters
+$L(q_{j+l}-b_{jl})$ minus the corresponding indicators of
+$l<0$. Its probability at $k$ divided by that at zero is $B_k$.
+For the frozen product the ratio is
+\begin{equation}\label{eq:rat}
+        B_k^0=\exp(yk-gk(k-1)/2).
+\end{equation}
+At $k=0,1$ the frozen probabilities are bounded below by
+$c/(1+\log m)^{1/2}$ since $g\ge c/(1+\log m)$ and $|y|\le Cg$.
+
+Truncating the factors to $|l|\le N$ has negligible error in
+every fixed absolute moment, smoothly in $p,s$. For example,
+the probability that factor $l$ contributes a nonzero step
+outside this interval is bounded by
+$C\exp(-c|l|/(1+\log m))$. Derivatives have extra polynomial
+factors in $m,1+|l|$. Expand a fixed power of the number of
+nonzero steps, leaving undifferentiated factors with probability
+norm one. This proves the tail assertion and handles fixed
+divided differences by allowing the associated powers of $m$.
+In the truncated product the total variation error from freezing
+is $O_*(h)$ by summing the changes of parameters. Thus division
+at zero and the logarithm of $B_1$ are stable with only logarithmic
+losses. In \eqref{eq:tail} one can first discard $|r|>N$ by the
+opposite signs of $k,r$ there. The exponentials give
+$\exp(-c|kr|/(1+\log m))$ and $\mu_{j+r}$ and its derivatives
+grow at most polynomially by translation and \eqref{eq:pin}.
+
+Substitution of the iterates therefore approximates $\ell_j$
+and the expression in parentheses in \eqref{eq:tail} to
+$O_*(h^{a+1})$ smoothly in $p,s$. The approximants have smooth
+bounds $O_*(1)$ in all variables. For differences of products
+use telescoping, with one differentiated factor for each first
+difference. Undifferentiated factors have probability norm one
+and each differentiated factor costs $O_*(1)$ in that norm.
+There are only powers of $1+\log m$ terms at each fixed order.
+The same argument gives smooth expansions to first order when
+$a\ge1$, with errors $O(h^{1+\eta})$. Indeed Taylor expansion
+of the probability products to order one costs at most a
+quadratic sum of changes for the remainder before further
+differentiations. For the exponentials the two endpoints of
+the interpolation have nonpositive arguments. Replacing the
+leading and first-order sums by untruncated ones is legitimate
+by the exponential tails, including polynomial factors from the
+Taylor terms. Analyticity for fixed $g>0$ follows also by using
+a fixed coefficient circle in the product and its first variation.
+
+\subsection{Turn derivatives}
+We explain why arbitrarily accurate approximation in value
+suffices here. For both quantities just approximated, any fixed
+mixed derivatives or differences of the exact function are
+bounded by a power of $m$. For $p,s$ alone this was proved
+above. With at least one $D$ derivative it suffices by
+\eqref{eq:tail} and the definition of $\ell_j$ to prove
+polynomial bounds on $H_m$ and $\Dt\log F_j$, including
+derivatives. For $\Dt\log F_j$ with a time derivative use
+\eqref{eq:fields}.
+
+First, any fixed number of $s$ derivatives of $H_m$ are
+polynomially bounded locally. Indeed differentiating the product
+estimates once in $D$ costs only polynomial factors. The
+derivative $\Dt X$ is bounded by $2T$ and solves the linearized
+equation \eqref{eq:lin} with coefficients $-f'$ at the actual
+distances. Its second time derivative is polynomially bounded
+by \eqref{eq:wt}, the first by interpolation, and the higher
+ones by differentiation. This proves the assertion including
+the omitted tails.
+
+For a real interval of length $h$ within $[0,1]$, $F_j$ is
+within constant factors of its value at either end. Indeed
+$|\Dt\log F_j|\le C m$ by \eqref{eq:fields}, \eqref{eq:bd}
+and monotonicity in $D$. Chaining the edges from the identity,
+where $K_t(I)\ge1$, gives $F_j\ge e^{-C m^2}$. The same bounds
+hold for any integer $j$ by reducing the index modulo $n$.
+
+On complex disks of radius two in $D$ centered on this interval,
+$F_j$ and any fixed number of its time derivatives in $s$ are
+bounded by $\exp(C m^2\log(2m))$. Here are estimates from the
+character expansion, in the normalization of \cite[Section 3]{M}.
+For Dynkin labels $a_i\ge0$, $L=\sum a_i$, dimension is at most
+$(1+L)^{n^2}$ by the Weyl product. The Casimir $\lambda$ is
+at least $\sum a_i^2/4$ by the inverse Cartan matrix. The
+generator along $D$ has operator norm in the representation
+at most $2\pi\sqrt{\lambda}$ by the sum of squares formula
+and $\tr(B^2)\le1$. Thus the complex growth and any fixed
+polynomial from differentiation are absorbed by half of
+$e^{-t\lambda}$ at cost $e^{O_*(m)}$. Summing the remaining
+bound uses at most $(1+L)^n$ choices at each $L$ and
+$\exp(-c L^2/m^2)$ decay. These estimates give the disk bound.
+
+For $b\ge0$, $F_j^{b+2}\partial_s^b H_m$ extends holomorphically
+with the same type of bound by the quotient rule. On the real
+interval its absolute value is at most a polynomial times the
+$(b+2)$nd power of the reference value of $F_j$. Taylor
+approximation to degree $\lceil m^4\rceil$ at the interval
+center has error less than $e^{-m^3}$ with any fixed derivatives
+on this interval by Cauchy's estimate. The Markov inequality
+for polynomials on an interval bounds each fixed derivative
+by the same real bound times a power of $m$. Apply this also
+to $F_j$, then divide by the powers of $F_j$. This proves
+the polynomial bounds. Differences in $p$ cost at most further
+powers of $m$.
+
+Now to recover $r$ turn derivatives with accuracy $O(h^B)$
+take the interpolation inequality at the end of
+Section~\ref{sec:regularity} with $N=r+1$, using one-sided
+intervals when needed. Choose $L=h^A$ so the higher-derivative
+term is $O(h^B)$ by the polynomial bounds. Then take $a$
+sufficiently large in \eqref{eq:itererror}. This justifies
+the smooth expansions for the actual functions. In particular
+one can differentiate the expansion in parentheses in
+\eqref{eq:tail}.
+
+\subsection{The leading term}
+The first term of $\ell_j$ is $y$ by \eqref{eq:rat}.
+The leading term of $H_m$ depends only on $g,w$, since
+$\Dt=-2\partial_w$ there. For $D=0$ its value is $p$ by
+\eqref{eq:bd}. Every $(g,w)$ with $g>0$ and real $w$ is
+realized this way in the limit by taking $s=S(g,w)$ and
+$j/m\to P(g,w)$. Thus it is $P(g,w)$ everywhere.
+All first-order terms are linear in $g_p,v_p$ with the
+asserted dependence by the construction. This proves
+Lemma~\ref{lem:exp}.
+
+\section{The first correction}\label{sec:first}
+
+We now determine the functions in Lemma~\ref{lem:exp}. Throughout
+this section the arguments in a starred quantity are $g,w$,
+whereas $g_p,v_p$ refer to the unshifted inverse map.
+
+\subsection{One coefficient ratio}
+There is a function $\gamma$ of $g$ alone such that
+\begin{equation}\label{eq:ell1}
+ \ellp=\tfrac12 y_p+
+    \left(\tfrac12(a\Ss^2-\Pp^2)+\gamma(g)\right)g_p
+                -\Pp\Ss v_p .
+\end{equation}
+To see this telescope successive ratios. The first correction
+to $\log B_k$, after subtracting $\log B_k^0$, in units of
+$h$ is
+\[
+       k\ellp+\frac{k(k-1)}2y_p-\frac{k(k^2-1)}6g_p .
+\]
+Indeed one sums $\ell_{j+l}-b_{jl}$ from $l=0$ to $k-1$,
+with signed summation at negative $k$. This calculation for
+fixed $k$ determines the correction for the entire distribution.
+The product argument in Section~\ref{sec:local} gives the
+expansion in every fixed absolute moment norm.
+
+Put $M=k-1/2$ in the frozen law, $u=\E M=w/2$, $V=\var M$,
+$K=\cov(M,M^3)/V$. The coefficients of $M,M^2,M^3$ in
+the correction are $\ellp+g_p/24,(y_p-g_p/2)/2,-g_p/6$.
+The first variation of the mean is the covariance of $M$
+with that polynomial. Equating it to the correction in
+\eqref{eq:tt} at $r=0$ gives
+\begin{equation}\label{eq:mom}
+ \ellp=\Ss v_p/2+\kappa g_p/V-\Pp(y_p-g_p/2)
+                       +(K/6-1/24)g_p .
+\end{equation}
+
+For the simplification use the elliptic identities of
+\cite[Lemma 3.1]{W}, now with subscripts $y$ denoting
+derivatives at fixed $g$ before inversion,
+\[
+ V_{yy}=-6V^2+A V+12\kappa,\qquad
+ V_y^2=-4V^3+A V^2+24\kappa V-a .
+\]
+Here $A=A(g)$. In fact the vertical mean of $V$ on a
+period line $-g<\Re y<0$ is zero and that of $V^2$ is
+$\partial_g(1/4-2\sum\sigma_1(k)e^{-kg})=2\kappa$ by the
+proof there. Averaging the first identity gives its constant.
+Use
+\[
+ K=3u^2+3u V_y/V+3V+V_{yy}/V,\qquad
+ \Pp=u+V_y/(2V),\qquad \Ss=1/(2V).
+\]
+Substitute in \eqref{eq:mom} and use $y_p=\Pp g_p+\Ss v_p$.
+The coefficient of $g_p$ in $\ellp-y_p/2$ is
+\[
+ -\Pp^2+\kappa/V+K/6-1/24
+           =(a\Ss^2-\Pp^2)/2+(A-1)/24 ,
+\]
+using the cubic for $V_y^2$. This proves \eqref{eq:ell1}.
+In particular \eqref{eq:thetaPDE} gives the simple derivative
+\begin{equation}\label{eq:ratio1}
+ -\tfrac12\Dt\ellp
+       =\tfrac12\partial_p\Ss-\partial_p(\Pp\Ss) .
+\end{equation}
+
+\subsection{Fixing an integration constant}
+By \eqref{eq:thetaPDE} and \eqref{eq:jac},
+$\partial_s\Ss=\partial_p\Pp$. Now compare first corrections in
+\eqref{eq:ratio} using \eqref{eq:ratio1}. The forward difference
+contributes $\partial_p^2\Pp/2$ on the left, cancelling
+$\partial_s\partial_p\Ss/2$ on the right. Thus
+\[
+ U=H^{(1)}+\partial_s(\Pp\Ss)
+                  \qquad\text{satisfies}\qquad \partial_p U=0 .
+\]
+Smooth errors justify this comparison after taking a normalized
+difference. By Lemma~\ref{lem:exp} and $g_s=v_p$, $v_s=-a g_p$,
+one has $U=A_1(g,w)g_p+A_2(g,w)v_p$. At $D=0$ it vanishes by
+\eqref{eq:bd} since $\Pp=p$, $\Ss=s$. By \eqref{eq:jac}
+this gives
+\[
+ -A_1(g,w) S_v(g,w)+A_2(g,w)S_g(g,w)=0
+                          \quad(g>0,\ w\in\R).
+\]
+In particular at arbitrary $D$, $U$ vanishes wherever
+\begin{equation}\label{eq:twice}
+            \frac{S_v(g,w)}{S_g(g,w)}
+                =\frac{S_v(g,v)}{S_g(g,v)} .
+\end{equation}
+For $0<s<2$ vary $p$ so $v$ goes from $D$ to $1+D$, possible
+by \eqref{eq:jac} and periodicity. For $0<D<1$ the difference
+of the two sides changes sign, by reflection of $S$ at
+$0,1$. Hence $U$ is zero somewhere and therefore everywhere
+on this line. Analytic continuation in $s$ at fixed nonintegral
+$p$, and continuity at the endpoint turns, give $U=0$ on
+$\GG$. This proves \eqref{eq:H} including the range
+\eqref{eq:small}.
+
+\subsection{The initial interval}
+To integrate the expansion it remains to control
+$0<s<c_0/\log m$. For every prescribed accuracy $O(h^B)$ and
+finite list of derivatives we can choose $c_0$ small enough
+that there
+\begin{equation}\label{eq:early}
+ H_m=(p-D)/(1+h)+O(h^B),\qquad
+ \Pp=p-D+O(h^B),\qquad \Ss=s+O(h^B)
+\end{equation}
+with those derivatives. The last two statements follow by
+Poisson summation as above. For the first, write
+$r=\sum_i a_i\min(i,n-i)$ with the Dynkin labels used in
+Section~\ref{sec:local}. The representation occurs in a tensor
+product of fundamental exterior powers, so its dimension is
+at most $n^r$. Its Casimir is at least
+$\sum_i a_i i(n-i)\ge nr/2$. At weight $r$ the number of
+choices is at most $n^r$, by recording a list of at most $r$
+indices with zero padding in increasing order. In the character
+series, the time exponential is at most $e^{-\pi^2r/(2s)}$.
+Fixed derivatives and differences cost only powers of
+$n,1/s,1+\lambda$, absorbed as needed by part of the exponential.
+Thus the nonconstant part of heat and the requisite derivatives
+are $O(h^B)$, as are those of its logarithm. This proves
+\eqref{eq:early}. In particular \eqref{eq:H} extends to this
+interval since $(1+h)^{-1}=1-h+O(h^2)$.
+
+Integrating from zero now gives \eqref{eq:I} with all stated
+derivatives. To use a compact set reaching above $s=2$, enlarge
+it by the vertical intervals to $s=1$ at the same labels
+whenever $s>1$. This stays in a regular compact set. Finally
+$\partial_p \It=\Ss$ follows from
+$\partial_p\Pp=\partial_s\Ss$ and $\Ss\to0$. This finishes
+the proof of Theorem~\ref{thm:bulk}.
+
+\section{Strict motion}\label{sec:motion}
+
+We prove Theorem~\ref{thm:motion}. Since $P_v>0$, the function
+$\Pp$ decreases strictly through zero at $e=v/2$. For
+$0<p<1/2$, \eqref{eq:jac} gives $e_s>0$, $e_p>0$ and $e<1/2$.
+As $s\downarrow0$, $e\to p$, so $\It$ is positive at $p$ and
+negative at $e$. Thus $p<d<e$, and
+\begin{equation}\label{eq:vel}
+ d_s=\frac{\Pp(p,s,d)}{-\Dt\It(p,s,d)}>0,\qquad
+ d_p=\frac{\Ss(p,s,d)}{-\Dt\It(p,s,d)}>0 .
+\end{equation}
+Both locations extend analytically through $1/2$, and through
+$p=0$ when $s<2$. For the latter regularity one may use
+$\partial_p\It=\Ss$ and $\partial_s\It=\Pp$, with analyticity
+in $D$ of the initial integral following from the normally
+convergent Poisson formula for small $s$ on a complex
+neighborhood of the bounded range of $w$.
+
+We give the endpoint argument since the leading velocities
+can be arbitrarily small on a compact set. Write $b(p)=p(1-2p)$.
+On such a compact set in the left half, $e_s\asymp b(p)$
+by \eqref{eq:jac}, the simple zeros of $S_v$ and $v_p>0$.
+This comparison also holds on any fixed closed subinterval
+of $(0,s]$ in the integration defining $\It$, locally in $p,s$.
+Consequently $e-p\gtrsim b(p)$ and
+\[
+       -\It(p,s,e)=\int_0^s
+        \big(\Pp(p,u,e(p,u))-\Pp(p,u,e(p,s))\big)\dd u
+                         \gtrsim b(p).
+\]
+For the latter bound it suffices to integrate over a subinterval
+inside $(0,s/2)$. Similarly $\It(p,s,p)\gtrsim b(p)$.
+Since the turn derivatives of the two fields are strictly
+negative and bounded away from zero on the compact sets of
+interest, $d-p$, $e-d$, $d_s$ are bounded below by positive
+multiples of $b(p)$. They are also $O(b(p))$ by symmetry
+and smoothness. Moreover $1/2-e\gtrsim1/2-p$.
+
+For either equation the implicit function theorem applied
+to \eqref{eq:H} or \eqref{eq:I} gives the expansions
+\eqref{eq:e} or \eqref{eq:d}, initially with remainder
+$O(h^{1+\eta})$. Indeed at $e$,
+$\partial_s(\Pp\Ss)=-\Ss e_s\Dt\Pp$, and at $d$,
+$\Pp=-d_s\Dt\It$. These estimates include $s$ derivatives
+and a normalized first difference of the remainder. To spell
+out the last point, insert the proposed approximation into
+the finite equation. The residual has the same bounds including
+$\Dh$ by Taylor's formula and the smooth field estimates.
+The root error equals minus that residual divided by the
+turn derivative averaged along the joining segment.
+The denominator is bounded away from zero, with bounded
+first difference since both root and approximation have
+bounded first differences. For the root itself this follows
+by subtracting the two neighboring equations and using the
+lower derivative bound. Differentiating the implicit equation
+in $s$ gives the analogous bounds for every fixed order,
+by induction.
+
+At $p=0$ the root error is zero. Near $1/2$ the errors at $p$
+and $1-p$ have opposite signs by inversion, including for the
+displayed corrections since $S$ is even. Telescoping the
+difference bound to zero or across the symmetric pair gives
+the factor $b(p)$, even when $1/2$ is between mesh sites.
+The same applies after time differentiation. This proves the
+two expansions with the stated precision and all strict
+inequalities for large $m$. The adjacent ordering uses
+$d_p,e_p>0$, including the regular endpoints by
+\eqref{eq:jac} and \eqref{eq:vel}. This completes the proof.
+
+\section{A spectral integral and all-time convergence}\label{sec:all}
+
+The expansion so far is local at the upper end of the
+$s$ axis. To compare the total mass there we first compute
+an integral of the inverse mean. This also explains the
+appearance of the trigonometric terms of the shortest lift
+in the limit.
+
+\begin{proposition}\label{prop:add}
+For $|v|,|w|<1$,
+\begin{align}
+ &\int_0^\infty
+ [S_g(g,v)S_g(g,w)-a(g)S_v(g,v)S_v(g,w)]\dd g\notag\\
+ &\hspace{20mm}=\frac{\pi^2}{4}\csc^2\left(\frac{\pi(v-w)}2\right)
+                          -\frac1{(v-w)^2} .\label{eq:add}
+\end{align}
+At $v=w$ the value is $\pi^2/12$. Also
+\[
+              \int_0^\infty S_g(g,1)S_g(g,0)\dd g=\pi^2/4-1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Use the divisor-sum case of \cite[Theorem 1.1]{S}. In our
+notation its real solution is
+\[
+ R(g,k^2)=\frac1{2\pi}\int_{-\pi}^{\pi}
+      \cos\left(2k\partial_t\log\sum_{l\in\Z}
+                 e^{-g l^2/2+\ii l t}\right)\dd t .
+\]
+The transform with kernel $R$ takes $L^2(a\dd g)$ unitarily
+onto $L^2(\dd\rho)$ with $\dd\rho=(1-e^{-2k})2k\dd k$, $k>0$.
+The closed form $\int |f'|^2\dd g$ corresponds to multiplication
+by $k^2$ in the quadratic form. We claim that
+\begin{equation}\label{eq:repr}
+       S(g,v)=2\int_0^\infty e^{-k}\cosh(kv)R(g,k^2)\dd k
+                                 \qquad (|\Re v|<1).
+\end{equation}
+
+Let $u(g,y)$ be the meromorphic continuation in $y$ of the
+theta mean $\E M$. On $y=\ii t$, $-\pi<t<\pi$, put
+$2u(g,\ii t)=\ii b$. Then $b$ increases from $-\infty$ to
+$\infty$ and $\dd t/\dd b=S(g,\ii b)$. Indeed the slit map
+$2\ii u$ in \cite[Lemma 3.2]{S} has a regular boundary
+parametrization there with a simple pole at the identified
+endpoints. It also gives the analytic inverse on $|\Re v|<1$
+by reflection, lifting from the cylinder with $Y(g,0)=0$.
+For $k>0$ the Fourier transform is
+\[
+ \int_\R e^{\ii k b} S(g,\ii b)\dd b
+   =\int_{-\pi}^{\pi} e^{2k u(g,\ii t)}\dd t
+   =2\pi e^{-k}R(g,k^2).
+\]
+For the last equality move to $y=-g/2+\ii t$ by periodicity.
+Start at $-\epsilon+\ii t$ and take the limit to the boundary
+by dominated convergence since $\Re u<0$ in the open half
+cylinder to the left. On the new line completing the square
+translates the half-integers into integers and subtracts $1/2$
+from the mean. Fourier inversion and evenness now prove
+\eqref{eq:repr} on the imaginary axis, hence throughout
+the strip.
+
+The spectral function for \eqref{eq:repr} is
+\[
+       f_v(k)=e^{-k}\cosh(kv)/(k(1-e^{-2k})).
+\]
+Although $f_v$ may fail to be square integrable at zero,
+$k f_v$ and $\partial_v f_v$ are in $L^2(\dd\rho)$.
+Truncate to $1/N\le k\le N$. The inverses converge locally
+uniformly by \eqref{eq:repr} and $|R|\le1$. Their derivatives
+in $g$ are Cauchy in $L^2(\dd g)$ by the form identity,
+so the limit has derivative $S_g$ in that space. The same
+argument with the original isometry applies to $S_v$ in
+$L^2(a\dd g)$. Taking the difference of the two inner
+products gives
+\[
+      2\int_0^\infty\frac{k\cosh(k(v-w))}{e^{2k}-1}\dd k
+       =\sum_{l\ge1}\left(\frac1{(2l+v-w)^2}
+                         +\frac1{(2l-v+w)^2}\right).
+\]
+The partial fractions of the squared cosecant give
+\eqref{eq:add}. For $w=0$ integrate by parts in $g$ to obtain
+$-\int S(g,v) S_{gg}(g,0)\dd g$. For $g\ge1$,
+$S(g,v)\le S(g,1)=O(e^{g/2})$ on the real interval $[0,1]$
+and $S_g(g,0),S_{gg}(g,0)=O(e^{-g})$, directly by the
+integer and half-integer sums. At zero use the Poisson formula.
+Thus the same calculation holds at $v=1$ and passage to the
+limit is justified by domination.
+\end{proof}
+
+\begin{theorem}\label{thm:integral}
+For $0<p,D<1$,
+\begin{equation}\label{eq:mass}
+ \int_0^\infty \Pp(p,s,D)\dd s
+       =\frac12\left(\pi\cot(\pi D)-\frac{1-p}D+\frac p{1-D}\right).
+\end{equation}
+If $j/m\to p$ and $D_m\to D$ in these open intervals then
+$H_m(j/m,\cdot,D_m)$ and its turn derivative converge in
+$L^1(0,\infty)$ to $\Pp(p,\cdot,D)$ and its turn derivative.
+\end{theorem}
+
+\begin{proof}
+For interior $p$, $v\to1$ and $g=2\log s+O(1)$ as
+$s\to\infty$, locally uniformly by \cite[Lemma 3.3]{W}.
+On compact subintervals of $|w|<1$ we have
+\[
+ S(g,w)\longrightarrow \frac{2}{1-w^2},\qquad
+ P(g,w)=O(e^{-g})
+\]
+with all $w$ derivatives by the two leading atoms. In fact
+$Y(g,w)\to\log((1+w)/(1-w))$ and the remaining terms are
+analytic corrections in $e^{-g}$ by the implicit function
+theorem. The integral in \eqref{eq:mass} therefore exists and
+can be differentiated in $D$ locally. Since $\It_p=\Ss$,
+its slope in $p$ is $1/(2D(1-D))$.
+
+For $0<D<1/2$ evaluate the intercept by taking $p\downarrow0$.
+This commutes with the limit $s\to\infty$ because
+$\It_p=S(g,v-2D)$ stays bounded for $0<p<1/2$ by
+$S(g,w)\le2/(1-w^2)$, which follows from $M^2\ge1/4$.
+For each fixed $s\ge2$, as $p\downarrow0$ one has
+$g\to\infty$ and $0\le v\le1$, hence $\Pp\to0$.
+For $s<2$ we have $v\to0$. Dominated convergence on bounded
+time intervals follows from $p-1\le\Pp\le p$. Changing
+variables by $s=S(g,0)$ gives the intercept
+\[
+              -\int_0^\infty P(g,2D)S_g(g,0)\dd g .
+\]
+It is zero at $D=0$ by continuation. Its $D$ derivative by
+Proposition~\ref{prop:add} is
+$-\pi^2\csc^2(\pi D)/2+1/(2D^2)$, with differentiation
+justified by the same large $g$ expansion. This proves
+\eqref{eq:mass} for $D<1/2$, hence everywhere by reflection
+and continuity.
+
+At finite degree the integral of $H_m$ has exactly the
+right side of \eqref{eq:mass} with $p=j/m$, for $0<j<m$.
+Indeed \cite[Appendix A, shortest-lift expansion]{P} gives
+the limit of $I_m$ at infinity, including turn derivatives,
+by logarithmic differentiation of
+$D^{m-j}(1-D)^j/\sin^m(\pi D)$. Since $-\Dt H_m$ is positive,
+pointwise convergence and convergence of its integral imply
+$L^1$ convergence by the minimum of the two densities and
+dominated convergence.
+
+For $H_m$ first take the turn $j/m$. The sign is fixed on
+the whole time axis by \cite[Theorem 1.1]{P}, with the reverse
+sign on the right half. At the midpoint the absolute integral
+tends to zero even for sequences approaching from both sides.
+Thus the same argument with the integral gives $L^1$
+convergence there. To move to $D_m$, integrate the turn
+derivative between $j/m$ and $D_m$. Its $L^1$ convergence
+is uniform on compact subintervals of $0<D<1$ by the
+sequential conclusion just proved and $L^1$ continuity of
+the limit. This gives the result.
+\end{proof}
+
+\section{Finite checks}
+For $1\le j<m/2$ consider the dimensionless ratio
+\[
+      Q=\frac{m(e-e_m)}{S(g,0)e_s} .
+\]
+On regular compact sets Theorem~\ref{thm:motion} gives $Q\to1$
+uniformly. At a small but fixed $s$ both numerator and
+denominator can be very small. The following are finite tests
+only. For each
+\[
+ n\in\{8,9,16,17,24,32,33,48,64\},\qquad
+ s\in\{3/4,3/2,2,5/2,4,8\}
+\]
+the accompanying calculation checks $2/5<Q<3/2$, positive
+velocities of both roots, $p<d_m<e_m<e<1/2$ and increasing
+order in $j$. The 690 pairs of roots include the first
+edge at $s=2$, where the uniform limit for $Q$ is not asserted.
+
+\begin{table}[ht]
+\centering
+\caption{Ratio $Q$ at the left inner edge nearest the middle.
+The entries are rounded to four decimal places.}
+\label{tab:lag}
+\begin{tabular}{crrrr}
+\toprule
+$n$ & $s=3/4$ & $s=3/2$ & $s=2$ & $s=4$\\
+\midrule
+8  & 0.4727 & 0.8322 & 1.0688 & 1.1602 \\
+16 & 0.6760 & 0.9346 & 1.0466 & 1.0662 \\
+32 & 0.8188 & 0.9726 & 1.0246 & 1.0305 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Run \texttt{python verify/check\_su\_bulk.py} with Python 3.12,
+python-flint 0.9.0 and SymPy. The procedure encloses $(g,y)$ by
+the contraction test of \cite{W} and differentiates the two
+equations for $e_s$. Independently it extracts a single
+coefficient of the lifted Gaussian determinant by Fourier
+inversion as in \cite[Section 8]{A}. The fixed tilt in the
+tables affects only a factor independent of $D$. For $I_m$
+the derivative of the sine denominator must be included.
+Newton iteration suggests brackets. Their two signs and the
+velocity signs throughout the brackets use interval arithmetic.
+The script also checks the cancellations in
+\eqref{eq:ell1} and \eqref{eq:mom} symbolically and checks the two
+integrals in Proposition~\ref{prop:add} at $(0,0)$ and $(1,0)$
+to absolute error below $10^{-23}$. For $g\ge1/4$ the latter
+uses the variable $e^{-g/2}$ and encloses the Gaussian sums
+by geometric tails. At smaller $g$ it uses the Poisson series.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{M} C.~Caruso, \emph{Two moving points on central edges of
+$\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d2f69104eb76a26e92ebd4020fae23fa3c991242/paper/su-motion.pdf}{revision \texttt{d2f6910}}.
+\bibitem{A} C.~Caruso, \emph{A moving angle and large winding numbers
+on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/27249767d6a3851d384f426ff3d345d6c8b9e756/paper/su-saddle.pdf}{revision \texttt{2724976}}.
+\bibitem{W} C.~Caruso, \emph{The winding transition for Brownian
+bridges on a circle}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6bb36d070e84892d4aaa7453fdc8fa610d8febaa/paper/winding-limit.pdf}{revision \texttt{6bb36d0}}.
+\bibitem{S} C.~Caruso, \emph{A theta deformation of the Mehler--Fock
+transform and a string with divisor sums}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/92b494019abbb487e05406de318984306733efc8/paper/theta-string.pdf}{revision \texttt{92b4940}}.
+\bibitem{BL} R.~Buckingham and K.~Liechty,
+\emph{Nonintersecting Brownian bridges on the unit circle with drift},
+\arxiv{1707.07211}.
+\bibitem{Tac} R.~Buckingham and K.~Liechty,
+\emph{The $k$-tacnode process}, \arxiv{1709.07141}.
+\bibitem{LW} K.~Liechty and D.~Wang,
+\emph{Nonintersecting Brownian motions on the unit circle},
+\arxiv{1312.7390}.
+\bibitem{Z} S.~Zelditch,
+\emph{Macdonald's identities and the large $N$ limit of $YM_2$
+on the cylinder}, \arxiv{hep-th/0305218}.
+\end{thebibliography}
+\end{document}

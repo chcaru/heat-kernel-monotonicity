@@ -25,8 +25,10 @@ In physical time both locations move toward the projection.
 All constants can depend on $\epsilon$. The proof gives existence
 of $p_0$ and a degree threshold. It does not give numerical
 values for them. The earlier [finite-degree theorem](su-motion.md)
-covers **all** times for degrees 4 through 12. The two
-ranges leave a gap.
+covers **all** times for degrees 4 through 12. The [first
+correction paper](su-bulk.md) covers interior fractions at
+the transition and, together with this theorem, all edges
+on compact scaled time ranges avoiding the transition.
 
 Set $r=(1-\sqrt{1-4/c})/2$, $\delta=1-2r$,
 $a=\delta/(1-r)^2$ and $b=(1-r)((1-r)^3+r^3)/\delta^2$.
