@@ -2,6 +2,9 @@
 First-segment and first-foot mean inequalities for the Gaussian determinant law.
 The unconditional results begin in section FirstSegment below.
 -/
+import FirstFoot.GapStrict
+import FirstFoot.GapPrice
+import FirstFoot.ProjectionScalar
 import FirstFoot.SharpRange
 import FirstFoot.ContourData
 import FirstFoot.RayData

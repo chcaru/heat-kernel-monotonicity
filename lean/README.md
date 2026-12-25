@@ -835,6 +835,33 @@ only on time and dimension has been left out.
    A nonzero traceless shift k adds at least (1−s) ∑ᵢ kᵢ² to the
    squared norm at radius s.
 
+### Gap comparison and uniform estimates
+
+The [comparison principle](FirstFoot/GapComparison.lean) takes two
+infinite ordered solutions of the force equation. Their displacement
+repeats up to a nonnegative additive period. Ordering of the initial
+displacements and their terminal slopes implies ordering at every
+positive time. The period need only be positive at the observation
+time for [strictness](FirstFoot/GapStrict.lean).
+
+| Declaration | Content |
+| --- | --- |
+| `GapOrder.Solution.compare_slopes` | Compare all spacings using the asymptotic displacement per unit time. |
+| `GapOrder.Solution.strict_of_order` | At a contact, a single earlier periodic image forces a strict inequality. |
+| `Trajectory.distance_strict` | Compare a row with a time shift. Every labeled distance grows strictly, for any positive degree with limiting position ratios. |
+| `Motion.pressure_impulse`, `Motion.pressure_spread` | For L(x) = exp(−x)/(1−exp(−x))² the difference of the two extreme values is at most 1/8. |
+| `Motion.minimum_gap` | The minimum spacing d satisfies 3d + sinh d ≥ 8T/n. |
+| `Motion.correction_eighth` | The regular correction is at most 1/8 in absolute value, via an [injection of geometric sums](FirstFoot/BoseMajorant.lean). |
+| `Pressure.past`, `Pressure.price` | The differential inequalities for a block imply a lower bound for its weight in terms of the reflected gap difference. |
+| `Motion.scalar` | The [scalar projection bound](FirstFoot/ProjectionScalar.lean) holds for all layers of a motion and any logarithmic field as specified there. |
+
+The first three results only use the general equation and the given
+boundary hypotheses. The last group concerns estimates from the
+[projection paper](../paper/su-projections.pdf).
+The structure `Motion` currently restricts the turn to the first
+segment. The proof of the past estimate takes the differential
+inequalities as inputs.
+
 ### Scope boundary
 
 Lean proves the first-segment inequality, the mixed derivative for the
@@ -927,7 +954,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,150 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,311 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

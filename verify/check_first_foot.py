@@ -14,6 +14,10 @@ import sys
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
+    "GapOrder.Solution.compare", "GapOrder.Solution.compare_slopes",
+    "GapOrder.Solution.strict_of_order", "Trajectory.distance_strict", "Motion.spacing_strict",
+    "Motion.pressure_spread", "Motion.minimum_gap", "Motion.correction_eighth",
+    "Pressure.price", "Pressure.past", "BlockCost.Budget.total", "Motion.scalar",
     "DualHeat.seeds", "Parabolic.Seeds.three", "first_foot",
     "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
     "mean_lt_one", "first_moment", "Edge.coeff_unique", "Edge.coeff_pos",
