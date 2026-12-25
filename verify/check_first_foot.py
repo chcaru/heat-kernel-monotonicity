@@ -17,6 +17,7 @@ REQUIRED = {
     "GapOrder.Solution.compare", "GapOrder.Solution.compare_slopes",
     "GapOrder.Solution.strict_of_order", "Trajectory.distance_strict", "Motion.spacing_strict",
     "Motion.pressure_spread", "Motion.minimum_gap", "Motion.correction_eighth",
+    "Trajectory.velocity_strict", "Trajectory.gap_rate_prob", "Trajectory.gap_rate_lt_one",
     "Pressure.price", "Pressure.past", "BlockCost.Budget.total", "Motion.scalar",
     "DualHeat.seeds", "Parabolic.Seeds.three", "first_foot",
     "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
@@ -84,6 +85,7 @@ def main() -> None:
            "interior_values", "wrapped_sum", "wrapped_symmetries", "wrapped_rise",
            "segment_distribution", "segment_derivatives", "segment_ratios",
            "total_change", "exact_limits", "slope_limits"})
+    audit("GapStatement.lean", "GapStatement", {"rates"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

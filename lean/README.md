@@ -849,14 +849,19 @@ time for [strictness](FirstFoot/GapStrict.lean).
 | `GapOrder.Solution.compare_slopes` | Compare all spacings using the asymptotic displacement per unit time. |
 | `GapOrder.Solution.strict_of_order` | At a contact, a single earlier periodic image forces a strict inequality. |
 | `Trajectory.distance_strict` | Compare a row with a time shift. Every labeled distance grows strictly, for any positive degree with limiting position ratios. |
+| `Trajectory.velocity_strict`, `Trajectory.gap_rate_prob` | At every positive time the velocities are strictly increasing in the label. Half the adjacent differences sum to one over a period. |
 | `Motion.pressure_impulse`, `Motion.pressure_spread` | For L(x) = exp(−x)/(1−exp(−x))² the difference of the two extreme values is at most 1/8. |
 | `Motion.minimum_gap` | The minimum spacing d satisfies 3d + sinh d ≥ 8T/n. |
 | `Motion.correction_eighth` | The regular correction is at most 1/8 in absolute value, via an [injection of geometric sums](FirstFoot/BoseMajorant.lean). |
 | `Pressure.past`, `Pressure.price` | The differential inequalities for a block imply a lower bound for its weight in terms of the reflected gap difference. |
 | `Motion.scalar` | The [scalar projection bound](FirstFoot/ProjectionScalar.lean) holds for all layers of a motion and any logarithmic field as specified there. |
 
-The first three results only use the general equation and the given
-boundary hypotheses. The last group concerns estimates from the
+The first four results only use the general equation and the given
+boundary hypotheses. [GapStatement.lean](GapStatement.lean) states
+the growth and velocity results directly using the absolute force sum,
+period rule and position limits. The pointwise proof retains one earlier
+image in a finite displacement estimate. A summable stiffness bound
+controls all remaining sources if two velocities agree. The last group concerns estimates from the
 [projection paper](../paper/su-projections.pdf).
 The structure `Motion` currently restricts the turn to the first
 segment. The proof of the past estimate takes the differential
@@ -929,6 +934,7 @@ lake exe cache get
 lake build
 lake env lean FirstFootAudit.lean
 lake env lean FirstFootStatement.lean
+lake env lean GapStatement.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
@@ -954,7 +960,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,311 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,337 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list
