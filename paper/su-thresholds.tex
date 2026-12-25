@@ -1,0 +1,1478 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Threshold laws for clusters of angles on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\emax}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\C}{\mathbb C}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\lo}[2]{#1^{\underline{#2}}}
+\newcommand{\up}[2]{#1^{\overline{#2}}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\hc}{\mathcal E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\begin{document}
+\title[Threshold laws for clusters of angles]{Threshold laws for clusters of angles on $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60F05, 60E05. Secondary 58J35, 15B48, 37K10}
+\keywords{Threshold, Brownian winding, heat kernel, special unitary
+group, orbital integral, inverse spectral problem, Toda lattice}
+\begin{abstract}
+An integer winding law on the special unitary group is obtained by
+crossing real random thresholds. We determine the short-time
+limits of these thresholds for every cluster of angles in fixed
+degree. One limiting law determines the whole cluster, including
+its size and repeated angles. For a known index, the minimum
+number of exact call prices is the cluster size. The
+reconstruction uses the two
+tails and a tridiagonal matrix with opposite signs on its two
+off-diagonals. The call functions are ratios of orbital integrals
+with strictly signed divided-difference minors of every order.
+We compute the logarithmic variance and its finite part, including
+a regime in which the weak limit is unchanged while the limiting
+variance varies. Coincident angles uniquely maximize variance
+up to symmetries at sufficiently short times. At positive time the density is never log concave
+in either tail. We give a criterion for infinitely many modes,
+and prove unimodality at long heat times.
+\end{abstract}
+\maketitle
+
+\section{The cluster laws}
+
+Fix a list $Y=(Y_1,\ldots,Y_k)$ of real numbers, including
+possible repetitions. We will obtain $k$ probability laws
+from it. We first describe the laws without any reference
+to heat kernels. The question comes from a threshold
+representation of a heat derivative \cite{O}. At positive
+time survival values of one threshold on any infinite
+subset of the integers determine the time, degree and turns \cite{Rec}. In the short-time limit
+the distant angles disappear. We ask precisely what the
+surviving law determines and how remote angles can still
+affect its moments.
+
+For a list $z$ of length $d$ and $0\le l\le d$ put
+\begin{equation}\label{eq:E}
+ E_l(z)=\frac{(-1)^{l(d-l)}}{\Delta(z)}
+     \det[\,z_i^p\ (0\le p<d-l),\
+                e^{-z_i} z_i^q\ (0\le q<l)\,]_{i=1}^d,\qquad
+ \Delta(z)=\prod_{i<j}(z_j-z_i).
+\end{equation}
+Take continuous values at coincidences. These are positive
+functions. Up to a constant each is the Laplace transform
+of the diagonal of an invariantly random rank-$l$ orthogonal
+projection on $\C^d$, by the Harish-Chandra--Itzykson--Zuber
+formula \cite{LV}. We will also give an elementary proof of
+positivity. Use the abbreviations
+\begin{equation}\label{eq:DF}
+ D_l=E_l(Y),\qquad F_l(s)=E_l(Y,s),\qquad
+ q_l=\frac{D_{l-1}D_{l+1}}{D_l^2}\ (0<l<k),\qquad q_0=q_k=0 .
+\end{equation}
+
+\begin{theorem}\label{thm:law}
+For $1\le a\le k$ the following are the call and put functions
+of an integrable random variable $U_a$ with a unique law.
+\begin{align}
+ R_a(s)&=\frac{D_{a-1}}{D_a}\frac{F_{a+1}(s)}{F_a(s)}
+                      =\E(U_a-s)_+,\notag\\
+ L_a(s)&=\frac{D_a}{D_{a-1}}\frac{F_{a-1}(s)}{F_a(s)}
+                      =\E(s-U_a)_+ .\label{eq:RL}
+\end{align}
+It has strictly positive analytic density
+\begin{equation}\label{eq:g}
+       R_a''(s)=\frac{2D_{a-1}D_a E_{a+1}(Y,s,s,s)}{F_a(s)^3}.
+\end{equation}
+For $s\to+\infty$ the two survival probabilities satisfy
+\[
+ \Pr(U_a>s)=q_a/s^2+O(s^{-3}),\quad
+ \Pr(U_a<-s)=q_{a-1}/s^2+O(s^{-3}).
+\]
+A tail with zero coefficient decays exponentially up to a
+polynomial. For any two strictly increasing lists $x,y$ of
+length $h$, the divided differences satisfy
+\begin{equation}\label{eq:sign}
+ (-1)^{\binom h2}
+ \det\left[\frac{R_a(x_i)-R_a(y_j)}{y_j-x_i}\right]_{i,j=1}^h>0.
+\end{equation}
+Use $-R_a'$ at equal arguments. Strictness persists after
+division by $\Delta(x)\Delta(y)$ and confluence within lists.
+In particular the Schwarzian derivative of $R_a$ is negative
+on the entire line.
+\end{theorem}
+
+\begin{theorem}\label{thm:inverse}
+Put $\nu_a=\E U_a$. Let $J$ be the tridiagonal matrix with
+diagonal $\nu_1,\ldots,\nu_k$, upper diagonal
+$\sqrt{q_1},\ldots,\sqrt{q_{k-1}}$ and lower diagonal the
+negatives of the same numbers. Then
+\begin{equation}\label{eq:spectrum}
+                 \det(sI-J)=\prod_{i=1}^k(s-Y_i).
+\end{equation}
+A single law in Theorem~\ref{thm:law} determines the multiset
+$Y$, the size $k$, and its own index $a$. Neither the size
+nor the index needs to be specified.
+\end{theorem}
+
+The signs in $J$ matter. For example a cluster with all
+$Y_i=0$ has $\nu_a=2a-k-1$ and $q_a=a(k-a)$.
+Equation~\eqref{eq:spectrum} then gives a nilpotent matrix,
+with one Jordan block since all upper entries are nonzero.
+
+We use $L_a(s)$ for the put only in the discussion of the
+limiting laws. The integer variable in the heat application
+will be denoted by $\mathcal L_j$. Sections~\ref{sec:heat}
+and \ref{sec:mom} state the limit and moment results, and
+Section~\ref{sec:tails} describes the behavior arbitrarily
+far out in the tails at fixed positive time.
+
+\section{Signs and reconstruction}\label{sec:algebra}
+The space spanned by $p(z)+e^{-z}q(z)$ with
+$\deg p<r$, $\deg q<a$ has dimension $r+a$. No nonzero
+member has that many real zeros with multiplicity. Indeed
+differentiate $r$ times and use Rolle's theorem, treating a
+vanishing exponential part separately. This also covers a
+zero block size. Alternation therefore gives an analytic
+nowhere zero quotient in \eqref{eq:E} on real lists,
+including all confluences. At the origin it is
+\[
+       B_{d,l}=\prod_{j=0}^{l-1}\frac{j!}{(d-l+j)!}.
+\]
+For this, expand the exponential columns at zero. After
+extracting the sign the minor is
+$\det[1/(d-l+i-j)!]_{0\le i,j<l}$, where negative reciprocal
+factorials are zero. Multiplying each row by $(d-l+i)!$
+gives a falling-factorial Vandermonde. This proves positivity.
+
+\subsection{Two and three extra rows}
+Fix $a$ and put $r=k-a$, $H(s)=\prod_i(s-Y_i)$.
+Let $C$ be the $k$ functions $1,\ldots,z^{r-1}$ and
+$e^{-z},\ldots,e^{-z}z^{a-1}$, omitting a block of size
+zero. Denote by $P,Q$ the residuals of $z^r,e^{-z}z^a$
+after subtracting their interpolants in $C$ on $Y$,
+using Hermite interpolation at repetitions. Elimination
+in \eqref{eq:E} gives
+\begin{equation}\label{eq:PQ}
+      F_a(s)=D_a P(s)/H(s),\qquad
+      F_{a+1}(s)=(-1)^r D_a Q(s)/H(s) .
+\end{equation}
+Thus the two-row extension gives
+\begin{equation}\label{eq:kernel}
+ \frac{R_a(x)-R_a(y)}{y-x}
+    =\frac{D_{a-1} E_{a+1}(Y,x,y)}{F_a(x) F_a(y)} .
+\end{equation}
+For three extra rows use the residuals of
+$z^r,z^{r+1},e^{-z}z^a$. The middle one differs from
+$zP$ by a linear combination of $P,Q$, since multiplying
+any member of $C$ by $z$ adds at most the two new directions
+and $zP$ vanishes on $Y$ with multiplicity. At three equal
+arguments the remaining determinant is the Wronskian of
+$P,zP,Q$ divided by two, hence $P^3(Q/P)''/2$.
+The sign after extracting $D_a$ is $(-1)^r$ and the
+denominator is $H^3$. Together with \eqref{eq:PQ} this
+proves \eqref{eq:g}, with removable quotients understood.
+
+For higher minors the generalized Cauchy determinant
+of Ishikawa, Okada, Tagawa and Zeng
+\cite[Theorem 1.1(a), (1.3)]{IOTZ} gives
+\begin{align}
+ \det[E_{a+1}(Y,x_i,y_j)]_{i,j=1}^h
+   =(-1)^{\binom h2}\Delta(x)\Delta(y)
+          D_a^{h-1}E_{a+h}(Y,x,y).\label{eq:IOTZ}
+\end{align}
+Indeed take block sizes $r,a$ for the shared rows, and
+the second entry of every variable pair to be the exponential
+of minus the first. Dividing the two extra rows by their
+difference cancels the same factor of their Vandermonde.
+The mixed factors between the $x$ and $y$ lists on the
+right cancel the Cauchy denominator. The signs from the
+exponential blocks have equal parity on both sides since
+$h(r+1)(a+1)-(h-1)ra-(r+h)(a+h)=h-h^2$.
+This proves \eqref{eq:IOTZ} for distinct inputs and then by
+continuity in general. Equations~\eqref{eq:kernel}
+and \eqref{eq:IOTZ} prove \eqref{eq:sign}. For $h=2$ the
+fully confluent minor at $s$ has sign equal to that of
+\[
+ R_a'R_a'''/6-(R_a'')^2/4
+  =\frac{(R_a')^2}{6}\left(
+            \frac{R_a'''}{R_a'}-\frac32
+                      \left(\frac{R_a''}{R_a'}\right)^2\right).
+\]
+It is strictly negative, and $R_a'<0$ by \eqref{eq:kernel}.
+
+\subsection{The affine difference}
+Expanding in the last row gives
+\begin{equation}\label{eq:Fends}
+ \begin{aligned}
+ F_l(s)&\sim D_l s^{-l} &&(s\to+\infty,\ 0\le l\le k),\\
+ F_l(s)&\sim e^{-s}D_{l-1}(-s)^{-(k+1-l)}
+                                     &&(s\to-\infty,\ 1\le l\le k+1).
+ \end{aligned}
+\end{equation}
+These expansions continue in inverse powers with all fixed
+derivatives, since $H F_l$ is an exponential polynomial.
+Here $F_0=1$ and $F_{k+1}=D_k e^{-s}$.
+It follows that $R_a(s)=q_a/s+O(s^{-2})$ at plus infinity,
+while $L_a(s)=q_{a-1}/(-s)+O(s^{-2})$ at minus infinity,
+with exponential decay for a zero coefficient. On the
+opposite ends $L_a(s)=s+O(1)$ and $R_a(s)=-s+O(1)$.
+
+We claim $s+R_a(s)-L_a(s)$ is constant. After multiplication
+by $H F_a$, the result is a polynomial of degree at most
+$r+1$ plus $e^{-s}$ times a polynomial of degree at most
+$a$. Boundedness of the original expression at the two ends
+removes the highest term of each block since $H F_a$
+has degrees $r,a-1$. This leaves a space of dimension $k+1$,
+and the function vanishes at $Y$ with multiplicities. By
+the zero count it is a multiple of $H F_a$. This proves
+the claim. In particular $R_a'$ increases from $-1$ to zero.
+Thus $R_a''$ is a probability density and integration gives
+both payoffs, with mean $\nu_a=s+R_a(s)-L_a(s)$. The tail
+statements follow by differentiation, finishing the proof
+of Theorem~\ref{thm:law}.
+
+\subsection{Recovery from a single law}
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+The definitions and affine differences give
+\begin{equation}\label{eq:continued}
+   R_a L_{a+1}=q_a\quad(1\le a<k),\qquad
+                  L_a=s-\nu_a+R_a .
+\end{equation}
+Given the law at one index, its mean and its two functions
+are known, as are $q_a,q_{a-1}$ by their tail limits.
+If $q_a>0$, divide it by $R_a$ to get $L_{a+1}$. This
+recovers the entire next law by differentiation. Similarly
+$q_{a-1}/L_a$ recovers the preceding one when $q_{a-1}>0$.
+Continue in each direction until the corresponding coefficient
+is zero. Only the two ends have this property, so the procedure
+recovers $k,a$ and the entire matrix.
+
+It remains to verify \eqref{eq:spectrum}. Write $H_l=F_l/D_l$
+for $0\le l\le k$. Then
+\[
+ H_{l-1}=(s-\nu_l)H_l+q_l H_{l+1}\quad(1\le l<k),
+ \qquad H_{k-1}=(s-\nu_k)H_k+\frac{D_{k-1}}{D_k}e^{-s}.
+\]
+Expansion of a tridiagonal determinant, or backward
+substitution, gives
+\[
+          1=H_0=\det(sI-J)H_k+e^{-s}p(s)
+\]
+for a polynomial $p$. By \eqref{eq:PQ} with $r=0$,
+$H(s)H_k(s)=1+e^{-s}q(s)$ for another polynomial $q$.
+Multiplying through by $H$ and comparing polynomial parts
+proves the identity. The proof permits arbitrary multiplicities.
+\end{proof}
+
+\subsection{Recovery from finitely many prices}
+The law need not be observed on a continuum. We call
+$R_a(s)$ a call price at strike $s$. A block of $h$
+observations at a repeated strike means the value and
+the first $h-1$ derivatives there.
+
+\begin{theorem}\label{thm:samples}
+Among lists of length at most $K$, any $2K-1$ observations
+of the call determine the list and its index. With the index
+known, any $K$ suffice. For fixed $k,a$ the count $k$ is
+sharp. For any fixed such $k$ observations, their map from
+the $k$ nonleading coefficients of the monic polynomial
+$H$ has nonsingular Jacobian even at repeated roots.
+On compact sets of real lists this map and its inverse
+on the image are Lipschitz in these coefficients. For the
+ordered roots the sharp uniform local exponent at a constant
+list is $1/k$.
+\end{theorem}
+\begin{proof}
+Compare two calls with parameters $(k,a)$ and $(k',a')$,
+using primes as labels here. Put $r=k-a$, $r'=k'-a'$,
+$M=\max(a+r',a'+r)$. Multiply the difference by
+$(H F_a)(H' F'_{a'})$. By \eqref{eq:PQ} the result lies
+in three polynomial blocks multiplied by $1,e^{-s},e^{-2s}$,
+respectively. The block sizes are at most
+\[
+                        r+r',\qquad M+1,\qquad a+a'-1.
+\]
+For the last block use that the difference is bounded at
+minus infinity, since both prices have leading term $-s$.
+By repeated Rolle after removal of one exponential at a
+time, the zero count for a nonzero such function is at most
+$k+k'+M-1$. The multiplier already contributes $k+k'$
+zeros with multiplicity, and matching observations give
+additional zeros even at these points. Thus $M$ observations
+force equality everywhere, and Theorem~\ref{thm:inverse}
+applies. Now $M\le2K-1$ and $M\le K$ for equal indices.
+
+For the Jacobian, all determinant quotients are analytic
+in the polynomial coefficients. Indeed reduce the column
+functions modulo the monic polynomial of the list, using
+the matrix exponential of multiplication by the variable
+in the quotient for exponential columns. The determinant
+of the resulting coefficient vectors equals the original
+determinant divided by the Vandermonde on simple lists,
+so also gives its continuation. For $F_l(s)$ use the
+polynomial with the extra root $s$.
+
+For a directional derivative $\delta R_a$ in coefficient
+space the same argument works with multiplier $(HF_a)^2$
+and $M=k$. The block degrees persist under differentiation,
+and the leading term $-s$ at minus infinity is independent
+of the coefficients. Indeed the end expansions follow
+by polynomial division with nonzero leading coefficients,
+so can be differentiated even at collisions. All identities
+used here extend in coefficients near a repeated list by
+analyticity from the open set of simple real lists, clearing
+denominators first. Thus vanishing of the $k$ observed
+derivatives forces $\delta R_a=0$ identically. Taking the
+constant term at minus infinity gives $\delta\nu_a=0$,
+hence $\delta L_a=0$. Taking tail coefficients and using
+\eqref{eq:continued} gives zero variations of every $q_l$
+and $\nu_l$. By \eqref{eq:spectrum} the direction was zero.
+The inverse function theorem now shows that fewer observations
+cannot suffice even near a simple list, by extending them
+to $k$ and varying the unused data. The Lipschitz assertions
+follow by local invertibility and compactness, separating
+pairs bounded away from the diagonal by injectivity.
+
+Finally for coefficient distance $\epsilon$ take disks
+of radius $C\epsilon^{1/k}$ about all roots of the first
+polynomial. On the boundary of their union its modulus
+is at least $C^k\epsilon$, exceeding the change for
+sufficiently large $C$ on a bounded set. Each connected
+component retains its root count by Rouch\'e's theorem,
+so the ordered roots move by $O(\epsilon^{1/k})$. One
+may enlarge the radius slightly to avoid tangencies.
+For sharpness at zero take a monic $P$ with $k$ simple
+real roots and a fixed small nonzero constant $c$ for
+which $P+c$ still has this property. Compare $h^kP(s/h)$
+with $h^k(P(s/h)+c)$ as $h\downarrow0$. Their root distance
+has order $h$, the price distance order $h^k$. Translate
+for other constant lists.
+\end{proof}
+
+For $K=2$ the unknown index can indeed require three
+observations. Take the two laws of the double zero list,
+and translate the first to have the same mean as the second.
+The first price minus the second is negative far to the
+left and positive far to the right by their unequal tail
+coefficients. A small further translation of the first
+to the right preserves those two strict signs and gives
+a positive difference at minus infinity. There are now
+at least two distinct matching strikes. Translation of all
+entries translates the law, directly by \eqref{eq:E}.
+
+\subsection{A finite Toda equation}
+Replace the exponential $e^{-z}$ in \eqref{eq:E} by
+$e^{-\lambda z}$, $\lambda>0$, and write $D_l(\lambda)$
+for the resulting determinant quotient on $Y$. Thus
+$D_l(\lambda)=\lambda^{l(k-l)} E_l(\lambda Y)$.
+Define $q_l(\lambda)$ by \eqref{eq:DF} and set
+$u_l=-\partial_\lambda\log D_l(\lambda)$,
+$\nu_l(\lambda)=u_l-u_{l-1}$.
+At $\lambda=1$ these are the means in
+Theorem~\ref{thm:inverse}. For general $\lambda$ they are
+the means for the list $\lambda Y$ divided by $\lambda$.
+Indeed for distinct entries
+\begin{equation}\label{eq:subsets}
+ D_l(\lambda)=\sum_{|I|=l}
+ \frac{\exp(-\lambda\sum_{i\in I}Y_i)}
+      {\prod_{i\in I,j\notin I}(Y_j-Y_i)}
+\end{equation}
+by Laplace expansion. The terms without the extra coordinate
+in $I$ for $F_l(s)$ have additional factors
+$\prod_{i\in I}(s-Y_i)^{-1}$. The next coefficient in the
+positive-end expansion in \eqref{eq:Fends}, relative to the
+first, is therefore $u_l(1)/s$. Take the constant term in
+$s+R_l-L_l$ and use continuity.
+
+These variables solve the tridiagonal Toda equations with
+negative products of the opposite off-diagonal entries,
+a sign convention in the indefinite Toda lattice
+\cite[Section 2.4]{KS}.
+\begin{equation}\label{eq:toda}
+    \nu_l'=q_l-q_{l-1},\qquad q_l'=q_l(\nu_l-\nu_{l+1})
+                                       \quad(1\le l<k)
+\end{equation}
+with the first equation valid also at $l=k$.
+To check the signs, put $G=D_1(\lambda)$. Expansion of a
+moment determinant using \eqref{eq:subsets} for $G$ gives
+\[
+    D_l(\lambda)=(-1)^{\binom l2}
+                 \det[G^{(i+j)}]_{0\le i,j<l}.
+\]
+The two internal Vandermondes cancel the within-subset
+denominators, leaving the indicated sign. Apply the three-term
+minor identity to the determinant of size $l+1$, using
+the last two rows and columns. The adjacent minor replacing
+only the last row is the first derivative, and replacing
+both last row and column gives the second derivative by
+differentiating once by rows and once by columns.
+Hence $D_lD_l''-(D_l')^2=-D_{l-1}D_{l+1}$ for $0<l<k$.
+At $l=0,k$ the logarithm is affine. This proves
+\eqref{eq:toda}. In particular the spectrum of the
+corresponding $J(\lambda)$ is $Y$ for every $\lambda>0$
+by Theorem~\ref{thm:inverse} and scaling. At $Y=0$ the
+powers of $\lambda$ and the constants $B_{k,l}$ give
+the example in Section~1.
+
+A useful bound on the tail constants follows at once.
+For $1\le l<k$,
+\begin{equation}\label{eq:qbound}
+  0<q_l=l(k-l)-\Var_Y\tr(P\diag Y)\le l(k-l).
+\end{equation}
+Here $P$ has the invariant distribution on rank-$l$ orthogonal
+projections in $\C^k$, tilted by the weight
+$\exp(-\tr(P\diag Y))$. In fact the logarithmic second
+derivative of $D_l(\lambda)$ at one is $-q_l$ by the
+minor identity. Differentiate the expression in terms of
+$E_l(\lambda Y)$ instead and use the orbital integral
+\cite[Corollary 7.8]{LV}. The right equality requires a
+constant list since every coordinate projection belongs
+to the support and all $l$-subset sums must agree.
+
+\section{Winding thresholds and their limits}\label{sec:heat}
+\subsection{The input from circle heat}
+Write $X=2T=2\pi^2/t$ with $t$ heat time for generator
+$\Delta$ and the trace metric on the special unitary group.
+For a list $y$ of length $d$ in turns put
+\begin{equation}\label{eq:winding}
+ A_l(y)=\frac{(-1)^{(d-1)l}}{\prod_{i<j}\sin\pi(y_j-y_i)}
+ \sum_{\substack{h\in\Z^d\\\sum h_i=l}}
+               \Delta(y+h)\exp\{-X|y+h|^2/2\}.
+\end{equation}
+Use analytic continuation at coincidences modulo one.
+Up to a positive scalar independent of $l,y$ this is
+\begin{equation}\label{eq:heat}
+          e^{-X(l+S)^2/(2d)}
+  K_t^{(d)}\left(\diag(e^{2\pi\mathrm i(y_i-(l+S)/d)})\right),
+                  \qquad S=\sum y_i ,
+\end{equation}
+where $K_t^{(d)}$ is heat from the identity for Haar
+probability and $K_t^{(1)}=1$.
+We recall the determinant and order inputs from
+\cite[Appendix A]{P} and \cite[Theorem 2.1]{O}.
+Fix $n=m+1\ge2$ and a list $y$ of $m$ retained turns.
+The zeros of $\sum_l A_l(y)w^l$ on $\C^\times$ are
+simple and negative. Write them as $-b_i$ with
+\[
+  b_i<b_{i+1},\quad b_{i+m}=e^X b_i,\qquad
+  \sum_{i=0}^{m-1}\log b_i=(m+2\textstyle\sum y_j)X/2 .
+\]
+On a circle of radius between $b_{i-1}$ and $b_i$ the
+winding number of the series about zero is $i$.
+
+Add the turn $z$. Put $A_l(z)=A_l(y,z)$ when the retained
+list is understood. The value
+\[
+                 v_i=z+\frac{\sum_l l A_l(z)b_i^l}
+                                     {\sum_l A_l(z)b_i^l}
+\]
+is independent of $z$. The thresholds are the real random
+variables defined in law by their calls
+\begin{align}
+ \tau_i(x)&=\E(W_i-x)_+
+    =\sum_{l>j}(l+z-v_i)\frac{A_l(z)}{A_j(z)} b_i^{l-j}
+         \notag\\
+    &=\sum_{l\le j}(v_i-l-z)\frac{A_l(z)}{A_j(z)} b_i^{l-j},
+                         \qquad x=j+z,\quad j\in\Z .
+ \label{eq:call}
+\end{align}
+Each has mean $v_i$, strictly positive analytic density
+$\tau_i''$, and exponential tails. The laws satisfy
+$W_{i+m}\overset{\rm law}{=}W_i+n$. The integer law has
+\begin{equation}\label{eq:integer}
+  \Pr(\cL_j\le i)=\Pr(W_i>j+z)=-\tau_i'(j+z).
+\end{equation}
+For instance when $y=0$, the deficit $j-\E\cL_j$ is
+minus half a mixed logarithmic derivative of heat on
+the edge between consecutive central vertices, with a
+Gaussian correction \cite{P,O}. Formula~\eqref{eq:integer}
+involves a derivative of a quotient. The total winding of
+circle bridges in \cite{LW} is a different random variable.
+
+Our retained turns have opposite signs to those in \cite{O},
+by inversion in \eqref{eq:heat}. We also use the strict
+positivity of
+$(A_1(z)/A_0(z))''$ from the larger ordered family in
+\cite[Section 6]{O}. All these inputs hold for every
+positive time. In particular no separation assumption
+on the turns is needed to define a threshold.
+
+\subsection{The scale of a cluster}
+Let $X\to\infty$ with $m$ fixed. We permit all the retained
+turns to vary. Suppose that after choosing lifts they are
+\begin{equation}\label{eq:cluster}
+ y=(Y_1(X)/X,\ldots,Y_k(X)/X,t_1,\ldots,t_{m-k}),
+ \qquad Y(X)\to Y,\qquad 0<t_j<1 ,
+\end{equation}
+with
+\[
+             L=\min\big(\{X\}\cup\{Xt_j,X(1-t_j):1\le j\le m-k\}\big)
+                         \longrightarrow\infty .
+\]
+There is no separation condition among the $t_j$.
+We refer to the $k$ displayed scaled turns as the cluster.
+
+\begin{theorem}\label{thm:limit}
+For $1\le a\le k$ one has
+\begin{equation}\label{eq:local}
+      X(W_{a-1}-a)\ \Longrightarrow\ U_a,\qquad
+      X\tau_{a-1}(a+s/X)\longrightarrow R_a(s) .
+\end{equation}
+The second limit holds locally uniformly in $s$ with every
+fixed number of derivatives. The means converge. Absolute
+moments of orders $0<p<2$ converge as well.
+On the integer side, at $z=s/X$,
+\[
+   \cL_a\ \Longrightarrow\ a-\operatorname{Bernoulli}(-R_a'(s)).
+\]
+\end{theorem}
+
+This describes every short-time sequence in fixed degree up
+to translation and subsequences. Indeed translating all
+retained turns by $d$ translates $W_i$ by $d$, while adding
+integers of total $h$ replaces $W_i$ by $W_{i+h}-h$.
+Both rules follow by reindexing \eqref{eq:winding} and using
+\eqref{eq:call}. Start with sorted turns $u_0,\ldots,u_{m-1}$
+in $[0,1)$ and extend by $u_{i+m}=u_i+1$. About any
+chosen $u_i$, extract a subsequence on which the rescaled
+differences $X(u_j-u_i)$ for the neighboring periods converge
+in the extended real line. Pass also to fixed $i$ modulo $m$.
+The finite differences form a consecutive cluster
+starting at $d=i-a+1$. Use the list
+$u_d,\ldots,u_{d+m-1}$ and subtract $u_i$ from all entries.
+This gives \eqref{eq:cluster}. The original centered variable
+is then $X(W_i-i-1-u_i)$ and the limiting offset at position
+$a$ is zero.
+
+\subsection{Coincident turns and the isolated case}
+At $Y=0$ let $V_a$ have the beta distribution with parameters
+$a,k+1-a$. Then
+\begin{equation}\label{eq:beta}
+   M_a(s)=\E e^{-s V_a},\quad
+   R_a(s)=a+s(\log M_a)'(s),\qquad
+   \Pr(U_a>s)=-\frac{\dd}{\dd s}\big(s(\log M_a)'(s)\big).
+\end{equation}
+Indeed $F_a(s)=B_{k+1,a}M_a(s)$ by the projection formula,
+since a row of a Haar unitary is a normalized complex
+Gaussian vector. Alternatively both sides multiplied by
+$s^k$ lie in the same space with polynomial and exponential
+block sizes $k+1-a,a$ and vanish to order $k$ at zero.
+Use integration by parts in the beta integral for this
+membership. The consecutive ratio then follows by the
+integral of the derivative of
+$e^{-sx}x^a(1-x)^{k-a}$ when $a<k$, and the upper endpoint
+contributes $e^{-s}$ when $a=k$.
+The scalar comparison results in \cite{B} apply to
+\eqref{eq:beta}. For $k=1$, $Y_1=0$ in particular,
+\begin{equation}\label{eq:logistic}
+                    R_1(s)=\frac{s}{e^s-1}.
+\end{equation}
+Its second derivative is the density of the sum of two
+independent standard logistic variables, as we also see
+in Section~\ref{sec:long}.
+
+\section{Estimates for a moving list}\label{sec:est}
+The next argument controls the other angles even when
+their scaled distances from the cluster grow arbitrarily slowly. All constants may depend on the list
+length and a bound for the cluster offsets.
+
+Write $u=Xy$ and, on a list as in \eqref{eq:cluster}, set
+\[
+ \gamma(w)=\frac{X-w}{w},\qquad
+ C=\prod_{j>k}\gamma(u_j),
+\]
+where the scaled list is indexed starting at one. Put
+\begin{equation}\label{eq:B}
+ B_l(y)=\frac{(-1)^{(m-1)l}}{X^{l(k-l)} C^l}
+ \sum_{\sum h_i=l}\frac{\Delta(u+Xh)}{\Delta(u)}
+           \exp\left\{-\sum_i\left(X\binom{h_i}2+u_i h_i\right)\right\}.
+\end{equation}
+Here the list length and the number called $k$ are adjusted
+when the formula is used on a different cluster. With
+$\sigma=b e^{-T}$, the terms $A_l(y)b^l$ are proportional,
+with a common factor, to
+\begin{equation}\label{eq:tilt}
+                   B_l(y) X^{l(k-l)}(C\sigma)^l .
+\end{equation}
+The spread of the list is less than one for $X$ large.
+The determinant quotient in \eqref{eq:B} uses the ordinary
+Vandermonde, since the ratio between the sine and ordinary
+Vandermondes cancels here.
+
+\begin{lemma}\label{lem:uniform}
+For fixed integer $l$,
+\begin{equation}\label{eq:Bl}
+ B_l(y)=E_l(Y(X))+O(L^{-1}),
+\end{equation}
+using $E_l=0$ outside $0,\ldots,k$. This holds locally
+uniformly with all fixed derivatives in the cluster offsets.
+For an additional turn $z=w/X$, treated as one of the
+outside turns with $d_w=\min(w,X-w)$ larger than a
+sufficiently large fixed constant, one has
+\begin{equation}\label{eq:diff}
+          B_l(y,z)=B_l(y)+O(d_w^{-1}).
+\end{equation}
+In \eqref{eq:diff} the new normalization uses $C\gamma(w)$.
+At any tilt with $|\sigma|$ and $|\sigma|^{-1}$ bounded by
+fixed powers of $X$, the signed or unsigned coefficient
+sums in \eqref{eq:tilt} outside $|l|\le m$ are exponentially
+small in $X$, even with fixed polynomial weights in $l$.
+Use the new length when a turn has been added.
+\end{lemma}
+\begin{proof}
+We can do the estimates assuming the coordinates of $u$
+are separated by at least one in the complex plane, allowing
+bounded complex perturbations. Here are details to justify
+this device. Both sides after subtraction are holomorphic
+in the scaled variables in polydiscs of any fixed radii
+for $L,d_w$ sufficiently large, since alternation removes
+the apparent poles of the full sums. For each coordinate
+in turn choose a circle centered there of radius between
+one and a fixed sufficiently large number, on which all
+distances to previously chosen circles are at least one.
+This is possible by giving the next radius range length
+larger than the sum, over earlier circles, of twice their
+diameters plus four. Indeed the moduli of points of a
+previous circle about the new center range over an interval
+of length at most its diameter. Use the maximum principle
+successively. This argument also works on slightly enlarged
+compact sets for Cauchy estimates. Distances to the ends
+for outside turns below refer to their original real centers.
+
+Write $d_j=\min(u_j,X-u_j)$ for those distances. In the
+cluster keep only $h_i=0,1$. On the outside keep $0$ and
+also $1$ when $u_j\le X/2$, or $-1$ when $u_j>X/2$.
+Every other choice costs at least $X/2-O(1)$ in the
+exponent, with quadratic growth for large shifts.
+More explicitly each single-coordinate cost is bounded
+below by a constant independent of $X$ and by
+$Xh_i^2/8$ for $|h_i|\ge5$ and large $X$. On separated
+circles the Vandermonde ratio grows at most polynomially
+in $X$ and the shifts. Thus the discarded terms are
+$O(e^{-cX})$ for some $c>0$, both at any fixed index in
+\eqref{eq:B} and after summation in \eqref{eq:tilt} at
+the stated tilts. The same estimates for the summed
+tails follow by applying the maximum principle to the
+individual alternating coefficients with the summable
+bounds. Every retained shift has modulus at most one.
+
+Suppose $h$ raises $p$ cluster coordinates and changes
+$e$ outside coordinates upwards and $f$ downwards, so
+$l=p+e-f$. We bound the normalized product of differences
+in \eqref{eq:B}, allowing a factor polynomial in
+$1+\sum_{\rm changed} d_j$. The within-cluster pairs cost
+at most $O(X^{p(k-p)})$. Pairs of an unchanged outside
+coordinate $u_j$ with all the others cost at most a
+constant times $|\gamma(u_j)|^l$, apart from the allowed
+polynomial. To check the latter assertion, a raised cluster
+or outside coordinate $v$ contributes
+\[
+ \left|1-\frac X{u_j-v}\right|
+ \le |\gamma(u_j)|
+       \left(1+\frac{|v|}{|X-u_j|}\right)
+       \left(1+\frac{|v|}{|u_j-v|}\right).
+\]
+For a downward shift use reflection $u\mapsto X-u$.
+A pair of changed outside coordinates incurs at most the
+allowed polynomial. For opposite shifts this follows from
+$X\le |u_i-u_j|+d_i+d_j+O(1)$.
+
+Finally pairs between cluster and changed outside coordinates
+cost $O(X^{(k-p)(e-f)})$ up to the polynomial. Indeed a raised
+outside coordinate meets $k-p$ unchanged cluster entries.
+For a lowered one each such pair contributes
+$O((1+d_j)/X)$ and the other pairs are bounded.
+Division by the changed factors of $C^l$ costs at most
+$X^{-l(e-f)}$ times the polynomial. The resulting exponent is
+\[
+        p(k-p)+(k-p)(e-f)-l(e-f)=l(k-l).
+\]
+Thus each nonempty set of changes is suppressed by its
+exponential $e^{-\sum d_j}$ up to polynomial factors, even
+if individual outside turns approach the cluster at very
+different rates.
+
+With no changes outside, each raised cluster coordinate
+$u_i$ paired with $u_j$ outside contributes, after removal
+of $-\gamma(u_j)$,
+\[
+        \frac{1+u_i/(X-u_j)}{1-u_i/u_j}
+               =1+O(1/d_j).
+\]
+The cross factors within the cluster give precisely
+\eqref{eq:subsets} at $\lambda=1$ to leading order.
+In particular the errors just obtained here are
+$O(1/L)$, including the $O(1/X)$ within the cluster.
+This proves \eqref{eq:Bl} with this error.
+
+For \eqref{eq:diff}, terms moving the extra coordinate are
+exponentially small in $d_w$ by the preceding bounds.
+If it is unchanged, compare each remaining term with the
+one before inserting it. After accounting for $(-1)^l$
+in the sign, the new factor for a raised coordinate $v$
+is $(1+v/(X-w))/(1-v/w)$. Its difference from one is at
+most a polynomial in $1+|v|$ divided by $d_w$, using
+$|w-v|\ge1$ and $|w/(w-v)|\le1+|v|$. Use the reflected
+factor for a lowered coordinate. The polynomial in
+the changed distances is absorbed by their exponential,
+which proves \eqref{eq:diff}.
+\end{proof}
+
+\subsection{Selecting the label and taking the limit}
+For $1\le a\le k$ let $\sigma_i=b_i e^{-T}$ and
+$s_a=X^{2a-k-1}/C$. Then
+\begin{equation}\label{eq:root}
+ \frac{\sigma_{a-1}}{s_a}=\frac{E_{a-1}(Y(X))}{E_a(Y(X))}+O(1/L),
+ \qquad \frac{b_{a-2}}{b_{a-1}}\to0,\qquad
+                          \frac{b_{a-1}}{b_a}\to0.
+\end{equation}
+Indeed, evaluate the retained series at $w=e^T s_a\zeta$
+and discard a common positive factor. The powers of $X$ in
+\eqref{eq:tilt} are $l(2a-1-l)$, maximal at $a-1,a$.
+After removal of this power the series is
+\[
+       \zeta^{a-1}(B_{a-1}(y)+B_a(y)\zeta)+O(X^{-2})
+\]
+on every compact annulus, by Lemma~\ref{lem:uniform}.
+On any two fixed circles of positive radii strictly below
+and above $D_{a-1}/D_a$ the winding numbers are $a-1,a$
+respectively for all large $X$. The zero between them
+therefore has the asserted label. Evaluating at the zero
+gives the first estimate. Taking arbitrarily small and
+large such radii gives the other two, also when $a=1,k$.
+
+Now insert $z=s/X$ into the cluster. At $b=b_{a-1}$
+the powers in \eqref{eq:tilt} become $l(2a-l)$, maximal
+only at $a$. In particular, for $P_l=A_l(z)b^l$,
+\begin{equation}\label{eq:three}
+  X P_{a+1}/P_a\to R_a(s),\qquad X P_{a-1}/P_a\to L_a(s),
+  \qquad \sum_{|h|\ge2}(1+|h|)|P_{a+h}/P_a|=O(X^{-4}) .
+\end{equation}
+These estimates hold on a complex neighborhood of any
+compact real interval, shrinking the neighborhood so that
+$F_a$ stays nonzero. Pinning gives
+\begin{equation}\label{eq:pin}
+                X(v_{a-1}-a)\longrightarrow s+R_a(s)-L_a(s)=\nu_a .
+\end{equation}
+Use the upper sum in \eqref{eq:call} to obtain the call
+limit in \eqref{eq:local}. In fact for all nonnegative
+integers $r$ we have, uniformly in $r$,
+\begin{equation}\label{eq:copies}
+ \frac{X e^{Xr}}{1+nr}\,\tau_{a-1}(a+nr+s/X)\longrightarrow R_a(s)
+\end{equation}
+locally with all derivatives. Indeed moving the argument
+by $nr$ replaces $i$ by $i-mr$, multiplying $P_{a+h}/P_a$
+by $e^{-Xrh}$ and subtracting $nr$ from $v_i$. After
+normalization the first term has the same limit and
+the remaining terms are uniformly negligible.
+All derivative assertions follow by Cauchy estimates.
+
+The call derivative gives convergence of survival
+probabilities. For the adjacent label $i=a-2$, the
+same calculation yields $X\tau_i(a+s/X)\to0$ since every
+upper ratio in \eqref{eq:three} gains at least a factor
+$b_{a-2}/b_{a-1}$. The means of adjacent labels stay bounded
+by pinning, monotonicity and translation by a period.
+Likewise for $i=a$ use the put
+$\tau_i(x)+x-v_i$ and the terms $l<a$ in the lower sum.
+Its scaled limit is zero. Differentiating gives the integer
+law in Theorem~\ref{thm:limit}. The remaining moment claim
+is proved below.
+
+For later use, reflect the cluster by replacing $Y(X)$
+by $-Y(X)$ and the outside turns by $1-t_j$. With tildes
+for this list,
+\begin{equation}\label{eq:reflect}
+               \widetilde W_{k-a}\overset{\rm law}{=}k+1-W_{a-1}.
+\end{equation}
+Indeed under negation $b_i$ becomes $1/b_{-1-i}$ by the
+winding convention, and $W_i$ becomes $-W_{-1-i}$ in law
+by interchanging calls and puts. Use the integer shift
+$m-k$ and the period rule. The reflected limiting law is
+$-U_a$, and its positive tail coefficient is $q_{a-1}$.
+
+\subsection{The other centers}
+There is a stronger version of \eqref{eq:copies} that
+keeps track of every label inside a period. Use the sorted
+lifts $u_i$ of Section~\ref{sec:heat} and set
+$c_i=i+1+u_i$. Thus $c_{i+m}=c_i+n$.
+Extract subsequences as in that section for all labels
+in one period at once. Write $\mathcal{R}_j$ for the
+limiting call at label $j$ when centered at $c_j$, using
+offsets relative to $u_j$. This notation is periodic in $j$.
+
+\begin{proposition}\label{prop:centers}
+On every compact interval in $s$ with all derivatives,
+uniformly over $j\ge i$,
+\begin{equation}\label{eq:allcopies}
+      \frac{X b_j}{(1+c_j-c_i)b_i}
+                \tau_i(c_j+s/X)\longrightarrow\mathcal{R}_j(s).
+\end{equation}
+Here convergence means that the difference goes to zero.
+There is a reflected assertion for puts at $j\le i$.
+\end{proposition}
+\begin{proof}
+At $x=c_j+s/X$ use the upper sum in \eqref{eq:call}
+with base index $j+1$. In passing from label $j$ to $i$
+every ratio at distance $h>0$ is multiplied by $(b_i/b_j)^h$.
+By \eqref{eq:pin}, $v_i=c_i+O(1/X)$ uniformly in $i$.
+The factor $(x+h-v_i)/(1+c_j-c_i)$ is therefore
+$1+O(1/X)$ at $h=1$ and $O(1+h)$ for every $h$.
+Apply \eqref{eq:three} in the list centered at $u_j$,
+undoing the integer shifts. There are only $m$ local
+estimates to use and $b_i/b_j\le1$.
+\end{proof}
+
+\begin{corollary}\label{cor:modes}
+For each fixed $n$, at all sufficiently short heat times,
+simultaneously for every retained list and every label,
+the density has infinitely many strict local maxima in
+each tail.
+\end{corollary}
+\begin{proof}
+In fact each sufficiently small fixed neighborhood of
+each $c_j$ contains such a maximum. Otherwise pass to
+a sequence violating the assertion with fixed residues
+modulo $m$ and use the proposition or its reflection.
+The limiting density is positive at zero and tends to
+zero at both ends, so at two fixed scaled arguments on
+opposite sides of zero the values are strictly smaller.
+There must be an interior maximum. It is strict locally
+by real analyticity. The centers have spacing at least one.
+\end{proof}
+
+For coincident retained turns $y=0$, two distinct laws
+of the displacements $W_{a-1}-a$ for $1\le a\le m$ have
+survival functions crossing infinitely often in both tails
+for all sufficiently large $X$. Indeed by \eqref{eq:beta}
+and \cite[Corollary 1.3]{B} for any $a<d$ the limiting
+survivals have a simple crossing on at least one of
+the two half-lines. Equation~\eqref{eq:copies} gives
+opposite signs on the two sides of such a crossing,
+in each translated interval simultaneously. Reflection
+gives the other tail.
+
+\section{Rare events and absolute moments}\label{sec:mom}
+
+Keep \eqref{eq:cluster} and $1\le a\le k$. Put
+\[
+  Z_X=X(W_{a-1}-a),\qquad
+  Q_X=X^2 b_{a-1}/b_a,\qquad Q_X^-=X^2 b_{a-2}/b_{a-1}.
+\]
+We give one-sided formulas. For the negative side replace
+$U_a$ by $-U_a$, $R_a(s)$ by $L_a(-s)$, $q_a$ by $q_{a-1}$
+and $Q_X$ by $Q_X^-$.
+
+\begin{theorem}\label{thm:mom}
+One has $Q_X\to q_a$ and $Q_X^-\to q_{a-1}$. On $(0,\infty)$
+there is vague convergence of measures
+\begin{equation}\label{eq:rare}
+ X^2\Pr(W_{a-1}-a\in\dd z)
+ \ \longrightarrow\
+       2q_a\big(\one_{(0,1)}(z)z^{-3}\dd z+\delta_1(\dd z)\big).
+\end{equation}
+The second moment satisfies
+\begin{align}
+ \E(Z_X)_+^2
+     &=2Q_X\log X+2I_a-q_a+o(1),\label{eq:variance}\\
+ I_a&=\int_0^1R_a(s)\dd s+
+                 \int_1^\infty(R_a(s)-q_a/s)\dd s .\notag
+\end{align}
+For each fixed $p>2$ let $H_p=2(p-1)/(p-2)$. Then
+\begin{equation}\label{eq:high}
+ \E(Z_X)_+^p=
+ \begin{cases}
+   H_p q_a X^{p-2}(1+o(1)),&a<k,\\
+   \E(U_a)_+^p+H_p Q_X X^{p-2}+o(1+Q_X X^{p-2}),&a=k .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+When $a<k$ the atom in \eqref{eq:rare} has its own
+profile. In the coordinates of \eqref{eq:cluster},
+\begin{equation}\label{eq:atom}
+ X^2\Pr(W_{a-1}>a+1+s/X)\longrightarrow 2q_a\Pr(U_{a+1}>s).
+\end{equation}
+Indeed apply \eqref{eq:three} at index $a+1$ and multiply
+the first ratio by $b_{a-1}/b_a$ as in
+Proposition~\ref{prop:centers}. At $a=k$ there is
+no positive atom at this normalization, but the next
+center can still contribute to high moments.
+
+\subsection{An estimate between the centers}
+A useful version of the root estimate is
+\begin{equation}\label{eq:qfinite}
+ X^2 b_{a-1}\frac{A_{a+1}(y)}{A_a(y)}
+                      =Q_X(1+O(X^{-2})).
+\end{equation}
+Indeed for each label $i$, $b_i A_{i+1}(y)/A_i(y)=1+O(X^{-2})$
+by the two leading terms in the proof of \eqref{eq:root},
+using the cluster containing that label. The error here
+does not require replacing either coefficient by its limit.
+The ratio is invariant under the corresponding relabeling
+and translation. The bound is uniform in lists of fixed
+length, since any sequence contradicting it has a subsequence
+admitting the same argument. By \eqref{eq:tilt} the left
+side of \eqref{eq:qfinite} is
+\[
+        (\sigma_{a-1}/s_a)B_{a+1}(y)/B_a(y).
+\]
+This proves convergence to $q_a$ with absolute error
+$O(1/L)$ when the coefficient is evaluated at $Y(X)$. Reflection proves
+the other limit.
+
+Let $\tau=\tau_{a-1}$. We claim that for a sufficiently
+large fixed $M$,
+\begin{equation}\label{eq:gap}
+ X^2\tau(a+z)=Q_X(1/z-z)+O\big(1/(Xz^2)\big),
+                                  \qquad M/X\le z\le1 .
+\end{equation}
+First suppose $d=X\min(z,1-z)\ge M$. Treat $z$ as an
+outside turn. Its effect on the ratio of the first two
+weights is given by \eqref{eq:diff},
+\[
+ \frac{P_{a+1}}{P_a}
+   = X^{-2}\frac{1-z}{z}
+      \frac{\sigma_{a-1}}{s_a}
+            \frac{B_{a+1}(y,z)}{B_a(y,z)}
+   = X^{-2}\frac{1-z}{z}\big(Q_X+O(1/d)\big).
+\]
+Here $B_a$ stays bounded away from zero.
+At distance $h\ge2$ the corresponding bound is
+$O(X^{-h(h+1)}z^{-h})$ for each fixed $h$ by
+\eqref{eq:tilt}. The rest have an exponentially small
+sum by Lemma~\ref{lem:uniform}, since the weight at
+$a$ is bounded below by an inverse power of $X$ in that
+normalization. Now use $a+1+z-v_{a-1}=1+z+O(1/X)$.
+For $1-M/X\le z\le1$ use that $\tau$ is decreasing.
+This proves \eqref{eq:gap} and $\tau(a+1)=O(X^{-3})$.
+For any $x\ge v_{a-1}$, translation of the upper sum gives
+\begin{equation}\label{eq:far}
+                 \tau(x+n)\le(n+1)e^{-X}\tau(x).
+\end{equation}
+
+Consequently the scaled calls on the positive half-line
+converge locally uniformly away from zero to
+$q_a(1/z-z)_+$. Taking two distributional derivatives
+proves \eqref{eq:rare}, first against smooth tests and
+then by positivity against continuous compactly supported
+tests. For the ordinary scaled variable let
+$R_X(s)=X\tau(a+s/X)$. On $0\le s\le X$,
+$R_X(s)\le C/(1+s)$ by \eqref{eq:local} and \eqref{eq:gap}.
+On $s\ge X$ use \eqref{eq:far} and monotonicity, starting
+from $R_X(X)=O(X^{-2})$, to retain the same bound.
+Then $\Pr(Z_X>s)\le2R_X(s/2)/s$ for $s>0$. This proves
+convergence of all positive-part moments below order two
+and, with reflection, completes Theorem~\ref{thm:limit}.
+
+\subsection{The finite part}
+For $p>1$ we have by direct integration
+\[
+        \E(Z_X)_+^p=p(p-1)\int_0^\infty s^{p-2} R_X(s)\dd s .
+\]
+On $1\le s\le X$, subtract $Q_X(1/s-s/X^2)$ from $R_X$.
+The remainder is $O(s^{-2})$ by \eqref{eq:gap} and the
+local limit. The contribution to the integral beyond $X$
+is $O_p(X^{p-3})$ by \eqref{eq:far}. Thus, uniformly for
+$p$ in compact subsets of $(1,3)$,
+\begin{align}
+ \frac{\E(Z_X)_+^p}{p(p-1)}&=
+ Q_X\left(\frac{X^{p-2}-1}{p-2}
+             -\frac{X^{p-2}-X^{-2}}{p}\right)
+   + I_a(p)+o(1),\label{eq:mellin}\\
+ I_a(p)&=\int_0^1 s^{p-2}R_a(s)\dd s+
+              \int_1^\infty s^{p-2}(R_a(s)-q_a/s)\dd s .\notag
+\end{align}
+This follows by dominated convergence. The quotient at $p=2$
+means $\log X$, giving \eqref{eq:variance}. In particular for
+$p=2+\beta/\log X$, $\beta$ fixed, the moment divided by $\log X$
+tends to $2q_a(e^\beta-1)/\beta$ with the continuous value at zero.
+For $p\ge3$ the integrated error is $O(\log X)$ at equality and
+$O_p(X^{p-3})$ above it. This proves \eqref{eq:high} for
+$a<k$. When $a=k$, the error requires more care.
+
+\subsection{An empty side of the cluster}
+Suppose $a=k$. If there is an outside turn put
+$g=\min_j t_j$, $D=Xg$. Otherwise put $g=1$, $D=X$.
+In all cases $D\to\infty$. For some constants $c,C>0$,
+\begin{equation}\label{eq:empty}
+ Q_X\le C e^{-cD},\qquad R_X(s)\le C e^{-c\min(s,D)}
+                                    \quad(0\le s\le X/2).
+\end{equation}
+For the first bound, a term at $k+1$ in \eqref{eq:B}
+must raise an outside coordinate or use a discarded shift.
+Its cost absorbs all the allowed polynomial factors in the
+proof of Lemma~\ref{lem:uniform}. Use \eqref{eq:qfinite}.
+For the second use the same observation for $B_{k+h}(y,s/X)$,
+$h\ge1$, with $s\ge M$. The added coordinate can be raised
+at cost $s$. The powers $X^{1-h(h+1)}(X/s)^h$ in the scaled
+call are bounded, and indices beyond the list length are
+exponentially small. Use the local limit for $s\le M$.
+
+If $g$ stays bounded below, \eqref{eq:empty}, monotonicity
+and \eqref{eq:far} prove ordinary moment convergence of every
+order on this side. Otherwise it suffices by subsequences
+to treat $g\to0$. We give a calculation that avoids
+dividing the absolute error in \eqref{eq:gap} by a very
+small $Q_X$. Move the first $k$ turns up by one and
+subtract $g$ from every entry. Denote this new list by
+$y'$ and indicate its data by primes. Then
+\[
+ W'_{-1}\overset{\rm law}{=}W_{k-1}-k-g,\qquad
+ \rho:=b'_{-1}/b'_0=Q_X/X^2,\qquad v'_{-1}=-g+O(1/X).
+\]
+Along a further subsequence the list $y'$ has a cluster
+at zero, starting with the turn formerly at $g$. For
+$d=X\min(t,1-t)\ge M$ insert $t$ as an outside turn into
+$y'$. At tilt $b'_0$, the ratio at indices $1,0$ is
+$(1-t)/t$ times $1+O(1/d)$ by \eqref{eq:diff} and
+\eqref{eq:qfinite} in its two-term form. At tilt $b'_{-1}$
+it gains a factor $\rho$. The ratios at $h\ge2$ are bounded
+by constants times $\rho^h X^{-h(h-1)} t^{-h}$ for each
+fixed $h$, using \eqref{eq:tilt} at label zero first.
+The summed tail at that label gains at least $\rho^2$.
+Consequently
+\begin{equation}\label{eq:nextgap}
+ \frac{\tau(k+g+t)}{\rho}
+       =(1+g+t)\frac{1-t}{t}+O\big(1/(Xt^2)\big)
+                                    \quad(M/X\le t\le1).
+\end{equation}
+The last $M/X$ again follows by monotonicity.
+
+Split the moment integral at $s=2D$. Below the split
+\eqref{eq:empty} gives an integrable majorant for any
+$p>2$, so this part tends to $\E(U_k)_+^p$ after multiplication
+by $p(p-1)$. Above it, change variables to $s=Xz$. The
+remaining contribution is
+\[
+ p(p-1)Q_X X^{p-2}\int_{2g}^\infty
+                   z^{p-2}\frac{\tau(k+z)}{\rho}\dd z .
+\]
+Up to $1+g$ the integrand is bounded by $C z^{p-3}$
+as $t=z-g\ge z/2$, and the integral beyond $1+g$ is
+$O_p(1/X)$ by \eqref{eq:nextgap} and \eqref{eq:far}.
+The limiting integral is
+$\int_0^1 z^{p-2}(1/z-z)\dd z=H_p/(p(p-1))$.
+This finishes Theorem~\ref{thm:mom}.
+
+\subsection{The same weak limit with different variances}
+Take $n=3$ and $y=(0,D/X)$ with $D\to\infty$, $D=o(X)$.
+The cluster at zero is a singleton. Both here and after
+moving to the next cluster the leading root is given by
+\eqref{eq:root}, with $C=(X-D)/D$ and $C'=1/C$ respectively.
+As $b'_0=e^{-D}b_1$, it follows that
+\[
+ Q_X\sim D^2e^{-D},\qquad Q_X^-=X^4e^{-X}/Q_X.
+\]
+The weak limit of $Z_X$ is always the sum of two standard
+logistic variables from \eqref{eq:logistic}. Its positive
+moment of order $p>1$ is $p(p-1)\Gamma(p)\zeta(p)$ by
+integrating the geometric series. In particular,
+\begin{equation}\label{eq:example}
+ X^2\Var W_0=2\pi^2/3+2D^2e^{-D}\log X\,(1+o(1))+o(1).
+\end{equation}
+For $D=\log\log X+2\log\log\log X+\eta$ the limiting
+variance of $Z_X$ is $2\pi^2/3+2e^{-\eta}$. For fixed
+$p>2$ the corresponding transition occurs at
+$D=(p-2)\log X+2\log\log X+\eta$. The excess in the
+limiting absolute $p$th moment is then
+$H_p(p-2)^2 e^{-\eta}$, entirely on the positive side.
+
+\subsection{Sharp uniform consequences}
+\begin{corollary}\label{cor:sharp}
+For fixed $m$ one has, over all lists of length $m$ and labels,
+\begin{align*}
+ \lim_{X\to\infty} X^2\sup_{y,i} b_i/b_{i+1}
+           &=\lfloor m^2/4\rfloor,\\
+ \lim_{X\to\infty} \frac{X^2}{\log X}\sup_{y,i}\Var W_i
+           &=2\lfloor(m^2-1)/2\rfloor .
+\end{align*}
+For $m\ge2$, approaching either leading constant requires
+the list to lie in a circular interval of length $o(1/X)$.
+\end{corollary}
+\begin{proof}
+Take a subsequence as in Section~\ref{sec:heat}. The two
+limits along it are $q_a$ and $2(q_a+q_{a-1})$ by
+Theorem~\ref{thm:mom}, since the means converge after
+centering and scaling. By \eqref{eq:qbound} the quantities
+before the factor two for variance are bounded respectively
+by $a(k-a)$ and $2a(k+1-a)-(k+1)$. Maximizing over
+$a,k$ gives the constants. For $m\ge2$ equality in
+either maximum requires $k=m$ and a constant list of
+offsets. Conversely take coincident turns and a maximizing
+index in each case.
+\end{proof}
+
+In fact the extremizers stabilize. For the label convention
+below use a common lift of coincident turns. Adding integers
+to those lifts entails the corresponding relabeling.
+
+\begin{theorem}\label{thm:exact}
+Fix $m\ge2$. At all sufficiently large $X$ the two suprema
+in Corollary~\ref{cor:sharp} are attained only at coincident
+turns. There, writing $i=a-1$ modulo $m$, the maximizing
+labels are exactly those maximizing $a(m-a)$ for the ratio
+and $a(m+1-a)$ for the variance, $1\le a\le m$.
+\end{theorem}
+\begin{proof}
+Take $k=m$ and consider $y=Y/X$ near $Y=0$. The convergences
+of the two normalized objectives to $q_a$ and
+$2(q_a+q_{a-1})$ are locally $C^2$ in $Y$. We give the
+details because the second assertion concerns an integral
+over the whole line.
+
+Use a small complex polydisc about zero. By
+Lemma~\ref{lem:uniform} and the two-term argument for
+\eqref{eq:root}, the zeros continue there as simple
+holomorphic branches and the first convergence is locally
+uniform. The period rule covers both ends. The estimates
+in \eqref{eq:three} and \eqref{eq:pin} hold there for real
+$s$ in any prescribed compact interval after shrinking
+the polydisc. Use the pinning formula at $s=0$ to define
+the holomorphic mean. The proof of \eqref{eq:gap} applies
+also to complex $Y$ up to $z=1-M/X$. For the last interval,
+use $x=a+1+s/X$, $-M\le s\le0$, with denominator
+$P_{a+1}$. Its modulus relative to $P_a$ is bounded below
+by a constant times $1/X$ by \eqref{eq:three} and positivity
+at real arguments. This gives the required $O(X^{-3})$
+bound on the call there.
+
+For $x\ge a+1$ its modulus is bounded by a constant times
+the real call at the same argument for the list $\Re Y/X$.
+To see this, write $x=j+z$ with $0\le z<1$. Each
+$|A_l(Y/X,z)|$ is comparable to $A_l(\Re Y/X,z)$,
+uniformly in $l$. Indeed by \eqref{eq:winding},
+\[
+ A_{l+n}(Y/X,z)=e^{-X(l+n/2+z)-\sum Y_i} A_l(Y/X,z).
+\]
+For $M/X\le z\le1-M/X$ use $0\le l\le m$ and
+\eqref{eq:diff}, with main terms bounded away from zero
+by taking $M$ large. The common factors canceled in
+\eqref{eq:tilt} are comparable by factoring out the
+Gaussian and comparing each difference divided by its sine.
+For differences near one, the distance from one is at least
+$(M-O(1))/X$, larger than the complex perturbation. Near the
+endpoints use the cluster of size $m+1$, shifting $z$ by
+one if needed and choosing representatives $0\le l\le m$.
+This proves comparability. In the first $n$ terms of the
+upper sum the powers of the tilt are also comparable.
+For terms at distance $h\ge1$ the ratio of weights at
+$h+n$ and $h$ in modulus is at most
+\[
+       C X^{n(m-1)} e^{-X(x+h)},
+\]
+by the displayed period formula and \eqref{eq:root}.
+Hence the first $n$ terms control the sum of moduli,
+also with the linear factors. This proves the claimed
+bound. Reflection handles the puts.
+
+Integration therefore gives holomorphic extensions of the
+normalized objectives with locally uniform convergence,
+by the proof of \eqref{eq:variance} and the real tail
+estimate \eqref{eq:far}. For the variance subtract the
+square of the centered mean before dividing by $\log X$.
+Cauchy estimates give the stated $C^2$ convergence.
+
+On $\sum Y_i=0$ the Hessians of the limiting objectives
+at maximizing labels and $Y=0$ are negative definite.
+Indeed the quadratic part of the loss in \eqref{eq:qbound}
+is the untilted variance of $\tr(P\diag Y)$, strictly
+positive in every nonzero direction on this hyperplane.
+At least one interior coefficient occurs for each maximizing
+label. Both objectives are invariant under permutation,
+so at each finite $X$ their first variations on the
+hyperplane vanish at zero. Hence in a fixed neighborhood
+the designated labels give strict maxima there for large
+$X$. Tied labels give equal values at zero by reflection.
+Compactness modulo lifts and labels gives existence of
+maximizers, or one can apply the argument to any points
+matching or beating the coincident values. By the rigidity
+in Corollary~\ref{cor:sharp} every such sequence must enter
+these neighborhoods after translation, with maximizing
+labels after passage to a subsequence.
+\end{proof}
+
+\section{The tails at a fixed time}\label{sec:tails}
+
+Let $X>0$ and the retained list be arbitrary. Set
+$C_1(x)=A_1(x)/A_0(x)$. Then $C_1''>0$ and
+$C_1(x+n)=e^{-X}C_1(x)$.
+
+\begin{theorem}\label{thm:tails}
+For every $i$, the density of $W_i$ has strictly positive
+and strictly negative logarithmic second derivative
+arbitrarily far out in either tail. It has infinitely
+many local maxima tending to $+\infty$ if and only if
+\begin{equation}\label{eq:test}
+                    \max_{0\le x\le n} C_1'''(x)\ge0 .
+\end{equation}
+Otherwise it eventually decreases strictly on the right.
+The left tail has the same test for the negated list.
+\end{theorem}
+\begin{proof}
+In the upper sum at $x+nr$ use $j=0,z=x$ and label $i-mr$.
+The term at one gives
+\begin{equation}\label{eq:farjet}
+ \tau_i''(x+nr)=e^{-Xr}b_i
+  \big[(nr+x+1-v_i) C_1''(x)+2C_1'(x)\big]
+                       + O((1+r)e^{-2Xr})
+\end{equation}
+as integer $r\to+\infty$, locally with all derivatives,
+by normal convergence. If $C_1'''$ is strictly negative,
+so is the derivative of the density eventually. If
+$C_1'''(x)\ge0$ even at a single point, that derivative
+is positive at all sufficiently late translates of this
+point, because the other term in the bracket after
+differentiation is $3C_1''(x)>0$. There are points with
+$C_1'''<0$ between successive such translates since
+$C_1''$ loses a factor $e^{-X}$ in a period. This proves
+the test.
+
+The limiting logarithmic second derivative in
+\eqref{eq:farjet} is $(\log C_1'')''$, periodic of mean
+zero. If identically zero, then $C_1''$ is a pure exponential
+and the period relation forces $C_1(x)=c e^{-Xx/n}$.
+Since $A_l(x)=A_0(x+l)$ this gives
+\[
+ \frac{A_l(x)}{A_0(x)}=c^l\exp\{-X(lx+l(l-1)/2)/n\}
+                                    \quad(l\in\Z).
+\]
+After tilting at $b_i$ the result is a discrete Gaussian
+centered at a constant minus $x$. Its mean plus $x$
+cannot be constant. The difference between the mean
+and the center is a logarithmic derivative of a periodic
+Gaussian sum with nonzero first Fourier coefficient by
+Poisson summation. This contradicts pinning, so the
+limiting derivative takes both signs. Negation gives
+the left-tail assertions.
+\end{proof}
+
+\section{Long heat times}\label{sec:long}
+
+\begin{theorem}\label{thm:long}
+Let $n$ be fixed. As $X\downarrow0$,
+\[
+       (X/n)(W_i-v_i)
+                 \ \Longrightarrow\ G_1+G_2 ,
+\]
+where the $G_j$ are independent standard logistic variables.
+All positive absolute moments converge. Density convergence
+holds locally with every fixed number of derivatives.
+At all sufficiently long heat times the density of every
+$W_i$ has exactly one critical point, a nondegenerate maximum.
+All statements are uniform over the retained turns and labels.
+\end{theorem}
+\begin{proof}
+Set $\alpha=X/(2n)$ and denote the heat factor in
+\eqref{eq:heat} for $(y,z)$ by $F_l(z)$ in this proof only.
+Write $S=\sum y_j$ for the retained turns. For some
+$\gamma>0$ depending only on $n$,
+\begin{equation}\label{eq:small}
+ F_l(z)=1+O(e^{-\gamma/X}),\qquad
+ \eta_i:=\log b_i-2\alpha(v_i+S)=O(e^{-\gamma/X})
+\end{equation}
+uniformly, with any fixed number of $z$ derivatives in
+the first estimate. Indeed use the spectral gap on the
+compact group after one unit of smoothing. For the second,
+at $z=0$ the weights defining $v_i$ are a perturbation
+by the first factor of the discrete Gaussian centered
+at $\log b_i/(2\alpha)-S$. For any center $u$,
+\[
+ \sum_{h\in\Z}e^{-\alpha(h-u)^2}
+    =\sqrt{\pi/\alpha}\sum_{l\in\Z}
+              e^{-\pi^2l^2/\alpha}e^{2\pi\mathrm i l u}.
+\]
+Logarithmic differentiation shows that the mean differs
+from $u$ by $O(\alpha^{-1}e^{-\pi^2/\alpha})$, and the
+second moment about $u$ is $O(1/\alpha)$. Perturbing the
+centered first moment proves \eqref{eq:small}, decreasing
+$\gamma$ if necessary.
+
+By reflection take $r=x-v_i\ge0$, and set $R=\alpha r$.
+The summands for $\tau_i(x)$ are
+\[
+      (h+r)w_h,\qquad
+      w_h=e^{-\alpha h^2-2Rh+\eta_i h} F_h(x)/F_0(x),
+                         \qquad h\ge1 .
+\]
+Thus $p=(\log w_h)'=-2\alpha h+O(e^{-\gamma/X})$
+in $x$, and its fixed positive-order derivatives are
+$O(e^{-\gamma/X})$. For $R\ge4$ the third derivative of
+each summand is negative for all sufficiently small $X$.
+Indeed, after division by $w_h$, it is
+\[
+        (h+r)(p^3+3pp'+p'')+3(p^2+p')
+          \le -6(h+r)\alpha^3h^3+14\alpha^2h^2<0.
+\]
+Summing the second derivatives gives an upper bound
+$C\alpha(1+R)e^{-2R}$ for $\tau_i''$ on this range.
+
+On each bounded interval $R\ge0$, with any fixed number
+of $R$ derivatives,
+\begin{equation}\label{eq:sum}
+ \frac{\tau_i''(v_i+R/\alpha)}{4\alpha}=
+       \sum_{h\ge1} h(\alpha h^2+Rh-1)e^{-\alpha h^2-2Rh}+o(1).
+\end{equation}
+Indeed powers of $\alpha^{-1}$ and sums of fixed powers
+of $h$ against $e^{-\alpha h^2/2}$ are absorbed by the
+exponential error in \eqref{eq:small}. Away from zero
+the limiting series sums by geometric differentiation to
+\[
+                 \frac{R\coth R-1}{4\sinh^2 R}.
+\]
+We check continuity of this convergence at zero, also
+for derivatives. For derivative order $j$ put
+\[
+ f(u)=-\tfrac12\partial_R^j\partial_u
+                 (u^2e^{-\alpha u^2-2Ru}).
+\]
+Its values give the differentiated summands and its integral
+on the half-line is zero. With $\lambda=\sqrt\alpha+R$,
+$f(u)=\lambda^{-1-j}H(\lambda u)$ where each fixed
+derivative of $H$ has uniformly bounded integral in
+absolute value. Indeed $\alpha/\lambda^2,R/\lambda$ are
+bounded and cannot both be small. Euler--Maclaurin through
+the derivative of even order $d>2+j$ has remainder
+$O(\lambda^{d-2-j})$. Its endpoint terms are polynomials
+in $\alpha,R$. As both go to zero the resulting limit
+is therefore the same as for $\alpha=0$, $R\downarrow0$,
+which gives the derivatives of the removable expression
+above. This proves the local assertion by subsequences.
+
+With $s=2\alpha(x-v_i)$ and $R=|s|/2$, the limiting
+density is $(R\coth R-1)/(2\sinh^2 R)$, with value $1/6$
+at zero. This is both the second derivative in
+\eqref{eq:logistic} and the convolution of
+$g(s)=e^s/(1+e^s)^2$ with itself. In the convolution
+substitute $u=e^x$ and integrate
+$e^s u/((1+u)^2(u+e^s)^2)$ on $u>0$.
+The large-$R$ bound proves convergence of all moments.
+For $s>0$ the convolution derivative is
+\[
+ \int_0^\infty g'(u)\big(g(s-u)-g(s+u)\big)\dd u<0 ,
+\]
+and its second derivative at zero is $-\int_\R(g')^2<0$.
+The local convergence through two derivatives therefore
+gives a unique critical point on $|s|\le8$ for all small
+$X$. The strict signs already proved beyond this interval
+exclude any further ones.
+\end{proof}
+
+\section*{Computational checks}
+
+The interval program \texttt{verify/check\_su\_thresholds.py}
+tests the determinant
+identities for $25$ lists through length nine. It verifies
+$611$ density calculations including confluences, $468$
+minors through order four and the reconstructed characteristic
+polynomials. An independent matrix exponential calculation
+tests $42$ Jacobians in Theorem~\ref{thm:samples}. It computes
+the first variation of an exponential in the upper right
+block of the exponential of a block triangular matrix with
+two identical diagonal blocks.
+
+For a direct check at positive time it expands \eqref{eq:winding}
+in scaled coordinates with the common sine and Gaussian
+factors removed. Put $u=Xy$ and attach the factor $\sigma^h$
+to each shift $h$. The matrix entry at power $p$ is the sum
+over $h$ of
+\[
+   (u+Xh)^p(-1)^{(d-1)h}\sigma^h e^{-X\binom h2-uh}.
+\]
+Take Taylor coefficients in $u$ at repeated entries, including
+the cancellation of common zeros in the last row. Polynomial
+arithmetic with $|h|\le1$ gives the retained Laurent coefficients.
+For the tests $X\ge2^{16}$, $-8\le u\le7X/8$, $d\le7$,
+$X^{-10}\le|\sigma|\le X^{10}$. The discarded determinant
+terms, weighted by one plus the absolute index, have sum of
+moduli below $2^{-X/4}$. Indeed weight each row by $1+|h|$.
+For Taylor orders through eight the row sum in each column
+is below $X^{24}$, and the part with $|h|\ge2$ is below
+$e^{-X/2}$. These bounds follow by majorizing the weighted
+polynomial factor by $2^{30}X^6(1+|h|)^{15}$ before the
+tilt, using $X\binom h2+uh\ge Xh^2/5$ for $|h|\ge2$ and
+summing the decreasing tail. Mark a discarded row in the
+permutation expansion.
+
+Dominance of a single term on each of two circles certifies
+the index before bisection. The tests bracket $68$ zeros
+and compare $726$ local and translated call profiles, $170$
+profiles at the atom and $116$ evaluations in the gaps
+with the limits through two derivatives. For $X=2^{16},2^{24}$
+the absolute discrepancies are below $500/X$ times one plus
+the absolute limiting value. Additional tests check the
+two-turn asymptotic in \eqref{eq:example} and both signs
+in the tail test for one retained turn.
+
+For a long-time check take $n=2$, $y=0$, $i=0$. Then
+$v_0=1$ by symmetry. Poisson summation of \eqref{eq:winding}
+gives heat harmonics
+$(l+1)e^{-\pi^2 l(l+2)/X}\sum_{j=0}^l e^{\pi\mathrm i(l-2j)x}$
+for $l\ge0$. At $X=4/M^2$, $M=32,64$, the nonconstant
+part through four derivatives is bounded by $e^{-20/X}$
+by a geometric majorant. For $0\le R\le8$ this gives an
+error below $e^{-10/X}$ through two derivatives of the
+scaled density in \eqref{eq:sum}. For example one may
+multiply the heat bound by
+$10^5\alpha^{-5}\sum_{h\ge1}(1+h)^5 e^{-\alpha h^2}$,
+$\alpha=1/M^2$. The sum after $28M$ in the unperturbed
+calculation costs less than $e^{-250}$ by reserving half
+the Gaussian. The program checks $16$ evaluations including
+the origin.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting
+Brownian motions on the unit circle}, Ann. Probab.
+\textbf{44} (2016), 1134--1211, \arxiv{1312.7390}.
+\bibitem{B} C.~Caruso, \emph{Schwarzian signs and ratios of
+derivatives for tilted beta means}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/09283eb90252f82ba5bfe31438f1c4fbe93b2158/paper/beta-schwarz.pdf}{revision \texttt{09283eb}}.
+\bibitem{Rec} C.~Caruso, \emph{Recovery from one tail of a
+heat law on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f08d770cff4f597ddf006b1bdf27b27f5e038a0c/paper/su-recovery.pdf}{revision \texttt{f08d770}}.
+\bibitem{IOTZ} M.~Ishikawa, S.~Okada, H.~Tagawa and J.~Zeng,
+\emph{Generalizations of Cauchy's determinant and Schur's
+Pfaffian}, \arxiv{math/0411280}.
+\bibitem{KS} Y.~Kodama and B.~A.~Shipman, \emph{Fifty years
+of the finite nonperiodic Toda lattice, a geometric and
+topological viewpoint}, \arxiv{1802.02128}.
+\bibitem{LV} J.~Leake and N.~K.~Vishnoi, \emph{On the
+computability of continuous maximum entropy distributions
+with applications}, \arxiv{2004.07403}.
+\end{thebibliography}
+\end{document}

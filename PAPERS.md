@@ -228,6 +228,28 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### Threshold laws for clusters of angles on SU(n)
+
+[Paper](paper/su-thresholds.pdf) · [Source](paper/su-thresholds.tex) · [Proof and checks](results/su-thresholds.md)
+
+A probability paper with a separate inverse problem in
+Sections 1–2. The finite price count, stability at collisions,
+signed minors and tridiagonal reconstruction concern orbital
+integrals and can be read independently. Keep the two scales
+of the moment theorem, the sharp extremizers and the criterion
+for infinitely many modes with the heat application. For an
+independent submission include the needed threshold identities
+from the order paper and distinguish the limiting recovery
+theorem from recovery at a fixed positive time.
+
+Ask for review of the simultaneous confluence in the determinant
+identity, derivatives transverse to the repeated-root locus,
+the estimate with no separation among outside turns, the second
+center in the large-moment argument and complex neighborhoods
+in the proof of exact maximization. Check the sampling results
+against inverse problems for exponential polynomials and orbital
+integrals before making any priority claim.
+
 ### A covariance formula for inverse-time curvature on SU(n) and transport of winding laws
 
 [Paper](paper/winding-flow.pdf) · [Source](paper/winding-flow.tex) · [Proof and checks](results/winding-flow.md)

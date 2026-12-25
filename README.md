@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -73,6 +73,21 @@ of the mixed derivative are now both **unique on the whole edge
 for all times**. The proof removes any finite list of roots in
 a walk model before taking a Gaussian limit. It uses no degree
 cutoff or sign certificate.
+
+### Threshold laws for clusters of angles on SU(n)
+
+[Paper](paper/su-thresholds.pdf) · [Source](paper/su-thresholds.tex) · [Proof and checks](results/su-thresholds.md)
+
+At short heat times one threshold recovers the entire local
+cluster of retained angles. For a known index, a cluster of
+size k needs exactly k call prices. Repeated angles are
+allowed. The neighboring zeros control rare events and the
+logarithmic variance. On SU(3) a changing angular gap can
+leave the limit law unchanged while changing the limiting
+variance by any nonnegative amount. For each fixed degree,
+every density has infinitely many peaks in each tail at
+sufficiently short times and a single peak at sufficiently
+long times.
 
 ### A covariance formula for inverse-time curvature on SU(n) and transport of winding laws
 
