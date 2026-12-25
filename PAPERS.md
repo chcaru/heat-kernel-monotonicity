@@ -246,6 +246,26 @@ The [earlier partition proof](https://github.com/chcaru/heat-kernel-monotonicity
 is still available for comparison. The restriction on orthogonal
 central frequencies has been removed.
 
+### Equality in the Gaussian heat inequality and relative entropy at fixed covariance
+
+[Paper](paper/gaussian-heat.pdf) · [Source](paper/gaussian-heat.tex) · [Proof and checks](results/gaussian-heat.md)
+
+I would submit this as one independent paper after a probability
+and complex geometry review. The Kummer embedding explains both
+the all-time torus theorem and the strict relative entropy
+comparison. The entropy comparison and its sharp fourth-order
+stability are the main reasons to keep the two parts together.
+This strengthens a [known inequality](https://arxiv.org/abs/1502.04796)
+on tori. It is independent of the large-time argument for groups.
+
+Check the polarization in Lemma 2.1, the squared parity weights
+in Theorem 4.1, the distinction between precision and inverse
+covariance in Proposition 5.1, and the marginal entropy correction
+in Proposition 7.2. Compare the diagrammatic literature cited in
+Section 8 before making any claim about priority for its expansion.
+Keep the center restriction and the half-integer counterexample
+in a submission.
+
 ### Positive interpolation of central heat values
 
 [Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)

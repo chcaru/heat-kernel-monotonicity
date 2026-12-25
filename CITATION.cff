@@ -34,7 +34,10 @@ abstract: >-
   proof of Price's four-point inequality on compact connected groups
   with arbitrary bi-invariant metrics, including central quotients,
   the leading logarithmic comparison and its sharp matrix Harnack bound,
-  the optimal error exponent, a strictness criterion
+  the optimal error exponent, equality in the four-point heat inequality
+  on flat tori for all times, a strict relative entropy comparison for
+  centered Gaussians at matched covariances, fourth-order stability,
+  correlation expansions for maximum entropy laws, a strictness criterion
   for Hurwitz minors, signed heat minors, ordered minima for corrected
   special unitary edge profiles and a projection preserving their foot slopes,
   an angular estimate and a comparison of two heat times giving a

@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Price at large times](paper/price-groups.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -90,6 +90,24 @@ product decomposition. The leading character sum for log heat
 keeps the representations that cannot split at equal or lower
 total Casimir. A cancellation argument handles arbitrary central
 quotients, even with orthogonal torus frequencies.
+
+### Equality on flat tori and relative entropy
+
+[Paper](paper/gaussian-heat.pdf) · [Source](paper/gaussian-heat.tex) · [Proof and checks](results/gaussian-heat.md)
+
+At every positive time on every flat torus, equality in the
+[Regev–Stephens-Davidowitz heat inequality](https://arxiv.org/abs/1502.04796)
+holds precisely when the two displacements use disjoint orthogonal
+factors. The gap is comparable to the sum over factors of the
+products of squared distances. The same Kummer embedding determines
+all equality cases in a fourth-moment inequality for quadratic forms.
+
+For two centered Gaussians with distinct covariances, replacing
+each by the maximum entropy integer law of the same covariance
+**strictly decreases KL divergence**. The improvement can be of
+fourth order at a product law. The paper computes the leading
+coefficient, gives an upper bound for mutual information, and
+identifies the first terms involving any number of coordinates.
 
 ### Positive interpolation of central heat values
 

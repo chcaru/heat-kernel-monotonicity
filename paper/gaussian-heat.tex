@@ -1,0 +1,813 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Equality in the Gaussian heat inequality and relative entropy at fixed covariance},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Gaussian heat and relative entropy]{Equality in the Gaussian heat inequality\\ and relative entropy at fixed covariance}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60E15, 58J35. Secondary 14K25, 94A17}
+\keywords{Heat kernel, flat torus, discrete Gaussian, Kummer variety,
+fourth cumulant, entropy, mutual information}
+\begin{abstract}
+We characterize equality in the four-point heat inequality of
+Regev and Stephens-Davidowitz on any flat torus at every positive
+time. The two displacements must lie in disjoint orthogonal
+factors. We give a two-sided distance estimate, including at the
+intersection of the equality sets. The same Kummer embedding
+determines the kernel of the fourth cumulant on all quadratic forms.
+This yields a strict comparison of relative entropies. Replacing
+two distinct centered continuous Gaussians by the maximum entropy
+laws on the integer lattice with their respective means and
+covariances strictly decreases Kullback--Leibler divergence.
+On compact sets of positive definite covariances the improvement
+has a quartic lower bound, with optimal power at a product law.
+\end{abstract}
+\maketitle
+
+\section{Two comparisons}
+
+Let $K_t$ be the heat kernel of $\Delta$ based at zero on a flat
+torus $M$, with Haar probability as volume. Split $M$ as an
+orthogonal product of indecomposable flat tori $M_i$, and put
+$r_i(x)=d_{M_i}(0,x_i)$. For a function $u$ write
+\[
+ L_{x,y}u=\tfrac12\big(u(x+y)+u(x-y)\big)-u(x)-u(y)+u(0).
+\]
+Regev and Stephens-Davidowitz \cite[Theorem~2.1]{RS} proved
+$L_{x,y}\log K_t\ge0$ by Cauchy--Schwarz. We determine precisely
+how it vanishes.
+
+\begin{theorem}\label{th:heat}
+For every flat torus and $t>0$,
+\begin{equation}\label{eq:heat}
+ c\sum_i r_i(x)^2 r_i(y)^2
+       \ \le\ L_{x,y}\log K_t\ \le\
+ C\sum_i r_i(x)^2 r_i(y)^2
+\end{equation}
+for positive constants depending only on the torus and $t$.
+They can be chosen uniformly on compact time intervals in
+$(0,\infty)$. Thus equality in the four-point inequality holds
+exactly when for each $i$ at least one of $x_i,y_i$ is zero.
+The kernel of
+$\Hess\log K_t(x)-\Hess\log K_t(0)$
+is the sum of the tangent spaces to the factors with $x_i=0$.
+\end{theorem}
+
+Our second result concerns two families with the same covariance
+parameter $S>0$. Let $\gamma_S=N(0,S)$ on $\R^d$ and let $p_S$
+be the maximum entropy law of mean zero and covariance $S$ on
+$\Z^d$. This is an exponential family \cite{AA}. Its precision
+parameter generally differs from $S^{-1}$. Use natural logarithms
+and the Frobenius norm on symmetric matrices.
+
+\begin{theorem}\label{th:entropy}
+For distinct positive definite $S,T$,
+\begin{equation}\label{eq:kl}
+  \KL(p_S\Vert p_T)<\KL(\gamma_S\Vert\gamma_T)
+  =\tfrac12\left(\tr(T^{-1}S)-d-\log\det(T^{-1}S)\right).
+\end{equation}
+The constant one is sharp. On each compact subset of the positive
+definite cone, the difference between the continuous and discrete
+divergences satisfies
+\begin{equation}\label{eq:quart}
+ c\|S-T\|^4\le
+ \KL(\gamma_S\Vert\gamma_T)-\KL(p_S\Vert p_T)
+ \le C\|S-T\|^2 .
+\end{equation}
+Locally at an indecomposable law the lower power improves to two.
+At any nontrivial product law there are directions along which
+the improvement is of exact fourth order.
+\end{theorem}
+
+Here a product decomposition allows a change of lattice basis.
+A law is indecomposable if it has no nontrivial such decomposition.
+Section~\ref{sec:apps} gives a consequence for mutual information
+and explains the restriction to lattice centers.
+
+\subsection*{Connection}
+The two vectors in the Cauchy--Schwarz proof are second order
+theta functions evaluated at two half arguments. Their projective
+map embeds the quotient by sign on an indecomposable principally
+polarized abelian variety. We use this classical theorem twice.
+Separation of points and tangent vectors controls the heat
+comparison away from the origin. At the origin the tangent space
+of the quotient records \emph{all} symmetric two-tensors.
+By the heat equation these are precisely the variations of a
+finite parity distribution with the quadratic form in a Gaussian
+weight. We express the curvature of the entropy difference as a
+sum of squares involving those variations.
+
+The fourth moment inequality for a pair of linear projections is
+\cite[Proposition~3.3]{RS}. Our variance identity includes
+indefinite quadratic forms and identifies the whole nullspace.
+For the entropy characterization of discrete Gaussians see
+Agostini and Am\'endola \cite{AA}. For discrete divergence formulas
+and the associated Bregman divergences see Nielsen \cite{N}.
+We give the centered parametrization directly.
+
+\section{The real torus and its Kummer map}\label{sec:kum}
+
+Use coordinates $\R^d/\Z^d$ and write
+\begin{equation}\label{eq:k}
+ k_Q(x)=\sum_{m\in\Z^d} e^{-m^tQm/2+2\pi i m^t x},
+ \qquad Q=Q^t>0 .
+\end{equation}
+Here and below superscript $t$ on a vector denotes transpose.
+For metric matrix $G$, take $Q=8\pi^2 t G^{-1}$ to obtain $K_t$.
+The function is real and positive on the real torus by Poisson
+summation. All series used below converge locally normally, also
+after differentiation. Under a unimodular change $m=Un$ we replace
+$Q$ by $U^t Q U$ and $x$ by $U^t x$. A block decomposition of
+$Q$ in these coordinates is equivalent to one of the metric.
+
+For $a\in\Z^d/2\Z^d$ consider the entries of a vector
+\begin{equation}\label{eq:h}
+ h_a(z)=\sum_{p\equiv a\ (2)}
+             e^{-p^t Qp/4+2\pi i p^t z}.
+\end{equation}
+For real $z$ these are real and even, and $h_0(z)>0$ by Poisson
+summation. Write $v(z)=h(z)/\|h(z)\|$. Dependence on $Q$ is
+implicit. The change of indices $(m,n)\mapsto(m+n,m-n)$ gives
+\begin{equation}\label{eq:add}
+ k_Q(x) k_Q(y)
+     =\left\langle h\big((x+y)/2\big),h\big((x-y)/2\big)\right\rangle .
+\end{equation}
+In particular $\|h(z)\|^2=k_Q(2z) k_Q(0)$. Use the same real
+lifts of $x,y$ throughout.
+
+\begin{lemma}\label{lem:kum}
+Suppose $Q$ has no nontrivial unimodular block decomposition.
+Then on the real torus the following assertions hold.
+\begin{enumerate}
+\item $[h(z)]=[h(w)]$ exactly when $z\equiv \pm w\bmod\Z^d$.
+\item $\mathrm dv(z)$ is injective for $2z\notin\Z^d$.
+\item The map $A\mapsto\sum_{j,k}A_{jk}\partial_j\partial_k v(0)$
+is injective on the space $\cS$ of real symmetric matrices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $B=Q/(2\pi)$ and take the complex torus
+$\C^d/(\Z^d+iB\Z^d)$ with its standard principal polarization.
+In real coordinates $z=u+iBw$ the alternating form is
+$u^t w'-w^t u'$, multiplication by $i$ acts by
+$J(u,w)=(-Bw,B^{-1}u)$, and the associated real inner product
+has matrix $\operatorname{diag}(B^{-1},B)$.
+
+A polarized product would give an integral orthogonal projection
+$P$ commuting with $J$, by projecting onto one factor along the
+other. Compress it to the second coordinate space. The resulting
+matrix $D$ is integral and self-adjoint for $B$, with spectrum
+in $[0,1]$. Such a matrix is a projection. Indeed the integral
+matrices $D^k$ converge, hence stabilize, forcing each eigenvalue
+to be zero or one. In the block matrix for $P$, the identity
+$P^2=P$ now makes the off-diagonal blocks vanish, since the
+product of one with its metric adjoint equals $D-D^2=0$.
+The image and kernel of $D$ on $\Z^d$ give an orthogonal direct
+sum for $B$. Thus $D=0$ or $I$, and commutation with $J$ gives
+the same for $P$. This proves indecomposability over $\C$.
+
+The entries \eqref{eq:h} are the standard second order theta
+functions with period matrix $iB$, written by setting $p=2n+a$.
+We use the classical Kummer embedding theorem
+\cite[Section~4.8]{BL}, also recalled in \cite[p.~2]{GP}.
+The projective map they define factors through the quotient by
+$z\mapsto-z$ followed by a closed embedding. On real points a
+complex period difference is an integer vector. This proves the
+first assertion. Off the two-torsion the quotient is locally an
+isomorphism, proving the second.
+
+At zero the local ring of the quotient consists of even
+holomorphic germs. Its maximal ideal modulo its square has basis
+the quadratic monomials $z_j z_k$ with $j\le k$. Indeed every
+even series starting in degree four is a sum of products of a
+quadratic monomial with an even series vanishing at zero.
+A closed embedding induces a surjection on cotangent spaces.
+Thus the quadratic terms of $h_a/h_0$ span all quadrics.
+On real points these same ratios are $v_a/v_0$, with zero first
+derivatives at zero. A symmetric tensor annihilating all second
+derivatives of $v$ therefore annihilates every quadric and is zero.
+\end{proof}
+
+\section{Strictness for heat}\label{sec:heat}
+
+\begin{proof}[Proof of Theorem~\ref{th:heat}]
+Both $\log K_t$ and its comparison split additively over
+orthogonal factors. Work on one indecomposable factor. By
+\eqref{eq:add}, with $u=(x+y)/2$, $w=(x-y)/2$,
+\begin{equation}\label{eq:gram}
+ L_{x,y}\log k_Q=-\log\langle v(u),v(w)\rangle
+             =-\log\left(1-\tfrac12\|v(u)-v(w)\|^2\right).
+\end{equation}
+Its vanishing is equivalent to $x=0$ or $y=0$ on this factor
+by Lemma~\ref{lem:kum}. The inner product has a positive lower
+bound by compactness and \eqref{eq:add}. Near $y=0$ with $x$
+away from zero the difference is $\mathrm dv(x/2)y+O(|y|^3)$,
+hence comparable in norm to $|y|$ by the second assertion of
+the lemma. Replacing a lift of $x$ by $x+m$ multiplies both
+vectors by the same diagonal signs $(-1)^{a^tm}$. Bounds are
+therefore uniform. Interchange $x,y$ for the other axis.
+
+Near $(0,0)$ take small lifts. Evenness and two integrations
+give the uniform expansion
+\begin{equation}\label{eq:mixed}
+ v(u)-v(w)=\tfrac12\mathrm d^2v(0)[x,y]
+            +O\big(|x|\,|y|\,(|x|+|y|)^2\big).
+\end{equation}
+Indeed the left side vanishes on both axes, and its mixed
+differential differs from the one at zero by $O((|x|+|y|)^2)$.
+The Frobenius norm of $(xy^t+yx^t)/2$ is at least
+$|x|\,|y|/\sqrt2$. The third assertion of Lemma~\ref{lem:kum}
+gives a lower bound for the leading norm by a positive multiple
+of $|x|\,|y|$. This also handles arbitrarily different rates
+of approach to zero. Compactness elsewhere proves \eqref{eq:heat},
+also uniformly for $t$ in compact positive intervals. Taking
+second derivatives in $y$ at zero gives the Hessian assertion.
+In fact the exact identity is
+\begin{equation}\label{eq:hess}
+ (\Hess\log k_Q(x)-\Hess\log k_Q(0))[Y,Y]
+            =\|\mathrm dv(x/2)Y\|^2 .
+\end{equation}
+\end{proof}
+
+\subsection*{Two consequences}
+For $z$ distributed on the coset $\Z^d+x$ with weights
+proportional to $\exp(-2\pi^2 z^t Q^{-1}z)$, write $C_x$ for
+the covariance. By Poisson summation the Hessian difference in
+\eqref{eq:hess} is
+\[
+             (4\pi^2)^2 Q^{-1}(C_x-C_0)Q^{-1}.
+\]
+Thus the covariance comparison of \cite[Corollary~3.2]{RS} is
+positive definite on an indecomposable torus at every nonzero
+shift. The full kernel follows by blocks.
+
+For $W\ge0$, the ratio $k_{Q+sW}(x)/k_{Q+sW}(0)$ is nondecreasing
+for $s\ge0$. At $s=0$ the logarithmic derivative is
+\begin{equation}\label{eq:increase}
+ \frac1{8\pi^2}\tr W\big(\Hess\log k_Q(x)-\Hess\log k_Q(0)
+                       +gg^t\big),\qquad g=\nabla\log k_Q(x),
+\end{equation}
+by \eqref{eq:k}, and similarly at every $s$. In block coordinates
+for $Q$, transforming $W$ by the same congruence, there is strict
+increase from $0$ to every $s>0$ unless $W$ is supported entirely
+on the factors with $x_i=0$. Indeed the derivative at zero is
+positive otherwise. In the exceptional case those factors stay
+separate from the others throughout the deformation and the
+ratio is constant. This gives the equality condition for
+anisotropic heat smoothing.
+
+\section{Parity and quadratic forms}\label{sec:parity}
+
+Write $Z(Q)=k_Q(0)$. For now parametrize the centered lattice
+law by $Q$, so
+\begin{equation}\label{eq:law}
+      \Pr(X=m)=Z(Q)^{-1} e^{-m^t Qm/2},
+           \qquad S=S(Q)=\E XX^t .
+\end{equation}
+Use the trace inner product on $\cS$. Define the fourth
+cumulant bilinear form by
+\begin{equation}\label{eq:cum}
+ \cK_Q(A,H)=\Cov(X^t A X,X^t H X)-2\tr(A S H S).
+\end{equation}
+For $X'$ an independent copy, set $P=X+X'$, $R=X-X'$ and
+$a=P\bmod 2$. Define
+\[
+ D_a=\E(PP^t\mid a),\qquad b(Q)=v(0).
+\]
+The entries of $b$ are positive and have squared sum one.
+
+\begin{theorem}\label{th:four}
+For every symmetric $A,H$,
+\begin{align}
+ \cK_Q(A,H)
+   &=\tfrac12\Cov_a\big(\tr(A D_a),\tr(H D_a)\big)\label{eq:par}\\
+   &=8\langle \mathrm db(Q)[A],\mathrm db(Q)[H]\rangle .\label{eq:jac}
+\end{align}
+In coordinates where $Q=\bigoplus Q_i$ is split into
+indecomposable factors, $\cK_Q(A,A)=0$ exactly when every
+diagonal block $A_{ii}$ is zero. In particular
+\[
+            \Var(X^tAX)\ge 2\tr(A S A S)
+\]
+is strict for every nonzero symmetric $A$ in the indecomposable
+case. For rank-one $A=uu^t$, $H=ww^t$, $\cK_Q(A,H)$ is
+nonnegative and vanishes exactly for disjoint factor supports
+of $u,w$.
+\end{theorem}
+
+\begin{proof}
+The map from $(X,X')$ to $(P,R)$ is bijective onto pairs
+of equal parity. Their weights factor as
+$e^{-P^t QP/4}e^{-R^t QR/4}$. Hence $a$ has probabilities
+$b_a^2=h_a(0)^2/Z(Q)^2$, and conditional on $a$ the two sums
+$P,R$ are independent with the same distribution. In particular
+$\E_a D_a=2S$. Expanding in the original variables gives
+\begin{align*}
+ \Cov(P^t A P,R^t H R)
+    &=2\Cov(X^t A X,X^t H X)
+        -4\E\big((X^t A X')(X^t H X')\big)\\
+    &=2\cK_Q(A,H).
+\end{align*}
+Conditional independence proves \eqref{eq:par}. Differentiating
+the normalized sums gives
+\begin{equation}\label{eq:db}
+ \mathrm db_a(Q)[H]=-\tfrac14 b_a(Q)\tr\big(H(D_a-2S)\big),
+\end{equation}
+which yields \eqref{eq:jac}.
+
+When $Q$ is indecomposable, differentiating \eqref{eq:h}
+and using $\mathrm dh(0)=0$ in the spatial variables gives
+\[
+       16\pi^2\,\mathrm db(Q)[H]
+           =\sum_{j,k} H_{jk}\partial_j\partial_k v(0).
+\]
+Injectivity follows from Lemma~\ref{lem:kum}. In a product,
+conditional block laws factor and each is centered by symmetry.
+Consequently $D_a$ is block diagonal with independent blocks
+$D^{(i)}_{a_i}$. This proves the kernel assertion by adding
+variances in \eqref{eq:par}. Equivalently, the matrices
+$D^{(i)}_{a_i}-2S_i$ span all symmetric matrices in the $i$th
+block.
+
+Finally $\mathrm d^4\log k_Q(0)[u,u,w,w]=(2\pi)^4\cK_Q(uu^t,ww^t)$
+by differentiation of the characteristic function. Apply
+\eqref{eq:heat} with $x=\epsilon u$, $y=\epsilon w$ and divide
+by $\epsilon^4$. The limit on the middle term is one quarter
+of the displayed fourth derivative, which proves the last
+claim.
+\end{proof}
+
+The last assertion tests two different rank-one forms. The
+diagonal inequality for arbitrary $A$ in the theorem does not
+follow by summing such inequalities with signed coefficients.
+The parity identity avoids that issue.
+
+\section{The entropy difference}\label{sec:curv}
+
+We include details identifying the covariance parameter. The
+function $\log Z(Q)$ is smooth and strictly convex. Its gradient
+is $-S/2$, and its Hessian on $H$ is $\Var(X^t H X)/4$, positive
+for $H\ne0$ since a quadratic form constant on $\Z^d$ must vanish.
+Given $S>0$, minimize
+\[
+               \log Z(Q)+\tfrac12\tr(QS)
+                     \qquad (Q>0).
+\]
+As $\|Q\|\to\infty$ the trace term diverges while $\log Z\ge0$.
+On bounded sets approaching the boundary,
+$Z(Q)\ge(2\pi)^{d/2}/\sqrt{\det Q}$ by Poisson summation.
+The unique minimizer $Q=Q(S)$ gives exactly $S(Q)=S$ and
+depends smoothly on $S$ by the inverse function theorem.
+The Gibbs inequality against \eqref{eq:law} gives the maximum
+entropy property and uniqueness. Thus this law is $p_S$.
+
+Let $h_{\Z}(S)$ be its Shannon entropy, $h_{\R}(S)$ the
+differential entropy of $\gamma_S$, and $F=h_{\Z}-h_{\R}$.
+Then
+\begin{align}
+ F(S)&=\log Z(Q(S))+\tfrac12\tr(Q(S)S)
+               -\tfrac12\log\det(2\pi e S),\nonumber\\
+ \nabla F(S)&=\tfrac12\big(Q(S)-S^{-1}\big).\label{eq:grad}
+\end{align}
+The normalization fixes the lattice covolume at one. The minimum
+formula and strict Poisson inequality give $F(S)>0$ by comparison
+with the continuous minimum at $Q=S^{-1}$. Also $F(rS)\to0$ as
+$r\to\infty$, by testing at $Q=(rS)^{-1}$ and using Poisson
+summation. In fact $\nabla F(S)$ is negative definite. Writing
+$N$ for the integer vector with weights
+$\exp(-2\pi^2 m^t Q^{-1}m)$ gives
+\begin{equation}\label{eq:dual}
+ S=Q^{-1}-4\pi^2 Q^{-1}\E(NN^t)Q^{-1}<Q^{-1}
+\end{equation}
+by differentiation of the Poisson formula.
+
+\begin{proposition}\label{prop:curv}
+For $U\in\cS$ set $H=\mathrm dQ(S)[U]$ and
+$\beta(S)=b(Q(S))$. Then
+\begin{equation}\label{eq:gap}
+ \mathrm d^2 F(S)[U,U]
+     =2\|\mathrm d\beta(S)[U]\|^2+
+       \tfrac12\| S^{-1/2}(U+S H S) S^{-1/2}\|^2 .
+\end{equation}
+This vanishes exactly when $U$ has all diagonal blocks zero
+in product coordinates for $p_S$.
+\end{proposition}
+
+\begin{proof}
+Define operators on $\cS$ by
+\[
+ \cA H=S H S,\qquad
+ \langle A,\cR H\rangle=\tfrac12\cK_Q(A,H).
+\]
+The former is positive definite and the latter positive
+semidefinite. Differentiating \eqref{eq:law} gives
+$U=-(\cA+\cR)H$. Twice the Hessian in \eqref{eq:grad} is
+\begin{align*}
+ \langle U,H\rangle+\langle U,\cA^{-1}U\rangle
+       &=\langle H,\cR H\rangle+
+                       \langle\cR H,\cA^{-1}\cR H\rangle .
+\end{align*}
+Use \eqref{eq:jac} and $\cR H=-(U+S H S)$ to obtain
+\eqref{eq:gap}. By Theorem~\ref{th:four} the kernel condition
+is that $H$ have zero diagonal blocks. Then $U=-S H S$ has the
+same property. Conversely for such $U$ the choice
+$H=-S^{-1}U S^{-1}$ solves the derivative equation and is unique.
+Under a basis change $Q,H$ transform by $U_0^t(\cdot)U_0$,
+and $S,U$ by $U_0^{-1}(\cdot)U_0^{-t}$. The parity coordinates
+are simply permuted.
+\end{proof}
+
+\section{Fourth-order stability}\label{sec:stability}
+
+A null direction for \eqref{eq:gap} is visible in the next
+variation of the parity probabilities.
+
+\begin{lemma}\label{lem:second}
+If $U\ne0$ and $\mathrm d\beta(S)[U]=0$, then
+$\mathrm d^2\beta(S)[U,U]\ne0$.
+\end{lemma}
+\begin{proof}
+Work in product coordinates and use the path $Q(S+sU)$,
+writing $H,J$ for its first and second derivatives at zero.
+By \eqref{eq:jac} and Theorem~\ref{th:four}, $H\ne0$ and
+$H_{ii}=0$ for all $i$. In particular
+$\E(P^t H P\mid a)=0$ for every parity. Twice differentiating
+$h_a(0)/Z(Q)$ along the path gives
+\begin{equation}\label{eq:two}
+ \frac{\mathrm d^2\beta_a(S)[U,U]}{\beta_a(S)}
+     =\tfrac1{16}\E\big((P^t H P)^2\mid a\big)
+                    -\tfrac14\tr(JD_a)+c_0 ,
+\end{equation}
+with $c_0$ independent of $a$. Conditional independence of the
+centered blocks makes the first term
+\[
+   \tfrac14\sum_{i<j}\tr\left(
+        D^{(i)}_{a_i} H_{ij} D^{(j)}_{a_j} H_{ij}^t\right).
+\]
+Choose $i<j$ with $H_{ij}\ne0$. Subtract the mean over $a_i$
+and then over $a_j$, with the other variables held fixed at
+each step. Only one term survives. It is
+\[
+    \tfrac14\tr\left((D^{(i)}_{a_i}-2S_i)H_{ij}
+                   (D^{(j)}_{a_j}-2S_j)H_{ij}^t\right).
+\]
+This cannot vanish identically. Both centered matrix families
+span their full symmetric spaces by Theorem~\ref{th:four},
+and inserting the two identities would give
+$\|H_{ij}\|^2/4>0$. In particular the acceleration $J$ of the
+precision cannot cancel this variation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:entropy}]
+The log densities in both families are affine in the statistic
+$mm^t$. Subtraction of the two divergence formulas gives, for
+$U=S-T$,
+\begin{align}
+ \KL(\gamma_S\Vert\gamma_T)-\KL(p_S\Vert p_T)
+       &=F(S)-F(T)-\langle\nabla F(T),U\rangle\nonumber\\
+       &=\int_0^1(1-s)\,\mathrm d^2 F(T+sU)[U,U]\,\mathrm ds .
+                                                \label{eq:klgap}
+\end{align}
+Indeed the discrete divergence is
+$h_{\Z}(T)-h_{\Z}(S)+\tr(Q(T)U)/2$, and the continuous formula
+has $T^{-1}$ in place of $Q(T)$. By \eqref{eq:gap} the integrand
+is nonnegative. If the gap vanished, $\beta$ would be constant
+on the segment, impossible for $U\ne0$ by Lemma~\ref{lem:second}.
+In particular $F$ is strictly convex.
+
+For uniformity take a compact convex subset of the positive
+cone containing the covariances. Smoothness gives the upper
+bound in \eqref{eq:quart}. For $\|V\|=1$ write
+$A=\mathrm d\beta(T)[V]$, $B=\mathrm d^2\beta(T)[V,V]$.
+By compactness and the lemma,
+\[
+                        \|A\|^2+\|B\|^2\ge c_1>0.
+\]
+For $U=rV$, $0<r\le1$, the first norm in \eqref{eq:gap}
+along the segment is the norm of
+\[
+                   r(A+srB+O(r^2))
+\]
+uniformly for $0\le s\le1$. In $L^2([0,1],(1-s)\,\mathrm ds)$
+the norm of $A+srB$ is bounded below by a positive constant
+times $(\|A\|^2+r^2\|B\|^2)^{1/2}$, by the positive Gram matrix
+of $1,s$. For small $r$ this absorbs the remainder and gives
+the quartic lower bound. At larger distances use compactness and
+strictness. At an indecomposable point the Hessian is positive
+definite by Proposition~\ref{prop:curv}. At a product choose
+a nonzero off-diagonal $V$. Both smooth quantities being squared
+in \eqref{eq:gap} vanish there on $V$, so \eqref{eq:klgap}
+is $O(r^4)$ in that direction, proving optimality.
+
+Finally dilate $S,T$ by a common factor $r\to\infty$. The
+continuous divergence stays fixed, and $F(rS),F(rT)\to0$.
+Also $r\langle\nabla F(rT),S-T\rangle\to0$, by bounding this
+derivative between the two secant slopes of
+$a\mapsto F(r(T+a(S-T)))$ at fixed small positive and negative
+$a$. The gap tends to zero, as required.
+\end{proof}
+
+\section{Consequences and limits}\label{sec:apps}
+
+\begin{corollary}\label{cor:total}
+If $X\sim p_S$ and $X=(X_1,\ldots,X_k)$ is any coordinate
+partition, put $T=\operatorname{diag}(S_{11},\ldots,S_{kk})$.
+Then
+\[
+ \sum_i H(X_i)-H(X)
+      \ \le\ \KL(p_S\Vert p_T)
+      \ \le\ \tfrac12\log\frac{\prod_i\det S_{ii}}{\det S} .
+\]
+The second inequality is strict unless the blocks are independent.
+For two blocks this bounds their mutual information strictly by
+the Gaussian mutual information at the same covariance whenever
+they are dependent.
+\end{corollary}
+
+\begin{proof}
+For a block diagonal covariance, the product of the individual
+maximum entropy laws is the unique maximum entropy law, by
+subadditivity. Hence $p_T$ is this product. The first difference,
+middle minus left, is the sum of the marginal divergences to
+$p_{S_{ii}}$. The right side is the continuous divergence since
+$\tr(T^{-1}S)=d$. Apply Theorem~\ref{th:entropy}.
+\end{proof}
+
+\subsection*{The first strict term}
+We record the coefficient of the quartic improvement. In product
+coordinates let $T=\bigoplus_i T_i$ be the covariance at a product
+law and let $U\ne0$ have zero diagonal blocks. Put
+\[
+ H=-T^{-1}UT^{-1},\qquad M_i=D^{(i)}_{a_i}-2T_i,\qquad
+ W_{ij}=\tr(M_i H_{ij}M_j H_{ij}^t).
+\]
+The expectation below uses the independent parities at $T$.
+The factors can be taken indecomposable, or grouped arbitrarily
+as long as $U$ has zero diagonal blocks in the grouping.
+Write $\mathcal I(S)$ for the total correlation
+$\sum_i H(X_i)-H(X)$ of $X\sim p_S$ in this grouping, using
+$H(\cdot)$ here for entropy.
+
+\begin{proposition}\label{prop:coeff}
+For $S=T+rU$,
+\begin{equation}\label{eq:coef}
+ \frac12\log\frac{\det T}{\det S}-\mathcal I(S)
+      =\frac{r^4}{96}\sum_{i<j}\E W_{ij}^2+O(r^6).
+\end{equation}
+The coefficient is positive and unchanged if
+$\mathcal I(S)$ is replaced by $\KL(p_S\Vert p_T)$.
+\end{proposition}
+
+\begin{proof}
+Since $F$ is convex, $S\mapsto \mathrm d^2F(S)[U,U]$ takes
+its minimum zero at $T$. Its derivative there in every direction
+vanishes. By symmetry of third derivatives and \eqref{eq:grad},
+\begin{equation}\label{eq:acc}
+ J=\mathrm d^2 Q(T)[U,U]
+       =2 T^{-1}UT^{-1}UT^{-1}=2HTH .
+\end{equation}
+Use \eqref{eq:two} at $T$. Substituting
+$D^{(i)}_{a_i}=M_i+2T_i$ cancels the single-block terms against
+$-\tr(JD_a)/4$. The constant term vanishes because
+$\langle\beta,\mathrm d^2\beta[U,U]\rangle=0$ by unit length and
+$\mathrm d\beta[U]=0$. Thus
+\[
+   \frac{\mathrm d^2\beta_a(T)[U,U]}{\beta_a(T)}
+                        =\tfrac14\sum_{i<j} W_{ij}.
+\]
+Different pairs are orthogonal in expectation by independence
+and centering. The sum of their second moments is positive by
+Lemma~\ref{lem:second}. In \eqref{eq:gap} the second squared
+quantity has zero value and zero first variation inside the
+norm by \eqref{eq:acc}. Hence \eqref{eq:klgap} gives the
+divergence coefficient
+$2\|\mathrm d^2\beta(T)[U,U]\|^2\int_0^1(1-s)s^2\,\mathrm ds
+=\sum_{i<j}\E W_{ij}^2/96$.
+
+For each marginal the first two derivatives of the mass vanish
+at $r=0$. Indeed its first derivative divided by its initial mass
+is the conditional expectation of $-X^t H X/2$ given $X_i$,
+which is zero. For the second derivative the expression being
+conditioned is
+\[
+        (X^t H X)^2/4-X^t J X/2+\text{constant}.
+\]
+The terms depending on $X_i$ cancel since
+$\sum_{j\ne i}H_{ij} T_j H_{ij}^t=J_{ii}/2$. The remaining
+constant must vanish by normalization. Thus each marginal
+divergence is $O(r^6)$ by $\KL(q\Vert p)\le\sum (q-p)^2/p$.
+Indeed the joint mass and its first three derivatives are
+bounded for small $|r|$ by a constant times the product mass
+at zero to power $3/4$, by smoothness and Gaussian decay.
+Marginalize and apply Taylor's theorem. This proves
+\eqref{eq:coef} up to $O(|r|^5)$ by Corollary~\ref{cor:total}. The cut
+argument in Section~\ref{sec:graphs} below removes degree five.
+\end{proof}
+
+For two scalar blocks of variances $a,b$ and correlation $\rho$,
+let $k_1,k_2$ be their excess kurtoses under the independent law
+at $\rho=0$. Since $\E M_i^2$ is twice the fourth cumulant by
+\eqref{eq:par}, the formula becomes
+\[
+ -\tfrac12\log(1-\rho^2)-I(X_1,X_2)
+         =\frac{k_1 k_2}{24}\rho^4+O(\rho^6).
+\]
+The order of the remainder follows by sign symmetry for the
+smooth divergence gap and the marginal bound just proved.
+
+\section{Terms involving several coordinates}\label{sec:graphs}
+
+There is a useful consequence for the analytic function $F$.
+Fix the diagonal variances $t_i>0$, put $T=\operatorname{diag}(t_i)$,
+and let $C$ be the correlation matrix. Expand
+\[
+       D(C)=F(T^{1/2}CT^{1/2})-F(T)
+\]
+near $I$ in $r_{ij}=C_{ij}$ for $i<j$. This is the gap between
+the two divergences to the respective product laws. When only a
+subset of coordinates varies, $F$ uses the maximum entropy law
+for its specified covariance. Marginalizing a larger system
+need not give this law.
+
+Represent a nonconstant monomial by the multigraph with $m_{ij}$
+edges between $i,j$ for each power $r_{ij}^{m_{ij}}$. Keep only
+the vertices of positive degree. Small-correlation expansions
+and the cancellation of reducible diagrams have a long history.
+See for instance Sessak and Monasson \cite{SM}, K\"uhn and
+van Wijland \cite{KW}, and K\"uhn \cite{K} on fixed variances.
+We use a direct entropy argument for a necessary condition at
+all orders and a formula at the first possible order on each
+vertex set.
+
+\begin{theorem}\label{th:graphs}
+Every nonzero coefficient has even vertex degrees and at least
+four edges across every nontrivial cut of its vertex set.
+On $k\ge2$ vertices the lowest possible degree in the correlations
+is $2k$. At that degree every graph satisfying the cut condition
+occurs with coefficient
+\begin{equation}\label{eq:graphs}
+                  \frac{\prod_i k_i}{\prod_{i<j} m_{ij}!}>0 ,
+\end{equation}
+where the numerator uses just the participating vertices and
+$k_i$ is the excess kurtosis of the one-dimensional law at $t_i$.
+\end{theorem}
+
+\begin{proof}
+The series is analytic by local normal convergence in $Q$ and
+analytic inversion of the covariance map. Across any partition
+into two groups of coordinates, setting the cross entries to
+zero splits $F$ into the sum for the two groups. Hence a monomial
+with disconnected graph has coefficient zero. Flipping one
+coordinate gives even degree at that vertex. By
+Proposition~\ref{prop:curv} and nonnegativity of the Hessian,
+the difference from the value at zero cross entries starts in
+order at least four in those entries. Indeed the first variation
+is zero by block diagonality in \eqref{eq:grad}, the second by
+the kernel condition, and odd orders vanish by reversing one
+whole group. This holds for arbitrary nearby within-group
+matrices. It proves the cut assertion, giving degree at least
+four at each vertex, hence total degree at least $2k$.
+At equality the graph is four-regular.
+
+To compute that coefficient, standardize the independent lattice
+variables at $T$ to unit variances, with joint law $\mu$.
+Let $g_C$ be the centered continuous Gaussian density of covariance
+$C$, and set
+\begin{equation}\label{eq:trial}
+ W(C)=\log\E_\mu\frac{g_C(X)}{g_I(X)},\qquad
+ q_C=e^{-W(C)}\frac{g_C}{g_I}\mu .
+\end{equation}
+These formulas are analytic near $I$. Write $p$ for the
+standardization by $T^{-1/2}$ of $p_{T^{1/2}CT^{1/2}}$.
+Taking expectations of log masses gives
+\begin{equation}\label{eq:trialgap}
+                   W(C)-D(C)=\KL(p\Vert q_C).
+\end{equation}
+Indeed $\E_p\log\mu=-h_{\Z}(T)$, and
+$\E_p\log(g_C/g_I)=-\tfrac12\log\det C$.
+
+In standardized coordinates the precision of $p$ minus that of
+$q_C$ is
+\[
+  \Delta=2T^{1/2}
+        \big(\nabla F(T^{1/2}CT^{1/2})-\nabla F(T)\big)T^{1/2}.
+\]
+The divergence on the right of \eqref{eq:trialgap} is a sum of
+products of two entries of $\Delta$ times analytic functions.
+This follows by Taylor expansion in the precision difference at
+fixed second law, since both the value and first variation vanish.
+Each off-diagonal entry of $\Delta$ differentiates $D$ in one
+correlation, deleting one edge. For a diagonal entry differentiate
+instead in the corresponding variance while holding the other
+covariance entries fixed. This preserves all edge powers, since
+$r_{ij}=S_{ij}/\sqrt{t_i t_j}$, and the cut restrictions hold
+identically for all nearby $t_i$. There is no constant term.
+Thus each monomial of an entry of $\Delta$ uses at least four
+incidences per vertex, with at most two incidences missing in
+total on its support.
+
+In a four-regular graph satisfying the cut condition, such a
+monomial dividing the graph monomial must span all $k$ vertices.
+Otherwise at most two incidences on its support would be free
+for the cut to the rest. A spanning monomial consumes at least
+$2k-1$ edges, so two cannot fit. This proves that $D$ and $W$
+have the same coefficient on the graphs in question.
+
+Finally, for $i<j$ the Gaussian identity
+$\partial_{r_{ij}}g_C=\partial_{x_i}\partial_{x_j}g_C$
+follows by Fourier transformation. Thus the coefficient in
+$\exp W$ is the product of the expected probabilists' Hermite
+polynomials of the vertex degrees under $\mu$, divided by
+$\prod m_{ij}!$. The expectations vanish in degrees one through
+three and equal $k_i$ in degree four. Taking the logarithm
+does not change a connected four-regular coefficient. Any split
+into nonconstant contributing monomials would have to separate
+their vertex sets, since each used degree is at least four.
+This proves \eqref{eq:graphs}. Strict positivity follows from
+Theorem~\ref{th:four}. Four parallel edges for $k=2$ and a doubled
+cycle for $k\ge3$ attain the stated degree.
+\end{proof}
+
+For example the first term involving three given coordinates is
+$k_1 k_2 k_3\,r_{12}^2 r_{23}^2 r_{13}^2/8$. For all choices of
+variances the leading contribution involving every coordinate
+is positive along any ray of strictly positive correlations.
+The same cut argument works for block variables by counting all
+cross entries between each pair of blocks. In particular a term
+of degree five could involve at most two blocks, in which case
+sign symmetry rules it out. This proves the sixth-order remainder
+in Proposition~\ref{prop:coeff} for arbitrary blocks.
+
+\subsection*{Why the center matters}
+The comparison need not persist for a fixed nonintegral mean.
+Take the one-dimensional law of weights $e^{-q m^2/2}$ on
+$\Z+1/2$, equivalently an integer-valued law of mean $1/2$
+after translation. As $q\to\infty$ its variance $S$ tends to
+$1/4$ and $\Var(m^2)\to0$. In the variance parameter the entropy
+difference has second derivative
+\[
+                      \frac1{2S^2}-\frac1{\Var(m^2)}
+\]
+by the same differentiation as in \eqref{eq:grad}. This is
+negative for large $q$. Thus for two sufficiently close distinct
+variances there, the divergence comparison reverses. Integer
+means common to both laws reduce to the centered theorem by
+translation.
+
+\subsection*{Scope and disclosure}
+All proofs are analytic and use the classical Kummer embedding.
+The companion computations check identities, strict signs,
+orders of vanishing and graph coefficients in examples. AI generated the arguments,
+writing and code for this research draft. It awaits independent
+peer review.
+
+\begin{thebibliography}{99}
+\bibitem{AA} D.~Agostini and C.~Am\'endola,
+\emph{Discrete Gaussian distributions via theta functions},
+\arxiv{1801.02373}.
+\bibitem{BL} C.~Birkenhake and H.~Lange,
+\emph{Complex Abelian Varieties}, second edition, Grundlehren
+der mathematischen Wissenschaften \textbf{302}, Springer, 2004.
+\bibitem{GP} M.~Galeotti and S.~Perna, \emph{Moduli spaces of
+abstract and embedded Kummer varieties}, \arxiv{1806.00267}.
+\bibitem{K} T.~K\"uhn, \emph{Diagrammatics of free energies with
+fixed variance for high-dimensional data}, \arxiv{2504.03631}.
+\bibitem{KW} T.~K\"uhn and F.~van Wijland,
+\emph{Diagrammatics for the inverse problem in spin systems and
+simple liquids}, \arxiv{2207.11302}.
+\bibitem{N} F.~Nielsen, \emph{On the Kullback--Leibler divergence
+between discrete normal distributions}, \arxiv{2109.14920}.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\bibitem{SM} V.~Sessak and R.~Monasson,
+\emph{Small-correlation expansions for the inverse Ising problem},
+\arxiv{0811.3574}.
+\end{thebibliography}
+\end{document}
