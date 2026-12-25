@@ -6,6 +6,24 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### Sharp covariance comparison for Dirichlet bridges and ground states
+
+[Paper](paper/bridge-covariance.pdf) · [Source](paper/bridge-covariance.tex) · [Proof and checks](results/bridge-covariance.md)
+
+**High priority for independent probability and analysis review.**
+This is a self-contained candidate for a separate submission.
+The interval comparison and the first moment argument are the
+central results. The large-time calculation recovers the known
+fundamental gap exponent and gives the sharp variance and
+response constants.
+
+Ask a reviewer to check Lemma 2.2 and the signs of (13)–(14) in
+the asymmetric case. Review the passage to time-dependent killing,
+the reflection coupling and the Gaussian end segments in Section 4.
+Check earlier work on sharp bounds for log concave measures,
+Dirichlet bridges and ground-state perturbations before making
+any priority claim.
+
 ### Convex log ratios of characters and the mixed Hessian of spherical functions
 
 [Paper](paper/character-ratios.pdf) · [Source](paper/character-ratios.tex) · [Proof and checks](results/character-ratios.md)
