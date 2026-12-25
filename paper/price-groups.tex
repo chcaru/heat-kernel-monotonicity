@@ -1,0 +1,684 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Price's heat inequality on compact Lie groups at large times},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Price's inequality at large times]{Price's heat inequality on compact Lie groups\\ at large times}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E46. Secondary 35K08, 53C35, 43A75}
+\keywords{Heat kernel, compact Lie group, Casimir, four-point inequality,
+matrix Harnack inequality}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lieG}{\mathfrak g}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\range}{\operatorname{ran}}
+\begin{abstract}
+On any compact connected group with simple Lie algebra and
+bi-invariant metric we prove Price's four-point inequality for
+all sufficiently large heat times, uniformly over the points.
+Equality requires one of the two displacements to vanish.
+We deduce a sharp matrix Harnack inequality and strict increase
+of normalized heat. The proof uses a tensor product comparison.
+Two displacements may have orthogonal ranges in a lowest
+representation. Their product is then detected at a Casimir
+strictly below the sum of the two input Casimirs. A finite
+spectral test gives the optimal uniform error exponent. For the special
+unitary group we give the explicit sufficient bound
+$(n-1/n)t\ge4\log n+9$ in the trace metric.
+\end{abstract}
+\maketitle
+
+\section{The four-point and matrix inequalities}
+
+Let $G$ be a compact connected Lie group with simple nonabelian
+Lie algebra $\lieG$. Equip it with a bi-invariant metric $g$.
+Write $K_t$ for heat from the identity $e$, with generator
+$\Delta$ and Haar probability measure. Put $m=\dim G$ and
+$Z_t=K_t(e)=\Tr e^{t\Delta}$. Set
+\begin{align}
+ A_t(x)&=Z_t-K_t(x),\label{eq:def}\\
+ L_t(x,y)&=\frac{K_t(xy)+K_t(xy^{-1})}{2}
+                  -K_t(x)-K_t(y)+Z_t .\notag
+\end{align}
+
+\begin{theorem}\label{thm:main}
+There are $t_0<\infty$, $C,\epsilon>0$ depending on $G,g$ such
+that for $t\ge t_0$ and all $x,y\in G$,
+\begin{equation}\label{eq:price}
+ \sqrt{K_t(xy)K_t(xy^{-1})}
+       \ \ge\ \frac{K_t(x)K_t(y)}{Z_t}.
+\end{equation}
+Equality holds precisely if $x=e$ or $y=e$. In fact the left side
+minus the right side lies between $(1-Ce^{-\epsilon t})L_t(x,y)$
+and $L_t(x,y)$, and $L_t(x,y)>0$ whenever $x,y\ne e$.
+\end{theorem}
+
+No commutativity or simple connectivity is assumed.
+On $G$ the symmetry at $b$ is $s_b(c)=bc^{-1}b$. Taking
+$x=a^{-1}b$, $y=b^{-1}c$ and squaring gives exactly
+the inequality in \cite[Section~5, equation~(2)]{P}.
+It also follows for Riemannian products of these groups by
+multiplication, with the equality condition imposed factor by factor.
+
+\begin{theorem}\label{thm:su}
+For $G=\SU(n)$, $n\ge2$, with $g(X,Y)=-\tr(XY)$,
+\eqref{eq:price} and its equality statement hold whenever
+\begin{equation}\label{eq:threshold}
+                      (n-1/n)t\ \ge\ 4\log n+9 .
+\end{equation}
+In this range the difference in \eqref{eq:price} is at least
+$L_t(x,y)/n^2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sharp}
+At any time in the respective ranges, every positive solution
+$u$ of the heat equation on $G$ defined for all positive times satisfies
+\begin{align}
+ \sqrt{u(t,by)u(t,by^{-1})}
+             &\ge u(t,b)\frac{K_t(y)}{Z_t},\label{eq:mid}\\
+ \Hess_b\log u(t,\cdot)&\ge
+                 \frac{1}{m}\frac{\dd}{\dd t}\log Z_t\,g_b.
+                    \label{eq:matrix}
+\end{align}
+Equality in \eqref{eq:mid} for $y\ne e$, or in \eqref{eq:matrix}
+on a nonzero vector, holds exactly for positive multiples of
+heat from $b$. In particular
+$\partial_t\log(K_t(x)/Z_t)>0$ for $x\ne e$.
+\end{corollary}
+
+\subsection*{Context}
+Regev and Stephens-Davidowitz \cite{RS} prove the four-factor
+inequality for lattice Gaussian sums, hence on flat tori.
+Price \cite{P} asks about symmetric spaces and gives the
+implication for normalized diffusion. The rank-one argument in
+\cite{R} works at every time by radial concavity. Here a group
+of arbitrary rank can have heat increasing along part of a
+shortest ray. We use the character expansion. The important
+issue at large times is uniformity near the zeros of the first
+terms. For example on $\SU(n)$, $n\ge4$, the contribution of
+the defining representation to $L_t$ vanishes when $x,y$ move
+disjoint coordinate blocks. Keeping just this term cannot give
+the comparison. The estimate below applies also to groups with
+a center invisible in some of the lowest representations.
+
+We do not settle Price's question at arbitrary times in higher
+rank. The sufficient bound \eqref{eq:threshold} is intended to
+show the scale furnished by a direct spectral estimate. No
+optimality of that bound is asserted.
+
+\section{Two character estimates}\label{sec:two}
+
+For a finite-dimensional unitary representation $\pi$ write
+$U=\pi(x)$, $V=\pi(y)$, $d_\pi=\dim\pi$ and
+\[
+ F_U=I-\Rea U,\qquad J_U=\Ima U,\qquad
+ a_\pi(x)=\tr F_U,\qquad l_\pi(x,y)=\tr(F_U F_V),
+\]
+where real and imaginary parts of matrices use the adjoint.
+In particular
+\begin{equation}\label{eq:hs}
+ a_\pi(x)=\tfrac12\|I-U\|_{\HS}^2,\qquad
+ l_\pi(x,y)=\tfrac14\|(I-U)(I-V)\|_{\HS}^2 .
+\end{equation}
+Both functions are additive over direct sums.
+
+For an irreducible $\pi$ let $c_\pi$ be the eigenvalue of
+$-\Delta$ on its matrix coefficients. Use the Peter--Weyl expansion of the heat
+kernel, with spectral factor $e^{-c_\pi t}$. See
+\cite[Section~2]{Me} for background on the expansion and
+the Casimir, allowing for the choice of metric and time.
+Pairing with duals gives
+\begin{align}
+ A_t(x)&=\sum_\pi d_\pi e^{-c_\pi t}a_\pi(x),\label{eq:positive}\\
+ L_t(x,y)&=\sum_\pi d_\pi e^{-c_\pi t}l_\pi(x,y),\notag\\
+ S_t(x,y)&:=\frac{K_t(xy)-K_t(xy^{-1})}{2}
+     =-\sum_\pi d_\pi e^{-c_\pi t}\tr(J_U J_V).\notag
+\end{align}
+All three sums omit the trivial representation. These identities
+follow by expanding the real traces. In particular $L_t\ge0$ for
+every time. The series and their spatial derivatives converge
+normally away from $t=0$.
+
+\begin{lemma}\label{lem:sine}
+Let $\delta=Z_t-1<1$. The difference in \eqref{eq:price} lies
+between
+\begin{equation}\label{eq:reduce}
+ \left(1-\frac{2\delta}{1-\delta}\right)L_t(x,y)
+            -\frac{A_t(x)A_t(y)}{Z_t}
+ \quad\text{and}\quad L_t(x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $J_U^2\le2F_U$ in the positive semidefinite order.
+Thus
+\[
+ |\tr(J_U J_V)|^2\le d_\pi\tr(J_U^2 J_V^2)
+                 \le4d_\pi l_\pi(x,y).
+\]
+By Cauchy--Schwarz in \eqref{eq:positive}, $|S_t|^2\le4\delta L_t$.
+The arithmetic mean of the two heat values exceeds their
+geometric mean by $S_t^2$ divided by the sum of the means.
+Both means are at least $1-\delta$, by the character bound.
+The arithmetic mean minus the right side of \eqref{eq:price}
+is $L_t-A_t(x)A_t(y)/Z_t$. This proves \eqref{eq:reduce}.
+\end{proof}
+
+\section{A strict Casimir comparison}\label{sec:tensor}
+
+\begin{proposition}\label{prop:lower}
+For any two nontrivial irreducible complex representations
+$\pi,\sigma$ there is a finite constant $B_{\pi\sigma}$ with
+\begin{equation}\label{eq:lower}
+ a_\pi(x)a_\sigma(y)
+ \le B_{\pi\sigma}\sum_{c_\lambda<c_\pi+c_\sigma}l_\lambda(x,y)
+                   \qquad(x,y\in G).
+\end{equation}
+It suffices to retain $\pi,\sigma$ and the constituents below
+the indicated threshold in the complexification of the tensor
+product of their underlying real representations.
+\end{proposition}
+
+Use the orthogonal representations on the underlying real spaces
+$V,W$ and keep the notation $\pi,\sigma$. For an orthonormal
+basis $X_i$ of $\lieG$ set
+\[
+ \Omega=\sum_i \dd\pi(X_i)\otimes\dd\sigma(X_i).
+\]
+It is symmetric and commutes with the diagonal action.
+The positive Casimir of $V\otimes_\R W$ is
+\[
+                 (c_\pi+c_\sigma) I-2\Omega .
+\]
+Thus the positive spectral projection $P$ of $\Omega$ selects
+exactly the strictly lower Casimirs.
+
+For a compactness argument we use the following observation
+about vanishing. It will also give an exact decay exponent.
+
+\begin{lemma}\label{lem:compact}
+Fix nontrivial irreducibles $\pi,\sigma$ and a finite set
+$\mathcal S$ of irreducibles. If
+\[
+ a_\pi(x)a_\sigma(y)>0\quad\Longrightarrow\quad
+      \sum_{\lambda\in\mathcal S}l_\lambda(x,y)>0,
+\]
+then $a_\pi(x)a_\sigma(y)\le C\sum_{\mathcal S}l_\lambda(x,y)$
+uniformly for some $C<\infty$.
+\end{lemma}
+
+\begin{proof}
+The differential of every nontrivial irreducible is injective by
+simplicity and connectedness. Its kernel on $G$ is finite and
+central. Near a kernel point $z$ of $\pi$ write $x=z\exp(rX)$
+with $0<r\le r_0$ and $|X|=1$. Replace $x$ by
+$x'=z\exp(r_0 X)$. For sufficiently small fixed $r_0>0$,
+\[
+ \pi(x')\ne I,\qquad a_\pi(x)\le C r^2,\qquad
+ F_{\lambda(x)}\ge c r^2 F_{\lambda(x')}
+                  \quad(\lambda\in\mathcal S).
+\]
+Indeed if $\lambda(z)=I$ use $1-\cos v$ comparable with $v^2$
+on a small interval, on each eigenspace of $\dd\lambda(X)$.
+If $\lambda(z)\ne I$ the scalar action at $z$ gives a uniform
+positive lower bound for $F_{\lambda(x)}$. Finiteness allows
+the same constants in all these comparisons. Away from the
+kernel neighborhoods leave $x$ unchanged and take the scaling
+factor $r^2$ to be one. Make the corresponding replacement for
+$y$ using $\sigma$. The new pair ranges in a compact set avoiding
+both kernels. There the sum in the statement is bounded below
+by a positive constant. The trace of a product of positive
+semidefinite matrices is monotone in each factor, so the two
+scaling factors give the claimed bound at the original pair.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Use $A=I-\pi(x)$, $B=I-\pi(y)$, $C=I-\sigma(x)$,
+$D=I-\sigma(y)$ on the real spaces. Assume $A,D\ne0$.
+By Lemma~\ref{lem:compact} it is enough to detect one strictly
+positive $l_\lambda$. If $AB\ne0$ or $CD\ne0$ this follows
+from \eqref{eq:hs} with $\lambda=\pi$ or $\sigma$.
+Suppose therefore that $AB=CD=0$.
+
+Put $S=\range A$, $R=\range D$. We claim there is a vector in
+$S\otimes R$ with nonzero projection under $P$. Let
+$\mathfrak b=\{H\in\lieG:\dd\pi(H)S=0\}$.
+If $x$ is central then $\pi(x)$ is a nonidentity scalar in
+the original complex representation. Thus $S=V$ and
+$\mathfrak b=0$. Otherwise $\mathfrak b$ lies in the proper
+Lie centralizer of $x$. Indeed $\dd\pi(H)$ for $H\in\mathfrak b$
+is skew, kills $S$ and maps into $S^\perp$, the fixed space of
+$\pi(x)$. Hence it commutes with $\pi(x)$ and injectivity gives
+$\Ad_x H=H$.
+
+For any proper Lie subalgebra $\mathfrak h$ of $\lieG$,
+$\mathfrak h^\perp$ generates $\lieG$ as a Lie algebra.
+In fact $[\mathfrak h,\mathfrak h^\perp]\subset\mathfrak h^\perp$
+by invariance. The generated algebra is therefore a nonzero
+ideal, hence the whole algebra. It follows that
+$\mathfrak b^\perp$ generates $\lieG$. Similarly the annihilator
+$\mathfrak d=\{H:\dd\sigma(H)R=0\}$ lies in a proper Lie
+subalgebra. Thus $\mathfrak b^\perp$ and $\mathfrak d^\perp$
+cannot be orthogonal.
+
+Upon identifying $\lieG$ with its dual, the functionals
+$H\mapsto\langle a',\dd\pi(H)a\rangle$, $a\in S$, $a'\in V$,
+span $\mathfrak b^\perp$. The corresponding functionals for
+$b\in R$, $b'\in W$ span $\mathfrak d^\perp$. Their mutual
+inner products are matrix elements of $\Omega$. Hence for some
+$a\in S,b\in R$, $\Omega(a\otimes b)\ne0$. But
+$\langle a\otimes b,\Omega(a\otimes b)\rangle=0$ by skewness.
+The spectral theorem forces $P(a\otimes b)\ne0$.
+
+Finally for $\tau=\pi\otimes_\R\sigma$, expansion gives
+\begin{align}
+ (I-\tau(x))(I-\tau(y))&=A\otimes D+B\otimes C+E,\label{eq:expand}\\
+ E&=AB\otimes(I-C-D)+(I-A-B)\otimes CD+AB\otimes CD.\notag
+\end{align}
+Here $E=0$. Normality and $AB=0$ imply that the ranges of
+$A,B$ are orthogonal and $B$ kills $S$. Also $A$ maps $S$
+onto itself. Thus the range of the displayed product contains
+$S\otimes R$, by applying it to $S\otimes W$.
+Projecting by $P$ gives a nonzero operator. Upon complexifying
+we find a constituent with $c_\lambda<c_\pi+c_\sigma$ and
+$l_\lambda(x,y)>0$. This completes the proof.
+\end{proof}
+
+\section{Uniformity and the sharp matrix constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a finite family of nontrivial irreducibles with faithful
+direct sum. One may start with a nontrivial irreducible and
+separate its finite kernel by Peter--Weyl. Enlarge the family to
+a finite initial Casimir range $\mathcal F=\{\pi:0<c_\pi\le C_0\}$.
+Then
+\[
+                   \sum_{\pi\in\mathcal F}a_\pi(x)\ge c\,d(e,x)^2
+\]
+for some $c>0$, by faithfulness, the injective differential and
+compactness. For every irreducible,
+$a_\pi(x)\le\tfrac12 d_\pi c_\pi d(e,x)^2$ by integrating along a
+shortest path, since the sum of squared Hilbert--Schmidt norms of
+the infinitesimal actions of an orthonormal basis is $d_\pi c_\pi$.
+For $t\ge1$ the contribution to $A_t$ from outside $\mathcal F$
+is therefore at most a constant times $e^{-C_0 t} d(e,x)^2$,
+using convergence of the differentiated heat trace. Thus
+\[
+ A_t(x)\le C_3\sum_{\pi\in\mathcal F}e^{-c_\pi t}a_\pi(x).
+\]
+Multiply the two estimates for $x,y$ and use
+Proposition~\ref{prop:lower} on every pair. Only finitely
+many strictly positive gaps $c_\pi+c_\sigma-c_\lambda$ occur.
+It follows from \eqref{eq:positive} that
+\begin{equation}\label{eq:small}
+                A_t(x)A_t(y)\le C_4 e^{-\epsilon t}L_t(x,y)
+                         \qquad(t\ge1)
+\end{equation}
+for some $\epsilon>0$. Faithfulness also shows $A_t(x)>0$ for
+$x\ne e$ at every positive time. Thus $L_t(x,y)>0$ for $x,y\ne e$
+at $t=1$ and hence at all positive times by its nonnegative
+expansion. Finally $\delta$ decays exponentially. Apply
+Lemma~\ref{lem:sine}, decreasing $\epsilon$ and increasing $t_0$
+as necessary so that the lower factor is positive.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp}]
+At any time in either theorem the difference in \eqref{eq:price}
+is bounded below by a positive multiple of $L_t$. In turn
+$L_t$ dominates a positive multiple, depending on time, of
+$d(e,x)^2d(e,y)^2$ by \eqref{eq:small} and faithfulness.
+For $0<t<1$ the same assertion follows by comparison of the
+nonnegative coefficients with their values at $t=1$.
+In particular, for $x\ne e$ the comparison remains strict at
+second order in $y=\exp(sY)$ for $Y\ne0$. Taking logs and
+differentiating twice gives for heat from $a$, $x=a^{-1}b$,
+\[
+ \Hess_b\log K_t(a^{-1}\cdot)\ge
+       \frac{\partial_t\log Z_t}{m}\,g_b ,
+\]
+strict on nonzero vectors when $a\ne b$. Indeed at the identity
+the logarithmic Hessian is scalar by invariance and simplicity.
+Its trace is $\partial_t\log Z_t$ by the heat equation and
+inversion symmetry. Taking the trace at $x\ne e$ and adding
+$|\nabla\log K_t(x)|^2$ proves the asserted time derivative.
+
+Every positive solution is heat applied to a nonzero positive
+finite measure $\nu$. To see this take a weak limit of time
+slices along a sequence decreasing to zero, using conservation
+of mass, and apply the heat semigroup at each fixed positive time.
+Integrate \eqref{eq:price} with $x=a^{-1}b$ against $\dd\nu(a)$
+and apply Cauchy--Schwarz for \eqref{eq:mid}. For \eqref{eq:matrix}
+the Hessian of the log of the integral is the average of the
+logarithmic Hessians plus the covariance of the logarithmic
+gradients, with weights $K_t(a^{-1}b)\dd\nu(a)/u(t,b)$.
+Thus either equality, under the conditions in the statement,
+requires $\nu$ supported on $b$. This also suffices.
+\end{proof}
+
+\section{Explicit estimates in the special unitary group}
+\label{sec:explicit}
+
+Now use the metric of Theorem~\ref{thm:su}. Write
+\[
+ U=x,\quad V=y,\quad
+ a=\tr F_U,\quad b=\tr F_V,\quad h=\tr(F_U F_V),\qquad
+ \tau=(n-1/n)t,\quad w=2n e^{-\tau}.
+\]
+We first control the single-point terms. Then we retain just a
+few representations to bound $L_t$ from below.
+
+\begin{lemma}\label{lem:tail}
+Under \eqref{eq:threshold}, with $p=1+5/n^2$,
+\[
+ A_t(x)\le wp\,a,\qquad A_t(y)\le wp\,b,\qquad
+                  \delta\le nwp\le 1/(1000 n^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Write a dominant weight as $\lambda=\sum_{i=1}^{n-1}b_i\omega_i$
+with $b_i\ge0$ integral. Put $m_i=\min(i,n-i)$ and
+$M=\sum m_i b_i$. In the trace metric the fundamental
+representations and their Casimirs satisfy
+\begin{equation}\label{eq:fund}
+ d_i=\binom ni,\qquad
+ c_i=\frac{n+1}{n}i(n-i),\qquad
+ d_\lambda\le\prod_i d_i^{b_i},\qquad
+ c_\lambda\ge\sum_i b_i c_i .
+\end{equation}
+Indeed the highest weight occurs in the tensor product of the
+exterior powers. The Casimir is
+$\langle\lambda,\lambda+2\varrho\rangle$ with
+$\varrho=\sum_i\omega_i$ and
+$\langle\omega_i,\omega_j\rangle=\min(i,j)-ij/n\ge0$,
+as is seen by projecting the first $i$ and first $j$ coordinate
+sums onto the traceless hyperplane.
+
+We also have
+\begin{equation}\label{eq:weight}
+                   a_\lambda(x)\le d_\lambda M^2 a/n .
+\end{equation}
+Each weight monomial in the eigenvalues of $U$ is a product of
+$M$ eigenvalues or their inverses, using the dual exterior power
+when $i>n/2$. For unit complex numbers $v_r$,
+$|1-\prod v_r|^2\le M\sum|1-v_r|^2$. Average over all permutations
+of the eigenvalues before summing the monomials. This preserves
+the character and proves \eqref{eq:weight}.
+
+Put $u_i=d_i^2e^{-c_i t}$ and $B=\sum_i m_i^2 u_i$.
+Then $u_1=n^2 e^{-\tau}\le 1/(8000 n^2)$.
+For $2\le i\le n/2$,
+\[
+ \frac{u_i}{u_1}
+ \le\frac{n^{-2(i-1)+4i(i-1)/(n-1)}}{(i!)^2}
+        e^{-3(i-1)}
+ \le\frac{(2i)^3}{n^2(i!)^2} e^{-3(i-1)} .
+\]
+For the first inequality use
+$c_i/c_1-1=(i-1)(1-i/(n-1))$ and $1-i/(n-1)\ge1/3$.
+For the second multiply the power of $n$ by $n^2$.
+The resulting expression decreases for $n\ge2i$ since
+$\log n/(n-1)$ decreases and $4-2i\le0$. At $2i$ its exponent
+is $2+2(i-1)/(2i-1)<3$.
+The numbers $i^2(2i)^3/(i!)^2$ start at $64$ for $i=2$
+and decrease, by the ratio $(i+1)^3/i^5$.
+Since $64/(e^3-1)<4$, symmetry gives
+\[
+                      B\le 2u_1(1+4/n^2).
+\]
+
+For $l=\sum b_i\ge1$ overcount by all ordered words of length
+$l$ and use $M^2\le l\sum_{r=1}^l m_{i_r}^2$.
+Since $\sum_i u_i\le B$ this gives
+\[
+ \sum_{\lambda\ne0}M^2 d_\lambda^2 e^{-c_\lambda t}
+ \le \sum_{l\ge1}l^2 B^l
+ =\frac{B(1+B)}{(1-B)^3}
+ \le 2u_1(1+5/n^2).
+\]
+For example $(1+B)/(1-B)^3\le1+5B$ here as
+$B\le1/(2000n^2)$. Apply \eqref{eq:weight} for the first
+two estimates and $M\ge1$ for the trace estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:tensor2}
+In the defining representation let
+$\wedge,\mathrm{sym},\mathrm{ad}$ denote the exterior square,
+the symmetric square and the complex adjoint representation.
+Then
+\begin{equation}\label{eq:lowerthree}
+ \min\{l_\wedge,l_{\mathrm{sym}},l_{\mathrm{ad}}/2\}
+           \ \ge\ \big(\sqrt{ab}-6\sqrt{nh}\big)_+^2 ,
+\end{equation}
+where $s_+=\max(s,0)$.
+\end{lemma}
+
+\begin{proof}
+Write $A=I-U$, $B=I-V$. Use either $\tau=U\otimes U$ or
+$\tau=U\otimes\overline U$ to denote the tensor representation
+evaluated at $x$, and similarly at $y$. In the two cases let
+$A',B'$ be respectively $A,B$ or their complex conjugates.
+The leading term of \eqref{eq:expand} is
+$H=A\otimes B'+B\otimes A'$. The remainder can be written
+\[
+ AB\otimes (I-A')(I-B')+(I-A-B)\otimes A'B' .
+\]
+It has Hilbert--Schmidt norm at most $8\sqrt{nh}$ since
+$\|AB\|_{\HS}=2\sqrt h$, the first right factor is unitary
+and $I-A-B=U+V-I$ has operator norm at most three.
+
+For the ordinary tensor square let $Q_\pm$ be the symmetric
+and alternating projections. The swap trace identity
+$\tr(\mathrm{swap}(C\otimes D))=\tr(CD)$ gives
+\[
+ \tfrac14\|H Q_\pm\|_{\HS}^2
+            =ab+\tfrac14|\tr(A^*B)|^2\ \pm 2h .
+\]
+Indeed the four terms of the swap trace of $H^*H$ each equal
+$4h$ by normality. For the conjugate tensor product,
+\[
+ \tfrac14\|H\|_{\HS}^2
+     =2ab+\tfrac12\Rea\big((\tr A^*B)^2\big)
+     \ge2ab-2nh .
+\]
+Here $|\tr A^*B|^2\le n\|A^*B\|_{\HS}^2=4nh$.
+The conjugate tensor product contains just the adjoint and a
+trivial summand, which contributes zero to the displacement.
+Use \eqref{eq:hs}, the triangle inequality and
+$\sqrt{(r-s)_+}\ge\sqrt r-\sqrt s$ for $r,s\ge0$.
+After halving the remainder bound we obtain
+\eqref{eq:lowerthree} in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:su}]
+Suppose $n\ge5$. The defining, exterior square, symmetric square
+and adjoint representations have respective Casimirs
+\[
+ c_1=n-1/n,\qquad c_2=2n-2-4/n,\qquad
+ c_s=2n+2-4/n,\qquad c_a=2n .
+\]
+Use \eqref{eq:fund} and the highest weights $2\omega_1$ and
+$\omega_1+\omega_{n-1}$ for the last two. Count the first three
+with their distinct duals and the adjoint just once. Put
+\[
+ W=n(n-1)e^{-c_2t}+n(n+1)e^{-c_s t}+2(n^2-1)e^{-c_a t}.
+\]
+Then Lemma~\ref{lem:tensor2} and \eqref{eq:positive} give
+\begin{equation}\label{eq:quadratic}
+ L_t\ge w h+W\big(\sqrt{ab}-6\sqrt{nh}\big)_+^2,
+ \qquad w^2 ab\le (w^2/W+36nw)L_t .
+\end{equation}
+The second inequality is Cauchy--Schwarz applied to
+$\sqrt{ab}\le(\sqrt{ab}-6\sqrt{nh})_++6\sqrt{nh}$.
+The crucial comparison retains all three terms of $W$. We have
+\begin{align*}
+ \frac{W}{w^2}
+ &=\tfrac14\left((1-1/n)e^{2(1+1/n)t}
+          +(1+1/n)e^{-2(1-1/n)t}
+          +2(1-1/n^2)e^{-2t/n}\right)\\
+ &\ge 1-\frac1{2n^2}-(1-1/n^2)\frac{t}{n}
+       +\tfrac12(1-1/n)(1+1/n)^2t^2
+ \ \ge\ 1+\frac{32}{n^2}.
+\end{align*}
+In the middle step retain the linear terms and also the quadratic
+term of the positive exponent. In the last use $nt\ge15$.
+
+For $n=4$ use \eqref{eq:quadratic} with $W=6e^{-5t}$ alone,
+since the exterior square is self-dual.
+Then $W/w^2=(3/32)e^{5t/2}>3=1+32/n^2$ in our range.
+Thus in all degrees at least four, Lemma~\ref{lem:tail} gives
+\[
+ A_t(x)A_t(y)\le
+   \left(1+\frac5{n^2}\right)^2
+   \left(\frac1{1+32/n^2}+\frac{36}{4000n^2}\right)L_t
+                   \le(1-5/n^2)L_t .
+\]
+For the last step one may subtract the first product term
+from one to get $(22-25/n^2)/(n^2+32)$ and use $n^2\ge16$.
+
+For $n=3$ order the eigenvalues of $F_U$ decreasingly.
+The first is at most four times the second since on the unit
+circle $|1-z_1|\le|1-z_2|+|1-z_3|$ if $z_1z_2z_3=1$.
+Thus $F_U$ dominates $a/6$ times a rank two projection and
+similarly for $F_V$. These two projections have a common unit
+vector, so $h\ge ab/36$. For $n=2$, $h=ab/2$ since the
+Hermitian parts are scalar. In both cases $L_t\ge (w/2)h$,
+counting the defining representation once. Consequently
+$A_t(x)A_t(y)\le72 w p^2 L_t\le L_t/4$, using
+$w\le1/(4000n^3)$.
+
+Inserting these bounds and the estimate for $\delta$ into
+Lemma~\ref{lem:sine} proves the asserted margin. The strictness
+follows from Theorem~\ref{thm:main}'s proof of positivity of $L_t$
+at every positive time.
+\end{proof}
+
+\section{Sharp decay of the relative error}
+
+The lower Casimir in the tensor comparison gives the exact
+worst-case exponent for the additive approximation. Write
+$D_t(x,y)$ for the left side of \eqref{eq:price} minus its right
+side, and set
+\[
+       E_n(t)=\sup_{x,y\ne e}\left(1-\frac{D_t(x,y)}{L_t(x,y)}\right)
+\]
+on $\SU(n)$ with the same normalization.
+
+\begin{theorem}\label{thm:optimal}
+For each fixed $n\ge4$,
+\begin{equation}\label{eq:optimal}
+ E_n(t)\sim \frac{4n}{n-1}(1+\mathbf 1_{\{n=4\}})
+                    e^{-(2+2/n)t}\qquad(t\to\infty).
+\end{equation}
+Any two nonidentity matrices supported on disjoint coordinate
+blocks attain this asymptotic.
+\end{theorem}
+
+\begin{proof}
+Write $W_0=n(n-1)e^{-c_2t}/(1+\mathbf 1_{\{n=4\}})$.
+Use \eqref{eq:quadratic} with $W_0$ throughout. For fixed $n$
+one has $A_t(x)=w a(1+o(1))$ uniformly off the identity,
+by \eqref{eq:weight} and the spectral gap after the defining
+representation and its dual. The convergent majorant in
+Lemma~\ref{lem:tail} justifies the limit. Thus
+\[
+ 1-\frac{D_t}{L_t}
+ \le (1+o(1))(w^2/W_0+36nw)+\frac{2\delta}{1-\delta}.
+\]
+Since $\delta=O_n(w)$ and $c_1>2c_1-c_2=2+2/n$,
+this gives the claimed upper asymptotic.
+
+For disjoint supports take $U$ and $V$ acting nontrivially
+in the first two and last two coordinates respectively.
+Then $h=0$, $AB=0$ and $\tr A^* B=0$ in the notation of
+Lemma~\ref{lem:tensor2}. The remainder there vanishes and
+$l_\wedge=ab$. The only Casimir levels through $c_2$ besides
+zero come from the defining and exterior square representations
+and their duals. Indeed two fundamental summands already cost
+at least $2c_1>c_2$, and the single ones are listed in
+\eqref{eq:fund}. Hence $L_t\sim W_0 ab$.
+Since $1-D_t/L_t\ge A_t(x)A_t(y)/(Z_t L_t)$ this yields
+the matching lower asymptotic for each such pair. The same
+calculation applies to larger disjoint blocks.
+\end{proof}
+
+\subsection*{The exponent for every simple Lie algebra}
+Keep $D_t$ as above and write $E_G$ for the same supremum on
+a general group in Theorem~\ref{thm:main}. For $x,y\ne e$ set
+\begin{align*}
+ \alpha(x)&=\min\{c_\pi:a_\pi(x)>0\},\\
+ \gamma(x,y)&=\min\{c_\lambda:l_\lambda(x,y)>0\},\\
+ \epsilon_G&=\min_{x,y\ne e}
+           \big(\alpha(x)+\alpha(y)-\gamma(x,y)\big).
+\end{align*}
+These quantities use only finitely many representations.
+Indeed $\alpha\le C_0$ for a faithful initial family as in
+Section~4, and Proposition~\ref{prop:lower} gives
+$\gamma(x,y)<\alpha(x)+\alpha(y)$. Thus the last minimum exists
+and is strictly positive.
+
+\begin{theorem}\label{thm:exponent}
+The product $e^{\epsilon_G t}E_G(t)$ is bounded above and bounded
+away from zero as $t\to\infty$.
+\end{theorem}
+\begin{proof}
+For any nontrivial $\pi,\sigma$, positivity of
+$a_\pi(x)a_\sigma(y)$ implies
+$\gamma(x,y)\le c_\pi+c_\sigma-\epsilon_G$.
+Lemma~\ref{lem:compact} therefore gives \eqref{eq:lower} with
+the sum restricted to $c_\lambda\le c_\pi+c_\sigma-\epsilon_G$.
+Now the proof of \eqref{eq:small} applies with
+$\epsilon=\epsilon_G$. Also $\epsilon_G$ is at most the first
+positive Casimir, by taking $x=y$ detected at that level.
+Consequently the $\delta$ term in Lemma~\ref{lem:sine}
+decays at least as fast. This gives the upper bound.
+
+At a fixed minimizing pair the first nonzero terms in the
+positive sums \eqref{eq:positive} give
+\[
+ 1-D_t/L_t\ \ge\ \frac{A_t(x)A_t(y)}{Z_t L_t(x,y)}
+               \ \sim\ c(x,y)e^{-\epsilon_G t}
+\]
+for a strictly positive $c(x,y)$. This proves the lower bound.
+\end{proof}
+
+\subsection*{Scope and disclosure}
+All arguments are analytic. The repository includes checks of
+the tensor identities and the uniform estimates, together with
+direct character evaluations. AI generated the arguments, text
+and accompanying checks. This research draft awaits independent
+peer review.
+
+\begin{thebibliography}{99}
+\bibitem{R} C.~Caruso, \emph{A sharp matrix heat inequality and a
+question of Price in compact rank one}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{revision \texttt{7ef6707}}.
+\bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for
+Brownian motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
+\bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306},
+Section~5, equation~(2) and Appendix~B.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\end{thebibliography}
+\end{document}

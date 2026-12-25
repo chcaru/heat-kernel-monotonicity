@@ -213,6 +213,20 @@ precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
 classification. Review the passage to strictness for infinite
 products and the orientation of the partial turn independently.
 
+### Price’s heat inequality on compact Lie groups at large times
+
+[Paper](paper/price-groups.pdf) · [Source](paper/price-groups.tex) · [Proof and checks](results/price-groups.md)
+
+A priority for independent review as a separate representation
+theory and heat kernel paper. Its result on [Price’s question](https://arxiv.org/pdf/1612.07306#page=7)
+holds for all pairs at sufficiently large times. It is independent
+of the rank-one argument and the winding papers. Check Lemma 3.2
+near nonidentity kernel points, the passage from skew infinitesimal
+actions to a positive spectral projection, and the representation
+counts for SU(4). The uniform relative error and its optimal
+exponent distinguish the result from a pointwise late-time expansion.
+Compare any new work on sharp matrix Harnack estimates before submission.
+
 ### Positive interpolation of central heat values
 
 [Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)
@@ -543,8 +557,9 @@ and the interval primitives they import.
   Does the order of the peaks persist for 1 ≤ k ≤ εn?
 - Can the [central comparison](paper/central-heat.pdf) on SU(n)
   use the heat samples of the group itself in place of the flat
-  torus samples? Does the group midpoint inequality hold at
-  all central shifts?
+  torus samples? Does the [group four-point inequality](paper/price-groups.pdf)
+  extend from large times to the whole positive axis in higher rank,
+  even just at central shifts?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

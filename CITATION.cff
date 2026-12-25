@@ -30,7 +30,10 @@ abstract: >-
   trajectories, quantitative majorization, a limiting Markov generator,
   recovery of endpoints from circle heat zeros, positive interpolation
   on coroot tori, strictly positive jump rates on the center,
-  bounds on central log ratios and their gradients, a strictness criterion
+  bounds on central log ratios and their gradients, a large-time
+  proof of Price's four-point inequality on compact connected groups
+  with simple Lie algebra, its sharp matrix Harnack bound,
+  the optimal error exponent, a strictness criterion
   for Hurwitz minors, signed heat minors, ordered minima for corrected
   special unitary edge profiles and a projection preserving their foot slopes,
   an angular estimate and a comparison of two heat times giving a

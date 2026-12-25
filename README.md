@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Price at large times](paper/price-groups.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -66,6 +66,20 @@ and [reproduction steps](lean/README.md#build-and-audit). Check the
 `python verify/check_first_foot.py` from this directory. A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
 SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
+
+### Price’s inequality on compact Lie groups at large times
+
+[Paper](paper/price-groups.pdf) · [Source](paper/price-groups.tex) · [Proof and checks](results/price-groups.md)
+
+For every compact connected group with simple Lie algebra and
+bi-invariant metric, the four-point heat inequality in
+[Price’s question](https://arxiv.org/pdf/1612.07306#page=7)
+holds for all pairs at sufficiently large times. The proof uses
+a strict Casimir comparison in a real tensor product. It yields
+the sharp matrix Harnack coefficient, with equality cases.
+On SU(n) in the trace metric, (n−1/n)t ≥ 4 log n + 9 suffices.
+Disjoint coordinate blocks give the exact leading worst-case
+relative error of the character estimate in degrees n ≥ 4.
 
 ### Positive interpolation of central heat values
 
