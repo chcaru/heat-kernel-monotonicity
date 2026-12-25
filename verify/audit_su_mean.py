@@ -1,4 +1,4 @@
-"""Numerical consistency checks for the all-time first-foot argument.
+"""Numerical consistency checks for the all-time argument at a projected point on a central edge.
 
 Run from the root with Python 3.12, python-flint 0.9.0 and mpmath 1.3.0.
 The Gaussian lifts, image sums and Fourier integrals are truncated.
@@ -7,38 +7,46 @@ No result of the script is used in the proof.
 from audit_su_central_order import coefficients, working_array, mp, ctx
 
 
-def check(n, time, nodes, weights):
+def check(n, time, nodes, weights, label=1, fraction=1):
     mp.dps = 65
     ctx.prec = 610+2*n*time
     T = mp.mpf(time)
     m = n-1
-    D = mp.mpf(1)/m
+    assert 0 < 2*label < m and 0 < fraction <= 1
+    D = mp.mpf(label)*fraction/m
+    offset = label-1
+
+    def at_center(func):
+        return lambda i: func(i+offset)
+
     jet = [mp.mpf(0)]*m
     X, velocity, _, _, _ = working_array(jet+[D], T)
-    c = (X(0)+X(1))/2
     q = (X(-1)+X(0))/2
+    X, velocity = at_center(X), at_center(velocity)
+    c = (X(0)+X(1))/2
     upper = X(1)
     K = int(30*n/T)+2*n
     indices = range(-K, K+1)
     eps = mp.mpf('1e-14')
     tol = mp.mpf('2e-17')
 
-    # Center the Laurent series at coefficient one. Keep the tilt fixed
+    # Center the Laurent series at the target coefficient. Keep the tilt fixed
     # while changing D. Raw Wronskian coefficients give kappa = 1.
     def data(a, angle=D):
         A, AT, _ = coefficients(jet+[angle]*a, T)
         r = m+a
 
         def coeff(shift):
-            k = 1+shift
+            k = label+shift
             j = k % r
             return A[j]*mp.exp(c*shift-T*((k+a*angle)**2-(j+a*angle)**2)/r)
 
-        return {j0: coeff(j0) for j0 in indices}, AT[1]/A[1]
+        return {j0: coeff(j0) for j0 in indices}, AT[label]/A[label]
 
     H, A, V = [data(a)[0] for a in range(3)]
     plus, fplus = data(1, D+eps)
     minus, fminus = data(1, D-eps)
+    # j - E[L_j] follows directly from the uncorrected coefficient.
     direct = -((fplus-fminus)/(2*eps)+2*D)/2
     assert direct > 0
     Jp = {j0: (minus[j0]/minus[0]-plus[j0]/plus[0])/(2*eps)
@@ -46,7 +54,7 @@ def check(n, time, nodes, weights):
 
     # Reconstruct the original mean independently by differencing the
     # Stein kernels. Use the upper sum on the left, lower sum on the right.
-    Y = working_array(jet, T)[0]
+    Y = at_center(working_array(jet, T)[0])
     def tau(values, i):
         w = mp.exp(Y(i)-c)
         p = {k: v*w**k for k, v in values.items()}
@@ -90,7 +98,7 @@ def check(n, time, nodes, weights):
     # the increment of the left-side normalized phase deficit.
     previous_gap = previous_right = mp.mpf(0)
     for t in angles:
-        floor = D*T/2*mp.fsum(1/(mp.cosh((2*j+1)*T)+mp.cos(t))
+        floor = (2*label-1-(n-2)*D)*T/2*mp.fsum(1/(mp.cosh((2*j+1)*T)+mp.cos(t))
                               for j in range(-K, K))
         gap = (-phase(X, t, q)-t/2)/mp.sin(t)-floor
         right = (phase(X, t, upper)-t/2)/mp.sin(t)
@@ -98,7 +106,7 @@ def check(n, time, nodes, weights):
         previous_gap, previous_right = gap, right
 
     # Test the real-period multiplier and additive drift away from
-    # the poles. Jp is J' and P is centered at coefficient one.
+    # the poles. Jp is J' and P is centered at the target label.
     def P(z):
         return eval_series(A, z)/A[0]
 
@@ -169,7 +177,7 @@ def check(n, time, nodes, weights):
 
     coefficient_error = max(abs(minor[k]-rhs(k)) for k in minor)
     assert coefficient_error < tol, (n, time, coefficient_error)
-    Z = working_array(jet+[D, D], T)[0]
+    Z = at_center(working_array(jet+[D, D], T)[0])
     assert all((Z(i)+Z(1-i))/2 < c for i in range(n+1))
 
     # Laurent extraction for d_i and direct regular parts at each zero.
@@ -181,21 +189,22 @@ def check(n, time, nodes, weights):
     def b(i):
         correction = mp.fsum(1/mp.expm1(X(i)-X(i-k))
                              - 1/mp.expm1(X(i+k)-X(i)) for k in range(1, K+1))
-        return velocity(i)/2-(i+D+mp.mpf('.5')+correction)/n
+        return velocity(i)/2-(i+offset+D+mp.mpf('.5')+correction)/n
 
     B = [b(i) for i in range(n)]
     assert abs(mp.fsum(B)) < tol
-    primitive = [mp.fsum(B[:i]) for i in range(n)]
+    original = [B[(i-offset) % n] for i in range(n)]
+    primitive = [mp.fsum(original[:i]) for i in range(n)]
     order = [(-1 if i % 2 else 1)*((i+1)//2) for i in range(n)]
     assert all(primitive[i] <= primitive[j]+tol for i, j in zip(order, order[1:]))
     # The CDF mixture uses single-site vacancies. Its mean agrees
     # with that of an auxiliary mixture of exponent laws. Compare
-    # both directly to the differentiated Stein kernel at label 1.
+    # both directly to the differentiated Stein kernel at the target label.
     d = [mp.mpf(0)]*n
     regular = mp.mpf(0)
     for i in indices:
         di = weight(i)
-        regular += di*(n*(velocity(i)/2-B[i % n])-D-1)
+        regular += di*(n*(velocity(i)/2-B[i % n])-D-label)
         d[i % n] += di
         for j in sites:
             empty[j] += di/(1+mp.exp(X(i)-Y(j)))
@@ -204,13 +213,14 @@ def check(n, time, nodes, weights):
     cdf_error = max(abs(empty[j]-cdf[j+tail-1]) for j in sites)
     assert cdf_error < tol, (cdf_error, empty)
     discrepancy = abs(exponent_cdf-cdf[tail])
-    if n == 4 and time == 7:
+    if n == 4 and time == 7 and fraction == 1:
         assert discrepancy > mp.mpf('1e-8')
     assert abs(mp.fsum(d)+eta-1) < tol
     assert abs(2*regular+hmass+vmass) < tol
     periodic = mp.fdot(B, d)
     assert periodic > 0
     split = (m*vmass-(n+1)*hmass)/(2*n)+periodic
+    split += (1-eta)*(label-m*D)/n
     assert abs(direct-split) < tol, (direct, split)
 
     # Independent integration on the real contour. Use the graph from
@@ -253,7 +263,7 @@ def check(n, time, nodes, weights):
 
     # Force the possible adverse ordering at the extreme right boundary.
     # It need not occur on the actual contour.
-    if n == 4:
+    if n == 4 and fraction == 1:
         L = X(1)-X(0)
         S = X(2)-X(1)
         k = (3+2*mp.sinh(L/2)**2)/(2*mp.sinh(L/2)**4)
@@ -265,12 +275,13 @@ def check(n, time, nodes, weights):
                  for row in cuts]
             assert a[0] < a[2] < a[1] and mp.fdot(B, a) > 0
 
-    print("n", n, "T", time, "deficit", mp.nstr(direct, 10),
+    print("n", n, "j", label, "D", mp.nstr(D, 5), "T", time, "deficit", mp.nstr(direct, 10),
           "periodic", mp.nstr(periodic, 8), "law error", mp.nstr(abs(law-direct), 3),
           "contour error", mp.nstr(error, 3), "CDF error", mp.nstr(cdf_error, 3),
           "minor error", mp.nstr(coefficient_error, 3),
           "drift error", mp.nstr(drift_error, 3),
-          "auxiliary CDF difference at 1", mp.nstr(discrepancy, 5), flush=True)
+          "auxiliary CDF difference", mp.nstr(discrepancy, 5), flush=True)
+    return direct, periodic, eta
 
 
 if __name__ == "__main__":

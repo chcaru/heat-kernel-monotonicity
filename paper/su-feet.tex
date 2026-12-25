@@ -1,0 +1,1027 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat at all projected points on consecutive central edges of SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat on consecutive central edges]{Heat at all projected points on consecutive central edges of $\SU(n)$}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
+\keywords{Heat kernel, cut locus, special unitary group, winding number,
+Calogero--Moser system}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\coef}[1]{[w^{#1}]}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\ord}{\mathcal C}
+
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hh}{\overline H}
+\newcommand{\vv}{\overline V}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lx}{\mathcal L}
+\newcommand{\ga}{\mathfrak a}
+\newcommand{\bv}{\mathfrak b}
+\begin{abstract}
+On the special unitary group we determine the sign of a mixed
+derivative of the logarithm of the heat kernel at the orthogonal
+projection of the identity vertex onto every edge between consecutive
+nonidentity vertices of the Weyl alcove. These points form the nonidentity center of the embedded
+special unitary group of the preceding degree. The sign is strict
+at every positive time except at the midpoint fixed by inversion. On each
+side with strict sign we obtain an inequality on a whole segment
+after removing the Gaussian for a shortest lift. The proof extends
+a comparison of conditional winding means. We prove interlacing
+between consecutive degrees and bound the cost of every reversal
+of reflected weights by integrating a differential inequality for
+a block of zeros. The estimates are uniform in the degree.
+\end{abstract}
+\maketitle
+
+\section{The projected points}
+
+Let $K_t$ be the heat kernel from the identity of $\SU(n)$,
+with metric $-\tr(XY)$, generator $\Delta$ and Haar probability.
+Put $T=\pi^2/t$, $m=n-1$ and $z=e^{2\pi i/n}I$. For
+$1\le j\le m-1$ consider the edge from $z^j$ to $z^{j+1}$,
+\[
+ F_j(D)=K_t\left(z^j\exp(2\pi i D
+             \diag(1/n,\ldots,1/n,-m/n))\right),\qquad 0\le D\le1 .
+\]
+The $T$ dependence is implicit. Write $a=(j+D)/n$. In turns, a
+shortest traceless lift has $j$ entries $a-1$, then $m-j$ entries
+$a$, then $a-D$. Its spread is one, so for any integer change $k$
+of sum zero the increase in squared norm is at least
+$\sum_i(k_i^2-|k_i|)\ge0$, by subtracting the midrange in the
+cross term. Its squared norm is
+\[
+ j+D^2-\frac{(j+D)^2}n
+   = \frac{j(m-j)}{m}+\frac mn(D-p_j)^2,
+ \qquad p_j=\frac jm .
+\]
+Thus $p_j$ is the foot of the perpendicular from the identity
+vertex to this edge. Since $a=p_j$ there, the group element at the
+foot is $\diag(e^{2\pi i j/m}I_m,1)$. These points form the
+nonidentity center of the standard embedded $\SU(n-1)$, and
+the edge direction is normal to that subgroup.
+Define
+\[
+ \Ft_j(D)=\exp\left(\frac{Tm}{n}(D-p_j)^2\right) F_j(D) .
+\]
+Up to a factor independent of $D$ this removes the Gaussian for
+the shortest lift.
+
+\begin{theorem}\label{thm:main}
+For all $n\ge4$, $T>0$,
+\begin{align}
+ \partial_T\partial_D\log\Ft_j(D)&<0
+ &&(1\le j<m/2,\quad 0<D\le p_j),\label{eq:whole}\\
+ \partial_T\partial_D\log\Ft_j(D)&>0
+ &&(m/2<j\le m-1,\quad p_j\le D<1).\notag
+\end{align}
+In particular at $D=p_j$,
+\begin{equation}\label{eq:signs}
+ \sgn\big(\partial_T\partial_D\log F_j\big)
+ =\sgn\big(\partial_D\log F_j\big)=\sgn(2j-m) .
+\end{equation}
+This includes the zero for odd $n$ at $j=m/2$.
+\end{theorem}
+
+Indeed $F_{m-j}(1-D)=F_j(D)$ by inversion, with the same
+relation for $\Ft$, and the slope tends to zero as $T\downarrow0$
+by smooth convergence of heat to one. Thus it suffices to prove
+\eqref{eq:whole}. Inversion also gives the zero in degree three.
+The derivatives in \eqref{eq:signs} are taken before evaluation.
+The sign on a segment in \eqref{eq:whole} is for the corrected
+quantity, and the correction to the mixed derivative is nonzero
+away from $p_j$.
+
+For the question of decrease along minimizing geodesics
+\cite{ACMM,BM}, there are two consequences. For $0\le D_1<D_2\le p_j$
+on a left edge $j<m/2$, the ratio $\Ft_j(D_2)/\Ft_j(D_1)$ is
+strictly decreasing from one in $T$. Also, each such edge gives
+a strict rise along a shortest ray for every $t$. In fact the
+derivative with respect to dilation at the displayed lift is
+$(D-p_j)\partial_D F_j$. To see this, average the direction over
+permutations of its first $m$ entries, which all represent the same
+point modulo one turn. For $D<p_j$ close enough to $p_j$ the
+derivative is strictly positive. By continuity there is an interval
+of strict increase at radii strictly below one. The argument on
+the other side uses $D>p_j$. In particular, the sign at one
+edge from \cite{M} persists right up to the last edge before
+the symmetry boundary, even when $j$ grows with $n$.
+
+We use the determinant identities of \cite{N,M} and the contour
+of \cite[Section 6]{M}. Section~\ref{sec:law} states the reduction
+with the coefficient index made explicit. Two difficulties arise
+when it moves. A lower phase bound now compares rows of different
+degrees. We prove an interlacing theorem for these rows. Also,
+several pairs of reflected weights can simultaneously have the
+wrong order. Sections~\ref{sec:blocks}--\ref{sec:sum} control all
+of them by the same block estimate. The only split in the parameter
+estimates is between a quantitative bound near the uniform grid
+and its continuation by monotonicity of the gaps.
+
+\section{The winding reduction}\label{sec:law}
+
+We give the definitions, including the choice of annulus. For
+$a=0,1,2$ take $r=m+a$ turns $y_i$ consisting of $m$ zeros and
+$a$ copies of $D$. Use confluence in
+\[
+ P_a(w)=\frac{\det\left[\sum_{k\in\Z}
+ ((-1)^{r-1}w)^k(k+y_i)^b e^{-T(k+y_i)^2}\right]_{0\le i,b<r}}
+ {\prod_{i<l}\sin\pi(y_l-y_i)},\quad
+ H=P_0,\quad A=P_1,\quad V=P_2 .
+\]
+For $U=H,A,V$ use subscripts for coefficients, $E=w\partial_w$,
+$h_U(x)=(E\log U)(e^x)$, and $Y_i,X_i,Z_i$ respectively for
+the logarithms of the absolute values of the zeros, $i\in\Z$.
+We use the following facts from \cite[Appendix A]{M}. The
+coefficients are positive, and $A_j$ is a positive factor
+depending only on $T,n$ times $e^{-T(j+D)^2/n}F_j(D)$. For
+the row $x$ of $P_a$,
+\begin{align}
+ &x_i<x_{i+1},\qquad x_{i+r}=x_i+2T,\qquad
+ \sum_{i=0}^{r-1} x_i=(r+2aD)T,\label{eq:trace}\\
+ &P_a(w)=C w^j\prod_{i<j}(1+e^{x_i}/w)
+                   \prod_{i\ge j}(1+we^{-x_i}),\qquad C>0 .\notag
+\end{align}
+There are no further zeros in $\C^*$. We will also use
+$\partial_D X_i>0$ for $0<D<1$ from the neighboring minor
+identity of \cite[Appendix B]{M}.
+
+The winding statistic $L_j$ of \cite[Theorem 9.1]{N} is determined by
+\[
+ \Pr(L_j\le i)=-\partial_D\sum_{k\le j}
+     (h_A(Y_i)-k)\frac{A_k}{A_j}e^{(k-j)Y_i}.
+\]
+It has full support on $\Z$ and exponentially decreasing tails.
+The mixed identity in that theorem gives
+\begin{equation}\label{eq:mean}
+ \tfrac12\partial_T\partial_D\log\Ft_j
+ =\E L_j-\tfrac mn(j+D)+\tfrac{mD-j}{n}
+ =\E L_j-j .
+\end{equation}
+In particular our comparison concerns the same law off the foot.
+
+Use $X_{j-1}<\log|w|<X_j$ for all coefficient extractions below.
+Put
+\[
+ G=\partial_D\log A,\qquad G_j=\partial_D\log A_j,\qquad
+ \phi_i=(1+w e^{-X_i})^{-1},
+\]
+\[
+ \lx(f)=\frac{\coef j(A f)}{A_j},\qquad
+ d_i=-\lx((G-G_j)\phi_i).
+\]
+The index on $G_j$ indicates a logarithmic derivative of a
+coefficient. With $W=A^2(1+EG)=\kappa H(-w)V(-w)$, $\kappa>0$,
+put $Q=(-1)^j W(-w)/A(-w)$, $\eta=Q_j/A_j$.
+Tilt the positive series $H,V,(-1)^j/A(-w)$ at a common
+positive argument in the annulus and condition their independent
+exponents to sum to $j$. Subtract $j$ from each of the first two
+conditional means and denote the results by $\hh,\vv$. The tilt cancels.
+
+As in \cite[Section 2]{M}, put $c_0(y)=1/(e^y-1)$ for $y>0$ and set
+\begin{align}
+ g_i&=i+\tfrac12+
+ \sum_{k\ge1}\big(c_0(X_i-X_{i-k})-c_0(X_{i+k}-X_i)\big),\notag\\
+ b_i&=\tfrac12\dot X_i-\frac{g_i+D}{n},\qquad
+ u_i=\dot X_i-\frac{2i+1+2D}{n}.\label{eq:b}
+\end{align}
+Dots denote $T$ derivatives. Both $b,u$ have period $n$ and sum
+zero over a period.
+
+\begin{proposition}\label{prop:split}
+In this notation $d_i>0$, $\eta>0$, $\eta+\sum d_i=1$ and
+\begin{equation}\label{eq:split}
+ j-\E L_j=
+ \frac{\eta}{2n}\big((n-1)\vv-(n+1)\hh\big)
+ +\sum_{i\in\Z} d_i b_i+(1-\eta)\frac{j-mD}{n}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The probability mixture in \cite[Section 9]{N} gives the weight
+statements and
+\[
+ \E L_j-j=\eta\hh+\sum_i d_i(h_H(X_i)-j).
+\]
+For the first mean this sums the individual conditional
+vacancies of the factors in $H$, as in \cite[Section 2]{M}.
+The partial fraction identity of that section is
+$2\sum_i d_i(g_i-j)=-\eta(\hh+\vv)$.
+Indeed replace the three products by $w^{1-j}$ times themselves
+and shift all labels by $j-1$. This replaces $g_i$ by $g_i+1-j$
+at the same site and the extraction by coefficient one.
+The adjacent equation $\dot X_i/2=g_i+D-h_H(X_i)$ gives
+\[
+ h_H(X_i)-j=\tfrac mn(g_i-j)-b_i+\tfrac{mD-j}{n},
+\]
+which proves the formula. Absolute convergence follows from
+the geometric tails of the weights and linear growth of $g_i$.
+\end{proof}
+
+For the rest of the proof of Theorem~\ref{thm:main} we assume
+$1\le j<m/2$, $0<D\le j/m$. In particular $2D<1$.
+
+\section{Reflection and comparison across degrees}\label{sec:rows}
+
+Here are the motion facts we need. For a row $x$ as in
+\eqref{eq:trace}, \cite[Appendix A]{M} gives
+\begin{equation}\label{eq:cm}
+ \ddot x_i=\sum_{l\ne i} f(x_l-x_i),\qquad
+ f(v)=\frac{\cosh(v/2)}{\sinh^3(v/2)},\qquad
+ f(v)=4\sum_{k\ge1} k^2e^{-kv}\quad(v>0).
+\end{equation}
+The sum is over all integer labels. The initial positions vanish,
+the initial velocities are $(2i+1+2aD)/r$ and the terminal ratios
+$x_i/T$ for $0\le i<r$ tend to $1+2y_i$ at infinity.
+
+For $X$ and $-1/2\le b\le(n-2)/2$, $2b\in\Z$, consider
+the reflected centers
+\[
+ w_l^b=(X_{b-l}+X_{b+l})/2,\qquad
+ 0\le l\le n/2,\quad b+l\in\Z .
+\]
+We recall \cite[Lemma 3.1]{M}. If the terminal ratios of these
+centers are nonincreasing in $l$, so are the centers at every
+$T$. Over each initial block of pairs the sums of accelerations,
+$u_i$ and $b_i$ are nonnegative, and the sum of $g_i-i-1/2$
+is nonpositive. A singleton is counted once. The signs reverse
+at the opposite center $b+n/2$, or for reversed terminal order.
+Indeed, with $k=b+l$ the terminal ratios in this range are
+\[
+ \one_{\{k\le 2b\}}+D\one_{\{k=2b+1\}}+D\one_{\{k=n-1\}},
+\]
+a nonincreasing list. We use the same comparison at $D=0$ and
+in size $m$ for $Y$. In particular each site has acceleration
+of constant weak sign, nonnegative for $0\le i\le(n-2)/2$
+and nonpositive for the remaining sites in the period.
+Thus the velocities also tend to $1+2y_i$ at infinity, by
+monotonicity and the terminal ratios.
+
+\begin{lemma}\label{lem:gaps}
+For each $i$, $X_{i+1}-X_i$ is nondecreasing in $T$.
+\end{lemma}
+\begin{proof}
+Write $v_i=\dot X_i$, $v_{i+n}=v_i+2$. Differentiation gives
+\[
+ v''=\mathcal H v,\qquad
+ (\mathcal H v)_i=\sum_{l\ne i}(-f'(X_l-X_i))(v_i-v_l).
+\]
+On the first period this is an affine map whose linear part on
+periodic increments is positive semidefinite, by symmetry of the
+weights. Let $P$ be Euclidean projection onto the closed convex
+set of nondecreasing lists with this extension rule. If $a=Pv$
+and $a_i=a_{i+1}$, then $(\mathcal H a)_i\ge(\mathcal H a)_{i+1}$.
+Indeed every term to the left has nonnegative value and greater
+weight at $i$, and every term to the right has nonpositive value
+and greater weight at $i+1$. The tied terms vanish. This includes
+a tie across the cut.
+
+Consequently $a-\epsilon\mathcal H a$ belongs to the set for
+all sufficiently small $\epsilon>0$. Projection gives
+$\langle v-a,\mathcal H v\rangle\ge\langle v-a,\mathcal H a\rangle
+\ge0$. The squared distance to the set is therefore convex in
+$T$. For instance its second symmetric difference is bounded
+below by the inner product of $2(v-a)$ with the second symmetric
+difference of $v$, by the supporting plane inequality. Equivalently
+one can differentiate the squared distance, whose gradient is
+Lipschitz, twice almost everywhere. The distance tends to zero
+at both ends by the endpoint velocities. This proves the claim.
+\end{proof}
+
+We next compare degrees without a displacement. Denote the
+size $d$ row with all turns zero by $W^{(d)}$.
+
+\begin{theorem}\label{thm:interlace}
+For every $d\ge1$, $T>0$,
+\[
+ W^{(d+1)}_i<W^{(d)}_i<W^{(d+1)}_{i+1}
+                   \qquad(0\le i<d).
+\]
+\end{theorem}
+\begin{proof}
+Write $W=W^{(d+1)}$ and $Y=W^{(d)}$ during this proof. Both
+lists in one period are symmetric about $T$ by reciprocity and
+\eqref{eq:trace}. Their first sites are positive since the preceding
+ones are their negatives. In the half interval $(0,T)$ a pair
+$h,2T-h$ contributes at $x$ the force
+\[
+ P(h-x)-P(h+x),\qquad P(v)=\sum_{k\in\Z} f(v+2kT).
+\]
+Here $P(T)=0$, $P$ decreases on $(0,2T)$, and $K=-P'$ is
+positive and strictly decreasing on $(0,T)$. This last assertion
+follows by pairing the exponential images at $v$ and $2T-v$,
+using \eqref{eq:cm}. For $h\ne x$ the two partials of the pair
+force, in $x$ and $h$ respectively, are
+\[
+ K(h-x)+K(h+x),\qquad -K(h-x)+K(h+x)\le0 .
+\]
+The inequality follows from $|h-x|\le\min(h+x,2T-h-x)$.
+At a largest positive difference of matched positions the
+difference of each matched force is positive. Indeed interpolate
+linearly between the two lists, keeping $T$ fixed. The source
+increment is at most the positive target increment, and the
+sum of the partials is positive. At a smallest negative difference
+the signs reverse. The contribution from the target's own
+reflection is $-P(2x)$ and increases strictly. The images of
+the target itself cancel. A singleton at $T$ contributes the
+increasing positive function $P(T-x)$.
+
+For clarity, a source pair strictly to the right in the half
+interval contributes at least $2P(T-x)$, by increasing $h$
+to $T$. A source pair strictly to the left contributes a negative
+amount, by starting at $h=0$ and increasing $h$. Match first
+$W_i$ with $Y_i$ in the open half interval.
+If $d=2q$, the larger row has one extra singleton at $T$.
+If $d=2q+1$, its extra right pair replaces the smaller row's
+singleton. In either case at a positive maximum $W_i-Y_i$
+the second derivative is strictly positive.
+
+Now match $W_{i+1}$ with $Y_i$ while both are in $(0,T)$.
+There is an extra left pair in $W$. For $d=2q$ one right pair
+in $Y$ is replaced by the singleton in $W$. For $d=2q+1$
+the singleton in $Y$ is removed. At a negative minimum of
+$W_{i+1}-Y_i$ the second derivative is strictly negative.
+The comparisons against or across $T$ that are omitted in
+these matchings follow from the positions alone.
+
+Every difference under consideration vanishes at zero and is
+$o(T)$ at infinity. Subtract $\epsilon T$ from the differences
+whose positive maxima are excluded, and apply the same argument
+to the negatives for the other matching. Any positive maximum
+over time and the finite list would be interior, contradicting
+the strict second derivative. Let $\epsilon\downarrow0$.
+At an interior tie the same argument works even with zero
+target increment, since the unmatched sources give a strict
+sign. Reflection completes the proof.
+\end{proof}
+
+\section{The conditional signs and contour}\label{sec:angles}
+
+Set
+\[
+ c=(X_{j-1}+X_j)/2,\quad a_*=(X_j-X_{j-1})/2,\quad
+ q_*=(X_{-1}+X_0)/2,\quad r_*=X_j .
+\]
+The innermost center at $j-1/2$ is convex, with initial
+speed $2(j+D)/n\ge2D$ and terminal ratio one. Hence
+$\dot c>2D$ at every positive time. Equality would imply
+linearity with slope $2D$ on an interval starting at zero and
+then everywhere, by analyticity of the simple zeros. Likewise $q_*\le DT$
+by convexity and its terminal ratio.
+
+\begin{proposition}\label{prop:means}
+One has $\hh<0<\vv$.
+\end{proposition}
+\begin{proof}
+Let $\Phi_U(x,\theta)$ be the continuous argument of
+$U(e^{x+i\theta})$ starting at zero on the positive axis, and put
+$\psi_U(\theta)=\Phi_U(c,\theta)-j\theta$. We claim that for
+$0<\theta,\varphi<\pi$,
+\begin{equation}\label{eq:phase}
+ \psi_H(\theta)>-\theta,\qquad \psi_A(\varphi)\ge0,\qquad
+ \frac{\psi_H(\theta)}{\sin\theta}
+ +\frac{\psi_A(\varphi)}{\sin\varphi}
+ \le\frac{2D-\dot c}{2\cosh a_*}<0.
+\end{equation}
+
+For the lower bound use Theorem~\ref{thm:interlace} and positive
+zero motion in $D$. If $j\ge2$ then
+$Y_{j-2}<X_{j-1}$ and $Y_{j-1}<X_j$. Thus $c$ exceeds the
+innermost and hence every center of $Y$ about $j-3/2$.
+The product, pairing labels summing to $2j-3$, gives
+$\Phi_H(c,\theta)>(j-1)\theta$. Indeed each forward bit
+has greater odds than the paired backward bit, and the argument
+of $1+u e^{i\theta}$ increases in $u>0$. For $j=1$ the same
+argument uses symmetry about zero and $c>0$.
+
+For the other inequalities apply the signed interval proof of
+\cite[Lemma 5.1]{M} with both rows shifted in label by $j-1$.
+Here are the details of the substitutions. Reflect about
+$j-1/2$, so labels in a pair sum to $2j-1$. For $H$ the centers
+are nonincreasing by Section~\ref{sec:rows}. Its even periodic
+signed count on $[0,T]$ therefore has at most one change, from
+nonpositive to nonnegative. For $A$ all signs are nonnegative
+by maximality of $c$ and the first pair gives empty intervals.
+In the notation of that proof the two boundary integrals become
+\[
+ 2\big(h_H(X_{j-1})+h_H(X_j)-2j\big),\qquad
+ 2\big(2j-g_{j-1}-g_j\big).
+\]
+Their sum is $2(2D-\dot c)$ by the adjacent equation.
+The comparison of kernels in \cite[Section 4]{M} is independent
+of the index, giving \eqref{eq:phase}.
+
+For the $Z$ row all centers for the same reflection are strictly
+below $c$. In fact at a maximizing pair $i,k$, $i+k=2j-1$,
+one has $g_i(Z)+g_k(Z)\le2j$ by comparing opposite gaps in
+the regular parts. In fact $Z_i-Z_{i-l}\ge Z_{k+l}-Z_k$ for
+every $l>0$, and similarly with $i,k$ exchanged. If its center is at least $c$ then
+$h_A(Z_i)+h_A(Z_k)\ge2j$ by the paired product for $A$.
+Removing one $D$ column in the adjacent equation gives
+$\dot Z_i/2=g_i(Z)+D-h_A(Z_i)$, so the maximizing center has
+speed at most $2D<\dot c$. A positive maximum of the excess
+over $c$ on a compact interval starting at zero is impossible,
+including at its right endpoint by the left derivative. An
+interior tie is excluded in the same way.
+
+The characteristic function argument of
+\cite[Proposition 5.2]{M} now applies to exponents centered
+at $j,j,-j$. Indeed the first characteristic function and its
+product with the third have arguments $\psi_H(\theta)$ and
+$\psi_H(\theta)+\psi_A(\pi-\theta)$, both in $(-\pi,0)$.
+In the second and third factors the forward parameters dominate
+the backward ones pairwise, by the center comparisons for $Z,X$.
+These are exactly the hypotheses of the likelihood ratio and
+sine integral comparison there.
+\end{proof}
+
+\begin{proposition}\label{prop:arc}
+For $\sum d_i b_i\ge0$ it suffices to prove
+\begin{equation}\label{eq:target}
+ \sum_{i=0}^{n-1} b_i \K_\theta(X_i-x)\ge0
+ \qquad(q_*\le x\le r_*,\quad 0<\theta<\pi),
+\end{equation}
+where $\K_\theta(v)=\sum_{k\in\Z}(\cosh(v+2kT)+\cos\theta)^{-1}$.
+\end{proposition}
+\begin{proof}
+Apply the proof of \cite[Theorem 6.1]{M} to
+$P=A/(w^j A_j)$, $J'=-P(G-G_j)$ with $w=e^z$.
+We verify the inputs that depend on the label. The product with
+zeros indexed by $X_{i+j-1}$ gives $P$ up to a positive scalar.
+The adjacent minor gives the same strict sample signs and the
+logarithmic derivative drift under $z\mapsto z+2T$ is unchanged.
+Thus the primitive with zero constant coefficient has the
+central real graph ending at a point of $(X_{j-1},X_j)+i\pi$.
+For the two side tests one needs nonnegativity and monotonicity
+in $\theta$ of
+\[
+ \frac{(j-1/2)\theta-\Phi_A(q_*,\theta)}{\sin\theta},
+ \qquad
+ \frac{\Phi_A(r_*,\theta)-(j+1/2)\theta}{\sin\theta}.
+\]
+For the right side reflect about $j$. The center $X_j$ is
+maximal since $j\le(n-2)/2$. For the left side reflect about
+$j-1$. The signed count at $q_*$ has signs from nonpositive
+to nonnegative on $[0,T]$, and its integral there is
+\[
+ n q_*-(2j-1+2D)T\le ((n-2)D-2j+1)T<0
+\]
+by \eqref{eq:trace}. Comparison with the value at the sign
+change applies both to $\K_\theta$ and to positive increments
+of $\K_\theta$ in $\theta$, as in \cite[Section 6.2]{M}.
+These tests keep the graph between the stated sides. Integrating
+$J'\phi_i$ on it gives the weights $d_i$ as positive mixtures of
+$\sin\theta/(2\pi(\cosh(X_i-x)+\cos\theta))$ against $-\dd J$.
+Folding the sum proves the assertion.
+\end{proof}
+
+\section{The cost of a reflected gap}\label{sec:blocks}
+
+We prove \eqref{eq:target} on the larger interval
+$q_*\le x\le c_*$, using only $0<D<1/2$. Write
+\[
+ n=2h+2+e,\qquad e\in\{0,1\},\qquad
+ b_*=(n-2)/2=h+e/2,\qquad c_*=(X_h+X_{h+e})/2 .
+\]
+Then $j\le h$ and $r_*\le c_*$. For $0\le l\le h$ define
+\[
+ \Lambda_l=c_*-X_{h-l},\qquad R_l=X_{h+e+l}-c_*,\qquad
+ w_l=\Lambda_l-R_l .
+\]
+Set $R_{h+1}=X_{n-1}-c_*$.
+Both sequences of lengths increase and $\Lambda_0=R_0$.
+For $1\le s\le h$ put
+\[
+ G_s=R_s-R_{s-1},\qquad
+ \delta_s=w_s-w_{s-1}=(\Lambda_s-\Lambda_{s-1})-G_s .
+\]
+The reflection about $b_*$ shows that $\delta_s\ge0$.
+Reflection about $b_*+1/2$ has the reverse order and gives
+$G_{s+1}\ge \Lambda_s-\Lambda_{s-1}$, where $G_{h+1}=R_{h+1}-R_h$.
+For clarity this comparison subtracts the centers of the pairs
+$(h-s,h+e+s+1)$ and $(h-s+1,h+e+s)$.
+In particular $G_s$ is nondecreasing in $s$.
+
+Consider the blocks and their two sums
+\[
+ I_s=\{h-s+1,\ldots,h+e+s-1\},\qquad
+ U_s=\sum_{i\in I_s}u_i,\qquad B_s=\sum_{i\in I_s} b_i,
+ \qquad 1\le s\le h+1 .
+\]
+The reflection about $b_*$ gives $B_s\ge U_s/2\ge0$ and
+$\dot U_s\ge0$. From the endpoint velocities,
+\begin{equation}\label{eq:ub}
+ 0\le U_s\le \frac{(2s-1+e)(1-2D)}n<1 .
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For $1\le s\le h$, put $z_s=e^{-G_s}$ and
+$\nu_s=2+\one_{\{s=1,\ e=0\}}$. Then
+\begin{equation}\label{eq:price}
+ B_s\ge
+ \frac{\sqrt{z_s(1+2z_s)}}{\sqrt{\nu_s}(1-z_s)^2}
+            (1-e^{-\delta_s}).
+\end{equation}
+If $z_s\le1/6$, the factor $1+2z_s$ may be replaced by
+$1+7z_s/2$.
+\end{lemma}
+
+\begin{proof}
+In the derivative of $U_s$ the internal forces cancel.
+The two interactions across the boundary with the adjacent
+sites contribute $f(G_s)-f(G_s+\delta_s)$. The remaining
+interactions have nonnegative sum. To see this, retain every
+integer image of an exterior site and pair each interaction
+with its reflection about $b_*$. A source on the right has
+distance at most that of the reflected source on the left,
+since the target pair has weakly larger center than the source
+pair. Interactions between translates of interior sites cancel
+in the sum. The two retained nearest interactions form a complete
+reflected pair. Thus
+\[
+ \dot U_s\ge f(G_s)-f(G_s+\delta_s),\qquad
+ \dot\delta_s\le\nu_s U_s .
+\]
+For the second inequality the derivative for $s\ge2$ is exactly
+$2U_s-U_{s-1}-U_{s+1}$. For $s=1$ it is
+$(3-e)U_1-U_2$, accounting for repetition of the central
+singleton in even degree.
+
+Fix the final time and put $g=G_s(T)$, $d=\delta_s(T)$.
+By Lemma~\ref{lem:gaps} all earlier values of $G_s$ are at most
+$g$, and $f$ is convex and decreasing on the positive axis.
+Multiply the first differential inequality by $2U_s$ and use
+the second one, also when $\dot\delta_s$ is negative.
+Integration from zero gives
+\begin{equation}\label{eq:energy}
+ \nu_s U_s^2\ge 2\int_0^d (f(g)-f(g+y))\dd y .
+\end{equation}
+The same block whose weights
+gain from the right gap controls the excess length of its
+reflected gap.
+
+Put $z=e^{-g}$. For an integer $k\ge1$,
+\[
+ 2\int_0^d(1-e^{-ky})\dd y
+    \ge \min(k,3)(1-e^{-d})^2 .
+\]
+It suffices to differentiate for $k=1,2,3$, using
+$1-u^3\ge3u(1-u)$ on $[0,1]$, and then use monotonicity in $k$.
+By \eqref{eq:cm} the right side of \eqref{eq:energy} is at least
+\[
+ 4(1-e^{-d})^2\sum_{k\ge1}k^2\min(k,3)z^k
+ =\frac{4z(1-e^{-d})^2}{(1-z)^4}
+      (1+4z+z^2-16z^3+14z^4-4z^5).
+\]
+On $[0,1/2]$ the polynomial exceeds or equals $1+2z$, since
+the difference factors as $z(1-2z)(2+5z-6z^2+2z^3)$.
+On $[0,1/6]$ it is at least $1+7z/2$ by dropping the positive
+fourth power and bounding the negative terms. Since $B_s\ge U_s/2$,
+this proves both claims for $z\le1/2$.
+
+For $z>1/2$, $0<g<\log 2$. The function $g^3 f(g)$ is
+decreasing, as follows by differentiating
+$v^3\cosh v/\sinh^3 v$ at $v=g/2$.
+Indeed $3\sinh v\cosh v-3v-2v\sinh^2v$ has derivative
+$4\sinh v(\sinh v-v\cosh v)<0$ and vanishes at zero.
+Thus $g^3 f(g)\ge24(\log2)^3>79/10$. Put $r=d/g$.
+Using $f(g+y)\le f(g)(1+y/g)^{-3}$ gives
+\[
+ \nu_s U_s^2\ge g f(g)\frac{r^2(3+2r)}{(1+r)^2}.
+\]
+The last fraction increases with $r$. At $r=1/3$ the right
+side is at least $(79/10)(11/48)/(7/10)^2>3$,
+impossible by \eqref{eq:ub}. Hence $(3+2r)/(1+r)^2\ge33/16$,
+so $\nu_s U_s^2\ge16d^2/g^4$. Finally
+\[
+ \frac{4z(1+2z)g^4}{(1-z)^4}
+ =4(e^g+2)\left(\frac{g}{2\sinh(g/2)}\right)^4\le16 .
+\]
+Use $1-e^{-d}\le d$ to finish.
+\end{proof}
+
+\section{From blocks to a scalar inequality}\label{sec:reduce}
+Write $A_i^*=\K_\theta(X_i-x)$ and $C_*=(X_0+X_{n-2})/2$.
+We use two facts from \cite[Lemma 4.1]{M}. On $[0,T]$ the
+kernel $\K_\theta$ decreases strictly, and for
+$0\le a<b\le c<d\le T$,
+\begin{equation}\label{eq:drop}
+ \frac{\K_\theta(c)-\K_\theta(d)}{\K_\theta(a)-\K_\theta(b)}
+ \le \frac{k(c)-k(d)}{k(a)-k(b)},\qquad k(v)=\frac1{1+\cosh v}.
+\end{equation}
+Indeed the adjacent-interval comparison there gives the statement
+directly for $b=c$. For $b<c$ multiply its versions at
+$a,b,c$ and $b,c,d$.
+
+First let $q_*\le x\le C_*$. The primitive $\Pi_0=0$,
+$\Pi_{i+1}-\Pi_i=b_i$ is periodic and satisfies
+\[
+ \Pi_0\le \Pi_{-1}\le \Pi_1\le \Pi_{-2}\le \Pi_2\le\cdots
+\]
+until all residues are used, by the block signs for the two
+reflections about $-1/2$ and $b_*$. As in \cite[Section 7]{M},
+summation by parts in this order reduces the claim to
+$A_i^*\ge A_l^*$ for $0\le i<l<n$ with $i+l=n-1$ or $n-2$.
+In fact the partial sums of the coefficients $A_{i-1}^*-A_i^*$
+in this order are just $A_l^*-A_i^*$ for these pairs.
+The midpoints for the second list have minimum $C_*$ and
+those for the first list are at least as large. All these
+midpoints are at most $q_*+T$ by reflection about $-1/2$.
+The required circular distance comparisons follow.
+
+Now $C_*<x\le c_*$. Put $y=c_*-x\ge0$. We have
+$X_{n-1}-T\le C_*$ by reflection about $b_*$, and
+$X_0\ge X_{n-1}-2T$. More precisely,
+$\Lambda_h\le R_{h+1}\le T$ by the center comparisons about
+$b_*+1/2$ and $b_*$. Thus all $R_l+y$ and $|\Lambda_l-y|$
+are at most $T$. For $1\le s\le h+1$ let
+\[
+ \Delta_s=\K_\theta(R_{s-1}+y)-\K_\theta(R_s+y)>0 .
+\]
+Sum by parts over the nested blocks $I_s$. Since $\sum b_i=0$,
+\begin{align}
+ \sum_i A_i^* b_i
+ &=\sum_{s=1}^{h+1} B_s\Delta_s
+   +\sum_{l=1}^h b_{h-l}
+        \big(\K_\theta(\Lambda_l-y)-\K_\theta(R_l+y)\big)
+   +E_0,\label{eq:layers}\\
+ E_0&= e\, b_h\big(\K_\theta(\Lambda_0-y)-\K_\theta(R_0+y)\big)\ge0 .\notag
+\end{align}
+The sum on the left uses one period. The terms $b_{h-l}$
+are nonnegative by the singleton comparisons. An adverse
+difference therefore requires $\Lambda_l-y>R_l+y$.
+
+Write $r_s=R_{s-1}+y$ and $v_s=e^{-r_s}$. For an adverse
+difference use $1-e^{-w_l}\le\sum_{s=1}^l (1-e^{-\delta_s})$.
+Its magnitude is at most
+\begin{equation}\label{eq:allocation}
+ \sum_{s=1}^l
+ (1-e^{-\delta_s})\Delta_s
+ \frac{k(R_l+y)}{k(r_s)-k(r_s+G_s)} .
+\end{equation}
+Indeed \eqref{eq:drop} bounds the magnitude for each $s\le l$
+by $\Delta_s$ times the ratio of the ordinary differences.
+The ordinary numerator is at most $k(R_l+y)(1-e^{-w_l})$
+since $(\log k)'\ge-1$. Multiply each such bound by
+$(1-e^{-\delta_s})/\sum_{a=1}^l(1-e^{-\delta_a})$ and sum.
+This step allows each reversed pair to use more than one block.
+
+For each $s$ set $z=z_s$, $v=v_s$. The identities and bounds
+\begin{align*}
+ \frac{k(r_s+G_s)}{k(r_s)-k(r_s+G_s)}
+ &=\frac{z(1+v)^2}{(1-z)(1-v^2 z)},\\
+ \frac{k(R_l+y)}{k(r_s+G_s)}
+ &\le M_{l-s},\qquad M_0=1,\qquad M_i=(1+vz)^2 z^i\quad(i>0)
+\end{align*}
+follow from the formula for $k$ and $G_l\ge G_s$ for $l\ge s$.
+Define
+\begin{equation}\label{eq:H}
+ \mathfrak h(v,z)=\frac{(1+v)^2}{2(1-v^2 z)}
+                \frac{\sqrt z(1-z)}{\sqrt{1+2z}} .
+\end{equation}
+By \eqref{eq:price} and \eqref{eq:allocation}, it is sufficient
+for \eqref{eq:layers} to prove
+\begin{equation}\label{eq:scalar}
+ 2\sqrt{\nu_s}\, \mathfrak h(v,z)\sum_{l=s}^h (n b_{h-l}) M_{l-s}\le n
+ \qquad (1\le s\le h).
+\end{equation}
+When $z\le1/6$ we may replace $1+2z$ by $1+7z/2$ in
+\eqref{eq:H}. We always have
+\[
+ \mathfrak h(v,z)\le 2\sqrt{\frac{z}{1+2z}},
+ \qquad \mathfrak h(v,z)\le \frac{(1+v)^2}{2}\sqrt{\frac{z}{1+2z}} .
+\]
+
+\section{A bound at the uniform grid}\label{sec:grid}
+
+We now supply the estimates in \eqref{eq:scalar}. This section
+is a quantitative version of the two-mode limit for the zeros.
+Set
+\[
+ \tau=\frac{\pi^2(n-1)}{T},\quad A_*=2\log n+5,\quad
+ N=n^2e^{-\tau},\quad G_{\min}=\min_i(X_{i+1}-X_i).
+\]
+
+\begin{lemma}\label{lem:grid}
+If $N\le e^{-4}$, then
+\[
+ \left|X_i-\frac{2i+1+2D}{n}T\right|\le\frac{2T}n N .
+\]
+In particular for all $T>0$,
+\begin{equation}\label{eq:mingap}
+ G_{\min}\ge\frac{\gamma_n}{\max(\tau,A_*)},
+ \qquad \gamma_n=\begin{cases}14&n=4,5,\\16&n\ge6.\end{cases}
+\end{equation}
+For $\tau\ge A_*$ one has $0\le n b_{h-l}\le4\tau N$
+for $1\le l\le h$.
+\end{lemma}
+
+\begin{proof}
+At a zero write $\xi=X_i/(2T)-D/n$. The alternant expansion
+of \cite[Section 7]{Z} gives
+\begin{equation}\label{eq:alternant}
+ 0=\sum_{d_0\le\cdots\le d_{n-1}} c_d S_d\,
+ e^{-\pi^2 \mathcal D(d)/T}\exp(-2\pi i\xi\sum d_i)
+\end{equation}
+with integer $d_i$, where
+\begin{align*}
+ c_d&=\prod_{i<k}\left(1+\frac{d_k-d_i}{k-i}\right),\qquad
+ |S_d|\le c_d,\\
+ \mathcal D(d)&=\sum_i d_i(d_i-1)+
+               \sum_{l=1}^{n-1}l(n-l)(d_l-d_{l-1}).
+\end{align*}
+For orientation, Poisson summation gives the ordered frequencies
+$-n/2+i+d_i$ and $\mathcal D$ is the difference of squared norms
+from $d=0$. The normalized alternant $S_d$ is a Schur polynomial
+in the centered unit complex turns times a determinant power.
+Its modulus is at most its value $c_d$ at all ones, by
+nonnegative coefficients. Thus these bounds hold at confluence.
+The two constant lists $0,1$ contribute $1+e^{-2\pi i n\xi}$.
+
+Let $a_l=l(n-l)/(n-1)$. Then
+\[
+ c_d\le\prod_{l=1}^{n-1}\binom nl^{d_l-d_{l-1}},\qquad
+ \binom nl\le n^{a_l}.
+\]
+For the first bound split $d$ into a constant and unit steps
+and use $1+x+y\le(1+x)(1+y)$ in each factor. A single step
+telescopes to $\binom nl$. For the second bound the sequence
+$\log\binom nl-a_l\log n$ vanishes at zero and one, is
+symmetric, and its second differences
+$2\log(n)/(n-1)-\log(1+1/l)-\log(1+1/(n-l))$
+increase up to the middle. Thus its first differences start
+at zero and decrease then increase up to the middle, where the
+central one is zero in odd degree. In even degree the first
+difference into the middle cannot be positive, since then the
+second difference at the middle would be negative and hence
+all earlier ones negative. This proves the bound.
+
+For fixed jumps $d_l-d_{l-1}$ sum over the common integer shift.
+By H\"older the contribution from $\sum_i d_i(d_i-1)$ is
+bounded by
+\[
+ \sum_{k\in\Z}e^{-\pi^2 n k(k-1)/T}
+ \le 2+\frac{2e^{-2\tau}}{1-e^{-2\tau}}\le 2.001.
+\]
+The nonconstant lists therefore have total absolute contribution
+at most $2.001(\prod_l(1-N^{a_l})^{-1}-1)$. For $l\le n/2$
+one has $a_l\ge(l+2)/3$ for $n\ge4$. Consequently
+\[
+ \log\prod_l(1-N^{a_l})^{-1}
+ \le\frac{2N}{(1-N^{1/3})(1-N)}<2.78 N
+ \qquad(0<N\le e^{-4}).
+\]
+The remaining constant lists contribute at most
+$2e^{-2\tau}/(1-e^{-2\tau})$. Adding the two bounds, using
+$e^{2.78N}-1\le 2.78N/(1-2.78N)$ and $n\ge4$, gives a
+total below $6N$. Thus $|\cos(\pi n\xi)|\le3N<\sin(\pi N)$.
+Since the limiting grid point is $(i+1/2)/n$ and the neighborhoods
+are disjoint, continuity fixes the label and proves the first claim.
+
+When $\tau\ge A_*$, $N\le e^{-5}$. Thus
+$G_{\min}\ge(1-2N)2T/n\ge\gamma_n/\tau$. For larger $T$
+use Lemma~\ref{lem:gaps} from the time with $\tau=A_*$.
+For $i=h-l$ write $p_i=X_i-(2i+1+2D)T/n$. This displacement
+is convex, nonnegative and has derivative $u_i\ge0$. Evaluate
+at $T'=T\tau/(\tau-1)$, where $N$ becomes $\exp(1)N$, to get
+\[
+ \tfrac n2 u_i\le\frac{n p_i(T')}{2(T'-T)}
+                        \le\exp(1)\tau N .
+\]
+For the regular part in \eqref{eq:b}, the left and right
+distances to the $k$th site differ by at most $4(2T/n)N$
+and both are at least $kG_{\min}$. Since
+$|c_0'(v)|=1/(4\sinh^2(v/2))\le1/v^2$,
+\[
+ |g_i-i-1/2|\le 4(2T/n)N\sum_{k\ge1}(kG_{\min})^{-2}
+             \le 7N/G_{\min}.
+\]
+Together with \eqref{eq:mingap} this gives the stated estimate.
+\end{proof}
+
+\section{The uniform comparison}\label{sec:sum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to verify \eqref{eq:scalar}. Suppose first that
+$\tau\ge A_*$. Then $2\sqrt{\nu_s}\,\mathfrak h(v,z)\le4$ and
+$\sum M_i\le1+4/(\exp(G_{\min})-1)\le 1+4\tau/14$.
+By Lemma~\ref{lem:grid} the left side divided by $n$ is at most
+\[
+ 16\tau n e^{-\tau}(1+4\tau/14)<1.
+\]
+Indeed this decreases for $\tau\ge A_*$, and at $A_*$ it
+decreases with $n\ge4$ and is below $7/10$ at four.
+
+For $\tau\le A_*$ put
+\[
+ Q=\exp(-\gamma_n/A_*),\qquad p=\frac{Q}{1-Q},\qquad
+ C=\frac{Q}{(1-Q)^2},
+\]
+\[
+ J(a)=(a+C)(1+(1+Q)^2p)+(1+Q)^2 C .
+\]
+Here $Q$ denotes a scalar. By \eqref{eq:mingap},
+$z\le Q$ and $v\le Q^{s-1+e/2}$. Since
+$\dot X_{h-l}\le1$, the regular part of \eqref{eq:b} gives
+\begin{equation}\label{eq:cap}
+ n b_{h-l}\le l+\frac{1+e}2-D+
+       \sum_{k\ge1}\frac{Q^k}{1-Q^k}\le l+\frac{1+e}2+C .
+\end{equation}
+Thus the sum in \eqref{eq:scalar} is at most
+$J(s+(1+e)/2)$ by geometric summation.
+
+In degrees four and five $h=1$, so only the first term occurs.
+At four $Q<1/6$, and the sharpened version of \eqref{eq:H}
+gives a left side at most
+\[
+ 4\sqrt{3}\sqrt{\frac{1/6}{1+7/12}}\,(3/2+6/25)<4.
+\]
+At five $Q<1/5$, $v\le\sqrt Q$.
+Using $\mathfrak h(v,z)\le(1+v)^2\sqrt{z/(1+2z)}/2$ gives the
+upper bound $\sqrt{2}(3/2)^2(2+5/16)/\sqrt7<5$.
+
+For $n\ge6$ we use three elementary bounds, whose verification follows.
+\begin{align}
+ 4\sqrt{3}\sqrt{Q/(1+2Q)}\,J(3/2)&< n
+                    &&(n\ge6),\label{eq:one}\\
+ 4\sqrt{2}\sqrt{Q/(1+2Q)}\,J\left(2+\frac{5(1+Q)}{6(1-Q)}\right)
+                    &< n &&(n\ge12),\label{eq:two}\\
+ C+p &< 3n/50 &&(n\ge12).\label{eq:three}
+\end{align}
+
+If $s=1$ and $e=0$, use \eqref{eq:one} directly. If $s=1$
+and $e=1$, we have $v\le\sqrt Q$ and $\nu_s=2$.
+When $Q\le1/2$, the factor $(1+v)^2/4$ is at most $3/4$,
+and $J(2)/J(3/2)\le4/3$, so \eqref{eq:one} still suffices.
+When $Q>1/2$ we have $C>2$, whence
+$J(2)/J(3/2)\le8/7$ and $(8/7)\sqrt{2/3}<1$.
+
+Let $s\ge2$. When $v\le1/5$, use $M_i\le(1+vz)^2 z^i$
+even at $i=0$. By \eqref{eq:cap} and \eqref{eq:H} the left
+side of \eqref{eq:scalar} is at most
+\[
+ \sqrt{\frac{2z}{1+2z}}\frac{(1+v)^2(1+vz)^2}{1-v^2z}
+   \left(s+1+C+\frac z{1-z}\right).
+\]
+Since $s+1\le n/2$, for $n\ge12$ use \eqref{eq:three} and
+$\sqrt{2/3}(6/5)^4(25/24)(1/2+3/50)<1$.
+For $6\le n\le11$ one has $z\le Q<1/5$ and $C+p<9/16$.
+The same bound with $\sqrt{2/7}$ in place of $\sqrt{2/3}$
+and $9/(16n)$ in place of $3/50$ suffices.
+Finally $v>1/5$ requires $n\ge12$. Since $v\le Q^{s-1}$,
+\[
+ s+1<2+\frac{\log 5}{-\log Q}
+ \le 2+\frac{5(1+Q)}{6(1-Q)}
+\]
+by $\log5<5/3$ and $-\log Q\ge2(1-Q)/(1+Q)$.
+Now \eqref{eq:two} proves the assertion.
+
+For completeness we check the three scalar bounds for real
+$n$ on the indicated rays. Put $x=Q$, so $x>3/20$ and
+\[
+ \frac{\dd x}{\dd\log n}=\frac{x(\log x)^2}{8}
+                   \le\frac{(1-x)^2}{8}.
+\]
+For the square $B(x)$ of each left side it suffices to check
+$16-(1-x)^2B'(x)/B(x)>0$, so the ratio to $n$ decreases
+before squaring as well. For the first two, after clearing
+positive denominators, the signs are the signs of
+\begin{align*}
+ &42x-3-4x^2+155x^3+307x^4-290x^5+36x^6+165x^7-24x^8,\\
+ &240x-17+46x^2+571x^3+1433x^4-1084x^5-406x^6+425x^7-56x^8.
+\end{align*}
+Both are positive by grouping powers on $3/20\le x\le1$.
+For the second, $571x^3+1433x^4$ alone dominates all the
+negative powers of degrees five through eight. For the third
+the sign is that of $9x-4x^2-1>0$.
+At $n=6$ use $Q<156/1000$ in \eqref{eq:one} to get a
+left side below $5.83$. At $n=12$ use $Q<202/1000$ in
+\eqref{eq:two} and \eqref{eq:three} to get left sides below
+$11.46$ and $0.58$. All decimal bounds here are outward
+rational inequalities.
+
+We have proved \eqref{eq:scalar}, hence \eqref{eq:target}.
+By Proposition~\ref{prop:arc} the weighted sum in
+\eqref{eq:split} is nonnegative. The first term is strictly
+positive by Proposition~\ref{prop:means}, and the last term is
+nonnegative. This proves $\E L_j<j$ and therefore
+\eqref{eq:whole} by \eqref{eq:mean}.
+\end{proof}
+
+\section*{Scope and checks}
+The signs for nonconsecutive vertices and the uncorrected slope
+away from the projections remain open here. The proof uses no
+numerical tests. Separate checks compare the law, split, contour
+and block bounds. Appendix A evaluates the character sum directly.
+For instance, at $n=6$, $T=12$, $j=2$ it gives
+\[
+ -0.03782095 < \partial_T\partial_D\log F_2(2/5) < -0.03782094 .
+\]
+This example uses $6188$ characters. The largest omitted-series bound
+for the heat value and its three derivatives is below $2\cdot10^{-24}$
+before division. The Lean formalization in \cite{M} proves the first-foot result.
+The extension to arbitrary $j$ here is analytic.
+
+AI generated the arguments, writing and computational checks
+in this research draft, which awaits independent peer review.
+
+\clearpage
+\appendix
+\section{An independent evaluation on the edge}
+
+For clarity we give the formula and tail bound used for the
+example. They require no location information for the zeros.
+Index the characters by
+$\lambda_0\ge\cdots\ge\lambda_{n-1}=0$ in integers. Put
+$a_i=\lambda_i+n-1-i$, $s=\sum\lambda_i$, and set
+\[
+ d_\lambda=\prod_{i<k}\frac{a_i-a_k}{k-i},\qquad
+ d_{\lambda,i}=\frac{(n-1)!\,d_\lambda}
+                        {\prod_{k\ne i}|a_i-a_k|}.
+\]
+The latter is the dimension from the decreasing list of
+$n-1$ exponents obtained by deleting $a_i$. For $0<D<1$,
+put $w=\exp(2\pi i(j+D)/n)$, $v=\exp(-2\pi i D)$.
+Expanding the numerator of Weyl's formula in the distinct
+eigenvalue and taking the limit in the other $n-1$ gives
+\[
+ \chi_\lambda(w,\ldots,w,wv)
+ =\frac{w^s\sum_i(-1)^i d_{\lambda,i}v^{a_i}}{(v-1)^{n-1}}
+ =\frac{\sum_i(-1)^i d_{\lambda,i}w^{s-na_i}}{(v-1)^{n-1}} .
+\]
+Indeed after scaling by $w$ the remaining minors are ordinary
+confluent Vandermonde determinants. Integer $j$ gives $w^{-n}=v$.
+
+Use the heat series $\sum d_\lambda\chi_\lambda e^{-t C_\lambda}$
+with $C_\lambda=\sum\lambda_i^2-s^2/n+P$ and
+$P=\sum_{i<k}(\lambda_i-\lambda_k)$.
+Group the numerator by the two integers $nC_\lambda$ and
+$s-na_i$. All grouped coefficients are integers. For the
+$T$ derivative multiply a heat term by $t C_\lambda/T$.
+For the $D$ derivative differentiate both powers in the
+displayed quotient.
+
+On the shell $\lambda_0=L$ we have $P\ge(n-1)L$,
+$L^2/2+P\le C_\lambda\le nL(L+n)$ and
+$\log d_\lambda\le P\log(n)/(n-1)$ by the unit-step bound of
+Lemma~\ref{lem:grid}. By the Schur monomials
+$|\partial_D\chi_\lambda|\le2\pi n L d_\lambda$.
+There are at most $(L+1)^{n-2}$ terms. Thus for
+$a=t(n-1)-2\log n>0$ a common shell bound for heat and its
+three derivatives is
+\[
+ (L+1)^{n-2}(1+2\pi n L)(1+t n L(L+n)/T)
+                  \exp(-aL-tL^2/2).
+\]
+Its ratios decrease. For the example the first omitted shell
+is $L=13$. Sum the majorant geometrically from that shell
+before forming the mixed logarithmic derivative.
+
+\begin{thebibliography}{99}
+\bibitem{ACMM} D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and
+A.~Mas, \emph{Pointwise monotonicity of heat kernels}, \arxiv{1807.11072}.
+\bibitem{BM} A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and
+counterexamples}, \arxiv{2502.08212}.
+\bibitem{M} C.~Caruso, \emph{A strict mixed derivative of the heat
+kernel on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-mean.pdf}{revision \texttt{0d11ce1}}.
+\bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
+and a spatial derivative on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/43978458035393af129654a8a25b690815886c57/paper/su-neighbors.pdf}{revision \texttt{4397845}}.
+\bibitem{Z} C.~Caruso, \emph{Contraction and classification for
+the zeros of circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\end{thebibliography}
+\end{document}

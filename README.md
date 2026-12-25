@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,21 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### Heat on all consecutive central edges of SU(n)
+
+[Paper](paper/su-feet.pdf) · [Source](paper/su-feet.tex) · [Proof and checks](results/su-feet.md)
+
+For n ≥ 4 write m = n−1. On the edge from central vertex j to
+vertex j+1, the perpendicular from the identity meets the edge
+at D = j/m. These points form the nonidentity center of the
+embedded SU(m). At **every positive time**, the logarithmic edge
+slope and its inverse-time derivative both have sign **2j−m**.
+The proof compares consecutive degrees and controls simultaneous
+reversals of reflected weights by a differential inequality for
+blocks of zeros. It also bounds the winding mean on a whole
+segment before each left foot, with the reversed comparison
+on the right. This extension is analytic.
 
 ### A strict mixed derivative on SU(n)
 

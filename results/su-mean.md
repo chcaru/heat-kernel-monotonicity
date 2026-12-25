@@ -7,6 +7,11 @@ For **every integer n ≥ 4 and every positive time**, the law of
 D = 1/(n−1). The proof is analytic. No numerical estimate supplies
 a sign at any degree or time.
 
+The [extension to all feet](su-feet.md) proves the corresponding
+strict signs up to the symmetry midpoint, with reversal beyond it.
+That extension is analytic. The first-foot result here is also
+formalized.
+
 Use the trace metric, generator Δ and inverse time T = π²/t.
 Write F₁(D) for the heat kernel along the edge from the first to
 the second nonidentity central vertex. The theorem says

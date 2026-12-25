@@ -96,8 +96,17 @@ Link the [scope and reproduction guide](lean/README.md)
 in the submission and ask a reviewer to check the dictionary between
 the formal statement and the geometric application.
 
-I would prepare one independent analysis paper led by **E[L₁] < 1**
-and the monotonicity in inverse time. The consequence for geodesics
+I would prepare **one analysis submission** combining the present proof
+with [Heat at all projected points on consecutive central edges](paper/su-feet.pdf)
+([source](paper/su-feet.tex), [checks](results/su-feet.md)). Lead with
+the sign of the normal derivative at the center of the embedded SU(n−1)
+and its monotonicity in inverse time. The analytic proof now reaches
+every consecutive pair of nonidentity vertices. Keep **E[L₁] < 1** as
+a distinguished case with a complete Lean proof. The wider theorem
+has not been formalized. Review the new proof of interlacing, the
+integrated gap estimate and the allocation in equations (12) and (15)
+before merging. The independent character sums verify both signs
+at 56 nonsymmetric examples. The consequence for geodesics
 overlaps the classical groups paper. The paper now includes the
 zero theorem, dynamics, phase argument, probability law and mixed
 derivative identity. Keep the earlier fixed-sign certificate as
