@@ -855,6 +855,8 @@ time for [strictness](FirstFoot/GapStrict.lean).
 | `Motion.correction_eighth` | The regular correction is at most 1/8 in absolute value, via an [injection of geometric sums](FirstFoot/BoseMajorant.lean). |
 | `Pressure.past`, `Pressure.price` | The differential inequalities for a block imply a lower bound for its weight in terms of the reflected gap difference. |
 | `Motion.scalar` | The [scalar projection bound](FirstFoot/ProjectionScalar.lean) holds for all layers of a motion and any logarithmic field as specified there. |
+| `Motion.block_work`, `Motion.block_charge` | The [past estimate](FirstFoot/BlockWork.lean) applies to the impulses of all interior blocks. It bounds the contribution of a reflected gap difference. |
+| `Motion.layer_result`, `Motion.extended_weighted` | [Summing by layers](FirstFoot/LayerResult.lean) proves the weighted residual inequality throughout the [larger strip](FirstFoot/WideStrip.lean). |
 
 The first four results only use the general equation and the given
 boundary hypotheses. [GapStatement.lean](GapStatement.lean) states
@@ -864,8 +866,10 @@ image in a finite displacement estimate. A summable stiffness bound
 controls all remaining sources if two velocities agree. The last group concerns estimates from the
 [projection paper](../paper/su-projections.pdf).
 The structure `Motion` currently restricts the turn to the first
-segment. The proof of the past estimate takes the differential
-inequalities as inputs.
+segment. The wider strip allows the horizontal coordinate to go as
+far right as site ⌊(n−2)/2⌋, while keeping the original left bound.
+The proof groups the costs of several reflected pairs by the same
+interior block. Individual reflected comparisons can fail.
 
 ### Scope boundary
 
@@ -960,7 +964,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,337 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,411 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

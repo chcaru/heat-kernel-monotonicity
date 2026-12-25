@@ -19,6 +19,8 @@ REQUIRED = {
     "Motion.pressure_spread", "Motion.minimum_gap", "Motion.correction_eighth",
     "Trajectory.velocity_strict", "Trajectory.gap_rate_prob", "Trajectory.gap_rate_lt_one",
     "Pressure.price", "Pressure.past", "BlockCost.Budget.total", "Motion.scalar",
+    "Motion.block_work", "Motion.block_price", "Motion.block_charge",
+    "Layers.redistribute", "Motion.layer_pair", "Motion.layer_result", "Motion.extended_weighted",
     "DualHeat.seeds", "Parabolic.Seeds.three", "first_foot",
     "first_law_exists_unique", "L₁_spec", "L₁_cdf", "first_mean_of_law",
     "mean_lt_one", "first_moment", "Edge.coeff_unique", "Edge.coeff_pos",
@@ -60,8 +62,11 @@ def audit(filename: str, namespace: str, required: set[str]) -> int:
     report = run("lake", "env", "lean", filename)
     expected = {namespace + "." + name for name in names}
     checked = set()
+    allowed = set(AXIOMS.split(", "))
     for name, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", report):
-        if " ".join(deps.split()) != AXIOMS or name in checked:
+        # Integer arithmetic can avoid classical choice. Reject any extra axiom.
+        used = [part.strip() for part in deps.split(",")]
+        if not set(used) <= allowed or len(set(used)) != len(used) or name in checked:
             raise SystemExit(f"Unexpected dependency report: {name} [{deps}]")
         checked.add(name)
     if expected != checked:
