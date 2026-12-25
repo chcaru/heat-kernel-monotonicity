@@ -227,6 +227,20 @@ counts for SU(4). The uniform relative error and its optimal
 exponent distinguish the result from a pointwise late-time expansion.
 Compare any new work on sharp matrix Harnack estimates before submission.
 
+#### Four-point heat inequalities on central quotients of compact groups
+
+[Paper](paper/price-quotients.pdf) · [Source](paper/price-quotients.tex) · [Proof and checks](results/price-quotients.md)
+
+For alphaXiv I would combine these two large-time papers.
+Lead with arbitrary semisimple groups and the equality cases.
+Give the simpler proof for a simple Lie algebra before the
+generalization and preserve the explicit SU(n) estimates and
+the sharp rate. Keep the rank-one paper separate. Seek a
+second reader for the graph argument in Lemma 5.1 and its
+use with squared overlaps, and check the metric hypothesis
+on the connected center. The proof does not require a generic
+metric on any semisimple group.
+
 ### Positive interpolation of central heat values
 
 [Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)
@@ -560,6 +574,9 @@ and the interval primitives they import.
   torus samples? Does the [group four-point inequality](paper/price-groups.pdf)
   extend from large times to the whole positive axis in higher rank,
   even just at central shifts?
+- Can the restriction on orthogonal central frequencies in the
+  [quotient theorem](paper/price-quotients.pdf) be removed for
+  higher-dimensional central tori coupled to simple factors?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

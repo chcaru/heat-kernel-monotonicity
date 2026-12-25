@@ -1,0 +1,804 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four-point heat inequalities on central quotients of compact groups},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat inequalities on central quotients]{Four-point heat inequalities on central quotients\\ of compact groups}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E46. Secondary 35K08, 53C35, 43A75}
+\keywords{Heat kernel, compact Lie group, central quotient, Casimir,
+character expansion, four-point inequality}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\lieG}{\mathfrak g}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\range}{\operatorname{ran}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\begin{abstract}
+We prove the four-point heat inequality asked about by Price for
+all sufficiently large heat times on compact connected semisimple
+Lie groups with arbitrary bi-invariant metrics. This includes
+quotients in which several simple factors are coupled through
+the center. The proof also allows a connected center of dimension
+one, and of higher dimension for almost every central metric.
+We identify the equality cases and obtain a sharp matrix Harnack
+inequality. The leading expression for the logarithmic comparison
+is a positive sum over representations which cannot be split over
+disjoint sets of factors. The proof combines a strict Casimir
+estimate, two disjoint paths in a graph of factorizations, and
+a character expansion of the logarithm.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Write a compact connected Lie group with bi-invariant metric as
+\begin{equation}\label{eq:cover}
+ G=\left(G_0\times G_1\times\cdots\times G_r\right)/F,
+\end{equation}
+where $G_0$ is a torus, $G_i$ for $i>0$ are simply connected
+compact groups with simple nonabelian Lie algebras, and $F$ is
+a finite central subgroup. Omit $G_0$ if trivial. Such a cover
+comes from multiplication of the connected center and the
+simply connected cover of the derived group. The metric lifts
+to a product since distinct ideals in this decomposition are
+orthogonal by invariance.
+
+We allow any metric on the simple factors. On the torus we
+assume that
+\begin{equation}\label{eq:generic}
+       \langle \nu,\mu\rangle\ne0
+       \quad\text{for all nonzero dual lattice vectors }\nu,\mu .
+\end{equation}
+The pairing is the inverse metric on frequencies. There is no
+condition in center dimension zero or one. In higher dimensions
+the excluded inverse metrics lie in countably many proper
+hyperplanes, a set of measure zero.
+
+Split the indices of \eqref{eq:cover} into the finest blocks
+over which $F$ is a direct product of subgroups on the individual
+blocks. Equivalently, draw a hyperedge for the support of each
+irreducible representation of $G$ that cannot be factored
+nontrivially over disjoint supports, and take connected components.
+We prove this description below. Write $G_B$ for the group on
+block $B$ and $g_B$ for a point's projection there. Thus
+$G=\prod_B G_B$ is a metric product.
+
+Let $K_t$ be the heat kernel from $e$ for the generator $\Delta$
+with Haar probability measure. Define
+\begin{equation}\label{eq:def}
+ \cL_{x,y}f=\Rea\left(\frac{f(xy)+f(xy^{-1})}{2}
+                   -f(x)-f(y)+f(e)\right).
+\end{equation}
+In particular $\cL_{x,y}\log K_t\ge0$ is exactly
+\begin{equation}\label{eq:price}
+       K_t(xy)K_t(xy^{-1})K_t(e)^2\ \ge\ K_t(x)^2 K_t(y)^2 .
+\end{equation}
+For three points $a,b,c$ take $x=a^{-1}b$, $y=b^{-1}c$.
+The two products on the left then use $c$ and its geodesic
+reflection $bc^{-1}b$ about $b$.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:generic} there is $t_0<\infty$ such that for
+every $t\ge t_0$ and $x,y\in G$, \eqref{eq:price} holds.
+Equality holds exactly when for each block $B$ at least one
+of $x_B,y_B$ is the identity. In fact there are $c,C>0$ such
+that for those times
+\begin{equation}\label{eq:margin}
+ \cL_{x,y}\log K_t\ \ge\
+        c e^{-Ct}\sum_B d_B(e,x_B)^2 d_B(e,y_B)^2 .
+\end{equation}
+\end{theorem}
+
+No commutativity condition on the two displacements is needed.
+In particular the theorem covers every compact connected
+semisimple group, all its central quotients, and all unitary groups.
+It does not give a uniform starting time over metrics or groups.
+
+\begin{corollary}\label{cor:matrix}
+In this time range every positive heat solution defined for
+all positive times on $G$ satisfies
+\begin{align}
+ \sqrt{u(t,by)u(t,by^{-1})}
+    &\ge u(t,b)\frac{K_t(y)}{K_t(e)},\label{eq:mid}\\
+ \Hess_b\log u(t,\cdot)&\ge
+                  (L_{b^{-1}})^*\Hess_e\log K_t .\label{eq:hess}
+\end{align}
+Here $L$ denotes left translation. Equality in \eqref{eq:mid}
+holds exactly when the initial measure is supported on points
+$a$ with $a_B=b_B$ for every block on which $y_B\ne e$.
+For equality in \eqref{eq:hess} on a given tangent vector use
+the blocks on which that vector is nonzero. In particular the
+matrix is sharp and $\partial_t\log(K_t(x)/K_t(e))>0$ for $x\ne e$.
+\end{corollary}
+
+\subsection*{Context}
+Price \cite[Section~5]{P} asks about \eqref{eq:price} on symmetric
+spaces and relates it to normalized diffusion. Regev and
+Stephens-Davidowitz \cite{RS} prove the comparison on all flat
+tori at every time. The proof in \cite{S} works at large times
+for simple Lie algebras. It retains the linear terms from
+the character expansion of heat. Here a central quotient can
+make that approximation unsuitable even at arbitrarily large
+times. For example, two representations on disjoint supports
+may have a tensor product at precisely the sum of their Casimirs.
+Its contribution cancels a term from the logarithm. Such
+cancellations can involve several factorizations of the same
+representation.
+
+We use the real tensor product idea of \cite{S} at an intersection
+of supports. A graph argument then passes to chains of such
+intersections. We give the details, including the representation
+comparison, so the present argument can be read independently.
+We leave open the unrestricted time range in higher rank
+and the general case with orthogonal central frequencies coupled
+to nonabelian factors.
+
+\section{The leading sum}
+
+Use $\pi,\sigma,\lambda$ for complex irreducible unitary
+representations of $G$. Write $d_\pi$ for dimension,
+$\phi_\pi=\chi_\pi/d_\pi$ for the normalized character and
+$c_\pi$ for the positive Casimir, the eigenvalue of $-\Delta$
+on the matrix coefficients. Thus $c_\pi>0$ for $\pi\ne\one$.
+Recall the heat expansion
+\begin{equation}\label{eq:pw}
+ K_t=\sum_\pi d_\pi^2 e^{-t c_\pi}\phi_\pi .
+\end{equation}
+This is Peter--Weyl with the chosen time convention, see for
+example \cite[Section~2]{Me}. We use discreteness with finite
+multiplicities and convergence of the heat trace and its time
+derivatives at each positive time.
+
+On the cover each representation is a tensor product.
+Its labels are the nontrivial factor representations, a frequency
+for the torus if present. Its support consists of the corresponding
+indices. The product of the label characters on $F$ must be
+trivial for descent. Here a label character on $F$ is the scalar
+central action, pulled back to $F$ by the appropriate projection.
+A subset of the labels is called admissible when it meets this
+same descent condition. Dimensions, normalized characters and
+Casimirs respectively multiply, multiply and add on disjoint
+supports. Call $\pi\ne\one$ an \emph{atom} if the full label set
+has no nonempty proper admissible subset. Every nonempty
+admissible set partitions into atoms. We allow several such
+partitions.
+
+This proves the block description in Section~1. Indeed $F$ is
+the intersection of kernels on the cover of the descending
+representations, since representations separate points.
+The atoms suffice for this intersection. Thus if their supports
+fall in separate blocks, $F$ splits accordingly. Conversely if
+$F$ splits, the labels in any single block of a descending
+representation are admissible. Each index occurs since the
+quotient has finite kernel on the cover. These arguments also
+prove existence and uniqueness of the finest splitting.
+
+Define, for any unitary representation,
+\[
+ a_\pi(x)=1-\Rea\phi_\pi(x),\qquad
+ l_\pi(x,y)=\cL_{x,y}\phi_\pi .
+\]
+Expanding real traces with $A=I-\pi(x)$, $B=I-\pi(y)$ gives
+\begin{equation}\label{eq:HS}
+ a_\pi(x)=\frac{\|A\|_{\HS}^2}{2d_\pi},\qquad
+ l_\pi(x,y)=\frac{\|AB\|_{\HS}^2}{4d_\pi}.
+\end{equation}
+In particular these quantities are nonnegative. For each fixed
+list of representations $\pi_i$ we have
+\begin{align}
+ a_{\bigotimes_i\pi_i}(x)&\lesssim\sum_i a_{\pi_i}(x),\notag\\
+ l_{\bigotimes_i\pi_i}(x,y)&\lesssim
+     \sum_i l_{\pi_i}(x,y)+\sum_{i\ne j}a_{\pi_i}(x)a_{\pi_j}(y).
+                 \label{eq:basic}
+\end{align}
+To see the second bound, telescope each tensor displacement
+into a sum with one single-factor displacement per term.
+For equal positions in the product of the sums, the two
+displacements occur consecutively in that tensor slot. For
+different positions, multiplication by unitaries preserves
+their norms. Square and use Cauchy--Schwarz. Constants in
+$\lesssim$ below can depend on representations in fixed finite
+ranges and on the group, never on $x,y$ or time.
+
+\begin{theorem}\label{thm:leading}
+For some $\epsilon>0$ and uniformly in $x,y$ as $t\to\infty$,
+\begin{equation}\label{eq:asym}
+ \cL_{x,y}\log K_t
+   =\big(1+O(e^{-\epsilon t})\big)
+      \sum_{\pi\ {\rm atom}}d_\pi^2 e^{-c_\pi t} l_\pi(x,y).
+\end{equation}
+The assertion means an absolute error bound by a constant times
+$e^{-\epsilon t}$ times the nonnegative sum, including at its zeros.
+\end{theorem}
+
+We work with one block for the proof. Both sides add over blocks.
+The key point is the restriction to atoms, even though the
+expansion \eqref{eq:pw} uses all representations.
+
+\section{An intersection of two supports}\label{sec:pair}
+
+Two nontrivial representations in this section are irreducibles
+whose supports intersect. A representation may be paired with
+itself. The strict sign in the next result uses
+\eqref{eq:generic} only if the intersection consists of the
+torus index alone.
+
+\begin{proposition}\label{prop:pair}
+Let $\pi,\sigma$ have intersecting supports. Let $\mathcal D$
+be the constituents with $c_\lambda<c_\pi+c_\sigma$ of the four
+tensor products obtained by taking $\pi$ or its dual and
+$\sigma$ or its dual. Then $\mathcal D$ is nonempty and
+\begin{equation}\label{eq:pair}
+ a_\pi(x)a_\sigma(y)
+      \lesssim l_\pi(x,y)+l_\sigma(x,y)+
+                       \sum_{\lambda\in\mathcal D}l_\lambda(x,y).
+\end{equation}
+For each $\lambda\in\mathcal D$ we have
+\begin{equation}\label{eq:pass}
+                    a_\pi(x)\lesssim a_\sigma(x)+a_\lambda(x).
+\end{equation}
+If $\pi,\sigma$ are atoms, every atomic part of a partition
+of any such $\lambda$ meets both $\supp\pi$ and $\supp\sigma$.
+\end{proposition}
+
+Use $V,W$ for the realifications. Write $\lieG$ for the Lie
+algebra of $G$ and let $X_i$ be an orthonormal basis. The symmetric
+operator $\Omega=\sum_i\dd\pi(X_i)\otimes\dd\sigma(X_i)$ commutes
+with the diagonal action. The Casimir of $V\otimes_\R W$ is
+$(c_\pi+c_\sigma)I-2\Omega$. Thus the positive spectral
+projection $P$ of $\Omega$ selects just the strictly lower
+Casimirs. After complexification their constituents form
+$\mathcal D$.
+
+For either representation form the compact closure of
+\[
+                 \frac{I-\pi(x)}{\|I-\pi(x)\|_{\HS}},
+                       \qquad\pi(x)\ne I ,
+\]
+with real Hilbert--Schmidt norms here and through
+\eqref{eq:norm}. Each limit is a nonzero multiple of an actual
+displacement or a nonzero infinitesimal action $\dd\pi(X)$.
+Indeed use exponential coordinates in the compact image group
+near its identity and take a limiting unit direction in its Lie
+algebra.
+
+\begin{lemma}\label{lem:support}
+If $A_0,D_0$ belong to these two compact sets then
+$P(A_0 A_0^*\otimes D_0 D_0^*)\ne0$.
+\end{lemma}
+\begin{proof}
+Let $S=\range A_0$, $R=\range D_0$ and set
+\[
+ \mathfrak b=\{H:\dd\pi(H)S=0\},\qquad
+ \mathfrak d=\{H:\dd\sigma(H)R=0\}.
+\]
+We show $\mathfrak b^\perp$ and $\mathfrak d^\perp$ are not
+orthogonal.
+
+First let a simple index $i$ be common to both supports.
+The projection of $\mathfrak b$ to its Lie algebra lies in a
+proper subalgebra. In fact $\dd\pi(H)$ for $H\in\mathfrak b$
+is skew, kills $S$ and maps into $S^\perp$. As $A_0$ is normal,
+this implies commutation with $A_0$. If $A_0$ comes from $x$
+we obtain $\Ad_{x_i}H_i=H_i$ since $\dd\pi$ is injective on
+each active simple ideal and their images are independent.
+With infinitesimal input $X$ the condition is $[H_i,X_i]=0$.
+Both are proper centralizer conditions except when $x_i$ is
+central or $X_i=0$, respectively.
+
+In those exceptions $S$ is the realification of a complex
+space $V_i\otimes S'$ with $V_i$ the entire factor space and
+$S'\ne0$. On this space $\dd\pi(H)$ is the sum of the $i$th
+infinitesimal action tensored with identity and identity tensored
+with an operator on the remaining slots, possibly mapping out of
+$S'$. Vanishing forces the $i$th action to be scalar, hence zero
+by tracelessness. This gives $H_i=0$. The asserted independence
+of the simple images follows also from taking partial traces,
+or from the kernel being an ideal.
+
+The orthogonal complement of a proper subalgebra of a simple
+compact Lie algebra generates that algebra. Indeed the complement
+is invariant under brackets with the subalgebra, so the generated
+algebra is a nonzero ideal. Consequently $\mathfrak b^\perp$
+contains vectors in the $i$th ideal which generate it. The
+projection of $\mathfrak d$ to the same ideal lies in a proper
+subalgebra by the second representation. This proves the claim.
+
+If only the torus is shared, the central projections of
+$\mathfrak b^\perp$ and $\mathfrak d^\perp$ are respectively
+the lines of the two frequencies under the metric identification.
+This follows because a toral action is scalar and kills the
+nonzero space in question exactly at frequency zero on that
+direction. The other projections lie on disjoint simple supports.
+Condition \eqref{eq:generic} proves the claim again.
+
+Identifying functionals with vectors, the maps
+$H\mapsto\langle a',\dd\pi(H)a\rangle$ for $a\in S,a'\in V$
+span $\mathfrak b^\perp$, and likewise for $R$.
+Their mutual pairings are matrix elements of $\Omega$.
+Thus $\Omega(a\otimes b)\ne0$ for some $a\in S,b\in R$.
+But $\langle a\otimes b,\Omega(a\otimes b)\rangle=0$
+by skewness, so $P(a\otimes b)\ne0$. The range of the
+tensor in the lemma is $S\otimes R$, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pair}]
+In particular $P\ne0$. Use real spaces and set
+\[
+ A=I-\pi(x),\quad B=I-\pi(y),\quad
+ C=I-\sigma(x),\quad D=I-\sigma(y),\qquad
+ a=\|A\|_{\HS},\quad d=\|D\|_{\HS}.
+\]
+Suppose $ad>0$. Write $A_0=A/a$, $D_0=D/d$. For
+$\tau=\pi\otimes_\R\sigma$ expansion gives
+\begin{align*}
+ Z&=(I-\tau(x))(I-\tau(y))=A\otimes D+B\otimes C+E,\\
+ E&=AB\otimes(I-C-D)+(I-A-B)\otimes CD+AB\otimes CD .
+\end{align*}
+Thus $\|E\|_{\HS}\lesssim\|AB\|_{\HS}+\|CD\|_{\HS}$.
+Multiply by $P$ on the left and $A_0^*\otimes D_0^*$ on the
+right. The first term has norm bounded below by a positive
+constant times $ad$ by Lemma~\ref{lem:support} and compactness.
+For the other tensor, normality gives
+\[
+          \|BA_0^*\|_{\HS}\|CD_0^*\|_{\HS}
+                 =\frac{\|AB\|_{\HS}\|CD\|_{\HS}}{ad}.
+\]
+When $\|AB\|_{\HS}+\|CD\|_{\HS}<ad$ this is at most that sum.
+In both cases, since both multipliers have operator norm at most one,
+\begin{equation}\label{eq:norm}
+             ad\lesssim\|PZ\|_{\HS}+\|AB\|_{\HS}+\|CD\|_{\HS}.
+\end{equation}
+Square and use \eqref{eq:HS}. Realification doubles the squared
+norms. Complexifying the real space selected by $P$ preserves
+them and gives the finite sum over $\mathcal D$ up to fixed
+multiplicities and dimensions. This proves \eqref{eq:pair}.
+
+For \eqref{eq:pass} take an orthogonal projection $Q$ onto one
+complex summand $\lambda$ in the relevant tensor product, writing
+$U,V$ for the two actions of $x$, with duals as needed.
+By Schur's lemma the partial trace of $Q$ over the second space
+is $(d_\lambda/d_\pi)I$. Hence
+\[
+ \|Q((I-U)\otimes I)\|_{\HS}^2=2d_\lambda a_\pi(x).
+\]
+Use $(I-U)\otimes I=(I-U\otimes V)-U\otimes(I-V)$ and the
+triangle inequality. The first term after projection is the
+$\lambda$ displacement, the second is bounded by the full
+second-factor displacement times $\sqrt{d_\pi}$. This gives
+\eqref{eq:pass} since duals leave $a_\pi$ unchanged.
+
+Finally, on a site used only by $\pi$ the constituent retains
+the $\pi$ label, with the same global choice of dual. If an
+atomic part missed $\sigma$, it would therefore be an admissible
+nonempty subset of $\pi$ or its dual, proper because the
+supports intersect. This contradicts atomicity. Interchange
+the inputs for the other assertion.
+\end{proof}
+
+\section{Chains of atoms}\label{sec:paths}
+
+A path is a list $P_1,\ldots,P_k$ of atoms with consecutive
+supports intersecting. Repetitions are allowed. Its cost is
+$\sum c_{P_i}$. In a single block the graph of atoms is
+connected. A finite family of atoms has faithful direct sum:
+take a finite faithful family of irreducibles and partition each
+into atoms. Such a family exists by compact Lie group linearity,
+or by Peter--Weyl, first separating the Lie algebra and then
+the remaining finite kernel.
+
+Choose a path of at least two vertices between each ordered
+pair in this family, repeating a single vertex for a diagonal
+pair. Fix $R_0$ bounding the costs of these paths and $R>R_0$.
+For the estimates that follow define
+\begin{align}
+ H&=\sum_{P\ {\rm atom},\,c_P\le R} d_P^2 e^{-c_P t}l_P(x,y),
+           \label{eq:H}\\
+ M&=\max_{k\ge2,\,s\le R}
+      e^{-st}a_{P_1}(x)a_{P_k}(y),\qquad
+                 s=\sum_{i=1}^k c_{P_i}.\label{eq:M}
+\end{align}
+The maximum over paths is finite because costs have a positive
+lower bound and there are finitely many labels of bounded cost.
+By faithfulness, the sum of the $a_P$ over the selected family
+dominates a positive constant times $d(e,x)^2$, using the
+injective differential near the identity. Hence
+\begin{equation}\label{eq:far}
+              M\gtrsim e^{-R_0 t}d(e,x)^2d(e,y)^2 .
+\end{equation}
+In particular every fixed path with at least two vertices and
+cost $s>R$ has expression in \eqref{eq:M} bounded by a constant
+times $e^{-(R-R_0)t}M$. We will use only finitely many extra paths.
+
+\begin{lemma}\label{lem:chain}
+For some $\epsilon>0$ and all sufficiently large $t$,
+\[
+                            M\lesssim e^{-\epsilon t} H .
+\]
+\end{lemma}
+\begin{proof}
+Assume $M>0$ and choose a maximizing path. All strict cost gaps
+used below admit a common positive lower bound $\eta$, decreased
+as necessary, since only finitely many comparisons occur.
+
+Suppose first that the path has at least three vertices, starting
+$A,B,D$. If $A$ meets $D$, remove $B$ and improve the cost by a
+fixed amount without changing endpoints. This is impossible.
+Otherwise take a lower constituent $\lambda$ for $A,B$ in
+Proposition~\ref{prop:pair}. Since $B$ meets $D$ at a site missed
+by $A$, $\lambda$ retains this site. Partition $\lambda$ into
+atoms $Q_i$. All meet both $A,B$, and some $Q_j$ meets $D$.
+
+If some $Q_i$ misses $D$ with $c_{Q_i}\ge c_A$, then $i\ne j$
+and $c_{Q_j}<c_B$. Replace $B$ by $Q_j$ to obtain a cheaper path.
+Otherwise use \eqref{eq:pass} and \eqref{eq:basic} to get
+\[
+                      a_A(x)\lesssim a_B(x)+\sum_i a_{Q_i}(x).
+\]
+For the first term delete $A$. When $Q_i$ meets $D$, replace
+$A,B$ by $Q_i$. When it misses $D$ replace just $A$ by $Q_i$.
+These are paths of at least two vertices, each strictly cheaper.
+The maximizing expression would be at most a constant times
+$e^{-\eta t}M$, a contradiction for large $t$.
+
+It remains to treat a maximizing pair $A,B$, of cost $s=c_A+c_B$.
+Apply \eqref{eq:pair} and partition each lower constituent into
+atoms. In \eqref{eq:basic}, all single $l$ terms after multiplication
+by $e^{-st}$ contribute at most a constant times $e^{-\eta t}H$.
+This includes $l_A,l_B$. The trivial constituent contributes zero.
+For two distinct parts $Q_i,Q_j$ of one lower constituent, put
+$W=e^{-st} a_{Q_i}(x)a_{Q_j}(y)$. Then
+\begin{align*}
+ MW={}&e^{-(s-c_{Q_i}-c_{Q_j})t}\\
+ &{}\cdot\big(e^{-(c_{Q_i}+c_B)t}a_{Q_i}(x)a_B(y)\big)
+          \big(e^{-(c_A+c_{Q_j})t}a_A(x)a_{Q_j}(y)\big).
+\end{align*}
+The two parentheses are path expressions, since each part meets
+both original supports. Each is bounded by a constant times $M$,
+using \eqref{eq:far} if the new path costs more than $R$.
+The first factor is at most $e^{-\eta t}$. Divide by $M$ to get
+$W\lesssim e^{-\eta t}M$. Sum and absorb this last contribution
+to conclude.
+\end{proof}
+
+\section{Several partitions of the same labels}\label{sec:graph}
+
+Fix a nontrivial irreducible $\lambda$ with index set $I$ and
+the labels on that set. An atom on $I$ now means an admissible
+atomic subset with these particular labels. Consider the graph
+of all such atoms, with edges at nonempty intersections. In
+this section assume this graph is connected. Use $s=c_\lambda$.
+
+A mark will be either a designated site in $I$ or a list of
+unit complex numbers $u_i$ on $I$. For a subset $A$ put
+\[
+ f_A(u)=1-\Rea\prod_{i\in A}u_i .
+\]
+For a site mark $p$ the score of $A$ is $\one_{\{p\in A\}}$.
+For a phase mark it is $f_A(u)$. Use $f_A$ for either score
+when the mark is specified. For each partition of $I$ into
+atoms some part has score at least $f_I/|I|^2$. For phases
+this follows from $2f_A=|1-\prod_{i\in A}u_i|^2$ and telescoping.
+
+\begin{lemma}\label{lem:two}
+For two marks with positive scores on $I$ there is a path
+of atoms on $I$, possibly a single atom, with cost at most $s$.
+The first and last atoms have respective scores at least a
+fixed positive fraction of the two full scores. The fraction
+depends only on $|I|$.
+\end{lemma}
+
+\begin{proof}
+Choose a partition and a part for each mark as just described.
+If the parts agree we are done. Otherwise join them by a path
+with the fewest vertices in the intersection graph.
+Nonconsecutive vertices are disjoint. Thus the odd vertices
+can all be included in one partition of $I$ into atoms, and
+the even vertices in another. Indeed the remaining labels on
+each side have product character one on $F$, so can be partitioned.
+
+Draw a bipartite graph on the two partitions with an edge for
+each shared site between a left part and a right part. Take
+the component containing the chosen path. Its left and right
+parts cover the same site set $J$, so the total cost of the
+vertices, counting both sides, is $2c_J\le 2s$.
+
+Removing any one vertex leaves this component connected. For
+example remove a left part $A$. In any remaining component,
+the right parts cover all sites of its left parts together with
+a subset of $A$. That subset is nonempty since the component
+was attached to $A$. It is admissible by cancelling the central
+characters of the left parts against the right parts. Two
+components would therefore split $A$, contrary to atomicity.
+The proof for the other side is identical.
+
+Each mark has at least two vertices of score at least a fixed
+fraction of its full score in this component. For sites use the
+two ends of the site edge. For phases start with the selected
+vertex. The phase product over the left parts equals that over
+the right parts, both being the phase of $J$. The phase of
+the selected vertex is therefore a product of those on the
+other vertices or their inverses. Another vertex has score at
+least the selected score divided by $(2|I|)^2$.
+
+If these two sets of high scoring vertices intersect, use the
+common vertex alone. Otherwise there are two vertex-disjoint
+paths from one set to the other. Indeed no single vertex can
+separate the two sets, even allowing deletion of endpoints.
+This is the two-path case of the vertex form of Menger's theorem.
+For an elementary proof, split each vertex into an entrance and
+an exit with one unit of capacity between them. Give the graph
+arcs in both directions capacity two, as well as the arcs from
+a new source to the first set and from the second set to a new
+sink. Augment by unit paths using reverse arcs for flow already
+sent. If the flow stops below two, the vertices reachable in
+the residual network give a cut of capacity at most one,
+contradicting the deletion property. Extract two paths from
+the integral flow. Their costs sum to at most $2s$, so one
+costs at most $s$.
+\end{proof}
+
+\subsection*{From two elements to phases}
+Fix lifts of $x,y$ to the cover. For a site choose orthonormal
+eigenbases $u'_i,v'_j$ of the label matrices at $x,y$, with
+eigenvalues $u_i,v_j$, respectively. For dimension $d$ choose
+a pair of eigenvalues with probability
+$|\langle u'_i,v'_j\rangle|^2/d$ on the index pair $(i,j)$.
+The marginal laws on indices are uniform. Make these choices
+independently at each site, writing $u,v$ for the resulting
+two phase lists. For any admissible subset $A$ the normalized
+trace identities are
+\begin{equation}\label{eq:coupling}
+ \mathbb E f_A(u)=a_A(x),\qquad
+ \mathbb E f_A(v)=a_A(y),\qquad
+ \mathbb E\big[f_A(u) f_A(v)\big]=l_A(x,y) .
+\end{equation}
+Indeed the tensor eigenbases have squared overlaps given by
+the products of the individual squared overlaps. The normalized
+trace of the product of the two Hermitian deficits is $l_A$,
+by \eqref{eq:HS}. For different subsets $A,B$ we also have
+\[
+             \mathbb E\big[f_A(u)f_B(v)\big]
+                          \le d_\lambda a_A(x)a_B(y)
+\]
+since the joint law is bounded by $d_\lambda$ times the product
+of its marginals. The use of squared overlaps is what permits
+noncommuting $x,y$.
+
+\begin{corollary}\label{cor:passage}
+When the graph on $I$ is connected the following hold.
+\begin{enumerate}
+ \item For any two sites there is an atom path of cost at most
+ $s$ with endpoints containing the prescribed sites.
+ \item For a given site $p$, $a_\lambda(x)$ is bounded up to
+ a constant by the sum of $a_A(x)$ over atoms $A$ from which
+ some atom path of cost at most $s$ ends at a part containing $p$.
+ \item If $\lambda$ is not an atom and $s\le R$, then for some
+ $\epsilon>0$,
+ \[
+                    e^{-st} l_\lambda(x,y)\lesssim e^{-\epsilon t}H
+ \]
+ for all sufficiently large times, in the setting of Section~4.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For the first assertion take site marks. For the second use
+one phase mark and one site mark, bounding the selected score
+by a sum over all possible first vertices before taking expectation.
+For the third use two phase marks. Bound the product of the two
+full scores by a constant times the sum of endpoint score products
+over possible paths. Single vertices give $l_A$ by
+\eqref{eq:coupling}. All have $c_A<s$ since $\lambda$ splits.
+For longer paths with distinct endpoints use the bound by product
+marginals and then \eqref{eq:M} and Lemma~\ref{lem:chain}.
+Only finitely many paths enter. When the two scores are witnessed
+on the same atom a single vertex always suffices.
+\end{proof}
+
+\section{Expansion of the logarithm}\label{sec:log}
+
+For a nontrivial irreducible $\lambda$ with label set $I$ as
+above define the integer
+\begin{equation}\label{eq:weights}
+ b_\lambda=[z_I]\log\left(\sum_{A\ {\rm admissible}} z_A\right),
+ \qquad z_A=\prod_{i\in A}z_i ,
+\end{equation}
+using a formal logarithm with constant term zero. The empty set
+is admissible. Expanding the logarithm gives a sum over partitions
+into admissible sets with weight $(-1)^{k-1}(k-1)!$ for $k$ parts.
+In particular $b_\lambda=1$ for an atom. If the graph of all
+atomic subsets of $I$ is disconnected, then $b_\lambda=0$.
+Indeed each admissible set is a union of disjoint atoms, so
+the polynomial factors over the disjoint site sets of the
+components, and its logarithm has no term using every site.
+
+Conversely, by exponentiating \eqref{eq:weights} and extracting
+the square-free coefficient, the sum over all admissible
+partitions of $I$ of the products of the $b$'s of their parts
+is one. Thus with $z(\lambda)=b_\lambda d_\lambda^2
+e^{-c_\lambda t}\phi_\lambda$ one has the expansion
+\begin{equation}\label{eq:gas}
+ K_t=\sum_{\mathcal U}\ \prod_{\lambda\in\mathcal U}z(\lambda),
+\end{equation}
+including the empty family and otherwise using unordered
+families of nontrivial irreducibles with pairwise disjoint supports.
+Indeed a family labels one irreducible and the coefficients
+for a fixed labeling sum to its weight in \eqref{eq:pw}.
+One may use the identity formally to any bounded total cost.
+
+In the formal logarithm of \eqref{eq:gas}, with $z(\lambda)$
+first treated as independent variables, every nonzero monomial
+uses a connected list for the support intersection graph,
+allowing repetitions. To prove this, set all unused variables to
+zero. If the graph splits, the new sum factors and the logarithm
+has no mixed coefficient. The coefficient of any single
+variable is one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:leading}]
+First work through cost $R$. For one variable the atom terms
+give $H$ exactly. The other surviving one-variable terms
+are bounded by a constant times $e^{-\epsilon t}H$ after
+applying $\cL_{x,y}$, by Corollary~\ref{cor:passage}.
+For a connected list $\lambda_1,\ldots,\lambda_k$ with
+$k\ge2$ and all $b_{\lambda_i}\ne0$, write $s=\sum c_{\lambda_i}$.
+Applying $\cL_{x,y}$ to the product of normalized characters
+gives $l$ for the tensor product. Use \eqref{eq:basic}.
+Every single $l_{\lambda_i}$ costs strictly less than $s$,
+and the one-variable estimates apply.
+
+For a term $a_{\lambda_i}(x)a_{\lambda_j}(y)$, $i\ne j$,
+choose a simple path of occurrences between these vertices
+in the list graph. At each consecutive intersection mark one
+shared site. In each internal representation the two marks
+can be joined by an atom path of cost at most the Casimir of
+that representation. At the first representation use the second
+part of Corollary~\ref{cor:passage} to bound $a_{\lambda_i}(x)$
+by the indicated sum. Do the same at the last representation
+for $y$, reversing those paths. Concatenation gives atom paths
+with at least two vertices and cost at most $s$, because both
+sides of each joining step contain the shared site. We retain
+both occurrences even if equal. Hence
+\[
+     e^{-st}a_{\lambda_i}(x)a_{\lambda_j}(y)\lesssim M.
+\]
+Lemma~\ref{lem:chain} again applies. Since there are only
+finitely many terms up to $R$, the errors have a common
+exponential gain.
+
+For completeness, truncate the true logarithm by cost using
+the power series in $K_t-1$ and \eqref{eq:pw}. This is absolutely
+convergent for $t$ large. For a tensor product of total cost
+$s$ the operator norm of its differential on a unit vector is
+at most $\sum \sqrt{c_{\lambda_i}}\le C s$, since every cost
+is bounded away from zero. By \eqref{eq:HS} this bounds the
+absolute value after $\cL_{x,y}$ by
+$C' s^4 d(e,x)^2d(e,y)^2$ for a normalized character.
+At one fixed sufficiently large time $t_*$ the absolute
+majorant including $s^4$ converges, by convergence of the
+heat trace and the geometric series at $t_*/2$.
+The tail beyond $R$ at $t>t_*$ is therefore
+\[
+                  O(e^{-Rt})d(e,x)^2d(e,y)^2 .
+\]
+This is exponentially small relative to $H$ by \eqref{eq:far}
+and Lemma~\ref{lem:chain}. At each fixed cost the formal
+calculation agrees with this expansion by \eqref{eq:gas}.
+The same tail bound allows the atom sum to be extended to
+infinity. This proves \eqref{eq:asym}.
+\end{proof}
+
+\begin{proof}[Proofs of Theorem~\ref{thm:main} and
+Corollary~\ref{cor:matrix}]
+For a single block use \eqref{eq:asym}, \eqref{eq:far} and
+Lemma~\ref{lem:chain}. Taking a common time and constants
+for the finitely many blocks proves \eqref{eq:margin}.
+If the two displacements are supported in disjoint blocks
+then the comparison is an equality by factorization.
+
+A positive solution on the whole positive time axis is the
+convolution of heat with a nonzero positive finite measure.
+Indeed use preservation of mass, take a weak subsequential
+limit of the time slices at zero and apply the heat semigroup.
+Integrating the square root inequality at $x=a^{-1}b$ and
+using Cauchy--Schwarz proves \eqref{eq:mid}. By \eqref{eq:margin}
+the stated support condition is necessary for equality.
+It is sufficient because on that support the two shifted heat
+values are both $K_t(a^{-1}b)K_t(y)/K_t(e)$.
+
+For heat from $a$, apply \eqref{eq:margin} with $y=\exp(sY)$
+and compare second derivatives at zero. This gives
+\eqref{eq:hess}, strictly in a direction with a nonzero component
+on a block where $a_B\ne b_B$. Indeed the paths are geodesics
+and the second derivative of the right side of \eqref{eq:margin}
+is $2c e^{-Ct}\sum_B d_B(a_B,b_B)^2\|Y_B\|^2$.
+For a mixture the logarithmic Hessian is the average of these
+Hessians plus the covariance of the logarithmic gradients,
+with weights proportional to the heat values at $b$. Under the
+support condition each relevant directional derivative of log
+heat vanishes, so the covariance in that direction is zero and
+equality follows. Otherwise the average gives strict inequality.
+Finally take the trace for heat from $e$ at $x\ne e$ and use
+$\partial_t\log K_t=\Delta\log K_t+|\nabla\log K_t|^2$ and
+$\nabla K_t(e)=0$. This proves strict time increase.
+\end{proof}
+
+\section{A comparison first seen at arbitrarily high energy}
+
+For $r\ge2$ take
+\[
+ G=\mathrm{SU}(2)^r/F,\qquad
+ F=\{(\epsilon_i):\epsilon_i=\pm I,\quad\textstyle\prod_i\epsilon_i=I\}
+\]
+with $-\tr(XY)$ in each factor. Put $x$ in the first factor
+and $y$ in the second, writing $x,y$ also for the corresponding
+two by two matrices. Theorem~\ref{thm:leading} gives
+\begin{equation}\label{eq:example}
+ \cL_{x,y}\log K_t
+ =\big(1+O_r(e^{-\epsilon t})\big)4^r e^{-3rt/2}
+       (1-\tfrac12\tr x)(1-\tfrac12\tr y)
+\end{equation}
+uniformly for these two matrices as $t\to\infty$.
+
+Indeed a label $j\ge0$ of $\mathrm{SU}(2)$ has dimension $j+1$,
+Casimir $j(j+2)/2$, and central sign $(-1)^j$. Descent is
+equivalent to equal parity at all sites. Thus the atoms are
+single positive even labels and full lists of odd labels.
+Single labels give zero for this pair. For an odd list the
+normalized trace comparison is the product of the two
+one-factor deficits. The unique lowest such list has every
+label one and gives the term displayed in \eqref{eq:example}.
+The rest are exponentially smaller even with the two deficits
+factored out. For a label $j$ each weight is a power of an
+eigenvalue with exponent at most $j$ in absolute value, so its
+deficit is bounded by $j^2$ times the fundamental deficit.
+The resulting majorant is summable for any fixed positive time.
+
+For $r\ge6$, the two separate positive even labels $2$ in
+positions one and two already give a strictly positive term at
+cost $8<3r/2$ in $\cL_{x,y} K_t$ for noncentral $x,y$.
+It is absent from the leading comparison for $\log K_t$.
+Another type of cancellation occurs on the quotient of four
+copies by the simultaneous sign. For the labeling $(1,1,1,1)$
+there are three atomic partitions, one for each pairing.
+The coefficient \eqref{eq:weights} is $1-3=-2$. The graph
+argument allows this negative term without losing uniformity.
+
+\subsection*{Scope and disclosure}
+The proofs are analytic. The accompanying code checks the finite
+partition and path arguments on sample central quotients, and
+tests the leading comparison by independent heat evaluations.
+AI generated the arguments, writing and code in this research
+draft. It awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{S} C.~Caruso, \emph{Price's heat inequality on compact Lie
+groups at large times}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/490354e4f1319651fd757419ad07f79e456d674e/paper/price-groups.pdf}{revision \texttt{490354e}}.
+\bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for
+Brownian motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
+\bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306}, Section~5.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\end{thebibliography}
+\end{document}

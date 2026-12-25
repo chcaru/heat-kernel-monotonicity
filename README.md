@@ -81,6 +81,16 @@ On SU(n) in the trace metric, (n−1/n)t ≥ 4 log n + 9 suffices.
 Disjoint coordinate blocks give the exact leading worst-case
 relative error of the character estimate in degrees n ≥ 4.
 
+The [central quotient extension](paper/price-quotients.pdf)
+([source](paper/price-quotients.tex), [checks](results/price-quotients.md))
+proves the large-time inequality for **every compact connected
+semisimple group** and every bi-invariant metric. It also covers
+a one-dimensional connected center and almost every metric on
+a higher-dimensional center. Equality is characterized on the
+product blocks of the central quotient. The leading character
+sum for log heat keeps only the representations that cannot
+split over disjoint supports.
+
 ### Positive interpolation of central heat values
 
 [Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)
