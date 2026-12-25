@@ -61,7 +61,7 @@ kernels. Reflection inequalities for the motion of the zeros then
 give the required sign. The argument uses no time subdivision or
 numerical certificate. A Lean~4 formalization proves the strict
 mean bound, the mixed identity for the normalized coefficient
-and a strict rise between two interior values on one ray.
+and a strict rise of the traceless Gaussian sum along a ray.
 \end{abstract}
 \maketitle
 
@@ -2109,6 +2109,80 @@ $su$ for every interior $s,D$. This last step uses neither
 a derivative at a cut point nor an evaluation of a quotient
 at a zero of its denominator.
 
+\subsection{The full sum in traceless coordinates}\label{sec:wrapped}
+For completeness the following formula agrees with the one
+in the formal statements, also when different lifts represent
+the same eigenvalue. Number the coordinates $0,\ldots,n-1$ and put
+\[
+ r_j=\#\{l>j:u_j-u_l\in\Z\},\quad
+ \beta(a)=
+ \begin{cases}
+ \pi\cos(\pi a)&a\in\Z,\\
+ \sin(\pi a)&a\notin\Z,
+ \end{cases}
+ \quad D_u=\prod_j r_j!\prod_{j<l}\beta(u_j-u_l).
+\]
+Define
+\begin{equation}\label{eq:wrap}
+ \mathcal H_T(u)=\frac1{D_u}
+ \sum_{v\in\Z^n,\ \sum v_j=0}
+ \det\left[
+  \left(\frac{\dd}{\dd x}\right)^{r_j}
+   (x^{n-1-i}e^{-Tx^2})\Big|_{x=v_j+u_j}
+ \right]_{0\le i,j<n}.
+\end{equation}
+The summands are absolutely summable for $T>0$.
+
+\begin{proposition}\label{prop:wrap}
+On the traceless hyperplane, \eqref{eq:wrap} is the group heat
+kernel in turn coordinates up to a positive scalar independent of
+$u$. For the lift in Proposition~\ref{prop:interior},
+\[
+ \mathcal H_T(su)=\mathcal R_D(s)/c_m\qquad(0<s<1).
+\]
+Every such $su$ minimizes strictly against all nonzero traceless
+integer shifts. The same statements apply to $-u$.
+\end{proposition}
+
+\begin{proof}
+With distinct eigenvalues, reverse the powers in the determinant
+and the orientation of the sine product together. The first
+assertion is then the group formula of Appendix~\ref{sec:detproof}.
+To check the extension, first sum the undifferentiated determinants
+on all of $\R^n$. At a collision modulo one, subtract those fixed
+integers that bring the turns in each cluster to a common value.
+The new summation has a fixed integer total, so it is invariant
+under permutations within each cluster. The analytic numerator
+is therefore alternating there. In displacements $\epsilon_j$
+divide by $\prod_{j<l,\ u_j-u_l\in\Z}(\epsilon_j-\epsilon_l)$.
+The leading monomial of this product has powers $r_j$ and
+coefficient one. Taylor expansion column by column gives the
+determinant of \eqref{eq:wrap} divided by $\prod_j r_j!$ after
+summation. Normal convergence permits the differentiations.
+The sine product gives the factors $\beta$ by the same division.
+Restrict back to the hyperplane. This proves the formula at all
+collisions.
+
+There is also a direct identification on the interior of the
+ray. Write $b=s(1+D)/n$. The terms of $B(h,z)$ have total lift
+sum one. Subtracting one at the turn $h$ from the lift indices
+makes their sum zero. Subtracting $b$ from each lifted turn
+centers the exponents, producing the factor $e^{-Tnb^2}$ in
+$B$. Translating the powers is a triangular change of rows.
+The extra terms from differentiating a common exponential in
+each cluster disappear by the triangular rule after forming the
+sums, or by taking the collision limit of the translation.
+The sign $(-1)^{n-1}$ from the winding is also the sign by which
+the sine product changes when one turn is shifted by one.
+The remaining scalar is $d!\pi^d c_d=c_m$ as above.
+Finally for every traceless integer vector $v$,
+\[
+ \|su+v\|^2-\|su\|^2
+ =s(\|u+v\|^2-\|u\|^2)+(1-s)\|v\|^2\ge (1-s)\|v\|^2 .
+\]
+Inversion preserves heat and the norm.
+\end{proof}
+
 \subsection{A numerical example in degree four}
 For a separate check take $t=3/2$, $D=1/4$, so
 $u=(-1,11,-5,-5)/16$. With Haar probability, write $k(s)$
@@ -2139,9 +2213,9 @@ The accompanying script evaluates the 560 terms by ball arithmetic.
 This example plays no role in the analytic or formal proof.
 
 \section*{Scope and checks}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ad92ce40805e51931b3094a3110b2281e13bf212/lean/FirstFootStatement.lean}{Lean~4 statements}
-and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ad92ce40805e51931b3094a3110b2281e13bf212/lean/README.md}{reproduction guide}
-at revision \texttt{ad92ce4} prove $\E L_1<1$ for every $n\ge4$, $T>0$.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93e18a8639dfce16c3fbfc45afb07c40bd033ca3/lean/FirstFootStatement.lean}{Lean~4 statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93e18a8639dfce16c3fbfc45afb07c40bd033ca3/lean/README.md}{reproduction guide}
+at revision \texttt{93e18a8} prove $\E L_1<1$ for every $n\ge4$, $T>0$.
 Starting with the differentiated Gaussian tails in the original
 indexing, Lean proves existence, uniqueness, full support and
 absolute convergence of the first moment. It derives the zero
@@ -2152,9 +2226,12 @@ only nonnegative two-row minors at positive integer powers.
 
 Lean also proves the mixed identity for $\mathcal F_1$, the limit,
 sign and strict monotonicity of the slope, \eqref{eq:spread},
-Proposition~\ref{prop:interior} and minimality against all traceless
-integer shifts. The identification with group heat and the passage
-to minimizing geodesics remain analytic. The final theorems depend
+the strict comparison in \eqref{eq:interior} and its transfer to
+\eqref{eq:wrap}. It checks absolute convergence of the lattice
+sum, invariance under traceless shifts, permutations and inversion,
+and strict interior minimality against all nonzero traceless shifts.
+The identification with group heat and the passage to minimizing
+geodesics remain analytic. The final theorems depend
 only on propositional extensionality, classical choice and quotient
 soundness among the standard axioms. A fresh replay with Lean's
 kernel also passed.
