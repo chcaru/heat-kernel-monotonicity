@@ -213,6 +213,25 @@ precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
 classification. Review the passage to strictness for infinite
 products and the orientation of the partial turn independently.
 
+### The four-point heat inequality on compact symmetric spaces with rank-one local factors
+
+[Paper](paper/price-products.pdf) · [Source](paper/price-products.tex) · [Proof and checks](results/price-products.md)
+
+For alphaXiv I would combine this result with the analytic part
+of the [rank-one paper](paper/rank-one.pdf). Lead with the
+all-time theorem for arbitrary spherical identifications and
+flat translations. Include the Jacobi slope proof for the remaining
+irreducible factors and make the flat quantitative input easy to
+locate. Keep the [flat entropy paper](paper/gaussian-heat.pdf)
+independent. Retain the earlier [antipodal quotient study](paper/antipodal.pdf)
+for its scaled-time theorem, fixed geodesics and reversal examples.
+
+Review the maximization at fixed crossed inner products in
+Lemma 2.1, the conditioning and the spectral lower bound in
+Lemma 3.1, association after reweighting in Section 4 and the
+finite projection argument in Lemma 5.1. The local rank restriction
+matters. The theorem already allows high global rank.
+
 ### The sharp four-point heat inequality at short times on compact symmetric spaces
 
 [Paper](paper/price-short.pdf) · [Source](paper/price-short.tex) · [Proof and checks](results/price-short.md)
@@ -255,8 +274,8 @@ the theorem for every compact connected Lie group and every
 bi-invariant metric, including the equality cases. The new proof
 is independent of the simpler proof for simple Lie algebras.
 Keep the explicit SU(n) estimates and the sharp rate from that
-paper as a quantitative second half. Keep the all-time rank-one
-paper separate.
+paper as a quantitative second half. Keep the all-time work on rank-one local
+factors separate from these large-time results.
 
 Review the minimal factorizations in Section 2, the cost gap for
 paths in Section 4 and the finite inclusion–exclusion in Lemma 5.1.
@@ -487,8 +506,9 @@ including the equality cases and the optimal matrix bound. The
 third-derivative calculation applies to continuous Jacobi parameters.
 The comparison in Section 5 also gives a family of metrics converging
 monotonically to the Riemannian distance.
-Keep this paper independent of both the Lie group work and the
-computational certificates. The proof uses no experimental input.
+For submission use the analytic part with the [extension to rank-one
+local factors](paper/price-products.pdf). Keep the combined paper
+independent of the Lie group estimates and computational certificates.
 
 ### An entropy comparison for finite Ising systems with arbitrary interaction signs
 

@@ -1,0 +1,615 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The four-point heat inequality on compact symmetric spaces with rank-one local factors},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Heat on quotients of sphere products]{The four-point heat inequality on compact\\ symmetric spaces with rank-one local factors}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 60J65}
+\keywords{Heat kernel, symmetric space, antipodal quotient, flat torus,
+matrix Harnack inequality, spherical Brownian motion}
+\begin{abstract}
+At every positive time we prove the four-point heat inequality
+asked about by Price on compact symmetric spaces whose nonflat
+irreducible local factors have rank one. This allows arbitrary
+antipodal identifications on products of spheres, also coupled
+to translations on an arbitrary flat torus. We give two-sided
+bounds for the logarithmic gap and characterize equality. A
+one-variable maximization reduces each spherical triple to a
+great circle. On the resulting flat the heat kernel is a positive
+mixture of torus kernels. Association of the mixing parameters
+after weighting by diagonal heat follows from the fourth-moment
+inequality of Regev and Stephens-Davidowitz.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Let $K_t$ be the kernel of $\Delta$ on a compact connected
+Riemannian symmetric space $M$, relative to probability volume.
+Let $o$ be a pole and $s_o$ the geodesic symmetry there. Set
+\begin{equation}\label{eq:L}
+       L_t(x,y)=\log\frac{K_t(o,o)\sqrt{K_t(x,y)K_t(x,s_o y)}}
+                              {K_t(o,x)K_t(o,y)}.
+\end{equation}
+We consider spaces whose universal Riemannian cover is Euclidean
+space times a product of compact rank-one spaces. The global
+rank can be arbitrarily large.
+
+\begin{theorem}\label{thm:main}
+On every such $M$, take a finest Riemannian product decomposition
+$M=\prod_B M_B$ into connected factors. Put $r_B(x)=d(o_B,x_B)$.
+For each $t>0$ there are positive constants such that
+\begin{equation}\label{eq:main}
+      c\sum_B r_B(x)^2r_B(y)^2
+           \le L_t(x,y)\le C\sum_B r_B(x)^2r_B(y)^2.
+\end{equation}
+The constants can be chosen uniformly on compact subintervals
+of positive time. Thus equality in the four-point inequality
+$L_t\ge0$ holds precisely when the two displacements have
+disjoint supports in the product.
+\end{theorem}
+
+The inequality is the one asked about by Price
+\cite[Section~5]{P}. Its flat case is due to Regev and
+Stephens-Davidowitz \cite{RS}. The case of a single rank-one
+space was considered in \cite{RO}, and the sharp flat equality
+criterion in \cite{FH}. The point here is the quotient. For
+instance the theorem covers every subgroup of coordinate
+antipodes on any product of round spheres. This strengthens the
+normalized diffusion result of \cite{AQ}. In particular on
+$(S^2\times S^2\times S^3)/\{\pm1\}$ with the simultaneous flip
+the four-point inequality holds at every time, although geodesic
+decrease fails at every time \cite{AQ}.
+
+\subsection*{The spaces to treat}
+Besides separate rank-one factors we need precisely
+\begin{equation}\label{eq:M}
+ M=\left(\prod_{i=1}^m S^{d_i}(R_i)\times V\right)/\Gamma ,
+                  \qquad d_i\ge2,
+\end{equation}
+where $V$ is Euclidean and $\Gamma$ is a discrete cocompact
+subgroup of $\F_2^m\times V$. The action uses signs on the
+spheres and translations on $V$. In particular circles may be
+included through the Euclidean factor.
+
+Indeed deck transformations of a symmetric space commute with
+the connected transvection group on its universal cover.
+Products of two lifted symmetries normalize the deck group and
+connectedness gives commutation by discreteness. On the cover
+the transvections act independently in each factor. A commuting
+map is determined by the image of a pole, which must be fixed
+by its isotropy. On a sphere the two possibilities are the
+pole and antipode. On the other simply connected rank-one
+spaces the pole is the only possibility. The isotropy is
+transitive on each distance sphere, including the cut locus,
+which has positive dimension in these remaining cases
+\cite{Hel,NSS}. On Euclidean space only translations occur.
+This gives \eqref{eq:M}. Conversely the symmetries descend,
+since negating the translations while retaining the signs
+takes each deck element to its inverse.
+
+For \eqref{eq:M} split the sphere indices into two parts and
+$V$ into two orthogonal spaces. This gives a product precisely
+when the two projections preserve $\Gamma$. Require each part
+to have positive dimension. Every Riemannian product splitting
+is of this form by de Rham uniqueness on the universal cover
+and the product deck action on the two universal covers.
+We may therefore work on an indecomposable block, using
+additivity of \eqref{eq:L} for products.
+
+\section{An extremum on a great circle}\label{sec:ext}
+
+Let $f(c)$ denote spherical heat on the unit $d$-sphere at
+time $\tau>0$, in the cosine $c$ of the angle. For radius $R$
+use $\tau=t/R^2$. We use $f,f',f''>0$ on $[-1,1]$ and a Taylor
+series at zero with all coefficients positive. In fact for
+probability volume,
+\begin{equation}\label{eq:shift}
+           f'_{d,\tau}(c)=(d+1)e^{-d\tau} f_{d+2,\tau}(c).
+\end{equation}
+This is the spherical dimension recurrence
+\cite{NSS1}. To see the normalization, the degree $l$ zonal
+polynomial normalized at one differentiates to $l(l+d-1)/d$
+times the normalized polynomial of degree $l-1$ in dimension
+$d+2$. This follows from the Gegenbauer equation at one and
+its derivative. Multiply by the multiplicity
+$(2l+d-1)(l+d-2)!/(l!(d-1)!)$ and the heat exponential.
+The series converges locally normally even for complex $c$
+by Gaussian decay in $l$ and the polynomial recurrence.
+Iterate \eqref{eq:shift}.
+
+For one sphere write $p=o\cdot x$, $q=o\cdot y$ using unit
+coordinates. The two crossed inner products are $pq+z,pq-z$,
+where $z=(x-po)\cdot(y-qo)$. Thus
+\begin{equation}\label{eq:def}
+      D=(1-p^2)(1-q^2)-z^2\ge0 .
+\end{equation}
+Equality means $o,x,y$ lie on one great circle. Conversely
+all triples $(p,q,z)$ obeying these constraints are realized
+when $d\ge2$.
+
+\begin{lemma}\label{lem:align}
+For $A(p)=a f(p)+(1-a)f(-p)$ and
+$B(q)=b f(q)+(1-b)f(-q)$, $0\le a,b\le1$, there is
+$\kappa>0$ depending only on $f$ such that, keeping $pq,z$
+fixed, some feasible $P,Q$ with $D(P,Q,z)=0$ satisfy
+\begin{equation}\label{eq:align}
+           \log(A(P)B(Q))\ge\log(A(p)B(q))+\kappa D .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Maximize
+\[
+       \log A(p)+\log B(q)-\kappa(p^2+q^2)
+\]
+under the two fixed data. At the boundary $D=0$ the sum of
+squares increases by exactly $D$ from its original value.
+
+We record a derivative test. For $0<u\le1$ let
+$h=u A'(u)/A(u)$ and $H=h-2\kappa u^2$. For sufficiently small
+$\kappa>0$, uniformly in $a$, we have
+\begin{equation}\label{eq:test}
+    a\ge\tfrac12\ \Longrightarrow\ H>0,\qquad
+    H\ge0\ \Longrightarrow\ uH'(u)>0 .
+\end{equation}
+Indeed $h$ increases in $a$, since it is an average of the
+two logarithmic slopes with increasing weight on the positive
+one. At $a=1/2$ the positive even series gives $h\ge c u^2$.
+For the second assertion fix $u$ and vary the fraction
+$a f(u)/A(u)$. Both $h$ and $A''(u)/A(u)$ are affine in this
+fraction, so
+\[
+          uH'=h+u^2 A''/A-h^2-4\kappa u^2
+\]
+is concave. Test the two endpoints where $H\ge0$. At $H=0$
+positivity follows from $\inf A''/A>0$ by choosing $\kappa$
+small. At $a=1$ the derivative $u h'$ is the variance of the
+index of the Taylor series with weights proportional to its
+terms at $u$. Keeping just the pair of indices zero and one
+gives a lower bound $c u$, as needed.
+
+If $pq\ne0$ and the maximum were interior, absorb the two
+current signs into $a,b$ and vary $|p|,|q|$ by opposite changes
+of their logarithms. The two values of $H$ must agree.
+If negative, both coefficients favor the opposite sign, and
+simultaneously flipping $p,q$ strictly improves the objective.
+Otherwise the second derivative along the variation is strictly
+positive by \eqref{eq:test}. Both cases are impossible. If
+$pq=0$ keep one zero coordinate and maximize in the other using
+its preferred sign and the first part of \eqref{eq:test}. This
+proves the lemma.
+\end{proof}
+
+For a pair of points in \eqref{eq:M} take arbitrary lifts.
+The two numerator heat values in \eqref{eq:L} depend on a
+spherical coordinate only through its two crossed inner products,
+by summing heat over the deck group. The two denominator values
+depend on that coordinate, up to positive constants, as $A(p)$
+and $B(q)$ respectively. Apply the lemma successively, leaving
+the flat coordinates unchanged. The result is a pair $x',y'$
+on common great circles with the pole in every sphere, and
+\begin{equation}\label{eq:reduce}
+             L_t(x,y)\ge L_t(x',y')+\sum_i\kappa_i D_i .
+\end{equation}
+The new distances to the pole can differ from the old ones.
+We will use \eqref{eq:reduce} without identifying the two
+sets of distances.
+
+\section{Spherical heat as a mixture}\label{sec:clock}
+
+Write
+\[
+       \theta_s(w)=\sum_{k\in\Z} e^{-s k^2+ikw},\qquad
+       \theta_\infty=1
+\]
+for circle heat relative to probability volume.
+
+\begin{lemma}\label{lem:clock}
+For $d\ge2$ and $\tau>0$ there is a finite positive measure
+$\nu$ on $[\tau,\infty]$ such that
+\begin{equation}\label{eq:clock}
+       f_{d,\tau}(\cos w)=\int\theta_s(w)\dd\nu(s).
+\end{equation}
+Its support contains infinitely many finite points arbitrarily
+close to $\tau$ from above.
+\end{lemma}
+
+\begin{proof}
+We give the heat version of the angular time change for a
+two-dimensional projection of spherical Brownian motion.
+See Mijatovi\'c, Mramor and Uribe Bravo
+\cite[Theorem~1.5]{MMU} for the skew product. Use coordinates
+$(r\cos w,r\sin w,z)$ with $z\in\R^{d-1}$, $|z|<1$ and
+$r^2=1-|z|^2$. Volume is a constant times $\dd w\dd z$, and
+the generator is
+\[
+   \nabla_z\cdot(I-zz^t)\nabla_z+r^{-2}\partial_w^2 .
+\]
+Start at $z=0,w=0$. The boundary $r=0$ is almost surely not
+reached. Indeed $\Delta\log r=-(d-1)$, so stopping on first
+hitting $r=\epsilon$ gives probability at most
+$(d-1)\tau/|\log\epsilon|$ of doing so by time $\tau$.
+By the displayed generator, conditionally on the $z$ path the
+angle is independent circle Brownian motion run on the clock
+$\int_0^\tau r_u^{-2}\dd u$. This also follows by constructing
+the two processes this way up to each stopping time and using
+uniqueness for the smooth diffusion there.
+
+Average the terminal joint density over a small ball about
+$z=0$ with respect to normalized marginal volume on that ball.
+The result as a function of $w$ is an integral of $\theta_s(w)$
+over clocks $s\ge\tau$, with total mass the average marginal
+density. The masses stay bounded by smoothness of heat. Take
+a weak subsequential limit on the compactified interval and
+use continuity of $\theta_s$ up to infinity. This proves
+\eqref{eq:clock} without conditioning on a null event.
+
+For the assertion on the support, the coefficient of frequency
+$k>0$ is between
+\[
+ e^{-\tau k(k+d-1)}
+ \quad\text{and}\quad
+ \sum_{l\ge k}\dim(\mathcal H_l)e^{-\tau l(l+d-1)},
+\]
+where $\mathcal H_l$ is the space of spherical harmonics of
+degree $l$. Indeed restricting each projection kernel to the
+great circle gives nonnegative Fourier coefficients summing
+to the dimension, with frequencies bounded by $l$. The harmonic
+$(x_1+ix_2)^k$ has norm at most one in probability volume and
+contributes at least one to the coefficient at degree $k$
+before heat weighting. By \eqref{eq:clock} this Fourier
+coefficient is $\int e^{-s k^2}\dd\nu$. Its negative logarithm
+divided by $k^2$ tends to $\tau$, whereas multiplication by
+$e^{\tau k^2}$ gives a limit of zero by $d\ge2$. Thus the
+support starts at $\tau$ and there is no atom there.
+\end{proof}
+
+\subsection*{The common flat}
+Fix a great circle on each sphere, with angles in radians.
+The product of these circles and the Euclidean part descends
+to the torus $(\R^m\times V)/\Lambda$ with
+\[
+   \Lambda=\{(\pi k,v):k\in\Z^m,\ (k\bmod2,v)\in\Gamma\}.
+\]
+For coordinates $u=(w,v)$ on the cover, define
+\begin{equation}\label{eq:torus}
+  P_s(u)=\sum_{\xi\in\Lambda^*}
+        \exp\left(-\sum_i s_i\xi_i^2-t|\xi_V|^2
+                         +i\langle\xi,u\rangle\right),
+\end{equation}
+using dual frequencies with pairings in $2\pi\Z$.
+At finite clocks this is torus heat at time one for metric
+\begin{equation}\label{eq:metric}
+            G_s=\operatorname{diag}(s_1^{-1},\ldots,s_m^{-1},
+                                                t^{-1}I_V).
+\end{equation}
+For $s_i=\infty$ keep only frequencies with $\xi_i=0$.
+The functions extend continuously and are strictly positive,
+also at these limits by averaging finite heat over the
+corresponding coordinate circles.
+
+Put $\tau_i=t/R_i^2$ and take the product measure
+$\nu=\bigotimes_i\nu_i$ of Lemma~\ref{lem:clock}. Then heat
+on \eqref{eq:M} between two points of this common flat is
+\begin{equation}\label{eq:rep}
+                          \int P_s(u)\dd\nu(s),
+\end{equation}
+where $u$ is the difference of the two flat coordinates.
+Indeed first divide $V$ by the full lattice of pure translations
+in $\Gamma$, which has finite index since the sign group is
+finite. On the resulting product use \eqref{eq:clock} and the
+flat Fourier series. Averaging over the finite residual deck
+group retains exactly the frequencies in \eqref{eq:torus}.
+The use of probability volume gives the same averaging factor
+in both computations.
+
+\section{Association after weighting by diagonal heat}\label{sec:assoc}
+
+Write $W(s)=P_s(0)$ and $q_s(u)=P_s(u)/W(s)$. The probability
+measure of interest is
+\[
+            \dd\mu(s)=\frac{W(s)\dd\nu(s)}{\int W\,\dd\nu}.
+\]
+We record two inequalities at finite parameters, with their
+continuous consequences at infinity.
+\begin{enumerate}
+\item $q_s(u)$ is nondecreasing in each $s_i$. Indeed
+$\partial_{s_i}P_s=\partial_{w_i}^2 P_s$. Hence
+\[
+   \partial_{s_i}\log q_s(u)
+      =\partial_{w_i}^2\log P_s(u)-\partial_{w_i}^2\log P_s(0)
+                           +(\partial_{w_i}\log P_s(u))^2\ge0.
+\]
+The Hessian comparison follows by taking a second derivative
+in the flat four-point inequality \cite{RS}.
+\item For $i\ne j$,
+\begin{equation}\label{eq:cov}
+      \partial_{s_i}\partial_{s_j}\log W(s)
+                   =\Cov_s(\xi_i^2,\xi_j^2)\ge0 .
+\end{equation}
+Here the lattice law on frequencies uses the weights in
+\eqref{eq:torus} at zero. Apply the fourth-moment inequality
+of Regev and Stephens-Davidowitz \cite[Proposition~3.3]{RS}
+after a linear change to the standard Gaussian weight. In fact
+the covariance is at least $2(\E_s\xi_i\xi_j)^2$.
+\end{enumerate}
+
+Thus two bounded coordinatewise increasing continuous functions
+$A,B$ of the clocks have nonnegative covariance under $\mu$.
+For completeness, in one variable use the integral of
+$(A(s)-A(s'))(B(s)-B(s'))$ on two independent copies. Induct
+by conditioning on the last clock. At fixed last clock we have
+the same mixed inequalities in the other variables. Raising
+the last clock from $a$ to $b$ multiplies the conditional
+density up to normalization by the increasing function
+$W(\cdot,b)/W(\cdot,a)$, by \eqref{eq:cov} and continuity.
+Association for the smaller conditional law implies that the
+conditional means of $A,B$ increase. Total covariance and the
+one-variable inequality finish the induction. This proof allows
+atoms in all the mixing measures.
+
+Take the pole as origin and the two flat angles and translations
+to be $u,v$. By Cauchy--Schwarz, the flat inequality and
+association, respectively,
+\begin{align}
+ &\sqrt{\E_\mu q_s(u+v)\,\E_\mu q_s(u-v)}
+      \ \ge\ \E_\mu\sqrt{q_s(u+v)q_s(u-v)}\nonumber\\
+ &\hspace{34mm}\ge\ \E_\mu(q_s(u)q_s(v))
+      \ \ge\ \E_\mu q_s(u)\,\E_\mu q_s(v).\label{eq:chain}
+\end{align}
+By \eqref{eq:rep} this proves $L_t\ge0$ on each common flat,
+and hence everywhere by \eqref{eq:reduce}.
+
+\section{Strictness and quantitative bounds}\label{sec:strict}
+
+Assume \eqref{eq:M} is indecomposable. Write $r(x)=d(o,x)$.
+We use the flat quantitative theorem \cite[Theorem~1.1]{FH}
+for the middle inequality in \eqref{eq:chain}. We first make
+sure that the metrics being mixed include indecomposable ones.
+
+\begin{lemma}\label{lem:generic}
+There is a compact set of finite clock vectors of positive
+$\mu$-measure on which all the tori \eqref{eq:metric} are
+indecomposable.
+\end{lemma}
+
+\begin{proof}
+For no spherical factors this is immediate. Otherwise take
+the rectangle $\tau_i\le s_i\le2\tau_i$. A splitting would give
+a nonzero proper orthogonal projection $P$ preserving $\Lambda$.
+Only finitely many such projections can occur on the rectangle,
+since their Euclidean norms are uniformly bounded and their
+matrices in a lattice basis have integer entries. The condition
+$G_sP=P^tG_s$ is affine in $s_i^{-1}$.
+
+It cannot hold identically for any of these projections.
+Otherwise comparing coefficients would make every circle axis
+a separate invariant line on which $P$ acts as zero or one.
+Indeed $e_i e_i^tP=P^te_i e_i^t$ first forces row $i$ to be
+diagonal, and symmetry for $G_s$ does the same for its column.
+On $V$ the remaining projection would be orthogonal. Preservation
+of $\Lambda$ would then give a product decomposition of
+\eqref{eq:M}, by reduction modulo two. This contradicts
+indecomposability.
+
+Each support contains infinitely many distinct points inside
+its interval by Lemma~\ref{lem:clock}. A finite union of proper
+affine hyperplanes in the reciprocal clocks cannot contain
+this product of sets, by applying the elementary polynomial
+identity principle in each variable. A small closed rectangle
+around a support point outside the union suffices, since $W>0$.
+\end{proof}
+
+\begin{proposition}\label{prop:sphere}
+On an indecomposable space \eqref{eq:M} there are $c,C>0$ at
+each positive time for which
+\[
+            c\,r(x)^2r(y)^2\le L_t(x,y)\le C\,r(x)^2r(y)^2.
+\]
+\end{proposition}
+\begin{proof}
+On the set in Lemma~\ref{lem:generic} the flat logarithmic gap
+is bounded below by a uniform positive constant times
+$r(x)^2 r(y)^2$ for pairs on common great circles. Indeed in
+the original product metric the distances to the pole are
+the distances on the common flat with metric
+$\operatorname{diag}(R_1^2,\ldots,R_m^2,I_V)$. Minimize first
+over whole turns and then over the deck action. All the flat
+metrics in the lemma are uniformly equivalent to this metric.
+Uniformity of the constant in \cite[Theorem~1.1]{FH} under
+these metric changes follows also by compactness. At any fixed
+metric the ratio by the squared distance product extends
+continuously in polar coordinates at either axis and at their
+intersection, since the numerator is smooth and even separately,
+vanishing on each axis. The extension is continuous also in the
+metric by the Fourier series, and strictly positive by that
+theorem at every indecomposable metric.
+
+It follows from $e^z\ge1+z$ and \eqref{eq:chain} that on a
+common flat
+\begin{equation}\label{eq:flatgap}
+                L_t(x,y)\ge c_1 r(x)^2r(y)^2.
+\end{equation}
+In detail, on the clock set of the lemma the excess of the
+geometric mean over $q_s(u)q_s(v)$ is at least that product
+times the flat logarithmic lower bound. The product has a
+uniform positive lower bound there. Integrate, use association,
+divide by the two positive bounded means and take logarithms,
+using boundedness of the distances. The constant is independent
+of the chosen circles.
+
+For general points, \eqref{eq:reduce} and \eqref{eq:flatgap}
+give strict positivity off both axes. We explain why the ratio
+by $r(x)^2r(y)^2$ stays positive also at the limiting directions.
+In a normal ball one may divide by each squared radius smoothly
+in polar coordinates, by evenness under geodesic symmetry in
+that point and vanishing at the pole. This already gives the
+upper bound.
+
+If $x$ is fixed away from the pole and $y$ leaves the pole with
+unit initial velocity $V'$, take lifts at the chosen pole.
+On sphere $i$ the quantity $D_i$ of \eqref{eq:def} divided by
+$r(y)^2$ tends to the squared area of the parallelogram spanned
+by $x_i-p_i o_i$ and $V'_i/R_i$ in unit coordinates. If any
+such area is positive, use \eqref{eq:reduce}. Otherwise $x$
+and this entire short radial path are on a common flat with
+the pole, so \eqref{eq:flatgap} applies. The other axis follows
+by symmetry. When both points tend to the pole in directions
+$U',V'$, the limits of $D_i/(r(x)^2r(y)^2)$ are the squared
+areas for $U'_i/R_i,V'_i/R_i$. Again either some area is positive
+or the two radial paths are on a common flat. Thus the ratio is
+positive on all limiting directions. Compactness proves the lower
+bound. The same argument by continuity in $t$ gives uniformity
+on compact positive time intervals.
+\end{proof}
+
+\subsection*{The other rank-one factors}
+Here we recall the sign result of \cite[Section~2]{RO} and
+verify the additional nondegeneracy at the pole needed for
+\eqref{eq:main}. Scale the diameter to $\pi/2$ and write
+$v(t,r)$ for the logarithm of the radial heat kernel. The radial
+generator is $\partial_r^2+(A\cot r-B\tan r)\partial_r$
+with $A=d-1>0$, $B\ge0$ \cite[Section~4]{NSS}. The function
+$-v_r$ is positive and strictly concave in the open interval,
+and zero at the endpoints \cite{RO}. Consequently
+$F_t(z)=v(t,0)-v(t,\sqrt z)$ is strictly increasing and strictly
+concave up to the squared diameter, with derivative zero at that
+endpoint. Extend it constantly thereafter.
+
+Write $v(t,r)=v(t,0)+a r^2+b r^4+c r^6+O(r^8)$ at zero.
+Then $a<0$ and $b\ge0$ by the slope result. If $b=0$ at some
+positive time then $c\ge0$ and $\dot b=0$. But
+$v_t=v_{rr}+(A\cot r-B\tan r)v_r+v_r^2$ gives at such a time
+\[
+             \dot b=6(d+4)c-2a(A/45+B/3)>0.
+\]
+Thus $F_t''(0)=-2b<0$. The exponential map contracts distances,
+by the Jacobi equation and nonnegative parallel curvature.
+For $X=r(x)^2$, $Y=r(y)^2$ the average squared crossed distance
+is therefore at most $X+Y$. Concavity gives
+\[
+                L_t(x,y)\ge F_t(X)+F_t(Y)-F_t(X+Y).
+\]
+The right side is at least a positive multiple of $XY$.
+Indeed integrate $-F_t''(s+u)$ over $[0,X]\times[0,Y]$,
+restricting to a fixed positive fraction of each side near zero.
+The extension is continuously differentiable and piecewise
+smooth. The upper bound and local uniformity in time follow as
+in Proposition~\ref{prop:sphere}. This finishes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Heat solutions and examples}
+
+Define the bilinear form $A_t(o)=\Hess_o\log K_t(o,\cdot)$.
+For a tangent vector $Y$ use $Y_B$ for its projections in the
+finest product decomposition. Differentiating \eqref{eq:main}
+in the second point gives
+\begin{equation}\label{eq:mat}
+ (\Hess_o\log K_t(x,\cdot)-A_t(o))[Y,Y]
+        \ \ge\ 2c\sum_B r_B(x)^2 |Y_B|^2 ,
+\end{equation}
+with the corresponding upper bound. In particular the kernel
+is precisely the tangent space of the factors on which $x_B=o_B$.
+The diagonal form need not be scalar. Taking traces and using
+the heat equation proves
+\[
+ \partial_t\log\frac{K_t(o,x)}{K_t(o,o)}
+       \ge 2c \sum_B(\dim M_B) r_B(x)^2
+                            +|\nabla_x\log K_t(o,x)|^2 .
+\]
+
+For every positive heat solution $u$ defined at all positive
+times, the sharp bounds are
+\begin{equation}\label{eq:sol}
+ \sqrt{u(t,y)u(t,s_o y)}
+       \ge u(t,o)\frac{K_t(o,y)}{K_t(o,o)},\qquad
+ \Hess_o\log u(t,\cdot)\ge A_t(o).
+\end{equation}
+Indeed represent $u$ by a finite positive initial measure using
+conservation of mass and the semigroup law on a weakly convergent
+sequence of time slices tending to zero. Apply Cauchy--Schwarz to
+the first comparison. For the second, the log Hessian of the
+integral is the weighted average of the log Hessians plus the
+covariance of their log gradients.
+
+Equality in the first bound holds exactly when the initial
+measure is supported on $x$ with $x_B=o_B$ for all $B$ where
+$y_B\ne o_B$. In a direction $Y$ the second bound has the same
+criterion with $Y_B\ne0$. Necessity follows from the strict
+remainders. For sufficiency, on this support the two crossed
+kernels agree and the log derivative in the specified direction
+is zero, respectively.
+
+\subsection*{Example}
+On a product of at least two spheres of dimensions at least two,
+modulo simultaneous antipodes, there is one block. Thus every
+pair of nonzero displacements gives strict inequality, even when
+the chosen lifts move on disjoint sets of spheres. The result
+persists if the generator of this action also shifts a circle
+by a half-period. More generally Theorem~\ref{thm:main} applies
+to every compact connected Lie group with bi-invariant metric
+whose simple ideals are all $\mathfrak{su}(2)$, including
+$U(2)$ and $SO(4)$. In contrast two circles of the same radius
+modulo simultaneous antipodes give a flat torus with orthogonal
+period generators $(\pi,\pi),(\pi,-\pi)$ in angular coordinates.
+Displacements along those two lines give equality. The period
+lattice, including its metric, matters in deciding the blocks.
+
+\subsection*{Scope and disclosure}
+The argument proves the all-time inequality for this class of
+compact symmetric spaces. It does not address an irreducible
+local factor of higher rank. The computations check the reduction,
+Fourier consequences of the mixture and heat comparisons in examples. AI generated the
+arguments, writing and code in this research draft. It awaits
+independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{AQ} C.~Caruso, \emph{Normalized diffusion on antipodal
+quotients of products of spheres}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f3685438b5fc884b4e450cfa97087648819797ae/paper/antipodal.pdf}{revision \texttt{f368543}}.
+\bibitem{RO} C.~Caruso, \emph{A sharp matrix heat inequality and a
+question of Price in compact rank one}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/f3685438b5fc884b4e450cfa97087648819797ae/paper/rank-one.pdf}{revision \texttt{f368543}}.
+\bibitem{FH} C.~Caruso, \emph{Equality in the Gaussian heat
+inequality and relative entropy at fixed covariance}, research
+draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/93b5ed763f44e87bb68071b9a658fae8bf953561/paper/gaussian-heat.pdf}{revision \texttt{93b5ed7}}.
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{MMU} A.~Mijatovi\'c, V.~Mramor and G.~Uribe Bravo,
+\emph{Projections of spherical Brownian motion}, \arxiv{1806.00266}.
+\bibitem{NSS1} A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
+\emph{Sharp estimates of the spherical heat kernel}, \arxiv{1802.09385}.
+\bibitem{NSS} A.~Nowak, P.~Sj\"ogren and T.~Z.~Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one
+symmetric spaces, for Jacobi expansions, on a ball and on a
+simplex}, \arxiv{1905.10581}.
+\bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306}.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\end{thebibliography}
+\end{document}
