@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -66,6 +66,25 @@ and [reproduction steps](lean/README.md#build-and-audit). Check the
 `python verify/check_first_foot.py` from this directory. A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
 SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
+
+### Price’s four-point heat inequality on SU(3)
+
+[Paper](paper/price-su3.pdf) · [Source](paper/price-su3.tex) · [Proof and checks](results/price-su3.md)
+
+At **every positive time** and for all x and y in SU(3),
+the heat kernel from the identity satisfies
+
+```
+k(xy) k(xy⁻¹) k(e)² ≥ k(x)² k(y)².
+```
+
+Equality holds precisely when one displacement is the identity.
+This answers [Price’s question](https://arxiv.org/pdf/1612.07306#page=7)
+on an irreducible rank-two group. The proof uses angular order
+on distance spheres, a bound on the logarithmic Hessian and
+curvature comparison along a geodesic. It includes a finite
+verification with interval arithmetic. A second character calculation
+checks all retained Fourier coefficients and 810 examples.
 
 ### The four-point heat inequality with rank-one local factors
 

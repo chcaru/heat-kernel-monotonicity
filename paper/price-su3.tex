@@ -1,0 +1,1005 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The four-point heat inequality on SU(3) at every positive time},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Price's heat inequality on $\mathrm{SU}(3)$]{The four-point heat inequality on $\mathrm{SU}(3)$\\ at every positive time}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 53C35, 65G30}
+\keywords{Heat kernel, special unitary group, symmetric space, matrix
+Harnack inequality, angular monotonicity, interval arithmetic}
+\newcommand{\su}{\mathrm{SU}(3)}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lvert #1\rvert}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+
+\begin{abstract}
+We give a computer-assisted proof of Price's four-point heat
+inequality on the irreducible rank-two compact symmetric space
+$\mathrm{SU}(3)$. The displacements need not commute.
+At each positive time the logarithmic gap is comparable to the
+product of their squared distances from the pole. We also obtain
+a sharp matrix Harnack inequality with a distance remainder.
+The proof orders the heat kernel on each distance sphere, bounds
+the least eigenvalue of its logarithmic Hessian and integrates
+this bound by a spherical comparison. A parabolic argument
+handles the cut locus at short times. On the remaining time range
+we certify polynomial matrix coefficients with an explicit error
+estimate. The ordering on distance spheres is analytic and extends
+to other multiplicities in type $A_2$.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Give $G=\su$ the metric $-\tr(XY)$ and use $\Delta$ as heat
+generator. Write $k_t(x)=K_t(e,x)$ with Haar probability volume,
+$r_x=d(e,x)$ and
+\begin{equation}\label{eq:L}
+ L_t(x,y)=\log\frac{k_t(e)\sqrt{k_t(xy)k_t(xy^{-1})}}
+                           {k_t(x)k_t(y)} .
+\end{equation}
+Price \cite[Section~5, (2)]{P} asks on which Riemannian symmetric
+spaces a four-point inequality holds, suggesting spaces of
+compact type. In this example his inequality is $L_t\ge0$.
+
+\begin{theorem}\label{thm:main}
+For every $t>0$ there are $0<c_t\le C_t<\infty$ such that for
+all $x,y\in G$,
+\[
+           c_t r_x^2 r_y^2\le L_t(x,y)\le C_t r_x^2 r_y^2.
+\]
+Equality in the four-point inequality holds exactly when $x=e$
+or $y=e$.
+\end{theorem}
+
+Here and below the constants can be taken uniform on compact
+subintervals of positive times. Put
+\[
+ J=J(t)=-\tfrac18\partial_t\log k_t(e),\qquad
+ h(x)=3-\Re\tr x .
+\]
+In particular the Hessian of $\log k_t$ at the pole is $-J\Id$.
+We obtain the following strengthening of the infinitesimal
+consequence of Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:H}
+At every positive time there is a positive $c$ such that
+\begin{equation}\label{eq:H}
+ \Hess\log k_t(x)+J\Id\ \ge\ c h(x)\Id .
+\end{equation}
+For a nonzero finite positive measure $\mu$ and $u_t=K_t\mu$,
+\[
+ \Hess\log u_t(x)+J\Id
+ \ \ge\ c\,\frac{\int h(x^{-1}z) k_t(x^{-1}z)\,d\mu(z)}{u_t(x)}\Id .
+\]
+The coefficient $J$ is best possible. Equality in a nonzero
+direction in the bound $\Hess\log u_t\ge-J\Id$ requires that $\mu$
+be supported at $x$.
+\end{theorem}
+
+The second assertion follows from the first by differentiation.
+The additional term in the Hessian of the logarithm of a mixture
+is the covariance of the component scores. Taking the trace of
+\eqref{eq:H} and using the heat equation also gives
+\[
+ \partial_t\log(k_t(x)/k_t(e))\ge 8c h(x)+|\nabla\log k_t(x)|^2 .
+\]
+
+The flat case of Price's inequality follows from Regev and
+Stephens-Davidowitz \cite{RS}. Other drafts address spaces with
+rank-one local factors \cite{PM}, short times in compact type
+\cite{PS} and large times on compact groups \cite{PG}.
+Here the group has rank two, the assertion is global in time and
+the proof is independent of those estimates. We need one comparison
+on the flat for the Hessian and another for the values of the
+kernel. A curvature bound then handles the relative orientation
+of the displacements. No rearrangement of the eigenbases of $x,y$
+is assumed.
+
+Sections~\ref{sec:angle}--\ref{sec:deduce} give the geometry and the
+proof from scalar and matrix bounds stated in Section~\ref{sec:bounds}.
+Sections~\ref{sec:image}--\ref{sec:contact} prove the short-time
+bounds. Sections~\ref{sec:cert}--\ref{sec:error} give a finite
+verification for the rest of the time axis. The code is
+\texttt{verify/check\_price\_su3.py}. All terminating decimals
+in inequalities are exact.
+
+\section{Ordering on distance spheres}\label{sec:angle}
+
+A shortest traceless logarithm has eigenangles of spread at most
+$2\pi$. Indeed one can shorten a larger spread by transferring a
+turn between the extreme entries. Conversely any integral shift
+$2\pi k$ of sum zero costs at least
+$4\pi^2\sum_i (k_i^2-|k_i|)\ge0$ in squared length when the spread
+is at most $2\pi$. Use conjugation and inversion to write the
+angles in the form
+\begin{equation}\label{eq:ab}
+ (a+b,-2b,b-a),\qquad 0\le3b\le a\le\pi,\qquad
+ R=r^2=2a^2+6b^2 .
+\end{equation}
+The squared diameter is $D=8\pi^2/3$. In polar coordinates on
+this flat, $a=r\cos\theta/\sqrt2$, $b=r\sin\theta/\sqrt6$ and
+$0\le\theta\le\pi/6$. Set
+\[
+ z_1=a,\quad z_2=(a+3b)/2,\quad z_3=(a-3b)/2,\qquad
+ \calD=\prod_i\sin z_i,\quad d=\log\calD .
+\]
+In the interior the radial heat operator is
+$\calL=\Delta_{\rm flat}+2\nabla d\cdot\nabla$, by the Weyl
+volume formula. We write $k_t(a,b)$ in these coordinates.
+$h=3-2\cos a\cos b-\cos(2b)$.
+
+\begin{theorem}\label{thm:ang}
+On each sphere about the pole, $k_t$ decreases as $\theta$
+increases, strictly between distinct chamber parameters.
+In particular its minimum at radius $r$ occurs at $b=a/3$.
+For $R\le 2\pi^2$ its maximum occurs at $b=0$.
+This holds with $2$ in the drift replaced by any common
+positive root multiplicity for a simply connected compact
+symmetric space with the same $A_2$ chamber and metric scale.
+\end{theorem}
+\begin{proof}
+Start with a smooth decreasing radial bump supported in a small
+normal ball and denote its heat evolution by $f$. We first recall
+the coordinate order argument of \cite{HP}. Use
+$\calL=\Delta_{\rm flat}+m\nabla d\cdot\nabla$, $m>0$. In the
+orthonormal coordinates $\sqrt2a,\sqrt6b$ the matrix $\nabla^2 d$
+is negative semidefinite with nonnegative off-diagonal entries.
+For the latter use
+$\sin^2 z_2-\sin^2 z_3=\sin a\sin(3b)$. Differentiate the equation
+for $f$ and integrate against the positive parts of its coordinate
+derivatives with weight $\calD^m$. The diffusion terms are
+nonpositive and the Hessian term can only increase on replacing
+both derivatives by their positive parts. The latter quadratic
+form is nonpositive. Boundary flux vanishes at a zero of $\calD$
+and by evenness at $b=0$. For a simple zero and multiplicity one,
+keep the row of the reaction term together after multiplying by
+the density. By the differentiated equation it is a bounded time
+derivative times the density minus a divergence with bounded
+one-sided derivatives. Thus both derivatives stay nonpositive.
+Pass to a delta mass at the pole by shrinking the bumps.
+
+For $w=f_\theta$ in the interior,
+\begin{equation}\label{eq:theta}
+  (\partial_t-\calL)w=m d_{r\theta}f_r+
+                                m r^{-2}d_{\theta\theta} w .
+\end{equation}
+We have $d_{r\theta}>0$. Indeed the first two elementary symmetric
+functions of $z_i^2$ are fixed at fixed $r$, and the third is a
+positive multiple of $r^6\cos^2(3\theta)$. Each power sum of order
+$k\ge3$ increases strictly with the third elementary symmetric
+function. Differentiate
+$-\log\prod(1-z_i^2 s)$ in that variable to get
+$s^3/\prod(1-z_i^2 s)$. The expansion of
+$\log(\sin z/z)$ in $z^2$ has strictly negative coefficients,
+by the sine product. The remaining $\sum\log z_i$ has zero mixed
+derivative. This proves the sign by locally convergent series.
+
+The values of $w$ on the two rays are zero by symmetry. At
+$a=\pi$, $f_a=0$ and $f_b\le0$, so $w\le0$. To bound the potential
+in \eqref{eq:theta} use $\psi=\exp(r^2/2)$ and divide $w$ by
+$\psi$. Since $z_{i,\theta\theta}=-z_i$, the new potential satisfies
+\[
+ \psi^{-1}\calL\psi +m r^{-2}d_{\theta\theta}
+ \ \le\ 2+r^2+m(1-r^{-2})\sum_i z_i\cot z_i .
+\]
+This is bounded above, also near $r=0$ and $a=\pi$.
+The maximum principle gives $w\le0$, since the source is
+nonpositive and the initial angular derivative vanishes. One
+can take a positive maximum after an exponential time weight
+directly in the interior. Pass to the heat kernel as before.
+The radial derivative is strictly negative in the interior
+by the strong maximum principle for the coordinate derivatives,
+or by applying it to each negative component of the cooperative
+system. A derivative identically zero in the interior for an interval
+would, by reflection in the sloping wall, make the whole gradient
+zero there, contrary to the nonconstant spectrum. The strict source in \eqref{eq:theta} gives strict
+angular decrease.
+\end{proof}
+
+We will use two consequences. The minimum on $G$ occurs at
+$(\pi,\pi/3)$ by coordinate order. Further,
+\begin{equation}\label{eq:h}
+ h(x)\ge 2-2\cos\big(\min(\pi,r_x/\sqrt2)\big).
+\end{equation}
+Indeed $k_t=1+6e^{-8t/3}\Re\tr x+o(e^{-8t/3})$ by the character
+expansion below. Use angular order up to $r=\sqrt2\pi$ and
+radial order along each ray thereafter.
+
+\section{Quantitative inputs}\label{sec:bounds}
+
+Set
+\[
+ q=e^{-2t/3},\quad T=2\pi^2/t,\quad F(x)=\log(k_t(e)/k_t(x)),
+ \qquad P(X)=J|X|^2/2-F(\exp X).
+\]
+Here $X$ is a shortest logarithm. We use $P(x)$ interchangeably
+since $|X|=r_x$. By symmetry
+\begin{equation}\label{eq:Q}
+                 P(X)=Q|X|^4+O(|X|^6)
+\end{equation}
+with scalar $Q=Q(t)$. The even invariants of degree four of three
+eigenangles with sum zero are multiples of $R^2$. We use
+$Q_0=1/640$ and the following table. At a common endpoint one
+can take either row.
+\begin{equation}\label{eq:table}
+\begin{array}{c|ccccc}
+ q & B & c & d_1 & S_0 & p\\\hline
+ (0,.40] & Q & .90 & 0 & 7.1 &1.15\\
+ {}[.40,.55] & Q & .90 & .07 & 8.1 &1.35\\
+ {}[.55,1) & Q_0 & .83 & .215 & 10.25 &1.55
+\end{array}
+\qquad
+ g(h)=8B h(c+d_1 h).
+\end{equation}
+
+\begin{proposition}\label{prop:bounds}
+For every positive $t$ one has $B>0$ and
+\begin{align}
+ \Hess_{\rm flat}\log k_t+J\Id&\ge g(h)\Id,
+       &J&\ge g(4.5)+2g'(4.5),\label{eq:E}\\
+ P(y)&\le p B S^2 &&(S=r_y^2\le S_0).\label{eq:P}
+\end{align}
+For $q\le.75$,
+\begin{equation}\label{eq:diam}
+  2F(\sqrt{S_0/2},0)> F(\pi,\pi/3).
+\end{equation}
+For $q\ge.75$ one has $J>.8$ and
+\begin{align}
+ P(a,0)&\le .25+.125(2a^2-10.25)
+                 &&(10.25\le 2a^2\le16.1),\label{eq:chord}\\
+ P(x)&\ge .12(r_x^2-15) &&(x\in G).\label{eq:line}
+\end{align}
+\end{proposition}
+
+Sections~\ref{sec:image}--\ref{sec:error} prove this proposition.
+The following observation will both lift \eqref{eq:E} to $G$
+and enter its proof.
+
+\begin{lemma}\label{lem:lift}
+Write $u=\log k_t$. Suppose that on the flat
+$\Hess u\ge (g(h)-M)\Id$, with $M\ge g(4.5)+2g'(4.5)$.
+For each root half-angle $z=z_i$, put $\alpha=\nabla z$ in the
+flat metric, so $|\alpha|^2=1/2$. The Hessian on the corresponding
+root plane is scalar and satisfies
+\begin{equation}\label{eq:lift}
+ H_z=\cot z\,\partial_\alpha u,\qquad
+ H_z+M-g(h)\ \ge\
+ (M-g(h)-2g'(h))(1-\max(0,z\cot z)).
+\end{equation}
+Here $0<z<\pi$, and the Hessian bound extends to coincidences by
+continuity.
+\end{lemma}
+\begin{proof}
+The Hessian splitting at a regular point follows by invariance
+under its diagonal torus. To see the scalar, move at unit speed
+in the affected $2$ by $2$ block with zero diagonal generator.
+Removing the common phase, the cosine of the new half-difference
+is $\cos z\cos(s/\sqrt2)$. Differentiating twice gives the
+formula. For $z\ge\pi/2$ we have $H_z\ge0$ by coordinate order.
+Indeed only $a$ and $(a+3b)/2$ can exceed $\pi/2$.
+
+For $0<z<\pi/2$ hold the midpoint $\beta$ of the two angles
+fixed. By reflection at $z=0$, $H_z$ is $z\cot z$ times the
+average of the flat Hessian in the unit normal direction from
+that wall. Along the averaging interval $h=3-2\cos\beta\cos z-
+\cos(2\beta)$. Hence
+\[
+ h-\overline h=2\cos\beta\,\frac{\sin z}{z}(1-z\cot z).
+\]
+Use $\overline{g(h)}\ge g(h)-g'(h)(h-\overline h)$ and
+$\cos\beta\cos z\le1$. This proves \eqref{eq:lift}. Here $h\le4.5$
+by coordinate order or directly by minimizing $\Re\tr$.
+\end{proof}
+
+\section{From the Hessian to four points}\label{sec:deduce}
+
+\begin{lemma}\label{lem:cos}
+Let $r_x^2=R\ge S=r_y^2$, $y=\exp Y$, $|Y|^2=S\le10.25$.
+Set $a_*=\sqrt{S/2}$ and $\sinc z=\sin(z)/z$ with value $1$ at
+zero. Write $m(S)=2-2\cos a_*\,\sinc^2(a_*/2)$. Then
+\begin{equation}\label{eq:m}
+ \int_{-1}^1(1-|s|)\,h(x\exp(sY))\,ds
+ \ \ge\ 2-2\cos(\min(\pi,\sqrt{R/2}))\sinc^2(a_*/2)
+ \ \ge\ m(S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $w(x)=\cos(\min(\pi,r_x/\sqrt2))$. The sectional curvature
+is at most $1/2$ since for unit $U,V$ the curvature numerator
+is $|[U,V]|^2/4$, and the spread of the angles of $U$ is at
+most $\sqrt2$. The open ball of radius $\sqrt2\pi$ is inside
+the injectivity domain by \eqref{eq:ab}. There
+$\Hess w\le-w\Id/2$ by Hessian comparison. Directly, the Jacobi
+fields normal to a radial geodesic in a curvature eigenvector
+of eigenvalue $\lambda$ have scalar factor
+$\sin(r\sqrt\lambda)/\sqrt\lambda$, interpreted by continuity.
+Their logarithmic derivatives are at least
+$\cot(r/\sqrt2)/\sqrt2$. The comparison extends across the sphere
+where $w$ becomes constant. The one-sided first derivatives agree
+and vanish there. Along any geodesic the first derivative is
+locally Lipschitz, since $|\nabla w|$ vanishes linearly at the
+sphere and the bounded Jacobi factors in the Hessian are products
+of $\sin(r/\sqrt2)$ and logarithmic derivatives.
+
+Consequently $W(s)=w(x\exp(sY))$ satisfies
+$W''+a_*^2 W\le0$ almost everywhere, including on the constant
+set. Integrate against the nonnegative sine solution on $[0,1]$
+in each direction. This gives
+$W(s)+W(-s)\le 2 W(0)\cos(a_*s)$. Now use \eqref{eq:h} and
+the triangular average of the cosine.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and \ref{thm:H}
+from Proposition~\ref{prop:bounds}]
+Apply Lemma~\ref{lem:lift} with $M=J$. This proves
+Theorem~\ref{thm:H} with $c=8Bc_{\rm row}$, using the entry
+$c_{\rm row}$ of \eqref{eq:table}. In particular $P$ is convex along
+each ray up to its cut time.
+
+By symmetry take $R\ge S>0$. For $S\le S_0$, integrate the full
+Hessian along the geodesic in Lemma~\ref{lem:cos} and use Jensen's
+inequality. This gives
+\begin{equation}\label{eq:tri}
+ L_t(x,y)\ge\frac S2\,g(m(S))-P(y)>0 .
+\end{equation}
+The strict step uses \eqref{eq:P} and the elementary bound
+\[
+       4\,\frac{m(S)}{S}\big(c+d_1m(S)\big)>p
+                      \qquad(0<S\le S_0).
+\]
+For reproducibility, the polynomial check in
+Section~\ref{sec:error} includes this bound with the limit at zero.
+
+If $S\ge S_0$ and $q\le.75$, the result follows from
+Theorem~\ref{thm:ang}, radial order and \eqref{eq:diam}.
+Suppose $S\ge S_0=10.25$ and $q\ge.75$. Shorten the two
+radii if necessary so the new squares $R',S'$ are both at least
+$S_0$ and sum to $U=\min(D,R+S)$. Each is at most
+$D-S_0<16.1$. Radial order, angular order and \eqref{eq:chord}
+give
+\[
+ F(x)+F(y)\ge JU/2-.5-.125(U-20.5).
+\]
+The mean of the squared distances to $xy,xy^{-1}$ is at most
+$U$. Indeed the paths $\exp(sX)\exp(\pm sY)$ from the identity
+have energies $|X\pm Y|^2$ by bi-invariance. As $J/2>.12$,
+\eqref{eq:line} bounds the mean of the two crossed costs above by
+$JU/2-.12(U-15)$. The first bound exceeds the second throughout
+$20.5\le U\le D$.
+
+The strict margin in \eqref{eq:tri} bounds $L_t$ below by a
+positive multiple of $S^2$. When $S/R$ is sufficiently small,
+use the first lower bound in \eqref{eq:m} instead, which is at
+least a positive constant times $R$ uniformly for $0<R\le D$.
+This gives a positive multiple of $RS$. Compactness covers the
+remaining pairs. For the upper bound, the smooth gap is even
+in the two logarithms separately and vanishes on both axes.
+Two Taylor integrations in each variable give $O(RS)$.
+All arguments are uniform on compact positive time intervals,
+using the finite closed ranges in the table.
+\end{proof}
+
+\section{The Gaussian expansion in the interior}\label{sec:image}
+
+We prove the short-time parts of Proposition~\ref{prop:bounds}.
+Use the angles \eqref{eq:ab} divided by $2\pi$ as a vector
+$\xi=(\xi_1,\xi_2,\xi_3)$. Write
+\[
+ V(\xi)=\prod_{i<j}(\xi_i-\xi_j),\quad
+ l=\xi_1-\xi_3=a/\pi,\qquad b_0(X)=\sum_i\log(z_i/\sin z_i).
+\]
+With $\Lambda=\{k\in\mathbb Z^3:\sum k_i=0\}$ set
+\begin{equation}\label{eq:wrap}
+ S_T(\xi)=\sum_{k\in\Lambda}
+ \frac{V(\xi+k)}{V(\xi)}
+          \exp\{-T(|k|^2/2+k\cdot\xi)\}.
+\end{equation}
+At a zero of the denominator use continuity after summation.
+The wrapped heat formula \cite[Theorem~5, (5.16)]{Maher} gives
+\[
+ k_t(e^X)=C_t\exp\{-R/(4t)+b_0(X)\}\, S_T(\xi),
+                 \qquad l<1.
+\]
+Indeed the factors from shifting the three sines have product
+one, and the Euclidean Gaussian uses heat generator $\Delta$.
+Here $C_t$ is independent of $X$.
+
+\begin{lemma}\label{lem:wrap}
+Write $J_0=1/(2t)-1/4$. For $T\ge45$ one has
+$0<S_T\le1$ for $l<1$, and
+\begin{equation}\label{eq:near}
+ |\log S_T(0)|,\quad |J-J_0|,\quad |Q-Q_0|<10^{-7}.
+\end{equation}
+At $l\le.1$ each of the first four derivatives of $\log S_T$
+in unit flat directions has magnitude at most $10^{-6}$.
+If $T\ge100$ then for $.1\le l\le .7$ the first two such
+derivatives have magnitude at most $10^{-5}$.
+\end{lemma}
+\begin{proof}
+Here are details of bounds uniform at coincident entries. Group
+terms with $\max |k_i|=j\ge1$. There are $6j$ of them,
+$k\cdot\xi\ge-jl$, and $|k|^2/2\ge e_j$, where $e_1=1$ and
+$e_j=3j^2/4$ for $j\ge2$. Before division by $V$, the shell is
+alternating in the three entries. Divide successively by the
+three differences using
+\[
+ \frac{f(x)}{x_i-x_k}=
+ \int_0^1\partial_i f(x_1,\dots,x_k+s(x_i-x_k),\dots,x_3)\,ds ,
+\]
+where it is entry $i$ that is replaced and $f$ vanishes on the
+corresponding hyperplane. The remaining vanishings persist by
+continuity. In doing this one may work on all triples by translation
+invariance. Each substitution is linear and cannot increase the
+spread of the point or of a differentiating vector. For vectors of
+spread at most one each derivative of a summand before division
+costs at most $b_j=Tj+3/2$ in the absolute majorant with product
+$(l+2j)^3$. Indeed differentiation of the exponential costs at most
+$Tj$, and each remaining linear factor costs at most $1/(l+2j)$
+relative to its bound. A unit direction in the angle metric has
+spread at most $\sqrt2/(2\pi)<.226$ in turns. Thus, for $p$ such
+directions the shell after division is bounded by
+\begin{equation}\label{eq:bound0}
+ 6j(l+2j)^3 b_j^3(.226 b_j)^p e^{-T(e_j-jl)}.
+\end{equation}
+For $.5\le l\le .7$ divide only by the smaller adjacent difference
+this way. The other two are at least $1/4$ and $1/2$.
+For $p\le2$ replace $b_j^3(.226 b_j)^p$ by
+$8b_j(.226(b_j+16))^p$, using the product rule for the two
+reciprocals.
+
+For clarity, upper bounds for the sums, including $p=0$, are
+\[
+\begin{array}{c|c|c|c}
+ l & T\ \text{at least} &p\ \text{at most}&\text{bound}\\\hline
+ {}[0,.1] &45&2&2\cdot10^{-9}\\
+ {}[0,.1] &45&4&2\cdot10^{-7}\\
+ {}[0,.5] &100&2&2\cdot10^{-11}\\
+ {}[.5,.7] &100&2&7\cdot10^{-6}
+\end{array}
+\]
+Use the largest $l$, smallest $T$ and largest $p$ in each bound,
+summing the first term and twice the second. For $j\ge2$ the
+successive ratios are below
+$2^{11}\exp(-T(15/4-l))<1/2$. These estimates give the
+logarithmic derivative bounds by differentiation, and
+\eqref{eq:near} follows since
+$b_0(X)=R/8+R^2/640+O(R^3)$.
+
+For the upper bound $S_T\le1$, the function
+$(4\pi t)^{-4}\exp(-R/(4t))S_T$ solves the Euclidean heat equation
+on the open set of traceless skew-Hermitian matrices of eigenangle
+spread less than $2\pi$. Indeed the Euclidean radial operator
+is $V^{-1}\Delta_{\rm flat}(V\,\cdot)$, since $V$ is harmonic,
+and a homogeneous harmonic polynomial of degree three times
+the indicated Gaussian solves the flat heat equation in two
+dimensions with the prefactor $t^{-1-3}$. The sum has a smooth
+invariant extension at repeated entries, by alternating division
+and the symmetric analytic power series there. Equivalently,
+apply the radial equation weakly with density $V^2$ and use
+interior regularity. The function vanishes at spread $2\pi$ by
+the wrapped formula and smoothness of $k_t$. Its difference
+from the ordinary Euclidean kernel tends uniformly to zero as
+$t\downarrow0$. This follows from \eqref{eq:bound0} for $l\le.5$,
+and for $.5\le l\le1$ the polynomial losses there are absorbed
+by the external Gaussian. The maximum principle gives the upper
+bound. Positivity follows from the group heat kernel.
+\end{proof}
+
+\begin{lemma}\label{lem:inner}
+For $T\ge100$ the flat inequality in \eqref{eq:E} holds
+wherever $l\le.7$.
+\end{lemma}
+\begin{proof}
+With $\alpha_i=\nabla z_i$, for every flat unit vector $v$,
+\[
+ \sum_i\alpha_i(v)^2=3/4,\qquad
+ \sum_i\alpha_i(v)^2z_i^2\ge3R/32 .
+\]
+The latter follows by differentiating
+$\sum z_i^4=9R^2/32$ twice. By the expansion of $\csc^2 z$ and
+weighted Cauchy--Schwarz,
+\begin{align*}
+ \partial_v^2 b_0-1/4
+ &\ge\sum_i\alpha_i(v)^2(z_i^2/15+2z_i^4/189)\\
+ &\ge R/160+R^2/8064 .
+\end{align*}
+The cosine Taylor bound gives
+$h\le R/2-R^2/48+11R^3/25920$.
+Indeed for three angles of sum zero their fourth powers sum to
+$R^2/2$ and their sixth powers to at most $11R^3/36$,
+by maximizing the absolute product at two equal entries.
+For $0\le R\le14$ substitution of this upper bound gives
+\[
+          R/160+R^2/8064-g(h)\ge .0004R .
+\]
+The elementary polynomial check is given below. In our region
+$R\le 8(.7\pi)^2/3<14$. For $l\ge.1$, $R\ge2(.1\pi)^2$,
+so the errors of Lemma~\ref{lem:wrap} fit inside this margin.
+For $l\le.1$ use the difference of the Hessian of $\log S_T$
+at $X$ and zero. By evenness and the fourth derivative bound
+its norm is at most $10^{-6}R/2$.
+\end{proof}
+
+\section{Propagation through the cut locus}\label{sec:contact}
+
+We first finish \eqref{eq:E} at $T\ge100$. Here the last row
+of \eqref{eq:table} applies, $J\ge9/4$ by \eqref{eq:near} and
+the scalar assertion in \eqref{eq:E} follows immediately.
+Write $H=\nabla^2_{\rm flat}u$, $u=\log k_t$. The coefficient
+of $R$ in $\partial_tu=\calL u+|\nabla u|^2$ gives
+\begin{equation}\label{eq:J}
+             J'=-2J^2-J-80Q,\qquad 80Q\le.126.
+\end{equation}
+Here $\calL R=16-R+O(R^2)$ and $\calL R^2=40R+O(R^2)$.
+
+For $\delta=\eps/t$ let $M=J+\delta$. Consider the first zero
+of the least eigenvalue of $H+(M-g)\Id$ on the whole periodic
+flat. This matrix starts positive for each $\eps>0$, by Hamilton's
+matrix estimate \cite{H} on this compact group of nonnegative
+sectional curvature and parallel Ricci tensor, and \eqref{eq:near}.
+Indeed $H\ge-\Id/(2t)$ and $g$ is bounded. At a first zero
+take the representative \eqref{eq:ab} and a constant flat unit
+vector $v$ in the null direction. Lemma~\ref{lem:inner} gives
+$a\ge.7\pi$. The affine walls may pass through this minimum.
+
+At a regular point, differentiating twice gives
+\begin{align}
+ \partial_t H_{vv}={}&(\calL+2\nabla u\cdot\nabla)H_{vv}
+                  +2|Hv|^2 \notag\\
+ &+4\sum_i\frac{\alpha_i(v)}{\sin^2 z_i}
+      \left(\alpha_i(v)H_{z_i}-H(v,\alpha_i)\right).
+ \label{eq:pde}
+\end{align}
+In this formula $H_{z_i}$ denotes the root-plane scalar in
+Lemma~\ref{lem:lift}. At contact $Hv=(g-M)v$, so the sum
+including the factor $4$ is bounded below by
+\[
+ (M-g-2g')\,4\sum_i\alpha_i(v)^2\,w(z_i),\quad
+ w(z)=
+ \begin{cases}
+  1/3+2z^2/15+2z^4/63,&0\le z\le\pi/2,\\
+  1+(z-\pi/2)^2,&\pi/2<z\le\pi .
+ \end{cases}
+\]
+Indeed $w(z)\le (1-\max(0,z\cot z))/\sin^2 z$, by the cotangent
+expansion and $\tan^2 u\ge u^2$. The minimum of the quadratic
+form multiplying $M-g-2g'$ is
+\begin{equation}\label{eq:Emin}
+ E=\sum_i w_i-\sqrt{\tfrac12\sum_{i<j}(w_i-w_j)^2},
+                    \qquad w_i=w(z_i).
+\end{equation}
+This follows by taking the two eigenvalues in the flat.
+The remaining spatial terms are bounded using
+\begin{align}
+ \calL H_{vv}&\ge\calL g\ge g'(8-8h/3),\notag\\
+ 2\nabla u\cdot\nabla H_{vv}
+   &=2\nabla u\cdot\nabla g\ge-2Mg'\,m_1,\qquad
+ m_1=a h_a+b h_b .\label{eq:drift}
+\end{align}
+The first inequality uses the spatial minimum and the eigenvalue
+$8/3$ of the defining character. For the second,
+$u+M R/2$ on the flat before taking shortest representatives
+is convex at the contact time. It is even in both $a,b$ and hence
+has nonnegative partial derivatives for $a,b\ge0$. Both
+$h_a,h_b$ are nonnegative on the chamber.
+
+\subsection*{Wall terms}
+The preceding lower bounds for the combined terms remain valid
+on the walls. We give the details since some terms of
+\eqref{eq:pde} do not have separate limits. At the vertex
+$(\pi,\pi/3)$ there is no contact because it is a minimum of the
+heat kernel. On a single wall the null vector may be taken normal
+or tangent by reflection symmetry. For a tangent vector the
+singular summand has $\alpha_i(v)=0$ identically. The normal
+drift of $H_{vv}-g$ has nonnegative limit by evenness and the
+spatial minimum. At $z_i=\pi$ a normal null vector is impossible.
+The root-plane Hessian is nonnegative on approach and its limit
+is the normal Hessian, by the cotangent formula and evenness.
+
+At $z_i=0$ with a normal null vector take the orthonormal normal
+coordinate $s=\sqrt2 z_i$. Let $f=H_{vv}=\partial_s^2 u$.
+Combine the drift $2\cot z_i\,\partial_{\alpha_i} f$ and the
+$i$th summand with its factor $4$. Their limit is
+\[
+                 \tfrac23 f''(0)-\tfrac23 f(0).
+\]
+Indeed $H_{z_i}= f(0)+(f''(0)-f(0))s^2/6+O(s^4)$,
+and $f=f(0)+s^2 f''(0)/2+O(s^4)$. Since
+$f''(0)\ge g_{ss}$ and $g_{ss}\le g'(h)$ by the midpoint
+formula in Lemma~\ref{lem:lift}, the limit is at least
+$2g_{ss}+\tfrac23(M-g-2g')$. This is exactly the required
+combination of the limiting drift of $g$ and the weight $w(0)$.
+The other boundary $b=0$ gives no singularity away from the
+already considered walls.
+
+\subsection*{Exclusion of contact}
+The following elementary inequalities on
+$.7\pi\le a\le\pi,\ 0\le3b\le a$ are included in the finite check and use the weight minimum above.
+\begin{equation}\label{eq:rectangle}
+ \begin{split}
+ W&=E-1-4g-2g'm_1>0,\\
+ \tfrac94 W-(g+2g')E-.126+g'(8-8h/3)&>.01 .
+ \end{split}
+\end{equation}
+Putting \eqref{eq:J}--\eqref{eq:drift} together gives
+\begin{align*}
+ \partial_t(H_{vv}+M-g)
+ \ \ge{}& JW-(g+2g')E-.126+g'(8-8h/3)+2g^2\\
+        &+\delta(4J-4g+E-2g'm_1-1/t)+2\delta^2 .
+\end{align*}
+The coefficient of $\delta$ is $4J+W+1-1/t>0$ by
+\eqref{eq:near}. The right side is positive, which is impossible
+at first contact. Let $\eps$ tend to zero. This proves the
+claimed Hessian bound including the cut locus.
+
+\subsection*{The short-time value bounds}
+Now $T\ge45$, and \eqref{eq:near} gives $J>.8$.
+In proving \eqref{eq:line} we may use the flat Hessian estimate,
+which for $q\le.88$ is proved independently in the next sections.
+For $l<1$ put $P_0(X)=b_0(X)-R/8$. Then
+\begin{equation}\label{eq:P0}
+ P=P_0+\tfrac12(J-J_0)R+\log S_T(\xi)-\log S_T(0).
+\end{equation}
+On $b=0$ the series of $P_0$ in $R$ starts at degree two and
+has positive coefficients. At $R=10.25,16.1$ its values are,
+respectively, below $.25-10^{-5}$ and $.98-10^{-5}$.
+The upper bound $S_T\le1$ gives \eqref{eq:chord} by convexity.
+For $R\le10.25$ the ratio $P_0/R^2$ on this ray is at most
+$.25/(10.25)^2$. If $l\ge.1$ the error in the upper bound for
+$P$ is less than $10^{-6}$ there, and $R\ge2(.1\pi)^2$.
+If $l\le.1$ the fourth derivative bound gives an error at most
+$10^{-6} R^2/24$ after cancellation of the constant and quadratic
+terms. These bounds give \eqref{eq:P} by Theorem~\ref{thm:ang}.
+
+On the ray $b=a/3$ at the two radii $r=3.5,4$,
+$u_0=a/\pi=\sqrt{3/8}\,r/\pi$ lies in $(2/3,.78)$.
+We claim $S_T>.995$ there. To verify the removable limit, take
+$\xi=(u_0,0,-v)$ and let $v\to0$. Differentiating the numerator
+in \eqref{eq:wrap} replaces each Vandermonde quotient by
+\[
+ \frac{u_0+k_1-k_2}{u_0^2}
+ \left(u_0+k_1+k_2-2k_3+
+              Tk_3(k_2-k_3)(u_0+k_1-k_3)\right)
+\]
+at the unchanged exponential evaluated at $v=0$.
+In the first shell, the two terms with $k_1=-1$ have combined
+absolute value at most
+$[2+(3+1.34T)]e^{-.22 T}<.0033$.
+The four others contribute at most
+$4\cdot7(5+6T)e^{-T}<10^{-12}$. For $j\ge2$ use
+\eqref{eq:bound0} with $p=0,l=.78$ to get less than $10^{-12}$.
+It follows from \eqref{eq:P0} that on this ray
+\[
+               .33<P(3.5)<.35,\qquad P(4)>.68 ,
+\]
+where the arguments are radii. By convexity $P\ge0$ and is
+nondecreasing along the ray. For $r\ge4$ the secant gives
+$P(r)\ge.68+.66(r-4)$. This proves \eqref{eq:line} up to the
+diameter, using $P(3.5)>.33$ on $15\le R\le16$. Apply
+Theorem~\ref{thm:ang} for the other directions.
+
+\section{The finite spectral inequalities}\label{sec:cert}
+
+It remains to verify \eqref{eq:E} through $q=.88$ and
+\eqref{eq:P}, \eqref{eq:diam} through $q=.75$.
+Indeed $q\ge.88$ implies $T\ge100$.
+The proof uses the character expansion on $\su$ with Dynkin labels
+$p,r\ge0$ and $\ell=p+r$, namely
+\begin{equation}\label{eq:fourier}
+ f=k_t(a,b)=\sum_{p,r\ge0}
+ \frac{(p+1)(r+1)(\ell+2)}2\,q^{\ell^2-pr+3\ell}\chi_{p,r}.
+\end{equation}
+This is the Peter--Weyl formula with Casimir
+$\tfrac23(\ell^2-pr+3\ell)$, obtained from the centered partition
+$(\ell,r,0)$ by adding the Weyl shift $(1,0,-1)$ before squaring
+and subtracting $2$. Branch this partition to $(i,j)$ with
+$r\le i\le\ell$, $0\le j\le r$, then to $u$ with $j\le u\le i$.
+The weight is $(u,i+j-u,\ell+r-i-j)$. Thus after taking real parts
+and reflecting $a$, its contribution to the character sum is
+\[
+     \cos((u-\ell-r+i+j)a)\cos((\ell+r-3(i+j-u))b).
+\]
+The sum is real by duality and even in $a$ by permutation, so this
+operation is exact.
+
+\subsection*{The matrix}
+At the pole define
+\[
+ U=f(0,0),\quad A=-f_{aa}(0,0)/2,\quad
+ B_4=f_{aaaa}(0,0)/4,\quad C=(UB_4-3A^2)/3 .
+\]
+Thus $J=A/U$ and $C=8U^2 Q$. In raw $(a,b)$ coordinates put
+$G_0=\diag(2,6)$ and $N=f\nabla^2 f-\nabla f\,\nabla f^{\mathsf T}$
+with ordinary coordinate derivatives. Put $b=av/3$ only
+\emph{after} differentiation. We verify positive definiteness of
+\begin{equation}\label{eq:matrix}
+ \begin{cases}
+ \displaystyle
+ \frac{U^2 N+f^2(UA-Ch(c+d_1h))G_0}{q^4 a^2},
+        & q\le .55,\\[6pt]
+ \displaystyle
+ \frac{U N+f^2(A-Ug(h))G_0}{a^2},& q\ge .55 ,
+ \end{cases}
+\end{equation}
+on the corresponding closed boxes $0\le a\le\pi$, $0\le v\le1$,
+with continuous limits. The apparent singularities are removable.
+The numerators vanish to second order in $a$ by the pole
+identities and simultaneous evenness, and the first numerator
+has order at least four in $q$. Use each row with its own
+coefficients also at shared endpoints. This proves the flat
+Hessian bound. For $q\le.55$ it also gives $Q>0$, since the transverse
+unit Hessian plus $J-g$ along $b=0$ has leading term
+$4Q(1-c)R$, and the divided matrix is strictly positive at $a=0$.
+
+The interpolation sizes, ellipse radii, absolute gaps and last
+retained levels appear below. Each size is a number of nodes.
+The triples are ordered $a,v,q$.
+\[
+\begin{array}{c|r@{,}r@{,}r|r@{,}r@{,}r|c|r}
+q&\multicolumn{3}{c|}{n}&\multicolumn{3}{c|}{\rho}&\gamma&\ell_{\max}\\\hline
+{}[0,.4]&44&41&51&4.3&7.2&4.9&10^{-7}&13\\
+{}[.4,.55]&55&48&43&3.8&7.8&7.8&10^{-7}&17\\
+{}[.55,.7]&60&51&45&3.4&6&6.2&10^{-7}&22\\
+{}[.7,.8]&79&64&49&3.1&5.3&7.2&10^{-8}&28\\
+{}[.8,.85]&97&76&47&3&5.1&9.5&10^{-10}&35\\
+{}[.85,.88]&124&95&51&3&5.1&12&10^{-17}&43
+\end{array}
+\]
+
+\subsection*{The ray and the endpoint}
+For these checks $f$ without arguments denotes $f(a,0)$.
+Set $a_0=\sqrt{S_0/2}$ and choose the following polynomials $W_0(s)$
+in the order of the rows of \eqref{eq:table}, given by
+\[
+ 1.01+.025s,\qquad 1.012+.046s+.00225s^2,\qquad
+ 1.01+.04s+.0049s^2 .
+\]
+For $0\le a\le a_0$ put $w=W_0(2a^2)$ and $I=Uf_a+2aAf$.
+The expressions checked to be positive are
+\[
+ \begin{cases}
+  (2Cwa^3 f-UI)/(q^4 a^3),&q\le.55,\\
+  (wa^3 Uf/40-I)/a^3,&q\ge.55.
+ \end{cases}
+\]
+The cancellation at $a=0$ follows from the definition of $A$.
+Consequently $\partial_a P(a,0)\le16Ba^3 W_0(2a^2)$.
+After integration the coefficient of $B S^2$ is bounded by
+$w_0+\tfrac23w_1 S+\tfrac12w_2 S^2$ if
+$W_0(s)=w_0+w_1s+w_2s^2$. Substituting $S_0$ gives less than
+$p$ in each row. Theorem~\ref{thm:ang} proves \eqref{eq:P}.
+
+Also check positivity of
+\[
+ U f(\pi,\pi/3)-f(a_0,0)^2,\qquad
+ \begin{cases}
+   UA-5.85C &\text{in row one},\\
+   UA-8.6C &\text{in row two},\\
+   A-.19 U &\text{in row three},
+ \end{cases}
+\]
+dividing both tests by $q^4$ in the first two rows. These are
+\eqref{eq:diam} and a sufficient bound for $J$ in \eqref{eq:E}.
+For $q>.75$ the latter bound follows already from \eqref{eq:near}.
+Use a common scalar gap $10^{-8}$ and the following parameters,
+with just the $q$ column for the last two tests.
+\[
+\begin{array}{c|rr|rr|r}
+ q&n_a&n_q&\rho_a&\rho_q&\ell_{\max}\\\hline
+ {}[0,.4]&58&64&4.5&4.9&16\\
+ {}[.4,.55]&66&60&3.9&7.8&19\\
+ {}[.55,.7]&76&60&3.5&6.2&25\\
+ {}[.7,.75]&86&60&3.3&9.5&29
+\end{array}
+\]
+
+\section{Error bounds and reproduction}\label{sec:error}
+
+Use interpolation at the roots of the Chebyshev polynomial
+of degree $n$ rescaled to each interval. On $[0,1]$ write the
+nodes as $s_i=(1-\cos((2i+1)\pi/(2n)))/2$, $0\le i<n$.
+The coefficients of the $i$th cardinal polynomial in the
+Bernstein basis of degree $n-1$ are
+\[
+ \binom{n-1}{k}^{-1} [z^k]
+       \prod_{j\ne i}\frac{-s_j+(1-s_j)z}{s_i-s_j}.
+\]
+This follows by putting the argument equal to $z/(1+z)$.
+Apply the resulting transformation in each axis to the finite
+values at the nodes. For each resulting matrix coefficient the
+code subtracts $\gamma\Id$ and tests both diagonal entries and
+the determinant for strict positivity. For scalars it tests
+the coefficient against $10^{-8}$. The Bernstein basis is a
+nonnegative partition of unity. Thus it suffices that the
+scalar approximation error be less than its gap, and that
+each matrix entry have error less than $\gamma/2$.
+
+\subsection*{A common error calculation}
+For an analytic function bounded by $M$ on a Bernstein ellipse
+of radius $\rho>1$, the interpolation error is at most
+\[
+                       \frac{4M}{\rho^{n-1}(\rho-1)} .
+\]
+Indeed expand in Chebyshev polynomials by taking Laurent
+coefficients under the Joukowski substitution. The coefficient
+of order $k$ has magnitude at most $2M\rho^{-k}$ and interpolation
+at the roots folds each higher mode to a signed lower mode or
+zero. The interpolation operator norm is at most $2n$ by the
+discrete cosine formula. Use a telescoping sum in order $a,v,q$,
+multiplying each error by $2n$ for each preceding axis. Thus
+when varying $v$ or $q$ we need only the real $a$ nodes, where
+$a\ge a_{\max}/(4 n_a^2)$. For the $a$ ellipse the lower bound
+on $|a|$ on the boundary is $a_{\max}(\rho+\rho^{-1}-2)/4$,
+with $a_{\max}=\pi$ or $a_0$ as appropriate. For a $q$ panel
+$[l,r]$, use $|q|\le r$ on the angular tests and
+$|q|\le r+(r-l)(\rho+\rho^{-1}-2)/4$ on its time ellipse.
+Call the respective bound $b_*<1$.
+
+Define the four moments, $j=0,1,2,4$,
+\[
+ M_j(\eta)=\sum_{\ell\ge0}(\ell+1)^7(2\ell+1)^j
+               e^{\eta\ell} b_*^{3\ell^2/4+3\ell}.
+\]
+The dimension is at most $(\ell+1)^3$, there are $\ell+1$
+representations and $pr\le\ell^2/4$. Thus the moments bound
+the required Fourier series with $j$ coordinate derivatives.
+For the matrix use $\eta=\pi(\rho-\rho^{-1})/3$ on the $a$
+ellipse, $\pi(\rho-\rho^{-1})/6$ on the $v$ ellipse and $0$
+on the $q$ ellipse. Indeed if the frequencies in $a,b$
+are $m,n$, then $|n|\le2\ell$ and $|m|+|n|/3\le4\ell/3$,
+as all three entries of a weight are in $[0,\ell]$.
+For the ray take $\eta=a_0(\rho-\rho^{-1})/4$ on the $a$
+ellipse. Use zero at the pole. The code sums through 239 and
+allows twice term 240, checking the geometric bound.
+
+For precision we specify the majorants. Put
+$(u,A_*,B_*)=(M_0,M_2,M_4)(0)$ and
+$(x,y,z)=(M_0,M_1,M_2)(\eta)$, $w=6e^\eta$.
+Use $w$ for a bound on $|h|$ and
+\[
+ \calB=u(xz+y^2)+x^2(A_*+uw(1+w)/80).
+\]
+Before division by the lower bound on $|a|^2$ the matrix entry
+majorants are
+\[
+ \frac{6}{b_*^4}
+ \begin{cases}
+ u\calB+x^2(uB_*+3A_*^2)w(1+w)/3,&q\le.55,\\
+ \calB,&q\ge.55.
+ \end{cases}
+\]
+For divisions by $q^4$ use the maximum principle on the disk of
+radius $b_*$ after removing the singularity at zero. In the
+other panels $b_*^{-4}$ simply enlarges the bound.
+
+For scalar tests let $j_-,j_+$ be the lower and upper bounds
+on $|a|$, using $j_+=a_0(\rho+\rho^{-1}+2)/4$ on the angular
+ellipse and $j_+=a_0$ on the time ellipse. Set
+$V_*=2+2j_+^2+4j_+^4$, $I_*=uy+2j_+ A_* x$ and
+$C_*=uB_*+3A_*^2$. Use
+\[
+ \frac{2u^2+10C_*+A_*u}{b_*^4}
+ +\frac1{b_*^4 j_-^3}
+ \begin{cases}
+ 2C_* V_* j_+^3 x+u I_*,&q\le.55,\\
+ u V_* j_+^3 x+I_*,&q\ge.55 .
+ \end{cases}
+\]
+This dominates the two endpoint tests as well.
+
+At the real nodes the first omitted level $d=\ell_{\max}+1$
+gives a common moment tail factor
+\[
+          2(d+1)^7(2d+1)^4 r^{3d^2/4+3d}.
+\]
+The ratio bound after that term is checked to be below $1/2$.
+Every moment is at least one, and every tested numerator has at
+most four spectral factors per monomial. Expanding a product
+difference one factor at a time gives the node error bound of
+four times this factor times the full real majorant. For the
+normalized functions one may again use the maximum principle
+in $q$, since truncation retains the pole identities and the
+constant Fourier mode. Multiply the node error by the product of
+all interpolation norm bounds and add the ellipse errors.
+
+\subsection*{Remaining elementary tests}
+For \eqref{eq:rectangle} bisect both coordinates in
+$(a/\pi,3b/a)\in[.7,1]\times[0,1]$ as needed. Evaluate
+\eqref{eq:Emin} using lower bounds on the three $w_i$,
+which is valid by the minimum characterization. The weight
+is nondecreasing including its jump. The polynomial bound in
+Lemma~\ref{lem:inner} after removing $R$ is tested in Bernstein
+coefficients on unit intervals up to $14$. For the last step of
+\eqref{eq:tri} use
+\[
+ \frac{m(S)}S=\sum_{j=0}^{14}
+ \frac{(-1)^j(4^{j+2}-2)}{2^j(2j+4)!}S^j+\mathcal E,\qquad
+ |\mathcal E|<10^{-12}.
+\]
+The alternating remainder follows from the next term.
+Insert the error as an interval on the constant term and
+check the resulting inequalities in Bernstein coefficients.
+The scalar logarithms in Section~\ref{sec:contact} are checked
+directly in real balls.
+
+\subsection*{Reproduction and scope}
+Run \texttt{python verify/check\_price\_su3.py} from the repository
+root with Python 3.12 and python-flint 0.9.0. The run checked
+$1{,}538{,}232$ matrix coefficients, $17{,}880$ scalar coefficients
+and 85 rectangles in \eqref{eq:rectangle}, including their
+boundaries. It used Arb arithmetic \cite{Arb}. All inequalities
+passed. This finishes Proposition~\ref{prop:bounds}.
+An additional script \texttt{verify/audit\_price\_su3.py} uses
+symmetric powers to check the character coefficients, differentiates
+selected matrices by power series and bounds the full spectral
+sum for 810 examples. These are diagnostics. The coverage argument
+uses the first script.
+
+The proof is computer assisted. It does not decide the inequality
+on higher special unitary groups or on the adjoint form of
+$\su$. AI generated the argument, text and verification code
+for this research draft. It awaits independent review.
+
+\begin{thebibliography}{99}
+\bibitem{HP} C.~Caruso, \emph{Heat profiles, critical manifolds and angular order on classical groups and Grassmannians}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8b90a35290d0dba4628d6e8cc44390ebf2195580/paper/heat-profiles.pdf}{revision \texttt{8b90a35}}.
+\bibitem{PM} C.~Caruso, \emph{The four-point heat inequality on compact symmetric spaces with rank-one local factors}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8b90a35290d0dba4628d6e8cc44390ebf2195580/paper/price-products.pdf}{revision \texttt{8b90a35}}.
+\bibitem{PS} C.~Caruso, \emph{The sharp four-point heat inequality at short times on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8b90a35290d0dba4628d6e8cc44390ebf2195580/paper/price-short.pdf}{revision \texttt{8b90a35}}.
+\bibitem{PG} C.~Caruso, \emph{The four-point heat inequality at large times on every compact connected Lie group}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/8b90a35290d0dba4628d6e8cc44390ebf2195580/paper/price-quotients.pdf}{revision \texttt{8b90a35}}.
+\bibitem{H} R.~S.~Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix
+Harnack estimate for the heat equation}}, Comm. Anal. Geom.
+\textbf{1} (1993), 113--126.
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, \arxiv{1611.02831}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{P} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306}.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\end{thebibliography}
+\end{document}

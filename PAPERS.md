@@ -213,6 +213,24 @@ precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
 classification. Review the passage to strictness for infinite
 products and the orientation of the partial turn independently.
 
+### The four-point heat inequality on SU(3) at every positive time
+
+[Paper](paper/price-su3.pdf) · [Source](paper/price-su3.tex) · [Proof and checks](results/price-su3.md)
+
+A candidate for a separate computer-assisted paper. It treats
+[Price’s question](https://arxiv.org/pdf/1612.07306#page=7)
+at every time on an irreducible rank-two space. The resulting
+matrix Harnack coefficient is sharp. The angular comparison on
+distance spheres applies to other multiplicities and has a short
+analytic proof. Keep it here as part of the geometric reduction.
+
+I would seek separate readings of the wall limit in Section 6
+and the error propagation in Section 8. In particular check the
+affine wall, the normalization by the fourth power of q only on
+the two left panels and the analytic division at a = 0. Rebuild
+both scripts and compare the direct checks at noncommuting pairs.
+The full inequality on PSU(3) remains open in these drafts.
+
 ### The four-point heat inequality on compact symmetric spaces with rank-one local factors
 
 [Paper](paper/price-products.pdf) · [Source](paper/price-products.tex) · [Proof and checks](results/price-products.md)
@@ -636,8 +654,8 @@ and the interval primitives they import.
 - Can the [central comparison](paper/central-heat.pdf) on SU(n)
   use the heat samples of the group itself in place of the flat
   torus samples? Does the [group four-point inequality](paper/price-groups.pdf)
-  extend from large times to the whole positive axis in higher rank,
-  even just at central shifts?
+  extend from large times to the whole positive axis in degrees
+  n ≥ 4, even just at central shifts?
 - Does the [large-time four-point theorem](paper/price-quotients.pdf)
   extend from all compact connected Lie groups to arbitrary
   compact symmetric spaces?
@@ -653,7 +671,8 @@ and the interval primitives they import.
   case beyond Corollary 12.1 of the isolated-time paper give a good
   time? In particular consider a larger sphere of higher dimension.
 - Does the four-factor inequality extend to irreducible compact
-  symmetric spaces of higher rank? The orbit-averaged inequality of
+  symmetric spaces of higher rank beyond [SU(3)](paper/price-su3.pdf)?
+  The orbit-averaged inequality of
   the heat profiles paper and the pointwise four-factor inequality
   are distinct. Products follow from rank one.
 
