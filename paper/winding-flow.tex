@@ -1,0 +1,1001 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A covariance formula for inverse-time curvature on SU(n)},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ctr}{\operatorname{CT}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\title[Inverse-time curvature on $\SU(n)$]{A covariance formula for inverse-time curvature\\
+on $\SU(n)$ and transport of winding laws}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 60B20. Secondary 60J27, 35Q53, 15B48}
+\keywords{Heat kernel, winding number, conditional Bernoulli law,
+Wronskian, logarithmic concavity, intertwining, convex order}
+\begin{abstract}
+For heat on the special unitary group, we express the second
+inverse-time derivative of a normalized log density as minus
+four times a strictly positive covariance. The formula holds
+at every point, including the cut locus. The random variables are
+linear statistics of a conditioned Bernoulli family indexed by
+the real zeros of a winding determinant. Their two weight
+sequences satisfy opposite heat equations with the same
+symmetric rates. A logistic kernel intertwines these equations
+in consecutive degrees. This also gives a strict comparison
+in convex order between each winding threshold and a mixture
+of earlier thresholds with the same mean. The equations close
+through a matrix monotone function of the tilt with strictly
+totally positive divided differences. The curvature formula
+uses the constant term of the bilinear KP identity and a
+finite conditioning identity that survives the limit to
+infinitely many factors.
+\end{abstract}
+\maketitle
+
+\section{Curvature in inverse time}
+For $n\ge2$ let $K_t$ be the heat kernel from the identity
+on $\SU(n)$ for Riemannian volume, generator $\Delta$ and
+metric $-\tr(XY)$. Write
+\[
+ d=n^2-1,\qquad \kappa=|\rho|^2=\frac{n(n^2-1)}{12},\qquad
+ t=\pi^2/T ,
+\]
+where $\rho$ is the half sum of positive roots. Include the
+shortest Gaussian in the normalization
+\begin{equation}\label{eq:Q}
+ Q_g(T)=\log\left((4\pi t)^{d/2}
+        \exp\left(-\kappa t+\frac{\operatorname{dist}(1,g)^2}{4t}\right)
+                           K_t(g)\right).
+\end{equation}
+Its contribution to $Q_g$ is linear in $T$ and so drops
+out of the next formula.
+
+\begin{theorem}\label{thm:main}
+For every $g\in\SU(n)$ and every $T>0$,
+\begin{equation}\label{eq:main}
+ Q_g''(T)=-4\cN_g(T)<0,\qquad
+ Q_g'(T)=4\int_T^\infty\cN_g(u)\dd u>0 .
+\end{equation}
+Here $\cN_g$ is the covariance in \eqref{eq:cov} below.
+For $g=\exp X$ before the cut point along a minimizing ray
+from the identity, with $J(X)$ the Jacobian of the exponential,
+\begin{equation}\label{eq:gap}
+        -\tfrac12\log J(X)-Q_g(T)
+             =4\int_T^\infty (u-T)\cN_g(u)\dd u .
+\end{equation}
+At a cut point let $r,l$ be the multiplicities of the
+smallest and largest turns of a shortest traceless logarithm.
+Then $\cN_g(T)\sim rl/(4T^2)$ as $T\to\infty$.
+\end{theorem}
+
+For example with $f(t)=\log K_t(g)$ the first identity reads
+\begin{equation}\label{eq:t}
+  t^2 f''(t)+2t f'(t)+d/2-2\kappa t=-4T^2\cN_g(T)<0 .
+\end{equation}
+At the identity put probabilities proportional to
+$(\dim\pi)^2e^{-t\lambda_\pi}$ on irreducible representations,
+where $\lambda_\pi$ is the eigenvalue of $-\Delta$.
+For $R=\lambda_\pi+\kappa$ we obtain
+\[
+        2t\E R-d/2-t^2\var R=4T^2\cN_1(T)>0 .
+\]
+The constants in \eqref{eq:t} are sharp, in the sense
+that one cannot increase $d/2$ or decrease $2\kappa$ with
+the other fixed. At the identity the deficit is exponentially
+small as $t\downarrow0$, by the lift formula below.
+
+\subsection{The random variables}
+For a list $y$ of $n$ turns write $S=\sum y_a$,
+$\delta(y)=\prod_{a<b}\sin\pi(y_b-y_a)$ and
+$\Delta_0(y)=\prod_{a<b}(y_b-y_a)$. Use the coefficients
+\begin{equation}\label{eq:A}
+ A_j=\frac{(-1)^{(n-1)j}}{\delta(y)}
+      \sum_{\substack{k\in\Z^n\\ \sum k_a=j}}
+             \Delta_0(y+k)e^{-T|y+k|^2},\qquad
+ A(w)=\sum_{j\in\Z} A_j w^j .
+\end{equation}
+Use continuity at coincidences modulo one. Take $y,j$ so
+that $g$ has eigenvalues
+$\exp(2\pi\ii(y_a-(S+j)/n))$. One may always take $j=0$
+and a traceless logarithm. The $A_j$ are positive and all
+zeros of $A$ are simple negative real numbers $-e^{X_a}$.
+Use the increasing indexing for which
+\begin{equation}\label{eq:prod}
+ A(w)=b_j w^j\prod_{a\ge j}(1+w e^{-X_a})
+                  \prod_{a<j}(1+w^{-1}e^{X_a})
+\end{equation}
+with $b_j>0$. Indices on the zeros range over $\Z$.
+We recall the inputs behind these facts in Section~\ref{sec:rows}.
+
+For any real $x$, take independent bits $B_a$ with success
+probabilities $L(x-X_a)$ where $L(x)=(1+e^{-x})^{-1}$.
+Write $\sigma_a=\one_{\{a<j\}}$ and condition on
+\begin{equation}\label{eq:condition}
+              \sum_a(B_a-\sigma_a)=0 .
+\end{equation}
+Almost surely only finitely many differences are nonzero,
+the event has positive probability and the conditioned law
+is independent of $x$. All expectations involving bits below
+are under this conditioned law unless explicitly specified.
+For a list $w$ of at most polynomial growth put
+\[
+                 B[w]=\sum_a w_a(B_a-\sigma_a).
+\]
+Use dots for derivatives in $T$, and for an increasing
+array $X$ as above define
+\begin{align}
+ G_a(X)&=a+\tfrac12+
+      \sum_{k\ge1}\big(c(X_a-X_{a-k})-c(X_{a+k}-X_a)\big),
+       \qquad c(z)=\frac1{e^z-1},\notag\\
+ V_a^\pm&=G_a(X)\pm\tfrac12\dot X_a .\label{eq:V}
+\end{align}
+The covariance is
+\begin{equation}\label{eq:cov}
+ \boxed{\displaystyle
+           \cN_g(T)=\cov\big(B[V^-],B[V^+]\big).}
+\end{equation}
+Both weight sequences are strictly increasing, even for
+repeated turns. Writing $C_{ab}=-\cov(B_a,B_b)$ for $a\ne b$,
+we will show
+\begin{equation}\label{eq:pairs}
+ \cN_g(T)=\sum_{a<b} C_{ab}(V_b^--V_a^-)(V_b^+-V_a^+),
+                      \qquad C_{ab}>0 .
+\end{equation}
+In particular each retained pair gives an explicit lower
+bound on the deficit. The proof also shows that the covariance
+is independent of the chosen lift and the order of the turns.
+
+
+\subsection{Two consequences for winding laws}
+The logarithms of the zeros form a particle system with
+inverse time as evolution variable. For such a row put
+\begin{equation}\label{eq:generator}
+ (\cL_X w)_a=2\sum_{b\ne a} K(X_b-X_a)(w_b-w_a),
+ \qquad K(x)=\frac1{4\sinh^2(x/2)}.
+\end{equation}
+Write $Y$ for the row obtained by deleting any one turn
+from $y$, so its period in the labels is $n-1$. For the
+two rows use the rectangular matrix $P_{ia}=L(Y_i-X_a)$.
+
+\begin{theorem}\label{thm:transport}
+The two weights and the matrix satisfy
+\begin{equation}\label{eq:lax}
+ \dot V^+=\cL_X V^+,\qquad
+ \dot V^-=-\cL_X V^-,\qquad
+ \dot P=\cL_Y P-P\cL_X .
+\end{equation}
+The differences $P_{ia}-P_{i,a+1}$ give a strictly totally
+positive stochastic kernel. It intertwines the transition
+operators for $\cL_Y$ and the order dual of $\cL_X$ in
+the sense of \eqref{eq:intertwine} below.
+\end{theorem}
+
+The second application uses the threshold law of
+\cite[Theorem 2.1]{O}. Keep the other $n-1$ turns fixed,
+write $D$ for the deleted turn and $x=j+D$. At the lower
+row the inclusive tilted mean
+\begin{equation}\label{eq:pin}
+ v_i=D+\frac{\sum_k k A_k e^{kY_i}}{\sum_k A_k e^{kY_i}}
+       =G_i(Y)+\dot Y_i/2
+\end{equation}
+is independent of $D$. The thresholds $W_i(T)$ are real
+random variables defined in law by
+\begin{equation}\label{eq:call}
+ \tau_i(T,x)=\E(W_i(T)-x)_+
+          =\sum_{k\le j}(v_i-D-k)\frac{A_k}{A_j}e^{(k-j)Y_i}.
+\end{equation}
+The expectation is with respect to the threshold law. In
+particular the variables have mean $v_i$. Each law has
+strictly positive density and exponential tails. The
+integer law studied on central edges when the other turns
+are zero has cumulative probabilities
+$\Pr(L_j\le i)=\Pr(W_i(T)>j+D)$.
+
+Define the transition matrix $U_Y(T,S)$ by
+\[
+ \partial_T U_Y(T,S)=\cL_Y(T)U_Y(T,S),\qquad U_Y(S,S)=I
+                      \qquad(T\ge S>0).
+\]
+Here $S$ used as a time is independent of the turn sum.
+Rows at the later inverse time mix labels at the earlier
+inverse time. This convention fixes the order of the factors
+for time-dependent generators.
+
+\begin{theorem}\label{thm:order}
+For any fixed list of $n-1$ turns and $T>S>0$, every
+$W_i(T)$ lies strictly below the mixture
+$\sum_k U_Y(T,S)_{ik}\operatorname{Law}(W_k(S))$ in convex
+order. In fact the means agree and the inequality is strict
+for every payoff $(w-x)_+$, $x\in\R$. The pointwise identity is
+\begin{align}
+ (\cL_Y-\partial_T)\tau_i(T,x)&=2\cN_i(T,x)>0,\notag\\
+ \cN_i(T,x)&=\sum_{a<b} C_{ab}(P_{ia}-P_{ib})(V_b^+-V_a^+),
+        \qquad \sum_i\cN_i(T,x)=\cN_g(T).
+ \label{eq:localN}
+\end{align}
+The bit law and $g$ on the right use the restored turn $D$
+and coefficient $j$ with $x=j+D$.
+\end{theorem}
+
+Thus the time curvature is the sum of the strictly positive
+terms that measure the change of threshold laws. The mixture
+of labels matters since the individual means can move.
+
+\subsection{Background and method}
+The determinants with all turns coincident give winding
+probabilities of nonintersecting Brownian bridges on the circle,
+as in Liechty and Wang \cite{LW} and Buckingham and Liechty
+\cite{BL}. We allow arbitrary turns and use the normalization
+in \eqref{eq:A} before division by the total weight. The passage
+to the group heat kernel is by the wrapping formula of
+Maher \cite{Maher}. Our proofs use the zero theorem and
+adjacent Wronskian equation of \cite{P} and, for the
+interpretation in Theorem~\ref{thm:order}, the total positivity
+theorem of \cite{O}.
+
+A Wronskian of exponential solutions of the heat hierarchy
+satisfies the bilinear KP equation, a classical fact in the
+Wronskian method, see for example \cite[Section 3]{KW}.
+We include the minor calculation for the equation we use.
+Taking its constant term on the annulus corresponding to
+a winding coefficient gives the curvature of the product
+scalar in \eqref{eq:prod}. Conditioning accounts for the
+remaining curvature. A derivative identity for finitely
+many bits turns the result into a covariance of two increasing
+lists. The same identity converts an equation for the
+logistic matrix into the comparison in Theorem~\ref{thm:order}.
+
+\section{Adjacent rows of zeros}\label{sec:rows}
+Use $E=w\partial_w$ and write $h_A(x)=(E\log A)(e^x)$.
+We recall explicitly the facts needed from
+\cite[Appendix A]{P}, where the zero argument applies
+to any list of turns including coincidences. In \eqref{eq:prod},
+\[
+ X_{a+n}=X_a+2T,\qquad \sum_{a=0}^{n-1}X_a=(n+2S)T.
+\]
+The zeros are simple and real analytic in $T$, and the products
+converge normally on compact subsets of $\C^\times$. On a compact
+positive time interval the gaps are bounded below, and all
+fixed time derivatives of $X$ grow at most linearly in the
+label by the translation rule. At $w=-e^{X_a}$,
+\begin{equation}\label{eq:regular}
+             \frac{E^2A}{2EA}=G_a(X)
+\end{equation}
+by removing the vanishing factor in the product.
+The equations of motion are
+\begin{equation}\label{eq:force}
+ \ddot X_a=\sum_{b\ne a}f(X_b-X_a),\qquad
+ f(x)=4K(x)\coth(x/2).
+\end{equation}
+Here $f$ is odd, with $f(x)=4\sum_{k\ge1} k^2 e^{-kx}$ for
+$x>0$. The equation also holds for $Y$.
+
+Let $H$ be the determinant \eqref{eq:A} for the $n-1$
+remaining turns. The two adjacent identities are
+\begin{equation}\label{eq:adjacent}
+      G_a(X)-\dot X_a/2=h_H(X_a)-D,\qquad
+      G_i(Y)+\dot Y_i/2=h_A(Y_i)+D .
+\end{equation}
+For the signs, use the Wronskian with columns
+\[
+        \sum_{k\in\Z}(-1)^{(n-1)k}
+             \exp\big((y_b+k)z-T(y_b+k)^2\big)
+\]
+and rows of successive $z$ derivatives starting at zero.
+For repeated turns use consecutive turn derivatives.
+One can first change lifts and translate the coefficient
+index accordingly. With distinct turns the determinant
+is $\delta(y)e^{Sz} A(e^z)$, and the minor omitting
+the last turn $D$ and last row is a constant times
+$e^{(S-D)z}H(-e^z)$. At coincidences use nonzero
+constants from confluence. These constants are independent
+of $z,T$. For the Wronskians $U,V$ in this order one has
+\[
+    U_T V-U V_T+U_{zz}V-2U_z V_z+U V_{zz}=0
+\]
+by the three-term minor identity, since each entry in
+a column evolves by negative second derivative. Evaluation
+at a zero of $U$ and then at a zero of $V$, using
+\eqref{eq:regular}, gives \eqref{eq:adjacent}.
+This also proves \eqref{eq:pin}. From the product,
+\begin{equation}\label{eq:mean}
+ h_A(x)=j+\sum_a(L(x-X_a)-\sigma_a),\qquad
+                    h_A'(x)>0 .
+\end{equation}
+Thus $V^-$ is strictly increasing by the first identity
+of \eqref{eq:adjacent}, and $V^+$ by the second after
+appending any one more turn to $y$. Their increments
+over a period are $n-1,n+1$, respectively.
+
+
+\section{The scalar in the Laurent product}\label{sec:kp}
+The scalar $b_j$ in \eqref{eq:prod} is generally different
+from the coefficient $A_j$. We first compute its contribution.
+
+\begin{lemma}\label{lem:scalar}
+For every integer $j$,
+\begin{equation}\label{eq:scalar}
+        \partial_T^2\log b_j
+             =-\sum_{a<j\le b} f(X_b-X_a) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $U$ for the Wronskian above and $\partial_3 U$ for
+the sum of determinants obtained by applying $\partial_z^3$
+to one column at a time. This is a formal first variation.
+No exponential with a cubic real term is needed. With
+$\ell=\log U$ the Wronskian identity is
+\begin{equation}\label{eq:KP}
+     \ell_{zzzz}+6\ell_{zz}^2+3\ell_{TT}
+               -4\partial_z\big(\partial_3 U/U\big)=0 .
+\end{equation}
+We include a verification. Denote by $[\lambda]$ the minor
+obtained by increasing the final row orders, read from the
+last upwards, by the parts of a partition $\lambda$. The
+minor is zero for more than $n$ parts. A derivative in $z$
+advances any one row, and $-\partial_T,\partial_3$ advance
+one row by two or three places, respectively. For $\partial_3$
+this follows by multilinearity, or by applying the entrywise
+first variation before expanding by rows. Thus
+\[
+ U_z=[1],\qquad U_{zz}=[2]+[11],\qquad
+ \dot U=[11]-[2],\qquad U_{zzz}-\partial_3 U=3[21].
+\]
+The order-four expressions are
+\begin{align*}
+ U_{zzzz}&=[4]+3[31]+2[22]+3[211]+[1111],\\
+ U_{TT}&=[4]-[31]+2[22]-[211]+[1111],\\
+ \partial_z\partial_3 U&=[4]-[22]+[1111].
+\end{align*}
+Multiplying \eqref{eq:KP} by $U^2$ therefore gives
+$12(U[22]-[1][21]+[2][11])$, which is zero by the
+three-term minor identity with the first $n-2$ rows fixed.
+
+Choose a fixed $z$ line $X_{j-1}<\Re z<X_j$ locally in time.
+Take the constant Laurent coefficient in $w=e^z$, equivalently
+the average over one imaginary period. Both $\ell_z$ and
+$\partial_3 U/U$ are periodic on this line, since the multiplier
+of $U$ is unchanged by the variation. The first and last
+terms of \eqref{eq:KP} have zero average. The product shows
+that $\ell_{TT}$ has constant term $\partial_T^2\log b_j$,
+and
+\[
+ \ell_{zz}=\sum_{b\ge j}\sum_{k\ge1}(-1)^{k-1} k e^{k(z-X_b)}
+         +\sum_{a<j}\sum_{k\ge1}(-1)^{k-1} k e^{k(X_a-z)} .
+\]
+Thus the constant term of its square is
+$2\sum_{a<j\le b}\sum_{k\ge1}k^2 e^{-k(X_b-X_a)}$.
+The substrip estimates from the product give local normal
+convergence with derivatives. This proves \eqref{eq:scalar}.
+\end{proof}
+
+\section{Conditioning and a cancellation}\label{sec:bits}
+Put $\rho_a=\E B_a$. For any $w,u$ of at most polynomial
+growth,
+\begin{equation}\label{eq:covpairs}
+ \cov(B[w],B[u])=\sum_{a<b}C_{ab}(w_b-w_a)(u_b-u_a).
+\end{equation}
+Indeed the covariance matrix has zero row sums by
+\eqref{eq:condition}. The probabilities of $B_a\ne\sigma_a$
+decay exponentially in $|a|$, first under the independent law
+and hence after conditioning. All polynomially weighted
+moments of the deviations of any fixed order are finite.
+In particular absolute convergence in \eqref{eq:covpairs}
+follows by Cauchy--Schwarz.
+
+For $a\ne b$ one has $C_{ab}>0$. With these two bits
+removed the distribution of the remaining centered exponent
+is strictly log concave. To see strictness, first log concavity
+follows by convolution of Bernoulli laws and a limit. The
+corresponding two-sided Toeplitz matrix has nonnegative
+minors of order two since the support is an interval.
+Leave out in addition a finite set of bits on both sides
+of the split. For the sum over this set the consecutive
+order-two minors at the desired indices are positive by
+strict log concavity of finite products in the interior
+and positivity at the ends. On increasing the set, the
+remaining sum tends to a point mass at zero, so its principal
+consecutive minor is strictly positive. The product formula
+for minors proves the asserted strictness. Finally the four
+probabilities for the deleted pair, after conditioning, have
+cross-product ratio
+$\Pr(10)\Pr(01)/(\Pr(11)\Pr(00))>1$ by this strict
+log concavity. This is strict negativity of their covariance.
+
+\begin{lemma}\label{lem:bits}
+For every $a$,
+\begin{equation}\label{eq:row}
+   \sum_{b\ne a} C_{ab}(G_b-G_a)
+          =\sum_{b\ne a} K(X_b-X_a)(\rho_a-\rho_b).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:var}
+       4\var B[G]=\sum_{a<b}f(X_b-X_a)(\rho_a-\rho_b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First keep only the bits with labels in $[-N,N]$ and
+require exactly $k=N+j$ successes. Use superscript $N$
+for the quantities so obtained and truncate the two sums
+in $G_a$ to retained labels. For
+$P(w)=\prod_{a=-N}^N(1+w e^{-X_a})$ put
+$p_a=w/(w+e^{X_a})$. Then
+\begin{equation}\label{eq:finite}
+ \frac{E^2P}{2P}=\tfrac12\sum_a p_a+\sum_{a<b}p_a p_b
+                  =\sum_a (G_a^N+N)p_a .
+\end{equation}
+For the second equality expand each product using
+$p_a p_b=(1+c(X_b-X_a))p_b-c(X_b-X_a)p_a$ for $a<b$.
+Multiply by $P$ and extract coefficient $k$. Division by the
+same coefficient of $P$ gives
+\[
+                  \sum_a (G_a^N+N)\rho_a^N=k^2/2 .
+\]
+Now vary $X_a$ alone. We have
+$\partial_{X_a}\rho_b^N=-\cov_N(B_b,B_a)$ and
+$\partial_{X_a}G_b^N=K(X_b-X_a)$ for $b\ne a$, with
+diagonal derivative minus the sum of these weights. This
+gives \eqref{eq:row} on the finite list. The conditioned
+quantities converge since the probabilities of deviations
+outside the list tend to zero and the conditioning probabilities
+stay bounded below. The exponential deviation estimates are
+uniform, and $|G_b^N|\le C(1+|b|)$. Dominated convergence
+proves \eqref{eq:row}.
+
+Now multiply by $-G_a$ and sum over $a$. By
+\eqref{eq:covpairs} this gives
+\begin{equation}\label{eq:row2}
+ \var B[G]=\sum_{a<b}K(X_b-X_a)(G_b-G_a)(\rho_a-\rho_b).
+\end{equation}
+Here the differences of $\rho$ decay exponentially on the
+two tails when both labels are far out on the same side,
+and the kernel decays exponentially in $|b-a|$.
+
+It remains to collapse the apparent interaction of three
+labels. With $h_{ab}=\coth((X_b-X_a)/2)$, we have
+\[
+ G_b-G_a=h_{ab}+\tfrac12
+       \sum_{c\ne a,b}(h_{cb}-h_{ca}) .
+\]
+For distinct $a,b,c$ the factor
+$K(X_b-X_a)(h_{cb}-h_{ca})$ changes sign on exchanging
+$b,c$. Indeed it equals
+\[
+ -\frac1{4\sinh((X_b-X_a)/2)\sinh((X_b-X_c)/2)
+                        \sinh((X_a-X_c)/2)} .
+\]
+The three terms of each unordered triple in \eqref{eq:row2}
+therefore cancel by the telescoping of the $\rho$ differences.
+Grouping is valid since this factor decays exponentially in
+the diameter of the triple. For fixed offsets, summing the
+absolute differences of $\rho$ over all translates costs
+at most a constant times one plus the diameter. The remaining
+pair term gives \eqref{eq:var}.
+\end{proof}
+
+
+\section{Curvature and the cut locus}\label{sec:cut}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Coefficient extraction in \eqref{eq:prod} gives the partition
+function
+\[
+ Z_j=\frac{A_j}{b_j}=\sum_{B:\,\eqref{eq:condition}}
+                         \exp(-B[X]).
+\]
+The sum is over configurations with finitely many flips.
+It defines the conditioned probabilities after normalization.
+We may differentiate twice under this sum, since the flip
+weights decay exponentially and the differentiated exponents
+are sums of terms of at most linear growth in the label,
+locally uniformly in $T$. Thus
+\[
+ \partial_T^2\log Z_j=\var B[\dot X]-
+                      \sum_a(\rho_a-\sigma_a)\ddot X_a .
+\]
+Use \eqref{eq:force} and group the force terms in pairs.
+The part with $\sigma$ cancels \eqref{eq:scalar} exactly. Hence
+\begin{align}
+ \partial_T^2\log A_j
+  &=\var B[\dot X]-\sum_{a<b} f(X_b-X_a)(\rho_a-\rho_b)\notag\\
+  &=\var B[\dot X]-4\var B[G]
+    =-4\cov(B[V^-],B[V^+]) .\label{eq:curv}
+\end{align}
+We used Lemma~\ref{lem:bits}. Formula~\eqref{eq:covpairs}
+and strict increase of the two weights give \eqref{eq:pairs}
+and strict positivity.
+
+\subsection*{Normalization}
+In our metric a traceless turn vector $u$ corresponds to
+$2\pi\ii\diag(u)$ of squared norm $4\pi^2 |u|^2$.
+Off collisions, the wrapping formula
+\cite[Theorem 5, (5.15)--(5.16)]{Maher} gives
+\begin{equation}\label{eq:heat}
+ A_j=\pi^{-\binom n2}\exp(-T(S+j)^2/n)
+                (4\pi t)^{d/2} e^{-\kappa t}K_t(g).
+\end{equation}
+Indeed removing the mean in each summand of \eqref{eq:A}
+gives the displayed Gaussian factor. What remains runs through
+one coset of the traceless integer lattice. Its signed
+inverse square root Jacobian is
+$\prod_{a<b}\pi(u_b-u_a)/\sin\pi(u_b-u_a)$, since the integer
+shifts multiply the sine denominator by $(-1)^{(n-1)j}$.
+For generator $\Delta$ the Euclidean variance is $2t$ and
+the shifted eigenvalues are $-|\lambda+\rho|^2$ for highest
+weight $\lambda$. The Euclidean prefactor corresponds to
+Riemannian volume, also fixed by the leading term at the
+identity. This proves \eqref{eq:heat}, with coincidences
+following by continuity. Thus \eqref{eq:curv} is the claimed
+identity for $Q_g''$, and proves independence of the choice
+of $y,j$ and of their ordering.
+
+\subsection*{The limit at short heat time}
+Take a shortest traceless lift $y$ and $j=0$. The spread
+$\max y_a-\min y_a$ is at most one, since transferring one
+turn from the largest to the smallest would otherwise
+shorten it. Conversely for any traceless integer vector $k$,
+\[
+ |y+k|^2-|y|^2\ge\sum_a(k_a^2-|k_a|)
+\]
+under this spread condition. For $k\ne0$ equality with
+zero requires spread one, shifts in $\{0,\pm1\}$, positive
+shifts only at minima and negative shifts only at maxima.
+These descriptions give the pre-cut and cut cases. Indeed
+geodesics from the identity are exponentials and their
+logarithms commute with $g$, hence diagonalize within its
+eigenspaces. For spread below one the minimizing logarithm
+is unique and nonsingular, and at spread one it is singular.
+
+After multiplication by $e^{T|y|^2}$, all terms except the
+shortest lifts contribute $O(e^{-cT})$ for some $c>0$,
+also after up to two $T$ derivatives. To take the quotient
+at coincidences, perturb $y$ by $\eps w$ with distinct
+$w_a$ and take the coefficient of degree equal to the
+vanishing order of $\delta(y+\eps w)$ in the numerator,
+dividing by the corresponding coefficient of the denominator.
+The entire numerator vanishes to at least that order.
+For the longer lifts extraction costs only polynomial factors
+in $T$ and the lift coordinates, absorbed by a smaller gap
+and Gaussian summability. We may factor out
+$e^{-T|y+\eps w|^2}$ before extraction of the quotient.
+At spread below one the leading term in $\exp Q_g$ is
+$J(2\pi\ii\diag(y))^{-1/2}$, with coincident factors
+evaluated by limits.
+
+At spread one the result of extraction from the shortest
+terms is a polynomial in $T$ of degree exactly $rl$.
+Here are details of the nonvanishing. Group the $r+l$
+extreme indices first, and let $I$ be the subset of size $l$
+assigned to the upper value by a shortest lift. The sine
+denominator on this block vanishes to order $\binom{r+l}2$,
+while the Vandermonde of the lifted block vanishes to order
+$\binom r2+\binom l2$. All other coincident blocks cancel to
+leading order, and cross factors are nonzero. Thus the
+degree is at most $rl$. Up to common nonzero factors the
+top coefficient is the degree-$rl$ coefficient in $s$ of
+\[
+ \det\big[\,w_a^p\ (0\le p<r),\
+                   e^{s w_a}w_a^q\ (0\le q<l)\,\big]_{a=1}^{r+l}.
+\]
+Indeed expansion in the last $l$ columns gives the signed
+products of the two Vandermondes times
+$\exp(s\sum_{a\in I} w_a)$, with $s=-2T\eps$. A common
+exponential from the initial assignment has no effect
+because all lower coefficients vanish. To see this directly,
+distinct powers in the last columns must avoid $0,\ldots,r-1$,
+so their smallest possible set is $r,\ldots,r+l-1$. Their
+coefficient determinant is
+$\det[1/(r+p-q)!]_{p,q=0}^{l-1}$ with negative factorial
+reciprocals zero. Multiplying row $p$ by $(r+p)!$ leaves
+falling factorials of consecutive degrees, a nonzero
+Vandermonde. This proves the degree claim. Positivity of
+heat fixes the sign of the leading coefficient.
+
+Consequently $Q_g'(T)\to0$ in both cases, and at a cut point
+$Q_g''(T)=-rl/T^2+O(T^{-3})$. Integration of \eqref{eq:curv}
+now gives \eqref{eq:main} and, before the cut,
+\eqref{eq:gap}. This also proves the sharpness claim
+following \eqref{eq:t}.
+\end{proof}
+
+
+\section{Transport between rows}\label{sec:flow}
+\begin{proof}[Proof of Theorem~\ref{thm:transport}]
+Differentiating $G$ and then using the triple cancellation
+of Lemma~\ref{lem:bits} at a fixed $a$ gives
+\[
+ \dot G=\tfrac12\cL_X\dot X,\qquad
+ (\cL_X G)_a=2\sum_{b\ne a}K(X_b-X_a)h_{ab}
+             =\tfrac12\ddot X_a .
+\]
+In the second equation the two terms indexed by $(b,c)$ and
+$(c,b)$ at $a$ cancel. This proves the two equations for $V$.
+
+For the rectangular matrix put $p=P_{ia}$, $p'=p(1-p)$.
+By partial fractions,
+\begin{align}
+ \frac{(\cL_Y P)_{ia}}{2p'}
+     &=h_H(X_a)-G_i(Y)+p-\tfrac12,\notag\\
+ \frac{(P\cL_X)_{ia}}{2p'}
+     &=G_a(X)-h_A(Y_i)+p-\tfrac12 .\label{eq:logistic}
+\end{align}
+Indeed with $\beta_i=e^{Y_i}$, the contribution of $k\ne i$
+in the first line is
+$\beta_k/(\beta_k-\beta_i)-P_{ka}$. Summing it using
+\eqref{eq:mean} gives the formula. Transpose and replace $p$
+by $1-p$ for the second line, using symmetry of $\cL_X$.
+The difference of the two lines is
+$(\dot Y_i-\dot X_a)/2$ by \eqref{eq:adjacent}, as required.
+
+Put $R_{ia}=P_{ia}-P_{i,a+1}$. This is a positive kernel
+with row sums one and
+\[
+ R_{ia}=\int_{X_a}^{X_{a+1}}
+        \frac{e^{Y_i+z}}{(e^{Y_i}+e^z)^2}\dd z .
+\]
+The kernel $(u+v)^{-2}$ on positive arguments is strictly
+totally positive. Indeed use
+$\int_0^\infty t e^{-ut}e^{-vt}\dd t$ and expand a determinant
+of integrals as an integral of two determinants over ordered
+$t$'s. Each exponential determinant of size $k$ has sign
+$(-1)^{\binom k2}$ for distinct increasing positive arguments.
+Nonvanishing follows by dividing a linear combination by its
+first exponential and applying Rolle's theorem inductively.
+The sign follows by coalescing the $t$'s. All integrals
+converge absolutely. Integration over the ordered disjoint
+interval interiors preserves strict positivity of every minor.
+
+For the order dual write $D^0_{kb}=\one_{\{b\le k\}}$ and put
+\begin{equation}\label{eq:dual}
+ \widehat{\cL}_X(k,b)
+   =\sum_{a\le k}\big(\cL_X(a,b)-\cL_X(a,b+1)\big).
+\end{equation}
+For $b>k$ the terms are positive by strict decrease of $K$
+on the positive half-line. For $b<k$ take minus the sum over
+$a>k$, using zero column sums. This also gives positivity.
+All entries decay exponentially in $|k-b|$ off the diagonal
+on compact time intervals. Telescoping gives zero row sums and
+$\widehat{\cL}_X D^0=D^0\cL_X$. From $P=RD^0$ and
+\eqref{eq:lax}, taking consecutive column differences gives
+\[
+             \dot R=\cL_Y R-R\widehat{\cL}_X .
+\]
+Let $\widehat U_X$ denote the transition matrix defined as
+for $U_Y$ with generator $\widehat{\cL}_X$. We conclude that
+\begin{equation}\label{eq:intertwine}
+ R(T)\widehat U_X(T,S)=U_Y(T,S)R(S),\qquad T\ge S>0 .
+\end{equation}
+Indeed both sides solve the same left evolution with the
+same initial value.
+
+The evolution is well defined on lists with finite norm
+$\sup_a|w_a|/(1+|a|)^p$, $p\ge0$. The rates and their first
+derivatives decay exponentially off the diagonal, uniformly
+on compact time intervals, by periodicity and the lower gap
+bound. Thus the generators are bounded and continuous in
+operator norm. The iterated integral series gives existence
+and uniqueness. Adding a sufficiently large multiple of the
+identity yields entrywise nonnegative matrices in the series,
+and removing the shift proves nonnegativity of the transition
+matrices, with strictly positive entries for $T>S$. Their
+row sums are one by the constant solution. These matrix
+arguments also hold on polynomially growing lists by
+absolute summability of the iterates with the weights above.
+For $R$ and its derivative the analogous exponential bound
+is in $|a/n-i/(n-1)|$ by the two period rules. All entrywise
+products with $D^0$ used above are absolutely convergent
+in the indicated order, and rearrangements with the rates
+are justified by uniform absolute row and column bounds.
+\end{proof}
+
+\section{A strict comparison of threshold laws}\label{sec:order}
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+In the conventions of \cite[Theorem 2.1]{O} use the negatives of
+the retained turns, and invert the group element. The common
+density normalization cancels from \eqref{eq:call}. We first
+show
+\begin{equation}\label{eq:stein}
+                    \tau_i=\sum_a P_{ia}(1-\rho_a).
+\end{equation}
+Use the independent law at tilt $Y_i$ and write
+$M=j+\sum_a(B_a-\sigma_a)$. By the product, $M$ has
+probabilities proportional to $A_k e^{kY_i}$ and mean
+$v_i-D$. Hence \eqref{eq:call} is the unconditioned
+expectation of $(\E M-M)\one_{\{M\le j\}}$ divided by
+$\Pr(M=j)$, with both expectations here unconditioned.
+For $p=P_{ia}$ the contribution of bit $a$ to the numerator is
+\[
+ \E\big((p-B_a)\one_{\{M\le j\}}\big)
+        =p(1-p)\Pr(M-B_a=j)=p\Pr(M=j,B_a=0).
+\]
+Division and summation give \eqref{eq:stein}. The independent
+absolute deviations are summable, so this computation applies
+directly on the infinite list.
+
+Write $e_a=1-\rho_a$ and $K_{ab}=K(X_b-X_a)$. Differentiate
+the conditioned law in \eqref{eq:condition} to get
+\[
+ \dot e_a=\sum_{b\ne a}C_{ab}(\dot X_a-\dot X_b).
+\]
+The diagonal term in the covariance matrix is
+eliminated here by zero row sums. By \eqref{eq:row},
+\begin{align*}
+ (\cL_X e-\dot e)_a
+  &=\sum_{b\ne a}
+       \big(2K_{ab}(\rho_a-\rho_b)+C_{ab}(\dot X_b-\dot X_a)\big)\\
+  &=2\sum_{b\ne a} C_{ab}(V_b^+-V_a^+).
+\end{align*}
+Applying \eqref{eq:lax} and \eqref{eq:stein} gives
+\[
+ (\cL_Y-\partial_T)\tau=P(\cL_X e-\dot e).
+\]
+For fixed $i$ the products converge absolutely even with
+$\cL_X$ inserted, since $e$ decays exponentially at the
+negative end and $P_{ia}$ at the positive end. The estimates
+for derivatives follow from the same tails and at most
+polynomial growth of the weights. In particular $\tau$ and
+its derivative grow at most polynomially in $i$, locally
+uniformly in time. Grouping in pairs gives \eqref{eq:localN}
+with each term strictly positive. For its final assertion use
+\[
+ \sum_i(P_{ia}-P_{ib})=h_H(X_b)-h_H(X_a)=V_b^--V_a^- .
+\]
+Tonelli's theorem and \eqref{eq:pairs} now give the sum rule.
+
+Finally $\dot v=\cL_Y v$ by \eqref{eq:pin} and Theorem~\ref{thm:transport},
+so $v(T)=U_Y(T,S)v(S)$. At each fixed $x$ variation of constants
+gives
+\begin{equation}\label{eq:duhamel}
+ U_Y(T,S)\tau(S,x)-\tau(T,x)
+       =2\int_S^T U_Y(T,u)(\cN_i(u,x))_i\dd u .
+\end{equation}
+Each entry is positive for $T>S$. This proves the assertion
+on call payoffs with equality for affine functions. Their
+first absolute moments are finite, including for the mixture,
+by the growth bound at $x=0$ and the mean identity.
+The characterization of convex order follows by writing
+a convex function as an affine term plus integrals of call
+and put payoffs against its second derivative measure,
+using puts below zero and calls above. The same comparison
+is strict for each nonaffine convex function with finite
+expectations.
+\end{proof}
+
+
+\begin{corollary}\label{cor:mean}
+With the integer law of Section~1 and all retained turns
+fixed, one has
+\begin{equation}\label{eq:meanflow}
+                 \partial_T\E L_j=-2\partial_D\cN_g(T).
+\end{equation}
+For the thresholds the variance comparison is
+\begin{align*}
+ &\sum_k U_Y(T,S)_{ik}
+     \left(\var W_k(S)+(v_k(S)-v_i(T))^2\right)-\var W_i(T)\\
+ &\hspace{25mm}=4\int_S^T\sum_k U_Y(T,u)_{ik}
+                       \int_{\R}\cN_k(u,x)\dd x\,\dd u>0 .
+\end{align*}
+\end{corollary}
+\begin{proof}
+By the mean formula in \cite[Theorem 2.1]{O},
+$\E L_j-\tfrac12\partial_T\partial_D\log K_t(g)$ is
+independent of $T$. Apply \eqref{eq:heat} and
+\eqref{eq:curv}, which are smooth in $D$ even at the cut
+locus. For the second assertion integrate \eqref{eq:duhamel}
+over the real line, replacing calls below zero by puts using
+equality of means. The integral of these payoffs for a
+given outcome $w$ is $w^2/2$. The threshold laws translate
+by $n$ in a period of $n-1$ indices, so their second moments
+grow at most quadratically. Tonelli's theorem on the right
+and the variance formula for a mixture give the result.
+\end{proof}
+
+In particular on a central edge the problem of the
+direction of motion of the zero of $\E L_j-j$ is a spatial
+derivative question for a strictly positive covariance.
+Positivity alone does not decide the sign of this derivative.
+
+\section{A ratio in matrix order}\label{sec:matrix}
+There is a closed form of the threshold evolution using
+only the lower row, its velocity and the call values.
+Its off-diagonal terms are entries of a strictly totally
+positive kernel.
+
+Keep $X,j$ fixed, write $z_a=e^{X_a}$, and for $u>0$ put
+\[
+ p_a(u)=\frac{u}{u+z_a},\qquad
+ \theta(u)=\sum_a p_a(u)(1-\rho_a),\quad
+ r(u)=\sum_a(1-p_a(u))\rho_a,\qquad
+ \phi(u)=\frac{\theta(u)}{u r(u)} .
+\]
+At $\beta_i=e^{Y_i}$ these two sums are the expected
+positive and negative parts of $W_i-x$, respectively, by
+\eqref{eq:stein} and $\theta(\beta_i)-r(\beta_i)=v_i-x$.
+Write $t_i=\theta(\beta_i)$ and $r_i=r(\beta_i)$.
+
+\begin{theorem}\label{thm:matrix}
+The function $\phi$ is matrix monotone in every order on
+the positive half-line. Its divided-difference kernel is
+strictly totally positive, taking $\phi'$ on the diagonal.
+More precisely,
+\begin{equation}\label{eq:gram}
+ M(u,w):=\cov(B[p(u)],B[p(w)])
+          =u r(u)\,w r(w)\,\frac{\phi(w)-\phi(u)}{w-u}.
+\end{equation}
+This identity holds also for finite positive strictly
+ordered $z_a$ and any fixed number of successes strictly
+between zero and the list length. For the winding laws,
+\begin{equation}\label{eq:closed}
+ \boxed{\displaystyle
+   \cN_i=t_i r_i-\sum_{k\ne i}
+            \frac{\beta_i t_k r_i-\beta_k t_i r_k}{\beta_k-\beta_i}.}
+\end{equation}
+Each summand being subtracted is positive, and the sum is
+strictly less than $t_i r_i$.
+\end{theorem}
+
+\begin{proof}
+Use $(1-\rho_a)\rho_b=\E((1-B_a)B_b)+\cov(B_a,B_b)$.
+The covariance term in $\theta(u)r(w)$ contributes $-M(u,w)$
+by the zero row sums. For $a<b$, interchanging the two
+bits gives
+\[
+ \Pr(B_a=0,B_b=1)=z_a\frac{\rho_a-\rho_b}{z_b-z_a},\qquad
+ \Pr(B_a=1,B_b=0)=z_b\frac{\rho_a-\rho_b}{z_b-z_a}.
+\]
+Consequently
+\begin{align*}
+ \frac{\theta(u)r(w)+M(u,w)}{u}
+  =\sum_{a<b}\frac{z_a z_b(\rho_a-\rho_b)}{z_b-z_a}
+ \left(\frac1{(u+z_a)(w+z_b)}
+         +\frac1{(u+z_b)(w+z_a)}\right).
+\end{align*}
+Symmetry proves \eqref{eq:gram}. At $w=u$ this gives
+\[
+ \theta(u)r(u)+M(u,u)=2\sum_{a<b}K_{ab}
+                  (\rho_a-\rho_b)(p_a(u)-p_b(u)).
+\]
+By \eqref{eq:row} this last sum including the factor two
+equals $2\sum_{a<b} C_{ab}(G_b-G_a)(p_a(u)-p_b(u))$.
+Use $V^+=2G-V^-$ and
+$V_b^--V_a^-=\sum_k(p_a(\beta_k)-p_b(\beta_k))$
+in \eqref{eq:localN} to obtain
+$\cN_i=t_i r_i-\sum_{k\ne i} M(\beta_i,\beta_k)$.
+This is \eqref{eq:closed}. The interchange is valid by
+nonnegativity, and the bounds follow from \eqref{eq:covpairs}
+and Theorem~\ref{thm:order}.
+
+To prove the matrix assertions, start with a finite list.
+The rational function
+\[
+ \phi(u)=\frac{\sum_a(1-\rho_a)/(u+z_a)}
+                {\sum_a\rho_a z_a/(u+z_a)}
+\]
+has possible poles only at the zeros of its denominator,
+simple and strictly between successive $-z_a$ by strict
+decrease and the degree count. It has finite limit at infinity.
+Its derivative is nonnegative on the real line wherever the
+rational expression is regular, since \eqref{eq:gram} on the
+diagonal continues as a rational identity and the variance
+is nonnegative also for real nonsingular negative arguments.
+Hence each actual pole has negative residue. Thus
+$\phi(u)=c-\sum_h d_h/(u+s_h)$ for $d_h,s_h>0$.
+This proves matrix monotonicity since inversion reverses
+order on positive definite matrices. Its divided-difference
+kernel is $\sum_h d_h/((u+s_h)(w+s_h))$.
+
+Take the truncations in the proof of Lemma~\ref{lem:bits}.
+The sums defining $t,r$ and their derivatives converge
+locally uniformly for positive arguments by the same
+exponential estimates. Matrix monotonicity passes to the
+limit by the spectral theorem. For any two strictly increasing
+lists $u,w$ of size $k$, Cauchy--Binet and the Cauchy
+determinant formula bound each finite divided-difference
+minor from below by the corresponding principal minor on $u$
+times
+\[
+ \frac{\Delta_0(w)}{\Delta_0(u)}
+             \prod_{i=1}^k\min(1,u_i/w_i)^k>0 .
+\]
+Indeed this lower bounds the ratio of the two Cauchy
+determinants on any $k$ pole parameters. The limiting
+principal minor is strictly positive by \eqref{eq:gram}.
+A zero variance would force a linear combination of
+$p_a(u_i)$ to be constant in $a$ by \eqref{eq:covpairs}.
+The rational function $\sum_i c_i u_i/(u_i+z)$ would then
+be constant at infinitely many distinct $z_a$, hence
+identically constant, forcing all $c_i=0$ by its residues.
+This proves strict total positivity.
+\end{proof}
+
+\section*{Computational checks}
+The accompanying \texttt{verify/check\_winding\_flow.py} is
+independent of the proofs. For finite lists of lengths two
+through nine it enumerates every nontrivial cardinality,
+checks \eqref{eq:row} and \eqref{eq:var} with rational
+arithmetic, and tests the logistic matrix and conditional
+expectation calculations. It also checks $1296$ divided differences
+and $204$ instances of the algebra in \eqref{eq:closed}.
+
+A second check compares $-\partial_T^2\log A_j/4$ with
+\eqref{eq:cov} on the lists $(0,\dots,0,D)$ for
+$2\le n\le9$, $0\le j<n$, $D=0,1/4,1/2$ and $T=3,7,16$.
+It uses Fourier inversion with Gaussian alias correction
+for the first quantity. For the second it brackets the
+zeros directly in the Gaussian Wronskian and computes the
+weights from $[11]/[1]-D$ and $[2]/[1]-D$, respectively.
+It then multiplies the two products for flips on either
+side of the split, retaining equal flip counts and derivatives
+of the moment generating function. In detail, tilt between
+the two split zeros. Number the successive blocks of length
+$n$ on either side starting at $h=0$. For complex arguments
+of moduli at most a sufficiently small explicit $\eps$ the
+absolute weight of a single flip is at most
+$e\,q^h$, $q=\exp(1-2T)$, by the period rules for $X,V^\pm$.
+Marking one flip outside the first $M$ blocks bounds the
+omitted series by $e^\mu\mu q^M$, $\mu=2ne/(1-q)$.
+Cauchy's inequalities give the derivative bounds.
+The two interval evaluations overlap in all $396$ cases and
+enclose relative differences of absolute value below $2^{-90}$.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting
+Brownian motions on the unit circle}, Ann. Probab.
+\textbf{44} (2016), 1134--1211, \arxiv{1312.7390}.
+\bibitem{BL} R.~Buckingham and K.~Liechty, \emph{Nonintersecting
+Brownian bridges on the unit circle with drift}, \arxiv{1707.07211}.
+\bibitem{KW} Y.~Kodama and L.~Williams, \emph{KP solitons and
+total positivity for the Grassmannian}, \arxiv{1106.0023}.
+\bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\end{thebibliography}
+\end{document}

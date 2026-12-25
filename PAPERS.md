@@ -206,6 +206,24 @@ at collisions, compactness after rescaling and the two limiting
 rates in Section 5. The observations require exact probabilities.
 Avoid presenting the theorem as a numerical reconstruction algorithm.
 
+### A covariance formula for inverse-time curvature on SU(n) and transport of winding laws
+
+[Paper](paper/winding-flow.pdf) · [Source](paper/winding-flow.tex) · [Proof and checks](results/winding-flow.md)
+
+A separate candidate for probability and analysis review. Keep
+the conditioned covariance, the equations for consecutive rows,
+the convex order comparison and the matrix monotone function in
+one paper. The local sum rule connects them. For submission include
+the determinant lemmas needed from the combined projection draft
+and make the dependence on the order paper explicit.
+
+Ask a reviewer to check the KP constant term on a moving annulus,
+the cancellation of triples after conditioning, the Gaussian
+normalization at the cut, the time direction of the label mixture
+and the limiting Cauchy minors. Search for related comparison
+results for heat and conditioned Bernoulli laws before claiming
+novelty.
+
 ### Motion on the central edges of SU(n) at all heat times
 
 [Paper](paper/su-times.pdf) · [Source](paper/su-times.tex) · [Proof and checks](results/su-times.md)
