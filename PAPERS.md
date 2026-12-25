@@ -213,6 +213,20 @@ precedent in [Kemperman](https://doi.org/10.1137/0513025). Credit
 classification. Review the passage to strictness for infinite
 products and the orientation of the partial turn independently.
 
+### Positive interpolation of central heat values
+
+[Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)
+
+A candidate for a separate paper on heat and finite subgroups.
+The reflection proof on the flat torus and the strict jump rates
+are self-contained. The SU(n) application needs the winding zero
+theorem. Its quantitative gradient estimate uses the contraction
+paper as well. Lead with the simplex and the Markov generator.
+Check the literature on theta functions for root lattices,
+interpolation by heat translates, and thermal comparison on
+compact groups. Distinguish the flat constant in Corollary 5.1
+from the group constant in Price's question.
+
 ### Heat kernel ratios on the center of SU(n)
 
 [Paper](paper/su-central-order.pdf) · [Source](paper/su-central-order.tex) · [Proof and checks](results/su-central-order.md)
@@ -519,15 +533,18 @@ and the interval primitives they import.
   to the Grassmannian and structure space families? When the scalar
   image of a central quotient is nontrivial, what is its separation
   profile before the uniform density window?
-- Does the first-foot inequality [E[L₁] < 1](paper/su-mean.pdf)
-  extend to E[Lⱼ] < j at D = j/(n−1) whenever 1 ≤ j < (n−1)/2?
-  Theorem 11.1 of the [neighboring determinant paper](paper/su-neighbors.pdf)
-  rules out comparing every tail separately with its reflection.
+- The [comparison at every foot](paper/su-feet.pdf) controls
+  E[Lⱼ] up to D = j/(n−1) on the left half. Can it be extended
+  to the minimizer dⱼ of the corrected profile?
   Is each dⱼ strictly decreasing for 1 ≤ j < (n−1)/2?
   Can the first central transition be proved analytically in degrees 5–48?
   Is the threshold 4k < n for eventual decline also the exact
   threshold for a unique temporal peak in every degree?
   Does the order of the peaks persist for 1 ≤ k ≤ εn?
+- Can the [central comparison](paper/central-heat.pdf) on SU(n)
+  use the heat samples of the group itself in place of the flat
+  torus samples? Does the group midpoint inequality hold at
+  all central shifts?
 - Is the heat ratio at two distinct ordered sets of principal angles
   strictly increasing in time on the remaining higher-rank real
   Grassmannians beyond Gr₂(ℝ⁴)? Theorem 6.1 of the heat profiles

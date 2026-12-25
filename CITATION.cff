@@ -28,7 +28,9 @@ abstract: >-
   a factorization of the winding law for nonintersecting Brownian bridges,
   zero motion for arbitrary circle endpoints, classification of ordered
   trajectories, quantitative majorization, a limiting Markov generator,
-  recovery of endpoints from circle heat zeros, a strictness criterion
+  recovery of endpoints from circle heat zeros, positive interpolation
+  on coroot tori, strictly positive jump rates on the center,
+  bounds on central log ratios and their gradients, a strictness criterion
   for Hurwitz minors, signed heat minors, ordered minima for corrected
   special unitary edge profiles and a projection preserving their foot slopes,
   an angular estimate and a comparison of two heat times giving a

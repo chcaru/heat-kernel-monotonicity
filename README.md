@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Central interpolation](paper/central-heat.pdf) · [All consecutive central edges](paper/su-feet.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -66,6 +66,19 @@ and [reproduction steps](lean/README.md#build-and-audit). Check the
 `python verify/check_first_foot.py` from this directory. A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
 SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
+
+### Positive interpolation of central heat values
+
+[Paper](paper/central-heat.pdf) · [Source](paper/central-heat.tex) · [Proof and checks](results/central-heat.md)
+
+On the flat torus of an irreducible coroot lattice, the normalized
+heat values on translates of the center lie in a simplex. Every
+interpolation weight is strictly positive off the center. The values
+at the center evolve by a finite random walk with strictly positive
+rates for all nonzero displacements. On SU(n) the winding zeros
+identify all central heat ratios with flat ratios at a single
+transformed point. The paper also gives simultaneous bounds for the
+gradients of these ratios, sharp to leading order at short times.
 
 ### Contraction and classification for the zeros of circle heat determinants
 

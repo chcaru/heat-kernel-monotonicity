@@ -1,0 +1,659 @@
+% Build from paper/ with pdflatex, twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive interpolation of central heat values},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Positive interpolation of central heat values]{Positive interpolation of central heat values}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 22E30. Secondary 60J27, 43A75, 35K08}
+\keywords{Heat kernel, flat torus, root system, convolution, Markov generator,
+special unitary group}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\hc}{\widehat}
+\newcommand{\oo}{\boldsymbol{1}}
+\begin{abstract}
+For the flat torus of an irreducible coroot lattice, consider heat
+values on a translate of the central grid. After normalization
+these vectors have a simplex as their convex hull, with vertices
+given by the grid itself. The interpolation weights are strictly
+positive off the grid. The normalized samples at the origin evolve
+by a translation invariant Markov generator with all jump rates
+positive, and every forward convolution quotient is infinitely
+divisible. On the special unitary group a product for a circle
+heat determinant identifies central heat ratios with ratios on
+the maximal flat torus at a transformed point. We obtain a strictly
+positive convolution factor for the group kernel, as well as
+simultaneous gradient bounds and a quantitative comparison of
+all central translates.
+\end{abstract}
+\maketitle
+
+\section{Sampling a heat kernel on a finite group}
+
+Let $E$ be a real Euclidean space of positive dimension and
+$\Lambda$ a full lattice. Write $\T=E/\Lambda$ with its flat
+metric, heat generator $\Delta$ and Haar probability measure.
+Let $\Gamma\subset\T$ be a finite subgroup. The heat density
+and the probability vector of its samples are
+\begin{equation}\label{eq:sample}
+ \Theta_t(x)=c_t\sum_{\lambda\in\Lambda}
+       \exp(-|x+\lambda|^2/(4t)),\qquad
+ Q_t(x)_a=\frac{\Theta_t(x-a)}
+                    {\sum_{b\in\Gamma}\Theta_t(x-b)}
+   \quad(a\in\Gamma).
+\end{equation}
+Put $p_t=Q_t(0)$. Use counting measure for convolution on $\Gamma$,
+so that $Q_t(a)=p_t*\delta_a$ for $a\in\Gamma$.
+
+Our reflection assumption is as follows. There is a finite spanning
+set $\mathcal R\subset\Lambda\setminus\{0\}$ such that
+\begin{itemize}
+ \item $\ell_r(x)=2\langle r,x\rangle/|r|^2$ is integral on
+ $\Lambda$ for every $r\in\mathcal R$,
+ \item the reflections $x\mapsto x-\ell_r(x)r$ permute
+ $\mathcal R$ and act irreducibly together on $E$,
+ \item $\Gamma$ consists of the classes with $\ell_r(x)\in\Z$
+ for every $r\in\mathcal R$.
+\end{itemize}
+In particular $\Gamma$ is finite by spanning. The coroots
+of an irreducible crystallographic root system on the coroot
+lattice give the coweight lattice modulo the coroot lattice.
+In this case $\Gamma$ is the center of the corresponding simply
+connected compact simple group, in its maximal torus. A common
+scaling of the metric is allowed.
+
+\begin{theorem}\label{thm:flat}
+Under the reflection assumption, for each $t>0$ and $x\in\T$
+there is a unique probability vector $\mu_t(x)$ on $\Gamma$ with
+\begin{equation}\label{eq:flat}
+                 Q_t(x)=p_t*\mu_t(x).
+\end{equation}
+For $x\in\Gamma$ it is $\delta_x$. Otherwise every entry is
+strictly positive. Thus the convex hull of the sample vectors
+is the simplex with vertices $Q_t(a)$, $a\in\Gamma$.
+\end{theorem}
+
+Equivalently, a real linear combination
+$\sum_{a\in\Gamma}c_a\Theta_t(x-a)$ is nonnegative everywhere if
+and only if it is nonnegative on $\Gamma$. Unless the combination
+vanishes identically it is then strictly positive off the grid.
+This criterion allows signed coefficients.
+
+\begin{theorem}\label{thm:time}
+For $0\le s<t$ put $p_0=\delta_0$. Then the convolution quotient
+$p_s^{-1}*p_t$ is an infinitely divisible probability vector.
+More precisely there are continuous symmetric rates $r_u(a)>0$
+for $u>0$, $a\ne0$ in $\Gamma$, integrable at zero, with
+\begin{equation}\label{eq:walk}
+ p_t=p_s*\exp_*\left(
+    \sum_{a\ne0}\left(\int_s^t r_u(a)\dd u\right)
+                       (\delta_a-\delta_0)\right).
+\end{equation}
+Here $\exp_*$ is the exponential series for convolution. In
+particular the quotient has full support.
+\end{theorem}
+
+Two further results concern $\SU(n)$ with metric $-\tr(XY)$.
+Theorem~\ref{thm:group} identifies all central heat ratios
+at any given point with those at a single point of the maximal
+flat torus. It gives a strictly positive deconvolution on the group.
+Theorem~\ref{thm:gradient} bounds all consecutive log ratios
+simultaneously in every tangent direction. The resulting bound
+on the ratio for an arbitrary central shift has the sharp
+leading exponential rate as $t$ tends to zero.
+
+\subsection*{Context}
+Regev and Stephens-Davidowitz \cite{RS} prove a four-factor
+inequality for lattice Gaussian sums on arbitrary flat tori.
+Price \cite{Price} proves monotonicity of normalized diffusion on
+finite Abelian Cayley graphs and asks for the four-factor inequality
+on symmetric spaces. Our finite group arises by sampling a continuous
+heat kernel at each time. Its rates can vary with time. The
+interpolation assertion concerns the full sample vector and uses
+the reflection assumption. Our midpoint bound on $\SU(n)$ uses
+the heat value on the maximal flat torus. We distinguish it
+from the corresponding question with the group heat value.
+
+\section{Proof of positive interpolation}\label{sec:proof}
+
+We first record why the sampling matrix is invertible. Use
+$\hc b(\chi)=\sum_{a\in\Gamma} b(a)\overline{\chi(a)}$.
+The Fourier expansion of heat on $\T$ gives
+\begin{equation}\label{eq:fourier}
+ \hc p_t(\chi)=
+ \frac{\sum_{\xi\in\Lambda^*,\ \xi|_\Gamma=\chi}
+                  e^{-4\pi^2 t|\xi|^2}}
+      {\sum_{\xi\in\Lambda^*,\ \xi|_\Gamma=1}
+                  e^{-4\pi^2 t|\xi|^2}}>0 .
+\end{equation}
+Here $\xi|_\Gamma$ means restriction of
+$x\mapsto e^{2\pi i\langle\xi,x\rangle}$.
+All characters occur. Indeed if $\Lambda'$ is the preimage of
+$\Gamma$, the restriction map has kernel $(\Lambda')^*$ and
+image of size $[\Lambda':\Lambda]=|\Gamma|$ by covolumes.
+Thus convolution by $p_t$ is invertible, and the columns
+$p_t*\delta_a$ are linearly independent.
+
+\begin{lemma}\label{lem:line}
+If $\ell_r(x)\notin\Z$, then $Q_t(x)$ is a strict convex
+combination of the two sample vectors on the same line
+$x+\R r$ at $\ell_r=0,1$, with the coordinate understood
+modulo two. In fact the whole intervening arc maps into the
+segment and the parameter is strictly monotone. At $\ell_r=0$
+the weight of the other end has positive second derivative.
+\end{lemma}
+\begin{proof}
+Write $x=x_\perp+u r$ with $x_\perp\perp r$. Split the lattice
+sum in \eqref{eq:sample} into cosets modulo $\Z r$. For each
+$a\in\Gamma$, the coordinate along $r$ of $\lambda-a$ is
+$\ell_r(\lambda-a)/2$, a half integer. Group the cosets by
+the parity of this pairing. The vector before normalization
+is of the form
+\[
+ A\,\theta(u)+B\,\theta(u+1/2),\qquad
+ \theta(v)=\sum_{k\in\Z}\exp(-|r|^2(v+k)^2/(4t)),
+\]
+where $A,B$ are fixed nonnegative vectors. The series converge
+absolutely, and the denominator in \eqref{eq:sample} is positive.
+By periodicity and evenness take $0\le u\le1/2$.
+
+On this interval $z(u)=\theta(u+1/2)/\theta(u)$ increases
+strictly, with $z''(0)>0$. Indeed by Poisson summation and the
+Jacobi product, up to a constant,
+\[
+ \theta(v)=\prod_{l\ge1}
+   (1+2 b_l\cos(2\pi v)+b_l^2),\qquad
+ b_l=\exp(-4\pi^2 t(2l-1)/|r|^2).
+\]
+The logarithmic derivatives converge uniformly. The sign of
+$\theta'$ in the interior and the opposite strict signs of
+$\theta''$ at zero and $1/2$ follow term by term. For a quick
+verification of the product put $q=b_1$, $w=e^{2\pi i v}$
+and split each factor into $(1+b_l w)(1+b_l/w)$. The product
+under $w\mapsto q^2 w$ is multiplied by $1/(qw)$, forcing its
+Laurent coefficients to be proportional to $q^{k^2}$.
+
+Divide by $\theta(u)$. The vector $A+z B$ is the ordinary
+linear interpolation of its endpoint vectors in the variable $z$.
+On dividing by the sum of its coordinates, the interpolation
+weights are multiplied by the corresponding endpoint sums and
+renormalized. The weight of the right endpoint strictly increases
+and has positive second derivative at zero, even if the two
+normalized vectors coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+For any real vector $c$ let $f(x)=c\cdot Q_t(x)$.
+Suppose it has a global minimum at $x\notin\Gamma$.
+By Lemma~\ref{lem:line} it has the same minimum all along each
+line with $\ell_r(x)\notin\Z$, since a strict average of two
+values at least the minimum is the minimum only at equality.
+
+These directions span $E$. In fact their span is nonzero and
+is preserved by reflection in any of them. A reflection
+corresponding to integral $\ell_r(x)$ fixes $x$ modulo the
+lattice, and permutes the nonintegral directions by the reflection
+assumption. Thus the span is invariant under the full group,
+so equals $E$. Choose a basis of these directions. They remain
+nonintegral in a neighborhood. Moving successively by small
+amounts in the basis directions propagates the same minimum
+to an open set. By analyticity $f$ is constant.
+
+Now solve \eqref{eq:flat} by the convolution inverse. Each
+coordinate of $\mu_t$ is such a real linear functional of
+$Q_t$, and at grid points the answers are the unit vectors.
+Hence every coordinate is nonnegative, and strictly positive
+off the grid. For a singleton grid the only coordinate equals
+one. The sum of the coordinates is one by \eqref{eq:flat}.
+Linear independence proves the simplex assertion.
+\end{proof}
+
+
+\section{The time law on the grid}\label{sec:time}
+
+\begin{proof}[Proof of Theorem~\ref{thm:time}]
+At fixed $t>0$ put $M_t(x)=\sum_{a\in\Gamma}\Theta_t(x-a)$.
+For $h>0$ the heat semigroup and Theorem~\ref{thm:flat} give
+\begin{equation}\label{eq:mixture}
+ p_t^{-1}*p_{t+h}
+ =\frac{\int_\T\Theta_h(x)M_t(x)\mu_t(x)\dd x}
+        {\int_\T\Theta_h(x)M_t(x)\dd x}.
+\end{equation}
+Thus each forward quotient is a positive probability vector.
+For $a\ne0$, differentiate at $h=0$ to get
+\[
+ r_t(a):=(p_t^{-1}*\partial_t p_t)(a)
+ =\Delta \mu_t(0)_a .
+\]
+Indeed this coordinate vanishes at zero together with its
+gradient, being nonnegative with a minimum there.
+
+The Hessian there is positive semidefinite and has at least
+one positive direction. To see this, take $r\in\mathcal R$
+for which $r/2\notin\Gamma$, if one exists.
+By Theorem~\ref{thm:flat} the coordinate at $r/2$ is positive.
+Lemma~\ref{lem:line} then gives positive second derivative along
+$r$.
+If all $r/2\in\Gamma$, all Cartan integers $\ell_s(r)$ are
+even. Two nonparallel, nonorthogonal directions would then give
+a positive multiple of four strictly below four as
+$\ell_s(r)\ell_r(s)=4\cos^2\angle(r,s)$, impossible.
+Irreducibility forces dimension one. In this case
+$\ell_r(\Lambda)$ is $\Z$ or $2\Z$ since it contains two,
+and a nontrivial grid means $\ell_r(\Lambda)=2\Z$.
+Thus the only nonzero $a$ is $r/2$, with coordinate one there.
+Lemma~\ref{lem:line} again gives strict positivity.
+It follows that $r_t(a)>0$.
+
+The rates are continuous and symmetric by inversion. The
+coefficient at zero of $p_t^{-1}*\partial_t p_t$ is the negative
+sum of the others. Since convolution commutes, the finite system
+integrates to \eqref{eq:walk} for $s>0$. At zero $p_t\to\delta_0$,
+and the nonzero entries and their first derivatives are
+exponentially small in $1/t$, up to powers, by \eqref{eq:sample}.
+The convolution inverse stays bounded. This proves integrability
+and gives \eqref{eq:walk} also for $s=0$. Each term
+$A(\delta_a-\delta_0)$ with $A>0$ in the convolution exponential
+contributes the law of a Poisson number of steps of size $a$
+with mean $A$. Dividing all means by any positive integer
+gives convolution roots of that order.
+\end{proof}
+
+Here is a spectral version. On the dual lattice, let $E_t(\chi)$
+denote the expectation of $4\pi^2|\xi|^2$ under weights
+$e^{-4\pi^2 t|\xi|^2}$ conditioned on $\xi|_\Gamma=\chi$.
+Logarithmic differentiation of \eqref{eq:fourier} gives
+\begin{equation}\label{eq:cnd}
+ E_t(\chi)-E_t(1)=\sum_{a\ne0}r_t(a)(1-\re\chi(a)).
+\end{equation}
+In particular this function is strictly conditionally negative
+definite on the dual group. Indeed for complex coefficients
+$c_\chi$ of sum zero, the quadratic form with entries
+$E_t(\chi\bar\psi)-E_t(1)$ is
+$-\sum_{a\ne0} r_t(a)|\sum_\chi c_\chi\chi(a)|^2$,
+strictly negative unless all coefficients vanish.
+
+The positivity criterion distinguishes the central grid from a
+general finite subgroup. For instance on a circle the group of
+thirds does not admit positive interpolation at any finite $t$.
+If it did, the coordinates of the inverse interpolation vector
+other than the one at the origin would have zero derivatives
+there by nonnegativity. Since they sum with that coordinate to
+one, the entire derivative of $Q_t$ would vanish there. But the
+denominator is even and $\Theta_t'(1/3)\ne0$ on the unit circle
+by Lemma~\ref{lem:line}'s product.
+
+\section{Central translates on the special unitary group}\label{sec:group}
+
+Use $K_t$ for heat from the identity on $\SU(n)$, $n\ge2$,
+with generator $\Delta$, Haar probability and metric $-\tr(XY)$.
+For the maximal torus use turn coordinates
+\[
+ E=\{x\in\R^n:\textstyle\sum x_i=0\},\qquad
+ \Lambda=E\cap\Z^n,\qquad \|x\|=2\pi|x| .
+\]
+Here $|\cdot|$ is ordinary Euclidean length, so the Gaussian in
+\eqref{eq:sample} uses $\exp(-T|x+\lambda|^2)$ with
+$T=\pi^2/t$. The roots $e_i-e_j$ have the reflection property.
+The grid consists of points with all coordinate differences
+integral, the powers of $z=e^{2\pi i/n}I$. Identify $j\in\Z/n\Z$
+with the class of $j(\oo/n-e_1)$, hence with $z^j$.
+All $p_t$ below refer to this flat torus.
+
+\begin{theorem}\label{thm:group}
+For each $g\in\SU(n)$ there exist $u\in\T\setminus\Gamma$
+and $c>0$ such that, simultaneously for all $j$,
+\begin{equation}\label{eq:torus}
+             K_t(z^{-j}g)=c\,\Theta_t(u-z^j).
+\end{equation}
+Here subtraction in the argument of $\Theta_t$ is in the
+additive torus. The assertion also holds for
+$\int K_t(z^{-j}a^{-1}h b h^{-1})\dd h$ in place of
+$K_t(z^{-j}g)$, with one transformed point for the two conjugacy
+classes $a,b$.
+
+There is a strictly positive analytic probability density $D_t$
+on $\SU(n)$, invariant under conjugation, such that
+\begin{equation}\label{eq:factor}
+               K_t(g)=\sum_{j\bmod n}p_t(j)D_t(z^{-j}g).
+\end{equation}
+This density is unique. In particular if $\pi$ is an irreducible
+unitary representation with central character $\chi$ and
+Casimir $C_\pi$, the Fourier multiplier of $D_t$ there is
+$e^{-tC_\pi}/\hc p_t(\chi)$.
+\end{theorem}
+
+\begin{proof}
+Take traceless lifts $x,y$ of the eigenangles of $a,b$ in turns.
+We use the circle determinant of \cite[Theorem 2.1]{W}.
+In our conventions it is the Laurent series
+\[
+ G(w)=
+ \frac{\det\big[\sum_{k\in\Z}((-1)^{n-1}w)^k
+        e^{-T(y_i-x_l+k)^2}\big]_{i,l=1}^n}
+      {\prod_{i<l}\sin\pi(x_l-x_i)\sin\pi(y_l-y_i)} .
+\]
+At collisions take limits. Its $j$th coefficient is
+\begin{equation}\label{eq:orb}
+ c_{n,t} e^{-Tj^2/n}
+       \int_{\SU(n)} K_t(z^{-j} a^{-1}h b h^{-1})\dd h
+\end{equation}
+for $c_{n,t}>0$. This follows by separating the component
+normal to the traceless hyperplane, applying Poisson summation
+to $\Lambda$, and using the Weyl character formula and
+orthogonality \cite[Section 2.1]{W}. The zero theorem in that
+paper gives all zeros simple and negative, with logarithms of
+their absolute values
+\[
+ X_i<X_{i+1},\quad X_{i+n}=X_i+2T,\qquad
+ \sum_{i=0}^{n-1}X_i=nT .
+\]
+The trace fixes the indexing. In turn coordinates put
+$u_i=X_i/(2T)-1/2$ for $0\le i<n$. These sum to zero,
+are strictly increasing and have spread strictly below one.
+In particular $u$ is off the central grid.
+
+The key observation is the product identity, for some $c_*>0$,
+\begin{equation}\label{eq:product}
+ G(w)=c_*\prod_{i=0}^{n-1}
+       \left(\sum_{l\in\Z}e^{-T(l+u_i)^2} w^l\right).
+\end{equation}
+Indeed each factor has its zeros at
+$-e^{2T(u_i+1/2+k)}$ by the Jacobi product, all simple.
+Both sides under $w\mapsto e^{2T}w$ acquire the same
+multiplier $e^{nT}w^n$, using $\sum u_i=0$.
+The quotient is holomorphic on $\C^\times$ and invariant
+by dilation, hence constant, positive by the coefficients.
+
+Extract coefficient $j$. In the product sum the integer vector
+$l$ has sum $j$, so
+\[
+ |u+l|^2=j^2/n+|u+j(e_1-\oo/n)+(l-je_1)|^2 .
+\]
+The last parenthesis runs through $\Lambda$ once. Comparison
+with \eqref{eq:orb} proves \eqref{eq:torus} for the orbital
+integral and hence also for $a=I$, $b=g$.
+
+For $V_j(g)=K_t(z^{-j}g)$ the normalized vector is therefore
+$Q_t(u)$. By Theorem~\ref{thm:flat} every entry of
+$p_t^{-1}*V(g)$ is strictly positive. Its entry at zero defines
+$D_t(g)$ and the entry at $j$ is $D_t(z^{-j}g)$ by equivariance.
+This proves the factorization since $p_t$ is symmetric. The
+density integrates to one and inherits analyticity and conjugation
+invariance from $K_t$. Invertibility gives uniqueness, and
+taking Fourier transforms gives the stated multiplier.
+\end{proof}
+
+
+\section{Consequences for positive heat solutions}\label{sec:solutions}
+
+Here and below a positive solution is defined for all positive
+times. On the compact group it is heat applied to a nonzero
+positive finite measure. Indeed its total mass is constant.
+Take a weakly convergent subsequence of its time slices tending
+to zero and use the heat semigroup at a fixed positive time.
+
+\begin{corollary}\label{cor:solution}
+Let $u$ be a positive solution on $\SU(n)$. Normalize
+$(u(t,z^{-j}g))_{j\bmod n}$ to a vector $q$ of sum one.
+Then $p_s^{-1}*q$ is strictly positive for every $0<s\le t$.
+For $0<k<n$,
+\begin{align}
+ \min_a \frac{p_t(a+k)}{p_t(a)}
+ &< \frac{u(t,z^{-k}g)}{u(t,g)}
+ <\max_a\frac{p_t(a+k)}{p_t(a)},\label{eq:unpaired}\\
+ \frac{\sqrt{u(t,z^{-k}g)u(t,z^kg)}}{u(t,g)}
+ &>\frac{p_t(k)}{p_t(0)}
+   =\frac{\Theta_t(z^k)}{\Theta_t(0)}.\label{eq:mid}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:factor} to each translate of the initial measure.
+Centrality permits the shifts to pass through convolution.
+This proves the first assertion for $s=t$, and
+Theorem~\ref{thm:time} gives the rest. Thus each ratio in
+\eqref{eq:unpaired} is an average of the indicated flat ratios
+with all weights positive. They cannot all agree, since
+$p_t(0)>p_t(k)$ by the strictly positive Fourier coefficients.
+For \eqref{eq:mid} use Cauchy--Schwarz in the form
+\[
+ \sqrt{\left(\sum_a w_a p_t(a+k)\right)
+        \left(\sum_a w_a p_t(a-k)\right)}
+ \ge\sum_a w_a\sqrt{p_t(a+k)p_t(a-k)}
+\]
+for the same positive coefficients $w_a$ that represent
+$u(t,g)=\sum_a w_a p_t(a)$. The lattice inequality of
+\cite{RS} gives $\sqrt{p_t(a+k)p_t(a-k)}\ge
+p_t(a)p_t(k)/p_t(0)$. At any minimizing $a$ for $p_t$
+the inequality is strict, which finishes the proof.
+\end{proof}
+
+The right side of \eqref{eq:mid} uses the \emph{flat} heat kernel.
+Replacing it by $K_t(z^k)/K_t(I)$ and allowing equality would
+be the central instance of Price's question \cite[Section 5]{Price}.
+Indeed the latter constant is strictly larger, as
+\eqref{eq:mid} itself shows at $g=I$ with $u=K$.
+
+Another consequence, using all shifts at once, is
+\[
+ \left|\sum_j\overline{\chi(j)}\,u(t,z^{-j}g)\right|
+       < \hc p_t(\chi)\sum_j u(t,z^{-j}g)
+            \qquad(\chi\ne1).
+\]
+This is the strict triangle inequality on the positive convolution
+factor. Likewise $q$ is strictly majorized by $p_t$, since it
+is a convex combination with all weights positive of the cyclic
+shifts of the nonconstant vector $p_t$. For a proper subset,
+equality with the largest sum of that size would require every
+translate of the subset to maximize the sum, contradicting the
+average over translates.
+
+\section{A simultaneous gradient bound}\label{sec:gradient}
+
+For $g\in\SU(n)$ let
+\[
+ \ell_j(g)=\log K_t(z^{-j}g),\qquad
+ h_j(g)=\ell_{j+1}(g)-\ell_j(g),\qquad
+ \rho=\exp\{-2\sqrt{3n}\,(\coth(T/2)-1)\}.
+\]
+Write $G_j(g)$ for the traceless Hermitian matrix representing
+the gradient of $h_j$ by left translation, so that
+\[
+ \left.\frac{\dd}{\dd s}h_j(g\exp(isH))\right|_{s=0}
+ =\tr(G_j(g)H)
+\]
+for all traceless Hermitian $H$. Use $\prec$ for majorization,
+with equality of total sums and weak inequalities on the sums
+of the largest $k$ entries.
+
+\begin{theorem}\label{thm:gradient}
+The matrices $G_j(g)$ commute and
+\begin{equation}\label{eq:pos}
+ D_j(g)=\frac1n I-\frac t\pi G_j(g)
+      \ \succeq\ \frac{1-\rho}{n}I,\qquad
+ \sum_{j\bmod n}D_j(g)=I,\qquad \tr D_j(g)=1 .
+\end{equation}
+For any $H$ as above, writing $\lambda(H)$ for its eigenvalues,
+\begin{equation}\label{eq:major}
+ \left(-\frac t\pi
+     \big(h_j(g\exp(iH))-h_j(g)\big)\right)_{j\bmod n}
+                   \prec \rho\,\lambda(H).
+\end{equation}
+In particular for $0<k<n$,
+\begin{equation}\label{eq:lip}
+ \left\|\nabla\log\frac{K_t(z^{-k}g)}{K_t(g)}\right\|
+ \le \rho\,\frac{d(I,z^k)}{2t},\qquad
+ d(I,z^k)=2\pi\sqrt{k(n-k)/n}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take distinct turns $y_i$ of spread less than one. Set
+\[
+ S=\sum y_i,\qquad g=\diag(e^{2\pi i(y_i-S/n)}).
+\]
+Use $x=0$ in the determinant of Theorem~\ref{thm:group}, but
+use $y$ before subtracting the mean. The coefficient $C_j$ now
+has Gaussian $e^{-T(j+S)^2/n}$ and the same group factor
+$K_t(z^{-j}g)$, with a common constant.
+The trace of the logarithmic zeros becomes $(n+2S)T$.
+Set
+\[
+ R_j=\frac1{2T}\log\frac{C_j}{C_{j+1}}
+     =\frac{2j+1+2S}{2n}-\frac{h_j(g)}{2T}.
+\]
+We claim
+\begin{equation}\label{eq:entry}
+                      \partial_{y_l} R_j\ge(1-\rho)/n.
+\end{equation}
+
+For the row of zeros we use \cite[Theorem 1.2 and Proposition 6.1]{Z}.
+Specifically the row $X^y$ has terminal velocities $1+2y_i$
+in increasing order. Between any two rows, the difference
+of their centered positions divided by $2T$ is majorized by
+$\rho$ times the difference of the centered terminal turns.
+The rows use the above trace convention. Comparing $y$ with
+$y+\epsilon e_l$ in the same order and taking the \emph{least}
+coordinate gives
+\[
+ X_i^{y+\epsilon e_l}-X_i^y
+ \ge \frac{2T\epsilon}n(1-\rho)
+                  \qquad(\epsilon>0\ \text{sufficiently small}).
+\]
+This is the subset argument of \cite[Section 2]{Z} for a single
+coordinate in the reverse difference.
+
+The passage to $R_j$ preserves this lower bound after division
+by $2T$. Here is the direct argument. Translate the new logarithmic
+zeros back by $\delta=2T\epsilon(1-\rho)/n$, equivalently replace
+$w$ by $e^\delta w$ in the new determinant. Each new zero is still
+at least its old value in logarithmic coordinates. In the canonical
+product the odds of a forward step have therefore decreased
+weakly. For a single change $a\to b\le a$ of a factor $1+aw$,
+the quotient of coefficients is
+\[
+                 \frac{d_j+b d_{j-1}}{d_j+a d_{j-1}}
+\]
+with $d_j$ the remaining coefficients. It is nonincreasing in
+$j$ by log concavity. The same holds for a backward factor by
+a monomial shift and a positive constant. One can truncate the
+product on both sides, use log concavity of convolutions of
+positive two-term sequences, change all the factors and take
+limits. The cutoff and monomial can be kept fixed by the trace
+rule, as in \cite[Section 4]{W}. Hence
+$R_j^{\rm new}-R_j^{\rm old}\ge\delta/(2T)$, proving
+\eqref{eq:entry}. This also follows from the stochastic matrix
+of conditional occupations in \cite[Section 4]{W}.
+
+For diagonal $g$ the $G_j$ are diagonal by conjugation symmetry.
+In this basis the $l$th entry of $D_j$ is precisely
+$\partial_{y_l}R_j$, since differentiating $h_j$ in $y_l$
+gives $2\pi(G_j)_{ll}$. This gives the matrix inequality
+by continuity and conjugation, also at repeated eigenvalues.
+The two sum identities follow by tracelessness and telescoping.
+Conjugating a common diagonal basis proves commutation.
+
+Along the curve $g\exp(isH)$ use an eigenbasis of the fixed $H$.
+In this basis the numbers
+\[
+ P_{jl}(s)=\rho^{-1}\left((D_j)_{ll}-(1-\rho)/n\right)
+\]
+form a doubly stochastic matrix, by \eqref{eq:pos}.
+Multiplying by $\lambda(H)$ and integrating $0\le s\le1$ proves
+\eqref{eq:major}, since the flat part annihilates a traceless
+input. For the gradient in \eqref{eq:lip}, take the sum of $k$
+consecutive $G_j$. In a common diagonal basis its eigenvalues
+are those of $(\pi\rho/t)(kI/n-B)$, where $0\preceq B\preceq I$
+and $\tr B=k$. The squared norm of $B-kI/n$ is at most
+$k-k^2/n$ by $\tr B^2\le k$. Finally a shortest traceless
+logarithm in turns of $z^k$ has $k$ entries $k/n-1$ and the
+others $k/n$, proving the distance formula.
+\end{proof}
+
+\begin{corollary}\label{cor:abs}
+For every positive heat solution on $\SU(n)$,
+\begin{equation}\label{eq:abs}
+ \left|\log\frac{u(t,z^{-k}g)}{u(t,g)}\right|
+ \le \rho\,\frac{d(I,z^k)^2}{4t}
+ \qquad(0<k<n).
+\end{equation}
+For fixed $n,k$ the leading exponential rate as $t\downarrow0$
+is sharp. The leading constant in \eqref{eq:lip} is sharp in
+the same limit.
+\end{corollary}
+\begin{proof}
+First use heat from the identity. Increasing a single turn
+by one multiplies $g$ by $z^{-1}$. Thus \eqref{eq:entry}, or
+\eqref{eq:pos} integrated in that direction, gives
+\[
+ h_{j+1}(g)-h_j(g)\le b:=2T\rho/n .
+\]
+Since $\sum h_j=0$,
+\[
+ n\sum_{j=0}^{k-1}h_j
+   =\sum_{0\le j<k\le l<n}(h_j-h_l).
+\]
+Each summand lies between $-(l-j)b$ and $(n+j-l)b$ by summing
+the one-sided difference inequalities around the cycle.
+The two bounds sum respectively to $-bnk(n-k)/2$ and its
+opposite. This proves \eqref{eq:abs} for $K_t$. Use centrality
+and integrate the exponentiated inequalities against a positive
+initial measure for the general case.
+
+At $g=I$ the transformed point $u$ in \eqref{eq:torus} tends
+to zero as $T\to\infty$, by \cite[Theorem 1.1 and Proposition
+6.1]{Z} applied to the terminal turns all zero. For $x_t\to x$
+on the flat torus,
+$4t\log\Theta_t(x_t)\to-d(0,x)^2$. Indeed retain a nearest
+term for a lower bound in \eqref{eq:sample}. For the upper
+bound split off the exponent $-(1/(4t)-1)d(0,x_t)^2$ and use
+boundedness of the periodized Gaussian with exponent $-|x|^2$.
+Thus $4t\log(K_t(z^{-k})/K_t(I))\to-d(I,z^k)^2$. This proves the
+first sharpness assertion since $\rho\to1$. The log ratio changes
+to its negative along a shortest path from $I$ to $z^k$.
+Its variation divided by the distance proves the other assertion.
+\end{proof}
+
+\subsection*{Scope and disclosure}
+These proofs are analytic. They use the zero theorems of
+\cite{W,Z}. Computational checks of interpolation, rates,
+the determinant identity and the derivative estimates are
+described in the accompanying repository. AI generated the
+arguments, writing and computational checks in this research
+draft, which awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
+the edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
+\bibitem{Z} C.~Caruso, \emph{Contraction and classification for
+the zeros of circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\bibitem{Price} T.~M.~Price, \emph{An inequality for the heat kernel
+on an Abelian Cayley graph}, \arxiv{1612.07306}.
+\bibitem{RS} O.~Regev and N.~Stephens-Davidowitz,
+\emph{An inequality for Gaussians on lattices},
+SIAM J. Discrete Math. \textbf{31} (2017), 749--757,
+\arxiv{1502.04796}.
+\end{thebibliography}
+\end{document}
