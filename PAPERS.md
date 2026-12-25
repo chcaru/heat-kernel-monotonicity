@@ -25,6 +25,23 @@ time in Section 5 and the uniform point estimate. Distinguish
 the open transition from the previously studied windows at its
 boundary. Recheck the literature on the full drift regime.
 
+### A theta deformation of the Mehler–Fock transform and a string with divisor sums
+
+[Paper](paper/theta-string.pdf) · [Source](paper/theta-string.tex) · [Proof and checks](results/theta-string.md)
+
+A separate candidate for analysis review. Its main result is a
+one-parameter family of explicit unitary transforms and spectral
+measures. It connects a divisor-sum equation from the winding
+problem to the classical Mehler–Fock transform using the charge on
+a planar slit. Theorem 1.2 and the sharp heat maximum are natural
+consequences in the same paper.
+
+Ask a spectral theorist to check the Green identity and operator
+domain, the period calculation, and the normalization at the two
+ends of the family. Search the literature on explicit strings,
+theta periods and planar condenser capacities before making any
+claim of priority.
+
 ### Brownian cutoff profiles on compact classical groups
 
 [Paper](paper/cutoff.pdf) · [Source](paper/cutoff.tex) · [Proof and checks](results/cutoff.md)

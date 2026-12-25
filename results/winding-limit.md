@@ -92,6 +92,12 @@ replace the Hermite or tacnode limits.
    fractional part of $np$. The comparison of integer laws also
    controls the centered second moment.
 
+## A related spectral problem
+
+The [string paper](theta-string.md) gives the full spectral measure
+of the differential equation from the inverse theta mean. Its proof
+is independent of the winding limit.
+
 ## Reproduction
 
 Run `python verify/check_winding_limit.py` with Python 3.12,

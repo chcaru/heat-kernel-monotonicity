@@ -1,0 +1,967 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A theta deformation of the Mehler-Fock transform},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ctr}{\operatorname{CT}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathcal A}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\mc}{\mathfrak c}
+\newcommand{\st}{\mathcal S}
+\newcommand{\FF}{\mathcal F}
+\begin{document}
+\title[A theta deformation of the Mehler--Fock transform]{A theta deformation of the Mehler--Fock transform\\
+and a string with divisor sums}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 34L05, 42C05. Secondary 30C85, 33E05, 44A15}
+\keywords{String equation, spectral measure, theta function, Mehler--Fock
+transform, Green potential, Lambert series}
+\begin{abstract}
+We exhibit a one-parameter family of unitary integral transforms
+for vibrating strings. Their densities are positive Lambert series,
+the kernels are averages of imaginary powers of theta quotients,
+and the spectral measures are elementary. One endpoint gives the
+Mehler--Fock transform after a change of variables. At the other,
+the density involves sums of divisors and the spectral density is
+$1-\exp(-2\sqrt{\lambda})$. This case arose in a winding problem
+for nonintersecting Brownian bridges. The proof uses the equilibrium
+measure of a horizontal segment in a strip. The energy between two
+such measures gives the zero-energy Green kernel of the string.
+A differential identity for theta quotients then gives the full
+transform. We compute the boundary response, its continuation
+and the sharp heat kernel maximum at every positive time.
+\end{abstract}
+\maketitle
+
+\section{An explicit spectral pair}
+Consider the string equation on $0<g<\infty$,
+\begin{equation}\label{eq:string}
+       -R''=\lambda a(g)R,\qquad R(\infty)=1,\qquad R'(\infty)=0 .
+\end{equation}
+We give a family in which the density, regular solution and
+spectral measure all have explicit formulas. In particular, for
+$\sigma_1(j)=\sum_{m\mid j}m$ the pair at one endpoint is
+\begin{equation}\label{eq:pair}
+  a_0(g)=4\sum_{j\ge1} j^2\sigma_1(j)e^{-jg},
+  \qquad \dd\rho_0(\lambda)=(1-e^{-2\sqrt{\lambda}})\dd\lambda,
+  \qquad \lambda>0 .
+\end{equation}
+The normalization of \eqref{eq:string} matters for the constant
+in the spectral measure.
+
+\subsection{The family}
+Let $0\le\alpha\le\pi/2$. Set
+\[
+ b_m=\frac{\sin(m\alpha)}{\alpha},\qquad b_m=m\text{ at }\alpha=0.
+\]
+Our string density and spectral weight are
+\begin{align}
+ a_\alpha(g)&=4\sum_{m,j\ge1} j^3 b_m^2 e^{-mjg},\label{eq:a}\\
+ w_\alpha(k)&=
+ \begin{cases}
+ \displaystyle\frac{2\sinh k\,\sinh((c-1)k)}{\sinh(c k)},
+                     & c=\pi/\alpha,\quad\alpha>0,\\[4pt]
+ 1-e^{-2k},          &\alpha=0,
+ \end{cases}\qquad k>0.
+ \label{eq:w}
+\end{align}
+In particular $w_{\pi/2}(k)=\tanh k$. Use the positive
+periodic theta sum
+\[
+ \theta_g(t)=\sum_{m\in\Z}e^{-gm^2/2+\ii mt},
+\]
+positive by Poisson summation. Define the real odd function
+\begin{equation}\label{eq:H}
+ H_g(t)=\frac1\alpha\log\frac{\theta_g(t+\alpha)}
+                                 {\theta_g(t-\alpha)},\qquad
+ H_g(t)=2\partial_t\log\theta_g(t)\text{ at }\alpha=0 .
+\end{equation}
+We suppress $\alpha$ on $H$ and most functions below.
+Use $\av{\cdot}$ for the average over one $2\pi$ period in $t$.
+Set
+\begin{equation}\label{eq:R}
+ R(g,\lambda)=\av{\cos(\sqrt{\lambda}H_g(t))},\qquad
+ (\FF f)(\lambda)=\int_0^\infty f(g)R(g,\lambda)a_\alpha(g)\dd g .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $\alpha$ in the closed interval, the entire function
+of $\lambda$ in \eqref{eq:R} solves \eqref{eq:string} with
+$a=a_\alpha$. The transform initially on $C_c^\infty(0,\infty)$
+extends to a unitary map
+\begin{equation}\label{eq:unitary}
+ L^2((0,\infty),a_\alpha(g)\dd g)
+ \longrightarrow L^2((0,\infty),w_\alpha(\sqrt\lambda)\dd\lambda).
+\end{equation}
+It takes the Friedrichs realization of $-a_\alpha^{-1}\partial_g^2$
+to multiplication by $\lambda$. Its inverse is integration
+against $R(g,\lambda)w_\alpha(\sqrt\lambda)\dd\lambda$,
+with truncation in $L^2$. In particular the spectrum is simple,
+purely absolutely continuous and equal to $[0,\infty)$.
+\end{theorem}
+
+We also give a formula at the opposite end of the string. For $z>0$
+let $Q(g,z)$ solve
+\begin{equation}\label{eq:Q}
+ Q''=z^2a_\alpha Q,\quad Q(0)=0,\quad Q'(\infty)=1.
+\end{equation}
+Call the displacement of its asymptotic line
+$\mc_\alpha(z)=\lim_{g\to\infty}(g-Q(g,z))$.
+
+\begin{theorem}\label{thm:C}
+The solution of \eqref{eq:Q} exists and is unique. With
+$U(g,z)=R(g,-z^2)$,
+\begin{align}
+ \mc_\alpha(z)
+ &=\int_0^\infty(1-U(g,z)^{-2})\dd g
+  =2\int_0^\infty\frac{z^2}{k^2+z^2}\,w_\alpha(k)\frac{\dd k}{k}
+   \label{eq:C}\\
+ &=\begin{cases}
+  \displaystyle 4\sum_{m\ge1}\frac{\sin^2(m\alpha)}m
+                     \frac{z}{z+m\alpha} &\alpha>0,\\[5pt]
+  \displaystyle 4\int_0^\infty\frac{\sin^2 u}u
+                      \frac{z}{z+u}\dd u &\alpha=0 .
+ \end{cases}\label{eq:mer}
+\end{align}
+For $\alpha>0$ the continuation in $z$ is meromorphic with
+simple poles exactly at $-m\alpha$ for $m\ge1$ with
+$m\alpha\notin\pi\Z$.
+\end{theorem}
+
+\subsection{Origin and scope}
+The divisor sum in \eqref{eq:pair} appears when differentiating
+the flux of equally spaced logarithmic zeros of the circle heat
+determinant \cite[Section 3]{W}. In that problem an inverse
+theta mean $Y(g,v)$ satisfies $Y_{gg}+a_0Y_{vv}=0$. Its
+Fourier modes lead to \eqref{eq:Q} at $z\in\pi\Z_{>0}$.
+The argument here gives all parameters directly, and changes
+the logarithmic derivative in that calculation to a difference
+of logarithms.
+
+The geometry behind the normalization is classical. For a half
+plane a slit parallel to the boundary leads by reflection to
+the parallel segment condenser. For a finite strip, exponentiation
+and reflection give two radial segments. See Karp
+\cite[Section 1]{Karp} for the parallel segment problem and
+other planar condenser configurations. We use the charge on the
+slit, including its dependence on the slit length, to derive a
+spectral formula. The classical transform at $\alpha=\pi/2$
+is identified in Section~\ref{sec:mf}. For related contexts
+see \cite{BD} on spectral theory for strings and \cite{DY} on
+explicit string representations. Here $a_\alpha$ is singular
+at zero and rapidly decreasing at infinity. We prove completeness
+and specify the operator domain by its quadratic form, without
+assuming a normalization for an inverse spectral problem.
+
+\section{A period satisfying the string equation}\label{sec:per}
+Throughout this section $g$ is a real variable and $y$ a complex
+variable. Set
+\[
+ \Theta(y)=\sum_{m\in\Z+1/2}e^{-gm^2/2+my},\qquad
+ u=\Theta_y/\Theta .
+\]
+The sum satisfies $\Theta_g=-\Theta_{yy}/2$ and
+\[
+ u(y+2\pi\ii)=u(y),\qquad u(y+g)=u(y)+1.
+\]
+The zeros of $\Theta$ are simple, with one at $\pi\ii$ modulo
+the periods. This follows from cancellation at $\pi\ii$ and
+the argument principle using the shifts of $u$. Also
+\begin{equation}\label{eq:mid}
+        \Theta(g/2+\ii t)=e^{g/8+\ii t/2}\theta_g(t).
+\end{equation}
+
+\subsection{The elliptic calculation}
+Suppose $\alpha>0$. On $0<\Re y<g$ take the analytic logarithm
+\[
+ D(y)=\log\frac{\Theta(y+\ii\alpha)}{\Theta(y-\ii\alpha)}
+ \quad\text{with}\quad
+ D(g/2+\ii t)=\ii\alpha+\alpha H_g(t).
+\]
+The branch exists and is periodic in the imaginary direction by
+\eqref{eq:mid}. Write $B=(u(y+\ii\alpha)+u(y-\ii\alpha))/2$
+and $V=D_y$. Then
+\begin{equation}\label{eq:burg}
+                 D_g=-V_y/2-BV .
+\end{equation}
+
+\begin{lemma}\label{lem:ell}
+There are coefficients depending on $g,\alpha$ such that
+\begin{equation}\label{eq:quartic}
+ B_y=-\tfrac12 V^2+b V+d,\qquad
+ V_y^2=V^4-4b V^3+e V^2+f V+l .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The functions $B_y,V$ are elliptic with periods $g,2\pi\ii$.
+At the two poles $y=\ii(\pi\mp\alpha)$ of $V$, it has
+expansion $\pm1/\xi+b+O(\xi)$ in the displacement $\xi$.
+The regular part $b$ agrees at the two poles by evenness of $V$.
+The double and simple poles in $B_y+V^2/2-b V$ cancel.
+For the quartic, $V_y^2-V^4+4bV^3$ has order at most two
+at both poles and is even. Subtract a multiple of $V^2$
+and then of $V$ to remove the two orders by the same symmetry.
+Both remainders are constant.
+\end{proof}
+
+For a complex number $r$ set $J=\av{e^{rD}}$,
+$N=\av{V^2 e^{rD}}$ on $\Re y=g/2$.
+An integral of a periodic $y$ derivative over a period vanishes, so time
+derivatives can be passed under the average at fixed $y$, despite
+the moving line. We have $\av{V e^{rD}}=0$, also at $r=0$.
+By \eqref{eq:burg}, integration by parts and \eqref{eq:quartic},
+\[
+ J'=\tfrac12 r^2 N+\av{B_y e^{rD}}
+     =\tfrac12(r^2-1)N+d J .
+\]
+A second computation gives
+\begin{align*}
+ N'&=\av{(-V V_{yy}-B_y V^2-\tfrac12 r V_y V^2)e^{rD}}\\
+   &=\av{(-\tfrac12 V V_{yy}+\tfrac12 V_y^2-B_y V^2)e^{rD}}
+     =-dN+\tfrac12 l J .
+\end{align*}
+Indeed the quartic cancels the degrees four and three and
+the remaining linear term averages to zero. Thus
+$J''=((r^2-1)l/4+d'+d^2)J$. At $r=0$ we get $d'+d^2=l/4$,
+and hence $J''=r^2 l J/4$. Setting $r=\ii k/\alpha$ and
+removing the constant multiplier $e^{-k}$ yields the equation
+for $R(g,k^2)$ with density $l/(4\alpha^2)$.
+
+\subsection{Identifying the density}
+The Jacobi product gives
+\begin{equation}\label{eq:Hfourier}
+ H_g(t)=4\sum_{m\ge1}(-1)^m\frac{b_m}{m}
+               \frac{e^{-mg/2}}{1-e^{-mg}}\sin(mt).
+\end{equation}
+The series and its derivatives converge normally on compact
+positive $g$ intervals, uniformly in $\alpha$ on the closed
+range. In the equation for $R$ the coefficient of $k^2$ gives
+\[
+ \frac{l}{4\alpha^2}
+ =\frac12\partial_g^2\av{H_g(t)^2}
+ =4\partial_g^2\sum_{m\ge1}\frac{b_m^2}{m^2}
+                    \frac{e^{-mg}}{(1-e^{-mg})^2}
+ =a_\alpha(g).
+\]
+This also proves \eqref{eq:string} at $\alpha=0$ by passage
+to the limit. The same series gives $R=1+O_\lambda(e^{-g})$
+and $R'=O_\lambda(e^{-g})$ at infinity, locally uniformly in
+$\lambda\in\C$, and holomorphy in $\lambda$ is immediate.
+Uniqueness follows from the Volterra equation
+\[
+       R(g,\lambda)=1-\lambda\int_g^\infty
+              (h-g)a_\alpha(h)R(h,\lambda)\dd h ,
+\]
+a contraction on a sufficiently late half line for fixed
+$\lambda$, followed by ordinary continuation.
+
+\begin{lemma}\label{lem:L}
+The maximum $L(g)$ of $H_g$ decreases from infinity to zero and
+\begin{equation}\label{eq:length}
+                   L(g)=\int_g^\infty\sqrt{a_\alpha(h)}\dd h .
+\end{equation}
+For every $g$ there is just one maximum and one minimum per
+period, both nondegenerate.
+\end{lemma}
+\begin{proof}
+For $\alpha>0$ the two critical points supplied by the nonconstant
+real function $H_g$ account for all zeros of $V$, since it has
+two simple poles. Thus both critical points are simple. At the
+maximum $V=0$, so by \eqref{eq:burg} and \eqref{eq:quartic},
+$L'(g)^2=l/(4\alpha^2)=a_\alpha(g)$. The sign is negative
+since $L>0$ tends to zero at infinity. At $\alpha=0$ replace
+$D/\alpha$ by $2\ii u$, whose derivative has a single double
+pole per cell. The same count applies. The integral identity
+passes to the limit by $a_\alpha\le a_0$.
+For later use,
+\begin{equation}\label{eq:growth}
+ a_\alpha(g)\asymp g^{-4}\quad(g\downarrow0),\qquad
+ a_\alpha(g)\sim4 b_1^2 e^{-g}\quad(g\to\infty).
+\end{equation}
+For the first estimate retain $m=1$ for a lower bound, and use
+$\sum_{j\ge1}j^3 e^{-jv}\le C v^{-4}$ and $|b_m|\le m$ for
+an upper bound. The second follows directly from the sum.
+\end{proof}
+
+\section{A Green kernel identity}\label{sec:green}
+Let $\nu_g$ be the law of $H_g(t)$ for uniform $t$ over a
+period. It is even, supported on $[-L(g),L(g)]$ with positive
+density inside, smooth there and having inverse square root
+singularities at the ends by Lemma~\ref{lem:L}. In particular
+the Fourier transform $R(g,k^2)$ is $O_g((1+k)^{-1/2})$ for
+$k\ge0$. For example, remove endpoint intervals of length
+$1/k$ and integrate the density by parts on the remainder.
+The derivative at distance $u$ from an end is $O_g(u^{-3/2})$.
+The spectral weight is fixed by the following identity.
+\begin{theorem}\label{thm:green}
+For all $g,h>0$,
+\begin{equation}\label{eq:green}
+ \int_0^\infty R(g,\lambda)R(h,\lambda)
+               w_\alpha(\sqrt\lambda)\frac{\dd\lambda}{\lambda}
+                    =\min(g,h).
+\end{equation}
+\end{theorem}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round]
+\begin{scope}[x=1.65cm,y=.68cm]
+ \draw[black!55,dashed] (0,-3.14159)--(2,-3.14159) (0,3.14159)--(2,3.14159);
+ \draw[black!80,thick] (0,-3.14159)--(0,3.14159);
+ \draw[red!65!black,very thick] (2,-3.14159)--(2,3.14159);
+ \foreach \t in {-2.0944,2.0944} {\fill (0,\t) circle(1.5pt);}
+ \node[left] at (0,3.14159) {$\pi\ii$};
+ \node[left] at (0,-3.14159) {$-\pi\ii$};
+ \node[left] at (0,0) {$0$};
+ \node[below=2pt] at (1,-3.14159) {Cylinder period};
+ \draw[blue!65!black,thick] (0.3,-3.14159)--(0.3,3.14159);
+ \draw[teal!75!black,thick] (0.6,-3.14159)--(0.6,3.14159);
+ \draw[orange!85!black,thick] (1,-3.14159)--(1,3.14159);
+ \draw[violet!70!black,thick] (1.4,-3.14159)--(1.4,3.14159);
+\end{scope}
+\draw[->,thick] (3.67,0)--(4.91,0) node[midway,above] {$Z$};
+\begin{scope}[shift={(8.89cm,-2.137cm)},x=1.425cm,y=1.425cm]
+ \draw[black!80,thick] (-2.36,0)--(2.36,0) (-2.36,3)--(2.36,3);
+ \node[right] at (2.36,3) {$3\ii$};
+ \node[right] at (2.36,1) {$\ii$};
+ \node[right] at (2.36,0) {$0$};
+ \node[below=2pt] at (0,0) {Slit strip};
+ \foreach \m in {-1,1}{
+ \begin{scope}[xscale=\m]
+ \draw[blue!65!black,thick] plot[smooth] coordinates {
+   (0.00000,0.18221) (-0.03917,0.18240) (-0.07842,0.18297) (-0.11782,0.18393)
+   (-0.15744,0.18529) (-0.19736,0.18708) (-0.23768,0.18932) (-0.27846,0.19205)
+   (-0.31983,0.19531) (-0.36187,0.19917) (-0.40470,0.20368) (-0.44845,0.20893)
+   (-0.49325,0.21502) (-0.53927,0.22206) (-0.58668,0.23021) (-0.63567,0.23964)
+   (-0.68647,0.25058) (-0.73932,0.26329) (-0.79451,0.27812) (-0.85236,0.29549)
+   (-0.91321,0.31596) (-0.97744,0.34024) (-1.04547,0.36923) (-1.11768,0.40415)
+   (-1.19441,0.44659) (-1.27578,0.49868) (-1.36152,0.56325) (-1.45049,0.64393)
+   (-1.53998,0.74521) (-1.62454,0.87182) (-1.69491,1.02706) (-1.73812,1.20939)
+   (-1.74134,1.40890) (-1.69894,1.60821) (-1.61649,1.78997) (-1.50673,1.94425)
+   (-1.38254,2.06950) (-1.25313,2.16899) (-1.12384,2.24744) (-0.99732,2.30927)
+   (-0.87458,2.35810) (-0.75582,2.39669) (-0.64077,2.42709) (-0.52900,2.45084)
+   (-0.41995,2.46902) (-0.31308,2.48245) (-0.20783,2.49167) (-0.10365,2.49707)
+   (-0.00000,2.49885)};
+ \draw[teal!75!black,thick] plot[smooth] coordinates {
+   (0.00000,0.35670) (-0.03678,0.35702) (-0.07359,0.35798) (-0.11049,0.35960)
+   (-0.14750,0.36191) (-0.18468,0.36492) (-0.22205,0.36869) (-0.25967,0.37325)
+   (-0.29757,0.37869) (-0.33580,0.38507) (-0.37440,0.39248) (-0.41342,0.40104)
+   (-0.45290,0.41087) (-0.49287,0.42212) (-0.53338,0.43497) (-0.57445,0.44962)
+   (-0.61611,0.46630) (-0.65833,0.48529) (-0.70112,0.50692) (-0.74439,0.53155)
+   (-0.78804,0.55960) (-0.83189,0.59154) (-0.87565,0.62792) (-0.91893,0.66932)
+   (-0.96113,0.71632) (-1.00148,0.76953) (-1.03895,0.82946) (-1.07221,0.89645)
+   (-1.09971,0.97056) (-1.11969,1.05138) (-1.13036,1.13797) (-1.13016,1.22876)
+   (-1.11796,1.32165) (-1.09338,1.41422) (-1.05677,1.50405) (-1.00920,1.58902)
+   (-0.95221,1.66754) (-0.88753,1.73863) (-0.81689,1.80186) (-0.74182,1.85722)
+   (-0.66356,1.90499) (-0.58313,1.94562) (-0.50125,1.97959) (-0.41847,2.00741)
+   (-0.33514,2.02953) (-0.25152,2.04633) (-0.16773,2.05811) (-0.08388,2.06509)
+   (0.00000,2.06740)};
+ \draw[orange!85!black,thick] plot[smooth] coordinates {
+   (0.00000,0.56848) (-0.03245,0.56884) (-0.06489,0.56993) (-0.09731,0.57175)
+   (-0.12969,0.57433) (-0.16201,0.57768) (-0.19427,0.58186) (-0.22645,0.58689)
+   (-0.25851,0.59282) (-0.29043,0.59973) (-0.32219,0.60766) (-0.35373,0.61671)
+   (-0.38501,0.62695) (-0.41598,0.63847) (-0.44655,0.65139) (-0.47666,0.66580)
+   (-0.50618,0.68184) (-0.53501,0.69962) (-0.56299,0.71926) (-0.58995,0.74089)
+   (-0.61570,0.76464) (-0.63999,0.79061) (-0.66256,0.81889) (-0.68309,0.84954)
+   (-0.70126,0.88260) (-0.71670,0.91803) (-0.72901,0.95575) (-0.73781,0.99560)
+   (-0.74270,1.03734) (-0.74333,1.08066) (-0.73939,1.12516) (-0.73063,1.17036)
+   (-0.71691,1.21576) (-0.69818,1.26080) (-0.67450,1.30492) (-0.64603,1.34759)
+   (-0.61302,1.38833) (-0.57580,1.42672) (-0.53474,1.46240) (-0.49025,1.49509)
+   (-0.44275,1.52458) (-0.39266,1.55073) (-0.34037,1.57345) (-0.28626,1.59268)
+   (-0.23069,1.60841) (-0.17398,1.62064) (-0.11644,1.62935) (-0.05835,1.63458)
+   (0.00000,1.63632)};
+ \draw[violet!70!black,thick] plot[smooth] coordinates {
+   (0.00000,0.75418) (-0.02850,0.75445) (-0.05696,0.75525) (-0.08532,0.75659)
+   (-0.11354,0.75849) (-0.14157,0.76095) (-0.16935,0.76400) (-0.19684,0.76765)
+   (-0.22397,0.77194) (-0.25068,0.77688) (-0.27691,0.78252) (-0.30257,0.78888)
+   (-0.32761,0.79600) (-0.35192,0.80392) (-0.37543,0.81268) (-0.39802,0.82231)
+   (-0.41961,0.83286) (-0.44006,0.84436) (-0.45925,0.85683) (-0.47706,0.87030)
+   (-0.49335,0.88478) (-0.50797,0.90029) (-0.52077,0.91680) (-0.53160,0.93430)
+   (-0.54030,0.95274) (-0.54672,0.97207) (-0.55071,0.99221) (-0.55214,1.01305)
+   (-0.55089,1.03447) (-0.54685,1.05633) (-0.53993,1.07848) (-0.53010,1.10073)
+   (-0.51732,1.12291) (-0.50160,1.14482) (-0.48298,1.16627) (-0.46153,1.18708)
+   (-0.43735,1.20704) (-0.41058,1.22600) (-0.38136,1.24379) (-0.34988,1.26027)
+   (-0.31633,1.27532) (-0.28092,1.28882) (-0.24387,1.30068) (-0.20540,1.31084)
+   (-0.16574,1.31922) (-0.12514,1.32578) (-0.08382,1.33050) (-0.04203,1.33333)
+   (-0.00000,1.33428)};
+ \end{scope}}
+ \draw[red!65!black,very thick] (-.46009,1)--(.46009,1);
+\end{scope}
+\end{tikzpicture}
+\caption{The map of Lemma~\ref{lem:map} for $g=4$ and
+$\alpha=\pi/3$. The interior lines at real parts $0.3,0.6,1,1.4$
+map to successive equipotentials. The right edge runs over both
+faces of the red segment. The dots correspond to the two ends
+of the infinite strip. The cylinder is drawn with rescaled axes.}
+\label{fig:slit}
+\end{figure}
+
+\subsection{The slit map}
+For $\alpha>0$ let $\st=\{0<\Im z<c\}$, $c=\pi/\alpha$.
+Use the upper half plane when $\alpha=0$. Place a horizontal
+closed segment $E_g$ with endpoints $\ii\pm L(g)$ in this
+domain. Figure~\ref{fig:slit} shows the correspondence.
+
+\begin{lemma}\label{lem:map}
+The cylinder $0<\Re y<g/2$ modulo $2\pi\ii$ is mapped
+conformally onto $\st\setminus E_g$ by
+\[
+     Z(y)=D(y)/\alpha\quad(\alpha>0),\qquad
+     Z(y)=2\ii u(y)\quad(\alpha=0).
+\]
+Its right boundary traces $E_g$ as $\ii+H_g(t)$, $t=\Im y$.
+\end{lemma}
+\begin{proof}
+The right boundary formula is \eqref{eq:mid}, including its
+logarithmic derivative at $\alpha=0$. To check the mapping
+degree, for $\alpha>0$ use $F=e^{\alpha Z}$ and at zero use
+$F=Z$. This is a meromorphic map on a neighborhood of the
+closed cylinder. It takes the left circle $\Re y=0$ to the
+extended real line since $\Theta(\ii t)$ is real and $u(\ii t)$
+purely imaginary. There is a single simple pole on the circle,
+and no other poles. Its derivative never vanishes there or in
+the open cylinder, by the count in Lemma~\ref{lem:L}.
+For $\alpha>0$ the single zero on the left circle is simple.
+
+The left circle therefore runs once along the extended real
+line. With decreasing $t$ it runs in the positive direction.
+Indeed $F_y(0)$ is positive imaginary. For $\alpha>0$ this
+follows from $\partial_t\log\Theta(\ii t)<0$ for $0<t<\pi$
+by the product of $\cos(t/2)$ with positive factors
+$1+2e^{-mg}\cos t+e^{-2mg}$, up to a constant. For
+$\alpha=0$ it follows from $u_y(0)>0$. The right circle
+traces a segment in the upper half plane once in each direction,
+radial in the exponential coordinates.
+
+Indent the left boundary by a small semicircle into the
+cylinder at the pole. Its image closes the real line by a
+large upper semicircle to leading order. The argument principle
+counts exactly one preimage for each upper half plane point
+off the segment and none below. No interior point can map to
+the real line by openness. Nor can one map to an interior
+point of the segment, since then nearby points on one side
+would have both an interior inverse and a local inverse
+coming from the regular boundary. The ends are excluded by
+openness as well. For $\alpha>0$ the chosen logarithm is the
+upper half plane branch by its value on the right circle.
+This proves the assertion.
+\end{proof}
+
+\subsection{The charge}
+Use the positive Dirichlet Green function $\Gamma$ on $\st$
+with $-\Delta\Gamma=2\pi\delta$. Thus
+\begin{equation}\label{eq:stripK}
+ K(x-y)=2\Gamma(\ii+x,\ii+y),\qquad
+ K(t)=
+ \begin{cases}
+ \displaystyle\log\frac{\cosh(\alpha t)-\cos(2\alpha)}
+                            {\cosh(\alpha t)-1}&\alpha>0,\\[4pt]
+ \log(1+4/t^2)&\alpha=0 .
+ \end{cases}
+\end{equation}
+This follows from the half plane Green function
+$\log|(z-\bar w)/(z-w)|$, using $e^{\alpha z}$ in the strip.
+
+The potential $\Phi=\Re Z^{-1}$ off $E_g$ is single valued.
+Extend by $g/2$ on the slit. It vanishes on the outside boundary
+and at infinity. In the sense of distributions
+\[
+               -\Delta\Phi=2\pi\,(\ii+\cdot)_*\nu_g .
+\]
+Indeed test by a smooth compactly supported function $\phi$ in
+$\st$. The Dirichlet pairing is conformally invariant, so it is
+$\int_0^{2\pi}\int_0^{g/2}
+ \partial_x(\phi\circ Z)(x+\ii t)\dd x\dd t$,
+exactly the right boundary integral. This calculation is valid
+across the slit since the two traces agree and the endpoint
+gradient is locally $O(\operatorname{dist}^{-1/2})$ by the
+simple critical points. Equivalently one can remove disks about
+the two ends and let their radii decrease to zero. The Green
+potential of the displayed probability has the same properties.
+It is continuous even at the ends by the density estimate.
+The difference is harmonic with zero boundary values and tends
+to zero at infinity. We have proved
+\begin{equation}\label{eq:equip}
+                \int K(x-y)\dd\nu_g(y)=g
+                       \quad(|x|\le L(g)).
+\end{equation}
+By nesting of the intervals,
+$\iint K(x-y)\dd\nu_g(y)\dd\nu_h(x)=\min(g,h)$.
+
+\subsection{The Fourier weight}
+For $\alpha>0$ we have
+\[
+ K(t)=4\sum_{m\ge1}\frac{\sin^2(m\alpha)}m e^{-m\alpha|t|},
+                  \qquad t\ne0 .
+\]
+Insert the cosine integral of each exponential into the last
+double integral. The Fourier multiplier on the positive half
+line is
+\begin{equation}\label{eq:partial}
+ \frac{8\alpha}\pi\sum_{m\ge1}\frac{\sin^2(m\alpha)}
+                  {k^2+(m\alpha)^2}
+      =\frac{2w_\alpha(k)}{k}.
+\end{equation}
+For instance the sum multiplied by $2\alpha/\pi$ is the
+diagonal Green kernel of $-\partial_t^2+k^2$ with zero endpoints
+on $(0,c)$ at $t=1$, namely
+$\sinh(k)\sinh((c-1)k)/(k\sinh(c k))$. This follows by the sine
+basis and by matching the two elementary homogeneous solutions
+with derivative jump $-1$. On the physical side monotone
+convergence applies. On the Fourier side use the
+$O_g(k^{-1/2})$ decay of each transform and \eqref{eq:partial}
+for absolute integration after averaging.
+
+For $\alpha=0$ use
+\[
+ 2\int_0^\infty e^{-\eps k}(1-e^{-2k})\cos(kt)\frac{\dd k}k
+       =\log\frac{t^2+(2+\eps)^2}{t^2+\eps^2}.
+\]
+Let $\eps\downarrow0$ after averaging. The right side is
+dominated on compact sets by a constant plus $2|\log|t||$,
+integrable against the two densities. Thus in both cases
+\eqref{eq:green} follows on setting $\lambda=k^2$. This proves
+Theorem~\ref{thm:green}. It also shows that $\nu_g$ is the
+equilibrium probability for the kernel $K$ on this interval.
+Indeed $K$ is positive definite on signed measures of finite
+energy by the same expansions and regularization, and the
+cross term against a change of mass zero vanishes by
+\eqref{eq:equip}.
+
+\section{Completeness and boundary response}\label{sec:unitary}
+Write $a=a_\alpha$,
+$\dd\rho(\lambda)=w_\alpha(\sqrt\lambda)\dd\lambda$.
+The Friedrichs operator $\op$ is associated with the closure
+of $\int |f'|^2\dd g$ on $C_c^\infty$ in $L^2(a\dd g)$.
+The form is closable by the usual distributional derivative
+test on compact subintervals, where $a$ is bounded above and
+below by positive constants.
+
+\subsection{Isometry}
+For smooth compactly supported $f$ the equation gives
+\[
+ \lambda(\FF f)(\lambda)=
+               -\int f''(g)R(g,\lambda)\dd g .
+\]
+Thus $\FF f$ is bounded on the positive axis and $O(1/\lambda)$
+at infinity. By Theorem~\ref{thm:green},
+\begin{align*}
+ \int|\FF f|^2\dd\rho
+  &=\iint -f''(g)\overline{f(h)}a(h)\min(g,h)\dd g\dd h\\
+  &=\int|f(h)|^2a(h)\dd h .
+\end{align*}
+Absolute integration in the first line follows by Cauchy--Schwarz
+from the diagonal of \eqref{eq:green}. This gives the isometric
+extension.
+
+\subsection{The resolvent}
+Fix $z>0$. The positive function $U=R(\cdot,-z^2)$ satisfies
+$U''=z^2aU$, $U\ge1$ by \eqref{eq:R}, so $U$ is decreasing
+and tends to one. For small $g$, $U(g)\ge c_z \exp(c_z/g)$.
+In fact on $[g,2g]$ we have $U''\ge c z^2g^{-4}U$, and we
+can compare backwards from $2g$ with the hyperbolic cosine
+using $U'(2g)\le0$, $U(2g)\ge1$.
+Reduction of order gives
+\begin{equation}\label{eq:reduce}
+ Q(g,z)=U(g,z)\int_0^g U(h,z)^{-2}\dd h,\qquad
+                 UQ'-U'Q=1 .
+\end{equation}
+Then $0<Q(g,z)\le g/U(g,z)$, and the estimates at infinity
+in Section~\ref{sec:per} give $Q'(\infty)=1$. This proves
+existence in \eqref{eq:Q}, and uniqueness follows since $U,Q$
+are independent and $U$ diverges at zero. Moreover $Q$ is
+convex and $0\le Q'\le1$, with $Q'(0+)=0$ and exponential
+decay of $Q'$ at zero by $Q'(g)\le Q(2g)/g$. The first
+expression for $\mc_\alpha(z)$ follows from \eqref{eq:reduce}.
+
+For $f\in C_c^\infty$, the resolvent has kernel
+\begin{equation}\label{eq:res}
+ u=(\op+z^2)^{-1} f,\quad
+ u(g)=\int G_z(g,h)f(h)a(h)\dd h,\quad
+ G_z(g,h)=Q(\min(g,h),z)U(\max(g,h),z).
+\end{equation}
+Indeed the derivative jump is $-1$ by \eqref{eq:reduce}.
+Near zero $u$ is a multiple of $Q$ and near infinity a multiple
+of $U$. Thus $u$ belongs to the form domain. One may cut off
+on $[\eps,2\eps]$ and $[L,2L]$ with derivative bounds
+$C/\eps,C/L$ respectively, and then use local smooth
+approximation. Integration by parts now gives the resolvent
+identity first against test functions and then on the form
+domain. Since $u\in L^1(a\dd g)$ as well, its transform is
+given almost everywhere by the integral in \eqref{eq:R},
+using compact approximation in both norms. At zero
+$|R'(g,\lambda)|\le |\lambda|\int_g^\infty a(h)\dd h
+=O_\lambda(g^{-3})$ for $\lambda>0$, and at infinity the
+derivatives of $R$ and $U$ decay exponentially. Thus the boundary
+terms vanish, and integration by parts gives
+\begin{equation}\label{eq:intertwine}
+      \FF(\op+z^2)^{-1} f=(\lambda+z^2)^{-1}\FF f .
+\end{equation}
+
+The closed range of $\FF$ therefore contains all polynomials
+in $(1+\lambda)^{-1}$ times a fixed $\FF f$ for any nonzero
+smooth compactly supported $f$. This last transform is entire
+and nonzero almost everywhere by isometry. The polynomials are
+dense for the finite measure $|\FF f|^2\dd\rho$ by pushing it
+to $[0,1]$ and using uniform polynomial approximation. Hence
+the range is all of $L^2(\dd\rho)$. The inverse formula follows
+by taking the adjoint first on bounded spectral intervals.
+Equation \eqref{eq:intertwine} proves the operator assertion,
+and completes Theorem~\ref{thm:main}.
+
+\subsection{The displacement}
+Combining \eqref{eq:green} with \eqref{eq:intertwine} gives
+\begin{equation}\label{eq:resdiff}
+ \min(g,h)-G_z(g,h)
+ =\int_0^\infty\frac{z^2 R(g,\lambda)R(h,\lambda)}
+                        {\lambda(\lambda+z^2)}\dd\rho(\lambda).
+\end{equation}
+This holds first after pairing against compactly supported
+functions. Both sides are continuous, on the right by
+$|R|\le1$ and $w_\alpha(k)=O(\min(1,k))$.
+Set $g=h$ and let $g\to\infty$. Since $U=1+O_z(e^{-g})$ and
+$Q=O(g)$, the left side tends to $\mc_\alpha(z)$. Dominated
+convergence on the right proves \eqref{eq:C}.
+
+For $\alpha>0$ insert \eqref{eq:partial} and use
+\[
+ \int_0^\infty\frac{z^2\,\dd k}{(k^2+z^2)(k^2+u^2)}
+                 =\frac{\pi z}{2u(z+u)} .
+\]
+This gives the sum in \eqref{eq:mer}. Letting $\alpha\downarrow0$
+gives the integral there by Riemann summation with integrable
+tails and by dominated convergence in \eqref{eq:C}. Indeed
+$w_\alpha(k)\le1-e^{-2k}$. The series in \eqref{eq:mer} is
+locally normally convergent away from its indicated poles, whose
+residues are $-4\alpha\sin^2(m\alpha)$. This finishes
+Theorem~\ref{thm:C}.
+
+For $\alpha/\pi$ positive rational of reduced denominator $d$ the sum
+can be written in terms of the digamma function:
+\begin{equation}\label{eq:psi}
+ \mc_\alpha(z)=\frac4d\sum_{j=1}^{d-1}\sin^2(j\alpha)
+ \left[\psi\left(\frac{j+z/\alpha}{d}\right)
+                     -\psi\left(\frac jd\right)\right] .
+\end{equation}
+This follows by summing the differences $1/m-1/(m+z/\alpha)$
+over residue classes. In particular
+$\mc_{\pi/2}(z)=2[\psi(1/2+z/\pi)-\psi(1/2)]$.
+
+At the divisor-sum endpoint one gets the elementary special
+values
+\begin{equation}\label{eq:int}
+       \mc_0(j\pi)=2\int_0^2\frac{1-\cos(j\pi u)}u\dd u,
+                      \qquad j=1,2,\ldots .
+\end{equation}
+In \eqref{eq:mer} change the variable of integration from
+$u$ to $2u/z$. This gives
+$2\int_0^\infty (1-\cos(zu))(1/u-1/(u+2))\dd u$ in the
+new variable, and the cancellation at a multiple of $\pi$
+is exact.
+
+\section{Heat on the strings}\label{sec:heat}
+There is a simple sharp norm consequence of the theta averages.
+All spatial norms in this section are for $a_\alpha(g)\dd g$.
+
+\begin{corollary}\label{cor:heat}
+The heat semigroup is positivity preserving and conservative.
+For $t>0$ its continuous kernel $p_t(g,h)$ satisfies
+\begin{equation}\label{eq:heat}
+ \|e^{-t\op}\|_{1\to\infty}
+   =\sup_{g,h>0}p_t(g,h)
+   =\lim_{g,h\to\infty}p_t(g,h)
+   =\int_0^\infty e^{-t\lambda}w_\alpha(\sqrt\lambda)\dd\lambda .
+\end{equation}
+No finite pair attains the supremum. At $\alpha=0$
+its value is
+\begin{equation}\label{eq:erfc}
+        \frac{\sqrt{\pi}}{t^{3/2}}e^{1/t}
+                       \operatorname{erfc}(1/\sqrt t).
+\end{equation}
+For the whole family \eqref{eq:heat} is asymptotic to $1/t$
+at zero and to $(1-\alpha/\pi)\sqrt\pi\,t^{-3/2}$ at infinity.
+\end{corollary}
+\begin{proof}
+The transform gives the kernel
+\[
+ p_t(g,h)=\int_0^\infty e^{-t\lambda}R(g,\lambda)
+                                 R(h,\lambda)\dd\rho(\lambda).
+\]
+It is continuous by domination. Since each $\nu_g$ has a
+density on a nontrivial interval, $|R(g,\lambda)|<1$ for
+$\lambda>0$ and $g<\infty$, while $R\to1$ at infinity.
+This gives the upper bound and limiting value, and testing
+on indicators of small intervals gives the norm equality.
+
+For clarity, the form domain is stable under clipping to
+$[0,1]$ and the energy cannot increase. This follows first by
+the chain rule on compact supports, then by approximation and
+weak lower semicontinuity. The minimization characterization
+of $(1+t\op)^{-1}$ therefore maps functions in $L^2$ taking
+values in $[0,1]$ to such functions. Resolvent powers and
+their strong limit give the same property for heat, hence
+positivity and kernel mass at most one. To check full mass
+take smooth $0\le f_\eps\le1$ equal to zero for $g\le\eps$ and
+one for $g\ge2\eps$, with second derivative $O(\eps^{-2})$.
+It belongs to the operator domain by the same cutoff and
+integration by parts as in \eqref{eq:res}. We have
+$\|\op f_\eps\|_\infty\le C\eps^2$ by \eqref{eq:growth}.
+Integrating the heat equation gives
+$\|e^{-t\op}f_\eps-f_\eps\|_\infty\le Ct\eps^2$.
+Continuity for this test follows from $f_\eps\in L^1$.
+Letting $\eps\to0$ proves conservativity pointwise.
+
+At $\alpha=0$ put $k=\sqrt\lambda$, integrate by parts and
+complete the square to obtain \eqref{eq:erfc}. Finally
+$w_\alpha(k)\to1$ at infinity and
+$w_\alpha(k)\sim 2(1-\alpha/\pi)k$ at zero, which gives the
+two equivalents by scaling.
+\end{proof}
+
+\section{Two special cases}\label{sec:mf}
+
+\subsection{The Mehler--Fock transform}
+At $\alpha=\pi/2$ put $r=\pi L(g)$ and
+$M(r)=P_{-1/2}(\cosh r)$, where $P_\nu$ is the Legendre
+function of the first kind. Then
+\begin{equation}\label{eq:MF}
+ R(g,\pi^2\tau^2)=\frac{P_{-1/2+\ii\tau}(\cosh r)}{M(r)},\qquad
+ a_{\pi/2}(g)|\dd g|
+      =\frac{1}{2\pi^2}\sinh r\, M(r)^2\dd r .
+\end{equation}
+Thus Theorem~\ref{thm:main} reduces exactly to the classical
+Mehler--Fock transform of order zero, with input
+$f(g(r))M(r)$ and measure $\tau\tanh(\pi\tau)\dd\tau$
+in the usual convention \cite[14.20.11--12]{DLMF}.
+
+To verify this, $F=e^D$ from Lemma~\ref{lem:map} has
+$F(y+g)=-F(y)$, so is elliptic of degree two on the doubled
+cell. Its four simple critical points have values
+$\pm\ii e^{r/2}$ and $\pm\ii e^{-r/2}$ by the two boundaries
+and the shift by $g$. It follows that
+\[
+ \frac{F_y^2}{(F^2+e^r)(F^2+e^{-r})}
+\]
+is constant, since poles of $F$ are simple and the critical
+values exhaust the two sheets there. In particular at
+$y=g/2+\ii t$, for $v=\pi H_g(t)$ the quantity $(\dd v/\dd t)^2$
+is a positive constant times $\cosh r-\cosh v$.
+The pushforward of uniform $t$ therefore has density proportional
+to $(\cosh r-\cosh v)^{-1/2}$ on $|v|<r$. The first relation in
+\eqref{eq:MF} follows by the Laplace integral
+\[
+ P_\nu(\cosh r)=\frac1\pi\int_0^\pi
+      (\cosh r+\sinh r\cos\phi)^\nu\dd\phi
+\]
+from \cite[14.12.7]{DLMF}, on putting
+$e^v=\cosh r+\sinh r\cos\phi$.
+
+For the measure, the Legendre equation gives
+\[
+ \partial_r^2 R+(\coth r+2M'/M)\partial_r R+\tau^2 R=0.
+\]
+By \eqref{eq:length}, $(\dd r/\dd g)^2=\pi^2a_{\pi/2}$.
+Comparison with the string equation gives
+$|\dd r/\dd g|=C\sinh r\, M^2$ with $C$ constant. Indeed
+the two first derivative coefficients must agree, by using
+a negative spectral parameter where the solution has nonzero
+derivative. At $g\to\infty$, $r$ decays like a positive constant
+times $e^{-g/2}$ by \eqref{eq:growth}, and $M(0)=1$. This
+fixes $C=1/2$ and proves the second formula. Finally the
+spectral measure in these variables is
+$2\pi^2\tau\tanh(\pi\tau)\dd\tau$, as required.
+
+\subsection{The inverse mean and two periods}
+At $\alpha=0$ consider real $y$. The quantity $u(g,y)$
+is the mean on $\Z+1/2$ for weights $e^{-gm^2/2+ym}$.
+Let $y=Y(g,v)$ invert $2u(g,y)=v$, and set $S=Y_v$.
+Besides the vertical integral for $U$ there is a real one
+for the other solution:
+\begin{equation}\label{eq:dual}
+ Q(g,j\pi)=\int_0^g\cos\big(j\pi(2u(g,y)-1)\big)\dd y
+      =2\int_0^1 S(g,v)\cos(j\pi(v-1))\dd v,\quad j\ge1 .
+\end{equation}
+In particular these integrals are positive and strictly
+decreasing in the integer $j$. The normalization in
+\eqref{eq:reduce} gives a Wronskian equal to one between the
+two periods.
+
+Here are details. The shift and reflection of $u$ give
+$Y(g,0)=0$, $Y(g,1)=g/2$, and
+$Y(g,2-v)=g-Y(g,v)$. The inverse theta mean equation
+\cite[Lemma 3.1]{W} is $Y_{gg}+a_0 Y_{vv}=0$.
+For a direct verification put $V=u_y$ in this paragraph.
+It is elliptic with one double pole of leading coefficient $-1$,
+so $V_y^2=-4V^3+A V^2+2B V+C$. At fixed $v$ the derivative
+of $y$ is $u+V_y/(2V)$ by the backwards heat equation.
+Differentiating again and using the cubic gives
+$Y_{gg}=-C V_y/(4V^3)=C Y_{vv}$. At a zero of $V$ on
+$\Re y=g/2$ the derivative in $g$ of $2\ii u$ is $-\ii V_y$,
+and the moving-line term vanishes. These are the extrema of
+$H_g$, so \eqref{eq:length} gives $-C=a_0$.
+
+Now $S_{gg}=-a_0 S_{vv}$, with $S_v=0$ at $v=0,1$ by reflection.
+Two integrations by parts show that the last expression in
+\eqref{eq:dual} satisfies the equation for $Q$. It is bounded
+in absolute value by $g$ at zero. If $|v|<1$, then
+\[
+ 0<S(g,v)=\frac1{2\var M}\le\frac{2}{1-v^2},\qquad
+ S(g,v)\longrightarrow\frac{2}{1-v^2}\quad(g\to\infty).
+\]
+Here $M$ has the indicated half-integer weights. The inequality
+uses $M^2\ge1/4$. For the limit the mean converges at fixed $y$
+to $\tanh(y/2)/2$, so inversion at fixed $v$ keeps $y$ bounded
+and only $\pm1/2$ remain. Thus the difference of $g$ and
+the last expression in \eqref{eq:dual} has a finite limit by
+dominated convergence, because $1-\cos(j\pi(v-1))$ vanishes
+quadratically at $1$. The derivative therefore tends to one,
+also directly by the integrable second derivative at infinity.
+This proves \eqref{eq:dual}. It recovers \eqref{eq:int} on
+splitting $1/(1-v^2)$ into partial fractions.
+
+For $z_2>z_1>0$ the difference $Q(g,z_2)-Q(g,z_1)$ is zero
+at zero and tends to a negative limit at infinity by
+\eqref{eq:C}. A nonnegative interior maximum is impossible by
+\eqref{eq:Q} and positivity of $Q$. This proves the last
+monotonicity assertion.
+
+\section{Reproducible comparisons}\label{sec:checks}
+The script \texttt{verify/check\_theta\_string.py} checks
+\eqref{eq:mer} independently from the string equation. Take
+\[
+ \alpha/\pi\in\{0,1/8,1/5,2/7,1/3,1/2\},\qquad
+ z\in\{3/4,1,\pi/2,3\}.
+\]
+At positive angles the spectral values use \eqref{eq:psi}.
+At zero the last integral of \eqref{eq:mer} is
+\[
+ 2\{\gamma+\log x-\cos x\,\operatorname{Ci}(x)
+                 -\sin x\,(\operatorname{Si}(x)-\pi/2)\},
+ \qquad x=2z.
+\]
+This follows by splitting $z/(u(z+u))=1/u-1/(u+z)$ at a common
+upper cutoff and then taking its limit.
+
+For comparison using only the differential equation set
+$q=e^{-g}$ and expand $a=\sum_{m\ge1}a_m q^m$. Use two
+solutions $U=\sum_{m\ge0}u_m q^m$ and $P=gU+D$ with
+$D=\sum_{m\ge0}d_m q^m$, $u_0=1,d_0=0$, and
+\begin{equation}\label{eq:rec}
+ m^2 u_m=z^2\sum_{l=1}^m a_l u_{m-l},\qquad
+ m^2 d_m=z^2\sum_{l=1}^m a_l d_{m-l}+2m u_m .
+\end{equation}
+The coefficients are nonnegative. The integral in
+\eqref{eq:reduce} or the Wronskian at infinity gives
+$(P/U)'=U^{-2}$ and $P-Q=\mc_\alpha(z) U$. In particular
+\begin{equation}\label{eq:bracket}
+             g+D/U-g/U^2\le\mc_\alpha(z)\le g+D/U .
+\end{equation}
+This is useful already at moderately small $g$.
+
+For clarity the following residual bounds justify both the
+convergence and the truncation. With subscript $N$ denoting
+partial sums and $\mathcal D=q\partial_q$ put
+\[
+ B=z^2 a,\quad A=(N+1)^2-B,\quad
+ E=B U_N-\mathcal D^2 U_N,\quad
+ E_*=B D_N+2\mathcal D U_N-\mathcal D^2 D_N .
+\]
+When $A>0$, the tail of $U$ is at most $E/A$ and its tail
+weighted by $m$ is at most $F=(E+B E/A)/(N+1)$.
+The tail of $D$ is at most $(E_*+2F)/A$. Indeed sum
+\eqref{eq:rec} over indices $N<m\le L$ with weights $q^m$.
+Bound the convolution from the first $N+1$ coefficients by
+the residual, that from the remaining coefficients by $B$
+times the partial tail, and use $m^2\ge(N+1)^2$. The same
+estimates with $m^2\ge (N+1)m$ give the weighted bound.
+Let $L\to\infty$. As $A$ becomes positive for every $q<1$
+these power series define the asserted solutions. The
+coefficients $a_m$ are bounded by $4m^4$ by comparison with
+\eqref{eq:pair}. The script uses $N=1500$, $g=z/8$ for
+$\alpha=\pi/2$ and $g=z/6$ otherwise. All 24 boundary
+comparisons have overlapping enclosures and absolute difference
+bounded by $2^{-46}$.
+
+At $g=3/2,3$ we also compare the series solution for $U$ with
+the periodic integral \eqref{eq:R}. In \eqref{eq:Hfourier}
+we use 120 terms with a geometric tail since $|b_m|\le m$.
+On $|\Im t|\le g/4$ a bound for $|H_g|$ is
+\[
+       B_*=\frac{4 e^{-g/4}}{(1-e^{-g})(1-e^{-g/4})}.
+\]
+For either the cosine or hyperbolic cosine at parameter $z$
+the 320-point periodic trapezoidal error is at most
+$2 e^{z B_*}/(e^{320g/4}-1)$ by shifting the Fourier
+coefficient contours and summing the aliases. At the symmetric
+angle $L=|H_g(\pi/2)|$, since the two shifted theta arguments
+are zero and $\pi$ up to periods. We compare \eqref{eq:MF}
+at both signs of $\lambda=\pm z^2$. All 48 series comparisons
+and 16 Legendre comparisons have overlapping enclosures and
+absolute difference bounded by $2^{-78}$. These are checks of
+normalizations and numerical representations.
+
+The same script checks the 196 sampled nodes and the slit
+endpoint in Figure~\ref{fig:slit} using \eqref{eq:mid} and
+the defining series of $\Theta$. The first omitted absolute
+index is $10.5$. For $g=4$ and $0\le\Re y\le2$, summing
+$|m|^j e^{-2m^2+2|m|}$ for $j=0,1$ on both tails costs
+less than $2^{-250}$. It checks \eqref{eq:erfc} at
+$t=1/5,1,10$ by ball quadrature in $0\le k\le40$, adding
+a tail bound $e^{-1600t}/t$. The proofs above are independent
+of finite computation.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{BD} R.~Bessonov and S.~Denisov,
+\emph{Szeg\H o condition, scattering, and vibration of Krein strings},
+\arxiv{2203.07132}.
+\bibitem{W} C.~Caruso, \emph{The winding transition for Brownian bridges
+on a circle}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6bb36d070e84892d4aaa7453fdc8fa610d8febaa/paper/winding-limit.pdf}{revision \texttt{6bb36d0}}.
+\bibitem{DY} C.~Donati-Martin and M.~Yor, \emph{Further examples of
+explicit Krein representations of certain subordinators},
+\arxiv{math/0509041}.
+\bibitem{Karp} D.~Karp, \emph{Capacity of a condenser whose plates
+are circular arcs}, \arxiv{math/0604033}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/14.12.E7}{14.12.7},
+\href{https://dlmf.nist.gov/14.20.E11}{14.20.11} and
+\href{https://dlmf.nist.gov/14.20.E12}{14.20.12}.
+\end{thebibliography}
+\end{document}

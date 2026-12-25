@@ -69,6 +69,16 @@ with degree. Its average distinguishes even and odd denominators
 of rational winding fractions. The same calculation evaluates
 the large-degree rate of heat on the center of SU(n).
 
+### A theta deformation of the Mehler–Fock transform
+
+[Paper](paper/theta-string.pdf) · [Source](paper/theta-string.tex) · [Proof and checks](results/theta-string.md)
+
+The divisor-sum coefficient from the winding transition is the
+density of a vibrating string with an explicit spectral measure.
+A family of theta quotients connects it to the classical
+Mehler–Fock transform. The paper gives a sharp heat kernel
+supremum at every positive time.
+
 ### A moving angle and large winding numbers on SU(n)
 
 [Paper](paper/su-saddle.pdf) · [Source](paper/su-saddle.tex) · [Proof and checks](results/su-saddle.md)
