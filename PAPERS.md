@@ -6,11 +6,30 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### The winding transition for Brownian bridges on a circle
+
+[Paper](paper/winding-limit.pdf) · [Source](paper/winding-limit.tex) · [Proof and checks](results/winding-limit.md)
+
+**Highest priority for independent probability review.** Submit
+separately if the main estimate holds up. This gives a proposed
+solution of the winding transition in
+[Buckingham and Liechty, Figure 4](https://arxiv.org/pdf/1707.07211#page=6).
+It identifies the integer-scale phase in the open transition, a
+parity effect in the average response to drift, and a central heat
+rate function. The paper includes the finite zero equations and
+uses a different argument from the one-moving-angle expansion.
+
+Ask a reviewer to check the elliptic identity in Lemma 3.1, the
+two discretizations in Section 4, the cut error through the critical
+time in Section 5 and the uniform point estimate. Distinguish
+the open transition from the previously studied windows at its
+boundary. Recheck the literature on the full drift regime.
+
 ### Brownian cutoff profiles on compact classical groups
 
 [Paper](paper/cutoff.pdf) · [Source](paper/cutoff.tex) · [Proof and checks](results/cutoff.md)
 
-My first choice for independent probability review. Submit this one
+Another candidate for independent probability review. Submit this one
 separately. It gives profiles for the classical group families in
 [Teyssier, Question 5.1](https://arxiv.org/pdf/2509.23069#page=15),
 following [Méliot's cutoff theorem](https://arxiv.org/abs/1210.0480).

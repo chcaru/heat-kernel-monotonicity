@@ -87,3 +87,11 @@ brackets. The second check covers 4,818 independent grid points
 and 570 vertex evaluations for the [earlier motion paper](su-motion.md).
 The scripts check selected finite data. The growing-degree
 theorems use no numerical inputs.
+
+## The full transition at coincident endpoints
+
+The [winding transition paper](winding-limit.md) gives the full drift
+profile and the integer-scale phase on regular compact sets when
+all endpoints coincide. The moving-angle expansion here also handles
+nonzero displacement and controls time derivatives near the end of a
+period. The two papers address different ranges of the parameters.

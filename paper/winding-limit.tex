@@ -1,0 +1,1394 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The winding transition for Brownian bridges on a circle},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ctr}{\operatorname{CT}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[The winding transition]{The winding transition for\\ Brownian bridges on a circle}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 60J65, 60B20. Secondary 33E05, 35J62, 58J35}
+\keywords{Nonintersecting Brownian bridges, winding number, discrete Gaussian,
+theta function, heat kernel, elliptic equation}
+\begin{abstract}
+We determine the winding transition conjectured by Buckingham
+and Liechty for nonintersecting Brownian bridges on the circle.
+For every return time and drift we give the limiting mean per
+particle using moments of a discrete Gaussian. Throughout the
+open region of varying mean we determine the integer-scale law,
+including the phase of its center, with a quantitative error.
+The response to drift converges precisely at integral limiting
+winding per particle. Its average over degrees detects the
+parity of rational denominators. We also obtain a large deviation principle and the rate
+of heat at the central elements of the special unitary group.
+The proof uses the real negative zeros of the winding generating
+function. Their equations have an elliptic continuum limit which
+can be solved by interchanging variables in the mean of a theta
+distribution. A comparison in energy controls the error down to
+a scale smaller than the local spacing.
+\end{abstract}
+\maketitle
+
+\section{From plateaus to individual winding probabilities}
+
+Consider $n$ nonintersecting Brownian bridges from a common
+point back to that point on the circle of circumference $2\pi$.
+Use return time $\TT>0$, variance per unit time $1/n$ for each
+free particle, and common drift $\mu$. Write $W$ for the
+\emph{total} winding in the positive angular direction. We use
+the ensemble and the winding convention of Buckingham and Liechty
+\cite[Section 1]{BL}, including arbitrary cyclic matches at the
+return. Put
+\begin{equation}\label{eq:units}
+        s=2\pi^2/\TT,\qquad b=2\pi\mu,\qquad T=ns .
+\end{equation}
+The law at $b$ is obtained from the law at zero by multiplying
+the weights by $\exp(nbW)$. In particular the parameter in
+this tilt grows with $n$.
+
+For $\TT<\pi^2$, Buckingham and Liechty found the critical drift
+and the probabilities in a logarithmic window about it.
+Their Figure~4 and the discussion preceding (1.17) conjecture
+alternating plateaus and transitions in the mean. The transition
+changes the winding by order $n$. We give its shape, prove the
+plateau statement and find the integer-scale fluctuations in the
+transition.
+
+\subsection{An explicit parametrization}
+For $g>0$ and $y\in\R$ define a random variable $M$ on
+$\Z+1/2$ by
+\begin{equation}\label{eq:M}
+           \Pr(M=m)\ \propto\ \exp(-gm^2/2+ym).
+\end{equation}
+For $0<p<1$ and $s>0$ solve the two equations
+\begin{equation}\label{eq:solve}
+     \var M=\frac1{2s},\qquad
+     \frac{\cov(M,M^2)}{2\var M}=p .
+\end{equation}
+The solution is unique with $g>0$ and $0<y<g$. Write
+$g=g(p,s)$, $v=2\E M$ and set
+\begin{equation}\label{eq:x}
+                  x(p,s)=p g+s v-y.
+\end{equation}
+In particular $x_p=g$, $x_s=v$ and $x(1/2,s)=s$.
+Extend by $x(p+1,s)=x(p,s)+2s$ off the integers and take $g$
+periodic in $p$. At zero the right limit of $x$ is
+\begin{equation}\label{eq:J}
+ J(s)=
+ \begin{cases}
+ 0 & s\le2,\\
+ s\delta-\log((1+\delta)/(1-\delta)),\quad
+     \delta=\sqrt{1-2/s} & s>2 .
+ \end{cases}
+\end{equation}
+The left limit is $-J(s)$. Use $x(k,s)=2sk$ for $k\in\Z$.
+For $s<2$ the extensions of $x,g$ are analytic through the
+integers. We call
+\[
+ \GG=\{(p,s):s>0,\ p\notin\Z\ \text{or}\ s<2\}
+\]
+the regular region in these coordinates.
+
+Define $r=r(b,s)$ by inverting $p\mapsto x(p,s)$ and filling
+the jumps by constants. Thus $r=k$ for $|b-2sk|\le J(s)$,
+and $r\in(k,k+1)$ solves $x(r,s)=b$ between two such intervals.
+
+\begin{theorem}\label{thm:phase}
+Uniformly for $s$ in compact subsets of $(0,\infty)$ and all
+real $b$,
+\[
+   \E_{b,s}W/n=r(b,s)+o(1).
+\]
+The same convergence holds in every finite $L^a$, $a\ge1$.
+The function $r$ is continuous and $r(b+2s,s)=r(b,s)+1$.
+Where $(r,s)\in\GG$ it is analytic, with $r_b=1/g(r,s)>0$.
+It is strictly convex in $b$ on $J(s)<b<s$, with the reflected
+concavity on $s<b<2s-J(s)$. For $s>2$,
+$J(s)/(2\pi)$ is the critical drift in \cite[(1.17)]{BL}.
+In the interiors of the plateaus $W=kn$ except for exponentially
+small tails, locally uniformly. For each fixed $s>2$ the absolute
+mean error $\E|W-kn|$ is $O_s(n^{-1/2})$ even at their endpoints.
+\end{theorem}
+
+For $a\in\R$, $d>0$ let
+\[
+ \nu_{a,d}(j)=
+ \frac{\exp(-d(j-a)^2/2)}
+      {\sum_{l\in\Z}\exp(-d(l-a)^2/2)},\qquad j\in\Z .
+\]
+The center parameter $a$ need not equal the mean.
+
+\begin{theorem}\label{thm:local}
+Take $p=r(b,s)$ with $(p,s)$ in a compact subset of $\GG$.
+For every fixed $A\ge0$,
+\begin{equation}\label{eq:tv}
+ \sum_{j\in\Z}e^{A|j-np|}
+ \big|\Pr_{b,s}(W=j)-\nu_{np,g(p,s)}(j)\big|
+                =O_A\big(n^{-1/6}\sqrt{\log(2n)}\big).
+\end{equation}
+In particular the phase is $np$ with no unknown bounded shift.
+\end{theorem}
+
+There are two different discrete Gaussians here. The half-integer
+law in \eqref{eq:M} determines the parameters of the integer law
+in \eqref{eq:tv}. The susceptibility
+$\partial_b(\E W/n)=\var W$ need not converge at a fixed drift.
+For example, at irrational $p$ its subsequential limits fill the
+range of $a\mapsto\var_{\nu_{a,g(p,s)}}j$ over one period.
+Corollary~\ref{cor:chi} gives the precise convergence criterion
+and a parity effect for rational $p$.
+
+Figure~\ref{fig:phase} illustrates the two scales.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,line cap=round,
+    series/.style={line width=.95pt,line join=round}]
+\begin{scope}[x=5.45cm,y=3.75cm]
+ \foreach \x in {0,.25,.5,.75,1}{
+  \draw[black!13] (\x,0)--(\x,1) (0,\x)--(1,\x);
+  \node[below=1pt] at (\x,0) {$\x$};
+  \node[left=1pt] at (0,\x) {$\x$};}
+ \draw[black!65] (0,1)--(0,0)--(1,0);
+ \node[above=4pt] at (.5,1) {Mean per particle $r(b,s)$};
+ \node[below=14pt] at (.5,0) {Scaled drift $b/(2s)$};
+ \draw[series,black,densely dashed] plot coordinates {
+   (0.00000,0.00000) (0.00100,0.00100) (0.00301,0.00300) (0.00601,0.00600)
+   (0.01002,0.01000) (0.01503,0.01500) (0.02505,0.02500) (0.04008,0.04000)
+   (0.06012,0.06000) (0.08016,0.08000) (0.11021,0.11000) (0.15027,0.15000)
+   (0.20031,0.20000) (0.25032,0.25000) (0.30031,0.30000) (0.35026,0.35000)
+   (0.40019,0.40000) (0.45010,0.45000) (0.50000,0.50000) (0.54990,0.55000)
+   (0.59981,0.60000) (0.64974,0.65000) (0.69969,0.70000) (0.74968,0.75000)
+   (0.79969,0.80000) (0.84973,0.85000) (0.88979,0.89000) (0.91984,0.92000)
+   (0.93988,0.94000) (0.95992,0.96000) (0.97495,0.97500) (0.98497,0.98500)
+   (0.98998,0.99000) (0.99399,0.99400) (0.99699,0.99700) (0.99900,0.99900)
+   (1.00000,1.00000)};
+ \draw[series,blue!68!black] plot coordinates {
+   (0.00000,0.00000) (0.00195,0.00100) (0.00532,0.00300) (0.00995,0.00600)
+   (0.01575,0.01000) (0.02263,0.01500) (0.03565,0.02500) (0.05405,0.04000)
+   (0.07727,0.06000) (0.09949,0.08000) (0.13153,0.11000) (0.17257,0.15000)
+   (0.22201,0.20000) (0.27002,0.25000) (0.31703,0.30000) (0.36333,0.35000)
+   (0.40914,0.40000) (0.45464,0.45000) (0.50000,0.50000) (0.54536,0.55000)
+   (0.59086,0.60000) (0.63667,0.65000) (0.68297,0.70000) (0.72998,0.75000)
+   (0.77799,0.80000) (0.82743,0.85000) (0.86847,0.89000) (0.90051,0.92000)
+   (0.92273,0.94000) (0.94595,0.96000) (0.96435,0.97500) (0.97737,0.98500)
+   (0.98425,0.99000) (0.99005,0.99400) (0.99468,0.99700) (0.99805,0.99900)
+   (1.00000,1.00000)};
+ \draw[series,orange!80!black,dash pattern=on 5pt off 1.7pt] plot coordinates {
+   (0.00000,0.00000) (0.06918,0.00000) (0.07101,0.00100) (0.07411,0.00300)
+   (0.07834,0.00600) (0.08360,0.01000) (0.08980,0.01500) (0.10147,0.02500)
+   (0.11780,0.04000) (0.13824,0.06000) (0.15768,0.08000) (0.18553,0.11000)
+   (0.22098,0.15000) (0.26345,0.20000) (0.30452,0.25000) (0.34460,0.30000)
+   (0.38399,0.35000) (0.42291,0.40000) (0.46152,0.45000) (0.50000,0.50000)
+   (0.53848,0.55000) (0.57709,0.60000) (0.61601,0.65000) (0.65540,0.70000)
+   (0.69548,0.75000) (0.73655,0.80000) (0.77902,0.85000) (0.81447,0.89000)
+   (0.84232,0.92000) (0.86176,0.94000) (0.88220,0.96000) (0.89853,0.97500)
+   (0.91020,0.98500) (0.91640,0.99000) (0.92166,0.99400) (0.92589,0.99700)
+   (0.92899,0.99900) (0.93082,1.00000) (1.00000,1.00000)};
+ \draw[series,teal!72!black] plot coordinates {
+   (0.00000,0.00000) (0.21721,0.00000) (0.21827,0.00100) (0.22011,0.00300)
+   (0.22266,0.00600) (0.22586,0.01000) (0.22968,0.01500) (0.23694,0.02500)
+   (0.24724,0.04000) (0.26029,0.06000) (0.27280,0.08000) (0.29089,0.11000)
+   (0.31411,0.15000) (0.34212,0.20000) (0.36935,0.25000) (0.39604,0.30000)
+   (0.42234,0.35000) (0.44837,0.40000) (0.47422,0.45000) (0.50000,0.50000)
+   (0.52578,0.55000) (0.55163,0.60000) (0.57766,0.65000) (0.60396,0.70000)
+   (0.63065,0.75000) (0.65788,0.80000) (0.68589,0.85000) (0.70911,0.89000)
+   (0.72720,0.92000) (0.73971,0.94000) (0.75276,0.96000) (0.76306,0.97500)
+   (0.77032,0.98500) (0.77414,0.99000) (0.77734,0.99400) (0.77989,0.99700)
+   (0.78173,0.99900) (0.78279,1.00000) (1.00000,1.00000)};
+\end{scope}
+\begin{scope}[shift={(7.15cm,0cm)},x=5.45cm,y=7.5cm]
+ \foreach \x in {0,.25,.5,.75,1}{
+  \draw[black!13] (\x,0)--(\x,.5);
+  \node[below=1pt] at (\x,0) {$\x$};}
+ \foreach \y in {0,.1,.2,.3,.4,.5}{
+  \draw[black!13] (0,\y)--(1,\y);
+  \node[left=1pt] at (0,\y) {$\y$};}
+ \draw[black!65] (0,.5)--(0,0)--(1,0);
+ \node[above=4pt] at (.5,.5) {Variance at $p=1/\pi$};
+ \node[below=14pt] at (.5,0) {Fractional part of $np$};
+ \draw[series,black,densely dashed] plot coordinates {
+   (0.00000,0.49942) (0.02500,0.49944) (0.05000,0.49947) (0.07500,0.49953)
+   (0.10000,0.49962) (0.12500,0.49972) (0.15000,0.49984) (0.17500,0.49998)
+   (0.20000,0.50012) (0.22500,0.50028) (0.25000,0.50044) (0.27500,0.50060)
+   (0.30000,0.50075) (0.32500,0.50090) (0.35000,0.50103) (0.37500,0.50115)
+   (0.40000,0.50126) (0.42500,0.50134) (0.45000,0.50140) (0.47500,0.50144)
+   (0.50000,0.50145) (0.52500,0.50144) (0.55000,0.50140) (0.57500,0.50134)
+   (0.60000,0.50126) (0.62500,0.50115) (0.65000,0.50103) (0.67500,0.50090)
+   (0.70000,0.50075) (0.72500,0.50060) (0.75000,0.50044) (0.77500,0.50028)
+   (0.80000,0.50012) (0.82500,0.49998) (0.85000,0.49984) (0.87500,0.49972)
+   (0.90000,0.49962) (0.92500,0.49953) (0.95000,0.49947) (0.97500,0.49944)
+   (1.00000,0.49942)};
+ \draw[series,blue!68!black] plot coordinates {
+   (0.00000,0.24179) (0.02500,0.24212) (0.05000,0.24311) (0.07500,0.24473)
+   (0.10000,0.24696) (0.12500,0.24973) (0.15000,0.25299) (0.17500,0.25667)
+   (0.20000,0.26067) (0.22500,0.26491) (0.25000,0.26929) (0.27500,0.27369)
+   (0.30000,0.27800) (0.32500,0.28213) (0.35000,0.28596) (0.37500,0.28939)
+   (0.40000,0.29233) (0.42500,0.29471) (0.45000,0.29646) (0.47500,0.29752)
+   (0.50000,0.29788) (0.52500,0.29752) (0.55000,0.29646) (0.57500,0.29471)
+   (0.60000,0.29233) (0.62500,0.28939) (0.65000,0.28596) (0.67500,0.28213)
+   (0.70000,0.27800) (0.72500,0.27369) (0.75000,0.26929) (0.77500,0.26491)
+   (0.80000,0.26067) (0.82500,0.25667) (0.85000,0.25299) (0.87500,0.24973)
+   (0.90000,0.24696) (0.92500,0.24473) (0.95000,0.24311) (0.97500,0.24212)
+   (1.00000,0.24179)};
+ \draw[series,orange!80!black,dash pattern=on 5pt off 1.7pt] plot coordinates {
+   (0.00000,0.15833) (0.02500,0.15892) (0.05000,0.16069) (0.07500,0.16361)
+   (0.10000,0.16762) (0.12500,0.17267) (0.15000,0.17866) (0.17500,0.18549)
+   (0.20000,0.19301) (0.22500,0.20107) (0.25000,0.20950) (0.27500,0.21809)
+   (0.30000,0.22663) (0.32500,0.23490) (0.35000,0.24266) (0.37500,0.24969)
+   (0.40000,0.25578) (0.42500,0.26074) (0.45000,0.26441) (0.47500,0.26665)
+   (0.50000,0.26741) (0.52500,0.26665) (0.55000,0.26441) (0.57500,0.26074)
+   (0.60000,0.25578) (0.62500,0.24969) (0.65000,0.24266) (0.67500,0.23490)
+   (0.70000,0.22663) (0.72500,0.21809) (0.75000,0.20950) (0.77500,0.20107)
+   (0.80000,0.19301) (0.82500,0.18549) (0.85000,0.17866) (0.87500,0.17267)
+   (0.90000,0.16762) (0.92500,0.16361) (0.95000,0.16069) (0.97500,0.15892)
+   (1.00000,0.15833)};
+ \draw[series,teal!72!black] plot coordinates {
+   (0.00000,0.07821) (0.02500,0.07896) (0.05000,0.08121) (0.07500,0.08495)
+   (0.10000,0.09018) (0.12500,0.09689) (0.15000,0.10505) (0.17500,0.11462)
+   (0.20000,0.12549) (0.22500,0.13754) (0.25000,0.15058) (0.27500,0.16436)
+   (0.30000,0.17855) (0.32500,0.19278) (0.35000,0.20658) (0.37500,0.21947)
+   (0.40000,0.23093) (0.42500,0.24046) (0.45000,0.24763) (0.47500,0.25208)
+   (0.50000,0.25359) (0.52500,0.25208) (0.55000,0.24763) (0.57500,0.24046)
+   (0.60000,0.23093) (0.62500,0.21947) (0.65000,0.20658) (0.67500,0.19278)
+   (0.70000,0.17855) (0.72500,0.16436) (0.75000,0.15058) (0.77500,0.13754)
+   (0.80000,0.12549) (0.82500,0.11462) (0.85000,0.10505) (0.87500,0.09689)
+   (0.90000,0.09018) (0.92500,0.08495) (0.95000,0.08121) (0.97500,0.07896)
+   (1.00000,0.07821)};
+\end{scope}
+ \draw[series,black,densely dashed] (1.52,-1.41)--++(.74,0) node[right,black] {$s=1$};
+ \draw[series,blue!68!black] (4.22,-1.41)--++(.74,0) node[right,black] {$s=2$};
+ \draw[series,orange!80!black,dash pattern=on 5pt off 1.7pt] (6.92,-1.41)--++(.74,0) node[right,black] {$s=3$};
+ \draw[series,teal!72!black] (9.62,-1.41)--++(.74,0) node[right,black] {$s=6$};
+\end{tikzpicture}
+\caption{The mean on one drift period and the limiting variance
+as a function of phase. The right panel evaluates the variance
+of $\nu_{a,g(1/\pi,s)}$ at $0\le a\le1$. At a fixed drift
+with $p=1/\pi$ the phases are dense. Curves interpolate numerical
+evaluations of \eqref{eq:solve}--\eqref{eq:x}.}\label{fig:phase}
+\end{figure}
+
+\subsection{Scope and method}
+Liechty and Wang \cite[Theorem 1.2]{LW} obtained the winding laws
+at zero drift, including a discrete normal limit for $\TT>\pi^2$.
+Buckingham and Liechty \cite[Theorems 1.1 and 1.2]{BL} treated
+the zero plateau and its Hermite boundary regime, and
+\cite[Theorem 1.2]{Tac} treats a scaling at the tacnode.
+Our local estimate concerns compact sets in the open transition
+region. It leaves the finer critical windows to those results.
+In particular at $s=2$ the assertion about $p=0$ in
+Theorem~\ref{thm:phase} concerns the scaled mean.
+A related calculation with one moving endpoint
+\cite[Section 7]{Sad} gives local winding laws referenced to
+neighboring weight ratios on a small fraction of the labels for
+$s>2$. Here the angle is fixed and the method gives the absolute
+phase throughout $\GG$.
+
+The proof separates three issues. In Section~\ref{sec:finite}
+we put the finite law in product form and recall the equations
+of the logarithms of its zeros. In Section~\ref{sec:theta}
+we solve the continuum equation by a theta identity. Finding
+this solution alone does not fix the phase. Sections~\ref{sec:energy}
+and~\ref{sec:bounds} compare the finite system to a row built out
+of exact samples of its limiting gaps. The approximation uses
+different discretizations for the gaps and the velocities. This
+preserves cancellation at the end of a period, where the limiting
+profile can jump. Section~\ref{sec:laws} proves the probabilistic
+claims and gives the large deviation and heat consequences.
+
+\section{Finite winding zeros}\label{sec:finite}
+We include the finite input for clarity. It is the confluent
+case of the moving-zero construction in
+\cite[Section 3 and Appendix A]{Proj}. In this section a dot is
+a $T$ derivative. Set $\Delta(u)=\prod_{i<j}(u_j-u_i)$ and
+\begin{equation}\label{eq:det}
+ D(w)=\sum_{j\in\Z}C_j w^j,\qquad
+ C_j=(-1)^{(n-1)j}\lim_{u\to0}
+ \sum_{\substack{l\in\Z^n\\\sum l_i=j}}
+     \frac{\Delta(u+l)}{\Delta(u)}
+       e^{-T\sum_i(l_i^2+2u_i l_i)} .
+\end{equation}
+The numerator is alternating, and all the series including
+their derivatives converge normally on compact sets with
+$T>0$, $w\ne0$. One takes the limit after summing.
+
+\begin{proposition}\label{prop:zeros}
+The winding probabilities are $C_j e^{nbj}/D(e^{nb})$. The
+function $D$ has the product
+\begin{equation}\label{eq:prod}
+ D(w)=C\prod_{i\ge0}(1+w e^{-X_i})
+        \prod_{i<0}(1+e^{X_i}/w),\qquad C>0,
+\end{equation}
+where the real analytic sites satisfy
+\[
+ X_i<X_{i+1},\quad X_{i+n}=X_i+2T,\quad
+ X_{-1-i}=-X_i,\qquad \sum_{i=0}^{n-1}X_i=nT .
+\]
+In the first period, as $T\downarrow0$,
+$X_i\to0$ and $\dot X_i\to(2i+1)/n$. As $T\to\infty$,
+$X_i=T+O_n(\log T)$. The equations are
+\begin{equation}\label{eq:force}
+ \ddot X_i=\sum_{\ell\ge1}
+       [f(X_{i+\ell}-X_i)-f(X_i-X_{i-\ell})],\qquad
+ f(u)=\frac{\cosh(u/2)}{\sinh^3(u/2)}
+     =4\sum_{k\ge1} k^2 e^{-ku}\quad(u>0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the winding determinant of \cite[(1.3), (1.5)--(1.7),
+(1.16)]{BL}, lift by $l$ with multiplier $(-1)^{(n-1)l}w^l$.
+Write the angles in turns. Taking consecutive starting-point
+derivatives at zero produces polynomials of consecutive degrees
+in $u_i+l_i$, with $u_i$ the final turns. Their determinant is
+a common constant times $\Delta(u+l)$. The drift contributes
+$e^{2\pi n\mu l_i}$ and factors independent of the lift, by
+completing the square. Dividing out the final Vandermonde and
+taking $u\to0$ gives \eqref{eq:det} after normalization.
+
+For integers $d,\sigma$ let $W_d^\sigma(T,x)$ be the Wronskian
+in $x$ of the first $d$ consecutive $u$ derivatives, beginning
+with order zero, at $u=0$ of
+\[
+ B(T,x,u)=\sum_{l\in\Z}(-1)^{\sigma l}
+                  \exp[-T(l+u)^2+(l+u)x] .
+\]
+Use $W_0^\sigma=1$. At size $n$ this is a positive constant
+times $D((-1)^{n-1+\sigma}e^x)$, by expanding in columns.
+The exterior factors $e^{-Tu^2+ux}$ after spatial
+differentiation are removed by triangular column operations.
+Shifting $l$ shows that $P=W_d^\sigma$ satisfies
+\[
+ P(T,x+2T)=(-1)^{d\sigma} e^{d(x+T)}P(T,x).
+\]
+For $Q=W_{d-1}^\sigma$ the backwards heat equation of each column
+gives
+\begin{equation}\label{eq:bilinear}
+ P_TQ-PQ_T+P_{xx}Q-2P_xQ_x+PQ_{xx}=0.
+\end{equation}
+Indeed freeze the first $d-2$ rows. With $a=d-2$, $b=d-1$,
+$c=d$, denote appended derivative rows by brackets, omitting the
+last column in single brackets. Then $P_{xx}+P_T=2[b,c]$,
+$P_x=[a,c]$, $Q_x=[b]$, $Q_{xx}-Q_T=2[c]$. The identity is
+the three-term minor relation, with the scalar heat equation
+at size one.
+
+Take $\sigma=d$. At $x=2Tz$ the Poisson formula for
+$\sqrt{T/\pi}\,e^{-Tz^2}B$ is
+\[
+ \sum_{\nu\in\Z-d/2} e^{-\pi^2\nu^2/T} e^{2\pi\ii\nu(u-z)} .
+\]
+Multiplication of all columns by the same Gaussian and the
+change of spatial variable only rescale the Wronskian by a
+positive factor. Expand the transformed determinant in sets of
+$d$ distinct frequencies. Up to a common positive factor the
+weights are the squared Vandermondes times the products of
+the displayed coefficients at $u=0$. The two minimizing sets
+are the consecutive blocks beginning at $-d/2$ and $1-d/2$.
+After division by their common weight the result is
+$2\cos(\pi d z)+O(e^{-c_d/T})$, also after differentiation in
+$z$ or $T$ on bounded real $z$ intervals. The positive gap in
+the sum of squares absorbs every polynomial factor from these
+derivatives.
+
+Thus $W_d^d$ has $d$ successive strict sign changes per period
+for small $T$. To propagate this in $T$, induct in size. By the
+product conclusion one size below, $Q=W_{d-1}^d$ never vanishes
+on the real line. On a compact time interval starting where
+the signs are known, put
+\[
+       G(T,u)=e^{T(K-du^2/4)}P(T,Tu).
+\]
+It is periodic up to the sign $(-1)^d$ under translation by two.
+Maximize $\prod_{j=0}^{d-1}G(T,u_j)^2$ over the interval of
+times and $u_0\le\cdots\le u_d=u_0+2$ with successive values
+of $G$ of weakly opposite signs. A common even shift allows
+restriction to $[0,4]$. The maximum is positive and hence
+strictly ordered with strict signs. At each of these spatial
+maxima of $G^2$,
+\[
+ P_x/P=du/2,\quad P_{xx}/P\le d/(2T)+(du/2)^2 .
+\]
+By \eqref{eq:bilinear} the derivative in time of $\log|G|$ at
+fixed $u$ is bounded below by $K$ minus a bounded quantity
+independent of $K$. Choosing $K$ large forces the maximum to
+occur at the final time.
+
+At size $n$ choose one zero in each sign interval of $W_n^n$
+and extend by $2T$. The product in \eqref{eq:prod} with $C=1$
+divides $D$ holomorphically on $\C^\times$. Under dilation of
+$w$ by $e^{2T}$ the factors of automorphy for the product and
+for $D$ are respectively $w^n e^{2nT-\sum_{i=0}^{n-1}X_i}$
+and $w^n e^{nT}$. The quotient therefore has a single Laurent
+monomial. Reindexing absorbs its power and gives the trace.
+This proves simplicity and completes the induction. The scalar
+is positive, for instance by evaluating at $w=1$ and using
+continuity from large $T$ where $D(1)\to1$. Reciprocity gives
+the reflection, and the small-$T$ assertion follows from the
+two leading modes.
+
+For the other endpoint put $x=T-L\log T$ in $W_n^{n-1}$.
+With $L$ sufficiently large depending on $n$, the $l=0$
+columns alone give the determinant and its first spatial
+derivative up to $o(1)$ in absolute error. In fact the remaining
+lifts have exponential factor at most $T^{-L}$ with Gaussian
+decay beyond $l=1$, and the derivative and determinant losses
+are polynomial of fixed degree in $T$. The zero-lift determinant
+is the constant $\prod_{k<n}k!$ with $k$ starting at zero.
+Thus $\partial_x\log D(e^x)=o(1)$. In the product its negative
+terms are $O_n(e^{-x})$ since $X_{-1}<0$. The first positive
+term forces $X_0>x$ eventually, and reflection gives the claim.
+
+Finally at a zero of $P=W_n^n$ write $U=W_{n+1}^n/P$.
+By \eqref{eq:bilinear},
+$U_T=-U_{xx}-2(\log P)_{xx}U$. Put $\xi=x-X_i$ and expand
+$U=\alpha/\xi+\beta+\gamma\xi+\cdots$,
+$(\log P)_{xx}=-1/\xi^2+A+B\xi+\cdots$.
+Here $\alpha\ne0$ by the product in size $n+1$.
+Coefficient comparison gives
+$\alpha\dot X_i=2\beta$, $\dot\alpha=2\gamma-2A\alpha$ and
+$\dot\beta-\gamma\dot X_i=-2A\beta-2B\alpha$.
+Hence $\ddot X_i=-4B$. Each logarithmic factor contributes
+$-\frac14\csch^2((x-X_j)/2)$ to $(\log P)_{xx}$, giving
+\eqref{eq:force}.
+\end{proof}
+
+In particular with independent bits $B_i$ of success probabilities
+$(1+e^{X_i-nb})^{-1}$ one has
+\begin{equation}\label{eq:bits}
+     W\ \stackrel{\rm law}=\ \sum_{i\in\Z}(B_i-\one_{\{i<0\}}).
+\end{equation}
+Both tails are absolutely summable almost surely. Increasing $b$
+by $2s$ adds $n$ in law.
+
+\section{The continuum equation and its solution}\label{sec:theta}
+At constant spacing $g$ the force across a cut has size
+\begin{equation}\label{eq:F}
+ F(g)=\sum_{\ell\ge1}\ell f(\ell g),\qquad
+ a(g)=-F'(g)=4\sum_{k\ge1} k^2\sigma_1(k)e^{-kg},
+ \qquad \sigma_1(k)=\sum_{d\mid k}d .
+\end{equation}
+The factor $\ell$ counts intervals of length $\ell$ crossing
+the cut. With $p$ the continuous label and $s$ as in
+\eqref{eq:units}, the equation we shall approximate is
+\begin{equation}\label{eq:pde}
+              x_{ss}=\partial_p F(x_p).
+\end{equation}
+It is elliptic since $a>0$.
+
+\subsection{The inverse mean}
+Let $L$ be the logarithm of the normalizing sum in \eqref{eq:M},
+$u=L_y$ and $V=L_{yy}$. Since $V>0$ and $u(g,y+g)=u(g,y)+1$,
+the equation $2u(g,y)=v$ defines $y=Y(g,v)$ uniquely. Write
+\[
+ P=Y_g=u+\frac{V_y}{2V}=\frac{\cov(M,M^2)}{2V},
+ \qquad S=Y_v=\frac1{2V}.
+\]
+Here and below moments on the right are taken at $y=Y(g,v)$.
+The first identity follows by differentiating at fixed mean.
+
+\begin{lemma}\label{lem:theta}
+The inverse mean solves the linear equation
+\begin{equation}\label{eq:Y}
+          Y_{gg}+a(g)Y_{vv}=0 .
+\end{equation}
+Moreover $S_g=P_v>0$ everywhere and $S_v>0$ for $0<v<1$.
+\end{lemma}
+\begin{proof}
+The entire theta sum $e^L$ has one simple zero, at $y=\pi\ii$,
+modulo $g,2\pi\ii$. Indeed the terms cancel there in opposite
+pairs and the period count follows from
+$u(y+g)=u(y)+1$, $u(y+2\pi\ii)=u(y)$ by the argument principle.
+The function $V$ is elliptic with a single double pole of
+leading coefficient $-1$. Its expansion about the pole is even.
+Matching the polar parts and then integrating gives constants
+depending on $g$ such that
+\begin{equation}\label{eq:cubic}
+ V_{yy}=-6V^2+A V+B,\qquad
+ V_y^2=-4V^3+A V^2+2B V+C .
+\end{equation}
+The heat equation of the sum gives $u_g=-uV-V_y/2$ at fixed $y$.
+For $D=\partial_g+P\partial_y$ it follows that
+\[
+ DV=-V^2-\tfrac12 V_{yy}+\frac{V_y^2}{2V},\qquad
+ D V_y=-3V V_y-\tfrac12 V_{yyy}+\frac{V_yV_{yy}}{2V}.
+\]
+Consequently $Y_{gg}=D(V_y/(2V))=-C V_y/(4V^3)=C Y_{vv}$.
+
+To identify the constant, denote the vertical mean over a
+period in $-g<\Re y<0$ by $\ctr$. We have $\ctr V=0$ and,
+by two integrations by parts using the heat equation,
+\[
+ \partial_g\ctr u^2=\ctr V^2,\qquad
+ \partial_g\ctr V^2=\ctr(V_y^2-V^3)=C/2 .
+\]
+For the last equality average \eqref{eq:cubic} and use
+$\ctr V_y^2=-\ctr VV_{yy}$. With $q=e^{-g}$ the Jacobi product
+gives in this strip
+\[
+ u=-\tfrac12+\sum_{m\ge1}(-1)^{m-1}
+       \frac{e^{my}-q^m e^{-my}}{1-q^m}.
+\]
+Thus $\ctr u^2=1/4-2\sum_{k\ge1}\sigma_1(k)q^k$ and $C=-a(g)$.
+The vertical integrals can be differentiated on a locally
+fixed line inside the strip.
+
+At fixed mean the derivative of $V$ in $g$ is
+\[
+ -\tfrac12\left(\var(M^2)-\frac{\cov(M,M^2)^2}{V}\right)<0
+\]
+by strict Cauchy--Schwarz. This proves $S_g>0$. The elliptic
+function $V_y$ has only three zeros per cell counting multiplicity,
+since its only pole has order three. Reflection gives the three
+at $0,g/2,\pi\ii+g/2$. Finally $V(0)>V(g/2)$ in the $y$ variable.
+Indeed by Poisson summation the sum defining $e^L$, after removal
+of a constant and $e^{y^2/(2g)}$, has product factors
+\[
+ 1-2r_j\cos(2\pi y/g)+r_j^2,\qquad
+ r_j=\exp(-2\pi^2(2j-1)/g),\quad j\ge1,
+\]
+up to factors independent of $y$. Their logarithmic second
+derivatives are positive at zero and negative at $g/2$.
+Thus $V_y<0$ on $(0,g/2)$ and $S_v=-V_y/(4V^3)>0$ there in
+the corresponding $v$ coordinates.
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+Equations \eqref{eq:solve} have the stated unique solution.
+The function \eqref{eq:x} satisfies \eqref{eq:pde} on $\GG$,
+has the stated limits at the integers and obeys
+\[
+ g_s=v_p>0,\qquad g_p<0,\quad v_s>0\quad(0<p<1/2).
+\]
+In particular $x$ is strictly concave on this half period.
+\end{proposition}
+\begin{proof}
+At fixed $g$, $P(g,0)=0$, $P(g,1)=1/2$, $P(g,2)=1$ by
+symmetry. Since $P_v>0$ this determines $v$ uniquely from $p$.
+At fixed $p$, $S$ increases with $g$ at rate
+$(S_g^2+a S_v^2)/S_g$. As $g\to0$ we have $S\sim g/2$ uniformly,
+by the Poisson formula. As $g\to\infty$, for $0\le y\le g/2$
+all absolute moments of fixed order outside $\{-1/2,1/2\}$
+are $O(e^{-g/2})$. If $S$ stayed bounded, $P$ would tend to
+zero there. Reflection about $v=1$ gives the corresponding
+conclusion on the other half. Hence $S\to\infty$ at each fixed
+interior $p$. This proves existence, uniqueness and analyticity.
+
+The differential of \eqref{eq:x} is $g\dd p+v\dd s$.
+Inversion gives
+\begin{equation}\label{eq:inverse}
+ \begin{pmatrix}g_p&g_s\\v_p&v_s\end{pmatrix}
+ =\frac1{S_g^2+aS_v^2}
+       \begin{pmatrix}-S_v&S_g\\ S_g&a S_v\end{pmatrix}.
+\end{equation}
+This proves the equation and the signs. Also $Y(g,1)=g/2$,
+so $x(1-p,s)=2s-x(p,s)$.
+
+At $v=0$ the function $S(g,0)$ increases from zero to $2$.
+For $s<2$ the map therefore extends regularly to $p=0$ and
+through it by symmetry. For $s\ge2$, as $p\downarrow0$ we must
+have $g\to\infty$. In the two-point approximation,
+$v=\tanh(y/2)+o(1)$ and $V=(1-v^2)/4+o(1)$. Thus $v\to\delta$
+with $\delta=0$ at $s=2$ and $y\to\log((1+\delta)/(1-\delta))$.
+Also $pg\to0$ by the moment bound off the two points. This proves
+\eqref{eq:J}. Notice $J'(s)=\delta$ for $s>2$, and $J$ is $C^1$
+on $(0,\infty)$. The critical drift identification follows by
+substitution in \cite[(1.17)]{BL}.
+\end{proof}
+
+\subsection{The end of a period}
+Use $\rho=\min(p,1-p)$ in this paragraph and set
+\begin{equation}\label{eq:scale}
+ R=\rho+(2-s)_+^{3/2},\qquad U=|s-2|+\rho^{2/3}.
+\end{equation}
+All estimates with derivatives in $p$ refer to $0<p<1$,
+using either half to measure $\rho$.
+
+\begin{lemma}\label{lem:scale}
+On any compact interval of positive $s$, with $q=e^{-g}$,
+\begin{equation}\label{eq:scaled}
+ q\asymp R/\sqrt U,\quad q\le C R^{2/3},\qquad
+ |\partial_p^j\partial_s^k g|\le C_{jk} R^{-j}U^{-k}
+ \quad (j+k\ge1).
+\end{equation}
+At sufficiently small $s$, $g=2s+O(e^{-c/s})$, also for the
+error after any prescribed finite number of $p,s$ derivatives
+with a possibly smaller $c$. At sufficiently large $s$,
+\begin{equation}\label{eq:late}
+ g=2\log(2s)-\log(p(1-p))+L_*(p,1/s)/s
+\end{equation}
+where $L_*$ is analytic up to $0\le p\le1$, $1/s=0$.
+\end{lemma}
+\begin{proof}
+The small-$s$ statement follows by differentiating the Poisson
+formula in $g$ and $y/g$ and inverting the regular map
+$(y/g,g)\mapsto(p,s)=(y/g,g/2)+O(e^{-c/g})$.
+
+At the other end put $a_+=e^{y-g}$, $a_-=e^{-y}$, $w=a_++a_-$
+and $z=a_+/w$. Relative to the weight at $1/2$, the weight
+at $m+1/2$ is $a_+^{m(m+1)/2}a_-^{m(m-1)/2}$.
+Large $s$ forces $w\to0$ uniformly. In fact $g\to\infty$ and
+either ratio bounded below keeps the variance away from zero.
+The weights give convergent series near $w=0$, uniformly for
+$0\le z\le1$. Thus $V=w+O(w^2)$ and $P=z+O(w)$ analytically
+after cancelling $w$. At $z=0,1$ the two-point weights give
+$P=0,1$, respectively. Hence inversion gives $w=(2s)^{-1}
+(1+O(1/s))$ and $z(1-z)=p(1-p)(1+O(1/s))$ with analytic
+errors. This proves \eqref{eq:late} since $q=w^2 z(1-z)$.
+
+It remains to analyze $p$ near zero and $s$ near or above $2$.
+On compact subintervals of $|v|<1$ the first terms in the
+theta sum give an analytic expansion
+\begin{equation}\label{eq:exp}
+ Y(g,v)=\log\frac{1+v}{1-v}
+         -\frac{16v}{(1-v^2)^2}q+O(q^2).
+\end{equation}
+Indeed the ratio of the next pair of terms to the first pair
+is $q(2\cosh y-1)$. The expansion is odd in $v$. For fixed
+$s>2$ it follows that $q=p/(4s^2\delta)+O_s(p^2)$ analytically,
+locally uniformly. Near $(p,s)=(0,2)$ we have $v,q\to0$,
+and
+\begin{equation}\label{eq:normal}
+ p=16qv(1+O(q+v^2)),\qquad
+ s-2=2v^2-16q+O((q+v^2)^2).
+\end{equation}
+Here $U\asymp q+v^2$ and $R\asymp q\sqrt U$, by considering
+$v^2$ respectively much smaller than, comparable to, or much
+larger than $q$. To see the derivative bounds, at a base
+point $(q_0,v_0)$ set $u_0=q_0+v_0^2$. Use coordinates
+$q/q_0,v/\sqrt{u_0}$ and outputs $p/(q_0\sqrt{u_0}),(s-2)/u_0$.
+All derivatives of this map of fixed orders are bounded on
+a fixed neighborhood of the rescaled point by analyticity
+and the factor $qv$. Its Jacobian determinant there at the
+base point is $(64v_0^2+256q_0)/u_0+O(u_0)$.
+Differentiating the inverse and $-\log(q/q_0)$ proves
+\eqref{eq:scaled}.
+\end{proof}
+
+These expansions describe two different onsets. For fixed $s>2$,
+as $p\downarrow0$,
+\begin{equation}\label{eq:onset}
+ x(p,s)=J(s)+p\big(1+\log(4s^2\delta/p)\big)+O_s(p^2).
+\end{equation}
+At $s=2$, $v\sim(p/2)^{1/3}$ and $q\sim v^2/8$ by
+\eqref{eq:normal}, so
+\[
+ x(p,2)=p\big(\tfrac23\log(1/p)+\tfrac{11}3\log2+\tfrac23+o(1)\big).
+\]
+It follows that the right-hand onset of $r$ is asymptotic
+to $u/\log(1/u)$ at $b=J(s)+u$ for fixed $s>2$, and to
+$3u/(2\log(1/u))$ at $b=u$ when $s=2$.
+
+\section{From continuum gaps to individual zeros}\label{sec:energy}
+Write $h=1/n$, $p_i=(i+1/2)h$, $Z_i(s)=X_i(ns)$, and use a
+prime for the $s$ derivative. The main estimate is
+\begin{theorem}\label{thm:zeros}
+For $(p_i,s)$ in any compact subset of $\GG$,
+\begin{equation}\label{eq:position}
+             Z_i(s)=n x(p_i,s)+O(n^{-1/6}\sqrt{\log(2n)}).
+\end{equation}
+\end{theorem}
+An error $o(n)$ would suffice for a limiting mean on the open
+transition. Here we need $o(1)$. Directly sampling the positions
+at cell centers introduces an order-one error in the first
+few gaps for $s>2$, since $g$ has a logarithmic singularity.
+
+\subsection{Two approximating rows}
+For a row $U_{i+n}=U_i+2s/h$ use the cyclic gaps
+$D_iU=U_i-U_{i-1}$, and for any positive periodic gaps $d$
+write
+\[
+ A_i(d)=\sum_{\ell\ge1}
+  \sum_{I\ni i,\ |I|=\ell} f\Big(\sum_{j\in I}d_j\Big).
+\]
+The inner sum uses the $\ell$ consecutive integer intervals
+of length $\ell$ containing $i$ on the line. A sum over one
+period counts multiplicities even if an interval wraps more
+than once. Cancellation of common intervals gives
+\begin{equation}\label{eq:disc}
+            Z_i''=h^{-2}(A_{i+1}(DZ)-A_i(DZ)).
+\end{equation}
+For the first approximation use cell averages
+\[
+ \bar Z_i=h^{-2}\int_{ih}^{(i+1)h}x(p,s)\dd p,\qquad
+ \bar Z_i''=h^{-2}(F_{i+1}-F_i).
+\]
+Here $F_i=F(g(ih,s))$ for $i\not\equiv0\bmod n$ and $F_0$
+is its continuous boundary value in the label, zero when
+$s\ge2$. This equation follows by integrating \eqref{eq:pde}
+inside the cell. For endpoint cells it holds distributionally
+in $s$ as well, by taking limits from the interior with
+bounded $x_s$ and locally bounded flux.
+
+For the second approximation let $Y_i$ be the row symmetric about
+$s/h$, with exact sampled gaps inside the first period:
+\begin{equation}\label{eq:sample}
+ G_i=D_iY=g(ih,s)\quad(1\le i<n),\qquad
+ G_0=2s/h-\sum_{i=1}^{n-1}G_i .
+\end{equation}
+Extend as for $Z$. The continuous inverse mean $Y(g,v)$ will
+no longer be needed. At the center use $Y_{(n-1)/2}=s/h$ for
+odd $n$, and split the central gap equally for even $n$.
+All gaps are positive. Indeed
+\[
+ 2s=2J(s)+2\int_0^{1/2}g(p,s)\dd p ,
+\]
+and right endpoint sums on the decreasing half, with half
+weight at the center for even $n$, show $G_0\ge 2J(s)/h+g(1/2,s)$.
+In the odd case there is a final half interval. Midpoint
+quadrature from $p_i$ to the center gives
+\begin{equation}\label{eq:quad}
+ Y_i=h^{-1}x(p_i,s)+O(h)
+\end{equation}
+locally uniformly on $\GG$. The half interval at an even
+center uses $g_p(1/2,s)=0$.
+
+\subsection{Energy comparison}
+The following estimates concern only the explicit continuum
+solution and its discretization. They will be proved in
+Section~\ref{sec:bounds}. Sums without limits on a periodic
+index are over one period.
+\begin{lemma}\label{lem:errors}
+Let $R_i^*=Y_i'-\bar Z_i'$. Then
+\begin{equation}\label{eq:velerror}
+                \int_0^\infty h\sum_i |R_i^*|^2\dd s\le C h^{1/3}.
+\end{equation}
+For all sufficiently small $h$, there is a nonnegative function
+$B_h(s)$ with $\int_0^\infty B_h\dd s\le C h^{1/3}$ such that
+for \emph{any} positive periodic list $d$, with $b_i=d_i-G_i$,
+\begin{equation}\label{eq:spaceerror}
+ \frac1h\sum_i b_i(A_i(d)-F_i)
+ \le B_h(s)-\frac{c}h\sum_{i\in I_s} f(G_i)
+                     \min(b_i^2,|b_i|).
+\end{equation}
+Here $I_s$ includes all $1\le i<n$ and also zero when
+$s<2-M h^{2/3}$ for a fixed sufficiently large $M$.
+\end{lemma}
+
+Put $e_i=Z_i-Y_i$, $d=DZ$, so $b_i=D_i e$. The error is
+periodic. Subtract the two flux equations and test with
+$\eta^2 e$, where $\eta$ is a compactly supported cutoff
+in $(0,\infty)$. Using $\sum_i e_i(A_{i+1}-A_i)
+=-\sum_i b_i A_i$ gives
+\[
+ \int h\sum_i (\eta^2 e_i)'(e_i'+R_i^*)\dd s
+      =\int\frac{\eta^2}h\sum_i b_i(A_i(d)-F_i)\dd s .
+\]
+By Cauchy--Schwarz and the lemma, for $0\le\eta\le1$,
+\[
+ \int\eta^2\left(h\sum_i|e_i'|^2+
+     \frac1h\sum_{i\in I_s}f(G_i)\min(b_i^2,|b_i|)\right)\dd s
+ \le C h^{1/3}+C\int|\eta'|^2 h\sum_i |e_i|^2\dd s .
+\]
+At each fixed $n$, $e_i=O_n(s)$ at zero and $O_n(\log s)$
+at infinity by Proposition~\ref{prop:zeros} and
+Lemma~\ref{lem:scale}. We may remove the cutoff with linear
+ramps on $[\eps,2\eps]$ and $[L,2L]$ and pass to the limit.
+In particular
+\begin{equation}\label{eq:en}
+ \int_0^\infty\left(h\sum_i|e_i'|^2+
+     \frac1h\sum_{i\in I_s}f(G_i)\min(b_i^2,|b_i|)\right)\dd s
+                      \le C h^{1/3}.
+\end{equation}
+
+\subsection{Point values}
+Consider a compact rectangle in $\GG$, allowing periodic
+translation, inside a slightly larger compact rectangle there.
+On the latter $f(G_i)$ is bounded below for the relevant gaps
+including the cut when present, by \eqref{eq:sample} and
+ordinary quadrature for a smooth periodic function. Equivalently
+at the cut $G_0=g(0,s)+O(h)$ there. For each such gap on the
+time interval, \eqref{eq:en} gives
+\[
+ \int |b_i'|^2\dd s\le C h^{-2/3},\qquad
+ \int \min(b_i^2,|b_i|)\dd s\le C h^{4/3}.
+\]
+If $|b_i|\ge1$ anywhere on the smaller interval it remains at
+least $1/2$ for length $c h^{2/3}$ by the first bound, contradicting
+the second. Thus the quadratic gap bound applies locally. Also
+$h\sum |e_i(s)|^2\le Cs h^{1/3}$ by integrating from zero.
+
+Multiply by a smooth cutoff in space and time equal to one
+on a still smaller rectangle, and denote the resulting row by
+$w$. Using local rectangles of width less than one and extending
+periodically in the label, the bounds give
+\[
+ \int_{\R} h\sum_i(|w_i'|^2+|w_i|^2+h^{-2}|D_iw|^2)\dd s
+                    \le C h^{1/3}.
+\]
+With discrete Fourier coefficients $\widehat w_k$ normalized
+by $h$, indexed by $-n/2<k\le n/2$, the left side bounds
+$c\sum_k\int(|\widehat w_k'|^2+(1+k^2)|\widehat w_k|^2)$
+by Parseval. Integrating the derivative of $|\widehat w_k|^2$
+from $-\infty$ gives
+$\sum_k(1+|k|)|\widehat w_k(s)|^2\le C h^{1/3}$.
+Fourier inversion and Cauchy--Schwarz cost at most
+$C\sqrt{\log(2n)}$. This proves \eqref{eq:position} by
+\eqref{eq:quad}, subject to Lemma~\ref{lem:errors}.
+
+\section{The discretization estimates}\label{sec:bounds}
+
+\subsection{The velocities}
+Use reflection and consider $p_i\le1/2$. In $Y_i'$ subtract
+from $1/h$ the sum of $g_s(jh,s)$ over $i+1\le j\le n/2$,
+with half weight at $j=n/2$ if present. In $\bar Z_i'$ subtract
+instead
+\[
+ h^{-2}\int_{ih}^{(i+1)h}\int_p^{1/2}g_s(t,s)\dd t\,\dd p .
+\]
+For positive $s$ in a fixed compact interval set $u_i=(i+1)h$.
+For $i\ge1$ the midpoint errors for the inner integral divided
+by $h$ are bounded by $C h\int_{p_i}^{1/2}|g_{spp}|\dd p$,
+using the vanishing center derivative for a final half interval.
+The change from $p_i$ to the cell average costs at most
+$C h\sup_{\rm cell}|g_{sp}|$. These bounds follow by integrating
+Taylor's formula with integral remainder. By \eqref{eq:scaled},
+\begin{equation}\label{eq:R}
+ |R_i^*|\le\frac{C h}{u_i(|s-2|+u_i^{2/3})}.
+\end{equation}
+At $i=0$ the inner midpoint argument still starts at $h/2$.
+The change to the average is at most
+$h^{-1}\int_0^h |g_s|\dd p\le C/(|s-2|+h^{2/3})$.
+A central cell in odd size gives zero error by reflection.
+
+Integrating \eqref{eq:R} squared costs at most
+$C h^2 u_i^{-2-2/3}$ per index. Multiplication by $h$ and
+summation gives $O(h^{1/3})$. At small $s$ the constant part
+of $g_s$ is integrated exactly and the error is $O(he^{-c/s})$.
+At large $s$ the term $2/s$ in \eqref{eq:late} after
+differentiation is likewise exact and the error is $O(h/s^2)$.
+This proves \eqref{eq:velerror}.
+
+\subsection{The distinguished gap}
+Fix a small $s_0>0$ and large $s_1>2$. Constants below may
+depend on these choices. For $s\ge s_0$,
+\begin{equation}\label{eq:G0}
+              G_0=2J(s)/h+g(h,s)+O(1).
+\end{equation}
+Indeed the integral over $[h,1-h]$ divided by $h$ differs
+from its trapezoidal sum by at most
+$C h\int_h^{1-h}|g_{pp}|\dd p=O(1)$.
+The two remaining intervals each contribute $g(h,s)+O(1)$,
+since $|g_p|\le C/p$ on the first. On
+$s_0\le s<2-Mh^{2/3}$ we also have
+\begin{equation}\label{eq:G0small}
+ |G_0-g(0,s)|\le C h/\tau,\qquad \tau=(2-s)^{3/2},
+\end{equation}
+by the trapezoidal bound on the whole period and
+\eqref{eq:scaled}. At $0<s<s_0$, smooth periodic quadrature
+instead gives
+$|G_0-g(0,s)|\le C h^3e^{-c/s}$. For example, expand
+$g-2s$ in a Fourier series and bound its nonzero coefficients
+by four integrations by parts. Only multiples of $n$ survive
+the sum.
+
+\subsection{A monotonicity estimate}
+For an interval $I$ abbreviate $d(I)=\sum_{i\in I}d_i$,
+and likewise for $G$. In summing by intervals one counts
+one period of starting indices for each length. For every
+$\ell\ge2$ we have
+\[
+ \sum_{|I|=\ell}(d(I)-G(I))(f(d(I))-f(G(I)))\le0.
+\]
+The estimate holds on any subcollection. For single gaps,
+$-f'\ge f$ gives, for $G>0$, $b>-G$,
+\begin{equation}\label{eq:coercive}
+ b(f(G+b)-f(G))\le -c_0 f(G)\min(b^2,|b|)
+\end{equation}
+with an absolute $c_0>0$. We use \eqref{eq:coercive} at $i\in I_s$.
+
+When $0\in I_s$ keep all intervals of length at least two.
+Otherwise keep only those avoiding every multiple of $n$.
+For $i\in I_s$ define the consistency error
+\begin{equation}\label{eq:bi}
+ E_i=f(G_i)-F_i+
+      \sum_{\ell\ge2}\sum_{\substack{I\ni i,\ |I|=\ell\\ I\ {\rm kept}}}
+                       f(G(I)).
+\end{equation}
+At an ordinary gap the first two terms equal
+$-\sum_{\ell\ge2}\ell f(\ell G_i)$. We will show
+\begin{align}
+  |E_i|&\le(c_0/2) f(G_i),\qquad i\in I_s,\label{eq:rel}\\
+  \int_0^\infty\frac1h\sum_{i\in I_s}
+        \frac{|E_i|^2}{f(G_i)}\dd s&\le C h^{1/3}.\label{eq:square}
+\end{align}
+Then $b_i E_i$ can be absorbed into half of
+\eqref{eq:coercive} plus $C E_i^2/f(G_i)$, by Young's
+inequality for $|b_i|\le1$ and \eqref{eq:rel} otherwise.
+
+We first account for what was omitted when $s\ge2-Mh^{2/3}$.
+A discarded interval of length at least two contributes at most
+$C e^{-G(I)}$ to $(d(I)-G(I)) f(d(I))$, because the expression
+can be positive only for $d(I)>G(I)$ and every $G_i$ is bounded
+below by a positive constant here. At most $\ell$ intervals
+per period of length $\ell$ are discarded, each containing
+$G_0$. Thus their total is $O(e^{-G_0})$. The singleton at zero
+contributes $b_0(f(d_0)-F_0)$. For $b_0\ge0$ this has the same
+upper bound. For $b_0<0$ it can be positive only if $s<2$
+and $g(0,s)<d_0<G_0$. Then $G_0-g(0,s)\le C$ by
+\eqref{eq:G0} and the label monotonicity, so the upper bound
+is $C F_0$. It follows that the omitted terms cost at most
+\begin{equation}\label{eq:omitted}
+ C h^{-1}\int_{2-M h^{2/3}}^\infty
+             (e^{-G_0}+F_0)\dd s\le C_M h^{1/3}.
+\end{equation}
+In fact on the left of $2$ in this interval both terms are
+$O_M(h^{2/3})$. On $[2,s_1]$ the first is bounded by
+$C h^{2/3}\exp(-c(s-2)^{3/2}/h)$ by \eqref{eq:G0} and
+\eqref{eq:scaled}, and the second vanishes. Beyond $s_1$ use
+$J(s)\ge c s$.
+
+\subsection{Consistency away from the distinguished gap}
+Take $s_0\le s\le s_1$. Use $j=\min(i,n-i)$ for $1\le i<n$,
+$\tau=(2-s)_+^{3/2}$, $R_i=jh+\tau$, $q_i=e^{-G_i}$, and
+\[
+ \epsilon_s=
+ \begin{cases}h/\tau & 0\in I_s,\\ 1 & 0\notin I_s.\end{cases}
+\]
+We claim
+\begin{equation}\label{eq:cons}
+ |E_i|\le C q_i^2\left((h/R_i)^2+e^{-c j}\epsilon_s\right).
+\end{equation}
+Here constants can be chosen independent of large $M$ in the
+first case.
+
+To verify this, first consider $\ell h\le R_i/2$.
+If the distinguished gap is included for comparison, replace
+$G_0$ temporarily with $g(0,s)$. The resulting smooth periodic
+function has first and second derivatives bounded on the
+relevant intervals by $C/R_i$ and $C/R_i^2$. If zero is
+excluded and the interval stays on one side of the cut, the
+same bounds hold. In particular all its gaps differ from
+$G_i$ by at most a constant. For lengths with every interval
+present, Taylor expansion about $\ell G_i$ shows that the
+first-order spatial term vanishes after summing over the
+$\ell$ placements. Indeed the sum of all signed offsets from
+$i$ is zero. Individually the linear displacement of the sum
+of gaps is $O(\ell^2 h/R_i)$ and the remaining displacement
+is $O(\ell^3 h^2/R_i^2)$. On the segment between the two
+arguments of $f$ its first two derivatives are bounded by
+$C q_i^2 e^{-c\ell}$, since two gaps cost at least $2G_i-C$
+and every further gap has a uniform positive lower bound.
+The error after summing is therefore bounded by
+$C(1+\ell)^5 e^{-c\ell} q_i^2(h/R_i)^2$.
+Restoring $G_0$ costs at most
+$C(1+\ell)^2 e^{-c\ell}q_i^2 h/\tau$ by
+\eqref{eq:G0small}, and this occurs only for $\ell>j$.
+If placements are omitted, also only for $\ell>j$, bound
+the entire contribution of that length by
+$C\ell q_i^2 e^{-c\ell}$ instead.
+
+For $\ell h>R_i/2$ use the last bound without expansion.
+Indeed the interval contains $i$ and a neighbor whose gap is
+at least $G_i-C$. For ordinary neighbors this follows by
+integrating $|g_p|\le C/\rho$, and for the cut from
+\eqref{eq:G0}. Thus the sum of this tail is at most
+$C q_i^2 (h/R_i)^2$. These arguments prove \eqref{eq:cons}.
+For $s>s_1$ the same proof applies with $R_i=jh$,
+$\epsilon_s=1$, using \eqref{eq:late}.
+
+On the compact time interval $f(G_i)\asymp q_i\le C R_i^{2/3}$.
+Thus the relative error in \eqref{eq:cons} is $O_M(h^{2/3})$,
+using $\tau\le M^{3/2}h$ if zero is excluded and
+$\epsilon_s=h/\tau$ otherwise. The contribution to the
+integrand in \eqref{eq:square} from the ordinary gaps is at most
+\[
+ C h^3\sum_{i=1}^{n-1}R_i^{-2}
+ + C h^{-1}\sum_{i=1}^{n-1}R_i^2 e^{-cj}\epsilon_s^2
+                    \le C_M h .
+\]
+For $s>s_1$, use $q_i\le C jh/s^2$ from \eqref{eq:late},
+giving the same bounds with an extra $s^{-2}$ for the relative
+error and $s^{-6}$ for the integrand.
+
+When $s_0\le s<2-M h^{2/3}$, at $i=0$ put $q_0=e^{-g(0,s)}$.
+The same smooth expansion about the cut, with $R_0=\tau$,
+and the singleton correction \eqref{eq:G0small} give
+$|E_0|\le C q_0 h/\tau$. For the large lengths the first
+two gaps again cost at least $2g(0,s)-C$ since $h/\tau\le1$.
+This proves \eqref{eq:rel} at zero by taking $M$ large.
+Since $q_0\le C(2-s)$, the contribution there to the integral is
+\[
+ C h\int_{s_0}^{2-Mh^{2/3}}(2-s)^{-2}\dd s=O(h^{1/3}).
+\]
+
+Finally if $0<s<s_0$, all gaps including $G_0$ are at least $s$.
+Taylor expansion using the periodic $g$ now works for every
+length, with both spatial derivatives $O(e^{-c/s})$ and the
+cut correction $O(h^3e^{-c/s})$. To justify the sum, for
+$k=0,1,2$ and $u\ge\ell s$ we have
+$|f^{(k)}(u)|\le C s^{-3-k}e^{-\ell s/2}$ by the series
+in \eqref{eq:force}. Summation with the polynomial factors
+above costs only powers of $1/s$. After decreasing $c$ we obtain
+$|E_i|\le C h^2e^{-c/s}$, including the singleton. This
+proves \eqref{eq:rel}--\eqref{eq:square}. Taking $B_h$ to
+be a constant times the integrands of \eqref{eq:square} and
+\eqref{eq:omitted}, on the respective ranges, finishes the proof
+of Lemma~\ref{lem:errors} and Theorem~\ref{thm:zeros}.
+
+\section{Consequences for the winding law}\label{sec:laws}
+
+\subsection{The integer-scale limit}
+We first prove Theorem~\ref{thm:local}. In \eqref{eq:bits} compare
+with the row of logits
+\begin{equation}\label{eq:flatbits}
+          X_i-nb\quad\longmapsto\quad
+                 g(p,s)(i+1/2-np).
+\end{equation}
+The law on the right is $\nu_{np,g(p,s)}$. Indeed for the
+equally spaced row the generating product $H(w)$ satisfies
+$H(e^g w)=w e^{g(np+1/2)}H(w)$ by shifting the factors.
+Comparing coefficients proves the assertion.
+
+Write $k=\lfloor np\rfloor$, subtract $k$ from each sum and
+use the reference bits $\one_{\{i<k\}}$. In a fixed small
+label neighborhood $|i-k|\le c n$ the two logits differ by
+\[
+ O\left(n^{-1/6}\sqrt{\log(2n)}+
+                   (1+|i-k|)^2/n\right)
+\]
+by Theorem~\ref{thm:zeros} and Taylor expansion. Off a bounded
+number of indices they have the same sign and absolute values
+at least $c'|i-k|$. Thus the sum of the differences in success
+probabilities in absolute value is $O(n^{-1/6}\sqrt{\log(2n)})$
+by the exponential decay of the logistic derivative.
+Outside this neighborhood the corresponding error is
+$O(n e^{-c''n})$ by ordering and translation by a full period.
+
+In either row the sum of the probabilities of deviations from
+the reference bits is bounded. The weighted norm
+$\sum_j e^{A|j|}|\lambda(j)|$ is submultiplicative for convolution
+of signed measures. Every subproduct of centered bits has norm
+at most $\exp((e^A-1)\sum_i\Pr(\text{deviation at }i))$,
+where centering means subtracting the reference bit.
+Telescoping the products proves \eqref{eq:tv}.
+In particular the estimate controls
+the second centered moment and hence the variance.
+
+\subsection{The plateaus}
+We record an independent derivation of the first ratio, agreeing
+with \cite[(1.20)--(1.21)]{BL}. Uniformly for $s$ in compact
+subintervals of $(2,\infty)$,
+\begin{equation}\label{eq:first}
+             \frac{C_1}{C_0}
+   =\frac{e^{-nJ(s)}}{2s\sqrt{2\pi n\delta}}(1+o(1)).
+\end{equation}
+To see this let $r_*=(1-\delta)/2$ and integrate on
+$|z|=r_*$. The coefficient $C_j$ is
+\begin{equation}\label{eq:fred}
+ (-1)^{(n-1)j}
+ \sum_{d=0}^n\frac1{d!}
+ \sum_{\substack{l_1,\ldots,l_d\ne0\\\sum l_i=j}}
+ \oint\det\left[\frac1{z_i+l_i-z_k}\right]_{i,k\le d}
+ \prod_{i=1}^d
+ \left[e^{-s(l_i^2+2l_i z_i)}
+                \frac{z_i+l_i}{z_i}\right]^n\frac{\dd z_i}{2\pi\ii}.
+\end{equation}
+This is the equal-node version of the contour in
+\cite[Section 3]{Sad}. For a direct proof first use distinct
+small nodes $u_k$, replacing the $n$th power of the rational
+factor by $Q(z_i+l_i)/Q(z_i)$ for $Q(z)=\prod(z-u_k)$.
+The only poles are at the nodes. Repetitions give equal columns.
+At distinct residues one obtains precisely the interpolation
+minor for the rows shifted by $l_i$, since the Lagrange basis
+is $Q(z)/((z-u_k)Q'(u_k))$. Its determinant is the ratio of
+Vandermondes in \eqref{eq:det}. The factorial removes the
+ordering of the selected rows. Normal convergence permits
+confluence.
+
+For $L=|l|\ge1$ write $z=-\sgn(l)r_*e^{\ii\theta}$.
+The derivative of the logarithm of the modulus of the bracket
+in \eqref{eq:fred}, with respect to $\cos\theta$, is at least
+$Lr_*(2s-(L-r_*)^{-2})>0$. At zero angle the logarithm is
+\[
+ -sL^2+2sLr_*+\log((L-r_*)/r_*)\le -LJ(s)-c L(L-1).
+\]
+Here $2s r_*(1-r_*)=1$ and one may use
+$\log(1+(L-1)/(1-r_*))\le(L-1)/(1-r_*)$.
+The determinant is bounded by $(\sqrt d/\delta)^d$ by
+Hadamard's inequality. Thus $C_0=1+O(e^{-2nJ})$
+and in $C_1$ the terms beyond the single positive shift
+are $O(e^{-3nJ})$ on the indicated compact sets.
+For this single shift the phase has zero first derivative at
+zero angle and second derivative $-\delta/(1-r_*)^2$.
+The angular measure with the signs included gives amplitude
+$r_*/(2\pi)$ there after extraction of $e^{-nJ}$. Rescaling
+$\theta$ by $n^{-1/2}$ and using the Gaussian bound above gives
+\eqref{eq:first}.
+
+The coefficients are log concave by \eqref{eq:prod}, since
+convolution of nonnegative log concave sequences with interval
+support preserves this property. For instance their Toeplitz
+matrices have nonnegative minors of order two, and one applies
+Cauchy--Binet and passes to limits. By symmetry $C_{-1}=C_1$,
+so the two adjacent ratios at zero bound both outward tails
+geometrically after tilting. This proves the unscaled assertions
+on $|b|\le J(s)$, with all other plateaus following by translation.
+
+\subsection{Uniform concentration and the mean}
+We give a spacing argument uniform in degree, adapted
+from \cite[Section 3]{Proj}. For all sufficiently large $n$
+the gaps $X_i-X_{i-1}$ are nondecreasing in $T$. In fact
+$w_i=\dot X_i$ satisfies $w_{i+n}=w_i+2$ and
+\[
+ \ddot w=\HH w,\qquad
+ (\HH w)_i=\sum_{j\ne i}(-f'(|X_j-X_i|))(w_i-w_j).
+\]
+On one period the linear part on periodic increments is
+positive semidefinite by symmetry. Project $w$ in Euclidean
+distance onto the closed convex set of nondecreasing lists
+with this extension rule. For the projection $u$, at each tie
+$u_i=u_{i+1}$ we have $(\HH u)_i\ge(\HH u)_{i+1}$ since the
+terms on the left are nonnegative with larger weights at $i$
+and the terms on the right are nonpositive with larger weights
+at $i+1$. This works at the cut as well. Hence $u-\eps\HH u$
+is admissible for sufficiently small $\eps>0$, giving
+\[
+ \langle w-u,\HH w\rangle\ge\langle w-u,\HH u\rangle\ge0 .
+\]
+The squared distance to the set is therefore convex in $T$
+by the supporting plane inequality, whose gradient is $2(w-u)$.
+It tends to zero at zero by Proposition~\ref{prop:zeros}.
+At infinity $w_i\to1$ along a common sequence, since
+\eqref{eq:en} gives square integrability of $Z_i'-Y_i'$
+for each fixed sufficiently large $n$, and
+$Y_i'\to1/h$ by \eqref{eq:late}. Convexity implies zero
+distance throughout.
+
+Given any compact positive $s$ interval, take $s_*$ smaller
+than its left endpoint and smaller than $2$. At $s_*$,
+Theorem~\ref{thm:zeros} applies around the full period,
+including the cut. Thus all gaps there are bounded below by
+a positive constant independent of $n$, using $x_p>0$.
+The argument just given propagates the bound to the interval.
+Any finitely many remaining degrees are covered by simplicity
+and compactness. From \eqref{eq:bits} we conclude, with a
+constant $C$ independent of $b,n$ on that interval, that
+\begin{equation}\label{eq:concentration}
+ \var_{b,s} W\le C,\qquad
+ \E_{b,s} e^{u(W-\E W)}\le e^{Cu^2/2}\quad(u\in\R).
+\end{equation}
+Indeed each bit contributes at most $e^{-|X_i-nb|}$ to the
+variance and the second derivative of the log moment generating
+function is the variance at a shifted drift.
+
+It follows that $b\mapsto \E W/n$ is uniformly Lipschitz.
+At a fixed $s$ the local theorem gives convergence to $r$
+in the open transition, also along sequences of parameters
+converging to points there. The plateau result handles their
+interiors, and continuity and the Lipschitz bound give the
+remaining boundary values by approximation from the transition,
+including $s=2$. Continuity of $r$ follows from the strict
+increase of $x$ on open periods and continuity of $J$, or by
+squeezing between interior labels. Translation reduces uniformity
+to a compact set. The $L^a$ assertion follows from
+\eqref{eq:concentration}, and the shape follows from
+Proposition~\ref{prop:map}. This proves Theorem~\ref{thm:phase}.
+
+
+\subsection{An arithmetic effect in the derivative}
+For $g>0$ put $V_g(a)=\var_{\nu_{a,g}}j$.
+Write $\chi_n=\partial_b(\E W/n)=\var W$ at fixed $b,s$,
+and recall $p=r(b,s)$.
+
+\begin{corollary}\label{cor:chi}
+The sequence $\chi_n$ converges if and only if $p\in\Z$.
+Outside the regular region its limit is zero. In the regular
+region the derivative of the limiting mean is $1/g$ with
+$g=g(p,s)$, and we have
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N\chi_n
+ \quad
+ \begin{cases}
+ =1/g & p\text{ irrational},\\
+ >1/g & p\text{ rational with even reduced denominator},\\
+ <1/g & p\text{ rational with odd reduced denominator}.
+ \end{cases}
+\]
+In particular at $s<2$ and $b=0$ the derivative has a limit
+strictly smaller than the derivative of the limit.
+\end{corollary}
+\begin{proof}
+On $\GG$ the local theorem gives $\chi_n=V_g(np)+o(1)$.
+The function $V_g$ increases strictly for $0<a<1/2$ by
+translating the lattice of Lemma~\ref{lem:theta} by $1/2$ and
+reflecting. Thus the sampled values converge precisely at
+integral $p$, by periodicity for rationals and equidistribution
+for irrationals. To average them put $q_*=\exp(-2\pi^2/g)$.
+Two derivatives of the logarithm of the normalizing sum for
+$\nu_{a,g}$, using Poisson summation and the Jacobi product, give
+\[
+ V_g(a)=\frac1g+\frac{8\pi^2}{g^2}
+ \sum_{k\ge1}(-1)^k\frac{kq_*^k}{1-q_*^{2k}}\cos(2\pi k a).
+\]
+In the irrational case all cosines average to zero.
+For reduced denominator $d$, precisely multiples of $d$
+survive. For even $d$ all surviving terms are positive.
+For odd $d$ the alternating sum starts negative and the
+absolute coefficients decrease strictly since $u/\sinh u$
+decreases on $(0,\infty)$.
+
+For $s>2$ on a closed plateau the geometric tails above show
+that the variance tends to zero. At $s=2,b=0$ use gap monotonicity
+from any $s_*<2$. Since $2X_0(ns_*)\to g(0,s_*)$ and
+$g(0,s_*)\to\infty$ as $s_*\uparrow2$, we have $X_0(2n)\to\infty$.
+Now use reflection, the uniform spacing bound and \eqref{eq:bits}.
+Translation handles the remaining points.
+\end{proof}
+
+\subsection{Individual coefficients, deviations and central heat}
+Define the strictly convex function
+\[
+ H_s(p)=\int_0^p x(u,s)\dd u,\qquad
+ D_s(p)=H_s(p)-s p^2 .
+\]
+The correction $D_s$ is even and periodic of period one. Indeed
+$x(u,s)-2su$ is periodic, odd and has mean zero.
+\begin{corollary}\label{cor:rate}
+For $s>0,b\in\R$ the laws of $W/n$ obey a large deviation
+principle of speed $n^2$ with good rate
+\begin{equation}\label{eq:rate}
+             H_s(p)-bp-H_s(r)+br,\qquad r=r(b,s).
+\end{equation}
+This also gives the limit of $-n^{-2}\log\Pr(W=j)$ when
+$j/n\to p$. On regular compact sets for $p=(j+1/2)/n$ and
+$s$, the log ratio satisfies
+\begin{equation}\label{eq:rat}
+          \log(C_j/C_{j+1})=n x(p,s)+O(n^{-1/6}\sqrt{\log(2n)}).
+\end{equation}
+
+Let $K_t$ denote heat from the identity on $\SU(n)$ for
+$-\tr(AB)$ with generator $\Delta$, and $z=e^{2\pi\ii/n}I$.
+For $t=\pi^2/(ns)$ and $j/n\to p$,
+\[
+      -n^{-2}\log\frac{K_t(z^j)}{K_t(I)}\longrightarrow D_s(p).
+\]
+For $0<p<1/2$ the limit is strictly increasing both in $p$
+and in $s$.
+\end{corollary}
+\begin{proof}
+Choose $nb$ between $X_{j-1}$ and $X_j$.
+The event $B_i=\one_{\{i<j\}}$ for every $i$ has probability
+bounded below independently of $n,j$ by the spacing bound and
+the convergent geometric tails on each side. It contributes
+the monomial of coefficient $C\exp(-\sum_{0\le i<j}X_i)$
+in \eqref{eq:prod}, with oriented sum for negative $j$.
+Thus
+\[
+          -\log(C_j/C_0)=\sum_{0\le i<j}X_i+O_s(1).
+\]
+Upon division by $n^2$ the sum converges to $H_s(p)$, uniformly
+for $j/n$ in compact sets, by Theorem~\ref{thm:zeros} and the
+bound $0<X_i<2ns$ in the first period. To normalize with the
+tilt, the same estimate and the period rule give a quadratic
+lower bound $s(j/n)^2-O_s(1)$ for $-n^{-2}\log(C_j/C_0)$
+on the entire line. Gaussian tails therefore give exponential
+tightness, and on each compact interval the number of sites
+is $O(n)$. Taking the minimum of $H_s(p)-bp$ gives
+\eqref{eq:rate}, including the closed-set upper bound by
+summing and the open-set lower bound by a single site.
+For \eqref{eq:rat} set $b=x(p,s)$. At $j,j+1$ the approximating
+probabilities in \eqref{eq:tv} are equal and bounded below
+uniformly. Undo the tilt.
+
+The compact-group heat formula in \cite[Appendix A.1]{Proj}
+gives $C_j/C_0=e^{-sj^2} K_t(z^j)/K_t(I)$ up to inversion
+of the central element, which preserves heat. This proves the
+limit. On the left half period $x(p,s)>2sp$ by strict concavity
+and $J\ge0$, while $v>2p$ by $P=u+V_y/(2V)$ and $V_y<0$.
+Consequently $\partial_pD_s>0$ and
+$\partial_s D_s=\int_0^p(v(u,s)-2u)\dd u>0$.
+\end{proof}
+
+\section{Checks in finite degree}
+We compared the explicit expression with the finite determinant
+independently of the approximation proof. At each
+\[
+ n\in\{8,16,32,64,96\},\qquad
+ s\in\{1,3/2,19/10,2,21/10,3,7\},
+\]
+every $0\le i<n/2$ satisfies
+\begin{equation}\label{eq:checks}
+     |X_i(ns)-n x(p_i,s)|<\frac1{8(i+1)} .
+\end{equation}
+These are 756 finite brackets. The particular right side in
+\eqref{eq:checks} is a test on this grid. We do not claim
+that bound for arbitrary parameters.
+
+The script \texttt{verify/check\_winding\_limit.py} checks
+the cubic cancellation and the linear term in \eqref{eq:exp}.
+For \eqref{eq:solve} it encloses the variables $g,y$ in a box
+by bounding the derivative of a preconditioned fixed point map
+on that box. All moments needed are of order at most five.
+The tail comparison uses ratios bounded by
+$\exp(5/m-g(m+1/2)+|y|)$ for the positive and negative tails
+beginning at $|M|=m$. The finite determinant at $-e^x$ is
+computed from rows $0\le k<n$ and columns $0\le r<n$ as
+\[
+   \sum_{l\in\Z}(-1)^{nl} e^{-T l^2+lx}
+                [u^r](l+u)^k e^{-2Tlu}.
+\]
+For $|x|\le T$ and $L=|l|\ge2$ each summand is bounded by
+$(L+2)^n (1+2TL)^{n+1} e^{-T(L^2-L)}$.
+The shared routine in \texttt{edge\_fourier.py} includes
+a further factor $[n(L^2+5L)]^2$ and bounds successive ratios
+by $\exp((2n+5)/L-2TL)$. The two tails are included by using
+four times the first bound when the ratio bound is below
+$e^{-1}$. Opposite determinant signs in disjoint intervals
+in $(0,T)$, reflection and Proposition~\ref{prop:zeros} certify
+the indexing. All enclosures use real ball arithmetic.
+The script also checks all 316 plotted nodes within $5.1\cdot10^{-6}$
+and verifies the parity comparison directly by discrete Gaussian
+moments for denominators $1$ through $9$ and $g=2,3,4,6,10$.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computational checks.
+This draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{BL} R.~Buckingham and K.~Liechty,
+\emph{Nonintersecting Brownian bridges on the unit circle with drift},
+\arxiv{1707.07211}.
+\bibitem{Tac} R.~Buckingham and K.~Liechty,
+\emph{The $k$-tacnode process}, \arxiv{1709.07141}.
+\bibitem{Proj} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf}{revision \texttt{90a89a3}}.
+\bibitem{Sad} C.~Caruso, \emph{A moving angle and large winding numbers
+on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/27249767d6a3851d384f426ff3d345d6c8b9e756/paper/su-saddle.pdf}{revision \texttt{2724976}}.
+\bibitem{LW} K.~Liechty and D.~Wang,
+\emph{Nonintersecting Brownian motions on the unit circle},
+\arxiv{1312.7390}.
+\end{thebibliography}
+\end{document}
