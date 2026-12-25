@@ -46,7 +46,9 @@ The SU(n) heat-kernel identification and geodesic interpretation
 use the analytic arguments in the paper. See the [formal scope](lean/README.md#scope-boundary)
 and [reproduction steps](lean/README.md#build-and-audit). Check the
 [standalone statement](lean/FirstFootStatement.lean) and run
-`python verify/check_first_foot.py` from this directory.
+`python verify/check_first_foot.py` from this directory. A separate
+[character sum](results/su-mean.md#two-interior-values) certifies an
+SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
 
 ### Contraction and classification for the zeros of circle heat determinants
 

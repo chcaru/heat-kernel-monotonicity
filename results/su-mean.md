@@ -247,6 +247,31 @@ They bound all discarded images with geometric series and enclose
 11,076 minors of sizes one through six using real balls. The tests
 use three periods and powers 1/2, 1, 7/3 and 4.
 
+## Two interior values
+
+[Appendix C](../paper/su-mean.pdf) includes the passage from the raw
+coefficient through the collision. Its example uses n = 4, t = 3/2
+and the ray in the direction (−1, 11, −5, −5)/16 in full turns.
+The heat kernel with Haar probability satisfies
+
+| Radius | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| 199/200 | 0.98014190 | 0.98014191 |
+| 999/1000 | 0.98014772 | 0.98014773 |
+
+Run [`python verify/check_radial_values.py`](../verify/check_radial_values.py)
+to check the example independently using Schur characters on the actual
+eigenvalues. The test evaluates 560 representations in ball arithmetic
+and bounds the remaining series by less than 2 × 10⁻⁷⁵.
+
+Seven further character comparisons in degrees 4 to 7 certify a
+strict increase for D = 1/(n−1) − 1/10000 at radii 1 − 2 × 10⁻¹²
+and 1 − 10⁻¹². With the edge value as denominator, 14 ratios from
+the truncated Gaussian determinant agree with the spectral midpoints
+to within 1.1 × 10⁻⁷⁴. The last step also tests the two slope bounds
+and the derivative of the quotient. The Gaussian sums and finite
+differences in this cross-check have no interval error guarantee.
+
 ## Reproduction and status
 
 Run `python verify/audit_su_mean.py` from the repository root

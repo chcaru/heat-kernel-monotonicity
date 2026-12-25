@@ -109,7 +109,10 @@ Theorem 6.1, and the exceptional ordering in Lemmas 7.1 and 8.1.
 In Appendix A check the angular normalization, the compact maximum
 argument and the terminal step function for repeated turns. In
 Appendix B check the parity factor in the dilation, the moving
-argument in the time derivative and the two tail limits.
+argument in the time derivative and the two tail limits. In Appendix C
+check the mean correction, the displacement direction and the factor
+d! πᵈ in the interior quotient. The [independent character check](verify/check_radial_values.py)
+includes an explicit SU(4) example.
 Check the literature before making a priority claim.
 
 #### One edge detects heat kernel increase on SU(n)

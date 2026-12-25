@@ -60,7 +60,8 @@ expresses the remaining weights as positive mixtures of periodic
 kernels. Reflection inequalities for the motion of the zeros then
 give the required sign. The argument uses no time subdivision or
 numerical certificate. A Lean~4 formalization proves the strict
-mean bound directly from the Gaussian determinant law.
+mean bound, the mixed identity for the normalized coefficient
+and a strict rise between two interior values on one ray.
 \end{abstract}
 \maketitle
 
@@ -92,7 +93,8 @@ positive time.
 
 Here and below the derivatives are taken before evaluating at
 $p$. The last assertion uses convergence of the heat kernel to
-one in $C^1$ as $t\to\infty$. In degree three inversion fixes
+one in $C^1$ as $t\to\infty$, or directly the determinant bound
+in Appendix~\ref{sec:comparison}. In degree three inversion fixes
 the midpoint $p=1/2$ and reverses the edge, so the slope and
 mixed derivative there vanish.
 
@@ -113,6 +115,8 @@ gives $(D-p)$ times the tangent to the edge. Thus points with
 $D<p$ sufficiently close to $p$ witness increase along minimizing
 geodesics at each time. This last statement concerns nearby
 points. The dilation derivative at the foot itself is zero.
+Proposition~\ref{prop:interior} gives two strictly interior radii
+on the same minimizing ray without differentiating heat on a wall.
 
 \subsection{The law and the proof}
 Use the following three determinants. For $a=0,1,2$ let $r=m+a$
@@ -1925,43 +1929,244 @@ convergent. Differentiation of \eqref{eq:apT} now yields
 \]
 Smoothness permits interchanging the derivatives.
 
-\clearpage
+\section{From the determinant to two interior values}\label{sec:comparison}
+
+Here are direct proofs of the two remaining steps in the formal
+argument. They give a quantitative comparison across winding labels
+and a test using only interior values of the determinant. Neither
+step requires a limit theorem for heat on the group.
+
+\subsection{A bound across labels}
+Take $n\ge2$, $m=n-1$ and $0<D<1$. Write
+\[
+ W_n^m(T,x)=\sum_{j\in\Z}a_j(T,D)e^{(j+D)x},
+ \qquad \mathcal F_j(D)=\frac{e^{T(j+D)^2/n}a_j(T,D)}{\sin^m(\pi D)}
+\]
+for the turns $0^{[m]},D$. These are the raw coefficients used by
+the formalization. Thus $a_j=c_m\sin^m(\pi D)A_j$ with
+$c_m=\pi^{\binom m2}\prod_{r=0}^{m-1}r!$ by confluence. In particular
+$\mathcal F_j$ differs from $F_j$ by a positive factor independent
+of $D,j$. Put
+\[
+ \rho_n(T)=\exp\{-2\sqrt{3n}\,(\coth(T/2)-1)\},\qquad
+ U_j=\partial_D\log\mathcal F_j .
+\]
+
+\begin{proposition}\label{prop:spread}
+At every $T>0$ and every interior turn,
+\begin{equation}\label{eq:spread}
+ U_{j+1}-U_j\le \frac{2T}{n}\rho_n(T),\qquad
+ |U_j-U_i|\le\frac{2Tm}{n}\rho_n(T)\quad(i,j\in\Z).
+\end{equation}
+At each such turn $\sup_j|U_j|\to0$ as $T\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+We give the single-coordinate case of the subset comparison
+in \cite{ZC}. For $D<D'<1$ write
+\[
+ z_i=X_i(T,D)-X_i(T,D')+\frac{2T}{n}(D'-D).
+\]
+This vector is periodic of sum zero over a period. In
+\eqref{eq:force} group the images by residue class. The negative
+derivative of the periodic force at $0<u<2T$ is bounded below by
+\[
+ k(u)+k(2T-u)\ge2k(T),\qquad
+ k(u)=-f'(u)=\tfrac32\csch^4(u/2)+\csch^2(u/2).
+\]
+Indeed $k$ is convex, and the estimate extends by evenness
+to $-2T<u<0$. The two arguments being compared are in the
+same one of these intervals by ordering. The mean value theorem
+therefore gives $\ddot z_i=\sum_{l\ne i}w_{il}(z_i-z_l)$
+on a period with $w_{il}\ge2k(T)$. At a largest coordinate
+$\ddot z_i\ge2nk(T)z_i$.
+
+For $b(T)=T\rho_n(T)$, $p_*=\sqrt{3n}\csch^2(T/2)$, we have
+\[
+ b''/b=p_*^2+p_*(2/T-\coth(T/2))\le 2nk(T).
+\]
+Compare each $z_i$ to $Cb$ on $[0,R]$ with $C=\max_l z_l(R)/b(R)$.
+Both vanish at zero. At a positive interior maximum over all
+coordinates of $z_i-Cb$ the second derivative would be positive.
+Let $R\to\infty$ and use \eqref{eq:ends}. We obtain
+\[
+ X_i(T,D')-X_i(T,D)\ \ge\
+ \delta:=\frac{2T}{n}(1-\rho_n(T))(D'-D).
+\]
+
+Translate all zeros at $D'$ back by $\delta$ in logarithmic
+coordinates. In \eqref{eq:prod} their Bernoulli odds are then
+at most the corresponding odds at $D$. The ratio of the new
+coefficient to the old is nonincreasing in the label. Indeed for
+a finite product change one factor at a time. For the other
+coefficients $b_j$ and an odds change $u\to v\le u$, the ratio
+$(b_j+v b_{j-1})/(b_j+u b_{j-1})$ is nonincreasing by log
+concavity of the other product. Laurent shifts do not affect
+this argument. Truncate on both sides, then pass to the limit
+by normal convergence. Hence
+\[
+ \frac{a_{j+1}(T,D')}{a_j(T,D')}
+ \le e^{-\delta}\frac{a_{j+1}(T,D)}{a_j(T,D)} .
+\]
+Taking the right derivative yields the first inequality in
+\eqref{eq:spread}. The second follows by taking at most $m$ steps
+in each direction around the period, using \eqref{eq:apshift}.
+
+It remains to locate the common limit. Give $J$ weights
+$a_j/\sum_i a_i$. Equation \eqref{eq:apshift} at the two adjacent
+translates of zero yields
+$\E\exp(\pm2T(J+D)-nT)=1$, so $|\E(J+D)|\le n/2$.
+Differentiating the series at $x=0$ thus gives
+\begin{equation}\label{eq:average}
+ \left|U_i-\partial_D\log W_n^m(T,0)+m\pi\cot(\pi D)\right|
+ \le 2Tm\rho_n(T)/n+T\le3T.
+\end{equation}
+For the derivative on the left, repeat the Poisson argument of
+Proposition~\ref{prop:apseed} with $\nu_j=j-m/2$ instead of
+$j-n/2$. Now precisely $j=0,\ldots,m$ survive with no tie at
+the boundary. All normalization factors are independent of $D$.
+With $\lambda_j=2\pi i\nu_j$, the leading determinant has columns
+$(\lambda_j^h)_j$ for $0\le h<m$ and $(e^{\lambda_jD})_j$.
+The cofactors in the last column are proportional to
+$(-1)^{m-j}\binom mj$, by the finite difference of a polynomial
+of degree below $m$ and the rank of the power matrix. The last
+expansion is therefore a nonzero constant times
+$e^{-\pi i mD}(e^{2\pi iD}-1)^m$. The error tends to zero also
+after one $D$ derivative, since this costs just one frequency
+factor. Hence $\partial_D\log W_n^m(T,0)\to m\pi\cot(\pi D)$.
+This proves the assertion by \eqref{eq:average}.
+\end{proof}
+
+\subsection{A collision along a ray}
+Put $d=n-2$ and use the inverse of the lift in
+Section~\ref{sec:main}, up to permutation,
+\[
+ u=(D-a,1-a,-a,\ldots,-a),\qquad a=(1+D)/n .
+\]
+At radius $0<s<1$ put $h=s-1$, $z=sD$. The turns
+$0^{[d]},h,z$ with winding one give $su$ after adding one to
+$h$, centering and permuting. Let $B(h,z)$ be coefficient one
+of their raw Wronskian $W_n^m$ after removing $e^{(h+z)x}$.
+Keep the columns in the indicated order even for $h<0$.
+
+\begin{proposition}\label{prop:interior}
+For $0<D<1$ the function
+\begin{equation}\label{eq:interior}
+ \mathcal R_D(s)=
+ \frac{d!\,\pi^d e^{Ts^2(1+D)^2/n}B(h,z)}
+ {\sin^d(\pi h)\sin^d(\pi z)\sin(\pi(z-h))}
+\end{equation}
+extends to $s=1$ with value $\mathcal F_1(D)$ and derivative
+$(D-1/m)\mathcal F_1'(D)$. For each $n\ge4$ and $T>0$, all
+$D$ sufficiently close to $1/m$ on its left and every $b<1$,
+there are $\max(0,b)<s_1<s_2<1$ with
+$0<\mathcal R_D(s_1)<\mathcal R_D(s_2)$.
+\end{proposition}
+
+\begin{proof}
+The first $d$ orders in $h$, starting at zero, duplicate
+a column at $h=0$. Order $d$ gives the raw edge coefficient
+$a_1(T,z)$. The exponential removed in defining $B$ produces
+only lower orders here. To identify the next order, keep the
+spatial moments but take the turn derivatives after removing
+each column's scalar $e^{b x}$ at turn $b$. This triangular
+change leaves every complete cluster unchanged. Translate
+all turns of the edge by $\epsilon$. At fixed winding one the
+Vandermonde does not change and the Gaussian gains the factor
+$\exp(-2T(1+D)\epsilon-nT\epsilon^2)$, also for the confluent
+determinant by passage to the limit. On differentiating the
+translated columns at zero only the top derivative in the
+cluster and the isolated turn contribute. Thus with
+$A_*=a_1(T,D)$ and primes denoting $D$ derivatives,
+\[
+ \partial_h^{d+1}B(0,D)+A_*'=-2T(1+D)A_*.
+\]
+Taylor expansion with $z=(1+h)D$ yields
+\[
+ \frac{d!}{h^d}B(h,z)
+  = A_*+h\left[(D-1/m)A_*'-2T(1+D)A_*/m\right]+O(h^2).
+\]
+The factor $\sin(\pi h)/(\pi h)$ has zero derivative at zero.
+The other sine factors in the denominator have combined
+logarithmic derivative $(mD-1)\pi\cot(\pi D)$. Finally
+$(1+D)/n-1/m=(D-1/m)/n$, giving the claimed derivative
+after including the exponential in \eqref{eq:interior}.
+
+The mixed identity and Proposition~\ref{prop:spread} give
+$\mathcal F_1'(1/m)<0$ for $n\ge4$. By continuity the
+derivative of $\mathcal R_D$ at one is positive throughout
+the specified left neighborhood in $D$. Its value there is
+positive. Take $s_1$ close enough to one that
+$0<\mathcal R_D(s_1)<\mathcal R_D(1)$ and then use continuity
+to choose $s_2$. The denominator in \eqref{eq:interior} never
+vanishes for $0<s<1$, since $-1<h<0$ and $0<z<z-h<1$.
+\end{proof}
+
+The constant from the repeated zero turns in \eqref{eq:interior}
+is $d!\pi^d c_d=c_m$. Thus by Appendix~\ref{sec:detproof}
+the same positive scalar relates $\mathcal R_D(s)$ to heat at
+$su$ for every interior $s,D$. This last step uses neither
+a derivative at a cut point nor an evaluation of a quotient
+at a zero of its denominator.
+
+\subsection{A numerical example in degree four}
+For a separate check take $t=3/2$, $D=1/4$, so
+$u=(-1,11,-5,-5)/16$. With Haar probability, write $k(s)$
+for heat at $\diag(e^{2\pi i s u_l})$. The character expansion
+gives
+\[
+ \begin{aligned}
+ 0.98014190&< k(199/200)  <0.98014191,\\
+ 0.98014772&< k(999/1000) <0.98014773 .
+ \end{aligned}
+\]
+Here is the certification procedure. Sum $d_\lambda\chi_\lambda
+e^{-t c_\lambda}$ over partitions $\lambda$ with $\lambda_n=0$
+and $\lambda_1<14$. Use the dimension product, the Jacobi--Trudi
+determinant on the actual eigenvalues, and
+\[
+ c_\lambda=\sum_i(\lambda_i-\bar\lambda)^2+
+                   \sum_{i<j}(\lambda_i-\lambda_j).
+\]
+For width $L=\lambda_1$ this is at least $L^2/2+(n-1)L$
+by the first and last entries. There are at most $(L+1)^{n-2}$
+terms of width $L$, and
+$|\chi_\lambda|\le d_\lambda\le (L+1)^{n(n-1)/2}$.
+Thus the tail is bounded by summing
+$(L+1)^{n^2-2} e^{-t(L^2/2+(n-1)L)}$ from $L=14$.
+The ratios decrease, giving a geometric bound below $2\cdot10^{-75}$.
+The accompanying script evaluates the 560 terms by ball arithmetic.
+This example plays no role in the analytic or formal proof.
+
 \section*{Scope and checks}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/34450cf24dd7cecac09152881be01d0e5c1927eb/lean/FirstFootStatement.lean}{Lean~4 statements}
-and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/34450cf24dd7cecac09152881be01d0e5c1927eb/lean/README.md}{reproduction guide}
-at revision \texttt{34450cf} give a machine-checked proof that
-$\E L_1<1$ for all $n\ge4$ and $T>0$. The integer law is defined
-by the differentiated Gaussian tails. Lean proves existence,
-uniqueness, full support, absolute convergence of the first
-moment and the strict inequality. It constructs the determinant
-inputs, including the zero theorem for the two turns with any
-multiplicities. The proofs differ in some details. For example
-Lean derives the initial velocities from a majorization inequality
-and uses the central graph without proving full univalence.
-For Proposition~\ref{prop:foldkernel} it verifies nonnegative
-two-row minors for positive integer powers, sufficient here.
-The final theorems use only propositional extensionality, classical
-choice and quotient soundness among the standard axioms of Lean.
-A fresh replay with Lean's kernel also passed.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ad92ce40805e51931b3094a3110b2281e13bf212/lean/FirstFootStatement.lean}{Lean~4 statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/ad92ce40805e51931b3094a3110b2281e13bf212/lean/README.md}{reproduction guide}
+at revision \texttt{ad92ce4} prove $\E L_1<1$ for every $n\ge4$, $T>0$.
+Starting with the differentiated Gaussian tails in the original
+indexing, Lean proves existence, uniqueness, full support and
+absolute convergence of the first moment. It derives the zero
+theorem for two turns of arbitrary multiplicities and obtains
+the initial velocities by majorization. For the contour it uses
+only the central graph, and for Proposition~\ref{prop:foldkernel}
+only nonnegative two-row minors at positive integer powers.
 
-The formal law uses displacement from $p$ and shifts coefficient
-indices by one. The omitted scalar normalizations cancel in the
-tail ratios. The group heat kernel interpretation, the mixed
-derivative identity and the geometric conclusion are analytic
-arguments outside this formalization.
+Lean also proves the mixed identity for $\mathcal F_1$, the limit,
+sign and strict monotonicity of the slope, \eqref{eq:spread},
+Proposition~\ref{prop:interior} and minimality against all traceless
+integer shifts. The identification with group heat and the passage
+to minimizing geodesics remain analytic. The final theorems depend
+only on propositional extensionality, classical choice and quotient
+soundness among the standard axioms. A fresh replay with Lean's
+kernel also passed.
 
-The accompanying computations compare the cumulative probabilities,
-seven coefficients of the adjacent minor, the mixed derivative
-and \eqref{eq:split}. They test the phase bound at independent
-angles, check the residues and the drift of $J'/P$, and compute
-the folded weights by Laurent extraction and
-quadrature on the arc. The proof uses none of these computations.
-The conclusion concerns the first foot. It does not assert
-a sign for the entire edge or for every foot.
+The accompanying scripts check the cumulative probabilities,
+adjacent minor, mixed derivative, \eqref{eq:split}, phase bounds,
+residues and drift of $J'/P$, and folded weights by two methods.
+The proof uses none of these computations. Its sign conclusion
+concerns the first foot and need not hold along the entire edge.
 
 AI generated the arguments, writing and computational checks
-in this research draft. The work has not undergone independent
-peer review.
+in this draft, which awaits independent peer review.
 
 \begin{thebibliography}{99}
 \bibitem{W} C.~Caruso, \emph{Zeros of circle heat determinants and
@@ -1969,7 +2174,7 @@ the edges of $\SU(n)$}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-winding.pdf}{revision \texttt{5189052}}.
 \bibitem{N} C.~Caruso, \emph{Neighboring circle heat determinants
 and a spatial derivative on $\SU(n)$}, research draft (2026),
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/51890520c0712fbd8f08069ec45a03560463f80d/paper/su-neighbors.pdf}{revision \texttt{5189052}}.
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/43978458035393af129654a8a25b690815886c57/paper/su-neighbors.pdf}{revision \texttt{4397845}}.
 \bibitem{C} C.~Caruso, \emph{Heat kernel ratios on the center of
 $\SU(n)$}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/12de8ca4ac1cddfefdf6c16873eb87cea4f3d05f/paper/su-central-order.pdf}{revision \texttt{12de8ca}}.
@@ -1978,6 +2183,9 @@ $\SU(n)$}, research draft (2026),
 \bibitem{P} C.~Caruso, \emph{An angular inequality for neighboring
 heat determinants}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a0f7b7a09e7d30d4ea8ec633b15b8f29f9633658/paper/su-phase.pdf}{revision \texttt{a0f7b7a}}.
+\bibitem{ZC} C.~Caruso, \emph{Contraction and classification for
+the zeros of circle heat determinants}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
 \bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
 \arxiv{1608.04440}.
 \bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
