@@ -1,0 +1,1123 @@
+% Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Schwarzian signs and ratios of derivatives for tilted beta means},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Schwarzian signs and tilted beta means]{Schwarzian signs and ratios of derivatives\\ for tilted beta means}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 33C15, 26D07. Secondary 60E15, 34C10}
+\keywords{Kummer function, Schwarzian derivative, beta distribution,
+Riccati equation, survival function, unimodality}
+\begin{abstract}
+For a beta variable with parameters $a,b>0$, multiply its
+mean under exponential tilt $e^{-sV}$ by $s$. We determine
+the Schwarzian sign of this function on the real line.
+On the positive half-line the sign is strictly negative
+for $b=1$ or $b\ge2$. In the remaining cases it changes
+exactly once, including a case with a separate critical point.
+The negative half-line has a different classification.
+When $a,b\ge1$ the first derivative is a survival function.
+For fixed $a+b=n$ we prove that the ratio of two such derivatives,
+with the larger first parameter on top, has a unique maximum
+on the positive half-line. It attains a minimum on the negative
+half-line exactly when the two first parameters sum to less than
+$n+1$. We give exact crossing counts and sharp bounds.
+As the parameters approach a transition, ratio crossings
+escape on an inverse distance scale and Schwarzian zeros
+on a logarithmic scale.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+For real $a,b>0$ write $n=a+b$, $m=n-1$ and
+\begin{equation}\label{eq:def}
+ V_a\sim\Beta(a,b),\qquad M_a(s)=\E e^{-sV_a},\qquad
+ f_a(s)=-s(\log M_a)'(s),\qquad P_a=f_a'.
+\end{equation}
+Our subscripts keep $n$ fixed. We often omit them for a single
+choice of parameters. All these functions are real analytic
+on $\R$. We use the Schwarzian derivative
+\[
+ \Sp f=\frac{f'''}{f'}-\frac32\left(\frac{f''}{f'}\right)^2
+\]
+where $f'\ne0$. The sign of $-\Sp f$ is the sign of the
+second derivative of $|f'|^{-1/2}$.
+
+\begin{theorem}\label{thm:sch}
+At $s=0$ the Schwarzian of $f_a$ is strictly negative.
+On $s>0$ the following classification holds.
+\begin{enumerate}
+\item If $b=1$ or $b\ge2$, then $\Sp f_a<0$ everywhere.
+\item If $1<b<2$, there is exactly one zero of $\Sp f_a$.
+The sign is negative before it and positive after it.
+\item If $0<b<1$, $f_a$ has a unique critical point, a
+nondegenerate maximum. The Schwarzian has a double pole there
+and exactly one zero, strictly beyond the pole. It is negative
+up to the zero wherever defined, and positive thereafter.
+\end{enumerate}
+On $s<0$ there is no pole. For $a\ge1$ the sign is strictly
+negative. For $a<1$ it is positive near $-\infty$ and negative
+near zero with exactly one change. All the Schwarzian zeros
+just described are simple.
+\end{theorem}
+
+For $a,b\ge1$, $P_a$ decreases strictly from one to zero, so
+we may regard it as a survival function. Conversely, these
+parameter restrictions are necessary for this interpretation.
+The next theorem compares members of this family with different
+means.
+
+\begin{theorem}\label{thm:ratio}
+Let $1\le a<c\le n-1$ and put $R=P_c/P_a$. There is a unique
+critical point of $R$ on $(0,\infty)$, a strict maximum $s_+$.
+On $(-\infty,0)$ there is a unique critical point, a strict
+minimum $s_-$, if $a+c<n+1$. If $a+c\ge n+1$, $R'>0$ on
+the whole negative half-line. The critical points are nondegenerate.
+In particular, for all $s\in\R$,
+\begin{equation}\label{eq:bounds}
+ \min\{L_+,L_-\}\le R(s)\le R(s_+),\qquad
+ L_+=\frac{c(m-c)}{a(m-a)},\qquad
+ L_-=\begin{cases}R(s_-)&a+c<n+1,\\1&a+c\ge n+1.\end{cases}
+\end{equation}
+Both constants are sharp. The positive half-line assertion
+alone holds for $0<a<c\le m$.
+\end{theorem}
+
+\begin{corollary}\label{cor:cross}
+For $1\le a<c\le n-1$, the functions $P_a,P_c$ cross
+exactly once on $(0,\infty)$ if $a+c>n-1$ and never there
+otherwise. They cross exactly once on $(-\infty,0)$ if
+$a+c<n+1$ and never there otherwise. All crossings are simple.
+For integer parameters there are two crossings precisely
+when $a+c=n$.
+\end{corollary}
+\begin{proof}
+At zero the ratio is $c/a>1$. It tends to $1$ at $-\infty$
+and to $L_+$ at $+\infty$, by the estimates below.
+Now use Theorem~\ref{thm:ratio} and the equivalence
+$L_+<1\iff a+c>m$.
+\end{proof}
+
+\subsection{Relation to Kummer functions}
+The beta integral gives $M_a(s)={}_1F_1(a;n;-s)$, with the
+usual normalization at the origin \cite[Section 13.4]{DLMF}.
+The contiguous relation is particularly simple,
+\begin{equation}\label{eq:adj}
+ \frac{M_{a+1}}{M_a}=1-\frac{f_a}{a}.
+\end{equation}
+Here the numerator always denotes the hypergeometric function,
+including $b\le1$. This follows by comparing the power series.
+Thus Theorem~\ref{thm:sch} also gives the Schwarzian signs of
+this contiguous ratio. In Theorem~\ref{thm:ratio} the compared
+derivatives are constant multiples of the derivatives of two
+such ratios.
+
+For background on Riccati methods for contiguous ratios see
+Segura \cite[Section 5]{S}. Related questions include bounds for
+the logarithmic derivative of Kummer's function
+\cite{SH} and variation of quotients of products of Kummer
+functions with shifted parameters \cite{KS,TT}. The present
+comparison concerns the quotient \emph{after} differentiation.
+The integer case arose in studying the distribution of a
+threshold near a central vertex for heat on the special unitary
+group. All arguments here start from \eqref{eq:def}.
+
+\section{The scalar equation and the first two signs}
+
+Write $d=b-1=m-a$ and
+\[
+ p=f',\qquad B=s+m-2f,\qquad \ell=a-f .
+\]
+Integration of the derivative of $v^a(1-v)^b e^{-sv}$ gives
+$sM''+(n+s)M'+aM=0$. Logarithmic differentiation and two further
+derivatives give
+\begin{align}
+ s p&=sa-(s+m)f+f^2=s\ell-f(m-f), \label{eq:f}\\
+ s p'&=\ell-(B+1)p,\qquad
+ s p''=-(B+2)p'+2p(p-1).\label{eq:p}
+\end{align}
+Reflection of the beta variable gives
+\begin{equation}\label{eq:reflect}
+ M_b(-s)=e^sM_a(s),\qquad
+ f_b(-s)=f_a(s)-s,\qquad P_b(-s)=1-P_a(s).
+\end{equation}
+At the origin the beta moments give
+\begin{equation}\label{eq:origin}
+ p(0)=\frac an,\qquad p'(0)=-\frac{2ab}{n^2(n+1)},\qquad
+ p''(0)=\frac{6(b-a)ab}{n^3(n+1)(n+2)} .
+\end{equation}
+
+We record the expansions at $+\infty$. Put $r=a-d+1$.
+For $d\ne0$ we have
+\begin{equation}\label{eq:as}
+ \ell=\frac{ad}{s}\left(1+\frac r s+
+ \frac{r(r+1)-ad}{s^2}+O(s^{-3})\right),\qquad
+ p=\frac{ad}{s^2}\left(1+\frac{2r}{s}+O(s^{-2})\right).
+\end{equation}
+The estimates can be differentiated to any fixed order with
+the corresponding powers of $s^{-1}$. Indeed Taylor expand
+$(1-v)^d$ on $[0,1/2]$ and integrate the powers against
+$v^{a-1}e^{-sv}$, extending the power integrals to infinity.
+For the $k$th derivative the extra factor $(-v)^k$ improves
+the bound for the integrated remainder by $s^{-k}$. The rest
+of the beta integral is exponentially small since $d>-1$.
+This gives the expansions to all orders, and substitution in
+\eqref{eq:f} gives the displayed coefficients. When $d=0$,
+integration by parts gives
+\[
+ \ell=\frac{s^a e^{-s}}{\int_0^s v^{a-1}e^{-v}\dd v},\qquad
+ p\sim\frac{s^a e^{-s}}{\Gamma(a)}.
+\]
+In particular $p'/p\to-1$, $p''/p\to1$ in this last case.
+
+\begin{lemma}\label{lem:sign}
+On $s>0$ we have $0<f<s$ and $p<1$.
+If $b\ge1$, then $p>0$ and $p'<0$. If $b<1$, then $p$
+has a single zero $s_0>1$, with $p'(s_0)<0$, and $p'$ has
+a single zero $s_1>s_0$, with $p''(s_1)>0$.
+\end{lemma}
+\begin{proof}
+Under tilt $e^{-sV_a}$ let $\mu$ be the mean. Then
+$f=s\mu$ and $p=\mu-s\Var_s(V_a)$. In particular $p<1$ and
+$p>0$ for $0<s\le1$ by $\Var_s(V_a)<\mu(1-\mu)$.
+For $b>1$ write $f$ as the mean of $u$ under the density
+proportional to $u^{a-1}e^{-u}(1-u/s)^{b-1}$ on $(0,s)$.
+Its derivative is the covariance of $u$ with
+$(b-1)u/(s(s-u))$, strictly positive by strict increase.
+Differentiation at the moving endpoint is legitimate since
+the boundary value is zero and the differentiated density
+has exponent $b-2>-1$ there. Equivalently, extend the density
+by zero, integrate its derivative first in $s$ and use Fubini.
+For $b=1$ the upper boundary gives a positive density times
+$s-f>0$.
+
+For $b<1$ the eventual sign of $p$ is negative by
+\eqref{eq:as}. At its first zero, \eqref{eq:p} gives
+$f\ge a$. Equality would give $ad=0$ by \eqref{eq:f},
+so $f>a$ and $p'<0$. At every point with $f=a$,
+\eqref{eq:f} gives $p=-ad/s>0$. Thus $f$ stays above $a$
+after the first zero and every further zero would have to
+be a downward crossing as well.
+
+Finally at a zero of $p'$ the sign of $p''$ is the sign
+of $p(p-1)$ by \eqref{eq:p}. Since $p'(0)<0$, no such zero
+is possible while $0<p<1$. If $p$ becomes negative, then
+$p'$ is eventually positive and every zero there is a simple
+upward crossing.
+\end{proof}
+
+In particular $P_a$ is a survival function exactly for
+$a,b\ge1$, by the lemma, reflection and the limits.
+In that range its distribution has mean $a-b$. Indeed
+$\int_0^\infty P_a(s)\dd s=a$ and the other one-sided
+integral is $b$. Its variance is infinite except at $a=b=1$,
+by the two tails in \eqref{eq:as}.
+
+\section{The Schwarzian sign}
+
+Where $p\ne0$ put
+\[
+ h=-p'/p,\qquad Q=h'+\tfrac12 h^2=-\Sp f,\qquad
+ D=s h^2-2h-4p .
+\]
+From \eqref{eq:p} we obtain
+\begin{align}
+ s h'&=s h^2-(B+2)h+2(1-p),\label{eq:h}\\
+ s Q&=\tfrac32s h^2-(B+2)h+2(1-p),\label{eq:q}\\
+ s Q'&=(\tfrac52s h-B-3)Q-\tfrac34 hD,\qquad
+ D'=(2s h-2)Q-hD.\label{eq:pair}
+\end{align}
+For example, differentiate \eqref{eq:q} using $B'=1-2p$
+and $p'=-hp$, then eliminate $h'$ by $Q$.
+The advantage of \eqref{eq:pair} is that it is homogeneous
+in $Q,D$. They cannot vanish together on a connected interval
+with $s p\ne0$ where the solution is nonzero somewhere.
+At zero,
+\[
+ Q(0)=\frac{6b(a+1)}{n(n+1)^2(n+2)}>0,\qquad D(0)<0.
+\]
+At $+\infty$, for $d\ne0$, \eqref{eq:as} gives
+\[
+ |p|^{-1/2}=\frac1{\sqrt{|ad|}}
+ \left(s-r+\frac{3(a+1)(d-1)}{2s}+O(s^{-2})\right).
+\]
+Consequently
+\begin{equation}\label{eq:qinf}
+ Q=6(a+1)(d-1)s^{-4}+O(s^{-5}) \quad(d\ne0),\qquad
+ Q\longrightarrow\tfrac12 \quad(d=0).
+\end{equation}
+Here we used $Q=2(|p|^{-1/2})''/|p|^{-1/2}$.
+The leading term vanishes for $d=1$. Our sign argument
+will cover this value directly.
+
+\subsection{An identity at the boundary}
+Suppose $s>0$, $p\ne0$, $h>0$ and $D=0$. Put $q=s Q$.
+Then
+\begin{align}
+ \ell h&=p(2-q),\label{eq:l}\\
+ 0&=-(d-1)(dh^2+4p)
+ +q\left[\big((2d-1)p-d\big)h-4p+p(1-p)q\right].
+ \label{eq:elim}
+\end{align}
+Indeed \eqref{eq:p} gives $\ell=p(B+1-s h)$, and
+\eqref{eq:f} gives $(d+\ell)(B-d-\ell)=s(d+p)$.
+Replace $s h^2$ by $2h+4p$ and $Bh$ by $h+4p+2-q$
+from \eqref{eq:q}. This gives \eqref{eq:l} and then
+\eqref{eq:elim} after multiplication by $h^2$.
+
+\begin{lemma}\label{lem:axes}
+Under these boundary conditions the following pairs of signs
+are impossible.
+\begin{enumerate}
+\item $d\ge1$ and $q>0$.
+\item $-1<d<1$ and $q<0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $d\ge1$, $p>0$ and $\ell>0$ by Lemma~\ref{lem:sign}
+and the limit of $f$. Hence $q<2$. If $0<q<2$ then
+$-4p+p(1-p)q<0$. For $p\le1/2$ the coefficient of $h$
+in the bracket of \eqref{eq:elim} is negative, giving a
+contradiction. For $p>1/2$ this coefficient is at most $d-1$.
+The right side is strictly less than
+\[
+ (d-1)(-dh^2+q h-4p)\le(d-1)(q^2/(4d)-4p)\le0.
+\]
+
+For $0\le d<1$, $p>0$ and $(2d-1)p-d<0$.
+If $q<0$ the bracket is negative and the whole expression
+is positive. For $d<0$ and $p<0$, the term outside the
+bracket is negative and the bracket positive when $q<0$.
+
+It remains to consider $d<0$, $p>0$, $q<0$.
+Set $e=-d$ and keep $h,p,q$ fixed. As a polynomial in $e$,
+the right side $G(e)$ of \eqref{eq:elim} is strictly concave,
+with $G(0)>0$. Its unique positive zero must be $e$.
+By \eqref{eq:l}, $\ell>0$, and direct substitution gives
+\[
+ G(\ell)=\frac{2p(h+2p)}h (2-q-h).
+\]
+On the other hand $2-q-h=h(\ell/p-1)$ has the sign
+of $\ell-e$ by \eqref{eq:f}, since $m-f=\ell-e$.
+A strictly concave quadratic positive at zero and vanishing
+at $e>0$ has the opposite sign at each positive $\ell\ne e$.
+Thus $\ell=e$, $f=m>0$, $p=\ell$ and $h=2-q>2$.
+But \eqref{eq:p} gives $h=(s-m)/s<1$ there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sch}]
+First take $s>0$, $b\ge1$. Here $0<p<1$ and $h>0$.
+For $d\ge1$ start with $Q>0,D<0$. A first zero of $Q$
+with $D<0$ would have $Q'>0$ by \eqref{eq:pair}. A first
+zero of $D$ with $Q>0$ is excluded by Lemma~\ref{lem:axes},
+and a simultaneous zero is impossible. Hence $Q$ stays positive.
+
+For $0\le d<1$ any first zero of $Q$ must have $D>0$,
+so $Q'<0$. Thereafter $D$ cannot vanish while $Q<0$
+by Lemma~\ref{lem:axes}. Thus $Q$ cannot return to zero.
+By \eqref{eq:qinf} there is no crossing for $d=0$ and exactly
+one for $0<d<1$.
+
+For $-1<d<0$ the same one-way crossing argument holds
+on $(0,s_0)$. At $s_0$ we have
+$Q=3/(2(s-s_0)^2)+O(|s-s_0|^{-1})$ by simplicity.
+Consequently $Q$ stays positive up to this pole.
+On $(s_0,s_1)$ we have $p<0$, $h<0$ and $D>0$.
+A zero of $Q$ would have $Q'>0$, impossible for a first
+zero after the pole. At $s_1$, $h=0$ gives $Q>0$ by
+\eqref{eq:q}. On $(s_1,\infty)$ we again have $h>0$,
+and the same one-way argument with Lemma~\ref{lem:axes}
+and \eqref{eq:qinf} gives exactly one simple crossing.
+
+Finally let $s<0$. By reflection $p>0$. Where $h>0$
+we have $D<0$, so at any zero of $Q$ there, $Q'<0$.
+This region is an interval reaching zero by Lemma~\ref{lem:sign}
+and reflection, so $Q(0)>0$ excludes every such zero.
+For $a\ge1$ this finishes the proof. For $a<1$ there is
+one point with $h=0$, and there $p>1$ so $Q>0$.
+To its left $h<0$, $p>1$ and $|s|>1$. Thus
+$D\le1/|s|-4p<0$. Every zero of $Q$ here has $Q'>0$.
+There must be one, since at $s=-x$ as $x\to+\infty$,
+\[
+ p=1+b(1-a)/x^2+O(x^{-3}),\qquad
+ Q=-6b(1-a)/x^4+O(x^{-5})
+\]
+by reflection and \eqref{eq:as}.
+\end{proof}
+
+\section{Comparing derivatives on the positive half-line}
+
+Let $0<a<c\le m$ and $s>0$. Use subscripts for the choice of
+first parameter and write $\Delta f=f_c-f_a$, $\Delta p=p_c-p_a$.
+Subtracting \eqref{eq:f} gives
+\begin{equation}\label{eq:gap}
+ u=\frac{\Delta f}{c-a},\qquad
+ u'=1-Hu,\qquad H=1+\frac{m-f_a-f_c}{s}.
+\end{equation}
+We have $u>0$ since $u(0)=0$, $u'(0)=1/n$ and $u'=1$
+at any positive zero. Define
+\[
+ K=(\log R)'=h_a-h_c,\qquad Z=\Delta p-h_a\Delta f,\qquad
+ G=h_a'+2h_a^2=Q_a+\tfrac32 h_a^2.
+\]
+Equation \eqref{eq:h} implies
+\begin{equation}\label{eq:K}
+ s K'=(s(h_a+h_c)-B_c-2)K+2Z,\qquad
+ Z'=p_c K-2h_a Z-G\Delta f .
+\end{equation}
+By \eqref{eq:origin}, $K(0)=2(c-a)/(n(n+1))>0$.
+For $c<m$,
+\begin{equation}\label{eq:R}
+ R=\frac{c(m-c)}{a(m-a)}
+       \left(1+\frac{4(c-a)}s+O(s^{-2})\right),
+\end{equation}
+with a differentiated expansion by \eqref{eq:as}. When $c=m$
+the numerator decays exponentially and $K\to-1$.
+Hence $K$ is eventually negative in either case.
+
+As long as $G>0$, a first zero of $K$ must have $Z<0$.
+Indeed $Z\le0$ there, and equality would imply $K'=0$,
+$K''<0$ by \eqref{eq:K}, contradicting positivity on the
+left. After the first zero both $K,Z$ stay negative as long
+as $G>0$, again by \eqref{eq:K}.
+This already proves the positive half-line assertion if
+$m-a\ge1$ by Theorem~\ref{thm:sch}.
+
+\subsection{When the Schwarzian changes sign}
+It remains to treat $0<d=m-a<1$. If $G$ has a first zero
+at $s_*$, we prove that
+\begin{equation}\label{eq:after}
+ Y=s h_a>2,\qquad s-Y>m\qquad(s\ge s_*).
+\end{equation}
+For this argument omit the subscript $a$. At $s_*$, $Q<0$.
+We saw in the proof of Theorem~\ref{thm:sch} that from this
+point on $Q<0$ and $D>0$. Thus
+\begin{equation}\label{eq:Y}
+ Y(Y-2)>4sp
+\end{equation}
+throughout, giving the first assertion.
+
+Put $U=m-f$, $V=s-f$, $E=B-Y=U+V-Y$.
+Both $U,V$ are positive. Equations \eqref{eq:f}--\eqref{eq:p}
+give
+\[
+ spE=fU,\qquad p=\frac{U-d}{E+1},\qquad
+ sp=\frac{UV(U-d)}{U+dE}.
+\]
+For the last identity, use $s=f+V$ in the first two.
+At $s_*$ we have
+$0=sG=(2Y-E-2)h+2(1-p)$, so $E>2Y-2$.
+Suppose $s-Y\le m$, equivalently $E\le2U$.
+If $U\le E$ then $V\ge Y$ and $U>Y-1$. Hence
+$4sp\ge4V(U-d)/3>Y(Y-2)$, contrary to \eqref{eq:Y}.
+If $U>E$, $p<1$ gives $V>Y-1-d>Y-2$ and
+$U-d>2Y-3$. Thus $4sp>2V(U-d)>Y(Y-2)$, again impossible.
+This proves the second inequality at $s_*$.
+At a subsequent equality $s-Y=m$ we would have $E=2U$,
+$sp=f/2$ and, by \eqref{eq:h},
+\[
+ s(1-Y')=-s+2sp+(E+1)Y=(2Y-1)U>0.
+\]
+This excludes a return to equality, proving \eqref{eq:after}.
+
+Now at any zero of $K$ with $s\ge s_*$ put $C=m+s-Y$.
+Since $h_c=h_a$ there, for $l=a,c$ we have
+\[
+ s p_l=\frac{f_l(m-f_l)}{C-2 f_l}.
+\]
+Subtract these two equations to get
+\[
+ \frac{s Z}{\Delta f}=
+ \frac12\left(1-2Y+
+ \frac{C(2m-C)}{(C-2f_a)(C-2f_c)}\right)<0,
+\]
+because $C>2m$ by \eqref{eq:after}. Thus here as well every
+possible zero after $s_*$ is a strict downward crossing.
+Combined with the first part of the proof, this proves existence,
+uniqueness and nondegeneracy of $s_+$ in all cases.
+
+\section{The quotient on the negative half-line}
+
+Reflection changes a ratio of survival functions into a
+ratio of distribution functions. We need one further property
+of a single member of the family.
+
+\begin{lemma}\label{lem:bar}
+For any $a>0$, $b\ge1$, and $x>0$ evaluate $p,h,B$ at $x$
+and put
+\begin{equation}\label{eq:bar}
+ F=\frac{1-p}{h},\quad z=F-1,\quad
+ u=\frac{x}{F},\quad w=u p,\quad
+ \theta=\frac{u}{1+2w},\quad J=F'+p,\quad N=z(\theta-2)+w.
+\end{equation}
+Then $F>1$, and $J\le0$ implies $N>0$.
+\end{lemma}
+
+We first deduce the ratio theorem, then prove the lemma.
+Set $A=n-c$, $C=n-a$, so $1\le A<C\le m$.
+Here and below the prime on a function of $x$ is its $x$ derivative.
+Write
+\[
+ p_l=P_l(x),\quad H_l=\frac{-p_l'}{1-p_l},\quad
+ \Delta=f_C(x)-f_A(x)>0,\quad V=-\frac{\Delta'}{\Delta}.
+\]
+The derivative of $\log R$ in its original argument at $-x$ is
+$H_C-H_A$ by \eqref{eq:reflect}. We have
+\[
+ x H_l'=-x H_l^2-(B_l+2)H_l+2p_l,
+\]
+by \eqref{eq:p}, so
+\begin{equation}\label{eq:negative}
+ x(H_C-H_A)'=-\big(x(H_C+H_A)+B_C+2\big)(H_C-H_A)
+                  +2\Delta(H_A-V).
+\end{equation}
+The difference $H_C-H_A$ starts at $2(C-A)/(n(n+1))>0$.
+
+If $A+C\le m$, the positive half-line result for $p_C/p_A$
+and \eqref{eq:R} imply $p_C>p_A$ everywhere on $x>0$.
+Then $V<0$, and \eqref{eq:negative} keeps $H_C-H_A$ positive.
+If $A+C>m$, the same result gives a unique crossing from
+$p_C>p_A$ to $p_C<p_A$ and strict decrease of $p_C/p_A$
+through and after it. This includes $C=m$ by the exponential
+estimate. Now $V$ becomes positive at the crossing, and
+\[
+ V\sim (A+C-m)/x^2,\qquad H_A\sim2A(m-A)/x^3
+\]
+by \eqref{eq:as}, including the same endpoint case.
+We show that $V-H_A$ crosses zero exactly once.
+
+Use the letters of Lemma~\ref{lem:bar} for the lower label $A$.
+In particular $H_A=p/F=w/x$. At any equality $V=H_A$
+we have
+\[
+ \frac{V}{H_A}=\frac{F(1-p_C/p_A)}{\Delta},\qquad
+ \left(\log\frac{V}{H_A}\right)'
+      >\frac{F'}{F}+V=\frac{J}{F}.
+\]
+Thus any such crossing is strictly upward if $J\ge0$.
+Here is the reason for the second sign in Lemma~\ref{lem:bar}.
+Subtract the two equations \eqref{eq:f} as in \eqref{eq:gap}
+and differentiate to obtain
+\[
+ x V'=x V^2-(x+m-f_A-f_C)V+
+             \frac{f_A+f_C-m}{x}-p_A-p_C .
+\]
+At $V=H_A$ use $p_C=p_A-H_A\Delta$ to get
+\begin{align}
+ x^2(V'-H_A')&=2w^2+2w+x-B_A-4xp_A+(1+2w)\Delta\notag\\
+             &=(1+2w)(N+\Delta)-uJ.\label{eq:Vdiff}
+\end{align}
+The last line follows from
+$xF'=(B_A+2)F-2F^2-x(1-2p_A)$, a consequence of
+\eqref{eq:h}. Lemma~\ref{lem:bar} makes \eqref{eq:Vdiff}
+strictly positive also when $J<0$. This proves the claim.
+
+Thus the forcing in \eqref{eq:negative} changes sign just once,
+from positive to negative. The difference $H_C-H_A$ is positive
+up to and including this change, by an integrating factor
+starting at any sufficiently small positive $x$. It is eventually
+negative, since $C(m-C)<A(m-A)$ gives the reversed leading
+density coefficients, with exponential decay for $C=m$.
+It therefore crosses zero exactly once, strictly downwards.
+Since $A+C>m$ means $a+c<n+1$, reversing $x$ proves the
+negative half-line assertion. The limits already computed give
+\eqref{eq:bounds} and finish the proof of Theorem~\ref{thm:ratio}.
+
+\subsection{Proof of the single-function lemma}
+For clarity we give the algebraic sign check in full.
+Write $\Dop=x\,\dd/\dd x$. The equation
+\begin{equation}\label{eq:F}
+ \Dop F=(B+2)F-2F^2-x(1-2p)
+\end{equation}
+at $F=1$ has right side $m-2f+2xp$, which decreases
+strictly since $p'<0$. We have $F(0)=(n+1)/2>1$
+and $F>1$ eventually, because $F\sim x/2$ for $b>1$
+and $F=1+a/x+O(x^{-2})$ for $b=1$. The latter follows
+by differentiating the formula for $\ell$ at $d=0$.
+A first contact with one would have $F'\le0$ and all later
+contacts would have $F'<0$. In case of tangency, differentiating
+\eqref{eq:F} there gives $F''=2p'<0$.
+This contradicts the eventual behavior, proving $z>0$.
+
+Set $B_0=2z+3$, $U=uJ$. Direct differentiation gives
+\begin{align}
+ \Dop w&=w(1-U+2w-u),&
+ \Dop z&=(1+z)(U-w),\notag\\
+ \Dop\theta&=\theta(1-w+2w\theta-\theta J),&
+ B&=U+2z+u-3w,\label{eq:system}\\
+ \Dop J&=(U-B_0-4w+u)J+z+3w/\theta-4w.\notag
+\end{align}
+For the last line differentiate \eqref{eq:F}, using $p'=-hp$
+and $B'=1-2p$, before eliminating $B$.
+Consider the auxiliary function
+\[
+ \Phi=2B_0 J+N .
+\]
+At zero $N=-2z<0$, $J=(z+3p)/(2z+3)>0$ by
+\eqref{eq:origin}, and $\Phi=6p>0$.
+
+The boundary signs needed for the proof are
+\begin{align}
+ N=0,\quad J\le0&\quad\Longrightarrow\quad \Dop N>0,\label{eq:bdn}\\
+ \Phi=0,\quad N\le0&\quad\Longrightarrow\quad \Dop\Phi>0.
+ \label{eq:bdp}
+\end{align}
+In both cases $0<\theta<2$ since $w,z>0$.
+Put $\theta=2t/(1+t)$ with $t>0$.
+For \eqref{eq:bdn}, the coefficient of $J$ in $\Dop N$ is
+$(\theta-2)(1+z)u-z\theta^2-wu<0$. At $J=0$ and
+$z=w/(2-\theta)$ we obtain
+\[
+ \Dop N=\frac{w}{1+t}\big(w(3t^2-2t+3)+t^2+3\big)>0.
+\]
+
+For \eqref{eq:bdp} substitute
+\[
+ r=-N\ge0,\qquad z=(w+r)(1+t)/2,\qquad J=r/(2B_0).
+\]
+Table~\ref{tab:check} gives the coefficients of $w^i r^j$ in
+\begin{equation}\label{eq:poly}
+ \tfrac12\theta B_0^2(1+t)^4
+ \big(2B_0\Dop J+4J\Dop z+(\theta-2)\Dop z+
+                        z\Dop\theta+\Dop w\big)
+\end{equation}
+after this substitution in \eqref{eq:system}. The expression in
+parentheses is $\Dop\Phi$. In each row the coefficient is
+$(1+t)^k\sum_l c_l t^l$. The table has no constant row and
+all unlisted coefficients vanish.
+
+\begin{table}[ht]
+\caption{Coefficients for the boundary sign in \eqref{eq:bdp}.
+Power coefficients are in increasing order.}\label{tab:check}
+\centering\small
+\begin{tabular}{cccc@{\hspace{2em}}cccc}
+\toprule
+$i$&$j$&$k$&$(c_0,c_1,\ldots)$&$i$&$j$&$k$&$(c_0,c_1,\ldots)$\\
+\midrule
+0&1&1&$(0,0,48,90,36)$&2&0&2&$(81,99,-108,-21,33)$\\
+0&2&2&$(0,0,45,75,33)$&2&1&2&$(54,91,-52,-50,53,30)$\\
+0&3&3&$(0,0,13,21,10)$&2&2&3&$(9,10,-14,-4,15,6)$\\
+0&4&6&$(0,0,1)$&3&0&3&$(27,39,-45,1,10)$\\
+1&0&2&$(81,0,-81,36)$&3&1&3&$(9,17,-12,-11,9,4)$\\
+1&1&1&$(81,120,-32,-5,120,66)$&4&0&4&$(3,5,-6,1,1)$\\
+1&2&3&$(27,-2,-15,43,30)$&1&3&3&$(3,1,-2,5,11,4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All fourteen polynomials in the table are positive on $t>0$.
+For a short arithmetic check, set $d_0=\max\{l:c_l\ne0\}$.
+For each $0\le h\le d_0$ the following two sums are nonnegative
+by substitution of the listed integers.
+\[
+ \sum_{l\le h}c_l 3^l 2^{d_0-l}\binom{d_0-l}{h-l},\qquad
+ \sum_{l\ge h}c_l 3^{l-h}2^{d_0-l+h}\binom{l}{h}.
+\]
+These are the coefficients after substituting
+$t=3v/(2+2v)$ and $t=3/2+v$, respectively, and clearing
+the denominators by $2^{d_0}(1+v)^{d_0}$ and $2^{d_0}$.
+Each list has a positive entry, and the second list has a
+positive constant. This covers both intervals and the common
+boundary $3/2$. Since $w>0$, the row $i=1,j=0$ alone gives
+strictness in \eqref{eq:poly}, proving \eqref{eq:bdp}.
+
+To conclude, a first point with $N\le0,J\le0$ cannot have
+$N=0,J<0$ by \eqref{eq:bdn}. If $N<0$ at such a point,
+$\Phi$ must reach zero while $N\le0$ on the interval from
+the last entry into $N<0$, where $\Phi$ started positive.
+This contradicts \eqref{eq:bdp}. At simultaneous equality
+\eqref{eq:bdn} gives $N<0$ just to the left, and the same
+argument applies up to equality. This proves Lemma~\ref{lem:bar}.
+\qed
+
+\section{The limit of two equal parameters}
+
+The local sensitivity in the shape parameter has the same
+extremum counts. Here the differentiation in $a$ keeps $n$
+fixed, so $b$ varies with $a$.
+
+\begin{corollary}\label{cor:local}
+For $1<a<n-1$ put $L(s)=\partial_a\log P_a(s)$.
+It has exactly one critical point on $s>0$, a maximum,
+and has exactly one critical point on $s<0$, a minimum,
+if $2a<n+1$. Otherwise it is strictly increasing on $s<0$.
+All these extrema are nondegenerate.
+There is a single positive zero of $L$ if $2a>n-1$,
+and a single negative zero if $2a<n+1$, with no other zeros.
+\end{corollary}
+\begin{proof}
+All shape derivatives used here pass through the beta integral.
+They also pass through the expansions \eqref{eq:as}, since a
+shape derivative inserts only logarithms at the two endpoints.
+One can expand to an additional order to absorb a logarithm
+in the remainder.
+
+On the positive half-line divide $K,Z,\Delta f,\Delta p$
+in \eqref{eq:K} by $c-a$ and let $c\downarrow a$.
+They become $L'$, $\partial_a p-h\partial_a f$,
+$\partial_a f$ and $\partial_a p$, respectively.
+Equation \eqref{eq:gap} gives $\partial_a f>0$ by the same
+zero argument. We have $L'(0)=2/(n(n+1))$,
+$L'=-4/s^2+O(s^{-3})$ at infinity, and \eqref{eq:after}
+depends only on $a$. In the last sign check of Section 4
+the difference quotient of $v(m-v)/(C-2v)$ becomes its ordinary
+derivative, with the same strict sign after subtraction of $Y$.
+Indeed differentiation of $sp=f(m-f)/(B-sh)$ in the shape
+holds with $h$ stationary at a zero of $L'$. This proves
+the asserted positive maximum. The positive zero criterion
+follows from $L(0)=1/a$ and the limit $1/a-1/(m-a)$.
+
+On the reflected half-line take $A=n-a$ and write $L_A$
+for the same sensitivity at $A$. In \eqref{eq:negative}
+divide the difference and $\Delta$ by $C-A$ before letting
+$C\downarrow A$. The new difference is $\partial_A H_A$,
+which equals $L'(-x)$ by reflection. Now
+$V=-\partial_A p_A/\partial_A f_A$. When $2A\le m$
+this is negative. When $2A>m$, it changes from negative
+to positive exactly once and is asymptotic to $(2A-m)/x^2$.
+On the latter interval $V/H_A=F(-L_A)/\partial_A f_A$,
+where $-L_A$ has strictly positive derivative by the positive
+half-line result. Thus the strict logarithmic derivative test
+still applies and \eqref{eq:Vdiff} holds with the term
+$(1+2w)\Delta$ omitted. Lemma~\ref{lem:bar} still gives
+strictness. The limiting difference starts positive, and
+for $2A>m$ is eventually negative by
+$\partial_A H_A\sim 2(m-2A)/x^3$.
+The proof using \eqref{eq:negative} is unchanged.
+Lastly $L(-\infty)=0$ by reflection. This proves the
+negative zero criterion as well.
+\end{proof}
+
+\section{How the zeros and extrema escape}
+
+There are two different scales at the boundaries of these
+classifications. We give locations in the original tilt
+coordinate. In this section subscripts $(a,b)$ specify both
+parameters when $n$ varies.
+
+\subsection{The two ratio boundaries}
+Fix $1\le A<C$ and let $m=A+C-\epsilon$, $n=m+1$,
+where $\epsilon>0$ tends to zero.
+For the pair $a=A,c=C$ the positive crossing $x_0$ tends to
+infinity. For the reflected pair $a=n-C,c=n-A$ the negative
+crossing is $-x_0$. Write $-x_1$ for the negative minimum
+location for this reflected pair.
+
+\begin{proposition}\label{prop:ex}
+Put $B_*=AC$ and $S=A+C$. Then
+\begin{align}
+ x_0&=4B_*/\epsilon+\tfrac52-2S+O(\epsilon),\notag\\
+ x_1&=6B_*/\epsilon+3-3S+O(\epsilon),\label{eq:far}\\
+ 1-\frac{P_{n-A}(-x_1)}{P_{n-C}(-x_1)}
+   &\sim \frac{(C-A)\epsilon^3}{108 B_*^2}.\notag
+\end{align}
+The first two formulas extend to $C=A>1$ with the zero and
+minimum interpreted as in Corollary~\ref{cor:local}.
+\end{proposition}
+\begin{proof}
+Let $D(x)=(P_C(x)-P_A(x))/(C-A)$, taking a shape derivative
+in the equal-parameter case. Using \eqref{eq:as} through the
+term of order $x^{-4}$ in $p$ gives
+\[
+ x^2 D(x)=-\epsilon+
+ \frac{4B_*-2\epsilon(1+S+\epsilon)}{x}
+ +\frac{18B_*+O(\epsilon)}{x^2}+O(x^{-3}).
+\]
+The remainders are uniform here and differentiable in $x$
+with the corresponding extra decay, by the integral proof
+of \eqref{eq:as}. For the reflected pair the ratio equals
+$1+(C-A)D(x)/(1-P_C(x))$. In the equal-parameter case the
+corresponding sensitivity is $D(x)/(1-P_C(x))$.
+Consequently
+\[
+ x^3\left(\frac{D(x)}{1-P_C(x)}\right)'
+ =2\epsilon-\frac{12B_*-6\epsilon(1+S+\epsilon)}x
+ -\frac{72B_*+O(\epsilon)}{x^2}+O(x^{-3}).
+\]
+With $v=\epsilon x$, dividing each display by $\epsilon$
+gives a simple limiting zero at $4B_*$ and $6B_*$ respectively,
+with local $C^1$ convergence. The first corrections in
+\eqref{eq:far} follow by substitution and the mean value theorem.
+The uniqueness results identify the zeros. Substitution of
+$x_1$ into the first display gives the last assertion.
+\end{proof}
+
+\subsection{The Schwarzian boundaries}
+Here the scale is logarithmic. Fix $\alpha>0$ and put
+$L=\log(1/\epsilon)$. For $k,C>0$ write
+\[
+ X(k,C)=L+(\alpha+k)\log L-\log C .
+\]
+
+\begin{theorem}\label{thm:escape}
+Each location in Table~\ref{tab:far}, in absolute value, equals
+\begin{equation}\label{eq:escape}
+ X(k,C)+O_\alpha((\log L)/L)
+ \qquad(\epsilon\downarrow0).
+\end{equation}
+In particular, as $b$ tends to one from below, the distance
+between the positive pole and the positive zero of the
+Schwarzian tends to infinity like $4\log L$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{Locations tending to infinity. The pole is a zero of
+$p$, and $Q=-\Sp f$.}\label{tab:far}
+\begin{tabular}{llcl}
+\toprule
+$(a,b)$ & Location & $k$ & $C$\\
+\midrule
+$(\alpha,1+\epsilon)$ & positive zero of $Q$ & 2 & $2\Gamma(\alpha+1)$\\
+$(\alpha,1-\epsilon)$ & positive zero of $p$ & 2 & $\Gamma(\alpha+1)$\\
+$(\alpha,1-\epsilon)$ & positive zero of $p'$ & 3 & $2\Gamma(\alpha+1)$\\
+$(1-\epsilon,\alpha)$ & negative zero of $Q$ & 4 & $6\Gamma(\alpha+1)$\\
+$(\alpha,2-\epsilon)$ & positive zero of $Q$ & 5 & $6\Gamma(\alpha+2)$\\
+$(\alpha,1-\epsilon)$ & positive zero of $Q$ & 6 & $6\Gamma(\alpha+2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Use the positive variable $x$ and abbreviate
+$E=p_{\alpha,1}(x)$. The incomplete gamma formula in
+Section 2 gives, for $j=0,1,2$,
+\[
+ E^{(j)}=(-1)^j e^{-x} x^\alpha
+            \Gamma(\alpha)^{-1}(1+O(x^{-1})).
+\]
+For $|\delta|\le1/2$, $\delta\ne0$, write
+\[
+ p_{\alpha,1+\delta}=E+\delta U_\delta,\qquad
+ U_\delta=\alpha x^{-2}(1+O(x^{-1})).
+\]
+All the algebraic terms of $p$ in \eqref{eq:as} contain the
+factor $d=\delta$. After subtraction of $E$, division by
+$\delta$ preserves the full expansion and differentiated
+error bounds uniformly. Indeed the beta integral proof permits
+a derivative in $b$ on this compact interval. The derivative
+of the integrand inserts $\log(1-v)$, analytic at $v=0$ and
+integrable against the endpoint weights. Apply the mean value
+theorem to each remainder.
+
+Write $\mathcal Q(g)=\tfrac32(g'/g)^2-g''/g$ for a nonzero
+function $g$. In this notation $Q=\mathcal Q(p)$. Using the
+first three terms of $U_\delta$ as for \eqref{eq:qinf},
+\begin{equation}\label{eq:U}
+ \mathcal Q(U_\delta)=6(\alpha+1)(\delta-1)x^{-4}
+                              +O(x^{-5}).
+\end{equation}
+Let $\rho=E/(\epsilon U_\delta)$ with
+$\delta=\epsilon$ or $-\epsilon$ as appropriate.
+For $x=X(k,C)+v$, $|v|\le1$, we have
+\begin{equation}\label{eq:rho}
+ \rho=\frac{Ce^{-v}}{\Gamma(\alpha+1)}x^{2-k}
+          \big(1+O((\log L)/L)\big).
+\end{equation}
+
+For the first row of Table~\ref{tab:far},
+\[
+ \mathcal Q(E+\epsilon U_\epsilon)
+ =\frac{\rho(\rho-2)}{2(1+\rho)^2}+O(x^{-1})
+\]
+since $\rho$ stays bounded and bounded away from zero.
+For the second row use $p/(\epsilon U_{-\epsilon})=\rho-1$.
+For the third row,
+$x p'/(\epsilon U_{-\epsilon})=2-x\rho+O(x^{-1})$.
+These give the first three values of $C$.
+
+For the fourth row put $p_*=E-\epsilon U_{-\epsilon}$.
+By reflection,
+\[
+ Q_{1-\epsilon,\alpha}(-x)=
+ \frac{p_*''}{1-p_*}+\frac32\left(\frac{p_*'}{1-p_*}\right)^2.
+\]
+Multiplying by $x^2/(\epsilon U_{-\epsilon})$ gives
+$x^2\rho-6+O(x^{-1})$ in the indicated window.
+
+The fifth row involves a different exponentially small term.
+At $b=2$, up to a positive constant, the beta integral is
+\[
+ x^{-\alpha}\left(1-\frac{\alpha}x+
+ \frac{e^{-x}x^{\alpha-2}}{\Gamma(\alpha)}
+       \int_0^\infty v(1+v/x)^{\alpha-1} e^{-v}\dd v\right).
+\]
+Extend the affine weight to infinity and subtract its tail
+to see this identity. The integral is $1+O(x^{-1})$, with
+differentiable expansion by dominated differentiation in $1/x$.
+Thus
+\[
+ p_{\alpha,2}=\frac{\alpha}{(x-\alpha)^2}-
+   \frac{e^{-x}x^{\alpha-1}}{\Gamma(\alpha)}(1+O(x^{-1})).
+\]
+In the last term each of the next two derivatives has the
+same leading magnitude with alternating sign.
+The rational term alone has $\mathcal Q=0$, so
+\[
+ Q_{\alpha,2}(x)=
+   \frac{e^{-x}x^{\alpha+1}}{\Gamma(\alpha+1)}(1+O(x^{-1})).
+\]
+The expansion \eqref{eq:qinf} can be differentiated in $b$
+near two, uniformly, by the same integral argument. Therefore
+\[
+ Q_{\alpha,2-\epsilon}(x)=Q_{\alpha,2}(x)
+           -\epsilon\big(6(\alpha+1)x^{-4}+O(x^{-5})\big).
+\]
+After multiplying by $x^4/\epsilon$ the fifth row follows.
+
+Finally, for $k=6$ we have $\rho=O(x^{-4})$.
+Expansion of the two quotients in $\mathcal Q$ gives
+\[
+ \mathcal Q(E-\epsilon U_{-\epsilon})=
+ \mathcal Q(U_{-\epsilon})+\rho+
+                     O(\rho/x+\rho^2).
+\]
+Together with \eqref{eq:U} and \eqref{eq:rho}, this yields
+the last row after multiplying by $x^4$.
+In each case the indicated normalization gives a function
+of $v$ with a simple limiting zero at $v=0$ and uniform error
+$O((\log L)/L)$ on $[-1,1]$. Testing at both signs of a
+sufficiently large multiple of this error and using the
+uniqueness theorems proves \eqref{eq:escape}.
+\end{proof}
+
+\section{Examples and checks}
+
+At $a=1$ the boundary cases $b=1$ and $b=2$ have different
+tails, yet both give the same strict Schwarzian sign.
+Figure~\ref{fig:beta} shows how the sign changes between them.
+For $n=4$ the pair $(1,3)$ has two crossings at opposite
+arguments by reflection. The pairs $(1,2)$ and $(2,3)$ each
+have a single crossing, on opposite sides of zero.
+
+
+\begin{figure}[ht]
+\centering
+\definecolor{navy}{HTML}{23487A}
+\definecolor{rust}{HTML}{A83D23}
+\definecolor{teal}{HTML}{006A69}
+\begin{tikzpicture}[x=0.356cm,y=4.7cm,font=\scriptsize,
+ every path/.style={line join=round,line cap=round}]
+ \node at (9,.725) {\small Scaled $-\Sp f$ at $a=1$};
+ \foreach \y in {-.2,.2,.4,.6}
+   \draw[black!13] (0,\y) node[left,text=black] {$\y$} -- (18,\y);
+ \draw[black!55] (0,-.24) -- (0,.65) (0,0) node[left,text=black] {$0$} -- (18,0);
+ \foreach \x in {0,3,...,18}
+   \draw[black!45] (\x,-.235) -- (\x,-.25) node[below,text=black] {$\x$};
+ \node at (9,-.37) {$s$};
+\draw[navy,line width=.9pt] plot coordinates {
+% beta points bone
+(0,0.15000) (0.25,0.23070) (0.5,0.31670) (0.75,0.39863) (1,0.46912) (1.25,0.52431)
+(1.5,0.56381) (1.75,0.58948) (2,0.60413) (2.25,0.61066) (2.5,0.61154) (2.75,0.60871)
+(3,0.60360) (3.25,0.59723) (3.5,0.59027) (3.75,0.58317) (4,0.57623) (4.25,0.56962)
+(4.5,0.56344) (4.75,0.55772) (5,0.55248) (5.25,0.54771) (5.5,0.54339) (5.75,0.53949)
+(6,0.53598) (6.25,0.53282) (6.5,0.52997) (6.75,0.52742) (7,0.52513) (7.25,0.52307)
+(7.5,0.52121) (7.75,0.51955) (8,0.51804) (8.25,0.51669) (8.5,0.51546) (8.75,0.51435)
+(9,0.51335) (9.25,0.51244) (9.5,0.51161) (9.75,0.51085) (10,0.51016) (10.25,0.50953)
+(10.5,0.50896) (10.75,0.50843) (11,0.50795) (11.25,0.50750) (11.5,0.50709) (11.75,0.50671)
+(12,0.50636) (12.25,0.50603) (12.5,0.50573) (12.75,0.50545) (13,0.50519) (13.25,0.50495)
+(13.5,0.50472) (13.75,0.50451) (14,0.50431) (14.25,0.50413) (14.5,0.50395) (14.75,0.50379)
+(15,0.50363) (15.25,0.50349) (15.5,0.50335) (15.75,0.50322) (16,0.50310) (16.25,0.50299)
+(16.5,0.50288) (16.75,0.50278) (17,0.50268) (17.25,0.50259) (17.5,0.50250) (17.75,0.50241)
+(18,0.50234)
+% end points
+};
+\draw[rust,line width=1pt] plot coordinates {
+% beta points bsmall
+(0,0.14318) (0.25,0.21820) (0.5,0.29732) (0.75,0.37228) (1,0.43676) (1.25,0.48750)
+(1.5,0.52415) (1.75,0.54822) (2,0.56208) (2.25,0.56815) (2.5,0.56856) (2.75,0.56499)
+(3,0.55869) (3.25,0.55055) (3.5,0.54117) (3.75,0.53092) (4,0.52004) (4.25,0.50863)
+(4.5,0.49673) (4.75,0.48429) (5,0.47124) (5.25,0.45748) (5.5,0.44287) (5.75,0.42729)
+(6,0.41058) (6.25,0.39258) (6.5,0.37315) (6.75,0.35216) (7,0.32948) (7.25,0.30503)
+(7.5,0.27877) (7.75,0.25070) (8,0.22089) (8.25,0.18947) (8.5,0.15667) (8.75,0.12280)
+(9,0.08825) (9.25,0.05349) (9.5,0.01908) (9.75,-0.01441) (10,-0.04636) (10.25,-0.07617)
+(10.5,-0.10331) (10.75,-0.12730) (11,-0.14778) (11.25,-0.16452) (11.5,-0.17744) (11.75,-0.18656)
+(12,-0.19207) (12.25,-0.19424) (12.5,-0.19343) (12.75,-0.19004) (13,-0.18452) (13.25,-0.17730)
+(13.5,-0.16880) (13.75,-0.15942) (14,-0.14949) (14.25,-0.13931) (14.5,-0.12913) (14.75,-0.11915)
+(15,-0.10951) (15.25,-0.10032) (15.5,-0.09166) (15.75,-0.08357) (16,-0.07608) (16.25,-0.06919)
+(16.5,-0.06289) (16.75,-0.05715) (17,-0.05195) (17.25,-0.04726) (17.5,-0.04303) (17.75,-0.03923)
+(18,-0.03583)
+% end points
+};
+\draw[teal,line width=.9pt,densely dashed] plot coordinates {
+% beta points btwo
+(0,0.09000) (0.25,0.13156) (0.5,0.17393) (0.75,0.21383) (1,0.24890) (1.25,0.27785)
+(1.5,0.30029) (1.75,0.31647) (2,0.32700) (2.25,0.33264) (2.5,0.33419) (2.75,0.33238)
+(3,0.32783) (3.25,0.32109) (3.5,0.31259) (3.75,0.30271) (4,0.29173) (4.25,0.27990)
+(4.5,0.26744) (4.75,0.25451) (5,0.24126) (5.25,0.22783) (5.5,0.21434) (5.75,0.20089)
+(6,0.18758) (6.25,0.17449) (6.5,0.16170) (6.75,0.14929) (7,0.13730) (7.25,0.12581)
+(7.5,0.11484) (7.75,0.10444) (8,0.09463) (8.25,0.08543) (8.5,0.07684) (8.75,0.06887)
+(9,0.06151) (9.25,0.05475) (9.5,0.04856) (9.75,0.04294) (10,0.03784) (10.25,0.03325)
+(10.5,0.02913) (10.75,0.02544) (11,0.02216) (11.25,0.01924) (11.5,0.01667) (11.75,0.01440)
+(12,0.01242) (12.25,0.01068) (12.5,0.00916) (12.75,0.00784) (13,0.00670) (13.25,0.00571)
+(13.5,0.00486) (13.75,0.00413) (14,0.00350) (14.25,0.00296) (14.5,0.00250) (14.75,0.00211)
+(15,0.00178) (15.25,0.00149) (15.5,0.00125) (15.75,0.00105) (16,0.00088) (16.25,0.00074)
+(16.5,0.00061) (16.75,0.00051) (17,0.00043) (17.25,0.00036) (17.5,0.00030) (17.75,0.00025)
+(18,0.00020)
+% end points
+};
+ \node[navy,anchor=south] at (14,.52) {$b=1$};
+ \node[teal,anchor=south] at (14,.03) {$b=2$};
+ \node[rust,anchor=east] at (10.4,-.144) {$b=1.1$};
+\end{tikzpicture}\hspace{.12in}
+\begin{tikzpicture}[x=0.356cm,y=.817cm,font=\scriptsize,
+ every path/.style={line join=round,line cap=round}]
+ \node at (9,5.55) {\small Derivative ratios at $n=4$};
+ \foreach \y in {0,2,3,4,5}
+  \draw[black!13] (0,\y) node[left,text=black] {$\y$} -- (18,\y);
+ \draw[black!55] (0,0) -- (0,5.1) (0,0) -- (18,0);
+ \draw[black!55,dotted] (0,1) node[left,text=black] {$1$} -- (18,1);
+ \foreach \x in {0,3,...,18}
+   \draw[black!45] (\x,0) -- (\x,-.08) node[below,text=black] {$\x$};
+ \node at (9,-.76) {$s$};
+\draw[navy,line width=.9pt] plot coordinates {
+% beta points r21
+(0,2.00000) (0.25,2.04898) (0.5,2.09556) (0.75,2.13926) (1,2.17962) (1.25,2.21620)
+(1.5,2.24866) (1.75,2.27670) (2,2.30008) (2.25,2.31865) (2.5,2.33234) (2.75,2.34116)
+(3,2.34518) (3.25,2.34455) (3.5,2.33947) (3.75,2.33020) (4,2.31705) (4.25,2.30036)
+(4.5,2.28050) (4.75,2.25783) (5,2.23274) (5.25,2.20562) (5.5,2.17684) (5.75,2.14674)
+(6,2.11567) (6.25,2.08394) (6.5,2.05182) (6.75,2.01959) (7,1.98745) (7.25,1.95561)
+(7.5,1.92423) (7.75,1.89347) (8,1.86343) (8.25,1.83421) (8.5,1.80589) (8.75,1.77851)
+(9,1.75211) (9.25,1.72673) (9.5,1.70235) (9.75,1.67899) (10,1.65664) (10.25,1.63527)
+(10.5,1.61486) (10.75,1.59540) (11,1.57683) (11.25,1.55914) (11.5,1.54229) (11.75,1.52623)
+(12,1.51093) (12.25,1.49637) (12.5,1.48249) (12.75,1.46926) (13,1.45666) (13.25,1.44464)
+(13.5,1.43317) (13.75,1.42223) (14,1.41178) (14.25,1.40180) (14.5,1.39226) (14.75,1.38313)
+(15,1.37440) (15.25,1.36603) (15.5,1.35802) (15.75,1.35033) (16,1.34296) (16.25,1.33588)
+(16.5,1.32907) (16.75,1.32253) (17,1.31624) (17.25,1.31019) (17.5,1.30435) (17.75,1.29873)
+(18,1.29331)
+% end points
+};
+\draw[rust,line width=1pt] plot coordinates {
+% beta points r31
+(0,3.00000) (0.25,3.15167) (0.5,3.30574) (0.75,3.46068) (1,3.61468) (1.25,3.76575)
+(1.5,3.91168) (1.75,4.05015) (2,4.17870) (2.25,4.29486) (2.5,4.39620) (2.75,4.48041)
+(3,4.54538) (3.25,4.58928) (3.5,4.61066) (3.75,4.60847) (4,4.58216) (4.25,4.53167)
+(4.5,4.45747) (4.75,4.36052) (5,4.24227) (5.25,4.10456) (5.5,3.94961) (5.75,3.77990)
+(6,3.59808) (6.25,3.40692) (6.5,3.20920) (6.75,3.00759) (7,2.80468) (7.25,2.60282)
+(7.5,2.40416) (7.75,2.21054) (8,2.02356) (8.25,1.84450) (8.5,1.67436) (8.75,1.51388)
+(9,1.36355) (9.25,1.22363) (9.5,1.09418) (9.75,0.97509) (10,0.86613) (10.25,0.76692)
+(10.5,0.67703) (10.75,0.59594) (11,0.52310) (11.25,0.45794) (11.5,0.39986) (11.75,0.34829)
+(12,0.30265) (12.25,0.26239) (12.5,0.22698) (12.75,0.19594) (13,0.16880) (13.25,0.14513)
+(13.5,0.12455) (13.75,0.10669) (14,0.09123) (14.25,0.07788) (14.5,0.06638) (14.75,0.05648)
+(15,0.04799) (15.25,0.04071) (15.5,0.03449) (15.75,0.02918) (16,0.02465) (16.25,0.02080)
+(16.5,0.01753) (16.75,0.01475) (17,0.01240) (17.25,0.01042) (17.5,0.00874) (17.75,0.00732)
+(18,0.00613)
+% end points
+};
+\draw[teal,line width=.9pt,densely dashed] plot coordinates {
+% beta points r32
+(0,1.50000) (0.25,1.53817) (0.5,1.57750) (0.75,1.61770) (1,1.65840) (1.25,1.69919)
+(1.5,1.73956) (1.75,1.77896) (2,1.81677) (2.25,1.85231) (2.5,1.88488) (2.75,1.91375)
+(3,1.93818) (3.25,1.95743) (3.5,1.97081) (3.75,1.97771) (4,1.97758) (4.25,1.96998)
+(4.5,1.95461) (4.75,1.93129) (5,1.90002) (5.25,1.86095) (5.5,1.81438) (5.75,1.76076)
+(6,1.70068) (6.25,1.63485) (6.5,1.56407) (6.75,1.48921) (7,1.41120) (7.25,1.33096)
+(7.5,1.24941) (7.75,1.16746) (8,1.08593) (8.25,1.00561) (8.5,0.92717) (8.75,0.85121)
+(9,0.77823) (9.25,0.70864) (9.5,0.64275) (9.75,0.58076) (10,0.52282) (10.25,0.46899)
+(10.5,0.41925) (10.75,0.37354) (11,0.33174) (11.25,0.29371) (11.5,0.25926) (11.75,0.22820)
+(12,0.20030) (12.25,0.17535) (12.5,0.15311) (12.75,0.13336) (13,0.11588) (13.25,0.10046)
+(13.5,0.08691) (13.75,0.07502) (14,0.06462) (14.25,0.05556) (14.5,0.04768) (14.75,0.04084)
+(15,0.03492) (15.25,0.02980) (15.5,0.02540) (15.75,0.02161) (16,0.01836) (16.25,0.01557)
+(16.5,0.01319) (16.75,0.01116) (17,0.00942) (17.25,0.00795) (17.5,0.00670) (17.75,0.00564)
+(18,0.00474)
+% end points
+};
+ \node[rust,anchor=west] at (5.5,4.35) {$P_3/P_1$};
+ \node[navy,anchor=south] at (13,1.67) {$P_2/P_1$};
+ \node[teal,anchor=north] at (4,1.63) {$P_3/P_2$};
+\end{tikzpicture}
+\caption{On the left $Q=-\Sp f$ is multiplied by
+$(1+s)^2/(1+(1+s)^2h^2)$. On the right each ratio has one
+positive maximum. The horizontal dotted line marks equality.}
+\label{fig:beta}
+\end{figure}
+
+\newcommand{\examplepoint}[2]{#2}
+\begin{table}[ht]
+\centering
+\caption{Positions of zeros and critical points. Each listed
+integer $k$ denotes the open interval $(k,k+1)10^{-6}$.
+A dash means there is no such point.}\label{tab:numerics}
+\small
+\begin{tabular}{ccccc}
+\toprule
+$(a,c)$ at $n=4$ & $s_-$ & $s_+$ & Left crossing & Right crossing \\
+\midrule
+$(1,2)$&$\examplepoint{min12}{-11159738}$&$\examplepoint{max12}{3089874}$&$\examplepoint{left12}{-8267648}$&---\\
+$(1,3)$&$\examplepoint{min13}{-12682246}$&$\examplepoint{max13}{3602390}$&$\examplepoint{left13}{-9695891}$&$\examplepoint{right13}{9695890}$\\
+$(2,3)$&---&$\examplepoint{max23}{3871052}$&---&$\examplepoint{right23}{8267647}$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{cccc}
+\toprule
+$(a,b)$ & $(1,1/2)$ & $(1,11/10)$ & $(1/2,2)$\\
+\midrule
+Schwarzian zero & $\examplepoint{Q1_0.5}{13041707}$ & $\examplepoint{Q1_1.1}{9641277}$ & $\examplepoint{Q0.5_2}{-10013745}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Table~\ref{tab:numerics} we check strict opposite signs
+at the endpoints of each bracket using ball arithmetic at 280
+bits. We evaluate the first four tilted moments $m_j$ by
+\[
+ m_j=\frac{a(a+1)\cdots(a+j-1)}{n(n+1)\cdots(n+j-1)}
+     \frac{{}_1F_1(a+j;n+j;-s)}{M_a(s)}.
+\]
+Writing $\kappa_j$ for the corresponding cumulants, use
+$p=m_1-s\kappa_2$, $p'=-2\kappa_2+s\kappa_3$ and
+$p''=3\kappa_3-s\kappa_4$. For the Schwarzian zeros we test
+$\tfrac32(p')^2-p p''$ so the pole in Theorem~\ref{thm:sch}
+introduces no extra zero. The same computation checks all 438
+plotted values to five decimal places. A separate symbolic
+calculation checks the identities and Table~\ref{tab:check}.
+A direct Taylor calculation also checks the shape derivatives,
+including a separate evaluation at $|s|=2048$ for distant zeros.
+For the six rows of Table~\ref{tab:far}, independent signs
+bracket the locations within $2(\alpha+k)^2(\log L)/L$
+of the stated centers at $\alpha=1/4,1,3/2,2,5$,
+$L=96,240,480$. The proofs use no numerical approximation.
+
+\section*{Disclosure}
+AI generated the arguments, writing and computations. This
+research draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/13.3}{Section 13.3} and
+\href{https://dlmf.nist.gov/13.4}{Section 13.4}.
+\bibitem{KS} D.~Karp and S.~M.~Sitnik,
+\emph{Log-convexity and log-concavity of hypergeometric-like
+functions}, \arxiv{0902.3073}.
+\bibitem{SH} L.~Sablica and K.~Hornik,
+\emph{Family of integrable bounds for the logarithmic derivative
+of Kummer's function},
+\href{https://www.sciencedirect.com/science/article/pii/S0022247X24001847}{J. Math. Anal. Appl. \textbf{537} (2024)}.
+\bibitem{S} J.~Segura, \emph{On bounds for ratios of contiguous
+hypergeometric functions}, \arxiv{2408.05573}.
+\bibitem{TT} trureturing, \emph{Monotonicity and exact ranges of
+the shifted Kummer ratio},
+\href{https://www.trureturing.org/research/karp-sitnik-2010-kummer-ratio-monotonicity/}{online research note}.
+\end{thebibliography}
+\end{document}

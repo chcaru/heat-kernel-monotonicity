@@ -217,6 +217,24 @@ repeated factor in Lemma 9.2 and the marked extension in Theorem
 10.1 together with the winding paper. Do not count the same geodesic theorem
 as a separate alphaXiv result.
 
+### Schwarzian signs and ratios of derivatives for tilted beta means
+
+[Paper](paper/beta-schwarz.pdf) · [Source](paper/beta-schwarz.tex) · [Proof and checks](results/beta-schwarz.md)
+
+Consider separately for special-functions review. The real
+parameters, the pole, the two different half-lines and the sharp
+escape laws give it a distinct scope. The proofs use no heat
+kernel results. The short-time threshold calculation needs only
+part of the integer case.
+
+Review the two boundary signs in Lemma 3.1, the continuation
+argument after (18) and the coefficients in Table 1 for Lemma 5.1.
+Check the differentiated shape limit in Corollary 6.1 and the
+exponentially small terms at the two degenerate parameters
+in Theorem 7.2. Check recent work on ratios of contiguous Kummer
+functions and on quotients after differentiation before making
+a priority claim.
+
 ### Contraction and classification for the zeros of circle heat determinants
 
 [Paper](paper/zero-contraction.pdf) · [Source](paper/zero-contraction.tex) · [Proof and checks](results/zero-contraction.md) · [Lean scope](lean/README.md#comparison-of-two-rows)

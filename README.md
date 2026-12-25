@@ -55,6 +55,18 @@ for all times**. The proof removes any finite list of roots in
 a walk model before taking a Gaussian limit. It uses no degree
 cutoff or sign certificate.
 
+### Tilted beta means
+
+[Paper](paper/beta-schwarz.pdf) · [Source](paper/beta-schwarz.tex) · [Proof and checks](results/beta-schwarz.md)
+
+The limiting survival functions near a central vertex carry
+a separate comparison theorem. For **all positive real beta parameters**
+the paper classifies the Schwarzian sign of the scaled tilted
+mean. For the survival functions it counts the crossings and
+all critical points of the ratio. A crossing can move to infinity
+at the inverse of the parameter gap. The Schwarzian zeros have
+logarithmic escape rates.
+
 ### Two moving points on central edges of SU(n)
 
 [Paper](paper/su-motion.pdf) · [Source](paper/su-motion.tex) · [Proof and checks](results/su-motion.md)
