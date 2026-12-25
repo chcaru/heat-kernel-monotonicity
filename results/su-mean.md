@@ -80,8 +80,11 @@ times and a positive product of displacement and derivative near the
 foot on the left. Lean also [resolves the collision](../lean/README.md#interior-values-along-a-minimal-segment)
 and gives two radii arbitrarily close to one with strictly increasing
 values of the winding-one determinant quotient on the same ray.
-It checks minimality in turn coordinates against every traceless
-integer shift. The group interpretation uses Appendix A.
+The [traceless lattice sum](../lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice)
+has this increase for both the given lift and its negative. Lean
+proves absolute convergence, invariance under traceless shifts,
+permutations and inversion, and strict minimality at both comparison
+points. The identification with Riemannian heat uses Appendix A.
 
 A separate consequence holds at every interior turn and degree n ≥ 2.
 The [log slopes](../lean/FirstFoot/SlopeProfile.lean) of any two

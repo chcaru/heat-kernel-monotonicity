@@ -24,6 +24,7 @@ assembles the following results.
 | `mixed_identity`, `mixed_neg`, `spatial_strictAntiOn` | The [log slope of the normalized coefficient](#the-mixed-derivative) has inverse-time derivative 2(E[L₁]−1) < 0. |
 | `spatial_zero_limit`, `spatial_negative`, `profile_negative`, `profile_rise` | The [slope decreases from zero](#the-zero-limit-and-strict-slope). Just to the left of the foot the product of displacement and ordinary derivative is positive. |
 | `radial_examples`, `radial_failure` | [Two interior evaluations](#interior-values-along-a-minimal-segment) give a strict rise along a minimizing ray in turn coordinates. The comparison transfers to any function satisfying the interior formula. |
+| `wrapped_family`, `wrapped_increase` | The [traceless lattice formula](#from-the-winding-coefficient-to-the-traceless-lattice) increases along both orientations of the ray. All proper subsegments minimize strictly. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -697,15 +698,53 @@ of the edge determinant at h = 0, with multiplicity m at zero.
    The derivative is positive there. [Two interior radii](FirstFoot/RadialInterior.lean)
    suffice to witness the increase, even without a value assigned on the wall.
 
+### From the winding coefficient to the traceless lattice
+
+The [wrapped Gaussian](FirstFoot/LatWrap.lean) uses only the vector
+of turns u, T and a sum over k ∈ ℤⁿ with zero sum. The short consumer
+spells out `wrapped_sum`, `wrapped_symmetries` and `wrapped_rise`.
+Take the multiplicity order rⱼ to be the number of later coordinates
+congruent to uⱼ modulo one. The summand before normalization is the
+determinant whose entry in row i and column j is
+
+```
+(d/dx)^rⱼ [ x^(n−1−i) exp(−Tx²) ] at x = kⱼ + uⱼ .
+```
+
+Divide by the product of rⱼ! and the factors for i < j. The factor
+for uᵢ−uⱼ = x is sin(πx) unless x is integral, when it is π cos(πx).
+Lean proves the denominator is nonzero. The overall scalar depending
+only on time and dimension has been left out.
+
+1. [Translating the center](FirstFoot/LatTranslate.lean) acts by a
+   triangular matrix on the spatial moments. On a complete cluster
+   of turn derivatives, [lower orders can be removed](FirstFoot/LatComplete.lean).
+   This removal takes place in the determinant of sums.
+2. [Absolute convergence](FirstFoot/LatRaw.lean) justifies the determinant
+   expansion over independent lifts and [grouping by winding](FirstFoot/LatFiber.lean).
+   [Uniqueness of the coefficients](FirstFoot/LatIdentify.lean) identifies
+   the traceless sum. The [sign of the numerator](FirstFoot/LatMatch.lean)
+   cancels with the [sine sign](FirstFoot/LatDenominator.lean).
+3. The wrapped value is invariant under [traceless integer shifts](FirstFoot/LatPeriodic.lean),
+   [permutations](FirstFoot/LatSwap.lean) and [inversion](FirstFoot/LatInverse.lean).
+   These statements allow repeated eigenvalues.
+4. [On the radial family](FirstFoot/LatOnRay.lean) the constant that
+   divides the interior value above is cₘ = π^(m(m−1)/2) ∏_{0≤r<m} r!.
+   Thus the lattice formula itself has a strict rise at two interior
+   radii as close to one as desired.
+   [Every proper subsegment](FirstFoot/LatUnique.lean) minimizes strictly.
+   A nonzero traceless shift k adds at least (1−s) ∑ᵢ kᵢ² to the
+   squared norm at radius s.
+
 ### Scope boundary
 
-`radial_examples` proves the interior comparison and minimality in
-traceless turn coordinates unconditionally. `radial_failure` transfers
-the comparison to any function having the displayed values up to a
-positive factor. The identification of that function with the SU(n)
-heat kernel and the passage from lifts to Riemannian geodesics use
-analytic arguments in the paper. The full classification and the
-stronger total positivity statements are outside this formal claim.
+Lean proves the first-foot inequality, the mixed derivative for the
+normalized coefficient, its sign and the increase for the explicit
+traceless Gaussian series. It proves strict minimality at interior
+radii in turn coordinates. The identification with Riemannian heat
+and the passage from lifts to geodesics use the paper's analytic
+arguments. The full classification and the stronger total positivity
+statements remain outside this formal claim.
 
 ## Earlier bounds
 
@@ -772,7 +811,8 @@ The first command fetches mathlib binaries on a fresh checkout.
 [FirstFootStatement.lean](FirstFootStatement.lean) is a standalone
 consumer that expands the ordered zeros, CDF, full support, normalization,
 absolute convergence, strict sum, mixed derivative, zero limit,
-strict signs and two interior values. Its eight checks allow you
+strict signs, two interior values and the traceless Gaussian sum.
+Its eleven checks allow you
 to inspect the theorem without reading the intermediate reductions.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the first-foot library and verifies the named dependency reports.
@@ -787,7 +827,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 966 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,040 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

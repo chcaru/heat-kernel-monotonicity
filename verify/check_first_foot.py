@@ -23,6 +23,9 @@ REQUIRED = {
     "spatial_zero_limit", "spatial_negative", "profile_negative", "profile_rise",
     "Radial.minimal_path", "Radial.radial_derivative", "Radial.formula", "Radial.test",
     "radial_examples", "radial_failure",
+    "Lattice.wrap_sum", "Lattice.periodic", "Lattice.inversion", "Lattice.symmetric",
+    "Lattice.sum_zero", "Lattice.universal_agrees", "Lattice.separation",
+    "wrapped_family", "wrapped_increase",
 }
 
 
@@ -67,7 +70,7 @@ def main() -> None:
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
     audit("FirstFootStatement.lean", "FirstFootStatement",
           {"existence", "cdf", "coefficients", "original_cdf", "conclusion", "mixed", "slope_and_rise",
-           "interior_values"})
+           "interior_values", "wrapped_sum", "wrapped_symmetries", "wrapped_rise"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

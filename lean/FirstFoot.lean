@@ -5,7 +5,7 @@ The unconditional results begin in section FirstFootTheorem below.
 import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
-import FirstFoot.RadialWitness
+import FirstFoot.LatSegment
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -441,6 +441,23 @@ theorem radial_failure (hn : 4 ≤ n) (ht : 0 < T) {H : Wronskians.Vec (n-2+2) �
     (h : Radial.Agrees (n-2) T H) : ¬ Radial.Decreases H := by
   obtain ⟨y,hy⟩ := (radial_examples hn ht).exists
   exact Radial.fails h hy
+
+/-- In particular the wrapped Gaussian has the strict interior comparison
+on both orientations of the lift. All proper subsegments minimize strictly. -/
+theorem wrapped_family (hn : 4 ≤ n) (ht : 0 < T) :
+    ∀ᶠ y in nhdsWithin (1/((n-1:ℕ):ℝ)) (Set.Iio (1/((n-1:ℕ):ℝ))),
+      Lattice.Segment T (Radial.lift (n-2) y) ∧
+      Lattice.Segment T (-Radial.lift (n-2) y) := by
+  filter_upwards [radial_examples hn ht] with y hy
+  have h := Lattice.segment hy
+  exact ⟨h,Lattice.segment_neg h⟩
+
+theorem wrapped_increase (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃ w : Fin n → ℝ, Lattice.Segment T w := by
+  obtain ⟨y,_,hy⟩ := (wrapped_family hn ht).exists
+  have he : n = n-2+2 := by omega
+  rw [he]
+  exact ⟨_,hy⟩
 
 end FirstFootTheorem
 

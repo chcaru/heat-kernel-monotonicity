@@ -116,6 +116,38 @@ theorem interior_values (hn : 4 ≤ n) (ht : 0 < T) :
   rw [show n-1 = n-2+1 by omega]
   exact hy.2.1
 
+/-- A convergent series on the traceless integer lattice. The denominator
+uses the first nonzero sine term at each coincidence modulo one.
+Rows and repeated-turn orders both run in descending order. -/
+theorem wrapped_sum (ht : 0 < T) (u : Fin n → ℝ) :
+    let r := fun i => ∑ j, if i < j ∧ Real.sin (Real.pi*(u i-u j)) = 0 then 1 else 0
+    let f := fun x => if Real.sin (Real.pi*x) = 0 then Real.pi*Real.cos (Real.pi*x)
+      else Real.sin (Real.pi*x)
+    let d := (∏ i, ((r i).factorial:ℝ)) * ∏ i, ∏ j, if i < j then f (u i-u j) else 1
+    d ≠ 0 ∧ HasSum (fun v : {k : Fin n → ℤ // ∑ i, k i = 0} =>
+      (Matrix.of fun i j : Fin n => iteratedDeriv (r j)
+        (fun x => x^(n-1-i.val)*Real.exp (-T*x^2)) (v.val j+u j)).det / d)
+      (Lattice.wrap T u) :=
+  ⟨Lattice.normal_ne u,Lattice.wrap_sum u ht⟩
+
+theorem wrapped_symmetries (T : ℝ) (u : Fin n → ℝ) (p : Equiv.Perm (Fin n))
+    (k : Fin n → ℤ) (hk : ∑ i, k i = 0) :
+    Lattice.wrap T (fun i => u i + k i) = Lattice.wrap T u ∧
+    Lattice.wrap T (u ∘ p) = Lattice.wrap T u ∧ Lattice.wrap T (-u) = Lattice.wrap T u :=
+  ⟨Lattice.periodic T u k hk,Lattice.symmetric T u p,Lattice.inversion T u⟩
+
+/-- One segment in exactly n coordinates. Its proper subsegments minimize
+strictly against every nonzero traceless shift. No heat formula is assumed. -/
+theorem wrapped_rise (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃ w : Fin n → ℝ, ((∑ i, w i) = 0 ∧ ∀ k : Fin n → ℤ, (∑ i, k i) = 0 →
+        (∑ i, (w i)^2) ≤ ∑ i, (w i+k i)^2) ∧
+      (∀ s ∈ Set.Ico (0:ℝ) 1, (∑ i, s*w i) = 0 ∧
+        ∀ k : Fin n → ℤ, (∑ i, k i) = 0 → k ≠ 0 →
+          (∑ i, (s*w i)^2) < ∑ i, (s*w i+k i)^2) ∧
+      ∀ b : ℝ, b < 1 → ∃ u v : ℝ, b < u ∧ 0 < u ∧ u < v ∧ v < 1 ∧
+        0 < Lattice.wrap T (u • w) ∧ Lattice.wrap T (u • w) < Lattice.wrap T (v • w) :=
+  wrapped_increase hn ht
+
 #print axioms existence
 #print axioms cdf
 #print axioms coefficients
@@ -124,5 +156,8 @@ theorem interior_values (hn : 4 ≤ n) (ht : 0 < T) :
 #print axioms mixed
 #print axioms slope_and_rise
 #print axioms interior_values
+#print axioms wrapped_sum
+#print axioms wrapped_symmetries
+#print axioms wrapped_rise
 
 end FirstFootStatement

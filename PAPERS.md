@@ -91,7 +91,8 @@ for the normalized Gaussian coefficient. Its [endpoint proof](lean/README.md#the
 also gives a bound for every pair of winding slopes. The
 [interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
 proves a strict rise at two interior radii in traceless turn
-coordinates. Link the [scope and reproduction guide](lean/README.md)
+coordinates, including a [direct sum over all traceless shifts](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
+Link the [scope and reproduction guide](lean/README.md)
 in the submission and ask a reviewer to check the dictionary between
 the formal statement and the geometric application.
 

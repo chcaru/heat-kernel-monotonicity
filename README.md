@@ -41,7 +41,9 @@ also follow directly from the Gaussian sums. This proves strict negativity
 of the first-foot slope and positivity of (D−1/m) times the ordinary
 derivative in a left neighborhood. Lean also proves a strict increase
 between [two interior determinant values](lean/README.md#interior-values-along-a-minimal-segment)
-on a ray minimizing against all traceless integer shifts.
+and identifies them with a [sum over the traceless lattice](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
+Both comparison points minimize strictly against nonzero integer
+shifts of sum zero.
 The SU(n) heat-kernel identification and geodesic interpretation
 use the analytic arguments in the paper. See the [formal scope](lean/README.md#scope-boundary)
 and [reproduction steps](lean/README.md#build-and-audit). Check the
