@@ -1,5 +1,44 @@
 # Lean 4 scope and reproduction
 
+## Every integer label and complete turns
+
+[IntegerStatement.lean](IntegerStatement.lean) gives the CDF directly
+from the Laurent coefficients for **all** $j\in\mathbb Z$ and $n=m+1\ge2$.
+It uses the same open turn $0<D<1$ and $T>0$ throughout.
+[Translation by $n$ and reflection](FirstFoot/IntegerLawAll.lean) give
+
+$$
+L_{j+n}(D)\ \overset{d}=L_j(D)+m,\qquad
+L_{m-j}(1-D)\ \overset{d}=m-L_j(D).
+$$
+
+For the raw determinant $F_j$, the [mixed derivative](FirstFoot/IntegerProfile.lean)
+is $2(\mathbb E L_j-m(j+D)/n)$, including at $j=0$. Put $h_j=j-\mathbb E L_j$.
+For every integer $p$ the [running integral](FirstFoot/IntegerContrast.lean)
+satisfies the [exact comparison](FirstFoot/IntegerArc.lean)
+
+$$
+\operatorname{sgn}\left(\int_0^T(h_k-h_j)\,dt-pT\right)=\operatorname{sgn}(k-j-pn).
+$$
+
+In particular, for $k=j+1$ this integral divided by $T$ is exactly
+the cyclic mass $p_j$. Each such mass lies strictly between zero
+and one, and $p_{m-1-j}(1-D)=p_j(D)$. The sign comparison concerns
+an integral starting at zero. It makes no sign assertion about its integrand.
+
+Take Euclidean division $j=q_j n+r_j$, $0\le r_j\le m$.
+[Subtracting the full turns](FirstFoot/IntegerTotal.lean) gives
+$2\int_0^\infty (h_j-q_j)\,dt=Q_{r_j}(D)$ and hence the
+[two-label formula](FirstFoot/IntegerDrift.lean)
+
+$$
+\int_0^\infty(h_k-h_j-q_k+q_j)\,dt
+=\frac{r_k-r_j}{2D(1-D)}.
+$$
+
+Both formulas take independent cutoffs at zero and infinity. Their
+proofs use the actual mass functions and do not assume a global sign.
+
 ## The open edge and every inner projection
 
 [CycleStatement.lean](CycleStatement.lean) expands the CDF, the raw
@@ -1160,6 +1199,7 @@ lake env lean ArcStatement.lean
 lake env lean IndexedStatement.lean
 lake env lean SharpStatement.lean
 lake env lean CycleStatement.lean
+lake env lean IntegerStatement.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
@@ -1186,7 +1226,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,984 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 2,041 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

@@ -14,6 +14,11 @@ import sys
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
+    "Edge.tailZ_sum", "Edge.windingZ_all", "Edge.windingZ_period", "Edge.windingZ_reverse",
+    "SignedChange.mixedZ", "SignedChange.finiteZ", "SignedChange.totalZ",
+    "SignedChange.contrast_runningZ", "SignedChange.mass_integral", "SignedChange.mass_reverse",
+    "SignedChange.contrast_totalZ", "SignedChange.compares", "SignedChange.rawZ_mixed",
+    "SignedChange.rawZ_period", "SignedChange.rawZ_reverse",
     "RayCount.Splits.free_graph", "Contour.Graph.strict_weight", "Pinning.Window.strict_weight",
     "Pinning.Window.mixture_fraction", "Pinning.Window.integrable", "Pinning.Window.law",
     "Gaussian.free_law", "all_turn_cdf", "windingLaw_mixed", "projection_classification",
@@ -124,6 +129,8 @@ def main() -> None:
            "left_ratio_exact", "right_ratio_exact"})
     audit("CycleStatement.lean", "CycleStatement",
           {"cdf", "projection", "middle", "signed", "comparison", "cycle", "limits"})
+    audit("IntegerStatement.lean", "IntegerStatement",
+          {"cdf", "symmetries", "raw", "ordered", "cycle_mass", "total", "difference"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

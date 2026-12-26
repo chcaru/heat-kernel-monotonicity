@@ -1,12 +1,11 @@
 /-
-Open-edge laws in every size, all inner projections and integrated contrasts.
+All integer winding labels, all inner projections and exact integrated contrasts.
 The first-segment consequences are restated below.
 -/
 import FirstFoot.ArcRank
 import FirstFoot.GapDichotomy
 import FirstFoot.PivotDerivative
-import FirstFoot.OpenClassification
-import FirstFoot.SignedEnd
+import FirstFoot.IntegerInversion
 import FirstFoot.WideStrip
 import FirstFoot.GapProbability
 import FirstFoot.GapPrice
