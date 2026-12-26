@@ -1,0 +1,2040 @@
+% Build from paper/ with pdflatex, twice.
+% Only native TikZ figures are used.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A heat kernel test for beta scale mixtures},pdfauthor={Chris Caruso}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Time averages for heat on the special unitary group]{A heat kernel test for beta scale mixtures}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 60E05. Secondary 22E30, 33C15, 60J65}
+\keywords{Heat kernel, uniform mixture, unimodality, multivariate total
+positivity, winding, orbital integral}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\J}{\mathcal J}
+\newcommand{\pp}{\mathsf p}
+\newcommand{\q}{\mathsf q}
+\newcommand{\dil}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{abstract}
+Which time averages preserve the sign of a mixed derivative of heat
+on $\mathrm{SU}(n)$ in every degree? We prove that the admissible
+probability measures on the inverse-time scale are exactly the laws
+of $UV$, with $U$ uniform on $[0,1]$ and $V$ independent and
+nonnegative. For each pair of positive beta parameters we give a time
+operator whose positivity tests characterize the corresponding
+beta scale mixtures among finite signed measures. A single pair of
+adjacent windings suffices, even along an arbitrary unbounded
+sequence of degrees and near just one end of an edge. A rescaling recovers the distributional derivative of the time
+weights, with a sharp remainder and a separate limit for atoms. The proof uses a positive
+covariance for an ordered Brownian bridge and a logarithmic
+transition between consecutive tilted beta integrals. At each fixed degree we
+also classify all signs of the instantaneous test at sufficiently
+short physical times. The first displacement of an interior zero
+vanishes along a Pell sequence.
+\end{abstract}
+\maketitle
+
+\section{The time averages}
+
+Choose a nonnegative random time $V$, then choose a time uniformly
+between zero and $V$, using zero if $V=0$. The resulting laws
+form the one-sided version of Khintchine's class of distributions
+unimodal at zero \cite{K,OS}. We give a test for membership using
+only heat from the identity on the special unitary groups. The test
+also describes when differentiating an orbital heat kernel in time
+preserves a matrix inequality.
+
+Use the metric $-\tr(XY)$ on $\SU(n)$ and the heat kernel $K_t$
+of $\Delta$ for Haar probability. In this paper \emph{time in the
+averages} means $T=\pi^2/t$, with $t$ the physical heat time.
+Put $m=n-1$, $z=e^{2\pi\ii/n}$ and, for $j\in\Z$, set
+\begin{align}
+ F_j(T,D)&=K_{\pi^2/T}\left(z^j
+         \exp(2\pi\ii D\diag(1/n,\ldots,1/n,-m/n))\right),\notag\\
+ A_j(T,D)&=e^{-T(j+D)^2/n} F_j(T,D),\qquad 0<D<1. \label{eq:A}
+\end{align}
+We use the continuous extensions to both endpoint turns.
+The $A_j$ are successive windings in the Gaussian expansion of heat,
+up to a common factor. The edge for $F_j$ joins $z^j I$ to
+$z^{j+1} I$. Define
+\begin{align}
+ \pp_j(T,D)&=\frac1{2T}\partial_D\log\frac{A_j(T,D)}{A_{j+1}(T,D)},\notag\\
+ \q_j(T,D)&=\partial_T(T\pp_j(T,D))
+       =\frac1n+\frac12\partial_T\partial_D\log\frac{F_j(T,D)}{F_{j+1}(T,D)}.
+       \label{eq:tests}
+\end{align}
+Both functions have period $n$ in $j$, sum to one over a period,
+and extend with value $1/n$ at $T=0$. Uniform averaging on
+$[0,T]$ takes $\q_j$ to $\pp_j$. Each $\pp_j$ is strictly positive.
+The functions $\q_j$ can be negative.
+
+For a finite signed Borel measure $\mu$ on $[0,\infty)$ write
+\[
+         \dil_\mu f(T)=\int_{[0,\infty)} f(uT)\dd\mu(u).
+\]
+Other arguments of $f$ stay fixed. Let $\U_b$ denote the uniform
+probability measure on $[0,b]$, with $\U_0=\delta_0$.
+
+\begin{theorem}\label{thm:main}
+For a finite signed measure $\mu$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] There is a finite positive measure $\nu$ on $[0,\infty)$
+such that $\mu=\int\U_b\dd\nu(b)$.
+\item[(b)] For every $n\ge2$, $j\in\Z$, $0<D<1$ and $T>0$,
+\[
+               \dil_\mu\q_j(T,D)\ge0 .
+\]
+\item[(c)] The same inequality holds just for $j=1$, for all $n$
+in some unbounded set of degrees, all sufficiently large $T$
+and all $D$ sufficiently close to one from below. The lower
+bound on $T$ and the neighborhood of one may depend on $n$.
+\end{enumerate}
+In (c) one can use any prescribed labels $j_n\ge0$ with
+$(j_n+1)/n\to0$. The mixing measure is unique and has the same
+total mass as $\mu$. For nonzero mixtures all inequalities in (b)
+are strict. No moment assumption is needed.
+\end{theorem}
+
+For probability measures (a) means $\mu$ is the law of $UV$
+with $U$ uniform on $[0,1]$ independent of $V\ge0$. Equivalently
+it has a nonincreasing density on $(0,\infty)$ with a possible
+atom at zero. The theorem allows even a singular input measure.
+For example the averages with weights $(1+\alpha)u^\alpha\dd u$
+on $[0,1]$, $\alpha>-1$, are positive in all the tests exactly for
+$-1<\alpha\le0$. An arbitrarily small positive power fails.
+Adding any fixed amount of mass at zero leaves this failure
+unchanged.
+
+The pair in (c) has a direct probabilistic interpretation.
+For the law defined by the differentiated winding tails in
+\cite{P}, the mixed derivative formula there gives
+\begin{equation}\label{eq:deficit}
+       \q_j=1+\E L_j-\E L_{j+1}.
+\end{equation}
+Thus (c) tests whether a time average of $\E L_2-\E L_1$ is at
+most one for probability weights. Our proofs start from
+\eqref{eq:tests} and do not need the construction of those laws.
+
+\subsection{Recovering the time weights}
+Here is the quantitative assertion behind necessity. Let
+$1\le r\le n-2$, $j=r-1$ and
+\[
+      \lambda=\log(n/r),\qquad D_R=1-\frac{n}{2R},\quad R>n/2 .
+\]
+For a test function $\psi\in C_c^2(0,\infty)$ and either
+$f=\pp$ or $f=\q$, put
+\begin{equation}\label{eq:probe}
+ \J_{n,r}^{f}(\psi,\mu)=
+   \lim_{R\to\infty}\int_0^\infty
+     \psi(a)\,\dil_\mu f_{r-1}(R/a,D_R)\frac{\dd a}{a}.
+\end{equation}
+
+\begin{theorem}\label{thm:probe}
+The limits exist and satisfy
+\begin{align}
+ n\J_{n,r}^{\pp}(\psi,\mu)
+   &=\lambda\int\psi(u)\dd\mu(u)+O_\psi(\|\mu\|_{\TV}),\notag\\
+ n\J_{n,r}^{\q}(\psi,\mu)
+   &=\lambda\int(\psi(u)+u\psi'(u))\dd\mu(u)+O_\psi(\|\mu\|_{\TV}).
+       \label{eq:weak}
+\end{align}
+The constants are independent of $n,r,\mu$. Both tests are extended
+by zero at $u=0$. If $\mu$ is a mixture in Theorem~\ref{thm:main},
+the second integral on the right is $\int\psi\dd\nu$.
+\end{theorem}
+
+The $\pp$ tests recover the time weights on $(0,\infty)$, and
+the $\q$ tests recover their mixing measure when it exists.
+An atom at zero is obtained by taking $T\to\infty$ with
+$n,D$ fixed and $0\le j<m$. In particular, if a probability
+measure fails (a), there is a $c_\mu>0$ such that for
+$r/n$ sufficiently small there are arbitrarily large $T$
+and $D$ arbitrarily close to one with
+\begin{equation}\label{eq:negative}
+             \dil_\mu\q_{r-1}(T,D)<-c_\mu\,\frac{\log(n/r)}n .
+\end{equation}
+The two conditions on $T,D$ hold simultaneously. Thus even a
+uniform lower bound $-C/n$ in (c) suffices for probability
+measures. We prove \eqref{eq:negative} in Section~\ref{sec:mixtures}.
+
+\subsection{An equivalent matrix inequality}
+For $x\in\R^n$ set $\bar x=n^{-1}\sum x_i$, $x^\circ=x-\bar x\one$
+and $g(x)=\diag(e^{2\pi\ii x_i^\circ})$. Define the orbital kernel
+with its scalar Gaussian restored by
+\begin{align*}
+ Q_T(x,y)&= e^{-nT(\bar x-\bar y)^2}
+ \int_{\SU(n)} K_{\pi^2/T}(g(x)^{-1}h g(y)h^{-1})\dd h,\\
+ B_T(x,y)&=\frac1{2T}\nabla_x\nabla_y^\top\log Q_T(x,y),
+ \qquad G_T(x,y)=\partial_T(T B_T(x,y)).
+\end{align*}
+The scalar Gaussian supplies the matrix with entries $1/n$.
+The row and column sums of $B_T$ and $G_T$ are one, and
+$B_0=G_0=\one\one^\top/n$ by the large physical time limit.
+The unaveraged matrix $B_T$ is strictly positive
+\cite[Section 6]{RB}. We give a short proof here, including
+all coincidences of coordinates.
+
+\begin{theorem}\label{thm:matrix}
+The conditions of Theorem~\ref{thm:main} are also equivalent to
+\[
+             (\dil_\mu G)(T,x,y)\ge0\qquad
+        (n\ge2,\ T>0,\ x,y\in\R^n)
+\]
+entry by entry. For probability measures this is equivalent to
+contraction in the maximum norm, or in the $\ell^1$ norm, for
+all the displayed data.
+\end{theorem}
+
+For $x_j=(-1^{[j]},0^{[n-j]})$, where the brackets denote
+multiplicities, and $y=(0^{[m]},D)$, we have
+$Q_T(x_j,y)=A_j(T,D)$ for $0\le j\le n$, by inversion.
+The path from $x_{j+1}$ to $x_j$ changes just coordinate $j+1$.
+Thus $\pp_j$ and $\q_j$ are the respective integrals of entries
+$(j+1,n)$ of $B_T$ and $G_T$ along a segment of length one.
+For unbounded time weights we justify the use of this segment
+by averaging in the dilation parameter before integrating in space.
+
+\subsection{Context and plan}
+The representation by a uniform factor goes back to
+Khintchine \cite{K}. See also Olshen and Savage \cite{OS}.
+Here the question is whether the restricted family of tests
+coming from heat detects that representation. The sufficiency
+argument uses closure and association for multivariate total
+positivity of order two \cite{KR}. The necessity argument uses
+a different mechanism. At a vertex the winding ratio reduces to
+a ratio of consecutive beta integrals, whose logarithm develops
+a step after division by $\log(n/r)$. Testing in the dilation
+parameter transfers this step to the time weights.
+
+Winding numbers for circular nonintersecting paths also occur
+in the asymptotic problems of Liechty and Wang \cite{LW} and
+Buckingham and Liechty \cite{BL}. Those works study total winding
+and correlation kernels. We use a spatial derivative of the
+ratio of two winding coefficients. We take the vertex limit at
+fixed degree first. Large-parameter expansions for the associated
+Kummer functions are classical \cite{Te}. Two scalar integrations
+by parts suffice here, even for growing $r$.
+
+Section~\ref{sec:higher} treats arbitrary polynomials in the Euler
+derivative and proves the characterization for every beta law
+(Theorem~\ref{thm:beta}). Sections~\ref{sec:finite} and~\ref{sec:atoms}
+give a sharp remainder and a formula detecting each atom separately.
+Section~\ref{sec:peak} locates the maximum of the limiting response.
+Section~\ref{sec:short} determines the full sign pattern of $\q_j$
+for each degree at sufficiently short physical times. In the cases
+with a sign reversal the negative set is one interval. One end
+approaches a vertex and the other approaches the midpoint.
+
+\section{Ordered heat and strict positivity}\label{sec:positive}
+
+\subsection{The chamber kernel}
+Use turns as Euclidean coordinates. Write
+\[
+ \Omega=\{x_1<\cdots<x_n<x_1+1\},\qquad
+ \delta(x)=\prod_{i<j}\sin\pi(x_j-x_i).
+\]
+Let $k_\tau$ be the Dirichlet kernel of $\Delta$ on $\Omega$
+for Lebesgue measure. For $\tau=1/(4T)$,
+\begin{equation}\label{eq:dir}
+ k_\tau(x,y)=c_{n,T}\delta(x)\delta(y) Q_T(x,y)
+       \qquad (x,y\in\Omega)
+\end{equation}
+with a positive scalar. We recall the reduction to fix both the
+scalar direction and the time scale.
+
+In the trace-zero hyperplane the ordered region of spread less
+than one is a fundamental alcove. Its radial volume element is
+proportional to $\delta^2$ by the Weyl integration formula.
+Conjugacy classes are perpendicular to the flat at regular points,
+and the metric in turns is $4\pi^2$ times the ordinary metric.
+Thus the radial heat generator in time $\tau=t/(4\pi^2)$ is
+$\delta^{-2}\operatorname{div}(\delta^2\nabla)$ there. Multiplying
+by $\delta$ conjugates it to $\Delta+\ell_n$, since the alternant
+for $\delta$ gives $-\Delta\delta=\ell_n\delta$. The transformed
+solution vanishes on the walls. Applying uniqueness for the
+Dirichlet problem to smooth data supported inside the alcove gives
+the kernel formula with both sine factors. The independent line
+coordinate $\sqrt n\,\bar x$ supplies the Gaussian in $Q_T$.
+
+For later use the image sum is
+\begin{equation}\label{eq:images}
+ k_\tau(x,y)=(4\pi\tau)^{-n/2}
+ \sum_{\substack{l\in\Z^n\\\sum l_i=0}}\sum_{\sigma\in S_n}
+    \sgn(\sigma)\exp\{-T|y+l-\sigma x|^2\}.
+\end{equation}
+Indeed alternation gives the zero boundary data and only the
+identity image is in the chamber. The Gaussian sum solves the heat
+equation with the required initial kernel, equivalently obtained
+by free heat evolution of the odd reflection of the initial data.
+All sums at positive times admit local termwise differentiation.
+The quotient after removing the two sine factors has removable
+singularities. For example, the numerator vanishes on every
+affine reflection wall in each variable. Locally one divides
+successively by the finitely many distinct linear factors.
+This also gives real analyticity across the walls. The orbital
+formula gives strict positivity of $Q_T$ everywhere.
+
+\begin{lemma}\label{lem:bounded}
+For fixed $x,y$, the entries of $B_T,G_T$ are continuous and
+bounded for $0\le T<\infty$. The same holds for $\pp_j,\q_j$
+at fixed $D$. For $0\le j<m$,
+\begin{equation}\label{eq:fixed}
+ \lim_{T\to\infty}\pp_j(T,D)
+   =\lim_{T\to\infty}\q_j(T,D)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At zero use smooth exponential convergence of heat to one on the
+compact group, also for derivatives, by the spectral gap. The
+terms from the scalar Gaussian are constant after normalization.
+At infinity use \eqref{eq:images}. For arbitrary real coordinates
+one can permute them and add integer vectors of sum zero to put
+them in the closed chamber. These operations preserve $Q_T$,
+up to permutation of derivative indices.
+
+At a fixed pair in the closed chamber, any fixed derivative after
+division by the sine factors uses finitely many Taylor coefficients
+of the numerator. Indeed at each homogeneous degree one multiplies
+by the nonzero leading product of wall factors, an injective
+operation on polynomials. After discarding a common scalar depending
+only on $n,T$, each resulting series consists of polynomials in $T$
+of bounded degree times exponentials $e^{-cT}$ with discrete costs
+$c$ tending to infinity. The coefficients grow at most polynomially
+in the image index. The denominator for a logarithmic derivative
+has a first nonzero polynomial by positivity. Consequently each
+entry of $B_T$ is either identically zero or has a first exponential
+times a rational function of $T$, with exponentially smaller
+relative error, also after $T\partial_T$. By the positivity and
+row sums proved below, $B_T$ is bounded. This implies boundedness
+of $G_T$, since a bounded rational function at infinity has bounded
+Euler derivative there. This argument uses positivity only at
+fixed positive times.
+
+For clarity we record the specific image sum at $x_j$. Put
+$\Delta_0(v)=\prod_{i<l}(v_l-v_i)$ and $N=n(n-1)/2$.
+This is the winding form of the wrapping formula \cite{Ma}.
+For a general vector $y$, up to a common positive factor,
+\begin{equation}\label{eq:lift}
+ Q_T(x_j,y)=\frac{(-1)^{mj}}{\delta(y)}
+ \sum_{\substack{l\in\Z^n\\\sum l_i=j}}
+       \Delta_0(y+l)e^{-T|y+l|^2}.
+\end{equation}
+In \eqref{eq:images} replace $x$ by $x_j+w$ and absorb
+$-\sigma x_j$ into $l$. Expand the resulting alternant
+$\det[e^{2T w_i(y_k+l_k)}]$ at $w=0$. Its first term is
+$(2T)^N\Delta_0(w)\Delta_0(y+l)/\prod_{a=0}^{n-1}a!$,
+and the shifted sine product has sign $(-1)^{j(n-j)}=(-1)^{mj}$.
+This proves \eqref{eq:lift}, with collision limits understood.
+
+For $y=(0^{[m]},D)$ and $0\le j\le m$, the least cost is
+$j+D^2$. In fact the excess is $\sum_i l_i(l_i-1)+2Dl_n$.
+Only $l_n=0$ with $j$ ones and $m-j$ zeros in the common
+block attains it. After confluence and removal of the least
+exponential, this contribution is a polynomial of degree
+$j(m-j)$ with positive leading coefficient. To see this, split
+the common block into distinct $w_i$ and expand at zero.
+Pairs in the same group supply their Vandermonde factors.
+Cross differences contribute one at leading order, up to the
+shuffle sign. To obtain the highest power of $T$, the remaining
+$j(m-j)$ degrees must come from the exponentials on the $j$
+chosen indices. Thus the relevant alternant has columns
+\[
+ w_i^a\ (0\le a<m-j),\qquad
+ e^{-2Tw_i}w_i^a\ (0\le a<j).
+\]
+Dividing by $\Delta_0(w)$ at zero gives
+$(-2T)^{j(m-j)}C_{m-j}C_j/C_m$, with
+$C_l=\prod_{a=0}^{l-1}a!$, by the confluent Vandermonde formula.
+The moving factors $D^{m-j}(D-1)^j$ and $(-1)^{mj}$ make the
+sign positive. The other costs have a strict gap locally in
+$0<D<1$. The leading exponential is common to the two neighboring
+labels up to a factor independent of $D$. Therefore their
+logarithmic spatial derivative difference is bounded with a
+constant limit and an $O(T^{-1})$ remainder, also under Euler
+differentiation. This proves \eqref{eq:fixed}, and the last label
+follows from the sum over a period.
+\end{proof}
+
+\subsection{A strict covariance}
+A nonnegative function $f$ on Euclidean space is multivariate
+totally positive of order two if
+\begin{equation}\label{eq:mtp}
+         f(u)f(v)\le f(u\wedge v)f(u\vee v)
+\end{equation}
+for the coordinatewise lattice operations. We use the following
+standard facts \cite{KR}, giving the argument to track strictness.
+Marginalizing any coordinate preserves \eqref{eq:mtp}, and
+increasing square-integrable functions of a random vector with
+such a density have nonnegative covariance.
+
+For the first assertion let $w=u\wedge v$, $z=u\vee v$.
+For two values $s<t$ of the last coordinate put
+\[
+ a=f(u,s)f(v,t),\quad b=f(u,t)f(v,s),\quad
+ A=f(w,s)f(z,t),\quad B=f(w,t)f(z,s).
+\]
+Then $a,b\le A$ and $ab\le AB$. If $A>0$,
+$(A-a)(A-b)\ge0$ gives $a+b\le A+B$, also true for $A=0$.
+Integrate on $s<t$. For the second assertion, the conditional
+law of the last coordinate increases stochastically with the
+others. For $u\le v$, $s<t$ this follows by multiplying
+$f(u,s)f(v,t)-f(u,t)f(v,s)\ge0$ by the difference of an
+increasing test function at $t$ and $s$ and integrating.
+Hence conditional expectations of increasing functions are
+increasing. One-dimensional covariance and induction on the
+remaining variables give the assertion by total covariance.
+One may use bounded truncations first, and increasing extensions
+from the support (or the same argument with its ordered fibers).
+
+\begin{proposition}\label{prop:positive}
+Every entry of $B_T(x,y)$ is strictly positive for $T>0$.
+Consequently $0<\pp_j(T,D)<1$ for every $j$.
+\end{proposition}
+
+\begin{proof}
+The free Gaussian transition density has property
+\eqref{eq:mtp} jointly in the two endpoints. The chamber
+$\Omega$ is closed under coordinatewise minimum and maximum,
+so its indicator has this property too. Multiply Gaussian
+densities on a dyadic time subdivision with the indicators at
+the visited points, and integrate out the intermediate points.
+The limit is $k_\tau$ with zero extension. Indeed a bridge
+that hits a wall before its end crosses it almost surely, by
+one-dimensional Brownian regularity in the normal direction.
+This proves \eqref{eq:mtp} for the killed transition.
+
+In the interior, mixed second derivatives of $\log k_\tau$ in
+distinct coordinates are therefore nonnegative, by the
+rectangle inequality. For derivatives in opposite endpoints
+the two sine factors in \eqref{eq:dir} drop out. By continuity,
+permutation and the affine translations, the entries of $B_T$
+are nonnegative everywhere.
+
+Now split the time in half. The intermediate point $z$ in the
+chamber has density proportional to
+\[
+           \delta(z)^2Q_{2T}(x,z)Q_{2T}(z,y).
+\]
+This density with zero extension satisfies \eqref{eq:mtp} in
+$z$ by the product of the killed kernels. The formula and the
+inequality pass to walls at either endpoint by continuity
+after removing the exterior sine factors. Differentiate the
+semigroup integral to get
+\begin{equation}\label{eq:cov}
+ 2T(B_T)_{il}=\Cov\big(
+           \partial_{x_i}\log Q_{2T}(x,z),\
+           \partial_{y_l}\log Q_{2T}(z,y)\big).
+\end{equation}
+Both functions are smooth with at most linear growth in the
+unbounded scalar direction. The Gaussian there justifies
+differentiation. The identity extends to the closed chamber
+by smoothness.
+
+The two observables increase in every coordinate of $z$ by
+the nonnegativity already proved. In fact they increase strictly
+on every open coordinate interval. Each is real analytic and
+adding $n$ to any $z_k$ leaves its orbital term unchanged and
+increases its scalar term by $4T/n$. Thus neither can be constant
+on an interval. Given the other $n-1$ coordinates, the remaining
+coordinate has a positive density on an open interval almost
+surely. Its conditional covariance is strictly positive, since
+the product of the two differences on distinct samples is
+positive. The covariance of the conditional expectations is
+nonnegative by the preceding argument. This proves strictness
+in \eqref{eq:cov} even at coinciding endpoints. Integrating
+along the segment after Theorem~\ref{thm:matrix} and using the
+sum proves the last assertion.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorems~\ref{thm:main} and~\ref{thm:matrix}]
+At each $b>0$, averaging $\q_j(uT,D)$ over $0\le u\le b$
+gives $\pp_j(bT,D)$, and similarly the average of $G$ gives
+$B_{bT}$. The values at zero are strictly positive as well.
+Lemma~\ref{lem:bounded} justifies integration against any finite
+mixing measure. This proves both assertions.
+\end{proof}
+
+\section{A beta integral at the vertex}\label{sec:beta}
+For $0\le k\le n$ let
+\[
+    M_k(s)=\E e^{-sX_k},\qquad b_k(s)=-(\log M_k)'(s),
+\]
+where $X_k$ is beta with parameters $k,n-k$ and
+$X_0=0$, $X_n=1$. Thus $b_k$ is the mean under exponential tilt.
+In this section $n$ is fixed. The following confluence will be
+used only on compact sets of the scaled variable.
+
+\begin{lemma}\label{lem:confluence}
+With $h=2T$,
+\[
+  e^{T(s/h)^2}\frac{A_k(T,s/h)}{A_k(T,0)}
+        =M_k(s)+O_n(h^{-1}) .
+\]
+The error is locally uniform in $s$, also after fixed numbers of
+$s$ and $T\partial_T$ derivatives with $s$ held fixed. In particular
+\begin{align}
+ \pp_k(T,s/h)&\longrightarrow b_{k+1}(s)-b_k(s),\notag\\
+ \q_k(T,s/h)&\longrightarrow
+       \frac{\dd}{\dd s}\{s(b_{k+1}(s)-b_k(s))\},\qquad 0\le k<n .
+       \label{eq:beta}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First use $y_i=z_i/h$ for distinct bounded $z_i$ in \eqref{eq:lift}
+and remove $e^{-T(k+\sum y_i^2)}$. The remaining exponent is
+\[
+         -\tfrac h2\sum_i l_i(l_i-1)-\sum_i z_i l_i .
+\]
+All terms except the binary lifts are exponentially small. Put
+$d=n-k$. Among binary lifts there are $\binom d2+\binom k2$
+same-group differences in the Vandermonde, each contributing a
+factor $1/h$. The other differences tend to one up to the shuffle
+sign. Since the sine denominator contributes $(\pi/h)^N\Delta_0(z)$
+to first order, the result after removing the common scalar and
+$h^{dk}/\pi^N$ has leading term
+\begin{equation}\label{eq:alternant}
+ (-1)^{mk}
+ \frac{\det[\,z_i^a\ (0\le a<d)\mid e^{-z_i}z_i^a\ (0\le a<k)\,]_{i=1}^n}
+      {\Delta_0(z)} .
+\end{equation}
+The error is $O(h^{-1})$. This estimate persists through all
+collisions. Indeed the alternating remainders are holomorphically
+divisible by $\Delta_0$. Bound the quotient first on circles
+$|z_i|=R_i$ of distinct radii larger than the compact set, then
+use the maximum principle in each variable. The normalized sine
+quotient is a unit tending to one there. The same estimates hold
+for fixed Euler derivatives since the binary terms use powers of
+$1/h$ and the other lifts absorb every polynomial factor. Cauchy
+estimates give the $z$ derivatives.
+
+At $z=0$ the value of \eqref{eq:alternant} is $C_d C_k/C_n$.
+Indeed the derivatives at zero are the confluent Vandermonde at
+$0,-1$ divided rowwise by the row factorials. The sign is positive
+since $mk+dk$ is even. At $z=(0^{[m]},s)$ the expression multiplied
+by $s^m$ belongs to
+\[
+       \operatorname{span}\{s^a:0\le a<d\}
+        + e^{-s}\operatorname{span}\{s^a:0\le a<k\}.
+\]
+Its first $m$ Taylor coefficients vanish. The function $s^m M_k(s)$
+belongs to the same space. For $0<k<n$ this follows by writing it
+as a constant times $\int_0^s t^{k-1}(s-t)^{d-1}e^{-t}\dd t$
+and integrating by parts. For $k=0,n$ it is immediate. The
+Wronskian at zero is nonsingular by the same Vandermonde calculation.
+Normalization at zero now gives the asserted formula.
+
+Taking $\partial_s$ of the logarithmic ratio gives the first
+limit in \eqref{eq:beta}. On a function of $T,s$ evaluated at
+$s=2TD$, differentiation by $T\partial_T$ at fixed $D$ acts as
+$T\partial_T|_s+s\partial_s$. This gives the second limit.
+\end{proof}
+
+\subsection{A sign reversal at fixed degree}
+At the other end of an edge, inversion gives
+\[
+ \pp_{r-1}(T,1-D)=\pp_{n-r-1}(T,D),\qquad
+ \q_{r-1}(T,1-D)=\q_{n-r-1}(T,D).
+\]
+Put $P_{n,r}(s)=b_{n-r}(s)-b_{n-r-1}(s)$ for $1\le r\le n-2$.
+It is positive by the increasing likelihood ratio of the two
+tilted densities. For fixed $n$ the finite polynomial multiplying
+the exponential in the beta integral gives
+\[
+ b_k(s)=\frac{k}s-\frac{k(n-k-1)}{s^2}+O_n(s^{-3})
+                    \quad(1\le k<n,\ s\to\infty)
+\]
+with the differentiated expansion as well. Indeed expand
+$(1-x)^{n-k-1}$ at zero and integrate each monomial on
+$[0,\infty)$, with exponentially small errors at the other end.
+It follows that
+\begin{equation}\label{eq:neg}
+     P_{n,r}(s)=\frac1s+\frac{n-2r}{s^2}+O_n(s^{-3}),
+   \qquad (sP_{n,r}(s))'=-\frac{n-2r}{s^2}+O_n(s^{-3}).
+\end{equation}
+Thus at every $n>2r$ and all sufficiently large fixed $s$,
+$\q_{r-1}(T,1-s/(2T))<0$ for all sufficiently large $T$.
+This includes $n=3,r=1$ and $n=5,r=2$.
+
+\section{How a pair of windings detects a measure}\label{sec:step}
+
+\subsection{A logarithmic step}
+Put $N_*=n/r$ and define
+\[
+   L(v)=\log\frac{M_{n-r-1}(nv)}{M_{n-r}(nv)},\qquad
+   L'(v)=n P_{n,r}(nv).
+\]
+The parameter $v$ is nonnegative. We need estimates uniform in
+both $n$ and $r$.
+
+\begin{lemma}\label{lem:step}
+For $1\le r\le n-2$,
+\begin{align}
+ 0\le L(v)&\le\log(1+N_* v),\notag\\
+ L(v)&\le-\log(1-v) &&(0\le v<1),\label{eq:step}\\
+ L(v)&\ge\log(1+N_*(v-1)) &&(v>1).\notag
+\end{align}
+Consequently, with $\lambda=\log N_*$,
+\begin{equation}\label{eq:error}
+ |L(v)-\lambda\one_{\{v>1\}}|
+ \le \log(1+v)+\big|\log|1-v|\big|,\qquad v\ne1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\E_v$ denote expectation for the density proportional to $y^{r-1}(1-y)^{n-r-1}e^{nvy}$ on $0<y<1$.
+Here $y$ represents $1-X_{n-r}$. Taking a ratio of beta
+integrals and integrating the derivative of
+$y^r(1-y)^{n-r-1}e^{nvy}$ gives
+\begin{equation}\label{eq:ibp}
+ e^{L(v)}=\frac{n-r-1}{r}\E_v\frac{y}{1-y}
+              =1+\frac{nv}{r}\E_v y .
+\end{equation}
+This proves the first line. Increasing the exponent of $1-y$
+in the differentiated expression by one gives
+\[
+             n(1-v)\E_v y+nv\E_v y^2=r.
+\]
+For $v<1$ this proves the second line. Finally differentiate
+$y^{r-1}(1-y)^{n-r}e^{nvy}$. Its integral is nonpositive,
+including the endpoint term for $r=1$. Dropping the nonnegative
+contribution from differentiating $y^{r-1}$ gives
+$nv\E_v(1-y)\le n-r$. This proves the last line, and
+\eqref{eq:error} follows directly.
+\end{proof}
+
+In particular $L/\lambda$ tends locally in $L^1$ to the step at
+one as $r/n\to0$. The positive measures $nP_{n,r}(nv)\dd v/\lambda$
+converge on compactly supported continuous tests to $\delta_1$.
+Their total masses on the entire half-line are infinite. The
+local statement, including its error, is what permits arbitrary
+finite time weights.
+
+% BEGIN BETA CURVES
+\def\curveratioA{
+(0.0000000,0.0000000) (0.0254767,0.0092856) (0.0506246,0.0186453) (0.0754438,0.0280777)
+(0.0999343,0.0375811) (0.1240960,0.0471536) (0.1479290,0.0567927) (0.1714333,0.0664962)
+(0.1946088,0.0762611) (0.2174556,0.0860845) (0.2399737,0.0959627) (0.2621631,0.1058922)
+(0.2840237,0.1158689) (0.3055556,0.1258882) (0.3267587,0.1359456) (0.3476331,0.1460358)
+(0.3681788,0.1561534) (0.3883958,0.1662926) (0.4082840,0.1764473) (0.4278435,0.1866108)
+(0.4470743,0.1967765) (0.4659763,0.2069372) (0.4845496,0.2170855) (0.5027942,0.2272136)
+(0.5207101,0.2373137) (0.5382972,0.2473775) (0.5555556,0.2573967) (0.5724852,0.2673628)
+(0.5890861,0.2772672) (0.6053583,0.2871010) (0.6213018,0.2968556) (0.6369165,0.3065220)
+(0.6522025,0.3160916) (0.6671598,0.3255557) (0.6817883,0.3349057) (0.6960881,0.3441331)
+(0.7100592,0.3532297) (0.7237015,0.3621874) (0.7370151,0.3709984) (0.7500000,0.3796553)
+(0.7626561,0.3881508) (0.7749836,0.3964780) (0.7869822,0.4046305) (0.7986522,0.4126020)
+(0.8099934,0.4203867) (0.8210059,0.4279792) (0.8316897,0.4353745) (0.8420447,0.4425679)
+(0.8520710,0.4495551) (0.8617686,0.4563323) (0.8711374,0.4628959) (0.8801775,0.4692428)
+(0.8888889,0.4753701) (0.8972715,0.4812754) (0.9053254,0.4869564) (0.9130506,0.4924112)
+(0.9204471,0.4976383) (0.9275148,0.5026362) (0.9342538,0.5074039) (0.9406640,0.5119403)
+(0.9467456,0.5162448) (0.9524984,0.5203168) (0.9579224,0.5241559) (0.9630178,0.5277618)
+(0.9677844,0.5311343) (0.9722222,0.5342734) (0.9763314,0.5371790) (0.9801118,0.5398513)
+(0.9835634,0.5422904) (0.9866864,0.5444964) (0.9894806,0.5464695) (0.9919461,0.5482098)
+(0.9940828,0.5497177) (0.9958909,0.5509932) (0.9973702,0.5520366) (0.9985207,0.5528479)
+(0.9993425,0.5534274) (0.9998356,0.5537750) (1.0000000,0.5538909) (1.0001644,0.5540067)
+(1.0006575,0.5543543) (1.0014793,0.5549335) (1.0026298,0.5557443) (1.0041091,0.5567866)
+(1.0059172,0.5580600) (1.0080539,0.5595645) (1.0105194,0.5612997) (1.0133136,0.5632653)
+(1.0164366,0.5654607) (1.0198882,0.5678856) (1.0236686,0.5705393) (1.0277778,0.5734210)
+(1.0322156,0.5765300) (1.0369822,0.5798652) (1.0420776,0.5834256) (1.0475016,0.5872098)
+(1.0532544,0.5912165) (1.0593360,0.5954438) (1.0657462,0.5998901) (1.0724852,0.6045531)
+(1.0795529,0.6094305) (1.0869494,0.6145197) (1.0946746,0.6198179) (1.1027285,0.6253218)
+(1.1111111,0.6310280) (1.1198225,0.6369327) (1.1288626,0.6430317) (1.1382314,0.6493205)
+(1.1479290,0.6557943) (1.1579553,0.6624480) (1.1683103,0.6692760) (1.1789941,0.6762725)
+(1.1900066,0.6834313) (1.2013478,0.6907458) (1.2130178,0.6982091) (1.2250164,0.7058143)
+(1.2373439,0.7135537) (1.2500000,0.7214199) (1.2629849,0.7294049) (1.2762985,0.7375006)
+(1.2899408,0.7456990) (1.3039119,0.7539916) (1.3182117,0.7623702) (1.3328402,0.7708263)
+(1.3477975,0.7793516) (1.3630835,0.7879379) (1.3786982,0.7965770) (1.3946417,0.8052609)
+(1.4109139,0.8139818) (1.4275148,0.8227320) (1.4444444,0.8315044) (1.4617028,0.8402917)
+(1.4792899,0.8490874) (1.4972058,0.8578850) (1.5154504,0.8666786) (1.5340237,0.8754624)
+(1.5529257,0.8842311) (1.5721565,0.8929798) (1.5917160,0.9017039) (1.6116042,0.9103993)
+(1.6318212,0.9190620) (1.6523669,0.9276886) (1.6732413,0.9362758) (1.6944444,0.9448207)
+(1.7159763,0.9533209) (1.7378369,0.9617739) (1.7600263,0.9701777) (1.7825444,0.9785306)
+(1.8053912,0.9868309) (1.8285667,0.9950773) (1.8520710,1.0032686) (1.8759040,1.0114039)
+(1.9000657,1.0194822) (1.9245562,1.0275030) (1.9493754,1.0354655) (1.9745233,1.0433696)
+(2.0000000,1.0512147)
+}
+\def\curverateA{
+(-4.0000000,0.0312500) (-3.9487179,0.0319136) (-3.8974359,0.0325936) (-3.8461538,0.0332901)
+(-3.7948718,0.0340035) (-3.7435897,0.0347340) (-3.6923077,0.0354820) (-3.6410256,0.0362476)
+(-3.5897436,0.0370311) (-3.5384615,0.0378326) (-3.4871795,0.0386525) (-3.4358974,0.0394907)
+(-3.3846154,0.0403474) (-3.3333333,0.0412227) (-3.2820513,0.0421167) (-3.2307692,0.0430292)
+(-3.1794872,0.0439603) (-3.1282051,0.0449098) (-3.0769231,0.0458775) (-3.0256410,0.0468632)
+(-2.9743590,0.0478665) (-2.9230769,0.0488871) (-2.8717949,0.0499244) (-2.8205128,0.0509777)
+(-2.7692308,0.0520465) (-2.7179487,0.0531298) (-2.6666667,0.0542268) (-2.6153846,0.0553362)
+(-2.5641026,0.0564570) (-2.5128205,0.0575877) (-2.4615385,0.0587267) (-2.4102564,0.0598724)
+(-2.3589744,0.0610228) (-2.3076923,0.0621758) (-2.2564103,0.0633292) (-2.2051282,0.0644804)
+(-2.1538462,0.0656268) (-2.1025641,0.0667653) (-2.0512821,0.0678928) (-2.0000000,0.0690058)
+(-1.9487179,0.0701008) (-1.8974359,0.0711736) (-1.8461538,0.0722203) (-1.7948718,0.0732365)
+(-1.7435897,0.0742173) (-1.6923077,0.0751580) (-1.6410256,0.0760536) (-1.5897436,0.0768985)
+(-1.5384615,0.0776874) (-1.4871795,0.0784146) (-1.4358974,0.0790743) (-1.3846154,0.0796604)
+(-1.3333333,0.0801670) (-1.2820513,0.0805880) (-1.2307692,0.0809173) (-1.1794872,0.0811489)
+(-1.1282051,0.0812769) (-1.0769231,0.0812954) (-1.0256410,0.0811990) (-0.9743590,0.0809824)
+(-0.9230769,0.0806406) (-0.8717949,0.0801692) (-0.8205128,0.0795641) (-0.7692308,0.0788218)
+(-0.7179487,0.0779396) (-0.6666667,0.0769152) (-0.6153846,0.0757474) (-0.5641026,0.0744355)
+(-0.5128205,0.0729798) (-0.4615385,0.0713816) (-0.4102564,0.0696431) (-0.3589744,0.0677673)
+(-0.3076923,0.0657585) (-0.2564103,0.0636218) (-0.2051282,0.0613632) (-0.1538462,0.0589899)
+(-0.1025641,0.0565098) (-0.0512821,0.0539318) (0.0000000,0.0512656) (0.0512821,0.0485215)
+(0.1025641,0.0457105) (0.1538462,0.0428441) (0.2051282,0.0399342) (0.2564103,0.0369930)
+(0.3076923,0.0340330) (0.3589744,0.0310664) (0.4102564,0.0281057) (0.4615385,0.0251630)
+(0.5128205,0.0222500) (0.5641026,0.0193780) (0.6153846,0.0165579) (0.6666667,0.0137996)
+(0.7179487,0.0111127) (0.7692308,0.0085055) (0.8205128,0.0059859) (0.8717949,0.0035605)
+(0.9230769,0.0012353) (0.9743590,-0.0009850) (1.0256410,-0.0030964) (1.0769231,-0.0050959)
+(1.1282051,-0.0069815) (1.1794872,-0.0087521) (1.2307692,-0.0104073) (1.2820513,-0.0119475)
+(1.3333333,-0.0133739) (1.3846154,-0.0146885) (1.4358974,-0.0158935) (1.4871795,-0.0169920)
+(1.5384615,-0.0179874) (1.5897436,-0.0188833) (1.6410256,-0.0196840) (1.6923077,-0.0203937)
+(1.7435897,-0.0210170) (1.7948718,-0.0215585) (1.8461538,-0.0220228) (1.8974359,-0.0224147)
+(1.9487179,-0.0227390) (2.0000000,-0.0230002) (2.0512821,-0.0232029) (2.1025641,-0.0233515)
+(2.1538462,-0.0234504) (2.2051282,-0.0235036) (2.2564103,-0.0235150) (2.3076923,-0.0234886)
+(2.3589744,-0.0234277) (2.4102564,-0.0233357) (2.4615385,-0.0232159) (2.5128205,-0.0230711)
+(2.5641026,-0.0229041) (2.6153846,-0.0227175) (2.6666667,-0.0225136) (2.7179487,-0.0222947)
+(2.7692308,-0.0220627) (2.8205128,-0.0218194) (2.8717949,-0.0215667) (2.9230769,-0.0213060)
+(2.9743590,-0.0210386) (3.0256410,-0.0207660) (3.0769231,-0.0204892) (3.1282051,-0.0202093)
+(3.1794872,-0.0199272) (3.2307692,-0.0196438) (3.2820513,-0.0193597) (3.3333333,-0.0190757)
+(3.3846154,-0.0187923) (3.4358974,-0.0185101) (3.4871795,-0.0182295) (3.5384615,-0.0179510)
+(3.5897436,-0.0176749) (3.6410256,-0.0174014) (3.6923077,-0.0171309) (3.7435897,-0.0168636)
+(3.7948718,-0.0165996) (3.8461538,-0.0163392) (3.8974359,-0.0160824) (3.9487179,-0.0158294)
+(4.0000000,-0.0155803)
+}
+\def\curveratioB{
+(0.0000000,0.0000000) (0.0254767,0.0046532) (0.0506246,0.0093657) (0.0754438,0.0141389)
+(0.0999343,0.0189742) (0.1240960,0.0238733) (0.1479290,0.0288376) (0.1714333,0.0338688)
+(0.1946088,0.0389685) (0.2174556,0.0441384) (0.2399737,0.0493803) (0.2621631,0.0546960)
+(0.2840237,0.0600874) (0.3055556,0.0655562) (0.3267587,0.0711046) (0.3476331,0.0767344)
+(0.3681788,0.0824478) (0.3883958,0.0882468) (0.4082840,0.0941336) (0.4278435,0.1001102)
+(0.4470743,0.1061789) (0.4659763,0.1123420) (0.4845496,0.1186015) (0.5027942,0.1249598)
+(0.5207101,0.1314191) (0.5382972,0.1379815) (0.5555556,0.1446493) (0.5724852,0.1514244)
+(0.5890861,0.1583090) (0.6053583,0.1653048) (0.6213018,0.1724137) (0.6369165,0.1796371)
+(0.6522025,0.1869763) (0.6671598,0.1944324) (0.6817883,0.2020060) (0.6960881,0.2096972)
+(0.7100592,0.2175059) (0.7237015,0.2254311) (0.7370151,0.2334713) (0.7500000,0.2416242)
+(0.7626561,0.2498864) (0.7749836,0.2582536) (0.7869822,0.2667205) (0.7986522,0.2752802)
+(0.8099934,0.2839246) (0.8210059,0.2926439) (0.8316897,0.3014269) (0.8420447,0.3102602)
+(0.8520710,0.3191289) (0.8617686,0.3280162) (0.8711374,0.3369033) (0.8801775,0.3457695)
+(0.8888889,0.3545925) (0.8972715,0.3633484) (0.9053254,0.3720118) (0.9130506,0.3805563)
+(0.9204471,0.3889545) (0.9275148,0.3971789) (0.9342538,0.4052016) (0.9406640,0.4129951)
+(0.9467456,0.4205326) (0.9524984,0.4277886) (0.9579224,0.4347385) (0.9630178,0.4413599)
+(0.9677844,0.4476318) (0.9722222,0.4535354) (0.9763314,0.4590541) (0.9801118,0.4641731)
+(0.9835634,0.4688799) (0.9866864,0.4731636) (0.9894806,0.4770154) (0.9919461,0.4804278)
+(0.9940828,0.4833951) (0.9958909,0.4859125) (0.9973702,0.4879764) (0.9985207,0.4895842)
+(0.9993425,0.4907339) (0.9998356,0.4914243) (1.0000000,0.4916545) (1.0001644,0.4918847)
+(1.0006575,0.4925756) (1.0014793,0.4937279) (1.0026298,0.4953426) (1.0041091,0.4974213)
+(1.0059172,0.4999653) (1.0080539,0.5029764) (1.0105194,0.5064558) (1.0133136,0.5104045)
+(1.0164366,0.5148223) (1.0198882,0.5197083) (1.0236686,0.5250596) (1.0277778,0.5308713)
+(1.0322156,0.5371361) (1.0369822,0.5438433) (1.0420776,0.5509789) (1.0475016,0.5585247)
+(1.0532544,0.5664583) (1.0593360,0.5747526) (1.0657462,0.5833761) (1.0724852,0.5922932)
+(1.0795529,0.6014645) (1.0869494,0.6108480) (1.0946746,0.6203998) (1.1027285,0.6300758)
+(1.1111111,0.6398327) (1.1198225,0.6496296) (1.1288626,0.6594285) (1.1382314,0.6691959)
+(1.1479290,0.6789027) (1.1579553,0.6885245) (1.1683103,0.6980416) (1.1789941,0.7074385)
+(1.1900066,0.7167033) (1.2013478,0.7258276) (1.2130178,0.7348054) (1.2250164,0.7436330)
+(1.2373439,0.7523083) (1.2500000,0.7608308) (1.2629849,0.7692009) (1.2762985,0.7774199)
+(1.2899408,0.7854897) (1.3039119,0.7934127) (1.3182117,0.8011916) (1.3328402,0.8088295)
+(1.3477975,0.8163296) (1.3630835,0.8236951) (1.3786982,0.8309296) (1.3946417,0.8380362)
+(1.4109139,0.8450186) (1.4275148,0.8518800) (1.4444444,0.8586238) (1.4617028,0.8652533)
+(1.4792899,0.8717716) (1.4972058,0.8781820) (1.5154504,0.8844874) (1.5340237,0.8906908)
+(1.5529257,0.8967951) (1.5721565,0.9028030) (1.5917160,0.9087174) (1.6116042,0.9145407)
+(1.6318212,0.9202755) (1.6523669,0.9259242) (1.6732413,0.9314892) (1.6944444,0.9369728)
+(1.7159763,0.9423772) (1.7378369,0.9477044) (1.7600263,0.9529566) (1.7825444,0.9581356)
+(1.8053912,0.9632434) (1.8285667,0.9682818) (1.8520710,0.9732527) (1.8759040,0.9781576)
+(1.9000657,0.9829983) (1.9245562,0.9877764) (1.9493754,0.9924934) (1.9745233,0.9971507)
+(2.0000000,1.0017498)
+}
+\def\curverateB{
+(-4.0000000,0.0227438) (-3.9487179,0.0231407) (-3.8974359,0.0235458) (-3.8461538,0.0239593)
+(-3.7948718,0.0243812) (-3.7435897,0.0248116) (-3.6923077,0.0252508) (-3.6410256,0.0256987)
+(-3.5897436,0.0261556) (-3.5384615,0.0266213) (-3.4871795,0.0270962) (-3.4358974,0.0275801)
+(-3.3846154,0.0280732) (-3.3333333,0.0285755) (-3.2820513,0.0290869) (-3.2307692,0.0296076)
+(-3.1794872,0.0301374) (-3.1282051,0.0306764) (-3.0769231,0.0312244) (-3.0256410,0.0317813)
+(-2.9743590,0.0323470) (-2.9230769,0.0329214) (-2.8717949,0.0335042) (-2.8205128,0.0340952)
+(-2.7692308,0.0346941) (-2.7179487,0.0353005) (-2.6666667,0.0359141) (-2.6153846,0.0365343)
+(-2.5641026,0.0371608) (-2.5128205,0.0377928) (-2.4615385,0.0384297) (-2.4102564,0.0390709)
+(-2.3589744,0.0397154) (-2.3076923,0.0403623) (-2.2564103,0.0410107) (-2.2051282,0.0416594)
+(-2.1538462,0.0423072) (-2.1025641,0.0429527) (-2.0512821,0.0435945) (-2.0000000,0.0442309)
+(-1.9487179,0.0448603) (-1.8974359,0.0454806) (-1.8461538,0.0460899) (-1.7948718,0.0466860)
+(-1.7435897,0.0472664) (-1.6923077,0.0478287) (-1.6410256,0.0483700) (-1.5897436,0.0488875)
+(-1.5384615,0.0493780) (-1.4871795,0.0498382) (-1.4358974,0.0502648) (-1.3846154,0.0506539)
+(-1.3333333,0.0510017) (-1.2820513,0.0513042) (-1.2307692,0.0515571) (-1.1794872,0.0517560)
+(-1.1282051,0.0518964) (-1.0769231,0.0519736) (-1.0256410,0.0519827) (-0.9743590,0.0519190)
+(-0.9230769,0.0517774) (-0.8717949,0.0515530) (-0.8205128,0.0512408) (-0.7692308,0.0508359)
+(-0.7179487,0.0503334) (-0.6666667,0.0497287) (-0.6153846,0.0490174) (-0.5641026,0.0481953)
+(-0.5128205,0.0472585) (-0.4615385,0.0462037) (-0.4102564,0.0450278) (-0.3589744,0.0437287)
+(-0.3076923,0.0423044) (-0.2564103,0.0407541) (-0.2051282,0.0390774) (-0.1538462,0.0372750)
+(-0.1025641,0.0353485) (-0.0512821,0.0333004) (0.0000000,0.0311342) (0.0512821,0.0288545)
+(0.1025641,0.0264670) (0.1538462,0.0239785) (0.2051282,0.0213969) (0.2564103,0.0187312)
+(0.3076923,0.0159911) (0.3589744,0.0131878) (0.4102564,0.0103328) (0.4615385,0.0074388)
+(0.5128205,0.0045189) (0.5641026,0.0015868) (0.6153846,-0.0013436) (0.6666667,-0.0042579)
+(0.7179487,-0.0071419) (0.7692308,-0.0099817) (0.8205128,-0.0127633) (0.8717949,-0.0154737)
+(0.9230769,-0.0181002) (0.9743590,-0.0206312) (1.0256410,-0.0230559) (1.0769231,-0.0253647)
+(1.1282051,-0.0275492) (1.1794872,-0.0296021) (1.2307692,-0.0315178) (1.2820513,-0.0332917)
+(1.3333333,-0.0349209) (1.3846154,-0.0364035) (1.4358974,-0.0377392) (1.4871795,-0.0389289)
+(1.5384615,-0.0399745) (1.5897436,-0.0408792) (1.6410256,-0.0416470) (1.6923077,-0.0422828)
+(1.7435897,-0.0427922) (1.7948718,-0.0431815) (1.8461538,-0.0434573) (1.8974359,-0.0436266)
+(1.9487179,-0.0436969) (2.0000000,-0.0436753) (2.0512821,-0.0435695) (2.1025641,-0.0433867)
+(2.1538462,-0.0431342) (2.2051282,-0.0428190) (2.2564103,-0.0424479) (2.3076923,-0.0420274)
+(2.3589744,-0.0415635) (2.4102564,-0.0410621) (2.4615385,-0.0405285) (2.5128205,-0.0399678)
+(2.5641026,-0.0393845) (2.6153846,-0.0387828) (2.6666667,-0.0381666) (2.7179487,-0.0375394)
+(2.7692308,-0.0369043) (2.8205128,-0.0362641) (2.8717949,-0.0356214) (2.9230769,-0.0349782)
+(2.9743590,-0.0343367) (3.0256410,-0.0336984) (3.0769231,-0.0330648) (3.1282051,-0.0324372)
+(3.1794872,-0.0318168) (3.2307692,-0.0312043) (3.2820513,-0.0306007) (3.3333333,-0.0300064)
+(3.3846154,-0.0294221) (3.4358974,-0.0288481) (3.4871795,-0.0282848) (3.5384615,-0.0277324)
+(3.5897436,-0.0271910) (3.6410256,-0.0266608) (3.6923077,-0.0261418) (3.7435897,-0.0256340)
+(3.7948718,-0.0251374) (3.8461538,-0.0246519) (3.8974359,-0.0241775) (3.9487179,-0.0237138)
+(4.0000000,-0.0232610)
+}
+\def\curveratioC{
+(0.0000000,0.0000000) (0.0254767,0.0031026) (0.0506246,0.0062457) (0.0754438,0.0094303)
+(0.0999343,0.0126576) (0.1240960,0.0159287) (0.1479290,0.0192449) (0.1714333,0.0226073)
+(0.1946088,0.0260173) (0.2174556,0.0294762) (0.2399737,0.0329855) (0.2621631,0.0365466)
+(0.2840237,0.0401611) (0.3055556,0.0438305) (0.3267587,0.0475567) (0.3476331,0.0513412)
+(0.3681788,0.0551860) (0.3883958,0.0590931) (0.4082840,0.0630643) (0.4278435,0.0671019)
+(0.4470743,0.0712081) (0.4659763,0.0753852) (0.4845496,0.0796357) (0.5027942,0.0839621)
+(0.5207101,0.0883673) (0.5382972,0.0928539) (0.5555556,0.0974251) (0.5724852,0.1020841)
+(0.5890861,0.1068341) (0.6053583,0.1116788) (0.6213018,0.1166219) (0.6369165,0.1216673)
+(0.6522025,0.1268192) (0.6671598,0.1320821) (0.6817883,0.1374607) (0.6960881,0.1429600)
+(0.7100592,0.1485851) (0.7237015,0.1543418) (0.7370151,0.1602360) (0.7500000,0.1662740)
+(0.7626561,0.1724624) (0.7749836,0.1788084) (0.7869822,0.1853195) (0.7986522,0.1920037)
+(0.8099934,0.1988693) (0.8210059,0.2059252) (0.8316897,0.2131808) (0.8420447,0.2206458)
+(0.8520710,0.2283304) (0.8617686,0.2362449) (0.8711374,0.2444001) (0.8801775,0.2528067)
+(0.8888889,0.2614752) (0.8972715,0.2704156) (0.9053254,0.2796369) (0.9130506,0.2891464)
+(0.9204471,0.2989489) (0.9275148,0.3090457) (0.9342538,0.3194330) (0.9406640,0.3301003)
+(0.9467456,0.3410283) (0.9524984,0.3521864) (0.9579224,0.3635303) (0.9630178,0.3749997)
+(0.9677844,0.3865166) (0.9722222,0.3979844) (0.9763314,0.4092890) (0.9801118,0.4203016)
+(0.9835634,0.4308838) (0.9866864,0.4408942) (0.9894806,0.4501956) (0.9919461,0.4586621)
+(0.9940828,0.4661843) (0.9958909,0.4726728) (0.9973702,0.4780582) (0.9985207,0.4822900)
+(0.9993425,0.4853337) (0.9998356,0.4871677) (1.0000000,0.4877802) (1.0001644,0.4883934)
+(1.0006575,0.4902362) (1.0014793,0.4933183) (1.0026298,0.4976530) (1.0041091,0.5032534)
+(1.0059172,0.5101255) (1.0080539,0.5182600) (1.0105194,0.5276201) (1.0133136,0.5381299)
+(1.0164366,0.5496630) (1.0198882,0.5620391) (1.0236686,0.5750309) (1.0277778,0.5883860)
+(1.0322156,0.6018582) (1.0369822,0.6152373) (1.0420776,0.6283667) (1.0475016,0.6411449)
+(1.0532544,0.6535155) (1.0593360,0.6654537) (1.0657462,0.6769547) (1.0724852,0.6880263)
+(1.0795529,0.6986827) (1.0869494,0.7089425) (1.0946746,0.7188253) (1.1027285,0.7283517)
+(1.1111111,0.7375417) (1.1198225,0.7464146) (1.1288626,0.7549889) (1.1382314,0.7632818)
+(1.1479290,0.7713096) (1.1579553,0.7790874) (1.1683103,0.7866292) (1.1789941,0.7939481)
+(1.1900066,0.8010562) (1.2013478,0.8079647) (1.2130178,0.8146842) (1.2250164,0.8212243)
+(1.2373439,0.8275940) (1.2500000,0.8338018) (1.2629849,0.8398554) (1.2762985,0.8457621)
+(1.2899408,0.8515288) (1.3039119,0.8571618) (1.3182117,0.8626671) (1.3328402,0.8680501)
+(1.3477975,0.8733163) (1.3630835,0.8784704) (1.3786982,0.8835170) (1.3946417,0.8884606)
+(1.4109139,0.8933051) (1.4275148,0.8980545) (1.4444444,0.9027124) (1.4617028,0.9072822)
+(1.4792899,0.9117671) (1.4972058,0.9161702) (1.5154504,0.9204944) (1.5340237,0.9247425)
+(1.5529257,0.9289172) (1.5721565,0.9330208) (1.5917160,0.9370557) (1.6116042,0.9410243)
+(1.6318212,0.9449286) (1.6523669,0.9487707) (1.6732413,0.9525525) (1.6944444,0.9562758)
+(1.7159763,0.9599425) (1.7378369,0.9635543) (1.7600263,0.9671127) (1.7825444,0.9706193)
+(1.8053912,0.9740756) (1.8285667,0.9774830) (1.8520710,0.9808429) (1.8759040,0.9841565)
+(1.9000657,0.9874252) (1.9245562,0.9906500) (1.9493754,0.9938323) (1.9745233,0.9969730)
+(2.0000000,1.0000733)
+}
+\def\curverateC{
+(-4.0000000,0.0206734) (-3.9487179,0.0210191) (-3.8974359,0.0213717) (-3.8461538,0.0217313)
+(-3.7948718,0.0220979) (-3.7435897,0.0224716) (-3.6923077,0.0228526) (-3.6410256,0.0232410)
+(-3.5897436,0.0236367) (-3.5384615,0.0240399) (-3.4871795,0.0244506) (-3.4358974,0.0248688)
+(-3.3846154,0.0252946) (-3.3333333,0.0257281) (-3.2820513,0.0261691) (-3.2307692,0.0266178)
+(-3.1794872,0.0270740) (-3.1282051,0.0275378) (-3.0769231,0.0280091) (-3.0256410,0.0284877)
+(-2.9743590,0.0289735) (-2.9230769,0.0294665) (-2.8717949,0.0299664) (-2.8205128,0.0304730)
+(-2.7692308,0.0309861) (-2.7179487,0.0315054) (-2.6666667,0.0320305) (-2.6153846,0.0325610)
+(-2.5641026,0.0330966) (-2.5128205,0.0336367) (-2.4615385,0.0341807) (-2.4102564,0.0347281)
+(-2.3589744,0.0352782) (-2.3076923,0.0358301) (-2.2564103,0.0363831) (-2.2051282,0.0369362)
+(-2.1538462,0.0374883) (-2.1025641,0.0380384) (-2.0512821,0.0385851) (-2.0000000,0.0391272)
+(-1.9487179,0.0396631) (-1.8974359,0.0401912) (-1.8461538,0.0407098) (-1.7948718,0.0412169)
+(-1.7435897,0.0417107) (-1.6923077,0.0421887) (-1.6410256,0.0426488) (-1.5897436,0.0430883)
+(-1.5384615,0.0435046) (-1.4871795,0.0438948) (-1.4358974,0.0442558) (-1.3846154,0.0445843)
+(-1.3333333,0.0448770) (-1.2820513,0.0451302) (-1.2307692,0.0453401) (-1.1794872,0.0455026)
+(-1.1282051,0.0456137) (-1.0769231,0.0456691) (-1.0256410,0.0456642) (-0.9743590,0.0455944)
+(-0.9230769,0.0454551) (-0.8717949,0.0452415) (-0.8205128,0.0449486) (-0.7692308,0.0445716)
+(-0.7179487,0.0441056) (-0.6666667,0.0435459) (-0.6153846,0.0428876) (-0.5641026,0.0421264)
+(-0.5128205,0.0412579) (-0.4615385,0.0402780) (-0.4102564,0.0391831) (-0.3589744,0.0379700)
+(-0.3076923,0.0366360) (-0.2564103,0.0351790) (-0.2051282,0.0335975) (-0.1538462,0.0318909)
+(-0.1025641,0.0300592) (-0.0512821,0.0281036) (0.0000000,0.0260261) (0.0512821,0.0238298)
+(0.1025641,0.0215188) (0.1538462,0.0190985) (0.2051282,0.0165753) (0.2564103,0.0139570)
+(0.3076923,0.0112523) (0.3589744,0.0084711) (0.4102564,0.0056244) (0.4615385,0.0027243)
+(0.5128205,-0.0002162) (0.5641026,-0.0031836) (0.6153846,-0.0061633) (0.6666667,-0.0091406)
+(0.7179487,-0.0121003) (0.7692308,-0.0150271) (0.8205128,-0.0179058) (0.8717949,-0.0207213)
+(0.9230769,-0.0234594) (0.9743590,-0.0261061) (1.0256410,-0.0286485) (1.0769231,-0.0310749)
+(1.1282051,-0.0333745) (1.1794872,-0.0355379) (1.2307692,-0.0375573) (1.2820513,-0.0394263)
+(1.3333333,-0.0411401) (1.3846154,-0.0426953) (1.4358974,-0.0440904) (1.4871795,-0.0453251)
+(1.5384615,-0.0464007) (1.5897436,-0.0473199) (1.6410256,-0.0480864) (1.6923077,-0.0487054)
+(1.7435897,-0.0491827) (1.7948718,-0.0495251) (1.8461538,-0.0497400) (1.8974359,-0.0498354)
+(1.9487179,-0.0498195) (2.0000000,-0.0497009) (2.0512821,-0.0494883) (2.1025641,-0.0491902)
+(2.1538462,-0.0488150) (2.2051282,-0.0483711) (2.2564103,-0.0478663) (2.3076923,-0.0473084)
+(2.3589744,-0.0467044) (2.4102564,-0.0460611) (2.4615385,-0.0453847) (2.5128205,-0.0446812)
+(2.5641026,-0.0439558) (2.6153846,-0.0432134) (2.6666667,-0.0424583) (2.7179487,-0.0416945)
+(2.7692308,-0.0409255) (2.8205128,-0.0401545) (2.8717949,-0.0393841) (2.9230769,-0.0386168)
+(2.9743590,-0.0378546) (3.0256410,-0.0370995) (3.0769231,-0.0363527) (3.1282051,-0.0356158)
+(3.1794872,-0.0348896) (3.2307692,-0.0341752) (3.2820513,-0.0334732) (3.3333333,-0.0327842)
+(3.3846154,-0.0321086) (3.4358974,-0.0314468) (3.4871795,-0.0307989) (3.5384615,-0.0301652)
+(3.5897436,-0.0295456) (3.6410256,-0.0289401) (3.6923077,-0.0283488) (3.7435897,-0.0277714)
+(3.7948718,-0.0272078) (3.8461538,-0.0266580) (3.8974359,-0.0261216) (3.9487179,-0.0255984)
+(4.0000000,-0.0250882)
+}
+% END BETA CURVES
+\begin{figure}[t]
+\centering
+\definecolor{waveA}{RGB}{163,72,25}
+\definecolor{waveB}{RGB}{19,114,105}
+\definecolor{waveC}{RGB}{24,51,96}
+\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,
+   gridline/.style={black!12,very thin},
+   low/.style={waveA,dashed,line width=.73pt},
+   medium/.style={waveB,dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt,line width=.85pt},
+   upper/.style={waveC,line width=.95pt}]
+\begin{scope}[x=2.82cm,y=3.45cm]
+  \node[anchor=west] at (0,1.21) {\textbf{A}\enspace $\displaystyle L(v)/\log(n/2)$};
+  \foreach \a/\s in {0/0,.5/0.5,1/1,1.5/1.5,2/2} {
+    \draw[gridline] (\a,0)--(\a,1.07);
+    \node[below] at (\a,0) {$\s$};}
+  \foreach \a/\s in {0/0,.5/0.5,1/1} {
+    \draw[gridline] (0,\a)--(2,\a);
+    \node[left] at (0,\a) {$\s$};}
+  \draw[black!45] (0,1.07)--(0,0)--(2,0);
+  \draw[black!46,dotted] (0,0)--(1,0)--(1,1)--(2,1);
+  \draw[low] plot coordinates {\curveratioA};
+  \draw[medium] plot coordinates {\curveratioB};
+  \draw[upper] plot coordinates {\curveratioC};
+  \node at (1,-.205) {$v$};
+\end{scope}
+\begin{scope}[shift={(9.98cm,1.4766cm)},x=.705cm,y=24.61cm]
+  \node[anchor=west] at (-4,.1096) {\textbf{B}\enspace $(sP_{n,2}(s))'$};
+  \foreach \a in {-4,-2,0,2,4} {
+    \draw[gridline] (\a,-.06)--(\a,.09);
+    \node[below] at (\a,-.06) {$\a$};}
+  \foreach \a/\s in {-.05/-0.05,0/0,.05/0.05} {
+    \draw[gridline] (-4,\a)--(4,\a);
+    \node[left] at (-4,\a) {$\s$};}
+  \draw[black!45] (-4,.09)--(-4,-.06)--(4,-.06);
+  \draw[black!52] (-4,0)--(4,0);
+  \draw[low] plot coordinates {\curverateA};
+  \draw[medium] plot coordinates {\curverateB};
+  \draw[upper] plot coordinates {\curverateC};
+  \node at (0,-.089) {$x=(v-1)\sqrt{n/2}$};
+\end{scope}
+\draw[low] (2.85,-1.33)--(3.48,-1.33) node[right] {$n=32$};
+\draw[medium] (5.25,-1.33)--(5.88,-1.33) node[right] {$n=512$};
+\draw[upper] (7.8,-1.33)--(8.43,-1.33) node[right] {$n=8192$};
+\end{tikzpicture}
+\caption{The same beta ratio on two scales, $r=2$ and $s=nv$.
+On the left its normalized logarithm approaches a step at one.
+On the right the time derivative changes sign within a shrinking
+neighborhood of the step. The curves use beta integrals after
+the vertex limit, with linear interpolation between computed points.}
+\label{fig:step}
+\end{figure}
+
+\subsection{An estimate uniform in the dilated time}
+For $f\in C_c^1(0,\infty)$ define
+\[
+       H_f(u)=n\int_0^\infty f(a) P_{n,r}(nu/a)\frac{\dd a}a.
+\]
+We claim the stronger uniform estimate
+\begin{equation}\label{eq:uniform}
+     \sup_{u\ge0}|H_f(u)-\lambda f(u)|\le C_f ,
+\end{equation}
+where $f(0)=0$. At zero this follows from $P_{n,r}(0)=1/n$.
+For $u>0$ integration by parts gives
+\[
+ H_f(u)=\frac1u\int_0^\infty (a f(a))'L(u/a)\dd a .
+\]
+Substituting $\lambda\one_{\{a<u\}}$ gives $\lambda f(u)$.
+For $\supp f\subset[c,b]\subset(0,\infty)$ the remainder is
+bounded by
+\begin{equation}\label{eq:bound}
+ \frac{\|(af)'\|_\infty}{u}\int_c^b
+    \big(\log(1+u/a)+\big|\log|1-u/a|\big|\big)\dd a .
+\end{equation}
+For $u<c/2$ the integrand is $O(u/a)$, and for $u>2b$ it
+is $O_{c,b}(\log(1+u))$. On $c/2\le u\le2b$ the only
+singularity is bounded up to a constant by
+$|\log|a-u||$, with integral bounded uniformly in $u$.
+This proves \eqref{eq:uniform}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:probe}]
+At the reflected turn $1-D_R=n/(2R)$ the scaled variable
+for time $uR/a$ is $nu/a$. Lemma~\ref{lem:confluence} therefore
+gives
+\[
+     \lim_{R\to\infty}\pp_{r-1}(uR/a,D_R)=P_{n,r}(nu/a)
+\]
+for $u>0$, with equality for every $R$ when $u=0$.
+The uniform bound by one justifies passing to both integrals.
+This proves the first line of \eqref{eq:weak} by
+\eqref{eq:uniform}.
+
+For the second line use the following identity at each $R$,
+holding $D_R$ fixed throughout the integration.
+\begin{align}
+ \int_0^\infty\psi(a)\q_{r-1}(uR/a,D_R)\frac{\dd a}{a}
+   =\int_0^\infty (\psi(a)+a\psi'(a))\pp_{r-1}(uR/a,D_R)
+       \frac{\dd a}{a}. \label{eq:swap}
+\end{align}
+Indeed $\q=\pp-a\partial_a\pp$ in this parametrization,
+including the constant extension at $u=0$. Lemma~\ref{lem:bounded}
+gives absolute convergence against $\mu$ at fixed $R$.
+After integrating by parts only the bounded positive function
+$\pp$ remains. Apply \eqref{eq:uniform} with
+$f=\psi+a\psi'$. Finally, for a uniform law on $[0,b]$,
+the expectation of $(u\psi(u))'$ is $\psi(b)$, also for
+$b=0$. This gives the assertion about the mixing measure.
+\end{proof}
+
+\section{From the tests to the mixing measure}\label{sec:mixtures}
+
+\begin{lemma}\label{lem:represent}
+A finite signed measure $\mu$ on $[0,\infty)$ is a positive
+mixture of the $\U_b$ if and only if $\mu(\{0\})\ge0$ and
+\begin{equation}\label{eq:positivity}
+          \int(\psi(u)+u\psi'(u))\dd\mu(u)\ge0
+  \quad\text{for all nonnegative }\psi\in C_c^\infty(0,\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Necessity follows by integration on each interval. Conversely the
+left side is a positive distribution on $(0,\infty)$, hence a
+positive Radon measure $\nu_+$ there. To see this directly on
+each compact set, bound the functional in the supremum norm by
+testing on a nonnegative smooth function equal to one on that
+set. Extend by density and apply the Riesz representation theorem.
+
+Take smooth cutoffs $\chi_l$ between zero and one, supported
+on $[1/(2l),2l]$, equal to one on $[1/l,l]$, with
+$|u\chi_l'(u)|$ uniformly bounded. Inserting $\chi_l$, dominated
+convergence against $\mu$ and Fatou's lemma for $\nu_+$ give
+$\nu_+((0,\infty))\le\mu((0,\infty))<\infty$.
+Now take $f\in C_c^\infty(0,\infty)$ and
+$g(b)=b^{-1}\int_0^b f(u)\dd u$. Both $g$ and $bg'$ are
+bounded. Use $\chi_l g$ as test function in the identity
+defining $\nu_+$ and let $l\to\infty$. This gives
+\[
+            \int g\dd\nu_+ =\int f\dd\mu .
+\]
+Thus $\nu=\mu(\{0\})\delta_0+\nu_+$ is the required measure,
+and both its parts are uniquely determined. The density of the
+mixture at $u>0$ may be taken to be
+$\int_{[u,\infty)} b^{-1}\dd\nu(b)$. Conversely a nonincreasing
+nonnegative density satisfies \eqref{eq:positivity} by
+Stieltjes integration by parts.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:main}]
+Take $j=r-1$ as in (c). At a fixed admissible $n,D$ with $j<m$,
+the limit of $\dil_\mu\q_j$ as $T\to\infty$ is $\mu(\{0\})/n$
+by Lemma~\ref{lem:bounded}. This detects the atom. Next fix
+a nonnegative smooth compactly supported test function in
+$(0,\infty)$. At each tested degree, take $R$ so large that
+$D_R$ and every $R/a$ on its support meet the restrictions in
+(c). Thus $\J_{n,r}^{\q}(\psi,\mu)\ge0$. By
+Theorem~\ref{thm:probe} and $\lambda\to\infty$, this implies
+\eqref{eq:positivity}. Lemma~\ref{lem:represent} finishes the
+proof, since (b) implies (c).
+
+If $\mu$ is a probability measure outside the class, there is
+such a $\psi$ for which the left side of \eqref{eq:positivity}
+equals $-\epsilon<0$. For $\lambda$ sufficiently large the second
+probe is at most $-\epsilon\lambda/(2n)$. For all sufficiently
+large $R$, depending on $n,r$, the integral before passage to
+the limit is less than $-\epsilon\lambda/(3n)$. At some
+$a$ in the support we obtain \eqref{eq:negative} with
+$c_\mu=\epsilon/(3\int\psi(a)\dd a/a)$.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:matrix}]
+Assume the entrywise inequality. For nonnegative
+$\psi\in C_c^\infty(0,\infty)$, fixed $R>0$ and fixed
+endpoints $x,y$, integrate it at $T=R/a$ against
+$\psi(a)\dd a/a$. Using \eqref{eq:swap} entrywise with
+$B,G$ in place of $\pp,\q$ gives
+\[
+  \int\!\!\int_0^\infty (\psi(a)+a\psi'(a))
+                 B_{uR/a}(x,y)\frac{\dd a}a\,\dd\mu(u)\ge0 .
+\]
+Here boundedness of $G$ for each fixed pair is enough. All
+entries of $B$ lie between zero and one, uniformly in the
+endpoints. Now integrate the appropriate entry along the segment
+from $x_{j+1}$ to $x_j$ and apply \eqref{eq:swap} in reverse.
+The result is nonnegativity of the averaged scalar test
+\[
+       \int_0^\infty\psi(a)\dil_\mu\q_j(R/a,D)\frac{\dd a}a .
+\]
+Continuity in $a>0$ at fixed $D$ follows by dominated convergence.
+Varying $\psi$ gives (b) for every $j$, by periodicity.
+For probability weights, a real matrix whose row and column
+sums are one is nonnegative if and only if the largest absolute
+row sum is at most one, equivalently the largest absolute column
+sum is at most one. These are the two asserted norm tests.
+\end{proof}
+
+\section{Other time derivatives and beta mixtures}\label{sec:higher}
+
+We now allow any polynomial in $E_T=T\partial_T$. For instance
+the first-order operator $1+E_T$ takes $\pp_j$ to $\q_j$.
+This section uses the same measurements as Theorem~\ref{thm:main}
+with the time derivative changed. We keep the letter $P$ for
+a real polynomial with $P(0)=1$, and write $E_u=u\partial_u$.
+Let $\sigma$ be the distribution on $(0,\infty)$ given by
+\begin{equation}\label{eq:dual}
+      \langle\sigma,\psi\rangle=\int P(E_u)\psi(u)\dd\mu(u)
+             \qquad(\psi\in C_c^\infty(0,\infty)).
+\end{equation}
+
+\begin{theorem}\label{thm:poly}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $\mu(\{0\})\ge0$ and $\sigma$ is positive.
+\item[(ii)] $\dil_\mu P(E_T)\pp_j(T,D)\ge0$ for all degrees,
+windings, times and interior turns.
+\item[(iii)] The inequality in (ii) holds on the restricted
+family in Theorem~\ref{thm:main}(c), including the option
+$j_n=o(n)$ with $j_n\ge0$.
+\item[(iv)] $(\dil_\mu P(E_T)B)(T,x,y)\ge0$ entrywise for every
+$n,T,x,y$.
+\end{enumerate}
+In this case the positive distribution is a finite measure.
+Adjoining $\mu(\{0\})\delta_0$ gives a measure $\nu$ with
+the same mass as $\mu$, and the averages in (ii) and (iv)
+are exactly $\dil_\nu\pp_j$ and $\dil_\nu B$, respectively.
+\end{theorem}
+
+\begin{proof}
+For either $f=\pp_j$ or $f=B$ at fixed spatial arguments,
+every fixed number of Euler derivatives is bounded. Indeed the
+exponential-polynomial argument of Lemma~\ref{lem:bounded}
+works verbatim for higher derivatives. At zero the positive-order
+Euler derivatives vanish, and at infinity they vanish as well.
+
+For (iii), the test at fixed $n,D$ and $T\to\infty$ still
+recovers $\mu(\{0\})/n$ when $j<m$. In the dilation integral
+$E_T$ acts as $-a\partial_a$. Integration by parts in $\dd a/a$
+transfers the full polynomial to the test as $P(E_a)$.
+Consequently the first line of Theorem~\ref{thm:probe}, applied
+to $P(E_a)\psi$, gives \eqref{eq:dual} as the limit after
+multiplication by $n/\lambda$. This proves (i).
+The same transfer applied to (iv) followed by segment integration
+gives (ii), just as for Theorem~\ref{thm:matrix}.
+
+Under (i) use smooth cutoffs as in Lemma~\ref{lem:represent},
+chosen with all fixed Euler derivatives bounded uniformly,
+for instance products of fixed dilated cutoffs at the two ends.
+It follows that $\sigma$ is finite. Applying \eqref{eq:dual} to
+$\chi_l(u)f(uT)$ and using dominated convergence gives
+\[
+        \int P(E_u)f(uT)\dd\mu(u)=\int f(uT)\dd\nu(u)
+\]
+after restoring the atom. Taking $f=1$ gives equality of masses.
+Proposition~\ref{prop:positive} gives (ii) and (iv), and (ii)
+implies (iii).
+\end{proof}
+
+\subsection{All positive beta parameters}
+Write $\beta_{a,b}$ for the beta probability measure on $[0,1]$
+with $a,b>0$ and $\beta_{a,0}=\delta_1$. Denote multiplicative
+convolution by $\star$ and the corresponding averaging operator
+by $I_{a,b}=\dil_{\beta_{a,b}}$. It is useful to give the
+time derivative by ordinary operations. Choose any integer
+$k\ge b$ and put
+\begin{equation}\label{eq:betaop}
+   P_{a,k}(z)=\prod_{l=0}^{k-1}\left(1+\frac{z}{a+l}\right),
+       \qquad
+   D_{a,b}= I_{a+b,k-b}\,P_{a,k}(E_T).
+\end{equation}
+For $b<k$ this is the fractional derivative
+\[
+ D_{a,b}f(T)=
+ \frac{\Gamma(a)}{\Gamma(a+b)\Gamma(k-b)}\,T^{1-a}
+ \frac{\dd^k}{\dd T^k}
+    \int_0^T(T-s)^{k-b-1}s^{a+b-1}f(s)\dd s .
+\]
+Substitute $s=Tv$ before differentiating to obtain
+\eqref{eq:betaop}. The beta integral as a multiplicative
+convolution is classical, see for example \cite{MH}.
+Scale mixtures for $a=1$ and integer $b$ are related to the
+multiply monotone representation of Williamson \cite{W,MN}.
+The result here concerns which measurements of heat suffice to
+test membership.
+
+\begin{theorem}\label{thm:beta}
+For any $a,b>0$ replace $P(E_T)$ in conditions (ii)--(iv) of
+Theorem~\ref{thm:poly} by $D_{a,b}$. These three conditions
+are equivalent to
+\begin{equation}\label{eq:betamix}
+          \mu=\beta_{a,b}\star\nu
+\end{equation}
+for a finite positive measure $\nu$ on $[0,\infty)$. It is
+unique. All the averages again reduce to $\dil_\nu$ applied
+to $\pp_j$ or $B$. In particular for $a=1$ and integer $k\ge1$
+the single derivative
+\[
+             D_{1,k}f(T)=\frac1{k!}
+              \frac{\dd^k}{\dd T^k}\big(T^k f(T)\big)
+\]
+tests mixtures of the densities $k(1-u)^{k-1}$ on $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+The beta integral gives the product identity
+$\beta_{a,b}\star\beta_{a+b,c}=\beta_{a,b+c}$ by moments.
+Moreover $I_{a,1}(1+E_T/a)f=f$, by integration of the derivative
+of $u^a f(uT)$. Hence \eqref{eq:betaop} is independent of $k$
+by comparing $k$ and $k+1$, and $I_{a,b}D_{a,b}f=f$.
+All these operators commute on the smooth functions with bounded
+Euler derivatives considered above. This proves sufficiency.
+
+For necessity set $\xi=\mu\star\beta_{a+b,k-b}$. Any of the
+three tests implies Theorem~\ref{thm:poly}(i) for $\xi$
+with polynomial $P_{a,k}$. Write $\nu$ for the positive
+measure produced by that theorem. Testing \eqref{eq:dual}
+with cutoffs of $u^{\ii t}$ gives
+\[
+ \widehat\nu(t)=P_{a,k}(\ii t)\widehat\xi(t),
+ \qquad
+ \widehat\eta(t)=\int_{(0,\infty)}u^{\ii t}\dd\eta(u).
+\]
+But $\widehat\beta_{a,k}(t)=1/P_{a,k}(\ii t)$, so
+$\xi=\beta_{a,k}\star\nu$ by Fourier uniqueness in the logarithmic
+coordinate and equality of the atoms at zero. Factor
+$\beta_{a,k}$ by the product identity and cancel
+$\beta_{a+b,k-b}$, whose transform never vanishes since
+\[
+ \widehat\beta_{c,d}(t)=
+       \frac{\Gamma(c+\ii t)\Gamma(c+d)}
+            {\Gamma(c)\Gamma(c+d+\ii t)} .
+\]
+This proves \eqref{eq:betamix} and uniqueness.
+\end{proof}
+
+\section{The finite part and a sharp remainder}\label{sec:finite}
+
+In Theorem~\ref{thm:probe} the bounded error has a second term
+independent of $n,r$. For $f\in C_c^1(0,\infty)$ define
+\begin{align*}
+ g_f(a)&=(a f(a))',\qquad
+ E(v)=\sgn(v-1)\log|1-v| \quad(v\ne1),\\
+ \F f(u)&=\frac1u\int_0^\infty g_f(a) E(u/a)\dd a
+                  \quad(u>0),&
+ \F f(0)&=\int_0^\infty f(a)\frac{\dd a}{a}.
+\end{align*}
+The value at zero follows by expanding $-\log(1-u/a)$ and
+integrating by parts. The operator is bounded on each fixed
+compact support with the $C^1$ norm by \eqref{eq:bound}.
+
+\begin{theorem}\label{thm:finite}
+Take $f=\psi$ for the $\pp$ test and $f=\psi+u\psi'$ for the
+$\q$ test. With $\epsilon=r/n$ and the corresponding superscript,
+\[
+ n\J_{n,r}(\psi,\mu)=
+ \int\big(\lambda f+\F f\big)\dd\mu+O_f(\sqrt\epsilon\,\|\mu\|_{\TV}).
+\]
+For each fixed $r$ the remainder equals
+\begin{equation}\label{eq:third}
+     \sqrt\epsilon\,\kappa_r\int g_f\dd\mu
+              +o_{f,r}(\sqrt\epsilon)\,\|\mu\|_{\TV},
+ \qquad \kappa_r<0 .
+\end{equation}
+Thus the order $\sqrt\epsilon$ is sharp, for instance for a
+point mass inside an interval where $\psi=1$.
+\end{theorem}
+
+\begin{proof}
+We first improve \eqref{eq:error}. With
+$D_{n,r}(v)=L(v)-\lambda\one_{\{v>1\}}-E(v)$, we have
+\begin{equation}\label{eq:envelope}
+ |D_{n,r}(v)|\le\log\left(1+\frac{2\epsilon v}{(v-1)^2}\right)
+                         \quad(v\ge0,\ v\ne1).
+\end{equation}
+Write $b=\E_v y$. For $v<1$, integration of the derivative
+of $y^{r+1}(1-y)^{n-r}e^{nvy}$ gives
+\[
+       \E_v y^2\le\frac{r+1}{n+1-nv}b
+                \le\frac{2\epsilon}{1-v}b .
+\]
+Hence $(1-v)b+v\E_v y^2=\epsilon$ gives
+$b\ge\epsilon/(1-v+2\epsilon v/(1-v))$.
+Insert this in \eqref{eq:ibp} and use the upper bound in
+\eqref{eq:step}. For $v>1$, Jensen's inequality gives
+$vb^2-(v-1)b\le\epsilon$, whence
+$vb\le v-1+v\epsilon/(v-1)$. Therefore
+\[
+ \frac{v-1}\epsilon\le e^{L(v)}\le
+ \frac{v-1}\epsilon+1+\frac{v}{v-1}.
+\]
+This proves \eqref{eq:envelope} on both sides.
+
+For $u>0$ the remainder before integration against $\mu$ is
+\begin{equation}\label{eq:rem}
+ \frac1u\int g_f(a)D_{n,r}(u/a)\dd a
+   =\int_0^\infty g_f(u/v)D_{n,r}(v)\frac{\dd v}{v^2}.
+\end{equation}
+Outside $1/2<v<2$ the first expression is $O_f(\epsilon)$
+uniformly in $u$, since \eqref{eq:envelope} is then bounded
+by $8\epsilon u/a$. In the remaining integral put
+$v=1+\sqrt\epsilon\,x$. The majorant for $|D_{n,r}|$ becomes
+$\log(1+4/x^2)$, integrable on the real line. The remainder
+at $u=0$ vanishes. This proves the first assertion.
+
+For fixed $r$ the tilted variable $z=y/\sqrt\epsilon$ has,
+at this scale, limiting density on $z>0$ proportional to
+\[
+       z^{r-1}\exp\{r(xz-z^2/2)\}.
+\]
+Write $m_r(x)$ for its mean. Indeed the factor besides $z^{r-1}$
+in the changing density is
+\[
+ (1-\sqrt\epsilon\,z)^{n-r-1}
+           \exp\{n(1+\sqrt\epsilon\,x)\sqrt\epsilon\,z\}
+\]
+for $z<1/\sqrt\epsilon$. The bound
+$\log(1-w)\le-w-w^2/2$ gives domination by
+$\exp(Cz-rz^2/4)$ for all sufficiently large $n$, locally
+uniformly in $x$. This proves convergence of all moments
+and of their fixed-order $x$ derivatives. By \eqref{eq:ibp},
+\begin{equation}\label{eq:parabolic}
+       L(1+\sqrt\epsilon\,x)-\tfrac12\lambda
+                   \longrightarrow\log m_r(x)
+\end{equation}
+with the same derivative convention. Consequently
+\[
+ \kappa_r=\int_{\R}\left(\log m_r(x)-\sgn(x)\log|x|\right)\dd x
+\]
+gives \eqref{eq:third} by dominated convergence in \eqref{eq:rem}.
+The convergence is uniform in $u$. Indeed as $v\to1$ we have
+$\sup_{u\ge0}|g_f(u/v)-g_f(u)|\to0$, since $g_f$ is continuous
+with compact support in $(0,\infty)$.
+
+Finally the limiting law has second moment $1+x m_r(x)$ by
+integration by parts. Its variance is strictly positive. Thus
+\[
+      m_r(x)<\frac{x+\sqrt{x^2+4}}2,\qquad m_r(x)m_r(-x)<1 .
+\]
+Pairing $x$ and $-x$ in the absolutely convergent integral proves
+$\kappa_r<0$.
+\end{proof}
+
+\section{Individual atoms}\label{sec:atoms}
+
+The same transition that determines the remainder can isolate
+a single atom without recovering the whole measure. Define
+\begin{equation}\label{eq:atomlimit}
+  Z_{n,r}(a;\mu)=
+        \int_{[0,\infty)} (sP_{n,r}(s))'\big|_{s=nu/a}\dd\mu(u).
+\end{equation}
+This is the continuous representative of the measured response at
+the vertex. More precisely,
+\begin{equation}\label{eq:represent}
+ \J_{n,r}^{\q}(\psi,\mu)=\int_0^\infty \psi(a)Z_{n,r}(a;\mu)\frac{\dd a}a .
+\end{equation}
+This formula suffices to determine all its point values from
+averaged heat data. It is also the pointwise limit of the test in \eqref{eq:probe}
+before integration in $a$.
+
+\begin{theorem}\label{thm:atom}
+Fix $u_0>0$, $r\ge1$ and $x\in\R$. For any finite signed measure,
+\[
+ \lim_{n\to\infty}
+ Z_{n,r}\left(\frac{u_0}{1+x\sqrt{r/n}}\,;\mu\right)
+         =\frac{\mu(\{u_0\})}{r}\,(\log m_r)''(x).
+\]
+The coefficient of the atom takes both positive and negative values.
+In particular a nonzero atom away from zero gives negative scalar
+tests bounded away from zero along a sequence of degrees.
+\end{theorem}
+
+\begin{proof}
+For $1\le k<n$ and $s\ge0$,
+\[
+                  0\le (s b_k(s))'\le1 .
+\]
+The upper bound follows from $b_k'\le0$. For the lower bound,
+$s b_k$ is the mean under the density proportional to
+$w^{k-1}(1-w/s)^{n-k-1}e^{-w}$ on $0<w<s$. As $s$ increases,
+the support expands on the right and the likelihood ratio of
+the later density to the earlier one is increasing on the common
+support. This proves monotonicity, with the endpoint obtained
+by continuity. Thus $|(sP_{n,r}(s))'|\le1$. Continuity and
+\eqref{eq:represent} now follow by dominated convergence and
+integration by parts in $a$ in the limiting version of
+\eqref{eq:swap}. For the pointwise version, apply Lemma~\ref{lem:confluence}
+for each $u>0$ and use the fixed-degree uniform bound proved
+in Section~\ref{sec:short} to pass to the integral. At zero
+the response is always $1/n$.
+
+Set $v=s/n$. Then
+\[
+      (sP_{n,r}(s))'=\frac{L'(v)+vL''(v)}{n}.
+\]
+At $u=u_0$, $v=1+x\sqrt{r/n}$, so \eqref{eq:parabolic} with
+two derivatives gives the stated coefficient.
+At $u=0$ the integrand is $1/n$. For $0<u\ne u_0$, $v$ tends to
+$v_0=u/u_0\ne1$. We check that the two terms
+$(s b_{n-l}(s))'$ have the same limit for $l=r,r+1$.
+For $v_0<1$, the variable $n(1-X_{n-l})$ under tilt has bounded
+first and second moments by the exponential bound after scaling
+the beta density. More explicitly the integrand on $0<w<n$
+is proportional to $w^{l-1}(1-w/n)^{n-l-1}e^{vw}$, bounded by
+$w^{l-1}e^{-c w}$ for all large $n$, with positive limiting
+normalization. Thus $b_{n-l}-s\Var_s X_{n-l}\to1$.
+
+If $v_0>1$, factor the density of the tilted $X_{n-l}$ into
+$z^{n-l-1}e^{-nvz}$ and $(1-z)^{l-1}$ on $(0,1)$.
+The first factor has its maximum at $z_n=(n-l-1)/(nv)$
+in the interior and its logarithm has second derivative
+at most $-(n-l-1)$. With $w=\sqrt n(z-z_n)$ the normalized
+law tends in moments to a centered Gaussian of variance
+$1/v_0^2$, by Taylor expansion and this Gaussian majorant.
+Hence $b_{n-l}-s\Var_s X_{n-l}\to1/v_0-v_0/v_0^2=0$.
+This proves pointwise convergence off the atom. The bound by
+one justifies integration against $\mu$.
+
+Finally $(\log m_r)'$ is strictly positive by the variance
+formula and $\log m_r(x)=O(\log(2+|x|))$ at both ends.
+Indeed for $x>0$ one has $m_r(x)\ge x$ by integrating the
+derivative of the limiting density, and the upper bound was
+proved above. For $x\to-\infty$, scaling by $|x|$ gives
+$|x|m_r(x)\to1$ by the gamma integral. Thus $(\log m_r)'$
+can be neither nonincreasing nor nondecreasing on the line.
+This proves both signs. To obtain a negative scalar test, use
+continuity of $Z_{n,r}$ and a nonnegative test function in
+\eqref{eq:represent} supported where the response is below a
+fixed negative level. Then use \eqref{eq:probe} at this degree.
+\end{proof}
+
+\section{The height and position of the peak}\label{sec:peak}
+
+We locate the sign reversal in \eqref{eq:neg}. There are two
+distinct regimes. Even when $r$ varies with $n$, the answer can
+be expressed to two terms using only elementary functions as
+soon as $r\to\infty$.
+
+Write
+\[
+ W(s)=sP_{n,r}(s),\qquad
+ A=r,\quad B=n-r-1,\quad l=n-2r,\qquad 1\le r\le n-2 .
+\]
+Thus $B-A=l-1$. We start with the crossing count, a special case
+of the comparison of derivatives of tilted beta means in
+\cite[Corollary 1.3]{BS}. The direct argument below also gives
+the coordinate used to estimate the peak. For Riccati methods
+for hypergeometric ratios see \cite{Se}.
+
+\begin{proposition}\label{prop:one}
+If $l\le0$, then $W'>0$ on $[0,\infty)$. If $l>0$, then $W'$
+has exactly one zero $s_*$, with $W''(s_*)<0$. In the second
+case $W_*=W(s_*)>1$ and
+\[
+       \int_0^\infty |W'(s)|\dd s=2W_*-1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Set $u=L(s/n)$. This gives a strictly increasing coordinate from
+zero to infinity by positivity of $P_{n,r}$ and \eqref{eq:neg}.
+We have
+\begin{equation}\label{eq:ric}
+ W=s+A-B-H,\qquad H=Ae^u-Be^{-u},\qquad J=Ae^u+Be^{-u}.
+\end{equation}
+Indeed with $y$ as in \eqref{eq:ibp} and $a=s\E_{s/n}y$,
+one has $e^u=1+a/A$. Differentiation and the second moment
+identity there give $sa'=As+(s-n+1)a-a^2$. Dividing by
+$A+a$ proves \eqref{eq:ric}.
+
+Since $s\dd u/\dd s=W$ and $H'=J$ in the $u$ coordinate,
+\begin{equation}\label{eq:follow}
+ \frac{\dd W}{\dd u}=\frac{J-1}{W}(F-W),\qquad
+          F=\frac{H+B-A}{J-1}.
+\end{equation}
+The derivative of $F$ has numerator
+\[
+        4AB+(A-B-1)Ae^u-(A-B+1)Be^{-u}
+\]
+over $(J-1)^2$. At zero this is positive. When $A>B$ the
+numerator stays positive, since $A-B\ge1$. When $A\le B$
+it decreases strictly to $-\infty$ on the positive half-line,
+including the case $A=B$ where it is $4A^2-2A\cosh u$.
+Thus in the latter two cases $F$ has just one maximum.
+
+Near zero $W'>0$ since $P_{n,r}(0)=1/n$. The difference
+$F-W$ satisfies a linear equation with positive damping
+$(J-1)/W$ and forcing $F'$. Its integrating factor times
+$F-W$ increases wherever $F'>0$ and decreases wherever
+$F'<0$. This proves the first assertion, and at most one
+zero in the second, strictly after the maximum of $F$.
+Existence follows from \eqref{eq:neg}, and the crossing is
+simple by \eqref{eq:follow}. Since $W(0)=0$ and
+$W(\infty)=1$, the other assertions follow.
+\end{proof}
+
+\subsection{Fixed distance from the end}
+
+\begin{proposition}\label{prop:fixedpeak}
+For fixed $r$, $(\log m_r)''$ has a unique zero $x_r>0$,
+with a change from positive to negative there. As $n\to\infty$,
+\[
+  s_*=n+\sqrt{nr}\,(x_r+o(1)),\qquad
+  W_*=\sqrt{n/r}\,\big((\log m_r)'(x_r)+o(1)\big).
+\]
+\end{proposition}
+\begin{proof}
+Use $\xi=\log m_r(x)$ as a coordinate from $-\infty$ to
+$\infty$. The variance identity from Section~\ref{sec:finite}
+gives $V=\xi'/r=x+e^{-\xi}-e^\xi>0$ and
+\[
+      \frac{\dd V}{\dd \xi}
+            =\frac{1}{rV}-2\cosh\xi .
+\]
+Thus $V$ obeys \eqref{eq:follow} with positive coefficient
+$2\cosh\xi/V$ and comparison function $1/(2r\cosh\xi)$.
+Here $V\to0$ as $\xi\to-\infty$ by the gamma scaling in
+Section~\ref{sec:atoms}, applied also to the variance.
+The integrating factor argument starting at $-\infty$
+gives a strict increase up to $\xi=0$, and at most one
+turn thereafter. There must be a turn by sublinear growth
+of $\xi$ in $x$. It is simple and occurs at $x>0$ since
+$m_r(0)<1$. By \eqref{eq:parabolic}, $W'(n+x\sqrt{nr})$
+converges to $(\log m_r)''(x)/r$ locally uniformly.
+Bracketing the unique zero and applying the same limit to
+$\sqrt{r/n}\,W(n+x\sqrt{nr})$ proves the result.
+\end{proof}
+
+\subsection{Moving labels up to the middle}
+
+Suppose $l=n-2r>0$. Define
+\[
+ \gamma=2\sqrt{AB},\quad d=1/\gamma,\quad b=(l-1)/\gamma,\quad
+ z=u+\tfrac12\log(A/B),\quad
+ z_c=\log\frac{\gamma+\sqrt{n(n-2)}}{l}.
+\]
+In these coordinates $H=\gamma\sinh z$, $J=\gamma\cosh z$,
+\[
+       F(z)=\frac{\sinh z+b}{\cosh z-d},\qquad
+       F'(z)=\frac{1-d\cosh z-b\sinh z}{(\cosh z-d)^2}.
+\]
+The maximum is at $z_c>0$, the unique positive solution of
+$d\cosh z+b\sinh z=1$. Use subscripts $c$ for evaluation
+there. Set
+\begin{equation}\label{eq:peakscale}
+ F_c=\coth z_c,\qquad
+ \alpha=\frac{J_c-1}{F_c},\qquad
+ \rho=-F''(z_c)=\frac{1}{\sinh z_c(\cosh z_c-d)} .
+\end{equation}
+
+\begin{theorem}\label{thm:peak}
+As $r\to\infty$ uniformly for $n>2r$ we have
+\begin{align}
+       s_*&=J_c F_c+F_c(1+o(1)),\notag\\
+       W_*&=F_c-\frac{\rho}{2\alpha^2}(1+o(1)).
+       \label{eq:peak}
+\end{align}
+In particular when $l=o(n)$, even for $l=1$,
+\[
+          s_*\sim n^2/l,\qquad W_*-1\sim l^2/(2n^2).
+\]
+When $r=o(n)$ and $r\to\infty$ one has
+$s_*\sim n$ and $W_*\sim\tfrac12\sqrt{n/r}$.
+\end{theorem}
+
+Table~\ref{tab:peaks} gives numerical examples for all three regimes.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$r$ & $n$ & $s_*/F_c-J_c$ & $2\alpha^2(F_c-W_*)/\rho$\\
+\midrule
+8 & 17 & 1.015961 & 1.016033 \\
+8 & 32 & 1.082847 & 1.083594 \\
+8 & 64 & 1.075517 & 1.073071 \\
+32 & 65 & 1.000978 & 1.000978 \\
+32 & 128 & 1.018648 & 1.018695 \\
+32 & 1024 & 1.010310 & 1.009983 \\
+128 & 257 & 1.000061 & 1.000061 \\
+128 & 512 & 1.004548 & 1.004550 \\
+128 & 16384 & 1.001342 & 1.001318 \\
+\bottomrule
+\end{tabular}
+\caption{The two corrections in \eqref{eq:peak}, normalized to have
+limit one. Each block compares $n=2r+1$, $4r$ and $r^2$. The
+entries are rounded to six decimal places after bracketing the
+unique critical point by the sign of $W'$.}
+\label{tab:peaks}
+\end{table}
+
+\begin{proof}
+By \eqref{eq:follow}, $0<W\le F_c$ for $s>0$.
+The bound $F_c\le\sqrt{1+b^2}/(1-d)=(n-1)/(\gamma-1)$
+follows from $\tanh^2 z+\operatorname{sech}^2 z=1$.
+Thus
+\[
+     \alpha\ge\frac{(\gamma-1)^2}{n-1}\ge r\qquad (r\ge2).
+\]
+To resolve the small difference $F_c-W_*$, put
+$Y=F-W$ and $a=(J-1)/W$, so $Y'+aY=F'$ in the $z$ coordinate.
+We show locally uniformly in $t$ that
+\begin{equation}\label{eq:track}
+       \frac{\alpha^2}{\rho}Y(z_c+t/\alpha)\longrightarrow 1-t .
+\end{equation}
+
+Here are the estimates giving uniformity. The interval
+$|z-z_c|\le1/2$ is inside the domain $z>-\operatorname{arsinh} b$
+for $r\ge2$. Indeed for $b\ge1$ the left endpoint of the domain
+is below $-1/2$, and for $b<1$ we have $z_c>1/2$ since $d\le1/4$.
+On this interval $a\ge c\alpha$ with an absolute $c>0$,
+by $W\le F_c$ and $|(\log(J-1))'|\le 2$.
+Uniformly for $|w|\le1/2$,
+\[
+           F'(z_c+w)=\rho(-w+O(w^2)).
+\]
+In fact its numerator becomes
+$1-\cosh w-\eta\sinh w$ with
+$\eta=d\sinh z_c+b\cosh z_c=(\cosh z_c-d)/\sinh z_c\ge 1-d$,
+and the denominator has bounded logarithmic derivative.
+
+Start variation of constants at $z_c-1/2$. On bounded $t$
+the initial term contributes $O(F_c e^{-c'\alpha})$ with
+$c'>0$. This is $o(\rho/\alpha^2)$ since
+$F_c/\rho=\cosh z_c(\cosh z_c-d)=O((1+\alpha)^2)$.
+For the last estimate, if $z_c\ge1$ then $F_c$ is bounded
+and $J_c=1+\alpha F_c$, while for $z_c<1$ the estimate
+is immediate. For the integral term, change variables to
+$y=\alpha(z-z_c)$. After scaling by $\alpha^2/\rho$ it is
+bounded by the integral of $C |y|e^{-c(t-y)}$ for $y\le t$.
+It follows first that $Y=O(\rho/\alpha^2)$ for bounded $t$,
+so $W/F_c\to1$ there by the estimate on $F'$ and
+$\rho/F_c=1/(\cosh z_c(\cosh z_c-d))=O(1)$.
+Consequently $a/\alpha\to1$ locally uniformly. The scaled
+integral now converges to
+$\int_{-\infty}^t(-y)e^{-(t-y)}\dd y=1-t$,
+proving \eqref{eq:track}.
+
+The unique crossing has $z_*=z_c+(1+o(1))/\alpha$.
+Taylor expansion of $F$ at $z_c$ gives the formula for
+$W_*=F(z_*)$. In \eqref{eq:ric}, $s_*=W_*+H(z_*)+B-A$,
+$F_c+H_c+B-A=J_c F_c$, and $H(z_*)-H_c\sim J_c/\alpha\sim F_c$.
+This proves \eqref{eq:peak}. For $l=o(n)$ use
+$e^{z_c}\sim 2n/l$ and $\rho/(F_c-1)=O(1)$.
+For $r=o(n)$ use $z_c\sim 2\sqrt{r/n}$.
+\end{proof}
+
+\section{All signs at short physical times}\label{sec:short}
+
+We now return from the vertex limit to the heat kernel. Here $n$
+is fixed and $h=2T$ tends to infinity. We count the zeros in $D$
+of the instantaneous test $\q_j$, including every part of the
+open edge. Besides the zero near a vertex there can be a second zero
+near the midpoint.
+
+\begin{theorem}\label{thm:short}
+For each $n\ge3$ and all sufficiently large $T$, the following
+classification holds. Take representatives $0\le j\le m$.
+The function $\q_m$ is strictly positive. For $j<m$, put
+\[
+        r=j+1,\qquad l=n-2r,\qquad g=(m^2-3l^2-1)/2 .
+\]
+If $l=0$ then $\q_j>0$. If $l>0$ it has exactly two zeros,
+both simple, and is negative precisely between them. In increasing
+order their locations are
+\begin{equation}\label{eq:tworoots}
+     D_0=\frac12+\frac{g}{lh}+O(h^{-2}),\qquad
+     D_1=1-\frac{s_*}{h}+O(h^{-2}),
+\end{equation}
+where $s_*$ is the unique maximum point in
+Proposition~\ref{prop:one}. If $l<0$ reflect the result for
+$m-1-j$ about $D=1/2$.
+
+When $l>0$ and $g=0$ the first displacement in \eqref{eq:tworoots}
+vanishes. For $n>3$ in this family,
+\begin{equation}\label{eq:pell}
+      D_0=\frac12+\frac{66j(m-j)(m-2j)}{h^3}+O(h^{-4}).
+\end{equation}
+For $n=3$ one has
+$D_0-\tfrac12\sim(3/64)h^4 e^{-h/2}$.
+\end{theorem}
+
+In particular the instantaneous test for $j=1$ has an entire
+interval of negative values for every $n\ge5$ at short physical
+times. In even degree the middle pair stays positive. At the
+midpoint the answer for $l>0$ is negative exactly when
+$3l^2>m^2-1$. The equality cases occur infinitely often. For
+example $m+l\sqrt3=(2+\sqrt3)^a$ for positive integers $a$ gives
+$n=3,8,27,98,\ldots$ with $j=(m-1-l)/2$.
+
+There is also a useful all-time bound. Applying the directional
+Hessian inequality of \cite[Theorem 1.1]{O} to
+\[
+ R(x)=\frac{mx}n+\frac12\partial_T\partial_D\log F_j(T,D),
+ \qquad x=j+D ,
+\]
+gives $R'(x)>0$. At an integer $j$, $R(j)=mj/n$ since the
+spatial differential vanishes at a central point by conjugation
+invariance. Thus $\q_j=1+R(j+D)-R(j+1+D)$ satisfies
+\begin{equation}\label{eq:global}
+             -1+2/n<\q_j<1 .
+\end{equation}
+In particular both labels are positive in degree two at every
+time. The short-time argument below for $n\ge3$ is independent
+of this Hessian inequality.
+
+\subsection{Uniform passage from the vertex to the interior}
+We give the estimates because compact-interval asymptotics alone
+would leave room for extra zeros. Set
+\[
+ C=m+\frac1D+\frac1{1-D},\quad B_k=k(m-k),\quad
+ \delta_k=m-2k,\quad \sigma=\min(D,1-D).
+\]
+Up to a factor independent of $D$ and common to the labels,
+write $U_k=e^{T(k+D^2)}(\sin\pi D)^m A_k$. In particular
+\[
+              \q_j=\partial_h\partial_D\log(U_j/U_{j+1})
+                       \qquad(0\le j<m).
+\]
+The factor $e^{T(k+D^2)}$ in this formula contributes no mixed
+derivative to the ratio.
+
+\begin{lemma}\label{lem:uniform}
+As $h\sigma\to\infty$, uniformly on $0<D<1$ for $0\le k\le m$,
+\begin{align}
+ \log U_k={}& c_k(h)+(m-k)\log D+k\log(1-D)
+       -\frac{B_k C}{h}\notag\\
+       &-\frac{B_k}{2h^2}\big(C^2+2(B_k-1)+\delta_k^2+
+                     \delta_k C'\big)+O((h\sigma)^{-3}).
+       \label{eq:interior}
+\end{align}
+The remainder bound holds also after any fixed number of
+$h\partial_h$ derivatives and, with an additional factor
+$\sigma^{-a}$, after $a$ derivatives in $D$. In particular
+\begin{equation}\label{eq:qinside}
+ \q_j=-\frac{l C'}{h^2}
+       +\frac{-2lCC'+gC''}{h^3}+O((h\sigma)^{-4})
+                         \qquad(0\le j<m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficients on compact interior intervals can also be
+found in \cite[Appendix]{P}. We give a recurrence that both
+computes them and resolves the midpoint cancellations.
+
+First assume $D\le1/2$. Use \eqref{eq:lift} with the common
+coordinates $t w_i$ and extract the coefficient of
+$t^{\binom m2}$. In a binary lift with last index zero, let
+$R$ be the set of $k$ common ones and $L$ its complement.
+Write $p_a=\sum_{i\in R}w_i^a$ for $a\ge1$. After factoring the
+two within-group Vandermondes, the shuffle sign, and
+$D^{m-k}(D-1)^k$, the product left over is
+\begin{equation}\label{eq:product}
+ e^{-htp_1}
+ \underbrace{\prod_{i\in R,v\in L}(1+t(w_i-w_v))
+   \prod_{i\in L}(1-t w_i/D)
+   \prod_{i\in R}(1+t w_i/(1-D))}_{H(t)} .
+\end{equation}
+A common quadratic in the exponent can be dropped by alternation.
+There are $B_k$ degrees left to extract. The coefficient of
+$t^a$ in $H$ is $O(\sigma^{-a})$ with fixed distinct $w_i$,
+and its $i$th derivative in $D$ is $O(\sigma^{-a-i})$.
+Thus after normalization by the nonzero leading term of
+Lemma~\ref{lem:bounded} we have a finite polynomial in $1/h$
+with constant term one and these coefficient bounds.
+
+If the last index is one, the common block has $k-1$ ones.
+For $k\ge1$ the analogous calculation uses $D+1$ as the last
+coordinate, with the same bounds for relative coefficients.
+The leading term relative to the previous one is
+\[
+     O\left(e^{-hD}h^{B_{k-1}-B_k}D^{k-1-(m-k)}\right)
+       =O\left(e^{-hD}(hD)^{2k-m-1}\right).
+\]
+These terms remain negligible under the indicated derivatives,
+which cost at most fixed powers of $hD$ after normalization by
+$D$ for each spatial derivative. Nonbinary lifts have excess
+$\sum_i l_i(l_i-1)+2Dl_n\ge\tfrac12\sum_i l_i(l_i-1)\ge1$,
+so they have exponentially small total even after division by
+the leading term, since $D\ge1/h$ here. The estimates for
+$D\ge1/2$ follow by $k\mapsto m-k$, $D\mapsto1-D$.
+Indeed $U_{m-k}(T,1-D)=U_k(T,D)$ for the displayed normalization.
+This proves the required uniformity to every fixed order.
+
+For the coefficients, fix $k$, put $B=B_k$, $\delta=\delta_k$,
+and use brackets for summation over $R$ with the two
+Vandermondes in $w$ and the shuffle sign as weights. On each
+homogeneous polynomial $f$ of degree $a$ in the variables of
+the two groups, symmetric within each group, set
+\[
+  \Phi(f)=\frac{B!}{(B-a)!}
+   \frac{\langle f(-p_1)^{B-a}\rangle}{\langle(-p_1)^B\rangle}
+       \quad(a\le B),\qquad \Phi(f)=0\quad(a>B).
+\]
+Extend linearly. This evaluates the normalized contribution of
+\eqref{eq:product} as $\Phi(H(1/h))$. The denominator is nonzero
+by the confluent Vandermonde calculation. Every positive-degree
+symmetric factor in all the variables can be set to zero inside
+$\Phi$. Indeed after pulling it out the remaining alternant
+has degree less than $\binom m2$. In particular the power sum
+on $L$ can be replaced by $-p_a$ for $a>0$.
+
+For $f$ of degree $a$ expressed in the $p_i$, we have
+\begin{align}
+ \Phi(p_1f)&=-(B-a)\Phi(f),\notag\\
+ \Phi(p_{q+1}f)&=\Phi\left(\sum_{i\ge1} i p_{i+q}
+            \frac{\partial f}{\partial p_i}
+    +\left(-\delta p_q+\sum_{i=1}^{q-1}p_i p_{q-i}\right) f\right),
+              \qquad q\ge1 .\label{eq:rec}
+\end{align}
+The first line is immediate. For the second, apply
+$\sum_i w_i^{q+1}\partial_{w_i}$ to
+$\langle f(-p_1)^{B-a-q}\rangle=0$ before discarding symmetric
+factors. This alternant vanishes by its degree. The logarithmic
+derivative of the two Vandermondes contributes
+$\sum_{i<v}(w_i^{q+1}-w_v^{q+1})/(w_i-w_v)$ over pairs in the
+same group. Expanding and discarding common symmetric factors
+gives the parenthesis in \eqref{eq:rec}. The term from
+$(-p_1)^{B-a-q}$ gives the left side after normalization,
+also if the exponent is zero. For negative exponent both
+sides vanish by definition.
+
+Modulo these symmetric factors the first three coefficients
+of $H$ are
+\[
+      1,\qquad Cp_1,\qquad
+ \tfrac12\left((C^2-2)p_1^2-(\delta+C')p_2\right).
+\]
+This follows by expanding the product to second order.
+Now $\Phi(p_1)=-B$, $\Phi(p_1^2)=B(B-1)$ and
+$\Phi(p_2)=B\delta$. Taking the logarithm proves
+\eqref{eq:interior}. Subtract for $k=j,j+1$ and use
+\[
+          B_{j+1}-B_j=l,\qquad
+          B_j\delta_j-B_{j+1}\delta_{j+1}=g
+\]
+to obtain \eqref{eq:qinside}.
+\end{proof}
+
+\begin{proof}[Proof of the zero count in Theorem~\ref{thm:short}]
+Consider first $l>0$. At the left endpoint, with $s=hD$ fixed,
+Lemma~\ref{lem:confluence} gives the limit
+$(s(b_{j+1}-b_j))'$. For $j\ge1$ this is $W'$ for the label
+$n-r$ in place of $r$, strictly positive by
+Proposition~\ref{prop:one}. For $j=0$, $(s b_1)'>0$ as well.
+Indeed, in the density on $0<w<s$ used in
+Section~\ref{sec:atoms}, its derivative is the covariance of
+$w$ and $(n-2)w/(s(s-w))$, strictly positive for $s>0$
+since $n\ge3$. The value at zero is $1/n$.
+At the right endpoint with $s=h(1-D)$ fixed the limit is $W'$,
+with its single simple zero. The convergence is in $C^1$ on
+every compact $s$ interval with error $O(h^{-1})$.
+It follows that for any sufficiently large fixed $M$ the
+two intervals $h\sigma\le M$ together contain just the root
+$D_1$ of \eqref{eq:tworoots} for large $h$.
+
+On the complement of a fixed small neighborhood of $1/2$,
+$|C'|$ is bounded below by a positive multiple of $\sigma^{-2}$.
+Thus on $h\sigma\ge M$ outside that neighborhood the first term
+of \eqref{eq:qinside} fixes the sign for $M$ sufficiently large.
+Near $1/2$ the function $h^2\q_j$ tends in $C^1$ to $-l C'$,
+which has a simple zero there with derivative $-32l$.
+Expansion to the next order gives $D_0$ as asserted.
+
+For $l=0$ both vertex limits are positive, and $g>0$.
+The leading term in \eqref{eq:qinside} is now $g C''/h^3$,
+strictly positive and bounded below by $2g/(h\sigma)^3$.
+The case $l<0$ follows by reflection. Finally $\q_m$ is
+one minus the sum of the other entries. On $h\sigma\ge M$
+the sum is uniformly small by \eqref{eq:qinside}, and at either
+vertex the limit of $\q_m$ is $1-(s b_m)'\ge1/n$.
+This completes the count. These estimates also bound all
+$\q_j$ uniformly at fixed degree independently of \eqref{eq:global}.
+\end{proof}
+
+\subsection{When the first displacement vanishes}
+
+\begin{proof}[Proof of the exceptional formulas]
+First take $n>3$. At $D=1/2$, $C=m+4$, and in the same
+quotient by symmetric factors as in \eqref{eq:rec},
+\[
+        \partial_D\log H(t)=-16t^2p_2-64t^4p_4+O(t^5).
+\]
+Indeed odd powers in the logarithmic derivative of the last
+two products of \eqref{eq:product} contain the full power sum.
+The recursion gives
+\[
+ \Phi(p_3)=B(B-1-\delta^2),\quad
+ \Phi(p_4)=B\delta(\delta^2-3B+5),\quad
+ \Phi(p_2^2)=B\big((B-4)\delta^2+2(B-1)\big).
+\]
+Consequently
+\begin{align}
+ \partial_D\log U_k(T,1/2)
+   &=2\delta-\frac{16 B\delta}{h^2}
+       \left(1+\frac{2C}{h}
+                  +\frac{3C^2+6m^2-33B+15}{h^2}\right)
+           +O(h^{-5}). \label{eq:mid}
+\end{align}
+To check the division, beyond $2\delta$ use the numerator
+$-16h^{-2}\Phi((p_2+4h^{-2}p_4)H(1/h))$ through order four
+and the denominator $\Phi(H(1/h))$ through order two. Use
+$\delta^2=m^2-4B$ after division.
+
+For $g=0$ write $K=B_j\delta_j=B_{j+1}\delta_{j+1}$.
+Here $K>0$ since $j=0$ would force $m=2$.
+Subtracting the two expansions and differentiating in $h$
+gives
+\[
+           \q_j(T,1/2)=2112 K l h^{-5}+O(h^{-6}).
+\]
+Since $D_0=1/2+O(h^{-2})$, the derivative on the intervening
+interval is $-32l h^{-2}+O(h^{-3})$. The mean value theorem
+now gives \eqref{eq:pell}.
+
+For $n=3$ take $j=0$. The derivative of $\log U_1$ at the
+midpoint is zero by reflection. In $U_0$ the leading term
+is $D^2$ after a common normalization. The next contribution
+has last index $-1$ with a zero and a one in the common pair.
+With $x=D-1$ the sum of these two terms is
+\[
+       e^{-h(1-D)}\big(-h x(x-1)+2x(x-1)-1\big).
+\]
+This follows by taking one derivative at the common collision
+in \eqref{eq:lift}. At $D=1/2$ all other contributions are
+$O(h^a e^{-h})$ for some fixed $a$, also for the derivatives
+in question, since their excess is at least two. Thus
+$\q_0(T,1/2)\sim(3/2)h^2e^{-h/2}$. Using the same slope
+estimate with $l=1$ proves the last formula.
+\end{proof}
+
+\section{An explicit finite-time separation}\label{sec:example}
+The following example lies far from the turn $D=1/(n-1)$
+of the first projection in \cite{P}. At $n=5$, $j=1$, $T=1000$
+and $D=99/100$ one has
+\begin{equation}\label{eq:example}
+ \begin{aligned}
+        0.05211169016 &<\pp_1<0.05211169017,\\
+       -0.00037784048&<\q_1<-0.00037784047 .
+ \end{aligned}
+\end{equation}
+Here are the finite calculation and a bound for all omitted
+terms. Invert to $j=2$, $y=1/100$. For $l\in\Z^5$ put
+$E_l=\sum l_i(l_i-1)+2y l_5$. In columns $c=0,\ldots,4$
+take the matrix with first four rows $a=0,\ldots,3$ given by
+\[
+  M_{ac}(l)=\sum_{i=0}^{\min(a,c)}
+    \binom ai\frac{c!}{(c-i)!}
+    l_{a+1}^{c-i}(-2T l_{a+1})^{a-i},
+\]
+and last row $(y+l_5)^c$. For $k=2,3$ put
+$W_k=\sum_{\sum l_i=k}e^{-TE_l}\det M(l)$.
+This is \eqref{eq:lift} at the repeated zero after multiplying
+by $e^{T(k+y^2)}$, up to a factor common to both $k$. Indeed
+one removes the common quadratic in the colliding variables
+before taking the row derivatives. The two quantities in
+\eqref{eq:example} are $(S_2-S_3)/(2T)$ and
+$(\partial_T S_2-\partial_T S_3)/2$ for $S_k=W_{k,y}/W_k$.
+
+Retain only $l\in\{0,1\}^5$. In each of the four series
+$W,W_y,W_T,W_{Ty}$ the discarded terms sum in absolute value
+to less than $10^{-65}$. To verify this let $R=\max_i|l_i|\ge1$
+for a discarded term. Then $R^2/3\le E_l\le11R^2$ and
+$|E_{l,y}|\le2R$. The lower bound uses $l_i(l_i-1)\ge R^2/2$
+at a largest absolute entry for $R\ge2$, and a negative entry
+when $R=1$. Each common entry and its $T$ derivative are bounded
+by $10^{14} R^7$ by the displayed sum. Each last entry and
+its $y$ derivative are bounded by $32R^4$. Thus the determinant
+and the three indicated derivatives are bounded by
+$10^{61} R^{32}$ by expansion into $120$ terms. Differentiating
+the exponential as well, and counting at most $(3R)^5$ vectors,
+gives the bound
+\[
+    10^{71}\sum_{R\ge1} R^{40}e^{-333R^2}
+                     < 2\cdot10^{71} e^{-333}<10^{-65}.
+\]
+Use $\log R\le R-1$ for the first inequality.
+The retained sums use only rational numbers and $e^{-20}$.
+The accompanying calculation evaluates all twenty determinants
+with rational arithmetic, encloses the exponential and adds the
+tail bound before division. The example is independent of the
+classification proof.
+
+\section*{Verification and disclosure}
+The script \texttt{verify/check\_winding\_averages.py} checks
+\eqref{eq:example} with ball arithmetic. It also compares two
+evaluations of the beta integrals, checks the bounds in
+\eqref{eq:envelope} on a finite grid, tests the time operators
+on monomials, and reproduces Figure~\ref{fig:step} and
+Table~\ref{tab:peaks}. It uses a positive
+Kummer series with a geometric tail bound on the grid. The first
+five midpoint coefficients in \eqref{eq:mid} are checked against
+exact determinants for every label through degree 13. Independently,
+integer determinant interpolation in the time and common winding
+variables checks the exceptional coefficients $1980$ and $110880$
+of $h^{-3}$ in \eqref{eq:pell} in degrees 8 and 27. The numerical
+tests are supplementary. The classification and asymptotic
+arguments are analytic. The related proof in Lean of the projection
+inequalities in \cite{P} does not certify the converse proved here.
+
+AI generated the arguments, text, figure and computational checks.
+This research draft awaits independent peer review.
+
+\begin{thebibliography}{99}
+\bibitem{BL} R.~Buckingham and K.~Liechty, \emph{Nonintersecting
+Brownian bridges on the unit circle with drift}, \arxiv{1707.07211}.
+\bibitem{BS} C.~Caruso, \emph{Schwarzian signs and ratios of derivatives
+for tilted beta means}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/09283eb90252f82ba5bfe31438f1c4fbe93b2158/paper/beta-schwarz.pdf}{revision \texttt{09283eb}}.
+\bibitem{O} C.~Caruso, \emph{Total positivity of the edge law and a
+Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
+\bibitem{P} C.~Caruso, \emph{A mixed derivative of heat on all
+consecutive central edges of $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a0f71a96e9f887524004555e88587babfbe8442d/paper/su-projections.pdf}{revision \texttt{a0f71a9}}.
+\bibitem{RB} C.~Caruso, \emph{Endpoint comparison for radial bridges
+on compact symmetric spaces}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/5d21c7a69c8ad09db7b4c9ff39511de1cd2d8912/paper/radial-bridges.pdf}{revision \texttt{5d21c7a}}.
+\bibitem{KR} S.~Karlin and Y.~Rinott,
+\href{https://doi.org/10.1016/0047-259X(80)90065-2}{\emph{Classes of
+orderings of measures and related correlation inequalities. I.
+Multivariate totally positive distributions}}, J. Multivariate Anal.
+\textbf{10} (1980), 467--498.
+\bibitem{K} A.~Ya.~Khintchine, \emph{On unimodal distributions}
+(in Russian), Izv. Nauchno-Issled. Inst. Mat. Mekh. Tomsk.
+Gos. Univ. \textbf{2} (1938), 1--7.
+\bibitem{LW} K.~Liechty and D.~Wang, \emph{Nonintersecting
+Brownian motions on the unit circle}, \arxiv{1312.7390}.
+\bibitem{Ma} D.~G.~Maher, \emph{Wrapping Brownian motion and
+heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{MH} A.~M.~Mathai and H.~J.~Haubold, \emph{Erd\'elyi--Kober
+fractional integral operators from a statistical perspective I},
+\arxiv{1303.3978}.
+\bibitem{MN} A.~J.~McNeil and J.~Ne\v slehov\'a,
+\emph{Multivariate Archimedean copulas, $d$-monotone functions
+and $\ell_1$-norm symmetric distributions}, \arxiv{0908.3750}.
+\bibitem{OS} R.~A.~Olshen and L.~J.~Savage,
+\href{https://doi.org/10.2307/3212145}{\emph{A generalized
+unimodality}}, J. Appl. Probab. \textbf{7} (1970), 21--34.
+\bibitem{Se} J.~Segura, \emph{On bounds for ratios of contiguous
+hypergeometric functions}, \arxiv{2408.05573}.
+\bibitem{Te} N.~M.~Temme, \href{https://ir.cwi.nl/pub/10712/10712D.pdf}{\emph{Uniform
+asymptotic expansions of confluent hypergeometric functions}},
+J. Inst. Math. Appl. \textbf{22} (1978), 215--223.
+\bibitem{W} R.~E.~Williamson, \emph{Multiply monotone functions and
+their Laplace transforms}, Duke Math. J. \textbf{23} (1956), 189--207.
+\end{thebibliography}
+\end{document}

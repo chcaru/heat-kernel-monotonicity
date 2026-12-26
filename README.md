@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Cyclic variation and circle heat zeros](paper/cyclic-order.pdf) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Paper guide](PAPERS.md) · [Tests for beta scale mixtures](paper/winding-averages.pdf) · [Cyclic variation and circle heat zeros](paper/cyclic-order.pdf) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
 
 **The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -11,6 +11,25 @@ at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
 [Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+
+### A heat kernel test for beta scale mixtures
+
+[Paper](paper/winding-averages.pdf) · [Source](paper/winding-averages.tex) · [Proof and checks](results/winding-averages.md)
+
+Which averages of the increment $\mathbb E L_{j+1}-\mathbb E L_j$
+are bounded by one at every degree, turn and time? On the inverse-time
+scale the answer is exactly the laws of $UV$ with $U$ uniform on
+$[0,1]$ and independent of $V\ge0$. Just the pair $j=1,2$ suffices
+in unbounded degrees near the right endpoint. The same test can
+recover a signed time measure. Other derivatives characterize every
+beta scale mixture.
+
+The instantaneous bound fails. At sufficiently short physical times,
+each pair with $0\le j<n-1$ and $2j+2\ne n$ breaks it on exactly
+one interval of turns. The middle pair in even degree and the pair
+across the period keep the strict bound. The paper locates both ends
+of the negative interval, including degrees where the first
+displacement from the midpoint cancels.
 
 ### Cyclic variation and order-preserving couplings for circle heat zeros
 

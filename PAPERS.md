@@ -6,6 +6,28 @@ There is no claim of priority or independent peer review.
 
 ## Proposed alphaXiv papers
 
+### A heat kernel test for beta scale mixtures
+
+[Paper](paper/winding-averages.pdf) · [Source](paper/winding-averages.tex) · [Proof and checks](results/winding-averages.md)
+
+**Strong candidate for independent review.** Lead with the
+characterization by one adjacent pair and its equivalent orbital
+matrix inequality. The beta scale mixture theorem gives the range
+of the method. Keep the time recovery and the sign classification
+together. The latter explains how averaging can repair the inequality.
+The main converse has a self-contained proof independent of the
+project's zero motion arguments.
+
+Khintchine's representation, beta product identities and the
+multiply monotone representations are classical. The claim to
+check for priority is the sufficiency of these restricted heat
+measurements. Seek review of the chamber boundary argument in
+Proposition 2.2, the absence of moment conditions in Theorem 1.2,
+the two-term uniform asymptotics in Theorem 9.3, and the overlap
+and midpoint cancellations in Theorem 10.1. The negative result
+concerns a difference of means away from the projection in general.
+It is compatible with the strict projection inequality.
+
 ### Cyclic variation and order-preserving couplings for circle heat zeros
 
 [Paper](paper/cyclic-order.pdf) · [Source](paper/cyclic-order.tex) · [Proof and checks](results/cyclic-order.md) · [Lean velocity theorem](lean/GapStatement.lean)
