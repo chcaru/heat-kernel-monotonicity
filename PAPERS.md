@@ -321,23 +321,23 @@ spaced grid. The [gap checks](verify/check_zero_gaps.py) test this
 estimate directly on the Gaussian determinant.
 
 The [Lean theorem](lean/FirstFoot.lean) proves the strict mean bound
-on the first segment and the exact [mixed derivative identity](lean/README.md#the-mixed-derivative)
-for the normalized Gaussian coefficient. Its [endpoint proof](lean/README.md#the-zero-limit-and-strict-slope)
-also gives a bound for every pair of winding slopes. The
-[interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
-proves a strict rise at two interior radii in traceless turn
-coordinates, including a [direct sum over all traceless shifts](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
+on both families of segments, the mixed derivative identity for every
+[integer label](lean/IntegerStatement.lean), and both signs and the
+equality case at [every inner projection](lean/CycleStatement.lean).
+The [sharp limits](lean/SharpStatement.lean) include the exact slope
+and ratio ranges. The [interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
+uses the first edge to prove a strict rise at two interior radii in
+traceless turn coordinates, including a
+[direct sum over all traceless shifts](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
 Link the [scope and reproduction guide](lean/README.md)
-in the submission and ask a reviewer to check the dictionary between
-the formal statement and the geometric application.
+in the submission. Ask a reviewer to check the normalization,
+the identification with group heat and the geometric interpretation.
 
 Retain the [first edge](paper/su-mean.pdf) and the [extension](paper/su-feet.pdf)
-as supporting drafts. The former contains the shorter final estimate
-used by Lean for **E[L₁] < 1**. Lean verifies the
-[exact integral and sharp bounds](lean/README.md#the-first-segment-and-its-sharp-limits)
-there by extracting the first winding with real exponential tilts.
-The higher edges and the motion of the mixed derivative zero remain
-outside the formal proof. The geodesic consequence overlaps the classical
+as supporting drafts. Three real exponential tilts now give a single
+formal endpoint argument for all the winding amplitudes. The
+asymptotics of the moving mixed zero are analytic. The geodesic
+consequence overlaps the classical
 groups paper. Keep the earlier fixed-sign certificate as supplementary
 evidence. Avoid counting different proofs of this consequence as
 separate papers.

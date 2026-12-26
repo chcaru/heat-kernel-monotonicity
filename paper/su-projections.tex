@@ -66,11 +66,12 @@ change in slope. We locate the sign change of the mixed derivative
 asymptotically at both ends of time. A single argument in all degrees uses conditional
 winding means, a contour in a strip and estimates for blocks of
 moving zeros. We bound the spread of the interaction potentials
-by summing future accelerations over half a period. For $j=1$ a Lean~4 proof establishes $\E L_1<1$ up to
-and including the projection, its mixed derivative identity
-and the sharp slope and ratio ranges for the normalized
-Gaussian coefficient. It also gives a strict rise of the
-traceless lattice sum along a minimal segment.
+by summing future accelerations over half a period. A Lean~4 proof
+establishes the projection signs for the normalized Gaussian
+determinant, the strict mean bound on both families of segments,
+and the sharp ranges of slopes and ratios. A signed integral
+identity for every integer label gives a probability distribution
+on the cyclic group.
 \end{abstract}
 \maketitle
 
@@ -2612,62 +2613,169 @@ factor. Hence $\partial_D\log W_n^m(T,0)\to m\pi\cot(\pi D)$.
 This proves the assertion by \eqref{eq:average}.
 \end{proof}
 
-\subsection{Extracting one winding by real evaluations}
+\subsection{Extracting any one winding by three real evaluations}
 \label{sec:tilt}
-For $j=1$ the formal proof obtains the opposite endpoint of
-time by a second method. We give the details since this also works
-for $n=2$ and avoids finding a signed leading coefficient over all
-shortest lifts. Put $d=m-1$, $c=(1-D)/4$, and write
-\[
- Z_v=e^{(D^2-vD)T}W_n^m(T,vT)=\sum_{k\in\Z} e^{(D^2+vk)T}a_k.
-\]
-Throughout, $D$ differentiation holds the evaluation points $v$ fixed,
-even when they are chosen using the given $D$.
+The following second proof of the leading term also covers the two
+outer windings. The point is to recover a logarithmic derivative
+without estimating the differentiated tails of the winding series.
 
-For $1/2\le v<1$, $D<v$, write $u(b)=(1,b,\ldots,b^m)^t$.
-Remove the scalar exponential in the last column, and use triangular
-column operations at zero to remove it before taking the repeated
-derivatives. The columns are now the first $m$ derivatives
-(starting at zero) at $b=0$ and the value at $b=D$ of
+\begin{proposition}\label{prop:tilt}
+Fix $m\ge1$ and $0\le j\le m$. Write $d=m-j$,
+$C_r=\prod_{a=0}^{r-1}a!$ and $P(D)=C_d C_j D^d(1-D)^j$. Then
+\[
+ (2T)^{-dj} e^{T(j+D^2)} a_j(T,D)
+       =P(D)+O(T^{-1})\qquad(T\to\infty)
+\]
+locally uniformly in $0<D<1$, also after one $D$ derivative.
+\end{proposition}
+
+\begin{proof}
+Put $h=2T$, $x_s=T+(j-d)\log h+s$, and evaluate at $s=0,2,-2$.
+Define
+\begin{align*}
+ U(s)&=h^{-j^2}e^{-js+TD^2-x_s D} W_n^m(T,x_s)
+     =\sum_{k\in\Z}u_k e^{(k-j)s},\\
+ u_k&=h^{-j^2}e^{TD^2+kx_0} a_k(T,D),\qquad
+ V(s)=\partial_D U(s)=\sum_{k\in\Z} b_k u_k e^{(k-j)s},\\
+ b_k&=2TD+\partial_D\log a_k(T,D).
+\end{align*}
+The series converge absolutely by the Gaussian expansion. At all
+three evaluations we claim
+\begin{equation}\label{eq:threetilts}
+              U(s)=P(D)+O(h^{-1}),\qquad V(s)=P'(D)+O(h^{-1}).
+\end{equation}
+
+Write $u(b)=(1,b,\ldots,b^m)^t$. Removing the scalar exponential
+at $D$ and using unit triangular column operations at zero gives
+the first $m$ derivatives at zero, starting at order zero, and
+the value at $D$ of the column
 \[
  \sum_{\ell\in\Z}(-1)^{m\ell}u(b+\ell)
-             \exp\{-T(\ell^2+2b\ell-v\ell)\}.
+      \exp\{-T(\ell^2+2b\ell)+x_s\ell\}.
 \]
-At zero retain $\ell=0,1$, at $D$ retain $\ell=0$.
-All other exponents have a strict gap above $1-v$ in the cost.
-For instance, at $D$ the gaps for $\ell=1,-1$ are $2D,2(v-D)$.
-The quadratic tails absorb all polynomial factors from taking
-derivatives. In column $r$ at zero the constant term is $r!e_r$,
-with rows numbered from zero. Only $r=d$ contributes on the scale
-$T^d e^{-(1-v)T}$, with vector $-2^d u(1)$. Expansion in the
-last two rows gives
+Indeed multiplication by $\exp(Tb^2-x_s b)$ has constant term one.
+At zero retain only $\ell=0,1$, and at $D$ only $\ell=0$.
+The discarded terms are exponentially small, also after any
+fixed number of derivatives and powers of $h$. This follows from
+the quadratic gap in $\ell^2-\ell+2b\ell$, whose two nearest
+nonzero values at $D$ are bounded below by $2\min(D,1-D)$.
+Thus a common column of order $r$ acts on the retained lifts
+by the operators
 \[
- Z_v=\left(\prod_{r=0}^{m-1}r!\right)D^m+
-      T^d e^{-(1-v)T}\big(P(D)+o(1)\big),\quad
- P(D)=2^d\left(\prod_{r=0}^{d-1}r!\right)D^d(1-D).
+             \partial^r\big|_0,\qquad
+     (-1)^m h^{j-d}e^s(\partial-h)^r\big|_1 ,
 \]
-The same argument with $u'(D)$ gives the differentiated expansion.
+applied to $u$. The moving column contributes $u(D)$ or $u'(D)$.
 
-Put $C=Z_{1-c}-Z_{1-2c}$. Its winding-zero term vanishes.
-Let $s_k=2TD+\partial_D\log a_k$. In $\partial_D C-s_1 C$
-the winding-one term vanishes as well. By \eqref{eq:spread},
-$|s_k-s_1|\le6T|k|$ for $k\ne0$. For $T\ge1$ multiply either
-series by $e^{cT}$ and omit $k=1$. The sum of the absolute
-values is bounded by
+Denote the common columns by the monomials $1,L,\ldots,L^{m-1}$,
+so that $L$ represents $\partial$ at zero and $\partial-h$ at one.
+Change to the ordered list
 \[
- (48/c)e^{-cT/4}(Z_D+Z_{1-c/4}).
+ h^{-j}L^r(L+h)^j\quad(0\le r<d),\qquad
+ h^{-j}L^d(L+h)^r\quad(0\le r<j).
 \]
-Indeed absorb $6T|k|$ by $(48/c)e^{cT|k|/8}$, comparing
-$1-2c$ to $D$ on $k\le-1$ and $1-c$ to $1-c/4$ on $k\ge2$.
-Both bounding sums stay bounded, since just $\ell=0$ survives
-in each column in the limit, also at $v=D$.
-Consequently
+The change has determinant $h^{-j^2}$. Before multiplying every
+column by $h^{-j}$ the first $d$ degrees give a triangular block
+with diagonal $h^j$, and the last $j$ columns give a triangular
+block with unit diagonal. The resulting limits, up to $O(h^{-1})$,
+are
 \[
- T^{-d}e^{(1+D^2)T}a_1\to P(D),\qquad
- s_1=\frac{\partial_D C}{C}+o(1)\to P'(D)/P(D).
+ u^{(r)}(0)\quad(0\le r<d),\qquad
+ (-1)^j e^s u^{(r)}(1)\quad(0\le r<j).
 \]
-Subtracting $m\pi\cot(\pi D)$ gives the limiting corrected
-slope $-Q_1(D)$ at every $0<D<1$.
+Indeed the unwanted lift in the first block is $O(h^{r-d})$
+and in the second $O(h^{r-j})$. The confluent Vandermonde
+with last column $u(D)$ is $C_d C_jD^d(D-1)^j$ before the
+factors $(-1)^j e^s$. The sign cancels and $e^{-js}$ removes
+the remaining tilt. This proves \eqref{eq:threetilts}, including
+the differentiated formula.
+
+It remains to isolate the index. Positivity gives
+\[
+          3U(0)-U(2)-U(-2)\le u_j\le U(0)
+\]
+since $e^{2l}+e^{-2l}>3$ at nonzero integers $l$.
+Also $b_k$ decreases strictly in $k$ by \eqref{eq:spread}.
+For $k\ne j$, the sign of $2-e^{2(k-j)}$ equals that of
+$b_k-b_j$, and $2-e^{-2(k-j)}$ has the opposite sign. Hence
+\[
+ \frac{2V(0)-V(-2)}{2U(0)-U(-2)}
+      \le b_j\le
+ \frac{2V(0)-V(2)}{2U(0)-U(2)}
+\]
+for all sufficiently large $T$, since both denominators tend
+to $P(D)>0$. Thus $u_j=P+O(h^{-1})$ and
+$\partial_D u_j=b_j u_j=P'+O(h^{-1})$. Substitution of $x_0$
+gives the stated power of $2T$.
+\end{proof}
+
+
+\subsection{Positive integrals for every pair of windings}
+Extend $F_j,\Ft_j$ by the same formulas to $j\in\Z$, so $F_j$ is
+periodic and the Gaussian correction depends on the chosen lift.
+Write $h_j(T,D)=j-\E L_j(T,D)$ and use Euclidean division
+$j=nq_j+r_j$, $0\le r_j\le m$. The following consequence of the
+two endpoint arguments does not require the pointwise sign in
+Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:integer}
+Fix $n\ge2$ and $0<D<1$. For all $j,k,p\in\Z$ and $T>0$,
+\begin{align}
+ 2\int_0^\infty(h_j-q_j)\dd T&=Q_{r_j}(D),\label{eq:renorm}\\
+ \sgn\left(\int_0^T(h_k-h_j)\dd t-pT\right)
+      &=\sgn(k-j-pn).\label{eq:circuits}
+\end{align}
+In particular the numbers
+\[
+ \omega_j(T,D)=\frac1T\int_0^T(h_{j+1}-h_j)\dd t
+       =\frac1{2T}\partial_D\log\frac{a_j}{a_{j+1}}
+\]
+give a probability distribution on $\Z/n\Z$. They satisfy
+\begin{align*}
+ \omega_j(T,D)&=\omega_{m-1-j}(T,1-D),&
+ \frac{1-\rho_n(T)}{n}&\le\omega_j(T,D)\le\frac{1+m\rho_n(T)}n,\\
+ T\omega_j(T,D)&\longrightarrow\frac1{2D(1-D)}\quad (0\le j<m),&
+ T(1-\omega_m(T,D))&\longrightarrow\frac m{2D(1-D)}
+\end{align*}
+as $T\to\infty$ in the last line. All integrals admit independent
+endpoint cutoffs. The averaging variable $t$ in \eqref{eq:circuits}
+is inverse time.
+\end{corollary}
+
+\begin{proof}
+The coefficient identity
+$a_{k+n}=e^{-T(2(k+D)+n)}a_k$ gives
+$h_A(x+2T)=h_A(x)+n$. Shifting $k$ by $n$ and $i$ by $m$
+in \eqref{eq:law} therefore gives $L_{j+n}\overset{d}=L_j+m$.
+In particular $h_{j+n}=h_j+1$. At $0\le j\le m$ the corrected
+logarithmic slope tends to zero as $T\downarrow0$ by
+Proposition~\ref{prop:spread} and to $-Q_j(D)$ as $T\to\infty$
+by Proposition~\ref{prop:tilt}. This proves \eqref{eq:renorm}
+by \eqref{eq:mean}. Subtracting two instances gives
+\[
+ \int_0^\infty(h_k-h_j-q_k+q_j)\dd T
+             =\frac{r_k-r_j}{2D(1-D)}.
+\]
+
+For finite upper cutoff the common terms in the two corrected
+slopes cancel, giving
+\[
+ \int_0^T(h_k-h_j)\dd t=\tfrac12\partial_D\log(a_j/a_k).
+\]
+The right side is positive for $k>j$ by \eqref{eq:spread}.
+Replacing $j$ by $j+pn$ proves \eqref{eq:circuits}.
+The sum over one period is one. The lower bound follows from
+\eqref{eq:spread} and the upper bound from the other $m$
+lower bounds. Inversion gives $h_{m-j}(T,1-D)=-h_j(T,D)$.
+The limits follow from the two-label formula and the sum.
+\end{proof}
+
+
+The integrands need not share the sign of their integrals.
+For instance $h_2-h_1<0$ at $n=5$, $D=99/100$, $T=1000$
+by \cite[Section 11]{WA}. There is no conflict with
+Theorem~\ref{thm:main}, which compares a single mean with
+its index on a specified segment.
 
 \subsection{A collision along a ray}
 Put $d=n-2$ and use the inverse of the first-edge lift in
@@ -3078,33 +3186,49 @@ the asserted limit by squeezing.
 \end{proof}
 
 \section*{Scope and checks}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/99e43e2296fdac112fd797875a3988ef17ce7c31/lean/FirstFootStatement.lean}{Lean~4 statements}
-and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/99e43e2296fdac112fd797875a3988ef17ce7c31/lean/README.md}{reproduction guide}
-at revision \texttt{99e43e2} prove $\E L_1<1$ for every $n\ge4$, $T>0$ and $0<D\le1/m$.
-Lean starts with the differentiated Gaussian tails in the
-original indexing. It proves existence, uniqueness, full support
-and absolute integrability. It derives the zero theorem for two
-turns of arbitrary multiplicities and the initial velocities by
-majorization. It uses only the central contour graph and, in
-Proposition~\ref{prop:foldkernel}, nonnegative two-row minors at
-positive integer powers.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/README.md}{Lean~4 development}
+at revision \texttt{59a224e} proves the strict mean comparison on
+both families of segments. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/IndexedStatement.lean}{indexed statement}
+includes the defining probability sums. The argument for
+$\E L_1<1$ in every degree $n\ge4$ is the specialization
+$j=1$. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/CycleStatement.lean}{projection theorem}
+gives both signs and the equality case of Theorem~\ref{thm:main}
+for the normalized Gaussian determinant.
 
-For the corrected $\mathcal F_1$ Lean proves the mixed identity
-on this segment, both slope limits even on $0<D<1$, and
-Corollary~\ref{cor:total} for $j=1$. It proves
-\eqref{eq:spread}, \eqref{eq:interior}, its transfer to
-\eqref{eq:wrap}, absolute convergence, lattice and Weyl symmetries,
-inversion and strict interior minimality. The shorter block
-argument of \cite{M} suffices since $D<1/m$ gains the favorable
-term $(1-mD)/n$ in the adjacent-size bound. Other edge comparisons,
-the identification with group heat and the geodesic interpretation
-remain analytic. The final theorems use only propositional
-extensionality, classical choice and quotient soundness.
-A fresh replay with Lean's kernel passed.
+For all $n\ge2$, $0<D<1$, $T>0$ and $j\in\Z$, the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/IntegerStatement.lean}{integer statements}
+use the differentiated tails in their original indexing.
+The proof establishes existence, uniqueness, full support and
+integrability of the law, the mixed identity, the action of a
+period and inversion on the masses, and the integral formulas
+in Corollary~\ref{cor:integer}. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/SharpStatement.lean}{sharp limits}
+include Corollary~\ref{cor:total} and the pointwise limits of the
+normalized coefficient and its derivative in
+Proposition~\ref{prop:tilt}. The uniform error estimates in
+that proposition are analytic.
+
+Lean proves the zero theorem for two turns of arbitrary
+multiplicities and obtains the initial velocities by majorization.
+It uses the central contour graph and nonnegative two-row minors
+at positive integer powers in Proposition~\ref{prop:foldkernel}.
+It proves \eqref{eq:spread} and the first-edge comparison
+\eqref{eq:interior}, including the transfer to \eqref{eq:wrap},
+absolute convergence, lattice and Weyl symmetries, inversion
+and strict interior minimality. The identification with group
+heat, the geodesic interpretation, the asymptotics for the moving
+zero and the sharp margin of Appendix~\ref{sec:sharpmargin}
+use the analytic arguments. The audited declarations use only
+propositional extensionality, classical choice and quotient
+soundness. A fresh kernel replay passed.
 
 Scripts check the probabilities, adjacent minor, mixed derivative,
 \eqref{eq:split}, phases, residues, drift, folded weights, blocks
-and examples. They verify the top three lift coefficients as
+and examples. They check the exact amplitude in
+Proposition~\ref{prop:tilt} on all 77 labels in degrees two through
+twelve. They verify the top three lift coefficients as
 polynomial identities on all 54 inner edges in degrees four through
 twelve. A numerical check of \eqref{eq:mass} in 18 cases matches
 character and lift series at $T=n$ without controlling truncation
@@ -3145,6 +3269,9 @@ heat determinants}, research draft (2026),
 \bibitem{ZC} C.~Caruso, \emph{Contraction and classification for
 the zeros of circle heat determinants}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/fc85b65974d8171a0255bacb1ed21e5db9d0f6a1/paper/zero-contraction.pdf}{revision \texttt{fc85b65}}.
+\bibitem{WA} C.~Caruso, \emph{A heat kernel test for beta scale mixtures},
+research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9e366dc403eebf484aee382ab6c527c05f9c468e/paper/winding-averages.pdf}{revision \texttt{9e366dc}}.
 \bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
 \arxiv{1608.04440}.
 \bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and

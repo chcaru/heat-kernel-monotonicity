@@ -155,7 +155,8 @@ a term is an integer polynomial in $T,l+D$ times
 $\exp(-2T(h+lD))$. The code retains the terms
 with $h+\min(0,l)$ at most the cutoff. It checks the three highest powers
 of T as polynomial identities in D on all 54 inner edges for
-degrees 4 through 12.
+degrees 4 through 12. It also checks the leading amplitudes for all
+77 labels from degree 2 through 12, including both outer labels.
 
 For degrees 4 through 8 the same script checks the integral at every
 strict left projection and halfway to it, 18 examples in all.
@@ -176,18 +177,35 @@ $D=2/5$ the mixed derivative lies between −0.03782095 and
 feet and the [first-edge guide](su-mean.md) for the interior
 comparison, vacancy test and contour checks.
 
-The [Lean development](../lean/README.md#the-first-segment-and-its-sharp-limits)
-proves the mean bound, mixed identity and exact time integral for
-$j=1$ and $0<D\le1/m$. The corrected logarithmic slope and each
-ratio between two ordered turns decrease bijectively onto the open
-intervals in the corollary. The slope limits at zero and infinity
-hold throughout $0<D<1$. For the short physical time limit, two
-real tilts cancel winding zero and two more bound the remainder,
-including its score. This gives a separate proof from the
-coalescing Vandermonde calculation.
+## Integer labels and the formal proof
 
-Lean also proves the interior increase of the traceless lattice sum
-along a minimal segment. The higher edges, the asymptotic motion of
-the zero, the identification with group heat and the geometric
-interpretation use the paper's analytic arguments. The first-edge
-block estimate used in Lean is in the [shorter argument](../paper/su-mean.pdf).
+For $h_j=j-\mathbb E L_j$ the paper proves
+$\operatorname{sgn}(\int_0^T(h_k-h_j)\,du-pT)=\operatorname{sgn}(k-j-pn)$
+for arbitrary integers $j,k,p$. In particular, averaging each successive
+difference over $[0,T]$ gives a positive mass, with sum one over a
+period. For $j=n q_j+r_j$ with $0\le r_j<n$,
+
+$$
+2\int_0^\infty (h_j-q_j)\,dT=Q_{r_j}(D).
+$$
+
+The [integer statements](../lean/IntegerStatement.lean) start from the
+actual cumulative probabilities. The [instantaneous difference](winding-averages.md)
+can be negative, including on the pair $j=1,2$ in degree five.
+
+The [formalization](../lean/README.md#sharp-left-and-right-segments)
+proves the strict mean comparison on every left and right segment,
+the exact integral and the sharp slope and ratio ranges. It also
+proves both signs and the equality case for the normalized Gaussian
+coefficient at [every inner projection](../lean/CycleStatement.lean).
+For the limit as $T\to\infty$, three real evaluations isolate the
+chosen winding and its spatial derivative by positivity and the
+order of the logarithmic slopes. The
+[sharp statements](../lean/SharpStatement.lean) include the full
+constant with both factorial products for each $0\le j\le m$.
+
+The formal proof of interior increase for the traceless lattice sum
+uses the first edge. The identification with group heat, the geometric
+interpretation, the motion of the mixed zero and the error rates
+in the three-evaluation argument are analytic. See the
+[scope and reproduction guide](../lean/README.md).

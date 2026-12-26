@@ -183,13 +183,15 @@ The combined paper computes the exact total change of that slope
 and gives sharp bounds at every time. It locates the point on the
 edge where the winding mean reaches j for both small and large T.
 For large T this point is **1/2 − (m−2j)/(2T) + O(T⁻²)**.
-For **j = 1**, [Lean verifies the full segment](lean/README.md#the-first-segment-and-its-sharp-limits)
-$0 < D \le 1/m$, the exact integral and the sharp slope and
-ratio bounds. The [standalone statements](lean/FirstFootStatement.lean)
-spell out the probability sums. The first-edge paper gives the short
-block estimate used in Lean. Lean also proves the [weighted
-inequality on a wider strip](lean/FirstFoot/WideStrip.lean) under
-the motion hypotheses. The higher-edge conclusions are analytic.
+[Lean verifies both families of segments](lean/README.md#sharp-left-and-right-segments),
+the exact integral and the sharp slope and ratio ranges. The
+[projection statements](lean/CycleStatement.lean) include the symmetric
+case. For every integer label the [law and its symmetries](lean/IntegerStatement.lean)
+give an integrated comparison. The successive differences of the
+deficits $j-\mathbb E L_j$, averaged over $[0,T]$, are positive and
+sum to one over a period. The [instantaneous differences](paper/winding-averages.pdf)
+can change sign. The correspondence between the Gaussian determinant
+and group heat is analytic.
 
 ### Total positivity of the edge law and a Hessian inequality on SU(n)
 

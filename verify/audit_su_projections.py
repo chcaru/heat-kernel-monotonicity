@@ -1,7 +1,7 @@
 """Numerical tests of the integral and tail identities in su-projections.tex.
 
-Run with Python 3.12, python-flint 0.9.0 and mpmath 1.3.0. The three
-leading polynomial coefficients are checked exactly. The remaining comparisons use truncated
+Run with Python 3.12, python-flint 0.9.0 and mpmath 1.3.0. The exact winding
+amplitudes and three leading polynomial coefficients are checked symbolically. The remaining comparisons use truncated
 series and Gauss-Legendre quadrature. They are independent checks,
 without bounds for truncation or quadrature errors.
 """
@@ -72,6 +72,24 @@ def lifts(n, j, H, top):
         h = u + mark * (mark - 1) // 2
         if h + min(0, mark) <= top:
             yield h, mark, [z * (-1) ** (j * (n - 1)) for z in coeff]
+
+
+def amplitude(n):
+    """Compare every leading coefficient with the two factorial blocks."""
+    H = cofactors(n, 0)
+    m = n - 1
+    D = fmpz_poly([0, 1])
+    C = [1]
+    for i in range(m):
+        C.append(C[-1] * factorial(i))
+    for j in range(m + 1):
+        d = m - j
+        rank = d * j
+        row = H[j, 0]
+        assert max(a.degree() for a in row) == rank
+        leader = fmpz_poly([a[rank] for a in row]) * (-1) ** (j * m)
+        assert leader == 2**rank * C[d] * C[j] * D**d * (1 - D)**j
+    print(n, "winding amplitudes", n, flush=True)
 
 
 def shortest(n):
@@ -252,8 +270,10 @@ def check(n, top, L, cases, rules):
 if __name__ == "__main__":
     ctx.prec = 310
     mp.dps = 69
-    for n in range(4, 13):
-        shortest(n)
+    for n in range(2, 13):
+        amplitude(n)
+        if n >= 4:
+            shortest(n)
     rules = [rule(k) for k in (36, 72)]
     for n, top, L in [(4, 13, 12), (5, 12, 12), (6, 11, 12), (7, 10, 12), (8, 9, 11)]:
         check(
