@@ -611,13 +611,36 @@ terminal order. With $k=a+l$ in the original list,
 Indeed $0\le k<n$ and the reflected label $2a-k$ is either
 nonnegative or in the preceding period. The last indicator can
 occur only when $2a=n-2$, in which case the two $D$ terms
-coincide. Since $2D<1$ the list is nonincreasing in all cases.
-In particular, at each single site the acceleration has a fixed
-weak sign. It is nonnegative for $0\le i\le (n-2)/2$ and
-nonpositive for the remaining sites of the first period,
-by reflection about the opposite label. Thus the velocities
-converge to $1+2y_i$ at infinity by monotonicity and the
-terminal ratios.
+coincide. Since $0<2D<1$ the list is nonincreasing and
+nonconstant in all cases. For $2a=-1$ its extremes are $D,0$.
+For $2a\ge0$ the first entry is one and the last is at most $2D$.
+
+\begin{lemma}\label{lem:extremes}
+On each of these axes the innermost center has strictly positive
+acceleration and the outermost strictly negative acceleration.
+In particular $\ddot X_i>0$ for $0\le i\le(n-2)/2$ and
+$\ddot X_i<0$ for the remaining sites of the first period.
+\end{lemma}
+
+\begin{proof}
+If all the centers agree at a positive time, the order on
+both sides of that time forces their velocities to agree too.
+Reflect the solution by replacing $X_k$ by $2L(T)-X_{2a-k}$,
+where the affine function $L$ has this common value and slope
+at that time. The reflected list solves the same equation by
+oddness and agrees to first order. The force on one period is
+locally Lipschitz in the positions, since away from collisions
+the differentiated image tails converge locally uniformly.
+Uniqueness forces equality throughout $T>0$, contrary to the
+nonconstant limiting list. Thus at either extreme in the sum
+for $2\ddot w_i$ all terms have the required weak sign and
+at least one has strict sign. A site $i$ is innermost at
+$2a=2i$ in the first range, and outermost at $2a=2i-n$ in
+the second, up to a translation by $T$.
+\end{proof}
+
+Thus the velocities converge to $1+2y_i$ at infinity by
+monotonicity and the terminal ratios.
 
 \subsection{Increasing gaps and interlacing across degrees}
 \begin{lemma}\label{lem:gaps}
@@ -724,14 +747,12 @@ Set
  c=(X_{j-1}+X_j)/2,\qquad a_*=(X_j-X_{j-1})/2,\qquad
  q=(X_{-1}+X_0)/2,\qquad r=X_j .
 \]
-The innermost center about $j-1/2$ is convex, with initial
-speed $2(j+D)/n\ge2D$ and terminal ratio one. Thus
+Lemma~\ref{lem:extremes} makes $c$ and $q$ strictly convex,
+with initial speeds $2(j+D)/n\ge2D$ and $2D/n$ and terminal
+ratios $1$ and $D$, respectively. In particular
 \begin{equation}\label{eq:barriers}
- \dot c>2D,\qquad q\le DT,\qquad q<X_{j-1}<c<X_j=r.
+ \dot c>2D,\qquad 2D/n<q/T<\dot q<D,\qquad q<X_{j-1}<c<X_j=r.
 \end{equation}
-Indeed equality of the velocity would imply linearity with
-slope $2D$ on an interval starting at zero and then everywhere
-by analyticity. For $q$ use convexity and its terminal ratio $D$.
 The center $X_j$ is maximal among centers about $j$ since
 $j\le(n-2)/2$.
 
@@ -1445,29 +1466,34 @@ bound for this side. Put
 \[
  \Delta(\theta)=\frac{\theta/2-\Phi_A(q,\theta)}{\sin\theta}.
 \]
-Then
+Define $M=(2j_0-1+2D)T-nq$. Then
 \begin{equation}\label{eq:margin}
- \Delta(\theta)-\frac{DT}{2}\kk_\theta(T)
+ \Delta(\theta)-\frac{M}{2}\kk_\theta(T)
  \quad\text{is nonnegative and nondecreasing.}
 \end{equation}
+Here $M/T$ decreases strictly from $2j_0-1$ to
+$2j_0-1-(n-2)D\ge j_0-1+D$, by strict convexity of $q$ and
+its two limiting slopes in Section~\ref{sec:motion}.
+
 Indeed by evenness, grouping the labels by residue modulo $n$
 and unfolding the intervals,
 \[
  \int_0^T S_{0,q}(v)\dd v
  =nq-\frac12\sum_{l=0}^{n-1}(X_l+X_{-l})
- =nq-(2j_0-1+2D)T .
+ =nq-(2j_0-1+2D)T=-M .
 \]
-The last equality uses the mean of the original centers about
-$j_0-1$. Thus the integral is at most
-$((n-2)D-2j_0+1)T\le-DT$, since $(n-1)D\le j_0$.
-For any nonnegative weight decreasing on $[0,T]$,
+The last sum uses the mean of the original centers about
+$j_0-1$. For any nonnegative weight decreasing on $[0,T]$,
 compare with its value at the sign change. The weighted integral
-is at most $-DT$ times the value at $T$. This applies both
+is at most $-M$ times the value at $T$. This applies both
 to $\kk_\theta$ and to $\kk_\theta-\kk_\varphi$ for
 $0<\varphi<\theta<\pi$. Indeed $\partial_\theta\kk_\theta$
 is $\sin\theta$ times the periodization of $k_\theta^2$, so
 Lemma~\ref{lem:kernel} applies. This proves \eqref{eq:margin}
-and both assertions in \eqref{eq:delta}.
+and both assertions in \eqref{eq:delta}. The sharp uniform
+replacement for $M$ in \eqref{eq:margin} is $(2j_0-1)T$,
+as proved independently of the sign argument in
+Appendix~\ref{sec:sharpmargin}.
 
 \subsection{A count of horizontal crossings}
 In the open strip use the following real lift of the argument
@@ -2889,6 +2915,168 @@ Its ratios decrease. For the example the first omitted shell
 is $L=13$. Sum the majorant geometrically from that shell
 before forming the mixed logarithmic derivative.
 
+\section{The sharp left phase margin}\label{sec:sharpmargin}
+
+This refinement of \eqref{eq:margin} is independent of the
+argument for the mean. Use the original labels for $A$ and its
+zeros, so $\Delta=( (j-1/2)\theta-\Phi_A(q,\theta))/\sin\theta$.
+Write $z=1-\cos\theta$. Both $\Delta$ and $\kk_\theta(T)$
+extend analytically to $z=0$.
+
+\begin{theorem}\label{thm:sharpmargin}
+At fixed $n,j,D,T$ the largest $B$ such that
+\[
+          \Delta(\theta)-\tfrac12 B\kk_\theta(T)\ge0
+          \qquad (0<\theta<\pi)
+\]
+is
+\[
+ B_*=\frac{2j-1-2h_A(q)}{\kk_0(T)}.
+\]
+At $B=B_*$ the difference has zero constant term and strictly
+positive Taylor coefficients of every positive order in $z$,
+with radius of convergence at least two. The quotient
+$2\Delta(\theta)/\kk_\theta(T)$ is strictly increasing.
+Moreover,
+\[
+       B_*>(2j-1)T,\qquad \lim_{T\downarrow0} B_*/T=2j-1 .
+\]
+In particular the same coefficient $2j-1$ is best uniformly
+in $T$ for positivity and for positivity together with monotonicity.
+\end{theorem}
+
+\begin{proof}
+\emph{Positive coefficients.}
+Put $W_s(x)=\sum_{l\in\Z}(1+\cosh(x+2lT))^{-s}$.
+For $s>0$ both $W_s$ and $W_{s+1}/W_s$ decrease strictly on
+$[0,T]$. Indeed $L_s(x,0)=2^{s+1}W_s(x)$, whereas the integral
+of $L_s(x,a)$ over $0<a<T$ is constant in $x$. Integrating the
+two-row minor of Proposition~\ref{prop:foldkernel} with columns
+$0,a$ proves the first assertion. For the second, use the same
+minor with exponent $s+1$ and weight $\cosh(s(T-a))$.
+Specifically, the recurrence for $L_s$ in the proof of that
+proposition gives
+\[
+ \int_0^T L_{s+1}(x,a)\cosh(s(T-a))\dd a
+       =\frac{\sinh(sT)}{s+1/2}L_s(x,0).
+\]
+Integrate twice by parts in $a$, using the zero derivatives of
+$L_s$ at both endpoints and the vanishing derivative of the weight
+at $T$. Thus $L_{s+1}(x,0)/L_s(x,0)$ decreases strictly, as required.
+
+In local labels put $P=-S_{0,q}$. It is bounded, nonnegative
+then nonpositive on $[0,T]$, with strictly positive integral $M$.
+Thus $A_s=\int_0^T P W_s>0$ by comparison at the sign change
+$\xi$. Likewise
+\[
+  A_{s+1}>\frac{W_{s+1}(\xi)}{W_s(\xi)}A_s
+          \ge\frac{W_{s+1}(T)}{W_s(T)}A_s .
+\]
+Strictness holds since $P$ is nonzero on a set of positive
+measure. The geometric series in $z$, locally normally convergent
+for $|z|<2$, gives
+\[
+ 2\Delta=\sum_{s\ge1}A_s z^{s-1},\qquad
+ \kk_\theta(T)=\sum_{s\ge1}W_s(T)z^{s-1}.
+\]
+The coefficient ratios increase strictly. This proves the claims
+about the difference for $B=A_1/W_1(T)$ and the quotient, the
+latter by pairing the terms of its differentiated numerator.
+The value at zero fixes the optimal constant, since
+$\partial_\theta\Phi_A(q,0)=h_A(q)$ in the original labels.
+
+\smallskip\noindent\emph{Two bounds on the tilt.}
+Return to the original labels. Put $H=h_A(q)$,
+$d=(X_0-X_{-1})/2$ and $N=S_{-1/2,q}$.
+All its intervals have nonnegative sign by maximality of $q$.
+The phase and mass integrals give
+\[
+ 2H=\int_0^T N(v)\kk_0(v)\dd v,\qquad
+ \int_0^T N(v)\dd v=nq-2DT .
+\]
+The second equality uses the mean of the centers about $-1/2$.
+The boundary evaluation with $J_-$ in Section~\ref{sec:phase},
+now at the pair $-1,0$, gives
+$\int_0^T N J_-=-2(g_{-1}+g_0)$.
+The empty central intervals are omitted as there, so the support
+is strictly beyond $d$ on this half-period. By \eqref{eq:Jminus}
+with $a=d$ and Theorem~\ref{thm:pressure},
+\begin{equation}\label{eq:tiltlarge}
+             0\le2H\le-\frac{g_{-1}+g_0}{\cosh d}\le\frac14.
+\end{equation}
+For another bound, compare the row at $D$ with the undisplaced row
+in which $q=0$ by symmetry. Every site increases by at least
+$2TD(1-\rho_n(T))/n$, by the position comparison in the proof
+of Proposition~\ref{prop:spread} and continuity at zero turn. The sum of the increases is $2DT$. Removing the lower bounds
+on the $n-2$ sites outside the defining pair for $q$ gives
+$nq-2DT\le(n-2)DT\rho_n(T)$. Consequently
+\begin{equation}\label{eq:tiltsmall}
+ \frac{2H}{2j-1}\le
+ \frac{n-2}{n-1}\rho_n(T)\,T\kk_0(0),
+ \qquad
+ \rho_n(T)=\exp\!\left(\frac{-4\sqrt{3n}}{e^T-1}\right),
+\end{equation}
+since $D\le j/(n-1)$ and $j\le2j-1$.
+
+\smallskip\noindent\emph{Comparison on the entire half-line.}
+We claim that $2H/(2j-1)<1-T\kk_0(T)$.
+For $T\ge12/5$, each term of $T\kk_0(T)$ is decreasing
+since $y\tanh(y/2)>1$ for $y\ge12/5$. At $t_0=12/5$
+the two nearest images and the two remaining geometric tails give
+\[
+ t_0\kk_0(t_0)
+ <4t_0\left(\frac{11}{144}+\frac1{11\cdot120}\right)<\frac34
+\]
+with period $2t_0$, using $e^{t_0}>11$. Apply \eqref{eq:tiltlarge}.
+
+Let $0<T\le12/5$ and $u=\pi^2/T>4$.
+Poisson summation gives
+\[
+ T\kk_0(x)=1+2\sum_{l\ge1}\frac{lu}{\sinh(lu)}
+                                  \cos(l\pi x/T).
+\]
+Indeed the Fourier transform at frequency $\xi$ is
+$2\pi\xi/\sinh(\pi\xi)$ with phase $e^{-i\xi x}$,
+by substituting $e^x$ in the integral and using the beta integral.
+Since $e^4>54$, geometric summation and the first two terms
+of the alternating series give
+\[
+ T\kk_0(0)\le1+\frac{4ue^{-u}}{(1-e^{-2u})(1-e^{-u})^2}
+       <\frac43,\qquad
+ 1-T\kk_0(T)\ge\frac{2u}{\sinh u}\left(1-\frac1{\cosh u}\right)
+       >\frac{19}5 ue^{-u}.
+\]
+The factor $(n-2)\rho_n/(n-1)$ decreases for real $n\ge4$.
+Indeed its logarithmic derivative is
+\[
+ \frac1{(n-1)(n-2)}-\frac{2\sqrt3}{\sqrt n(e^T-1)}<0,
+\]
+since $(n-1)(n-2)/\sqrt n$ increases from $3$ and
+$e^{12/5}-1<51/5$. We also have $\rho_4<(21/5)ue^{-u}$.
+For detail, the bound
+\[
+ \frac1{e^T-1}\ge \frac1T-\frac12+\frac{T}{12}-\frac{T^3}{720}
+        \ge\frac1T-\frac12+\frac{3T}{40}
+\]
+follows after multiplication by $720T(e^T-1)$. The difference
+starts in degree seven, with coefficients
+$(k-6)(k-5)(k-3)(k+8)/k!$. Thus
+\[
+ \frac{4\sqrt{12}}{e^T-1}-u+\log((21/5)u)
+ >\frac{39}{10T}-\frac{69}{10}+\frac{207T}{200}
+                       +\log((21/5)u)>0 .
+\]
+Here $\pi^2<99/10$ and $4\sqrt{12}>69/5$.
+The right side decreases up to $12/5$ by differentiation,
+and there the logarithm exceeds $14/5$.
+Now \eqref{eq:tiltsmall} proves the claim since
+$(2/3)(21/5)(4/3)<19/5$.
+
+This proves the strict bound for $B_*$. Finally $H\ge0$
+and $T\kk_0(T)\to1$ by the same Fourier series, giving
+the asserted limit by squeezing.
+\end{proof}
+
 \section*{Scope and checks}
 The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/99e43e2296fdac112fd797875a3988ef17ce7c31/lean/FirstFootStatement.lean}{Lean~4 statements}
 and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/99e43e2296fdac112fd797875a3988ef17ce7c31/lean/README.md}{reproduction guide}
@@ -2920,7 +3108,10 @@ and examples. They verify the top three lift coefficients as
 polynomial identities on all 54 inner edges in degrees four through
 twelve. A numerical check of \eqref{eq:mass} in 18 cases matches
 character and lift series at $T=n$ without controlling truncation
-or quadrature errors. The proofs use none of these computations.
+or quadrature errors. A separate ball
+arithmetic check in 125 determinant rows tests 355 bounds from
+Appendix~\ref{sec:sharpmargin} and 1420 successive coefficient
+comparisons. The proofs use none of these computations.
 We leave the uncorrected mixed derivative away from projections open.
 
 AI generated the arguments, text and checks. This draft awaits independent peer review.

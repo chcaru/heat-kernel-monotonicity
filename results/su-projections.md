@@ -1,6 +1,6 @@
 # A mixed derivative of heat on all consecutive central edges of SU(n)
 
-[Paper](../paper/su-projections.pdf) · [Source](../paper/su-projections.tex) · [Lean statements](../lean/FirstFootStatement.lean) · [Integral and coefficient checks](../verify/audit_su_projections.py) · [Gap checks](../verify/check_zero_gaps.py)
+[Paper](../paper/su-projections.pdf) · [Source](../paper/su-projections.tex) · [Lean statements](../lean/FirstFootStatement.lean) · [Integral and coefficient checks](../verify/audit_su_projections.py) · [Gap checks](../verify/check_zero_gaps.py) · [Phase checks](../verify/check_phase_margin.py)
 
 This combines the [first projection](su-mean.md) and the
 [extension to every projection](su-feet.md) in one paper.
@@ -54,9 +54,9 @@ and motion are proved in [degrees 4 through 12](su-motion.md).
 Theorem 7.1 takes the smallest and largest gaps $d_-,d_+$ between
 consecutive logarithmic zeros. With $L(y)=1/(4\sinh^2(y/2))$ it gives
 
-$
+$$
 L(d_-)-L(d_+)\le 1/8,\qquad 3d_-+\sinh d_-\ge 8T/n .
-$
+$$
 
 These bounds hold for every $0<D<1/2$. Summing the accelerations
 on the left of the row makes the nearest forces telescope.
@@ -68,6 +68,38 @@ a reflected block up to the same time bounds the losses where
 the reflected weights reverse order. This
 replaces the grid approximation and the degree estimates of the
 [previous proof](https://github.com/chcaru/heat-kernel-monotonicity/blob/90a89a3c96d39b873a3c686d928dba4bdecd9231/paper/su-projections.pdf).
+
+## Sharp left phase margin
+
+Write $q=(X_{-1}+X_0)/2$ in the original indexing. Lemma 3.2 gives
+strict signs for the extreme accelerations on every reflection axis
+in the indicated half-period. In particular $q/T$ increases strictly
+from $2D/n$ to $D$. The negative of the signed interval mass is
+$M=(2j-1+2D)T-nq$. This gives the explicit coefficient $M$ in
+the contour estimate (35).
+
+[Theorem E.1](../paper/su-projections.pdf#page=37) determines the
+largest possible replacement $B$ for $M$ at each time.
+
+$$
+B_*=\frac{2j-1-2h_A(q)}{K_0(T)}>(2j-1)T,\qquad
+\lim_{T\downarrow0}B_*/T=2j-1 .
+$$
+
+Here $K_0$ is the periodization of $1/(1+\cosh x)$ and $h_A(q)$
+is the mean logarithmic exponent at tilt $q$. At the optimum the
+difference has zero constant term and **all higher coefficients
+are strictly positive** in $1-\cos\theta$. Thus the optimal uniform
+factor is $2j-1$. This is a refinement of the phase estimate.
+The proof of the mean theorem only needs the signed mass argument.
+
+[The additional check](../verify/check_phase_margin.py) uses 125
+determinant rows in nine degrees through 20, including turns at the
+projections and times at the overlap of the two analytic bounds.
+It tests 355 instances of the bound and 1,420 comparisons of
+successive coefficients by ball arithmetic. The script also checks
+97,945 pairs of arcs spanning equal numbers of gaps. The estimates
+in the proof hold independently of the sample.
 
 ## Proof map
 
