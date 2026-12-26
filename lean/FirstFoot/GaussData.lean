@@ -1,5 +1,5 @@
 /-
-First-segment input in terms of the Gaussian products and terminal positions alone.
+Marked row input in terms of the Gaussian products and terminal positions alone.
 -/
 import FirstFoot.GaussDeform
 
@@ -13,9 +13,9 @@ namespace Gaussian
 
 open Wronskians Laurent Contour Sampling
 
-structure Data (m : ℕ) where
+structure Data (m : ℕ) (edge : ℕ := 1) where
   degree : 3 ≤ m
-  turn : EdgeTurn (m+1)
+  turn : EdgeTurn (m+1) edge
   Y : Jets.Path m
   X : Jets.Path (m+1)
   Z : Jets.Path (m+2)
@@ -28,9 +28,9 @@ structure Data (m : ℕ) where
 
 namespace Data
 
-variable {m : ℕ} (h : Data m) {t : ℝ}
+variable {m : ℕ} {edge : ℕ} (h : Data m edge) {t : ℝ}
 
-def wr : Wronskians.Data m where
+def wr : Wronskians.Data m edge where
   degree := h.degree
   turn := h.turn
   f := bank m (m+1) h.turn.val 2
@@ -44,7 +44,7 @@ def wr : Wronskians.Data m where
   flat := h.flat
   terminal := h.terminal
 
-theorem inputs (ht : 0 < t) :
+theorem inputs (h : Data m) (ht : 0 < t) :
     ∃ A : Deformation (h.wr.M.P ht),
       Turn h.wr.f t h.turn.val (h.wr.M.first t) A ∧
       ∀ j, h.wr.M.steinAt h.wr.cooling.triple.lower ht A j = tauAt m ht h.turn.val (h.Y.X t j) := by

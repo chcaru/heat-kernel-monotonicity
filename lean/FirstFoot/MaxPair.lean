@@ -10,6 +10,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 
 open IntegerLaw
 
@@ -59,16 +61,16 @@ theorem tilted_pair (hc : Covered Y c) (hxy : 2*c ≤ x+y)
 
 namespace Motion
 
-variable {n : ℕ} {T : ℝ} (m : Motion n)
+variable {n : ℕ} {T : ℝ} (m : Motion n (slot+1))
 
-theorem cover (ht : 0 < T) : Covered (m.X T) (m.first T) := by
+theorem cover (ht : 0 < T) : Covered (m.chart.X T) (m.first T) := by
   intro i
-  have h := (m.first_range ht i).2
+  have h := (m.chart_range ht i).2
   unfold first pairCenter at *
   linarith only [h]
 
-theorem inside (ht : 0 < T) : Inside (m.X T) (m.first T) := by
-  have h := (m.row T ht).strict (show (0:ℤ) < 1 by decide)
+theorem inside (ht : 0 < T) : Inside (m.chart.X T) (m.first T) := by
+  have h := (m.chart_row T ht).strict (show (0:ℤ) < 1 by decide)
   simp only [Inside,first,pairCenter,sub_self]
   constructor <;> linarith only [h]
 

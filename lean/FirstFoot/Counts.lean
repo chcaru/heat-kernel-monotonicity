@@ -3,7 +3,7 @@ The difference of counting functions for a reflected array. If two
 intervals on the half period have opposite signs, comparing their
 original and reflected endpoints puts the two labels in a single fold.
 -/
-import FirstFoot.FirstSpeed
+import FirstFoot.SlideChart
 import FirstFoot.FlatEnd
 
 open Finset Real Filter
@@ -11,6 +11,8 @@ open scoped Topology
 
 namespace HeatKernel.FirstFoot
 noncomputable section
+
+variable {slot : ℕ}
 
 def signedInterval (u v t : ℝ) :=
   if u < t ∧ t < v then (1:ℝ) else if v < t ∧ t < u then -1 else 0
@@ -120,35 +122,35 @@ end Count
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n) {T : ℝ}
+variable {n : ℕ} (m : Motion n (slot+1)) {T : ℝ}
 
-def first (T : ℝ) := pairCenter (m.X T) 1 1
-def halfGap (T : ℝ) := pairRadius (m.X T) 1 1
+def first (T : ℝ) := pairCenter (m.chart.X T) 1 1
+def halfGap (T : ℝ) := pairRadius (m.chart.X T) 1 1
 
 theorem halfGap_mem (ht : 0 < T) : m.halfGap T ∈ Set.Icc 0 T :=
-  (m.row T ht).radius_mem (a := 1) (i := 1) (mem_reps.mpr (by have := m.degree; omega))
+  (m.chart_row T ht).radius_mem (a := 1) (i := 1) (mem_reps.mpr (by have := m.degree; omega))
 
 theorem lower_count (ht : 0 < T) {t : ℝ} (ht0 : 0 ≤ t) :
-    0 ≤ count (m.X T) 1 (m.first T) t ∧
-    (0 < count (m.X T) 1 (m.first T) t → m.halfGap T < t) := by
+    0 ≤ count (m.chart.X T) 1 (m.first T) t ∧
+    (0 < count (m.chart.X T) 1 (m.first T) t → m.halfGap T < t) := by
   constructor
   · by_contra! h
     obtain ⟨i,hi,hj⟩ := Count.neg h
-    have hc : pairCenter (m.X T) 1 i ≤ m.first T := (m.first_range ht i).2
+    have hc : pairCenter (m.chart.X T) 1 i ≤ m.first T := (m.chart_range ht i).2
     unfold pairCenter at hc
     linarith only [hi,hj,hc]
   intro h
   obtain ⟨i,hi,hj⟩ := Count.pos h
-  have he : m.X T 1 - m.first T = m.halfGap T := by
+  have he : m.chart.X T 1 - m.first T = m.halfGap T := by
     unfold first halfGap pairCenter pairRadius
     ring
   rcases le_or_gt 1 i with hl|hl
-  · have hw := (m.row T ht).strict.monotone hl
+  · have hw := (m.chart_row T ht).strict.monotone hl
     linarith only [he,hw,hi]
-  have hw := (m.row T ht).strict.monotone (show 1 ≤ 1-i by omega)
+  have hw := (m.chart_row T ht).strict.monotone (show 1 ≤ 1-i by omega)
   have hh : 0 < m.halfGap T := by
     unfold halfGap pairRadius
-    exact half_pos (sub_pos.mpr ((m.row T ht).strict (by decide)))
+    exact half_pos (sub_pos.mpr ((m.chart_row T ht).strict (by decide)))
   linarith only [he,hw,hj,hh,ht0]
 
 end Motion

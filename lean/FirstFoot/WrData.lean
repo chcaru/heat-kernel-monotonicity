@@ -13,9 +13,9 @@ namespace Wronskians
 
 open Jets IntegerLaw Laurent Contour RayCount Sampling
 
-structure Data (m : ℕ) where
+structure Data (m : ℕ) (edge : ℕ := 1) where
   degree : 3 ≤ m
-  turn : EdgeTurn (m+1)
+  turn : EdgeTurn (m+1) edge
   f : Heat (m+2)
   g : Heat (m+2)
   Y : Jets.Path m
@@ -30,9 +30,9 @@ structure Data (m : ℕ) where
 
 namespace Data
 
-variable {m : ℕ} (h : Data m) {t : ℝ}
+variable {m : ℕ} {edge : ℕ} (h : Data m edge) {t : ℝ}
 
-def cooling : Cooling.Data m where
+def cooling : Cooling.Data m edge where
   degree := h.degree
   turn := h.turn
   Y := h.Y
@@ -49,7 +49,7 @@ def cooling : Cooling.Data m where
 
 def M := h.cooling.triple.motion
 
-theorem neighboring (ht : 0 < t) (A : Deformation (h.M.P ht))
+theorem neighboring (h : Data m) (ht : 0 < t) (A : Deformation (h.M.P ht))
     (ha : Turn h.f t h.turn.val (h.M.first t) A) :
     ∃ b : ℝ, 0 < b ∧ h.M.AdjacentMinor h.cooling.triple.lower h.cooling.triple.upper ht A.B b := by
   let c := h.M.first t

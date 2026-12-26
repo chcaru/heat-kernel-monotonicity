@@ -69,7 +69,7 @@ theorem reflect {a : ℤ} (U : ℤ → ℝ)
     obtain ⟨⟨hi,hj⟩,hij⟩ := (hJ p).mp hp
     have hw : pairCenter (m.X t) a p.1 < pairCenter (m.X t) a p.2 := sub_pos.mp hpos
     have hr : Reversal n (m.X t) a p.1 p.2 := by
-      refine ⟨hi,hj,lt_of_le_of_ne hij (fun h => hw.ne (congrArg _ h)),hw,?_,?_⟩
+      refine ⟨hi,hj,lt_of_le_of_ne hij (fun h => hw.ne (congrArg _ h)),hw.le,?_,?_⟩
       · intro k hk hk'
         have h := hmax (k,p.2) ((hJ _).mpr ⟨⟨hk,hj⟩, hk'⟩)
         simp only [W] at h

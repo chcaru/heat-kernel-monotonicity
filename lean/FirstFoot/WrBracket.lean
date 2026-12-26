@@ -33,24 +33,35 @@ theorem bracket (f : Heat (m+2)) (ht : 0 < t) (hp : Rapid P) (hb : Rapid B)
   rw [← f.minor_identity,hd,hk,he,hf,value_wr hp hb]
   ring
 
-theorem coefficient_identity {f : Heat (m+2)} {A : Deformation P}
+theorem balanced_identity {d e : ℝ} (hde : d+e=2*(s+1)) {f : Heat (m+2)} {A : Deformation P}
     (ht : 0 < t) (hturn : Turn f t s c A) (hp : Rapid P)
     {H V : ℤ → ℝ} (hh : Rapid H) (hv : Rapid V)
     {u v : ℝ} (hu : 0 < u) (hw : 0 < v)
-    (hH : ∀ x, f.trim.trim.eval t x = u*exp x*value c H x)
-    (hV : ∀ x, f.eval t x = v*exp ((2*s+1)*x)*value c V x) :
+    (hH : ∀ x, f.trim.trim.eval t x = u*exp (d*x)*value c H x)
+    (hV : ∀ x, f.eval t x = v*exp (e*x)*value c V x) :
     ∃ b : ℝ, 0 < b ∧ wronskian P A.B = b • conv H V := by
   obtain ⟨l,q,hl,he,hf⟩ := hturn.expand hp
   have hb := rapid_gradient A
   refine ⟨u*v/l^2,by positivity,determine (c := c) (rapid_wr hp hb)
     (rapid_smul (rapid_conv hh hv) _) fun x => ?_⟩
   apply mul_left_cancel₀ (show l^2 * exp ((s+1)*x)^2 ≠ 0 by positivity)
-  have hz : exp x * exp ((2*s+1)*x) = exp ((s+1)*x)^2 := by
+  have hz : exp (d*x) * exp (e*x) = exp ((s+1)*x)^2 := by
     rw [pow_two,← exp_add,← exp_add]
     congr 1
+    rw [← add_mul,hde]
     ring
   rw [bracket f ht hp hb he hf,hH,hV,value_product hh hv,← hz]
   field_simp
+
+theorem coefficient_identity {f : Heat (m+2)} {A : Deformation P}
+    (ht : 0 < t) (hturn : Turn f t s c A) (hp : Rapid P)
+    {H V : ℤ → ℝ} (hh : Rapid H) (hv : Rapid V)
+    {u v : ℝ} (hu : 0 < u) (hw : 0 < v)
+    (hH : ∀ x, f.trim.trim.eval t x = u*exp x*value c H x)
+    (hV : ∀ x, f.eval t x = v*exp ((2*s+1)*x)*value c V x) :
+    ∃ b : ℝ, 0 < b ∧ wronskian P A.B = b • conv H V :=
+  balanced_identity (d := 1) (e := 2*s+1) (by ring) ht hturn hp hh hv hu hw
+    (by simpa only [one_mul] using hH) hV
 
 end Wronskians
 

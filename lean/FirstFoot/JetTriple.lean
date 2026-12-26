@@ -1,5 +1,5 @@
 /-
-The three neighboring determinants on the first segment.
+The three neighboring determinants at a left projection.
 -/
 import FirstFoot.JetNeighbors
 
@@ -21,9 +21,9 @@ structure Ends {n : ℕ} (X : Path n) (D : ℝ) : Prop where
 
 /-- Order and products are inputs. No force law, velocities at
 positive times or phase information are prescribed. -/
-structure Triple (m : ℕ) where
+structure Triple (m : ℕ) (edge : ℕ := 1) where
   degree : 3 ≤ m
-  turn : EdgeTurn (m+1)
+  turn : EdgeTurn (m+1) edge
   Y : Path m
   X : Path (m+1)
   Z : Path (m+2)
@@ -35,9 +35,9 @@ structure Triple (m : ℕ) where
 
 namespace Triple
 
-variable {m : ℕ} (h : Triple m)
+variable {m : ℕ} {edge : ℕ} (h : Triple m edge)
 
-def motion : Motion (m+1) where
+def motion : Motion (m+1) edge where
   turn := h.turn
   X := h.X.X
   v := h.X.v
@@ -61,7 +61,7 @@ theorem adjacent : Adjacent h.turn.val h.motion.trajectory h.upper := by
   exact he
 
 theorem speed {t : ℝ} (ht : 0 < t) (i : ℤ) :
-    h.motion.v t i / 2 = drift (h.X.X t) i + h.turn.val - (h.motion.tilts h.lower ht i).mean := by
+    h.motion.v t i / 2 = drift (h.X.X t) i + h.turn.val - ((h.lower.row t ht).tilt ht (h.motion.X t i)).mean := by
   have he := h.middle.upper_speed ht i
   rw [sub_zero] at he
   exact he

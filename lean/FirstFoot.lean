@@ -1,7 +1,10 @@
 /-
-First-segment and first-foot mean inequalities for the Gaussian determinant law.
-The unconditional results begin in section FirstSegment below.
+One law for all left projections. IndexedResult contains the general theorem.
+The first-segment consequences below also include the sharp limits.
 -/
+import FirstFoot.ArcRank
+import FirstFoot.GapDichotomy
+import FirstFoot.IndexedMonotone
 import FirstFoot.WideStrip
 import FirstFoot.GapProbability
 import FirstFoot.GapPrice
@@ -342,15 +345,9 @@ theorem firstInterval_open (hn : 4 ≤ n) (hD : D ∈ firstInterval n) :
 theorem first_segment (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
     ∃ p : IntegerLaw, LawAt (n-1) ht D p ∧ (∀ q, LawAt (n-1) ht D q → q = p) ∧
       p.Full ∧ p.mean < 1 := by
-  have hm : 3 ≤ n-1 := by omega
-  let d : EdgeTurn (n-1+1) := ⟨D,hD.1,by
-    rw [Nat.cast_one]
-    change D ≤ foot (n-1+1)
-    rw [Edge.foot_eq]
-    exact hD.2, by omega⟩
-  have hr := DualHeat.rotor_ne hD.1 (firstInterval_open hn hD).2
-  exact mean_lt_one_of_alternation_at hm d
-    (fun r _ => DualHeat.all_turns (by omega : 0 < n-1) hr r) ht
+  have hh : D ∈ leftInterval n 1 := by simpa only [leftInterval,Nat.cast_one,firstInterval] using hD
+  simpa only [Nat.sub_self,lawFrom_first,Nat.cast_one] using
+    (left_segment (by decide : 0 < 1) hn ht hh)
 
 theorem segment_law_exists_unique (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
     ∃! p : IntegerLaw, LawAt (n-1) ht D p := by
@@ -566,6 +563,17 @@ theorem L₁_spec (hn : 4 ≤ n) (ht : 0 < T) :
 theorem L₁At_projection (hn : 4 ≤ n) (ht : 0 < T) :
     L₁At hn ht (projection_mem hn) = L₁ hn ht :=
   (first_law_exists_unique hn ht).unique (L₁At_spec hn ht (projection_mem hn)) (L₁_spec hn ht)
+
+theorem winding_one (hn : 4 ≤ n) (ht : 0 < T) :
+    winding (by decide : 0 < 1) hn ht = L₁ hn ht := by
+  apply (first_law_exists_unique hn ht).unique _ (L₁_spec hn ht)
+  have h := windingAt_spec (by decide : 0 < 1) hn ht
+    (left_projection_mem (by decide : 0 < 1) hn)
+  rw [Nat.sub_self,lawFrom_first] at h
+  unfold FirstLaw
+  rw [Edge.foot_eq]
+  rw [← Nat.cast_one (R := ℝ)]
+  exact h
 
 theorem L₁_cdf (hn : 4 ≤ n) (ht : 0 < T) {Y : ℤ → ℝ} (hY : Lower (n-1) T Y) (j : ℤ) :
     HasDerivAt (Gaussian.tau (n-1) ht (Y j)) (-(L₁ hn ht).cdf j) 0 := by

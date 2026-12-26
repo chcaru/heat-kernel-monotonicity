@@ -10,6 +10,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 
 open IntegerLaw
 
@@ -46,20 +48,20 @@ open Laurent
 
 namespace Motion
 
-variable {n m r : ℕ} {T : ℝ} {M : Motion n} {Y : Trajectory m} {Z : Trajectory r}
+variable {n m r : ℕ} {T : ℝ} {M : Motion n (slot+1)} {Y : Trajectory m} {Z : Trajectory r}
   {ht : 0 < T} {B : ℤ → ℝ} {a : ℝ}
 
 /-- Coefficients in the differentiated tail with the tilt held fixed.
 The input B is the centered derivative of the signed series P. -/
-def pinned (M : Motion n) (Y : Trajectory m) (ht : 0 < T) (B : ℤ → ℝ) (j : ℤ) :=
+def pinned (M : Motion n (slot+1)) (Y : Trajectory m) (ht : 0 < T) (B : ℤ → ℝ) (j : ℤ) :=
   extract (exp (M.first T-Y.X T j))
-    (numerator (M.P ht) B ((M.row T ht).toOrderedLift.bits ht (Y.X T j)).mean)
+    (numerator (M.P ht) B ((M.chart_row T ht).toOrderedLift.bits ht (Y.X T j)).mean)
 
 theorem MinorIdentity.cdf (h : M.MinorIdentity Y Z ht B a) (j : ℤ) :
-    HasSum (fun i => M.weights T B i * vacancy (Y.X T) (M.X T i) j)
+    HasSum (fun i => M.weights T B i * vacancy (Y.X T) (M.chart.X T i) j)
       (M.pinned Y ht B j - M.eta Y Z ht a*M.emptyAt Y Z ht j) := by
   rw [← minor_extract M Y Z ht a j]
-  exact h.relation.cdf (M.row T ht).toOrderedLift ht (M.inside ht) (Y.X T) j
+  exact h.relation.cdf (M.chart_row T ht).toOrderedLift ht (M.inside ht) (Y.X T) j
 
 end Motion
 

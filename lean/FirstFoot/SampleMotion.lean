@@ -10,6 +10,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 namespace Sampling
 
 open IntegerLaw Laurent Contour RayCount
@@ -27,19 +29,19 @@ theorem field_rolls (c : ℝ) (B : ℤ → ℝ) : Rolls (field c B) := by
   intro z k
   rw [field,field,rolls_series _ _ _ k]
 
-theorem interlacing (M : Motion n) (Y : Trajectory m) (Z : Trajectory r)
+theorem interlacing (M : Motion n (slot+1)) (Y : Trajectory m) (Z : Trajectory r)
     (ht : 0 < T) (hn : m+r = 2*n) (A : Deformation (M.P ht))
     (hb : 0 < b) (hw : M.AdjacentMinor Y Z ht A.B b) :
-    ∃ U : ℤ → ℝ, Gaps (M.X T) U ∧ Splits U (M.first T) (field (M.first T) A.B) := by
+    ∃ U : ℤ → ℝ, Gaps (M.chart.X T) U ∧ Splits U (M.first T) (field (M.first T) A.B) := by
   let c := M.first T
-  have hx : Tails (M.X T) := (M.row T ht).summable_odds ht
+  have hx : Tails (M.chart.X T) := (M.chart_row T ht).summable_odds ht
   have hy : Tails (Y.X T) := (Y.row T ht).summable_odds ht
   have hz : Tails (Z.X T) := (Z.row T ht).summable_odds ht
   have hp : 0 < (hx.law c).mass 0 := (hx.active _).mass_zero
   have hh := coefficient_bracket (c := c) (b := b) hx hy hz (rapid A) hw
   obtain ⟨u,hu⟩ := opposite_multiplier hy hz (Y.row T ht) (Z.row T ht) hn c
     (b*(hx.law c).mass 0)
-  exact from_bracket hx (M.row T ht).toOrderedLift ht (entire (rapid A) c).neg
+  exact from_bracket hx (M.chart_row T ht).toOrderedLift ht (entire (rapid A) c).neg
     (field_rolls c A.B) (field_centered c A)
     (fun x => (boundary A c x (.inl (Complex.ofReal_im x))).1)
     (fun x => (boundary A c _ (.inr (im x π))).1) hh

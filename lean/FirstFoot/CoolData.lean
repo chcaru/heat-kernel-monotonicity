@@ -1,5 +1,5 @@
 /-
-Construct all initial velocity data of the first segment from its terminal profile.
+Construct all initial velocity data of a marked row from its terminal profile.
 -/
 import FirstFoot.CoolTotal
 
@@ -31,9 +31,9 @@ theorem Terminal.center {A : Trajectory (m+1)} {D : ℝ} (h : Terminal A D) : Ce
   rw [sum_range_succ,he,show u m = 1+2*D from if_pos rfl,Nat.cast_succ]
   ring
 
-structure Data (m : ℕ) where
+structure Data (m : ℕ) (edge : ℕ := 1) where
   degree : 3 ≤ m
-  turn : EdgeTurn (m+1)
+  turn : EdgeTurn (m+1) edge
   Y : Jets.Path m
   X : Jets.Path (m+1)
   Z : Jets.Path (m+2)
@@ -45,7 +45,7 @@ structure Data (m : ℕ) where
 
 namespace Data
 
-variable (h : Data m)
+variable {edge : ℕ} (h : Data m edge)
 
 def fill : Jets.Path (m+1) where
   X := h.X.X
@@ -57,7 +57,7 @@ def fill : Jets.Path (m+1) where
     rw [extended,if_pos ht]
     exact h.X.velocity i t ht
 
-def triple : Jets.Triple m where
+def triple : Jets.Triple m edge where
   degree := h.degree
   turn := h.turn
   Y := h.Y

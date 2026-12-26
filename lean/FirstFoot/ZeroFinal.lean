@@ -18,7 +18,7 @@ variable {m : ℕ} {T : ℝ}
 def Three (m : ℕ) :=
   ∀ r : ℕ, r ≤ 2 → Good m r (foot (m+1))
 
-theorem products_at (D : EdgeTurn (m+1)) (h : ∀ r : ℕ, r ≤ 2 → Good m r D.val)
+theorem products_at {edge : ℕ} (D : EdgeTurn (m+1) edge) (h : ∀ r : ℕ, r ≤ 2 → Good m r D.val)
     (hm : 3 ≤ m) :
     ∃ Y : Jets.Path m, ∃ X : Jets.Path (m+1), ∃ Z : Jets.Path (m+2),
     Product Y m 0 (m+1) D.val ∧

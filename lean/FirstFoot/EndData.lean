@@ -20,10 +20,10 @@ theorem foot_range (hm : 3 ≤ m) : 0 < foot (m+1) ∧ foot (m+1) < 1 := by
   rw [foot,Nat.cast_succ,add_sub_cancel_right]
   exact ⟨one_div_pos.mpr (by linarith),(div_lt_iff₀ (by linarith : (0:ℝ) < m)).mpr (by linarith)⟩
 
-def data (hm : 3 ≤ m) (D : EdgeTurn (m+1)) {Y : Jets.Path m} {X : Jets.Path (m+1)} {Z : Jets.Path (m+2)}
+def data {edge : ℕ} (hm : 3 ≤ m) (D : EdgeTurn (m+1) edge) {Y : Jets.Path m} {X : Jets.Path (m+1)} {Z : Jets.Path (m+2)}
     (hy : Product Y m 0 (m+1) D.val)
     (hx : Product X m 1 m D.val)
-    (hz : Product Z m 2 (m+1) D.val) : Gaussian.Data m where
+    (hz : Product Z m 2 (m+1) D.val) : Gaussian.Data m edge where
   degree := hm
   turn := D
   Y := Y
@@ -33,7 +33,7 @@ def data (hm : 3 ≤ m) (D : EdgeTurn (m+1)) {Y : Jets.Path m} {X : Jets.Path (m
   A := hx
   V := hz
   flat := flat (by omega) hy
-  terminal := terminal hx D.pos (D.le_foot.trans_lt (foot_range hm).2)
+  terminal := terminal hx D.pos (by linarith only [D.half (by omega)])
 
 end Terminal
 

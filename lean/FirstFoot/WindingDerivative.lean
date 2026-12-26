@@ -10,6 +10,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 
 open IntegerLaw
 
@@ -17,7 +19,7 @@ open Laurent
 
 namespace Motion
 
-variable {n m r : ℕ} {T : ℝ} {M : Motion n} {Y : Trajectory m}
+variable {n m r : ℕ} {T : ℝ} {M : Motion n (slot+1)} {Y : Trajectory m}
   {Z : Trajectory r} {ht : 0 < T} {B : ℤ → ℝ} {b : ℝ}
 
 theorem AdjacentMinor.at_zero (hw : M.AdjacentMinor Y Z ht B b) (j : ℤ) :
@@ -29,13 +31,13 @@ theorem AdjacentMinor.at_zero (hw : M.AdjacentMinor Y Z ht B b) (j : ℤ) :
   rw [hw]
   exact he
 
-def steinAt (M : Motion n) (Y : Trajectory m) (ht : 0 < T)
+def steinAt (M : Motion n (slot+1)) (Y : Trajectory m) (ht : 0 < T)
     (A : Deformation (M.P ht)) (j : ℤ) := A.tau (Y.X T j-M.first T)
 
 theorem AdjacentMinor.derivative {A : Deformation (M.P ht)}
     (hw : M.AdjacentMinor Y Z ht A.B b) (j : ℤ) :
     HasDerivAt (M.steinAt Y ht A j) (-(M.pinned Y ht A.B j)) 0 := by
-  obtain ⟨u,hu,hp,hd⟩ := eval_base (M.row T ht).toOrderedLift ht (M.first T) (Y.X T j)
+  obtain ⟨u,hu,hp,hd⟩ := eval_base (M.chart_row T ht).toOrderedLift ht (M.first T) (Y.X T j)
   have h := A.derivative hu hp hd (hw.at_zero j)
   rw [neg_sub] at h
   exact h

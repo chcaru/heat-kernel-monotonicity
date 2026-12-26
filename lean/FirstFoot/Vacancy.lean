@@ -11,6 +11,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 
 open IntegerLaw
 
@@ -62,7 +64,7 @@ end OrderedLift
 
 namespace Motion
 
-variable {n m r : ℕ} {T : ℝ} (M : Motion n) (Y : Trajectory m) (Z : Trajectory r)
+variable {n m r : ℕ} {T : ℝ} (M : Motion n (slot+1)) (Y : Trajectory m) (Z : Trajectory r)
 
 def emptyAt (ht : 0 < T) : ℤ → ℝ :=
   (Y.row T ht).emptyAt ht (M.first T) ((M.triple Y Z ht).V.plus (M.triple Y Z ht).R)

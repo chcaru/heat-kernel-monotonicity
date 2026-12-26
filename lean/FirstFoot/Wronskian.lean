@@ -10,6 +10,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 
 open IntegerLaw
 
@@ -60,13 +62,13 @@ open Laurent
 
 namespace Motion
 
-variable {n m r : ℕ} {T : ℝ} (M : Motion n) (Y : Trajectory m) (Z : Trajectory r)
+variable {n m r : ℕ} {T : ℝ} (M : Motion n (slot+1)) (Y : Trajectory m) (Z : Trajectory r)
   (ht : 0 < T)
 
-def normalization := Laurent.scale ((M.row T ht).toOrderedLift.bits ht (M.first T))
+def normalization := Laurent.scale ((M.chart_row T ht).toOrderedLift.bits ht (M.first T))
 
-theorem normalization_pos (M : Motion n) (ht : 0 < T) : 0 < M.normalization ht :=
-  scale_pos (M.row T ht).toOrderedLift ht (M.inside ht)
+theorem normalization_pos (M : Motion n (slot+1)) (ht : 0 < T) : 0 < M.normalization ht :=
+  scale_pos (M.chart_row T ht).toOrderedLift ht (M.inside ht)
 
 /-- A coefficient equation among the three entire products and a centered
 derivative. No division, regular part or geometric series occurs here. -/
@@ -77,14 +79,14 @@ theorem minor {B : ℤ → ℝ} {b : ℝ} (hb : 0 < b) (hz : B 0 = 0)
     (hs : Summable B) (hd : Summable (Laurent.D B)) (hw : M.AdjacentMinor Y Z ht B b) :
     M.MinorIdentity Y Z ht B (b / M.normalization ht) := by
   refine ⟨div_pos hb (M.normalization_pos ht),hz,hs,hd,fun k => ?_⟩
-  have he : M.P ht + Laurent.D B + conv (logarithm (M.X T) (M.first T)) B =
+  have he : M.P ht + Laurent.D B + conv (logarithm (M.chart.X T) (M.first T)) B =
       M.Q Y Z ht (b / M.normalization ht) :=
-    divide (M.row T ht).toOrderedLift ht (M.inside ht) hs hd
+    divide (M.chart_row T ht).toOrderedLift ht (M.inside ht) hs hd
       ((M.triple Y Z ht).H.plus (M.triple Y Z ht).V) hw
   rw [← he,Pi.add_apply,Pi.add_apply,show ∀ a b c : ℝ, a + b + c - a - b = c by
     intros; ring]
-  exact Family.expand (F := tail (M.X T) (M.first T))
-    (all_sum (M.row T ht).toOrderedLift ht (M.inside ht)) hs k
+  exact Family.expand (F := tail (M.chart.X T) (M.first T))
+    (all_sum (M.chart_row T ht).toOrderedLift ht (M.inside ht)) hs k
 
 end Motion
 

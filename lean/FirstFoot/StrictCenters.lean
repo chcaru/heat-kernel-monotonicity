@@ -35,13 +35,13 @@ namespace CenterRange
 theorem nonneg (h : CenterRange X a i j) : 0 ≤ centerSpan X a i j :=
   sub_nonneg.mpr (h j).2
 
-theorem extreme (h : CenterRange X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X F) :
+theorem extreme_lift (h : CenterRange X a i j) (hr : OrderedLift n T X) (hf : ForceLaw X F) :
     pairCenter F a j ≤ 0 ∧ 0 ≤ pairCenter F a i := by
   have h1 := (hf.center a i).nonneg fun k => hr.pull_nonneg (h k).2
   have h2 := (hf.center a j).nonpos fun k => hr.pull_nonpos (h k).1
   constructor <;> linarith only [h1,h2]
 
-theorem strict (h : CenterRange X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X F)
+theorem strict_lift (h : CenterRange X a i j) (hr : OrderedLift n T X) (hf : ForceLaw X F)
     (hw : 0 < centerSpan X a i j) : 0 < pairCenter F a i := by
   have hne : i ≠ j := by intro he; simp [centerSpan,he] at hw
   have hp : 0 < pull X a i j :=
@@ -50,6 +50,14 @@ theorem strict (h : CenterRange X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X
   have hh := he.summable.le_tsum j (fun k _ => hr.pull_nonneg (h k).2)
   rw [he.tsum_eq] at hh
   linarith only [hp,hh]
+
+theorem extreme (h : CenterRange X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X F) :
+    pairCenter F a j ≤ 0 ∧ 0 ≤ pairCenter F a i :=
+  h.extreme_lift hr.toOrderedLift hf
+
+theorem strict (h : CenterRange X a i j) (hr : PeriodRow n T X) (hf : ForceLaw X F)
+    (hw : 0 < centerSpan X a i j) : 0 < pairCenter F a i :=
+  h.strict_lift hr.toOrderedLift hf hw
 
 theorem control (h : CenterRange X a i j) (hs : Separated X d) (hd : 0 < d)
     (hf : ForceLaw X F) :
@@ -70,13 +78,13 @@ theorem control (h : CenterRange X a i j) (hs : Separated X d) (hd : 0 < d)
 
 end CenterRange
 
-namespace Motion
+namespace Trajectory
 
-variable {edge : ℕ} (m : Motion n edge)
+variable (m : Trajectory n)
 
 /-- Strict separation of the two extreme centers follows from their
 terminal data, without real analyticity of the trajectories. -/
-theorem strict_centers (ht : 0 < T)
+theorem strict_centers (hn : 0 < n) (ht : 0 < T)
     (hr : ∀ t, 0 < t → CenterRange (m.X t) a i j)
     (hterm : ∃ t, T ≤ t ∧ 0 < centerSpan (m.X t) a i j) :
     0 < centerSpan (m.X T) a i j := by
@@ -86,14 +94,28 @@ theorem strict_centers (ht : 0 < T)
     (fun t h => (m.accel_center a i t h).fun_sub (m.accel_center a j t h))
     (fun t h => (hr t h).nonneg) ?_ ?_ hterm
   · intro t h
-    obtain ⟨h1,h2⟩ := (hr t h).extreme (m.row t h) (m.law t h)
+    obtain ⟨h1,h2⟩ := (hr t h).extreme_lift (m.row t h) (m.law t h)
     exact sub_nonneg.mpr (h1.trans h2)
   · intro b hb
-    obtain ⟨d,hd,hs⟩ := m.separated ht hb
+    obtain ⟨d,hd,hs⟩ := m.separated hn ht hb
     refine ⟨responseCoeff d * (controlSum d i+controlSum d j),
       (mul_pos (responseCoeff_pos d) (add_pos (controlSum_pos hd _) (controlSum_pos hd _))).le,?_⟩
     intro t h
     exact (hr t (ht.trans_le h.1)).control (hs t h) hd (m.law t (ht.trans_le h.1))
+
+end Trajectory
+
+namespace Motion
+
+variable {edge : ℕ} (m : Motion n edge)
+
+/-- Strict separation of the two extreme centers follows from their
+terminal data, without real analyticity of the trajectories. -/
+theorem strict_centers (ht : 0 < T)
+    (hr : ∀ t, 0 < t → CenterRange (m.X t) a i j)
+    (hterm : ∃ t, T ≤ t ∧ 0 < centerSpan (m.X t) a i j) :
+    0 < centerSpan (m.X T) a i j :=
+  m.trajectory.strict_centers (by have := m.degree; omega) ht hr hterm
 
 end Motion
 

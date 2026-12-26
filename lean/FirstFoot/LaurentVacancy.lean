@@ -11,6 +11,8 @@ open scoped Topology
 namespace HeatKernel.FirstFoot
 noncomputable section
 
+variable {slot : ℕ}
+
 open IntegerLaw
 
 namespace Laurent
@@ -69,7 +71,7 @@ theorem vacancy_extract {m : ℕ} {Y : ℤ → ℝ} {T : ℝ} (hr : OrderedLift 
   rw [join_neg,join_neg,← neg_sub (Y (-(i:ℤ))) c,exp_neg]
   exact extract_backward (exp_pos (leftArg Y c i)) _
 
-theorem minor_extract {n m r : ℕ} {T : ℝ} (M : Motion n) (Y : Trajectory m)
+theorem minor_extract {n m r : ℕ} {T : ℝ} (M : Motion n (slot+1)) (Y : Trajectory m)
     (Z : Trajectory r) (ht : 0 < T) (a : ℝ) (j : ℤ) :
     extract (exp (M.first T-Y.X T j)) (M.Q Y Z ht a) =
       M.eta Y Z ht a * M.emptyAt Y Z ht j := by

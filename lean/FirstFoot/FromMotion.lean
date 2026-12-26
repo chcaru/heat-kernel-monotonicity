@@ -20,7 +20,9 @@ theorem periodic_index {n : ℕ} {f : ℤ → ℝ} (hn : 0 < n)
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n) {T : ℝ} {g h : ℤ → ℝ}
+section Indexed
+
+variable {n edge : ℕ} (m : Motion n edge) {T : ℝ} {g : ℤ → ℝ}
 
 theorem velocity_shift (ht : 0 < T) (i : ℤ) :
     m.v T (i+n) = m.v T i + 2 := by
@@ -45,6 +47,10 @@ theorem residual_mod (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g))
   have hn : 0 < n := by have := m.degree; omega
   rw [residual, periodic_index hn (m.u_periodic ht),
     periodic_index hn (f := correction g) (hg.periodic (m.row T ht))]
+
+end Indexed
+
+variable {n : ℕ} (m : Motion n) {T : ℝ} {g h : ℤ → ℝ}
 
 /-- The gap between a turn on the segment and the projection, in the
 normalization of the adjacent determinant formula. -/

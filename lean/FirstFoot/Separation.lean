@@ -28,7 +28,7 @@ theorem separated_of_steps {X : ℤ → ℝ} {d : ℝ} (h : ∀ i : ℤ, d ≤ X
     Int.cast_sub,add_sub_cancel] at he
   exact he
 
-theorem PeriodRow.step_mod {T : ℝ} {X : ℤ → ℝ} {n : ℕ} (hr : PeriodRow n T X)
+theorem OrderedLift.step_mod {T : ℝ} {X : ℤ → ℝ} {n : ℕ} (hr : OrderedLift n T X)
     (i : ℤ) : X (i%n+1)-X (i%n) = X (i+1)-X i := by
   have h1 := hr.shift_int (i%n+1) (i/n)
   have h2 := hr.shift_int (i%n) (i/n)
@@ -37,9 +37,8 @@ theorem PeriodRow.step_mod {T : ℝ} {X : ℤ → ℝ} {n : ℕ} (hr : PeriodRow
   rw [he] at h2
   linarith
 
-theorem Motion.separated {n : ℕ} {edge : ℕ} (m : Motion n edge) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+theorem Trajectory.separated {n : ℕ} (m : Trajectory n) (hn : 0 < n) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∃ d > 0, ∀ t ∈ Set.Icc a b, Separated (m.X t) d := by
-  have hn := m.degree
   let step := fun (i : ℤ) t => m.X t (i+1)-m.X t i
   have hc (i : ℤ) : ContinuousOn (step i) (Set.Icc a b) :=
     ((m.cont (i+1)).sub (m.cont i)).mono (fun _ h => ha.le.trans h.1)
@@ -56,6 +55,13 @@ theorem Motion.separated {n : ℕ} {edge : ℕ} (m : Motion n edge) {a b : ℝ} 
   have h := hi (k%n) (mem_Ico.mpr ⟨Int.emod_nonneg _ (by omega),
     Int.emod_lt_of_pos _ (by omega)⟩)
   exact h.trans (hm _ ht)
+
+theorem PeriodRow.step_mod {T : ℝ} {X : ℤ → ℝ} {n : ℕ} (hr : PeriodRow n T X)
+    (i : ℤ) : X (i%n+1)-X (i%n) = X (i+1)-X i := hr.toOrderedLift.step_mod i
+
+theorem Motion.separated {n edge : ℕ} (m : Motion n edge) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    ∃ d > 0, ∀ t ∈ Set.Icc a b, Separated (m.X t) d :=
+  m.trajectory.separated (by have := m.degree; omega) ha hab
 
 end
 end HeatKernel.FirstFoot

@@ -14,6 +14,12 @@ import sys
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
+    "ArcRank.fixed_rank", "Trajectory.fold_iff", "Trajectory.arc_dichotomy",
+    "Motion.exact_split", "Motion.indexed_contour", "Motion.indexed_bilinear",
+    "Wronskians.slide_bits", "Wronskians.Data.shifted_law", "Gaussian.Data.indexed_cdf",
+    "Edge.tailAt_sum", "Edge.indexed_iff", "left_segment", "left_exists_unique",
+    "Mixed.mixed_from", "left_mixed", "left_mixed_neg", "left_strictAntiOn", "left_ratio",
+    "left_mean", "left_paper_mean", "mean_lt_index", "winding_one",
     "GapOrder.Solution.compare", "GapOrder.Solution.compare_slopes",
     "GapOrder.Solution.strict_of_order", "Trajectory.distance_strict", "Motion.spacing_strict",
     "Motion.pressure_spread", "Motion.minimum_gap", "Motion.correction_eighth",
@@ -95,6 +101,8 @@ def main() -> None:
            "segment_distribution", "segment_derivatives", "segment_ratios",
            "total_change", "exact_limits", "slope_limits"})
     audit("GapStatement.lean", "GapStatement", {"rates"})
+    audit("ArcStatement.lean", "ArcStatement", {"terminal", "ranking"})
+    audit("IndexedStatement.lean", "IndexedStatement", {"law", "projection", "comparison", "rectangle"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

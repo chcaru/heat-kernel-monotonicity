@@ -1,5 +1,23 @@
 # Lean 4 scope and reproduction
 
+## Every left projection
+
+[IndexedStatement.lean](IndexedStatement.lean) restates the main result with
+both sums written out. Let $m=n-1$ and $1\le j$ with $2j+2\le n$.
+For every $T>0$ and $0<D\le j/m$, differentiation of the lower tail
+in the [projection paper](../paper/su-projections.pdf) defines a unique
+law on the integers. Every mass is positive and $\mathbb E L_j<j$.
+
+```lean
+theorem mean_lt_index {n j : ℕ} {T : ℝ}
+    (hj : 0 < j) (hn : 2*j+2 ≤ n) (ht : 0 < T) :
+    (winding hj hn ht).mean < j
+```
+
+This is the assertion at the projection. See [the indexed proof](#indexed-projections)
+for the segment and the normalization. The first-foot theorem below
+is the case $j=1$. The equality of the laws is `winding_one`.
+
 ## First-foot inequality
 
 [FirstFoot.lean](FirstFoot.lean) proves **E[L₁] < 1** for the
@@ -160,9 +178,9 @@ polynomials in the combined paper. It proves both slope limits at
 is obtained. Let $A_k$ be the positive raw coefficients of
 [the determinant](FirstFoot/EdgeCoeff.lean), put $d=m-1$ and form
 
-$
+$$
  Z_v=\sum_{k\in\mathbb Z} e^{(D^2+kv)T} A_k.
-$
+$$
 
 1. For $1/2\le v<1$ and $D<v$, keep lifts 0 and 1 at the
    repeated turn and lift 0 at $D$. The [gap estimate](FirstFoot/SharpNearest.lean)
@@ -190,10 +208,10 @@ $
    [finite limits](FirstFoot/SharpRemainder.lean). The surviving
    [leading term](FirstFoot/SharpModel.lean) is
 
-$
+$$
  \lim_{T\to\infty} T^{-d}e^{(1+D^2)T}A_1
   = 2^d\left(\prod_{i=0}^{d-1} i!\right)D^d(1-D).
-$
+$$
 
 The [score limit](FirstFoot/SharpLimit.lean) is proved with the
 differentiated estimate, so no interchange of differentiation and
@@ -882,20 +900,60 @@ interior block. Individual reflected comparisons can fail.
 | `RayCount.margin`, `RayCount.increment` | The [kernel lower bound](FirstFoot/RayBound.lean) and the comparison of all angular increments retain B exactly. |
 | `RayCount.Splits.indexed_data`, `Contour.PhaseData.graph_at` | [Phase data](FirstFoot/RayData.lean) for the locally numbered row, with the original left bound q. The [contour graph](FirstFoot/ContourData.lean) stays between q and the right site given the split and interlacing hypotheses. |
 
-In the indexed files p = j−1. The weight and phase inequalities use
-arbitrary admissible motions. The construction of all input data and
-the resulting unconditional mean theorem below still use j = 1.
+In the indexed files p = j−1. We count the sites locally from the
+selected gap. The geometric left endpoint q stays at its original
+site. The two terms introduced by the change of origin in the
+[adjacent equation](FirstFoot/AdjacentLabels.lean) cancel. The
+[residual identity](FirstFoot/SlideAdjacent.lean) retains the nonnegative
+term (j−mD)/n. Together with the [integrated residual](FirstFoot/SlidePositive.lean)
+this gives the [strict mean](FirstFoot/IndexedMinor.lean) for the full CDF.
+
+| Declaration | Role |
+| --- | --- |
+| `Wronskians.slide_bits` | The [entire tilted law](FirstFoot/SlideValue.lean) translates by −p. Integration of the logarithmic derivative identifies the generating function and analytic uniqueness identifies each coefficient. |
+| `Wronskians.Data.shifted_law` | Both [neighboring determinants](FirstFoot/IndexedWronskians.lean) acquire the same exponential shift as the middle determinant. |
+| `Gaussian.moved_weights`, `Gaussian.Data.indexed_cdf` | The [weights](FirstFoot/IndexedWeights.lean) use the moving denominator at j. The [translated CDF](FirstFoot/IndexedCDF.lean) restores the original labels. |
+| `Edge.tailAt_sum`, `Edge.indexed_iff` | The [tail sum](FirstFoot/PaperTail.lean) with k ≤ j and [invariance](FirstFoot/PaperIndex.lean) under a common, nonzero, turn-dependent scalar factor. |
+| `left_segment`, `left_paper_mean` | [Existence and uniqueness](FirstFoot/IndexedSegment.lean) and the [mean inequality](FirstFoot/IndexedResult.lean) without contour or zero hypotheses. |
+
+The [integer translation](FirstFoot/IntegralTurn.lean) of the moving column
+multiplies it by a constant sign. The [normalized coefficients](FirstFoot/IntegralCoeff.lean)
+translate exactly. At a lower zero the [slope identity](FirstFoot/IndexedSite.lean)
+translates along with the index. These facts let us use the same
+time derivative argument for every left projection. The derivative in
+T of the logarithmic slope in D equals $2(\mathbb E L_j-j)$.
+See [the mixed identity](FirstFoot/IndexedSlope.lean), the
+[zero-time endpoint](FirstFoot/IndexedLimit.lean) and
+[the comparison theorems](FirstFoot/IndexedMonotone.lean).
+The corrected profile is strictly decreasing in D and the ratio at
+two ordered turns strictly decreases in T.
+
+### Reflected arcs
+
+[ArcStatement.lean](ArcStatement.lean) writes out the force law and the
+terminal comparison using only spacings. For a fixed integer a the test
+uses pairs i < k < i+n with i+k+1 = a. The terminal spacings must
+satisfy ΔAᵢ ≥ ΔAₖ for those pairs. This condition is necessary and
+sufficient for the same inequalities at every positive time. For any
+proper length l and i+k+l = a, all the comparisons of l-step arcs
+are then strict unless the terminal spacings have reflection symmetry
+about that axis, in which case every comparison is an equality.
+See [the dichotomy](FirstFoot/GapDichotomy.lean).
+
+For a marked motion the [strict ranking](FirstFoot/ArcRank.lean)
+does not depend on the turn or time. The arc starting at i is longer
+than the arc starting at k exactly when (i+k+l+1) mod 2n is below n.
 
 ### Scope boundary
 
-Lean proves the first-segment inequality, the mixed derivative for the
-corrected coefficient, the exact integral, both sharp ranges and
-the increase for the explicit
-traceless Gaussian series. It proves strict minimality at interior
+Lean proves the indexed mean inequality, the mixed derivative and the
+strict comparisons for the corrected coefficient on every left segment.
+On the first segment it also proves the exact integral, both sharp
+ranges and the increase for the explicit traceless Gaussian series. It proves strict minimality at interior
 radii in turn coordinates. The identification with Riemannian heat
 and the passage from lifts to geodesics use the paper's analytic
-arguments. The other edges, the full classification and the stronger total positivity
-statements remain outside this formal claim.
+arguments. The right-hand edges, the full classification and
+the stronger total positivity statements remain outside this formal claim.
 
 ## Earlier bounds
 
@@ -967,7 +1025,8 @@ strict signs, two interior values and the traceless Gaussian sum.
 The 17 checks include the integral of the first moment deficit
 and the exact range of the corrected ratio.
 From the repository root, [the audit script](../verify/check_first_foot.py)
-builds the first-foot library and verifies the named dependency reports.
+builds the library and verifies the named dependency reports, including the
+arc and indexed statements.
 
 ```
 python verify/check_first_foot.py
@@ -979,7 +1038,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,510 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,731 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

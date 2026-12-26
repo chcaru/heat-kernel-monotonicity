@@ -25,14 +25,17 @@ theorem stiffness_deriv {x : ℝ} (hx : 0 < x) :
   field_simp
   ring
 
-theorem curvature_anti : AntitoneOn curvature (Ioi 0) := by
+theorem curvature_strict : StrictAntiOn curvature (Ioi 0) := by
   intro x hx y hy hxy
   have px := show 0 < x from hx
   have py := show 0 < y from hy
   unfold curvature
-  refine mul_le_mul (force_anti hx hy hxy) ?_ (by positivity) (force_pos hx).le
-  have h := sinh_le_sinh.mpr (show x/2 ≤ y/2 by linarith)
+  refine mul_lt_mul_of_le_of_lt_of_pos_of_nonneg (force_anti hx hy hxy.le) ?_
+    (force_pos hy) (by positivity)
+  have h := sinh_lt_sinh.mpr (show x/2 < y/2 by linarith)
   gcongr
+
+theorem curvature_anti : AntitoneOn curvature (Ioi 0) := curvature_strict.antitoneOn
 
 /-- The force difference for offset b and signed source distance x. -/
 def response (b x : ℝ) := force (x-b)-force (x+b)
@@ -62,7 +65,8 @@ theorem response_mono {a b x : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hx : b < x) 
     (force_anti (sub_pos.mpr hx) (sub_pos.mpr (hab.trans_lt hx)) (by linarith))
     (force_anti (show 0 < x+a by linarith) (show 0 < x+b by linarith) (by linarith))
 
-theorem response_convex {b : ℝ} (hb : 0 ≤ b) : ConvexOn ℝ (Ioi b) (response b) := by
+theorem response_strictConvex {b : ℝ} (hb : 0 < b) :
+    StrictConvexOn ℝ (Ioi b) (response b) := by
   let d := fun x => -stiffness (x-b) - -stiffness (x+b)
   have d1 (x : ℝ) (hx : b < x) : HasDerivAt (response b) (d x) x := by
     have hm := (force_deriv (sub_pos.mpr hx)).comp x ((hasDerivAt_id' x).sub_const b)
@@ -75,41 +79,43 @@ theorem response_convex {b : ℝ} (hb : 0 ≤ b) : ConvexOn ℝ (Ioi b) (respons
     have hp := (stiffness_deriv (show 0 < x+b by linarith)).comp x ((hasDerivAt_id' x).add_const b)
     apply (hm.neg.fun_sub hp.neg).congr_deriv
     simp
-  refine convexOn_of_hasDerivWithinAt2_nonneg (f' := d)
-    (f'' := fun x => curvature (x-b)-curvature (x+b)) (convex_Ioi _)
-    (fun x hx => (d1 x hx).continuousAt.continuousWithinAt)
-    (fun x hx => (d1 x (interior_subset hx)).hasDerivWithinAt)
-    (fun x hx => (d2 x (interior_subset hx)).hasDerivWithinAt) ?_
+  refine strictConvexOn_of_deriv2_pos' (convex_Ioi _)
+    (fun x hx => (d1 x hx).continuousAt.continuousWithinAt) ?_
   intro x hx
-  have h : b < x := interior_subset hx
-  exact sub_nonneg.mpr (curvature_anti (sub_pos.mpr h) (show 0 < x+b by linarith) (by linarith))
+  have h : b < x := hx
+  have he : deriv (response b) =ᶠ[𝓝 x] d := by
+    filter_upwards [lt_mem_nhds h] with y hy
+    exact (d1 y hy).deriv
+  change 0 < deriv (deriv (response b)) x
+  rw [he.deriv_eq,(d2 x h).deriv]
+  exact sub_pos.mpr (curvature_strict (sub_pos.mpr h) (show 0 < x+b by linarith) (by linarith))
 
-private theorem spread {b x r s : ℝ} (hb : 0 ≤ b) (hr : 0 ≤ r) (hs : r < s)
+theorem spread_strict {b x r s : ℝ} (hb : 0 < b) (hr : 0 ≤ r) (hs : r < s)
     (hx : b < x-s) :
-    response b (x-r) + response b (x+r) ≤ response b (x-s) + response b (x+s) := by
-  have h := response_convex hb
+    response b (x-r) + response b (x+r) < response b (x-s) + response b (x+s) := by
+  have h := response_strictConvex hb
   have hs0 := hr.trans_lt hs
   let p := (s+r)/(2*s)
   let q := (s-r)/(2*s)
-  have hp : 0 ≤ p := by unfold p; positivity
-  have hq : 0 ≤ q := div_nonneg (sub_nonneg.mpr hs.le) (by positivity)
+  have hp : 0 < p := by unfold p; positivity
+  have hq : 0 < q := div_pos (sub_pos.mpr hs) (by positivity)
   have ht : p+q = 1 := by unfold p q; field_simp; ring
   have hy : b < x+s := by linarith
-  have h1 := h.2 hx hy hp hq ht
-  have h2 := h.2 hx hy hq hp (by linarith)
+  have h1 := h.2 hx hy (by linarith : x-s ≠ x+s) hp hq ht
+  have h2 := h.2 hx hy (by linarith : x-s ≠ x+s) hq hp (by linarith)
   simp only [smul_eq_mul] at h1 h2
   rw [show p*(x-s)+q*(x+s) = x-r by unfold p q; field_simp; ring] at h1
   rw [show q*(x-s)+p*(x+s) = x+r by unfold p q; field_simp; ring] at h2
   linarith only [h1,h2, congrArg (fun z => z * (response b (x-s)+response b (x+s))) ht]
 
-theorem response_pair {a b x r s : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+theorem response_pair_strict {a b x r s : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hr : 0 ≤ r) (hs : r < s) (hx : b < |x|-s) :
-    response a (x-r) + response a (x+r) ≤ response b (x-s) + response b (x+s) := by
+    response a (x-r) + response a (x+r) < response b (x-s) + response b (x+s) := by
   have hg : ∀ z : ℝ, b < z-s →
-      response a (z-r) + response a (z+r) ≤ response b (z-s) + response b (z+s) := by
+      response a (z-r) + response a (z+r) < response b (z-s) + response b (z+s) := by
     intro z hz
-    exact (spread ha hr hs (hab.trans_lt hz)).trans
-      (add_le_add (response_mono ha hab hz) (response_mono ha hab (by linarith)))
+    exact (spread_strict ha hr hs (hab.trans_lt hz)).trans_le
+      (add_le_add (response_mono ha.le hab hz) (response_mono ha.le hab (by linarith)))
   rcases le_total 0 x with h | h
   · rw [abs_of_nonneg h] at hx
     exact hg x hx
@@ -119,6 +125,36 @@ theorem response_pair {a b x r s : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
       show -x-s = -(x+s) by ring, show -x+s = -(x-s) by ring,
       response_even, response_even, response_even, response_even] at he
     linarith
+
+theorem response_convex {b : ℝ} (hb : 0 ≤ b) : ConvexOn ℝ (Ioi b) (response b) := by
+  rcases hb.eq_or_lt with h|h
+  · subst b
+    have h0 : response 0 = fun _ => 0 := by funext x; simp [response]
+    rw [h0]
+    exact convexOn_const _ (convex_Ioi _)
+  exact (response_strictConvex h).convexOn
+
+theorem response_pair {a b x r s : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hr : 0 ≤ r) (hs : r < s) (hx : b < |x|-s) :
+    response a (x-r) + response a (x+r) ≤ response b (x-s) + response b (x+s) := by
+  rcases ha.eq_or_lt with h|h
+  · subst a
+    have h₀ : b < |x-s| := by
+      rcases le_total 0 x with hx'|hx'
+      · rw [abs_of_nonneg hx'] at hx
+        exact hx.trans_le (le_abs_self _)
+      rw [abs_of_nonpos hx'] at hx
+      linarith only [hx,hr,hs,neg_le_abs (x-s)]
+    have h₁ : b < |x+s| := by
+      rcases le_total 0 x with hx'|hx'
+      · rw [abs_of_nonneg hx'] at hx
+        linarith only [hx,hr,hs,le_abs_self (x+s)]
+      rw [abs_of_nonpos hx'] at hx
+      linarith only [hx,neg_le_abs (x+s)]
+    have h0 : response 0 = fun _ => 0 := by funext z; simp [response]
+    rw [h0,zero_add]
+    exact add_nonneg (response_nonneg hab h₀) (response_nonneg hab h₁)
+  exact (response_pair_strict h hab hr hs hx).le
 
 end
 end HeatKernel.FirstFoot
