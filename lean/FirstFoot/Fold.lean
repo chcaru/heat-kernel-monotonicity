@@ -91,7 +91,7 @@ end Trajectory
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n)
+variable {n : ℕ} {edge : ℕ} (m : Motion n edge)
 
 def trajectory : Trajectory n :=
   ⟨m.X,m.v,m.F,fun t h => (m.row t h).toOrderedLift,m.law,m.cont,m.zero,m.velocity,m.accel⟩

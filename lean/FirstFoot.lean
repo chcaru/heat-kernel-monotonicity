@@ -343,7 +343,11 @@ theorem first_segment (hn : 4 ≤ n) (ht : 0 < T) (hD : D ∈ firstInterval n) :
     ∃ p : IntegerLaw, LawAt (n-1) ht D p ∧ (∀ q, LawAt (n-1) ht D q → q = p) ∧
       p.Full ∧ p.mean < 1 := by
   have hm : 3 ≤ n-1 := by omega
-  let d : EdgeTurn (n-1+1) := ⟨D,hD.1,by rw [Edge.foot_eq]; exact hD.2⟩
+  let d : EdgeTurn (n-1+1) := ⟨D,hD.1,by
+    rw [Nat.cast_one]
+    change D ≤ foot (n-1+1)
+    rw [Edge.foot_eq]
+    exact hD.2, by omega⟩
   have hr := DualHeat.rotor_ne hD.1 (firstInterval_open hn hD).2
   exact mean_lt_one_of_alternation_at hm d
     (fun r _ => DualHeat.all_turns (by omega : 0 < n-1) hr r) ht

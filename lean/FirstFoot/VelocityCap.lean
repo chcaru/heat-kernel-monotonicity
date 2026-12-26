@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h : ℕ} (m : Motion n) {T : ℝ} {i : ℤ}
+variable {n h : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {i : ℤ}
 
 theorem average_increment {j : ℤ} (hij : i < j) :
     ((j:ℝ)-i)*(1-n*averageGap (m.v T) i j/2) =

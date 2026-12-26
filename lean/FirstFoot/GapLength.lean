@@ -12,7 +12,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n)
+variable {n : ℕ} {edge : ℕ} (m : Motion n edge)
 
 def OuterOrder : Prop := ∀ t, 0 < t → OuterGaps (m.X t)
 

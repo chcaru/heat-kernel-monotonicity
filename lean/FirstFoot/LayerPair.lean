@@ -13,7 +13,7 @@ namespace Motion
 
 open Layers BlockCost
 
-variable {n h i k : ℕ} (m : Motion n) {T x : ℝ} {g : ℤ → ℝ} {K : ℝ → ℝ}
+variable {n h i k : ℕ} {edge : ℕ} (m : Motion n edge) {T x : ℝ} {g : ℤ → ℝ} {K : ℝ → ℝ}
 variable (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3) (ht : 0 < T)
 variable (hg : Field signedBose (m.X T) (correction g)) (hq : RatioKernel T K)
     (hx : x ≤ m.X T h)

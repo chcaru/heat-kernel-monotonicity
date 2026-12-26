@@ -72,7 +72,7 @@ end CenterRange
 
 namespace Motion
 
-variable (m : Motion n)
+variable {edge : ℕ} (m : Motion n edge)
 
 /-- Strict separation of the two extreme centers follows from their
 terminal data, without real analyticity of the trajectories. -/

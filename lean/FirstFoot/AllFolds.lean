@@ -22,7 +22,7 @@ theorem foot_range {n : ℕ} (hn : 4 ≤ n) : 0 < foot n ∧ 2*foot n < 1 := by
   rw [← mul_div_assoc, div_lt_iff₀ hn1]
   linarith
 
-theorem profile_anti {n : ℕ} (D : EdgeTurn n) (hn : 4 ≤ n) (a : ℤ) :
+theorem profile_anti {n : ℕ} {edge : ℕ} (D : EdgeTurn n edge) (hn : 4 ≤ n) (a : ℤ) :
     Antitone (profile n D.val a) := by
   intro i j hij
   have hp := D.pos
@@ -32,7 +32,7 @@ theorem profile_anti {n : ℕ} (D : EdgeTurn n) (hn : 4 ≤ n) (a : ℤ) :
 
 namespace Motion
 
-variable {n : ℕ} {T : ℝ} (m : Motion n)
+variable {n : ℕ} {T : ℝ} {edge : ℕ} (m : Motion n edge)
 
 theorem terminal_left (i : ℤ) (hi : -(n:ℤ) ≤ i) (hi' : i < 0) :
     Tendsto (fun t => m.X t i/t) atTop
@@ -64,7 +64,7 @@ theorem terminal_center {a : ℤ} (ha : -1 ≤ a) (ha' : a ≤ n-2)
     unfold profile
     split_ifs <;> first | omega | ring
 
-/-- The full center order through the first projection. -/
+/-- The full center order through every left projection. -/
 theorem folded {a : ℤ} (ha : -1 ≤ a) (ha' : a ≤ n-2) (ht : 0 < T) :
     Folded n (m.X T) a :=
   m.reflect (profile n m.turn.val a) (m.terminal_center ha ha')

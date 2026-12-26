@@ -44,7 +44,7 @@ theorem largeGap_eq (X : ℤ → ℝ) : largeGap X = X 0-X (-1) := by
 
 namespace Motion
 
-variable (m : Motion n) (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3)
+variable {edge : ℕ} (m : Motion n edge) (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3)
 
 include hh
 

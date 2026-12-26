@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n i j : ℕ} (m : Motion n) {T : ℝ} (hb : InnerBlock n i j)
+variable {n i j : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} (hb : InnerBlock n i j)
 
 include hb
 

@@ -86,7 +86,7 @@ theorem distance_strict (hn : 0 < n)
 
 end Trajectory
 
-theorem Motion.spacing_strict {n : ℕ} (m : Motion n) (i : ℤ) :
+theorem Motion.spacing_strict {n : ℕ} {edge : ℕ} (m : Motion n edge) (i : ℤ) :
     StrictMonoOn (fun t => spacing (m.X t) i) (Set.Ici 0) :=
   m.trajectory.distance_strict (by have := m.degree; omega) m.position_ratio (by omega)
 

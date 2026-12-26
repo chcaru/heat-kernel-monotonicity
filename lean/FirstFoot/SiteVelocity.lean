@@ -12,7 +12,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h : ℕ} (m : Motion n) {T : ℝ} {i : ℤ}
+variable {n h : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {i : ℤ}
 
 theorem left_velocity (hi : 0 ≤ i) (hi' : 2*i ≤ n-2) :
     MonotoneOn (fun t => m.v t i) (Set.Ici 0) := by

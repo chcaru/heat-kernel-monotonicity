@@ -12,7 +12,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h : ℕ} (m : Motion n) {T : ℝ} {i : ℤ}
+variable {n h : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {i : ℤ}
 variable {j : ℤ}
 
 def averageGap (X : ℤ → ℝ) (i j : ℤ) := (X j-X i)/((j:ℝ)-i)

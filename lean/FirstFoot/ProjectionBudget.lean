@@ -30,7 +30,7 @@ theorem charge_sq {ν z : ℝ} (hν : 0 < ν) (hz : 0 < z) :
   field_simp
   ring
 
-variable {n h s : ℕ} (m : Motion n) {T G : ℝ} {g : ℤ → ℝ}
+variable {n h s : ℕ} {edge : ℕ} (m : Motion n edge) {T G : ℝ} {g : ℤ → ℝ}
     (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g))
     (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3) (hs : 1 ≤ s) (hs' : s ≤ h)
     (hG : smallGap h (m.X T) ≤ G)

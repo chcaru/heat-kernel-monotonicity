@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h i : ℕ} (m : Motion n) {T : ℝ} {g : ℤ → ℝ}
+variable {n h i : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {g : ℤ → ℝ}
     (ht : 0 < T) (hg : Field signedBose (m.X T) (correction g))
 
 include ht hg in

@@ -42,37 +42,45 @@ theorem Lift.rays {F : ℂ → ℂ} {a : ℝ → ℝ → ℝ} (L : Lift F a) :
   exact ⟨x,y,sub_neg.mpr (hx.trans pi_pos),sub_pos.mpr hy⟩
 
 /-- Conditions on F, never on the primitive, its graph or the weights. -/
-structure PhaseData (X : ℤ → ℝ) (F : ℂ → ℂ) (a : ℝ → ℝ → ℝ) (d b : ℝ) : Prop where
+structure PhaseData (X : ℤ → ℝ) (F : ℂ → ℂ) (a : ℝ → ℝ → ℝ) (d b : ℝ) (q : ℝ := lower X) : Prop where
   lift : Lift F a
   bottom : ∀ u : ℝ, (F u).re = 0 → u = d
   top : Anchor F a b
   gap : Inside X b
-  left : Cost (fun t => π/2 - a (lower X) t + offset t (d-lower X))
+  left : Cost (fun t => π/2 - a q t + offset t (d-q))
   right : Cost (fun t => a (X 1) t - π/2 + offset t (X 1-d))
 
-variable {n : ℕ} {T c b d : ℝ} {P X : ℤ → ℝ} {a : ℝ → ℝ → ℝ}
+variable {n : ℕ} {T c b d q : ℝ} {P X : ℤ → ℝ} {a : ℝ → ℝ → ℝ}
   {A : Laurent.Deformation P}
 
-theorem PhaseData.band (H : PhaseData X (field c A.B) a d b) :
+theorem PhaseData.band (H : PhaseData X (field c A.B) a d b q) :
     Band (potential c A.B) (field c A.B) a := by
   obtain ⟨w,_,hw⟩ := H.top.lower (b-1) (by linarith)
   obtain ⟨v,_,hv⟩ := H.top.upper (b+1) (by linarith)
   exact ⟨gradient A c,fun _ => (boundary A c _ (Or.inr (im _ _))).2,
     H.lift.rays.1,H.lift.rays.2,⟨w,hw⟩,⟨v,hv⟩⟩
 
+theorem PhaseData.graph_at (H : PhaseData X (field c A.B) a d b q) (hl : q < X 0) :
+    ∃ x : ℝ → ℝ, ContinuousOn x (Icc 0 π) ∧ Inside X (x π) ∧
+      (∀ t ∈ Heights, q < x t ∧ x t < X 1) ∧
+      (∀ t ∈ Heights, (potential c A.B (pt (x t) t)).im = 0) ∧
+      (∀ t ∈ Heights, 0 < (field c A.B (pt (x t) t)).im) := by
+  obtain ⟨x,hc,_,hx,hi,hq⟩ := H.band.graph
+    (fun _ => (boundary A c _ (Or.inl (im _ _))).2) H.bottom H.top
+    ⟨hl.trans H.gap.1,H.gap.2⟩ (H.band.sides H.left H.right)
+  refine ⟨x,hc,hx.symm ▸ H.gap,hi,fun t ht => (hq _ ht).real,
+    fun t ht => H.band.up ht (hq _ ht).lower (hq _ ht).upper⟩
+
 theorem PhaseData.curve (H : PhaseData X (field c A.B) a d b) (hr : PeriodRow n T X) :
     ∃ x : ℝ → ℝ, ContinuousOn x (Icc 0 π) ∧ Inside X (x π) ∧
       (∀ t ∈ Heights, InStrip n T (fun i : ℕ => X i) (x t)) ∧
       (∀ t ∈ Heights, (potential c A.B (pt (x t) t)).im = 0) ∧
       (∀ t ∈ Heights, 0 < (field c A.B (pt (x t) t)).im) := by
-  have hl : lower X < b := by
+  have hl : lower X < X 0 := by
     unfold lower
-    linarith only [H.gap.1,hr.strict (show -1 < (0:ℤ) by decide)]
-  obtain ⟨x,hc,_,hx,hi,hq⟩ := H.band.graph
-    (fun _ => (boundary A c _ (Or.inl (im _ _))).2) H.bottom H.top
-    ⟨hl,H.gap.2⟩ (H.band.sides H.left H.right)
-  refine ⟨x,hc,hx.symm ▸ H.gap,?_,fun t ht => (hq _ ht).real,
-    fun t ht => H.band.up ht (hq _ ht).lower (hq _ ht).upper⟩
+    linarith only [hr.strict (show -1 < (0:ℤ) by decide)]
+  obtain ⟨x,hc,hx,hi,hv,hf⟩ := H.graph_at hl
+  refine ⟨x,hc,hx,?_,hv,hf⟩
   intro t ht
   obtain ⟨ha,hb⟩ := hi t ht
   unfold lower at ha

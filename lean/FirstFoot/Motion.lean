@@ -12,40 +12,56 @@ noncomputable section
 
 def foot (n : ℕ) : ℝ := 1/((n:ℝ)-1)
 
-/-- A turn on the initial segment of the first inner edge, including
-the projection and excluding the central endpoint. -/
-structure EdgeTurn (n : ℕ) where
+/-- A turn on the segment ending at the projection of a left inner edge.
+The optional index defaults to the first such edge. -/
+structure EdgeTurn (n : ℕ) (edge : ℕ := 1) where
   val : ℝ
   pos : 0 < val
-  le_foot : val ≤ foot n
+  le_projection : val ≤ (edge:ℝ)/((n:ℝ)-1)
+  index : 2*edge+2 ≤ n
 
 namespace EdgeTurn
 
-variable {n : ℕ}
+variable {n edge : ℕ}
 
 def projection (hn : 4 ≤ n) : EdgeTurn n where
   val := foot n
   pos := by
     have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
     exact one_div_pos.mpr (by linarith)
-  le_foot := le_rfl
+  le_projection := by simp [foot]
+  index := hn
+
+theorem le_foot (D : EdgeTurn n) : D.val ≤ foot n := by
+  simpa only [foot,Nat.cast_one] using D.le_projection
+
+theorem scaled_index (D : EdgeTurn n edge) (hn : 4 ≤ n) :
+    ((n:ℝ)-1)*D.val ≤ edge := by
+  have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
+  exact (mul_comm _ _).trans_le ((le_div_iff₀
+    (show (0:ℝ) < n-1 by linarith)).mp D.le_projection)
 
 theorem scaled (D : EdgeTurn n) (hn : 4 ≤ n) : ((n:ℝ)-1)*D.val ≤ 1 := by
-  have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
-  exact (mul_comm _ _).trans_le ((le_div_iff₀ (show (0:ℝ) < n-1 by linarith)).mp D.le_foot)
+  simpa only [Nat.cast_one] using D.scaled_index hn
 
-theorem half (D : EdgeTurn n) (hn : 4 ≤ n) : 2*D.val < 1 := by
+theorem index_pos (D : EdgeTurn n edge) (hn : 4 ≤ n) : 0 < edge := by
   have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
-  nlinarith [D.scaled hn, D.pos]
+  exact_mod_cast (mul_pos (by linarith : (0:ℝ) < n-1) D.pos).trans_le (D.scaled_index hn)
+
+theorem half (D : EdgeTurn n edge) (hn : 4 ≤ n) : 2*D.val < 1 := by
+  have hi : 2*(edge:ℝ)+2 ≤ n := by exact_mod_cast D.index
+  have hn' : (4:ℝ) ≤ n := by exact_mod_cast hn
+  apply lt_of_mul_lt_mul_left _ (by linarith : (0:ℝ) ≤ n-1)
+  linarith only [hi,D.scaled_index hn]
 
 end EdgeTurn
 
 def baseSpeed (n : ℕ) (D : ℝ) (i : ℤ) : ℝ := (2*i+1+2*D)/n
 
-/-- Analytic data of the zero trajectory at 0 < D ≤ 1/(n-1).
+/-- Analytic data of the zero trajectory at 0 < D ≤ edge/(n-1).
 Positions and velocities have been extended to T = 0 by continuity. -/
-structure Motion (n : ℕ) where
-  turn : EdgeTurn n
+structure Motion (n : ℕ) (edge : ℕ := 1) where
+  turn : EdgeTurn n edge
   X : ℝ → ℤ → ℝ
   v : ℝ → ℤ → ℝ
   F : ℝ → ℤ → ℝ
@@ -62,7 +78,7 @@ structure Motion (n : ℕ) where
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n)
+variable {n edge : ℕ} (m : Motion n edge)
 
 include m in
 theorem degree : 4 ≤ n := (m.row 1 one_pos).degree

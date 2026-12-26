@@ -43,7 +43,7 @@ def RightSite (X : ℤ → ℝ) (i : ℤ) : Prop :=
 
 namespace Motion
 
-variable (m : Motion n)
+variable {edge : ℕ} (m : Motion n edge)
 
 theorem left_site (ht : 0 < T) (hi : 0 ≤ i) (hi' : 2*i ≤ n-2) :
     LeftSite (m.X T) i := by

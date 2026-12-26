@@ -16,7 +16,7 @@ theorem multiplicity_pos (i j : ℕ) : 0 < multiplicity i j := by
 
 namespace Motion
 
-variable {n i j : ℕ} (m : Motion n) {T : ℝ} {g : ℤ → ℝ}
+variable {n i j : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {g : ℤ → ℝ}
 
 theorem inner_pressure (i j : ℕ) (ht : 0 < T) :
     pressure (spacing (m.X T) j) -

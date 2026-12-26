@@ -13,7 +13,7 @@ namespace Motion
 
 open BlockCost
 
-variable {n h s : ℕ} (m : Motion n) {T G : ℝ} {g : ℤ → ℝ}
+variable {n h s : ℕ} {edge : ℕ} (m : Motion n edge) {T G : ℝ} {g : ℤ → ℝ}
 
 /-- Uniform in the row size. The factor is three only on the first
 layer of an even row. The series has finite length h - s + 1. -/

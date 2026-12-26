@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h : ℕ} (m : Motion n) {T : ℝ} {i : ℤ}
+variable {n h : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {i : ℤ}
 variable {t : ℝ}
 
 theorem site_chord (i : ℤ) (ht : 0 < T) (hu : T ≤ t) :

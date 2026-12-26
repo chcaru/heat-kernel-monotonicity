@@ -865,11 +865,26 @@ period rule and position limits. The pointwise proof retains one earlier
 image in a finite displacement estimate. A summable stiffness bound
 controls all remaining sources if two velocities agree. The last group concerns estimates from the
 [projection paper](../paper/su-projections.pdf).
-The structure `Motion` currently restricts the turn to the first
-segment. The wider strip allows the horizontal coordinate to go as
-far right as site ⌊(n−2)/2⌋, while keeping the original left bound.
+The structure `Motion n j` accepts every positive j with 2j+2 ≤ n and
+every 0 < D ≤ j/(n−1). Omitting j selects the first segment. The wider
+strip reaches site ⌊(n−2)/2⌋ while keeping the original left bound.
 The proof groups the costs of several reflected pairs by the same
 interior block. Individual reflected comparisons can fail.
+
+### Indexed projections
+
+| Declaration | Scope |
+| --- | --- |
+| `Interlace.interlace` | [Strict interlacing across degrees](FirstFoot/FlatInterlace.lean) for the undisplaced solutions of the force law of sizes d and d+1, for d ≥ 1. |
+| `Motion.lower_cover`, `Motion.edge_speed` | The [lower centers](FirstFoot/LowerCover.lean) lie strictly below the marked gap center and its [speed](FirstFoot/ProjectedSpeed.lean) is greater than 2D. |
+| `Motion.fold_accel`, `Motion.site_sign` | Both [extreme accelerations](FirstFoot/AxisStrict.lean) have strict signs on each axis, including all [individual sites](FirstFoot/AxisSigns.lean). |
+| `RayCount.exact_half_int`, `Motion.strict_gain` | The [signed integral](FirstFoot/SlideHalf.lean) on a half-period is −B with B = (2j−1+2D)T−nq. Here q is the original left midpoint. B/T [decreases strictly](FirstFoot/SlideGain.lean) between the [sharp limits](FirstFoot/SlideEnds.lean) 2j−1 and 2j−1−(n−2)D. |
+| `RayCount.margin`, `RayCount.increment` | The [kernel lower bound](FirstFoot/RayBound.lean) and the comparison of all angular increments retain B exactly. |
+| `RayCount.Splits.indexed_data`, `Contour.PhaseData.graph_at` | [Phase data](FirstFoot/RayData.lean) for the locally numbered row, with the original left bound q. The [contour graph](FirstFoot/ContourData.lean) stays between q and the right site given the split and interlacing hypotheses. |
+
+In the indexed files p = j−1. The weight and phase inequalities use
+arbitrary admissible motions. The construction of all input data and
+the resulting unconditional mean theorem below still use j = 1.
 
 ### Scope boundary
 
@@ -964,7 +979,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,411 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,510 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

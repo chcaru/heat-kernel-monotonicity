@@ -49,7 +49,7 @@ theorem gap_rate_lt_one (hn : 2 ≤ n)
 
 end Trajectory
 
-theorem Motion.velocity_strict {n : ℕ} (m : Motion n) {T : ℝ} (ht : 0 < T) :
+theorem Motion.velocity_strict {n : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} (ht : 0 < T) :
     StrictMono (m.v T) :=
   m.trajectory.velocity_strict (by have := m.degree;omega) m.position_ratio ht
 

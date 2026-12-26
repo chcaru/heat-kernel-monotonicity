@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h i j : ℕ} (m : Motion n) {T x : ℝ} {g : ℤ → ℝ} {K : ℝ → ℝ}
+variable {n h i j : ℕ} {edge : ℕ} (m : Motion n edge) {T x : ℝ} {g : ℤ → ℝ} {K : ℝ → ℝ}
     (ht : 0 < T)
 include ht
 

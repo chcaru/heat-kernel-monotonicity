@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n h : ℕ} (m : Motion n) {T : ℝ} {i : ℤ}
+variable {n h : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {i : ℤ}
 variable (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3)
 
 theorem small_deriv (h : ℕ) (ht : 0 < T) :

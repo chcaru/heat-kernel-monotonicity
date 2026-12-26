@@ -37,7 +37,7 @@ theorem PeriodRow.step_mod {T : ℝ} {X : ℤ → ℝ} {n : ℕ} (hr : PeriodRow
   rw [he] at h2
   linarith
 
-theorem Motion.separated {n : ℕ} (m : Motion n) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+theorem Motion.separated {n : ℕ} {edge : ℕ} (m : Motion n edge) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∃ d > 0, ∀ t ∈ Set.Icc a b, Separated (m.X t) d := by
   have hn := m.degree
   let step := fun (i : ℤ) t => m.X t (i+1)-m.X t i

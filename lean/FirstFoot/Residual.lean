@@ -49,7 +49,7 @@ structure OrderedBlocks (n : ℕ) (X : ℤ → ℝ) : Prop where
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n) {T : ℝ} {g : ℤ → ℝ}
+variable {n : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ} {g : ℤ → ℝ}
 
 /-- Deviation of the velocity from its initial value. -/
 def u (T : ℝ) (i : ℤ) := m.v T i - baseSpeed n m.turn.val i

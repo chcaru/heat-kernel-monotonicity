@@ -14,7 +14,7 @@ namespace Motion
 
 open Layers BlockCost
 
-variable {n h i k : ℕ} (m : Motion n) {T x : ℝ} {g : ℤ → ℝ}
+variable {n h i k : ℕ} {edge : ℕ} (m : Motion n edge) {T x : ℝ} {g : ℤ → ℝ}
 variable (hh : 2*h+2 ≤ n ∧ n ≤ 2*h+3) (ht : 0 < T)
 include hh ht
 

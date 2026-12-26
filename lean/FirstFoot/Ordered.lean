@@ -103,7 +103,7 @@ theorem PeriodRow.sites (hr : PeriodRow n T X)
 
 namespace Motion
 
-variable (m : Motion n)
+variable {edge : ℕ} (m : Motion n edge)
 
 theorem outerOrder : m.OuterOrder := by
   intro t ht

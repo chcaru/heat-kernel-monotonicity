@@ -35,7 +35,7 @@ end Trajectory
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n)
+variable {n : ℕ} {edge : ℕ} (m : Motion n edge)
 
 theorem position_ratio (i : ℤ) : ∃ s, Tendsto (fun t => m.X t i/t) atTop (𝓝 s) := by
   have hn : 0 < (n:ℤ) := by have := m.degree; omega

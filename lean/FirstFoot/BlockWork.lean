@@ -13,7 +13,7 @@ noncomputable section
 
 namespace Motion
 
-variable {n i j : ℕ} (m : Motion n) {T : ℝ}
+variable {n i j : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ}
 
 theorem spacing_cont (i : ℤ) :
     ContinuousOn (fun t => spacing (m.X t) i) (Set.Ici 0) :=

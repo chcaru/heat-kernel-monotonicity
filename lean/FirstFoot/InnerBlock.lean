@@ -20,7 +20,7 @@ def skewGap (i j : ℕ) (X : ℤ → ℝ) := spacing X i-spacing X j
 
 namespace Motion
 
-variable {n i j : ℕ} (m : Motion n) {T : ℝ}
+variable {n i j : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ}
 
 def impulse (i j : ℕ) (T : ℝ) := ∑ k ∈ Ico i j, m.u T k
 

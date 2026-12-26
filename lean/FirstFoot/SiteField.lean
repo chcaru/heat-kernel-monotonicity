@@ -60,7 +60,7 @@ theorem RightSite.nonpos (h : RightSite X i) (hk : Interaction K)
 
 namespace Motion
 
-variable {n : ℕ} (m : Motion n) {T : ℝ}
+variable {n : ℕ} {edge : ℕ} (m : Motion n edge) {T : ℝ}
 
 theorem left_force (ht : 0 < T) (hi : 0 ≤ i) (hi' : 2*i ≤ n-2) :
     0 ≤ m.F T i :=
