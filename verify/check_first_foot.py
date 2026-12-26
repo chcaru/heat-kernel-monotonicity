@@ -14,6 +14,15 @@ import sys
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
+    "SliceLimit.testCols_det", "SliceLimit.common_eq", "SliceLimit.constant_eq",
+    "SliceLimit.scaled_limit_exact", "SliceLimit.scaled_slope_limit",
+    "SliceLimit.leading_det", "SliceLimit.value_limit", "SliceLimit.tangent_limit",
+    "SliceLimit.isolate", "SliceLimit.compare_score", "SliceLimit.end_ratio", "SliceLimit.end_slope",
+    "SlopeLimit.increment_bound", "SlopeLimit.angular_ratio", "Sharp.integral_from_limits",
+    "left_integral", "left_slope_range", "left_ratio_range",
+    "Gaussian.reverse_period", "Mixed.reverse_corrected", "Edge.reverse_tail", "ThetaRows.LawFrom.reflect",
+    "right_segment", "right_paper_mean", "right_mixed_pos", "right_integral",
+    "right_slope_range", "right_ratio_range", "central_slope", "central_mixed",
     "ArcRank.fixed_rank", "Trajectory.fold_iff", "Trajectory.arc_dichotomy",
     "Motion.exact_split", "Motion.indexed_contour", "Motion.indexed_bilinear",
     "Wronskians.slide_bits", "Wronskians.Data.shifted_law", "Gaussian.Data.indexed_cdf",
@@ -73,7 +82,8 @@ def audit(filename: str, namespace: str, required: set[str]) -> int:
     expected = {namespace + "." + name for name in names}
     checked = set()
     allowed = set(AXIOMS.split(", "))
-    for name, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", report):
+    # Lean identifiers may end with an apostrophe, as in SliceLimit.tangent_limit'.
+    for name, deps in re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", report):
         # Integer arithmetic can avoid classical choice. Reject any extra axiom.
         used = [part.strip() for part in deps.split(",")]
         if not set(used) <= allowed or len(set(used)) != len(used) or name in checked:
@@ -103,6 +113,9 @@ def main() -> None:
     audit("GapStatement.lean", "GapStatement", {"rates"})
     audit("ArcStatement.lean", "ArcStatement", {"terminal", "ranking"})
     audit("IndexedStatement.lean", "IndexedStatement", {"law", "projection", "comparison", "rectangle"})
+    audit("SharpStatement.lean", "SharpStatement",
+          {"coefficient", "right_law", "endpoints", "left", "right", "middle",
+           "left_ratio_exact", "right_ratio_exact"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

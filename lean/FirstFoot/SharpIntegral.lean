@@ -32,17 +32,18 @@ theorem strict_end {f : ℝ → ℝ} {a t : ℝ} (hf : StrictAntiOn f (Ioi 0))
   filter_upwards [eventually_gt_atTop (t+1)] with s hs
   exact (hf hu (hu.trans hs) hs).le
 
-theorem integral (hm : 0 < m) (hy : 0 < y) (hu : y < 1) {H : ℝ → ℝ}
-    (hd : ∀ t, 0 < t → HasDerivAt (Mixed.slope m y) (-2*H t) t)
+theorem integral_from_limits {F₀ H : ℝ → ℝ} {Q : ℝ}
+    (h0' : Tendsto F₀ (𝓝[>] (0:ℝ)) (𝓝 0)) (htop : Tendsto F₀ atTop (𝓝 (-Q)))
+    (hd : ∀ t, 0 < t → HasDerivAt F₀ (-2*H t) t)
     (hp : ∀ t, 0 < t → 0 ≤ H t) :
-    IntegrableOn H (Ioi 0) ∧ 2 * (∫ t in Ioi (0:ℝ), H t) = totalDeficit m y := by
-  let F := fun t : ℝ => if 0 < t then -(Mixed.slope m y t)/2 else 0
-  have hf (t : ℝ) (ht : 0 < t) : F t = -(Mixed.slope m y t)/2 := if_pos ht
+    IntegrableOn H (Ioi 0) ∧ 2 * (∫ t in Ioi (0:ℝ), H t) = Q := by
+  let F := fun t : ℝ => if 0 < t then -(F₀ t)/2 else 0
+  have hf (t : ℝ) (ht : 0 < t) : F t = -(F₀ t)/2 := if_pos ht
   have h0 : F 0 = 0 := if_neg (lt_irrefl _)
   have hcont : ContinuousWithinAt F (Ici 0) 0 := by
     apply continuousWithinAt_Ioi_iff_Ici.mp
     rw [ContinuousWithinAt,h0]
-    have ha := (SlopeLimit.corrected_limit hm hy hu).neg.div_const 2
+    have ha := h0'.neg.div_const 2
     rw [neg_zero,zero_div] at ha
     apply ha.congr'
     filter_upwards [self_mem_nhdsWithin] with t ht
@@ -53,8 +54,8 @@ theorem integral (hm : 0 < m) (hy : 0 < y) (hu : y < 1) {H : ℝ → ℝ}
     apply hh.congr_of_eventuallyEq
     filter_upwards [lt_mem_nhds (mem_Ioi.mp ht)] with u hu'
     exact hf u hu'
-  have hl : Tendsto F atTop (𝓝 (totalDeficit m y/2)) := by
-    have hh := (slope_atTop hm hy hu).neg.div_const 2
+  have hl : Tendsto F atTop (𝓝 (Q/2)) := by
+    have hh := htop.neg.div_const 2
     rw [neg_neg] at hh
     apply hh.congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
@@ -62,6 +63,12 @@ theorem integral (hm : 0 < m) (hy : 0 < y) (hu : y < 1) {H : ℝ → ℝ}
   refine ⟨integrableOn_Ioi_deriv_of_nonneg hcont hv hp hl,?_⟩
   rw [integral_Ioi_of_hasDerivAt_of_nonneg hcont hv hp hl,h0]
   ring
+
+theorem integral (hm : 0 < m) (hy : 0 < y) (hu : y < 1) {H : ℝ → ℝ}
+    (hd : ∀ t, 0 < t → HasDerivAt (Mixed.slope m y) (-2*H t) t)
+    (hp : ∀ t, 0 < t → 0 ≤ H t) :
+    IntegrableOn H (Ioi 0) ∧ 2 * (∫ t in Ioi (0:ℝ), H t) = totalDeficit m y :=
+  integral_from_limits (SlopeLimit.corrected_limit hm hy hu) (slope_atTop hm hy hu) hd hp
 
 end Sharp
 

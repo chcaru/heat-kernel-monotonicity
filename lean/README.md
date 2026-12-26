@@ -1,6 +1,11 @@
 # Lean 4 scope and reproduction
 
-## Every left projection
+## Sharp left and right segments
+
+See [both edges and the exact ranges](#both-edges-and-the-exact-ranges)
+for the reflected laws, endpoint formulas and central slope.
+
+### Every left projection
 
 [IndexedStatement.lean](IndexedStatement.lean) restates the main result with
 both sums written out. Let $m=n-1$ and $1\le j$ with $2j+2\le n$.
@@ -928,6 +933,75 @@ See [the mixed identity](FirstFoot/IndexedSlope.lean), the
 The corrected profile is strictly decreasing in D and the ratio at
 two ordered turns strictly decreases in T.
 
+### Both edges and the exact ranges
+
+[SharpStatement.lean](SharpStatement.lean) states the reflection result,
+the two sharp ranges and the exact integrals in the original variables.
+Let $m=n-1$, $d=m-j$, and let $F$ denote the corrected profile.
+On the left segment $0<D\le j/m$ for $0<2j<m$, the two quantities
+$\partial_D\log F(T,D)$ and $F(T,b)/F(T,a)$ for $a<b$ in that segment
+decrease strictly and bijectively as $T$ increases. Their respective
+ranges are $(-Q_j(D),0)$ and $(B_j(b)/B_j(a),1)$, where
+
+$$
+B_j(D)=\frac{D^d(1-D)^j}{\sin^m(\pi D)},\qquad
+Q_j(D)=m\pi\cot(\pi D)-\frac{d}{D}+\frac{j}{1-D}.
+$$
+
+The [integral of the mean deficit](FirstFoot/IndexedIntegral.lean) is
+$Q_j(D)/2$. The endpoint calculations at $T\to\infty$ hold for **every**
+$0\le j\le m$ and $0<D<1$, including the two outer coefficients.
+
+1. Apply the real tilt $x=T+(j-d)\log(2T)+s$. After triangular elimination
+   only the lifts $0,1$ in the [common block](FirstFoot/SliceAtoms.lean)
+   and $D$ in the moving column survive. Put $h=2T$. With $L$ denoting
+   the forward shift in the sequence of adjusted derivatives, use the
+   [rows](FirstFoot/SliceRows.lean) $h^{-j} L^r(L+h)^j$ for $r<d$
+   and $h^{-j} L^d(L+h)^r$ for $r<j$. The same change of basis works
+   for every $D,s$. The limit uses ordinary derivatives of orders below
+   $d$ at zero and below $j$ at one. A [triangular test](FirstFoot/SliceTriangular.lean)
+   gives a nonzero determinant times $D^d(1-D)^j$, with the same factor
+   for the [compensated derivative](FirstFoot/SliceScale.lean).
+2. Evaluate at $s=0,2,-2$. For the rescaled transforms
+   $U(s)=\sum_k u_k e^{(k-j)s}$ and $V(s)=\sum_k b_k u_k e^{(k-j)s}$,
+   $u_k\ge0$ and the scores $b_k$ decrease in $k$. Thus
+   $3U(0)-U(2)-U(-2)\le u_j\le U(0)$. The [two score comparisons](FirstFoot/SliceScore.lean)
+   place $b_j$ between $(2V(0)-V(-2))/(2U(0)-U(-2))$ and
+   $(2V(0)-V(2))/(2U(0)-U(2))$ once the denominators are positive.
+   Both have the same limit. This avoids any growth estimate on individual
+   scores in the tails.
+3. At the other endpoint the [logarithmic increment bound](FirstFoot/RotorDifference.lean)
+   is uniform over **all** integer indices, so the [uncorrected ratio limit](FirstFoot/RotorRatio.lean)
+   remains true even for a varying index.
+
+The two auxiliary determinants can be evaluated exactly. Reversing one
+block gives a [triangular matrix](FirstFoot/PivotOrder.lean) and a
+[row and column factor](FirstFoot/PivotFactor.lean) of $(2T)^{-j^2}$.
+For $d=m-j$, $C_b=\prod_{a=0}^{b-1}a!$, this gives
+
+$$
+\lim_{T\to\infty}(2T)^{-dj}e^{T(j+D^2)}a_j(T,D)
+=C_d C_j D^d(1-D)^j,
+$$
+
+where $a_j$ is the coefficient of the raw Wronskian, before division by
+the sine product. The [same limit after one turn derivative](FirstFoot/PivotDerivative.lean)
+is proved separately from the time limits of the coefficient and its score.
+
+For $m<2j<2m$ and $j/m\le D<1$ the [right law](FirstFoot/RightSegment.lean)
+has full support and mean strictly greater than $j$. The two comparisons
+become strict increases. The [slope](FirstFoot/RightIntegral.lean)
+ranges over $(0,-Q_j(D))$, the [ratio](FirstFoot/RightRange.lean)
+over $(1,B_j(b)/B_j(a))$, and the integral of the mean excess equals
+$-Q_j(D)/2$. [Inverting the determinant](FirstFoot/ReverseBank.lean)
+and translating a period gives an exact identity of normalized weights.
+Both closed half-lines contain their common boundary atom. Subtracting
+its [slope term](FirstFoot/ReverseStein.lean) yields the
+[CDF reflection](FirstFoot/ReverseLaw.lean)
+$L_{m-j}(1-D)\overset{d}=m-L_j(D)$.
+At $2j=m$, $D=1/2$, [both derivatives vanish](FirstFoot/RightMixed.lean).
+Any law at this point satisfying the prescription is symmetric about $j$.
+
 ### Reflected arcs
 
 [ArcStatement.lean](ArcStatement.lean) writes out the force law and the
@@ -1012,6 +1086,9 @@ lake build
 lake env lean FirstFootAudit.lean
 lake env lean FirstFootStatement.lean
 lake env lean GapStatement.lean
+lake env lean ArcStatement.lean
+lake env lean IndexedStatement.lean
+lake env lean SharpStatement.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
@@ -1026,7 +1103,7 @@ The 17 checks include the integral of the first moment deficit
 and the exact range of the corrected ratio.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the library and verifies the named dependency reports, including the
-arc and indexed statements.
+arc, indexed and sharp statements.
 
 ```
 python verify/check_first_foot.py
@@ -1038,7 +1115,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,731 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,900 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

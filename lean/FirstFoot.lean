@@ -1,10 +1,11 @@
 /-
-One law for all left projections. IndexedResult contains the general theorem.
-The first-segment consequences below also include the sharp limits.
+Sharp results on both families of strict segments, and symmetry at the central projection.
+The first-segment consequences are restated below.
 -/
 import FirstFoot.ArcRank
 import FirstFoot.GapDichotomy
-import FirstFoot.IndexedMonotone
+import FirstFoot.PivotDerivative
+import FirstFoot.RightPaper
 import FirstFoot.WideStrip
 import FirstFoot.GapProbability
 import FirstFoot.GapPrice
