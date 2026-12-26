@@ -40,13 +40,13 @@ theorem ct_plus {p r s : Coeff} (hp : Summable p) (hr : Summable r) (hs : Summab
   rw [ct,conv_add hp hr hs,Pi.add_apply]
   rfl
 
-theorem extended_period (hm : 2 ≤ m) (hr : OrderedLift m t X) :
-    PeriodRow (m+m) (t+t) X := by
+theorem extended_period (hm : 0 < m) (hr : OrderedLift m t X) :
+    PeriodRow (m+m+m+m) (t+t+t+t) X := by
   refine ⟨⟨hr.strict,fun i => ?_⟩,by omega⟩
-  rw [Nat.cast_add,← add_assoc,hr.shift,hr.shift]
+  simp only [Nat.cast_add,← add_assoc,hr.shift]
   ring
 
-theorem regular_test (hm : 2 ≤ m) (hr : OrderedLift m t X) (ht : 0 < t) (hi : Inside X c)
+theorem regular_test (hm : 0 < m) (hr : OrderedLift m t X) (ht : 0 < t) (hi : Inside X c)
     (hb : Summable b) (hd : Summable (D b)) (hz : b 0 = 0) :
     HasSum (fun i => weight X c b i * (Jets.drift X i - 1))
       ((ct (logarithm X c) (conv (logarithm X c) b) + ct (logarithm X c) (D b))/2) := by
@@ -54,7 +54,7 @@ theorem regular_test (hm : 2 ≤ m) (hr : OrderedLift m t X) (ht : 0 < t) (hi : 
   have hs := logarithm_sum hr ht hi
   have hg := conv_summable hs hb
   have he := (test_relation hr ht hi hb hd hz).regular
-    (extended_period hm hr) (add_pos ht ht) hi (Jets.field (hr.summable_odds ht))
+    (extended_period hm hr) (by positivity) hi (Jets.field (hr.summable_odds ht))
     (hf.ct_sum_left summable_zero) (hf.ct_sum_left (hg.add hd))
   change HasSum _ ((ct (logarithm X c) _ - ct (logarithm X c) 0)/2) at he
   have h0 : ct (logarithm X c) 0 = 0 := by simp [ct,conv]

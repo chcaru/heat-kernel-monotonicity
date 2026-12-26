@@ -43,7 +43,7 @@ theorem Common.trace_from (p : ℕ) (h : Common Y) (ht : 0 < t) (hm : 0 < m) (hy
   rw [add_right_comm y (p:ℝ) v]
   exact h.site_from p ht hm hv.1 hv.2 c i
 
-theorem Common.pin_from (h : Common Y) (p : ℕ) (ht : 0 < t) (hm : 2 ≤ m) {L : IntegerLaw}
+theorem Common.pin_from (h : Common Y) (p : ℕ) (ht : 0 < t) (hm : 0 < m) {L : IntegerLaw}
     (hy : 0 < y) (hu : y < 1) (hl : LawFrom m p ht y L) (c : ℝ) :
     pinning (Y.X t) (P m ht c (y+p)) (B m ht c (y+p)) (slopeAt Y t (y+p)) c L := by
   intro i

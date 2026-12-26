@@ -18,7 +18,7 @@ variable {m : ℕ} {t c y : ℝ} {Y p b v μ V₀ : Coeff}
 def pinning (Y p b μ : Coeff) (c : ℝ) (L : IntegerLaw) :=
   ∀ i, extract (exp (c-Y i)) (numerator p b (μ i)) = L.cdf i
 
-theorem cancellation (hm : 2 ≤ m) (hr : OrderedLift m t Y) (ht : 0 < t) (hi : Inside Y c)
+theorem cancellation (hm : 0 < m) (hr : OrderedLift m t Y) (ht : 0 < t) (hi : Inside Y c)
     (hp : Summable p) (hb : Summable b) (hd : Summable (D b)) (hp0 : p 0 = 1) (hb0 : b 0 = 0)
     {L : IntegerLaw} (hc : pinning Y p b μ c L)
     (hs : ∀ i, μ i + y = Jets.drift Y i - 1 + v i/2)

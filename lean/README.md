@@ -1,5 +1,75 @@
 # Lean 4 scope and reproduction
 
+## The open edge and every inner projection
+
+[CycleStatement.lean](CycleStatement.lean) expands the CDF, the raw
+heat determinant and the mean. The [projection theorem](FirstFoot/OpenClassification.lean)
+uses a single law on the whole open edge. For every $1\le j<m=n-1$,
+at $D=j/m$ and every $T>0$ it gives
+
+$$
+\operatorname{sgn}(\mathbb E L_j-j)
+=\operatorname{sgn}(\partial_D\log F_j)
+=\operatorname{sgn}(\partial_T\partial_D\log F_j)
+=\operatorname{sgn}(2j-m).
+$$
+
+Here $F_j$ is the uncorrected Gaussian determinant in the normalization of
+the [projection paper](../paper/su-projections.pdf). The identification
+with heat on the group is analytic. The [law](FirstFoot/FreeIndexed.lean)
+exists uniquely with all masses positive for every $m\ge1$, $j\ge1$,
+and $0<D<1$. In particular the symmetric case at $D=1/2$ includes
+$m=2,j=1$. At the central projection even the individual masses
+are symmetric. For $m\ge1$ the derivative of the corrected slope
+is $2(\mathbb E L_j-j)$ on the full open edge. The [regular-part argument](FirstFoot/MixedRegular.lean)
+uses four copies of a period, so it includes a row of degree one.
+
+### Existence from three rows at a single time
+
+[Pinning.Window](FirstFoot/FreeWindow.lean) takes three ordered
+periodic arrays and a point in a gap of the middle one. The two
+outer degrees sum to twice the middle degree. For a differentiable
+family satisfying the adjacent minor identity at that instant,
+the negative derivatives of the pinned tails form a strictly
+increasing CDF of an [integrable law](FirstFoot/FreeLaw.lean).
+No terminal data on the rows are needed here.
+
+* Interlacing gives the [two barriers](FirstFoot/FreeSides.lean)
+  $\inf_i(X_i+X_{-i})/2$ and $\sup_i(X_i+X_{2-i})/2$ for the
+  [real graph](FirstFoot/FreeGraph.lean). The denominator in the
+  normalized phase comparison is $\sin\theta$.
+* The graph gives [strict positivity](FirstFoot/FreePositive.lean)
+  of each coefficient. [Dividing the minor](FirstFoot/FreeMinor.lean)
+  shows that their total is strictly between zero and one.
+  The complementary part is a vacancy probability.
+* The tilted mean acquires a constant increment over a period.
+  [Exponential tails absorb this growth](FirstFoot/FreeMoment.lean),
+  which gives [absolute convergence](FirstFoot/FreeTails.lean)
+  of the centered CDF. For the Gaussian rows, continuity in the
+  turn fixes the [last bank's sign](FirstFoot/FreeThird.lean).
+  The [shifted minor](FirstFoot/FreeGaussian.lean) then applies
+  at every reference exponent.
+
+### Time integrals and a cyclic distribution
+
+Let $h_j=j-\mathbb E L_j$ and fix $0<D<1$. For $m\ge1$, $1\le j\le m$
+the [signed identity](FirstFoot/SignedLimits.lean) gives
+$2\int_0^\infty h_j\,dT=Q_j(D)$ as an improper integral with independent
+cutoffs. On the strict segments the proof below gives absolute
+integrability as well. At $D=1/2$ the integral is $2j-m$.
+For $1\le j<k\le m$ the [running integral](FirstFoot/SignedContrast.lean)
+$\int_0^T(h_k-h_j)$ is strictly positive. Its [limit](FirstFoot/SignedTotal.lean)
+is $(k-j)/(2D(1-D))$, independent of $m$.
+
+Write $a_i=\partial_D\log A_i$ for the Laurent coefficients. The masses
+$p_i=(a_i-a_{i+1})/(2T)$ are positive, have period $m+1$ and
+[sum to one](FirstFoot/SignedCycle.lean) over any period. They tend
+to the [uniform distribution](FirstFoot/SignedStart.lean) at zero,
+even if the residue and the interior turn vary with $T$.
+At fixed $D$ and $T\to\infty$, $Tp_i\to1/(2D(1-D))$ for $0\le i<m$
+and $T(1-p_m)\to m/(2D(1-D))$.
+See the [endpoint proof](FirstFoot/SignedEnd.lean).
+
 ## Sharp left and right segments
 
 See [both edges and the exact ranges](#both-edges-and-the-exact-ranges)
@@ -1000,7 +1070,7 @@ its [slope term](FirstFoot/ReverseStein.lean) yields the
 [CDF reflection](FirstFoot/ReverseLaw.lean)
 $L_{m-j}(1-D)\overset{d}=m-L_j(D)$.
 At $2j=m$, $D=1/2$, [both derivatives vanish](FirstFoot/RightMixed.lean).
-Any law at this point satisfying the prescription is symmetric about $j$.
+The unique law at this point is symmetric about $j$.
 
 ### Reflected arcs
 
@@ -1089,6 +1159,7 @@ lake env lean GapStatement.lean
 lake env lean ArcStatement.lean
 lake env lean IndexedStatement.lean
 lake env lean SharpStatement.lean
+lake env lean CycleStatement.lean
 lake env lean Audit.lean
 lake env lean Bounds.lean
 lake env lean RankOne.lean
@@ -1103,7 +1174,7 @@ The 17 checks include the integral of the first moment deficit
 and the exact range of the corrected ratio.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the library and verifies the named dependency reports, including the
-arc, indexed and sharp statements.
+arc, indexed, sharp and cycle statements.
 
 ```
 python verify/check_first_foot.py
@@ -1115,7 +1186,7 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,900 results.
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 1,984 results.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

@@ -14,6 +14,12 @@ import sys
 LEAN = Path(__file__).resolve().parents[1] / "lean"
 AXIOMS = "propext, Classical.choice, Quot.sound"
 REQUIRED = {
+    "RayCount.Splits.free_graph", "Contour.Graph.strict_weight", "Pinning.Window.strict_weight",
+    "Pinning.Window.mixture_fraction", "Pinning.Window.integrable", "Pinning.Window.law",
+    "Gaussian.free_law", "all_turn_cdf", "windingLaw_mixed", "projection_classification",
+    "SignedChange.improper", "SignedChange.midpoint", "SignedChange.running",
+    "SignedChange.total_contrast", "SignedChange.accumulated_pos", "SignedChange.probability",
+    "SignedChange.uniform", "SignedChange.end_mass", "SignedChange.end_last",
     "SliceLimit.testCols_det", "SliceLimit.common_eq", "SliceLimit.constant_eq",
     "SliceLimit.scaled_limit_exact", "SliceLimit.scaled_slope_limit",
     "SliceLimit.leading_det", "SliceLimit.value_limit", "SliceLimit.tangent_limit",
@@ -116,6 +122,8 @@ def main() -> None:
     audit("SharpStatement.lean", "SharpStatement",
           {"coefficient", "right_law", "endpoints", "left", "right", "middle",
            "left_ratio_exact", "right_ratio_exact"})
+    audit("CycleStatement.lean", "CycleStatement",
+          {"cdf", "projection", "middle", "signed", "comparison", "cycle", "limits"})
     if args.fresh:
         print(run("lake", "env", "leanchecker", "--fresh", "--verbose", "FirstFoot").strip())
         print("Fresh kernel replay passed.")

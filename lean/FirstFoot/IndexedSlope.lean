@@ -46,7 +46,7 @@ theorem indexed_corrected_deriv (p : ℕ) (hm : 0 < m) (ht : 0 < t) (hy : 0 < y)
     field_simp
     ring
 
-theorem mixed_from (p : ℕ) (hm : 2 ≤ m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1)
+theorem mixed_from (p : ℕ) (hm : 0 < m) (ht : 0 < t) (hy : 0 < y) (hu : y < 1)
     (hl : LawFrom m p ht y L) :
     HasDerivAt (indexedSlope m (p+1) y) (2*(L.mean-(p+1:ℝ))) t := by
   have hd := ((hasDerivAt_id' t).const_mul 2).mul_const y

@@ -91,7 +91,7 @@ theorem anchor (hs : StrictMono U) : Anchor F (lift U h.d) (U 1) := by
   rw [landing,if_neg hx.not_gt,sub_self] at hu
   exact hu
 
-theorem full_lift (hg : Gaps X U) (hr : PeriodRow n T X) : Lift F (lift U h.d) := by
+theorem bounded_lift {b : ℝ} (hb : ∀ i, U i ≤ U (i-1)+b) : Lift F (lift U h.d) := by
   refine ⟨?_,fun x _ ht => lift_cont h.tails h.d x ht,?_,?_,?_⟩
   · intro x t ht
     obtain ⟨a,ha,he⟩ := h.eval x t
@@ -104,13 +104,24 @@ theorem full_lift (hg : Gaps X U) (hr : PeriodRow n T X) : Lift F (lift U h.d) :
     exact ⟨a*v*w,by positivity,by simp [eq,cis,Complex.exp_re],
       by simp [eq,cis,Complex.exp_im]⟩
   · intro t ht
-    obtain ⟨x,_,hx,_⟩ := h.tails.span (hg.width hr) h.d ht 0
-    obtain ⟨_,y,_,hy⟩ := h.tails.span (hg.width hr) h.d ht π
+    obtain ⟨x,_,hx,_⟩ := h.tails.span hb h.d ht 0
+    obtain ⟨_,y,_,hy⟩ := h.tails.span hb h.d ht π
     exact ⟨x,y,hx,hy⟩
   · intro t ht
     simpa [edge,d] using h.tails.directed ht c 0
   intro t ht
   simpa [edge,d] using h.tails.directed ht c 1
+
+theorem ordered_lift (hg : Gaps X U) (hr : OrderedLift n T X) (ht : 0 < T) :
+    Lift F (lift U h.d) := by
+  refine h.bounded_lift (b := 4*T) fun i => ?_
+  have hn := hr.degree_pos ht
+  have he := hr.strict.monotone (show i ≤ i-1-1+n+n by omega)
+  rw [hr.shift,hr.shift] at he
+  linarith only [he,(hg i).2,(hg (i-1)).1]
+
+theorem full_lift (hg : Gaps X U) (hr : PeriodRow n T X) : Lift F (lift U h.d) :=
+  h.bounded_lift (hg.width hr)
 
 end Splits
 

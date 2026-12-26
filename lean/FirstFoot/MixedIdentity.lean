@@ -34,7 +34,7 @@ theorem at_turn {y : ℝ} (hm : 2 ≤ m) (ht : 0 < t)
     (twist_sum (rapid_summable hb)) (by simp only [twist,hz,mul_zero]) (reference Y t)
   have hs (i : ℤ) : slopeAt Y t y i + y =
       Jets.drift (Y.X t) i - 1 + Y.v t i/2 := sub_add_cancel _ _
-  have hk := cancellation hm (Y.row _ ht) ht hi (rapid_summable (rapid_P _ ht c _))
+  have hk := cancellation (by omega) (Y.row _ ht) ht hi (rapid_summable (rapid_P _ ht c _))
     (rapid_summable hb) (rapid_summable (rapid_D hb)) (P_zero ht hn) hz
     (h.pin_at ht hm hy hu hl c) hs hv
   apply (score_deriv hm' ht hy hu c).congr_deriv

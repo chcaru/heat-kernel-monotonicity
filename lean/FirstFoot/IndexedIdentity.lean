@@ -16,7 +16,7 @@ open IntegerLaw ThetaRows DualHeat Gaussian Wronskians RayCount Laurent Contour 
 
 variable {m : ℕ} {t : ℝ} {L : IntegerLaw}
 
-theorem score_from (p : ℕ) {y : ℝ} (hm : 2 ≤ m) (ht : 0 < t)
+theorem score_from (p : ℕ) {y : ℝ} (hm : 0 < m) (ht : 0 < t)
     (hy : 0 < y) (hu : y < 1) (hl : LawFrom m p ht y L) :
     HasDerivAt (score m (y+p)) (2*(L.mean-1-(y+p))) t := by
   have hm' : 0 < m := by omega

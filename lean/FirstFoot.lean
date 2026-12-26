@@ -1,11 +1,12 @@
 /-
-Sharp results on both families of strict segments, and symmetry at the central projection.
+Open-edge laws in every size, all inner projections and integrated contrasts.
 The first-segment consequences are restated below.
 -/
 import FirstFoot.ArcRank
 import FirstFoot.GapDichotomy
 import FirstFoot.PivotDerivative
-import FirstFoot.RightPaper
+import FirstFoot.OpenClassification
+import FirstFoot.SignedEnd
 import FirstFoot.WideStrip
 import FirstFoot.GapProbability
 import FirstFoot.GapPrice
