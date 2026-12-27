@@ -4,8 +4,8 @@ Each arrow in ROUTES is an actual reference in a theorem proof expression.
 The checks inspect values, not declaration signatures, imports or source text.
 They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
-replay and axiom reports see check_first_foot.py, check_matrix_heat.py and
-check_metric_heat.py.
+replay and axiom reports see check_first_foot.py, check_matrix_heat.py,
+check_metric_heat.py and check_common_ray.py.
 """
 
 from __future__ import annotations
@@ -91,8 +91,85 @@ MetricHeat.Axes.arcEDist MatrixHeat.arc_distance
 MetricHeat.Axes.arcEDist MetricHeat.Axes.arcLength MetricHeat.Axes.speedArc MetricHeat.arc_unit
 MetricHeat.Axes.speedArc MetricHeat.Axes.enorm_deriv
 MetricHeat.Axes.speedArc MetricHeat.Axes.smoothArc MetricHeat.Axes.from_ambient
+CommonStatement.main CommonRay.common CommonRay.matrix_bound CommonRay.lifted CommonRay.select_interval CommonRay.select_endpoint CommonRay.strict_edge CommonRay.finite_edge profile_negative spatial_negative
+CommonStatement.main MetricHeat.Axes.speedArc
+CommonStatement.main MetricHeat.Kernel.unique
+CommonStatement.main MetricHeat.intrinsic_heat
+CommonRay.common MetricHeat.Axes.distance
+CommonRay.common MetricHeat.Axes.isometry
+CommonRay.lifted Turns.minimizing
+CommonRay.select_interval CommonRay.uniform_lower
+CommonRay.select_interval CommonRay.radial_cont CommonRay.rate_cont CommonRay.linear_cont CommonRay.sum_regular MatrixHeat.neighborhood
+CommonRay.sum_regular MatrixHeat.smaller_bound
+CommonRay.sum_regular CommonRay.sector_sum MatrixHeat.term_summable
+CommonRay.select_endpoint CommonRay.edge_cont CommonRay.rate_cont
+CommonRay.select_endpoint CommonRay.radial_identity CommonRay.by_finite
+CommonRay.radial_identity CommonRay.finite_identity CommonRay.at_wall Radial.radial_derivative
+CommonRay.finite_identity CommonRay.at_edge SlopeLimit.profile_slope
+CommonRay.finite_edge CommonRay.finite_agrees CommonRay.flat_difference CommonRay.flat_heat CommonRay.scale_mode
+CommonRay.finite_agrees Weyl.heat_eq
+CommonRay.strict_edge CommonRay.infinity_edge CommonRay.cosine_slope
+CommonRay.infinity_edge CommonRay.flat_limit CommonRay.infinity_mode CommonRay.at_gap CommonRay.modes CommonRay.classes CommonRay.split_excess
+CommonRay.classes CommonRay.step_min CommonRay.step_energy
+CommonRay.modes CommonRay.step_mode CommonRay.first_character CommonRay.first_alt CommonRay.alternate_spikes
+CommonRay.step_mode CommonRay.last_character CommonRay.last_alt CommonRay.shift_alt
+CommonRay.infinity_edge CommonRay.multiplicity_pos CommonRay.sample CommonRay.step_min
+CommonStatement.short_time CommonRay.varadhan CommonRay.upper_rate CommonRay.intrinsic CommonRay.log_coordinates CommonRay.short_shift CommonRay.short_box
+CommonRay.intrinsic CommonRay.turn_minimizing Turns.minimizing
+CommonRay.intrinsic CommonRay.arc_midpoint MetricHeat.Axes.distance
+CommonRay.upper_rate CommonRay.upper CommonRay.upper_level CommonRay.error_bound Lattice.summation
+CommonRay.varadhan CommonRay.lower_rate CommonRay.lower_everywhere CommonRay.lower_ball CommonRay.local_lower CommonRay.interior_limit CommonRay.level_asymptotic CommonRay.principal_det CommonRay.principal_transform
+CommonRay.level_asymptotic CommonRay.tail_level Lattice.separation
+CommonRay.lower_everywhere CommonRay.lower_twice CommonRay.midpoints CommonRay.intrinsic
+CommonRay.lower_twice CommonRay.propagate MatrixHeat.heat_convolution
+CommonRay.propagate CommonRay.integral_grows
+CommonStatement.criterion CommonRay.criterion CommonRay.shared_forces CommonRay.ordered_pair CommonRay.earlier CommonRay.lower_rate
+CommonRay.earlier CommonRay.upper_rate
+CommonRay.criterion CommonRay.infimum CommonRay.common
+CommonStatement.comparison CommonRay.pair_criterion CommonRay.pair_forces CommonRay.earlier
+CommonRay.pair_criterion CommonRay.infimum
+CommonStatement.countable CommonRay.countable CommonRay.criterion
+CommonStatement.finite_pairs CommonRay.finite_pairs CommonRay.earlier
+CommonStatement.gradient CommonRay.gradient CommonRay.hessian CommonRay.unit_bending CommonRay.adapted_frame
+CommonRay.hessian CommonRay.bending_upper CommonRay.differences
+CommonRay.hessian CommonRay.diagonal_rate CommonRay.half_convex MatrixHeat.product
+CommonRay.gradient CommonRay.slope_sq
+CommonStatement.mixtures CommonRay.positive CommonRay.positive_edge CommonRay.mean_endpoint CommonRay.mean_foot CommonRay.finite_edge
+CommonRay.mean_endpoint CommonRay.mean_identity CommonRay.radial_identity
+CommonRay.positive_edge CommonRay.near_end CommonRay.mixture_deriv CommonRay.derivative_bounds CommonRay.gradient_rapid CommonRay.gradient
+CommonRay.gradient_rapid MatrixHeat.rapid
+CommonRay.derivative_bounds CommonRay.velocity_decay CommonRay.groupDiff_eq CommonRay.groupDiff_deriv CommonRay.family_deriv CommonRay.sum_regular
+CommonStatement.increasing MetricHeat.Axes.speedArc
+CommonStatement.finite CommonRay.finite_mixture CommonRay.positive
+CommonStatement.fractional CommonRay.fractional CommonRay.positive
+CommonRay.fractional CommonRay.power_admissible CommonRay.power_integral
+CommonStatement.fractional CommonRay.potential_int CommonRay.centered
+CommonStatement.mean_zero CommonRay.potential_mean CommonRay.paired_potential CommonRay.paired_integrable CommonRay.paired_bound CommonRay.density_decay
+CommonRay.paired_bound MatrixHeat.heat_mass
+CommonStatement.green CommonRay.green CommonRay.pairing_deriv MatrixHeat.regular_green
+CommonRay.pairing_deriv MetricHeat.Axes.all_frames
+CommonRay.pairing_deriv CommonRay.beltrami_zero_mean
+CommonRay.green CommonRay.paired_potential
+CommonRay.green CommonRay.pairing_limit
+CommonRay.green CommonRay.pairing_source MatrixHeat.heat_from
+CommonStatement.multiplier CommonRay.multiplier CommonRay.pairing_eigen CommonRay.pairing_deriv
+CommonRay.multiplier CommonRay.paired_potential
 """
 ROOTS = {
+    "CommonStatement.main",
+    "CommonStatement.short_time",
+    "CommonStatement.criterion",
+    "CommonStatement.comparison",
+    "CommonStatement.countable",
+    "CommonStatement.finite_pairs",
+    "CommonStatement.gradient",
+    "CommonStatement.increasing",
+    "CommonStatement.mixtures",
+    "CommonStatement.finite",
+    "CommonStatement.fractional",
+    "CommonStatement.mean_zero",
+    "CommonStatement.green",
+    "CommonStatement.multiplier",
     "KernelStatement.main",
     "MetricStatement.main",
     "MetricStatement.geometry",
@@ -107,7 +184,7 @@ ROOTS = {
 
 
 def name(x: str) -> str:
-    if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.")):
+    if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.", "CommonStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -170,11 +247,13 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "MetricHeat").strip().splitlines()[-1])
+    print(run("lake", "build", "CommonRay").strip().splitlines()[-1])
     edges = paths()
-    groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": []}
+    groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": [],
+              "CommonStatement": []}
     for a, b in edges:
         reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "CommonStatement" if a.startswith(("CommonStatement.", "CommonRay.")) else
                   "MetricStatement" if a.startswith(("MetricStatement.", "MetricHeat.")) else
                   "KernelStatement")
         groups[reader].append((a, b))
