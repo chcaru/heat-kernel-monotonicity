@@ -1,6 +1,6 @@
 /-
-Bridge from the project's constructions to the two propositions that
-were elaborated in ReviewQuestions before loading any project module.
+Bridge from the project's constructions to both questions and their
+link. ReviewQuestions is elaborated before loading any project module.
 -/
 import ReviewQuestions
 import JointRays
@@ -171,7 +171,8 @@ private theorem min_length (hn : 0 < n) (h : Axes B) (a b : G n) :
   · rintro L ⟨f,hf0,hf1,hg,hc,rfl⟩
     exact hl.2 ⟨f,closedLength hg hc,hf0,hf1⟩
 
-private theorem agrees (hn : 0 < n) (h : Axes B) (a b : G n) :
+/-- Identify the length infimum with the metric used in the proof. -/
+theorem agrees (hn : 0 < n) (h : Axes B) (a b : G n) :
     distance a b = h.space.dist a b := (min_length hn h a b).csInf_eq
 
 private theorem real_second {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) :
@@ -201,7 +202,8 @@ private theorem same_laplacian {C : Fin (n^2-1) → M n} (h : Frame C)
   exact hF.comp (contDiff_const.mul (exp_smooth.of_le two_le_smooth |>.comp
     (contDiff_id.smul contDiff_const)))
 
-private theorem solves {C : Fin (n^2-1) → M n} (hn : 0 < n) (h : Frame C)
+/-- The matrix heat equation agrees with the iterated-real-derivative statement. -/
+theorem solves {C : Fin (n^2-1) → M n} (hn : 0 < n) (h : Frame C)
     (hh : ∀ i, groupExp (C i)) (a : G n) (K : ℝ → G n → ℝ) :
     solution (haar hn) C hh a K ↔ MatrixHeat.From hn h a K := by
   constructor
@@ -252,7 +254,8 @@ private theorem rise (hn : 4 ≤ n) (h : Axes B) : commonRise (@heat n) := by
     (hd _ _ h1 h2 h3)⟩,fun t h => ⟨?_,(ht t h).2⟩⟩
   exact fun s hs => (mul_pos hc (Real.exp_pos _)).trans ((ht t h).1 s hs)
 
-private theorem identify (hp : 0 < n) (μ : Measure (G n))
+/-- Identify an arbitrary Haar probability with the one in the construction. -/
+theorem identify (hp : 0 < n) (μ : Measure (G n))
     [Measure.IsHaarMeasure μ] [IsProbabilityMeasure μ] : μ = haar hp := by
   letI := su_compact hp
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _

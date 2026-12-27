@@ -69,6 +69,23 @@ answers and the original winding conclusion must all appear in
 the Nanoda and Lean4Lean reports. For a Lean-only replay without
 the additional tools, run `python submission/check_questions.py --fresh`.
 
+## The explicit degree-four example
+
+Use the same tool directory to check the additional
+[statement](../submission/SU4/Question.lean) and its
+[proof](../submission/SU4/Answer.lean).
+
+```text
+python -u submission/check_witness.py --tools ../heat-tools --output ../heat-witness
+```
+
+This checks the preceding three answers together with `Review.Four.answer`.
+The statement imports only mathlib and `ReviewQuestions`. The build adds
+27 files for the example, including its statement and answer. It exports
+all of them and keeps the same negative control. The proof uses no external
+numerical data. Run `python submission/check_witness.py --fresh` for a
+fresh Lean kernel replay without the other tools.
+
 ## What goes to each checker
 
 1. Compile unmodified copies of all 19 `*Statement.lean` files, check

@@ -22,6 +22,16 @@ the repository root. The driver compiles the questions with only
 the pinned dependencies on `LEAN_PATH` before loading the project
 to check the proofs.
 
+For the explicit degree-four example, read the [statement](../submission/SU4/Question.lean)
+and [answer](../submission/SU4/Answer.lean). Run
+`python submission/check_witness.py --fresh` from the repository root.
+This proves [Proposition C.7](../paper/su-projections.pdf#page=42),
+including the location and motion of the minimum on the last fortieth
+of the ray. The proof differentiates the Haar-normalized character series,
+checks the six-row table and bounds the tail uniformly. The variable
+$s$ is the fraction of the segment length. The [metric comparison](../submission/SU4/Path.lean)
+gives the distance between any two points in these coordinates.
+
 For the heat kernel result, start with
 [MetricStatement.main](MetricStatement.lean). Given only $n\ge4$ and
 $t>0$, it supplies the unique classical heat kernel for Haar probability
@@ -1743,8 +1753,8 @@ matrix paths. [The intrinsic proof](MetricStatement.lean) defines
 the Laplace–Beltrami operator by its coordinate divergence formula,
 then derives the matrix equation. There is no comparison to a
 separate pre-existing heat kernel library. The alternative Peter–Weyl argument in Appendix A
-is external. The global symmetric-space classification, the
-fixed-ray bounds of Proposition C.7, moving-zero asymptotics,
+is external. The global symmetric-space classification,
+moving-zero asymptotics,
 the quantitative margin of Appendix E and
 higher total positivity results are outside this development.
 The short-time limit for fixed comparisons does not assert a
