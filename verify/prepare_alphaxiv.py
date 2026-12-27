@@ -50,8 +50,8 @@ PAPERS = {
     ),
     "short-rises": (
         "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
-        "Developed the short-time analysis, wrote and revised the paper, and implemented "
-        "the numerical comparisons and error bounds.",
+        "Developed the short-time analysis and persistence proof, wrote and revised the "
+        "paper, and implemented the numerical comparisons and error bounds.",
     ),
     "psp3": (
         "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
@@ -63,7 +63,7 @@ PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
-EDITION = "3826910791f57db212688759f4648c1b49ffa8bc"
+EDITION = "2e5dd6525099bad4b4fcdf2791ca14aedf3657dd"
 
 
 def digest(data: bytes) -> str:
@@ -318,6 +318,8 @@ def sources() -> tuple[str, dict[str, bytes]]:
             "paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py",
             "verify/check_su4_interval.py", "verify/audit_su4_interval.py",
             "verify/check_flat_reflections.py",
+            "verify/check_edge_persistence.py", "verify/check_short_rises.py",
+            "verify/audit_short_rises.py", "results/short-rises.md",
             "results/su-projections.md",
         ]),
     ):

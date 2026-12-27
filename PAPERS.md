@@ -976,6 +976,13 @@ for the geometry and [Neel](https://arxiv.org/abs/math/0605700)
 for the midpoint method. Section 5 takes the short-time limit
 before the large-degree limit. A joint estimate would be stronger.
 
+Section 6 uses [the projection sign](paper/su-projections.pdf#page=2)
+to pass from a moving ray to one fixed ray and one interval valid
+above any given positive time. Its short-time derivative argument
+and [Gaussian calculation](verify/check_edge_persistence.py) are
+separate from the formal proof of the sign. The same section treats
+mixtures with no lower time cutoff.
+
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 
 [Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex) · [Gaussian and Fourier checks](verify/audit_flat_surfaces.py)

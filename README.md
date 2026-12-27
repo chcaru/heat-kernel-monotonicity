@@ -685,6 +685,14 @@ logarithmic dilation derivative is of order t. The largest increase
 in log density along a shortest path is of order t⁴, over a terminal
 interval of order t³. These estimates hold at fixed degree n ≥ 4.
 
+There is a converse to the fixed path statement for these groups.
+**One ray has a common rising interval for a nonempty set of times
+exactly when the times are bounded away from zero.**
+[Theorem 6.1](paper/short-rises.pdf#page=8) proves persistence of every
+sufficiently early rise on rays ending between consecutive nonidentity
+central vertices. [Corollary 6.2](paper/short-rises.pdf#page=9)
+gives a rise for positive mixtures and for the Green kernel.
+
 ## Classification on compact symmetric spaces
 
 [Paper](paper/classification.pdf) · [LaTeX](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Independent calculation](verify/audit_classification.py)

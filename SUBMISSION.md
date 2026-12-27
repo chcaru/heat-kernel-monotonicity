@@ -15,7 +15,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 182 pages. The numbers match the files in the
+The seven papers total 184 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -26,7 +26,7 @@ fields for that paper only.
 | 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
 | 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=7) also locate the minima of positive sums on oblique tori. |
 | 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
-| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | On simply connected compact symmetric spaces each fixed minimizing ray decreases at sufficiently short times. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. This explains the time quantifier in 01. |
+| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). |
 | 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
 
 A good time means nonincrease along every minimizing geodesic from the
@@ -110,6 +110,17 @@ The [rational bounds](verify/check_su4_interval.py) and the
 of the derivative signs. This illustration is separate from the
 uniform proof for all $n,t$.
 
+Paper 06 gives the exact time quantifier. For any nonempty set of
+positive times, one ray with one common interval of increase exists
+if and only if the infimum is positive. A countable set of rays covers
+all times. On each edge in Theorem 6.1 the optimal shared terminal
+width above a cutoff $\tau$ has order $\tau^3$ as the cutoff tends
+to zero. The proof uses the sign in 01, the short-time expansion
+and the leading pair of characters. The [time derivative check](verify/check_edge_persistence.py)
+tests 12 fixed rays. [Corollary 6.2](paper/short-rises.pdf#page=9)
+also applies to the Green kernel and to positive mixtures with
+times tending to zero.
+
 ## What was verified
 
 The matrix proof and associated checks are pinned at
@@ -120,8 +131,10 @@ Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
 at `3ea4277881e1f049960759d2acf48a872ee21623`.
+Paper 06 uses the additional derivative check at
+`451a3e7d74466d1c28c1875dd55560f418644e58`.
 The seven TeX/PDF pairs and their tables are pinned at
-`3826910791f57db212688759f4648c1b49ffa8bc`.
+`2e5dd6525099bad4b4fcdf2791ca14aedf3657dd`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -132,8 +145,8 @@ trees. The release can be built and checked locally before any push.
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 50 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 816 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 51 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 818 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
