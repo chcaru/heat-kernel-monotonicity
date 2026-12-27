@@ -1,10 +1,10 @@
 {
-  "title": "Isolated times of geodesic heat kernel decrease in type C3",
+  "title": "A unique time of geodesic heat kernel decrease on adjoint spaces of type C3",
   "authors": [
     "Chris Caruso"
   ],
-  "abstract": "Each of the six irreducible adjoint compact symmetric spaces of restricted type C₃ has an isolated time of strict geodesic heat kernel decrease. We locate the last such time in each case. On the compact simple Lie group Sp(3)/{±I} there is exactly one positive time at which the heat kernel decreases along every minimizing geodesic from its pole. At every other time one of two fixed paths to a common cut point has a rise just before the endpoint. Thus an isolated time can occur on an irreducible symmetric space. The proof isolates a simple zero of a character sum and certifies a spatial inequality throughout the closed domain of shortest logarithms. At the exceptional time the heat kernel is Morse–Bott with five critical conjugacy classes. A saddle crosses the cut there. For nearby times the largest density increase ends at the crossing point up to conjugacy. Its leading quadratic coefficient drops by a factor between 12.4 and 12.5 as the maximizing path switches.",
-  "url_slug": "isolated-times-geodesic-heat-kernel-decrease-type-c3",
+  "abstract": "On every irreducible adjoint compact symmetric space of restricted type C₃ there is exactly one positive time at which the heat kernel decreases along every minimizing geodesic from its pole. At this time the decrease is strict. At every other time one of two fixed segments to a common cut point has a rise just before the endpoint. The six cases include the compact simple Lie group Sp(3)/{±I} and the exceptional space of type EVII. We locate all six times. At each of them the heat kernel is Morse–Bott with five critical isotropy orbits. A saddle crosses the cut there. Two equal-length lifts of the cut point compete at short times. Only one is conjugate to the pole. We compare their contributions using the radial heat equation. A recurrence for spherical polynomials and sign certificates isolate the only zero of the relevant derivative. A separate spatial test verifies the inequality throughout the closed domain of shortest logarithms at that zero.",
+  "url_slug": "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
   "ai_disclosure": {
     "stages": {
       "idea": "mixed",
@@ -17,7 +17,7 @@
       {
         "model": "GPT-6.3",
         "harness": "Codex",
-        "contribution": "Developed the geometric arguments and spectral certificates, wrote and revised the paper, and implemented the interval and integer verification programs."
+        "contribution": "Developed the geometric arguments, short-time comparisons and Pieri recurrences. Wrote and revised the paper and implemented the interval and integer checks."
       }
     ]
   }

@@ -54,14 +54,15 @@ PAPERS = {
         "the numerical comparisons and error bounds.",
     ),
     "psp3": (
-        "isolated-times-geodesic-heat-kernel-decrease-type-c3",
-        "Developed the geometric arguments and spectral certificates, wrote and revised "
-        "the paper, and implemented the interval and integer verification programs.",
+        "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
+        "Developed the geometric arguments, short-time comparisons and Pieri recurrences. "
+        "Wrote and revised the paper and implemented the interval and integer checks.",
     ),
 }
 PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
-EDITION = "2e79716e4933a3e713dbcd008cf5585225f97c94"
+C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
+EDITION = "eb455e3fe452b4eac22fb5d0e873287ed01c9fc2"
 
 
 def digest(data: bytes) -> str:
@@ -273,7 +274,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         "Build a package from a clean working tree",
     )
     head = git("rev-parse", "HEAD").decode().strip()
-    for commit in (PROOF, EDITION):
+    for commit in (PROOF, C3, EDITION):
         git("merge-base", "--is-ancestor", commit, head)
     for ref, paths in (
         (
@@ -289,7 +290,20 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "lean/lakefile.toml",
             ],
         ),
-        (EDITION, ["paper"]),
+        (
+            C3,
+            [
+                "verify/check_c3_bounds.py",
+                "verify/check_c3_early.py",
+                "verify/audit_c3_early.py",
+                "verify/check_c3.py",
+                "verify/audit_c3.py",
+                "verify/audit_c3_signs.py",
+                "verify/check_psp3.py",
+                "verify/audit_psp3.py",
+            ],
+        ),
+        (EDITION, ["paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py"]),
     ):
         require(
             not git("diff", "--name-only", ref, head, "--", *paths),
@@ -416,7 +430,8 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "The optional checks/ directory contains the full numerical transcripts when supplied.",
             "The checksums cover the saved bytes. They do not certify the mathematics.",
             "",
-            "Proof and numerical sources  " + PROOF,
+            "Proof and code, papers 1–6   " + PROOF,
+            "Numerical sources, paper 7   " + C3,
             "Manuscripts                  " + EDITION,
             "Release                      " + head,
             "",

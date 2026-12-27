@@ -858,14 +858,13 @@ The proof here needs uniform lower bounds with changing parameters
 and an estimate for the Casimir-weighted sum. No explicit lower
 cutoff in degree follows from the asymptotic argument.
 
-### Isolated times of geodesic heat kernel decrease in type C₃
+### A unique time of geodesic heat kernel decrease on adjoint spaces of type C₃
 
 [Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial audit](verify/audit_c3.py) · [Second sign calculation](verify/audit_c3_signs.py) · [Proof record](results/psp3.md)
 
-Another strong stand-alone geometry paper. Theorem 1.1
-gives exactly one good time on a compact simple group. Theorem 9.1
-proves the existence of a last good time on every adjoint form of
-restricted type C₃. Keep these together. The earlier
+Theorem 1.1 gives exactly one good time on a compact simple group.
+Theorem 9.1 proves the same result on every irreducible adjoint
+space of restricted type C₃. Keep these together. The earlier
 [group draft](https://github.com/chcaru/heat-kernel-monotonicity/blob/dcecfbacf7f15882e4f67a1de47b150eb91f6252/paper/psp3.pdf)
 is superseded. The geometric conclusion in Theorem 7.1
 locates the exact maximizing endpoint for the increase in density
@@ -880,15 +879,23 @@ Theorem 6.2. Ask a numerical analyst to audit the Bernstein margin
 with the infinite tail, the strict barycentric test and the two
 Hessian calculations. The programs import the two subdivision
 procedures from the sphere paper. Archive those two files and
-the five checks linked here. In Section 9 check the angular scale
+the eight checks in the proof record. In Section 9 check the angular scale
 in the Jacobi formulas, the projection to even sums and the normal
 Hessian on singular orbits. The separate polynomial calculation
 tests every retained spectral input. A second program proves the
 time and space inequalities for all six cases using integer
 arithmetic and a different triangulation. It shares the analytic
-reduction and the tail bounds with the first. For the five nongroup
-spaces the two lifts exclude sufficiently small times. The number
-of good times below 1/8 remains open.
+reduction and the tail bounds with the first.
+
+Section 10 compares the two lifts for all six spaces through time
+1/64. Check the weighted flux at intersecting walls, the matching
+at squared distance 15 and the direction of the two derivative
+inequalities. The [scalar estimates](verify/check_c3_bounds.py)
+include the smallest margin, for EVII. In Section 11 the
+[direct](verify/check_c3_early.py) and [transposed](verify/audit_c3_early.py)
+recurrences cover the interval from 1/64 to 1/8. Both use the Jacobi
+Pieri formula. Check the spectral shift, the extra one-step terms
+and the tail beyond eigenvalue 36,000.
 
 ### A compact symmetric space with exactly one time of geodesic heat kernel decrease
 
@@ -1097,9 +1104,6 @@ and the interval primitives they import.
 - Can the set of good heat times on a compact connected symmetric
   space be finite with at least two elements? Empty sets, singletons
   and the entire positive axis occur.
-- Do any of the five nongroup adjoint spaces in Theorem 9.1 of the
-  type C₃ paper have a good time below 1/8 in its angular scale?
-  Can a single argument cover the short-time signs in all five?
 - Which other irreducible types can have an isolated good time?
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?

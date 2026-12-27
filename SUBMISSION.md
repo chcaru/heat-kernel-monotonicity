@@ -15,8 +15,9 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The numbers match the files in the local packet. Each row is one
-standalone PDF. Use the accompanying fields for that paper only.
+The seven papers total 177 pages. The numbers match the files in the
+local packet. Each row is one standalone PDF. Use the accompanying
+fields for that paper only.
 
 | Order | PDF and draft fields | Main result and limits |
 |---|---|---|
@@ -26,7 +27,7 @@ standalone PDF. Use the accompanying fields for that paper only.
 | 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). |
 | 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
 | 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | On simply connected compact symmetric spaces each fixed minimizing ray decreases at sufficiently short times. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. This explains the time quantifier in 01. |
-| 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time for PSp(3), between 0.3720387024543639 and 0.3720387024543640. For the other five spaces, the last good time is unique in $[1/8,\infty)$. Additional earlier times remain open. |
+| 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
 
 A good time means nonincrease along every minimizing geodesic from the
 pole. The examples in 05 and 07 explain why the hypothesis of 03 cannot
@@ -91,10 +92,12 @@ conclusion. The proof for all $n,t$ does not depend on sampling.
 
 ## What was verified
 
-The proof and computational sources are pinned at
+The Lean proofs and numerical sources for papers 01–06 are pinned at
 `0ba7b13fb840af2c9bfe97f05ca0786a91380467`.
+Paper 07 uses the additional numerical sources at
+`765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 The seven TeX/PDF pairs and their tables are pinned at
-`2e79716e4933a3e713dbcd008cf5585225f97c94`.
+`eb455e3fe452b4eac22fb5d0e873287ed01c9fc2`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -104,8 +107,8 @@ trees. The release can be built and checked locally before any push.
 | Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,185 declarations across 951 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 104 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 44 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 803 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 47 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 811 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 The route through Lean uses the classical matrix equation with spatial
 $C^2$ extensions, joint continuity of the kernel and its generator, and
@@ -118,10 +121,23 @@ fresh Lean kernel uses the same kernel implementation.
 
 The review corrected two product descriptions in §10 of 05 and the
 root normalization in §5 of 06. The corresponding displayed identities
-were checked against the calculations. Paper 07 now includes the
-small-time exclusion and a separate integer check of the six spatial
-and temporal calculations. See [the detailed proof records](results/)
+were checked against the calculations. See [the detailed proof records](results/)
 and the [formal scope](lean/README.md#scope-boundary).
+
+### How paper 07 rules out every earlier time
+
+The [C₃ calculation](results/psp3.md) initially left open the possibility
+of additional good times below $1/8$ in the five nongroup cases. The
+proof now covers all positive times in three ranges.
+
+| Time range | Argument |
+|---|---|
+| $0<t\le1/64$ | [§10](paper/psp3.pdf#page=16) compares two lifts by the radial heat equation. Only one lift is conjugate. Hamilton's matrix estimate bounds a derivative using three values. The [constant check](verify/check_c3_bounds.py) verifies the rounding and residual bounds. |
+| $1/64\le t\le1/8$ | [§11](paper/psp3.pdf#page=20) uses a direct and a transposed Pieri recurrence. They agree on the six spectral polynomials from 1,707,225 retained weights. Integer arithmetic and 640-bit balls each give 216,006 strict Bernstein bounds. Both calculations use the same Pieri identity and analytic tail bound. |
+| $t\ge1/8$ | [§9](paper/psp3.pdf#page=11) isolates a single zero in each case. Two subdivisions with 52,684 and 27,453 terminal tetrahedra verify the sign in space at the candidate times. The group also has a separate proof in §§2–8. |
+
+Whether more than one good time can occur in a finite set on a compact
+connected symmetric space remains open here.
 
 ## Reproduce the release
 
@@ -173,8 +189,8 @@ reproduce it.
    They propose mixed problem selection and AI work on literature,
    experiments, analysis and writing. Confirm the individual contributions
    and the complete tool history, including earlier sessions, before use.
-3. Make the exact proof revision available to readers and check it from
-   a clean checkout. If using the project repository, verify the public
+3. Make the proof and numerical revisions available to readers and
+   check them from a clean checkout. If using the project repository, verify the public
    commit identifiers first. The local archive already contains the
    proof files. Search by title and byline for existing versions and
    resolve any overlap before submitting a paper.

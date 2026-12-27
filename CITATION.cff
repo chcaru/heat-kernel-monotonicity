@@ -63,9 +63,9 @@ abstract: >-
   character sums on SU(n), and the classification of geodesic decrease
   on compact connected symmetric spaces, including arbitrary flat
   tori and quotients coupling different irreducible factors. Includes
-  interval proofs of exactly one time of geodesic decrease on the simple
-  group PSp(3), isolated times on all six adjoint spaces of restricted
-  type C3 with separate polynomial and interval calculations, and
+  proofs of exactly one time of geodesic decrease on each of the six
+  irreducible adjoint spaces of restricted type C3, including the simple
+  group PSp(3), with radial comparisons and two spectral calculations, and
   exactly one good time on three identical spheres modulo simultaneous antipodes
   in dimensions at least two, as well as the exclusion of all unequal
   radii at fixed sphere dimension at least two.

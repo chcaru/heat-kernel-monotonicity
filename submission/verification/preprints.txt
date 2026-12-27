@@ -1,4 +1,3 @@
-pdflatex: major issue: So far, you have not checked for MiKTeX updates.
 antipodal                        9 pages    340626 bytes
 beta-schwarz                    13 pages    410440 bytes
 bridge-covariance               10 pages    346440 bytes
@@ -24,7 +23,7 @@ price-products                   8 pages    329241 bytes
 price-quotients                 11 pages    369533 bytes
 price-short                     12 pages    376534 bytes
 price-su3                       12 pages    395659 bytes
-psp3                            15 pages    445128 bytes
+psp3                            23 pages    542804 bytes
 radial-bridges                  12 pages    381604 bytes
 rank-one                         6 pages    299667 bytes
 short-rises                      8 pages    378888 bytes
@@ -57,4 +56,4 @@ winding-limit                   17 pages    447339 bytes
 winding-tp                       9 pages    338708 bytes
 zero-contraction                12 pages    415301 bytes
 100 distinct repository revision/path pairs resolved
-Verified 57 papers, 803 pages, 244 distinct external links
+Verified 57 papers, 811 pages, 246 distinct external links
