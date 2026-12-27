@@ -534,6 +534,12 @@ def offline_index(
     ]:
         require(body.count("@@" + name + "@@") == 1, "offline index template")
         body = body.replace("@@" + name + "@@", txt)
+    return body.encode("utf-8")
+
+
+def check_index(files: dict[str, bytes], count: int) -> None:
+    """Check local links after adding the manifest that hashes the index."""
+    body = files["index.html"].decode("utf-8")
     ids = re.findall(r' id="([^"]+)"', body)
     require(len(ids) == len(set(ids)), "duplicate HTML ids")
     for link in re.findall(r' href="([^"]+)"', body):
@@ -542,8 +548,8 @@ def offline_index(
         elif not link.startswith("https://www.alphaxiv.org/"):
             require(link in files, f"missing local file {link}")
     targets = re.findall(r' data-copy="([^"]+)"', body)
-    require(set(targets) <= set(ids) and len(targets) == len(values)*5, "copy targets")
-    return body.encode("utf-8")
+    require(set(targets) <= set(ids) and len(set(targets)) == len(targets) == count*5,
+            "copy targets")
 
 
 def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
@@ -616,6 +622,7 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
         files[path] = source["submission/" + path]
     files["index.html"] = offline_index(source["submission/index.html.in"], head, values, counts, files)
     files["SHA256SUMS"] = checksums(files)
+    check_index(files, len(values))
     package_name = "heat-kernel-alphaxiv.zip"
     files[package_name] = zipped(files)
     for stem in CORRECTIONS:
