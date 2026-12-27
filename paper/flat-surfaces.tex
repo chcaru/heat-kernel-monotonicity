@@ -11,12 +11,12 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \raggedbottom
-\hypersetup{pdftitle={Geodesic monotonicity at a single heat time on closed flat surfaces},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={Geodesic heat kernel monotonicity on flat surfaces and tori with irreducible reflection symmetry},pdfauthor={Chris Caruso}}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
-\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C20, 11F27}
-\keywords{Heat kernel, flat torus, Klein bottle, geodesic monotonicity, Jacobi theta function}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 53C20, 11F27, 11H06}
+\keywords{Heat kernel, flat torus, Klein bottle, root lattice, Weyl group, geodesic monotonicity, Jacobi theta function}
 \date{December 2026}
 \thanks{AI generated the arguments, text and accompanying code.
 The results have not undergone independent peer review.}
@@ -24,8 +24,8 @@ The results have not undergone independent peer review.}
 \newcommand{\T}{\mathbb T}
 \newcommand{\grad}{\nabla}
 \newcommand{\Vol}{\operatorname{vol}}
-\title[Geodesic monotonicity on flat surfaces]{Geodesic monotonicity at a single heat time\\
-on closed flat surfaces}
+\title[Heat on flat surfaces and tori with reflections]{Geodesic heat kernel monotonicity on flat surfaces\\
+and tori with irreducible reflection symmetry}
 \begin{document}
 \begin{abstract}
 A connected closed flat surface has a geodesically decreasing heat
@@ -37,10 +37,14 @@ of a horizontal derivative at a vertex of the Voronoi cell. In the
 remaining rhombic case a vertical derivative is controlled by a
 comparison on the round three-sphere. In any dimension a closed flat
 manifold has constant heat diagonal at some positive time if and
-only if it is a flat torus. The surface classification also holds for
-nonzero finite positive sums of heat kernels. Two reflection
-inequalities locate the global minima of these sums in a strip
-on every oblique torus in reduced coordinates.
+only if it is a flat torus. We also classify tori whose lattice
+reflections act irreducibly, and orthogonal products of such tori.
+Geodesic decrease at one time holds exactly for orthogonal sums of
+scaled copies of $A_1$, $A_2$ and $D_4$. The proof includes all lattices
+between each simply laced root lattice and its dual. It uses an order
+of Gaussian masses on cosets, a three-coordinate test exchanged with
+its dual by Poisson summation and finite sign calculations. Both
+classifications hold for nonzero finite positive sums of heat kernels.
 \end{abstract}
 \maketitle
 
@@ -97,6 +101,109 @@ A symmetric differentiable kernel decreasing geodesically has constant
 diagonal \cite[Lemma 5.1]{BM}. Indeed both partial differentials vanish
 there by maximality in each variable. Thus Theorem~\ref{flat} excludes
 every nontorus, including every flat Klein bottle.
+
+A second test works in unbounded dimension. Let
+\[
+ A_{n-1}=\{z\in\Z^n:\textstyle\sum z_i=0\},\qquad
+ D_r=\{z\in\Z^r:\textstyle\sum z_i\in2\Z\}.
+\]
+Take the ambient space of each lattice to be its real span.
+We use roots of squared length two for $E_6,E_7,E_8$.
+
+\begin{theorem}\label{root}
+Let $\Lambda$ be an orthogonal sum of scaled copies of
+$A_{n-1}$, $D_r$ and $E_6,E_7,E_8$, with $n\ge2$ and $r\ge4$.
+On its flat torus geodesic decrease at a single positive time is
+equivalent to having only $A_1,A_2,D_4$ factors. In that case
+decrease is strict at every positive time. The conclusion is
+unchanged for a nonzero finite positive sum of heat kernels.
+\end{theorem}
+
+This includes the crystallographic root lattices. In the usual
+coordinates $B_r$ generates $\Z^r$, $C_r$ generates $D_r$ in
+rank at least two, $G_2$ gives a triangular lattice, and $F_4$
+gives the dual of $D_4$, similar to $D_4$. Use $D_2=A_1\oplus A_1$
+and $D_3\simeq A_3$. The theorem imposes no common scale on
+the factors.
+
+\begin{theorem}\label{dual}
+Theorem~\ref{root} continues to hold if we also allow arbitrary
+intermediate lattices
+\[
+     Q\subseteq\Lambda_i\subseteq Q^*,
+     \qquad Q=A_{n-1},D_r,E_6,E_7,E_8,
+\]
+and their rescalings. The positive factors, up to similarity and
+orthogonal decomposition, are still $A_1,A_2,D_4$.
+\end{theorem}
+
+Here $Q^*$ denotes the Euclidean dual in the span. In type $A$,
+with $\Pi$ denoting orthogonal projection onto the zero-sum
+hyperplane, the lattices in this range are
+\[
+ \Lambda_{k,d}=\Pi\{z\in\Z^n:\textstyle\sum z_i\in k\Z\},
+                  \qquad kd=n .
+\]
+Indeed $A_{n-1}^*=\Pi\Z^n$ and reduction of the integer sum modulo
+$n$ realizes the cyclic quotient by $A_{n-1}$. Taking duals exchanges
+$k,d$ by the formula for the projected inner product. In type $D$,
+the four cosets in $D_r^*/D_r$ are represented by zero, the first
+unit vector, the all-halves vector and the sum of the last two.
+This gives $\Z^r$ and, for even $r$, the two isometric extensions
+represented by
+\[
+       D_r^+=D_r\cup\big((1/2,\ldots,1/2)+D_r\big).
+\]
+Change one coordinate sign for the other extension.
+In rank four these extensions are similar to $\Z^4$, as is
+$\Lambda_{2,2}$ to $\Z^3$. We give the identifications below.
+In type $E$ the quotient orders $3,2,1$ leave no intermediate cases.
+
+\begin{corollary}\label{reflection}
+Suppose the linear reflections preserving a full lattice generate a
+group acting irreducibly on its span. The same test applies to its
+torus and to orthogonal products of such tori. In particular, among
+these tori even one time of geodesic decrease forces strict decrease
+at all positive times.
+\end{corollary}
+
+\begin{proof}
+In dimension one the assertion is immediate. Otherwise take the
+two primitive lattice vectors on the normal line of each reflection.
+These exist by subtracting a lattice vector from its reflection.
+The lattice isometry group is finite, since each basis vector has
+finitely many possible images. Our vectors span by irreducibility.
+They form a reduced crystallographic root system. Indeed reflections
+permute them, and subtraction as above gives the Cartan integrality
+condition by primitivity.
+
+Use the classification \cite[Theorem 23.7 and Section 23.9]{Et}.
+In the simply laced cases scale the roots to squared length two.
+They generate $Q$ and the lattice pairs integrally with each of
+them, so it lies between $Q$ and $Q^*$. In types $B_r,C_r$ with
+$r\ge3$ and in type $F_4$, take the full rank subsystem
+$D_r$ of signed unit pairs, using $D_3\simeq A_3$.
+In type $G_2$ take $A_2$. For $B_2=C_2$ the two perpendicular
+primitive roots of one length give $A_1\oplus A_1$. In their
+coordinates the lattice contains the square lattice and lies in
+the half-grid. It is invariant under coordinate interchange and
+neither axis contains a shorter period. The only other possibility
+adds the center of the square, again giving a square lattice.
+\end{proof}
+
+For general flat tori the classification in \cite[Section 7]{C}
+assumes infinitely many good times. We use the same geometric tests
+on the root lattices and prove that their derivatives have fixed
+strict signs throughout the positive time axis. In type $A$ the
+argument orders Gaussian masses on consecutive cosets by induction.
+For the intermediate lattices, a test using three coordinates
+allows us to exchange the time ranges by duality. The sign reduces
+to a first moment on an arithmetic progression.
+In type $D$ we use the additional symmetry in dimension four,
+as in the test on the dual lattices in \cite[Section 8]{X}.
+For the three exceptional lattices we give finite sign certificates
+for the image and frequency sums. Whether the single-time statement
+holds for arbitrary lattices in every dimension remains open here.
 
 \section{The flat diagonal}
 
@@ -660,7 +767,992 @@ There is therefore a critical point strictly between $P$ and
 $(1/2,b/2)$. It is not a half-period, so it is one of the
 two global minima.
 
-\paragraph{Reproducibility.}
+\section{A test on a line of shortest representatives}\label{testline}
+
+Write $s=1/(4t)$. Up to a positive factor independent of $x$, the
+flat kernel of a lattice $\Lambda$ is
+\[
+ \Theta_s(x)=\sum_{\lambda\in\Lambda}e^{-s|x-\lambda|^2}.
+\]
+A representative $x$ is shortest if $2\langle x,\lambda\rangle
+\le|\lambda|^2$ for all $\lambda\in\Lambda$. Suppose a line of such
+representatives has the form $q+v d$, for both signs of small $v$,
+with $q\perp d$ and gradient parallel to $d$ along the line. Then
+\begin{equation}\label{line}
+ \langle q+v d,\grad\Theta_s(q+v d)\rangle
+ =v\,\frac{d}{dv}\Theta_s(q+v d).
+\end{equation}
+If the line derivative at zero is nonzero, one sign of small $v$
+gives a rise just before the endpoint of a minimizing segment.
+A fixed strict sign for all $s$ also excludes every positive finite
+mixture. The point $q$ and direction $d$ are fixed. The displacement
+$v$ can depend on the mixture.
+
+\subsection*{The positive factors}
+For $A_1,A_2$ use Theorem~\ref{surface} and strict circle decrease.
+We include the flat $D_4$ argument from \cite{X} in energy form.
+The map $(x,y)\mapsto(x+y,x-y)$ on each successive coordinate
+pair maps $\Z^4+\Z(1,1,1,1)/2$ onto $D_4$ and rescales distances
+by $\sqrt2$. Use the former lattice. By changing signs and
+permuting, order a shortest representative as $a\ge b\ge c\ge d\ge0$.
+Testing the axial and half-integral periods gives $a\le1/2$ and
+$a+b+c+d\le1$. If $a<b+c+d$, reflect in the hyperplane with
+normal $(1,-1,-1,-1)$ and replace the last coordinate by its
+absolute value. This lattice symmetry gives
+\[
+ \tfrac12(a+b+c+d,\ a+b-c-d,\ a-b+c-d,\ |a-b-c+d|).
+\]
+The first entry dominates the sum of the other three. Thus the
+whole radial segment can be placed in
+\[
+  1/2\ge a\ge b+c+d,\qquad b\ge c\ge d\ge0.
+\]
+All face reflections preserve the kernel, including the affine
+reflection in $a=1/2$. In orthonormal coordinates
+\[
+ y=\big(a,(b+c+d)/\sqrt3,(b+c-2d)/\sqrt6,(b-c)/\sqrt2\big),
+\]
+these inequalities say $1\ge y_1/l_1\ge\cdots\ge y_4/l_4\ge0$,
+where $2l=(1,1/\sqrt3,1/\sqrt6,1/\sqrt2)$.
+
+Start heat flow at a smooth decreasing radial bump about the
+origin, supported in a ball sufficiently small that the other
+periods contribute nothing in this simplex. Such a ball exists
+since the simplex contains no other period. For the gradient
+$V$ in the $y$ coordinates every component solves the heat equation
+and starts nonpositive. On each face with unit normal $\nu$,
+$V\perp\nu$ and $\partial_\nu V$ is normal by reflection. The
+componentwise positive part $V^+$ is also tangent. Indeed, a face
+sets one component to zero or equates two components up to a
+positive ratio. Integration by parts gives
+\[
+ \tfrac12\partial_t\int |V^+|^2=-\sum_i\int|\grad V_i^+|^2\le0.
+\]
+Pass to bumps of mass one shrinking to zero. The heat kernel is
+therefore nonincreasing in each $y_i$ on the simplex and hence
+along each radial segment. Its Fourier series gives real analyticity
+and a strict maximum at the origin modulo periods. This rules out
+a constant interval on any nontrivial minimizing segment.
+For products, the kernel factors and each projection of a minimizing
+segment minimizes. A test varying only one factor puts strictly
+positive weights on the corresponding kernels of that factor.
+
+\section{An order of Gaussian masses in type A}\label{A}
+
+For $m\ge1$ and integral $j$ put
+\[
+ H_m(j)=\sum_{\substack{k\in\Z^m\\\sum k_i=j}}
+            \exp\left(-s\sum_{i=1}^m(k_i-j/m)^2\right).
+\]
+These masses are even and periodic of period $m$.
+
+\begin{lemma}\label{order}
+For every $s>0$ and $m\ge2$,
+$H_m(0)>H_m(1)>\cdots>H_m(\lfloor m/2\rfloor)$.
+\end{lemma}
+\begin{proof}
+Set $L=m-1$, $\beta=sm/L$ and $x_j=Lj/m$. For period $b>0$
+write $p_b(x)=\sum_{k\in\Z}e^{-\beta(x-bk)^2}$. Group by the sum
+of the first $L$ coordinates and complete the square to obtain
+\[
+ H_m(j)=\sum_{a\bmod L}H_L(a)p_L(x_j-a).
+\]
+The sum of the weights is $p_1(x_j)=p_1(j/m)$. It is strictly
+decreasing on the indicated list by the circle heat kernel
+comparison, or by Poisson summation and Jacobi's product
+\cite{DLMF}. It remains to show that the normalized average is
+nonincreasing for $0\le x_j\le L/2$.
+
+Fold the residues by $a\mapsto-a$. The weights on
+$0\le a\le L/2$ are proportional to
+\[
+ N(x,a)=p_L(x-a)+p_L(x+a)
+\]
+with a factor $1/2$ at either endpoint when present. For
+$x\le y$ and $a\le b$ in this interval,
+\begin{equation}\label{fold}
+ N(x,a)N(y,b)-N(x,b)N(y,a)\ge0.
+\end{equation}
+Indeed $N$, up to a constant, is the Neumann kernel at time
+$1/(4\beta)$. Evolve two nonnegative smooth bumps of unit mass
+with ordered disjoint supports about $a<b$, with Neumann conditions.
+The determinant of their values at $x,y$ solves the heat equation
+in $0<x<y<L/2$. It starts nonnegative, vanishes on the diagonal
+and has zero normal derivative on the other two sides. Its negative
+part has nonincreasing squared integral. Shrink the bumps and
+use continuity at the endpoints.
+
+Start induction with $H_1\equiv1$. By the induction hypothesis,
+$H_L(a)\ge H_L(b)$ for $a\le b$ in the folded list. Multiply
+\eqref{fold} by these differences and the two endpoint weights
+and sum over $a<b$. This gives the claimed comparison of normalized
+averages after cross multiplication. The strictly decreasing
+positive factor $p_1(j/m)$ finishes the induction.
+\end{proof}
+
+Now take $A_{n-1}$ and $m=n-1$. For $1\le j<m$ take the line
+\[
+ x(u)=(\underbrace{u-1,\ldots,u-1}_{j},
+       \underbrace{u,\ldots,u}_{m-j},j-mu),\qquad u_0=j/m .
+\]
+Near $u_0$ the spread of its coordinates is one. Thus it is
+shortest, since for a zero-sum integral vector $z$,
+$2\langle x,z\rangle\le\sum|z_i|\le|z|^2$.
+Permutations of the first $m$ entries modulo lattice translations
+force the gradient along $d=x'(u)$ and $x(u_0)\perp d$.
+Writing the last coordinate of a lift at the foot as $-k$ gives
+\begin{equation}\label{Aslope}
+ \left.\frac{d}{du}\Theta_s(x(u))\right|_{u=u_0}
+ =-2sn\sum_{k\in\Z} k e^{-snk^2/m}H_m(j-k).
+\end{equation}
+In fact the first $m$ lift coordinates are $j/m-k_i$ with
+$\sum k_i=j-k$. Their sum of squares includes the constant
+$k^2/m$, and the inner product of the full lift with $d$ is $nk$.
+
+For $0<a<m/2$ the sum of $k e^{-snk^2/m}$ over $k\equiv a\bmod m$
+is positive by the strictly negative derivative of the circle
+Gaussian between zero and the antipode. Pair opposite residues.
+For $0<j<m/2$ the cyclic distance of $j-a$ from zero is smaller
+than that of $j+a$ for each such integral $a$. Lemma~\ref{order}
+makes the sum in \eqref{Aslope} positive. Thus the derivative is
+negative, zero or positive according as $2j<m$, $2j=m$ or $2j>m$,
+using reflection for the other half. Take $j=1$ in \eqref{line}
+to exclude every $n\ge4$.
+
+\section{An identity in dimension four}\label{typeD}
+
+For $D_r$, $r\ge3$, take
+$x(u)=(1-u,u,u,0,\ldots,0)$ near $u=1/3$. It is shortest. In
+fact a vector whose two largest absolute entries sum to at most
+one pairs to at most one with each signed unit pair $\pm e_i\pm e_j$.
+To see sufficiency, express any $z\in D_r$ as a sum of as few such
+pairs as possible. No two have negative inner product, since their
+sum would be zero or another pair. Hence $|z|^2$ is at least twice
+the number of pairs. The assertion follows.
+Changing $1-u$ to $u$ changes the even lattice to the odd coset.
+Its sum is symmetric in the first three variables and even in the
+rest, so the gradient along the original line is parallel to $x'(u)$.
+Again $x(1/3)\perp x'(u)$.
+
+Set
+\[
+ A(u)=\sum_{k\in\Z}e^{-s(u-k)^2},\qquad
+ B(u)=\sum_{k\in\Z}(-1)^k e^{-s(u-k)^2}.
+\]
+The parity condition gives
+\[
+ 2\Theta_s(x(u))=A(u)^3 A(0)^{r-3}-B(u)^3 B(0)^{r-3}.
+\]
+At $r=4$ reflection with normal $(1,-1,-1,-1)$ preserves $D_4$
+and fixes $x(1/3)$. Its normal pairs nontrivially with $x'(u)$,
+so the derivative there is zero. Eliminating $(B^3)'$ gives
+\[
+ 2\left.\frac{d}{du}\Theta_s(x(u))\right|_{u=1/3}
+ =(A^3)'(1/3) A(0)^{r-3}
+ \left(1-\left(\frac{B(0)}{A(0)}\right)^{r-4}\right).
+\]
+Now $0<B(0)<A(0)$ by Poisson summation for the first inequality
+and the odd terms for the second. Since $A'(1/3)<0$, the sign
+is strictly negative for every $r>4$. It is positive for $r=3$,
+in agreement with the exclusion of $A_3$.
+
+\section{The three exceptional root lattices}\label{typeE}
+
+We give the finite details for the remaining cases of
+Theorem~\ref{root}. Take the Gram matrix $C$ with diagonal two
+and off-diagonal entries $-1$ at the diagram edges
+$13,24,34,45,\ldots,(r-1)r$, zero elsewhere. Set $G=C^{-1}$.
+Let $\omega_i$ be the basis dual to the simple roots and write
+$v_i=\omega_i/a_i$ with the following data, as in
+\cite[Section 6]{C}. For each row set
+$d=v_j-v_i$ and $q=v_i+h d$.
+\[
+\begin{array}{c|c|c|c|c|c|r}
+ & (a_i) & (i,j)&h& |q|^2& |d|^2 & \sigma\\ \midrule
+ E_6&(1,2,2,3,2,1)&(1,5)&4/5&4/5&5/6&1\\
+ E_7&(2,2,3,4,3,2,1)&(2,6)&1/3&5/6&3/8&-1\\
+ E_8&(2,3,4,6,5,4,3,2)&(1,2)&3/4&7/8&2/9&1
+\end{array}
+\]
+We have $q\perp d$. The affine reflections in the simple walls
+other than $i,j$ and in the wall
+$\langle x,\theta\rangle=1$ for $\theta=\sum a_k\alpha_k$
+fix this line and preserve the lattice. Their normals span $d^\perp$.
+Here $\alpha_k$ are the simple roots. For a direct check,
+$\theta$ has squared length two. At $q\pm d/20$ the squared norm
+is below one and the largest pairing with a root is one.
+The latter check uses $72,126,240$ roots, respectively, obtained
+by the enumeration below with Gram matrix $C$, center zero
+and squared norm two. Every other nonzero lattice vector has length
+at least two by evenness. Thus the entire line segment is shortest.
+We prove
+\begin{equation}\label{Esign}
+                 \sigma\langle d,\grad\Theta_s(q)\rangle>0 .
+\end{equation}
+
+\subsection*{Two finite sums}
+For $s\ge9/2$ use the image sum
+\[
+ \sigma\sum_{\lambda\in\Lambda}\langle\lambda,d\rangle
+                    e^{-s|\lambda-q|^2}.
+\]
+For $s\le9/2$ use Poisson summation with $b=\pi^2/s>13/6$
+to obtain the frequency sum
+\[
+ -\sigma\sum_{\mu\in\Lambda^*}\langle\mu,d\rangle
+          \sin(2\pi\langle\mu,q\rangle)e^{-b|\mu|^2}.
+\]
+Each has the sign in \eqref{Esign}, since the suppressed factors
+are positive. Restrict the squared lengths in these two sums to
+$[0,5)$ and $[0,11)$, respectively.
+
+For the images put $\delta=2/5,1/3,1/4$ in rank order and
+$x=e^{-s\delta}$. Divide by $e^{-s(|q|^2+\delta)}$.
+The shell of squared length $|q|^2$ sums to zero. The finite
+polynomial $P(x)$ has the following coefficients, starting with
+the constant. The last row displays $6P$.
+\[
+\begin{array}{c|l}
+ P_6& 1,-5,10,-10,0,19,-30,25,-15\\
+ P_7& 1,-3,0,10,-15,0,28,-30,0,30,-36\\
+ 6P_8& 3,-16,28,0,-70,112,-84,0,163,-336,288,0,-336,672,-724
+\end{array}
+\]
+Use $0\le x\le U$ with $U=1/6,1/4,1/3$, respectively.
+For degree $l$ and coefficients $p_j$, the Bernstein coefficients
+on this interval are
+\[
+ B_i=\sum_{j=0}^i p_j U^j\binom ij\Big/\binom lj,\qquad 0\le i\le l.
+\]
+Their minima for $P_6,P_7,P_8$ are respectively
+$2765/6912$, $92469/262144$, $649402/14348907$.
+Thus the finite part exceeds $1/25$.
+
+For the frequencies divide by $e^{-b e_0}$ and write
+$y=e^{-b\eta}$. The finite sum is a polynomial in $y$. Its
+constant exceeds $c$, and its coefficient of $y^j$ for $j>0$
+is at least $-L_j$. Only nonzero losses are displayed.
+\[
+\begin{array}{c|c|c|c|c|l}
+ & e_0&\eta& y\le &c&(j,L_j)\\ \midrule
+ E_6&4/3&2/3&1/4&.74&(1,9/4),(3,7/3),(6,16),(7,59),(12,271),(13,132)\\
+ E_7&3/2&1/2&17/50&1.29&(1,13/5),(4,21/2),(9,107),(16,89),(17,338)\\
+ E_8&2&2&1/75&.18&(1,7/2),(3,120)
+\end{array}
+\]
+At each upper bound $c-\sum L_j y^j>1/10$.
+
+\subsection*{Reproducing the tables}
+In the following formulas write $q,d$ as columns in the $\omega_i$
+basis. For $z\in\Z^r$ use
+\[
+\begin{array}{c|ccc}
+ &\text{squared length }R& \text{linear factor}&\text{phase}\\ \midrule
+ \text{image}& (z-Gq)^TC(z-Gq)&z^Td&\\
+ \text{frequency}&z^TGz&z^TGd& z^TGq\bmod1
+\end{array}
+\]
+Multiply the image factor by $\sigma$ and add to the coefficient
+of index $(R-|q|^2)/\delta-1$. For a nonzero frequency multiply
+by $-\sigma$ and the sine at the indicated phase in turns, and add
+to index $(R-e_0)/\eta$. For example, at the first frequency shell
+the three coefficients are
+\[
+ \tfrac{10}3(2s_{2/5}-s_{1/5}),\qquad
+ \tfrac32 s_{1/3},\qquad
+ \tfrac{80}3 s_{1/8}-\tfrac{56}3,
+ \qquad s_a=\sin(2\pi a).
+\]
+For all rows, fold opposite phases before evaluating. In rank six
+use $s_{1/5},s_{2/5}=\sqrt{(5\pm\sqrt5)/8}$ in that order.
+In rank seven the two sines are $\sqrt3/2$, and in rank eight
+they are $1,\sqrt2/2$ after identifying equal values. Rounding
+square roots outwards to multiples of $10^{-8}$ suffices.
+
+For completeness, complete squares in $R$ in order from the first
+to the last variable. With $M$ the current symmetric matrix and
+$w$ the centered vector, remove the square
+\[
+ M_{ii}\left(w_i+\sum_{j>i}M_{ij}w_j/M_{ii}\right)^2
+\]
+and replace $M_{jk}$ by $M_{jk}-M_{ij}M_{ik}/M_{ii}$ for $j,k>i$.
+Choose integers in reverse order. When the center of the current
+square in $z_i$ is $p/q'$ with $q'>0$ and remaining budget $T$,
+take all integers satisfying
+$(q'z_i-p)^2<T(q')^2/M_{ii}$ and subtract the square.
+This gives $375,930,2596$ images and $10423,26393,56881$
+frequencies, including zero.
+
+\subsection*{Tails}
+For either lattice $M=\Lambda,\Lambda^*$ and any translate $a$,
+\[
+              \sum_{z\in M} e^{-|z-a|^2/2}<3000.
+\]
+Indeed the covolume and its reciprocal are at most $\sqrt3$
+since $\det C=9-r$. Both lattices have minimum length at least one,
+as is also checked by the short enumerations. By Poisson summation
+the left side is at most
+\[
+ (2\pi)^4\sqrt3\left(1+\sum_{j\ge1}4^8 j^4 e^{-2\pi^2 j}\right).
+\]
+In the squared shell $[j,j+1)$, disjoint balls of radius $1/2$
+give the count bound $(1+2\sqrt{j+1})^r\le 4^8 j^4$.
+Use $\pi^2>9$ and the successive ratio bound $16e^{-18}$.
+
+Each linear factor is at most $\sqrt R$ in magnitude since
+$|d|<1$ and $q\perp d$. For a cutoff $B$, leading squared length
+$e$ and exponent parameter $a$, the normalized tail is at most
+\[
+ 3000\sqrt B\,e^{B/2-a(B-e)}
+\]
+by monotonicity of $\sqrt R\,e^{-(a-1/2)R}$ on $R\ge B$.
+Use $(B,e,a)=(5,|q|^2+\delta,s)$ or $(11,e_0,b)$.
+In the first case $e\le6/5$, in the second $e\le2$. Both exponents
+are at most $-14$, so both errors are below $1/100$. This proves
+\eqref{Esign} and finishes Theorem~\ref{root} by \eqref{line}.
+
+\section{The other lattices in type D}\label{Ddual}
+
+We turn to Theorem~\ref{dual}. Recall that
+$D_r^*=\Z^r+\Z(1,\ldots,1)/2$. For $r\ge3$ consider the two
+representatives
+\[
+ (1/2,b,\ldots,b),\quad (0,b-1/2,\ldots,b-1/2),
+ \qquad b=\frac{r-2}{4(r-1)}.
+\]
+They are shortest since they give the same distance and minimize
+within their respective cosets. The first partial of the density
+is zero and the others are equal. The radial derivatives have
+opposite signs unless the common partial is zero.
+
+Here is the circle argument of \cite[Section 8]{X}. Write $p(a)$
+for the circle density $A(a/(2\pi))$ of Section~\ref{typeD}
+and set $g(a)=-p'(a)/\sin a$, with the endpoint limits. Put
+\[
+ z(u)=\log\frac{p(\pi(1-u)/2)}{p(\pi(1+u)/2)},\qquad
+ Z=z(1),\qquad z_g(u)=\log\frac{g(\pi(1-u)/2)}{g(\pi(1+u)/2)} .
+\]
+The angular slope $w=-p'/p$ is strictly concave on $[0,\pi]$.
+Indeed the argument of Section~6 with drift zero gives
+$v=w''\le0$ from the equation $v_t=v''-2wv'-6w'v$ in circle
+heat time. Strict concavity follows by analyticity, vanishing
+endpoint slopes and nonconstancy of $p$. Hence $z$ is strictly
+concave, since $z'$ is proportional to the sum of $w$ at angles
+moving apart symmetrically. Moreover $z-z_g$ increases strictly.
+In the variable $y=\cos a$, Jacobi's product writes $p$ as
+a positive constant times a product of positive linear factors
+with positive slopes. Thus $g/p=\partial_y\log p$ is positive
+and strictly decreasing in $y$. The product converges with all
+derivatives on the interval.
+
+Set $u=1/(r-1)$, so $2\pi b=\pi(1-u)/2$. At the first point
+the quotient sum consists of two products with ratio
+$\exp((r-1)z(u)-Z)$. Differentiating in one of the last $r-1$
+variables shows that the sign of its common partial is that of
+\[
+ F(u)=Z-z(u)/u+z(u)-z_g(u).
+\]
+Indeed the ratio of complementary to original slopes is
+$\exp(z(u)-z_g(u))$. This function $F$ increases strictly.
+At $r=4$ reflection in the hyperplane $\sum x_i=1$ fixes the
+point and preserves the kernel. Thus $F(1/3)=0$ for every $s$.
+For every other rank one of the two representatives gives a
+strict rise, with the choice independent of $s$.
+
+\subsection*{The half-integral extensions}
+For $D_r^+$ with even $r\ge6$ use the line of Section~\ref{typeD}. It is still
+shortest near $u=1/3$, since the sum of the absolute coordinates
+is $4/3<r/4$ there and each coordinate is in $[0,1]$.
+The extra coset in twice the density adds
+\[
+                    C(u)^3 C(0)^{r-3},\qquad C(u)=A(u-1/2).
+\]
+Indeed the alternating product vanishes with all first derivatives
+because at least two inactive coordinates give $B(1/2)=0$.
+The gradient is again parallel to $x'(u)$.
+
+In rank eight reflection with normal $(1,-1,-1,1,1,1,1,1)/2$
+preserves $D_8^+$. This vector has squared norm two,
+belongs to $D_8^+$ and pairs integrally with it. It pairs to zero with $x(1/3)$
+but nontrivially with $x'(u)$. Hence the derivative vanishes
+there. Eliminate $(C^3)'(1/3)$ using this identity and
+$(B^3)'(1/3)$ using the rank-four identity. With
+$a=B(0)/A(0)$ and $c=C(0)/A(0)$ the derivative of twice the
+density is
+\[
+ (A^3)'(1/3)A(0)^{r-3}
+ \left[1-a^{r-4}-(1-a^4)c^{r-8}\right].
+\]
+Both ratios belong to $(0,1)$, so the bracket increases strictly
+with $r$ and vanishes only at eight. At that rank $D_8^+$ is
+$E_8$, already excluded. For instance the simple roots of
+Section~\ref{typeE} can be taken to be
+\[
+ \tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad
+ e_1+e_2,\quad e_{i-1}-e_{i-2}\quad (3\le i\le8).
+\]
+They span a sublattice of covolume one. This also shows directly
+that $E_8$ is self-dual.
+
+\section{The dual of the zero-sum lattice}\label{Adual}
+
+Write $\Pi$ for orthogonal projection onto the zero-sum
+hyperplane in $\R^n$. Its lattice $\Pi\Z^n=A_{n-1}^*$ gives the
+line and triangular cases for $n=2,3$. For $n=4$ use the isometry
+\[
+ x\longmapsto(x_1+x_2,x_1+x_3,x_1+x_4)
+\]
+of the hyperplane onto $\R^3$. It maps $A_3$ to $D_3$ and thus
+maps their duals to one another.
+
+Let $n\ge5$, $m=n-2$, $v=1/(2n)$. Use the point
+\[
+ q=\Pi(1/2+v,1/2-v,0,\ldots,0).
+\]
+It is shortest. For $1\le k<n$ the sum of the largest $k$
+coordinates is at most $k(n-k)/(2n)$, with equality for $k=1,2$.
+This tests all projected indicator vectors. They suffice because
+each lattice vector is a sum of such vectors for nested sets,
+whose mutual inner products are nonnegative. Indeed subtract the
+smallest integer coordinate before projecting and use the successive
+level sets. By inversion and interchange of the first two entries
+modulo periods, the gradient is parallel to $e_1-e_2$. Its dot
+product with $q$ is therefore $v$ times the line derivative in $v$.
+We will prove this derivative positive for every $s>0$.
+
+Use the circle sum $A$ of Section~\ref{typeD} and write $I$ for
+the same sum with parameter $2s$. Integrating the periodized
+Gaussian over the diagonal gives the density up to a positive
+constant,
+\[
+ \int_0^1 A(x)^m A(x+1/2+v)A(x+1/2-v)\,dx .
+\]
+In fact the common integer shifts turn the integration interval
+into the whole real line, and Gaussian integration removes the
+diagonal component. By separating the equal and opposite parities
+of the two image indices, the last two factors have product
+$I(x+1/2)I(v)+I(x)I(1/2-v)$.
+Thus it suffices to prove
+\begin{equation}\label{dualA}
+ R_m=\frac{\int_0^1 A(x)^m I(x+1/2)\,dx}
+           {\int_0^1 A(x)^m I(x)\,dx}
+ <\frac{I'(1/2-v)}{I'(v)}=L(v).
+\end{equation}
+The function $L$ increases strictly on $(0,1/2)$, since the
+derivative of $I$ in $\cos(2\pi x)$ is positive and strictly
+increasing in that variable by the product formula.
+Also $R_m$ decreases in $m$. On $[0,1/2]$ it averages the
+increasing function $I(x+1/2)/I(x)$ with weight $A^m I$,
+and the next weight introduces the decreasing factor $A$.
+
+\subsection*{The Fourier estimate}
+Suppose $s\le8$. It suffices to prove $R_3<L(0+)$.
+Put $p=e^{-\pi^2/(2s)}$, $z=p^2<3/10$ and
+$C_j=\sum_{a+b+c=j} z^{a^2+b^2+c^2}$ for integral indices.
+Separate even and odd integers in
+\[
+ U=\sum_{j\ {\rm even}} p^{j^2} C_j,\qquad
+ V=\sum_{j\ {\rm odd}} p^{j^2} C_j,
+\quad
+ E=\sum_{\substack{j>0\\j\ {\rm even}}} j^2p^{j^2},\quad
+ O=\sum_{\substack{j>0\\j\ {\rm odd}}} j^2p^{j^2}.
+\]
+Then $R_3=(U-V)/(U+V)$ and $L(0+)=(O-E)/(O+E)$ by the
+Fourier series and second derivatives. We show $VO>UE$.
+
+The triples contributing to $C_1$ give $V\ge6p z(1+z^2)$,
+and $O\ge p$. On restricting the three coordinates to $[-2,2]$,
+the sums for $C_0,C_2$ are
+\[
+  1+6z^2+6z^6+6z^8,\qquad 3z^2+3z^4+6z^6+3z^{12}.
+\]
+Each error is at most
+$6z^9(1+2z+2z^4/(1-z^5))^2/(1-z^7)<16z^9$
+by summing over an omitted coordinate. Thus $C_0<1+6.1z^2$,
+$C_2<3.5z^2$. For all other indices use $C_j\le C_0$ by positivity
+of the cubed circle kernel. It follows that
+\[
+ U < 1+6.1z^2+7z^4+5z^8 < 1+\tfrac{27}4 z^2,\qquad
+ E\le4p^4(1+5z^6).
+\]
+For the first bound use $2C_0/(1-z^{10})<5$, and for the
+second sum from $j=4$ with ratio at most $9z^{10}/4$.
+Consequently $UE/(4p^4)<1+6.82z^2<\tfrac32(1+z^2)
+\le VO/(4p^4)$, as required.
+
+\subsection*{The Gaussian estimate}
+Suppose $s\ge8$. Write $c=4\log 2<14/5$. We use
+\begin{equation}\label{circlebounds}
+ e^{-s x^2}\le A(x)/A(0)
+     \le e^{-(s-c)x^2}\qquad (|x|\le1/2).
+\end{equation}
+The first inequality holds on the line by pairing opposite terms.
+For the second, $\log A(x)$ is convex as a function of $x^2$
+on this interval since the concave slope of Section~\ref{Ddual}
+vanishes at zero. Use the endpoint chord and
+$A(1/2)\le2e^{-s/4}A(0)$, obtained by pairing the half-integers.
+
+Unfold the denominator of $R_m$ using $I$ and the first bound
+on the whole line. In the numerator take $[-1/2,1/2]$, apply the
+upper bound and extend to the line. With
+$\rho=1-mc/(ns)$, $a=2s-4s/(n\rho)$, Gaussian integration gives
+\[
+ R_m\le \rho^{-1/2}\sum_{k\in\Z}e^{-a(k+1/2)^2}
+ \le \frac{2}{\sqrt\rho(1-e^{-2a})}
+             e^{-s/2+s/n}\exp\!\left(\frac{mc}{n^2\rho}\right).
+\]
+Here $a>6$ since $\rho>13/20$. In $-I'(1/2-v)$ keep the
+nearest two terms. The remaining pairs are positive by decrease
+of $x e^{-2s x^2}$ at those distances. In $-I'(v)$ the nearest
+term is an upper bound by the same pairing. Consequently
+\[
+ L(v)\ge e^{-s/2+s/n}\big(n-1-(n+1)e^{-2s/n}\big).
+\]
+The bracket increases with $s$ and with $n$ in this range.
+For the latter use $e^u>1+u+u^2/(2s)$ at $u=2s/n$.
+At $n=5$ the bracket exceeds $7/2$, whereas
+$\rho^{-1/2}<1.13$ and $mc/(n^2\rho)<.43$.
+At $n\ge6$ it exceeds $21/5$, whereas the last two upper
+bounds become $5/4$ and $.48$, using $(n-2)/n^2\le1/9$.
+In either case the prefactor in the upper bound, including the
+last exponential, is strictly smaller than the bracket
+since $(1-e^{-2a})^{-1}<1.0001$. This proves \eqref{dualA}.
+
+\section{The exceptional duals}\label{Edual}
+
+For $E_6^*,E_7^*$ use the notation of
+Section~\ref{typeE} and take the points of \cite[Section 6]{C},
+\[
+ q_6=(\omega_1+2\omega_2+\omega_6)/6,\qquad
+ q_7=(3\omega_1+2\omega_7)/8 .
+\]
+This time we show the radial derivative itself is positive.
+Use the same two sums as in Section~\ref{typeE}, with
+$d=q_r$, $\sigma=1$ and the two lattices interchanged.
+In the image sum replace the linear factor by
+$\langle\lambda,q_r\rangle-|q_r|^2$.
+
+Specifically, use $G$ with center $q_r$ for the images, and
+$C$ with center zero for the frequencies. The factors are
+$z^TGq_r-|q_r|^2$ and $z^Tq_r$, respectively. The latter is
+also the phase in turns before reduction modulo one.
+In the image enumeration all squared lengths are at least
+$|q_r|^2=5/9,9/16$, respectively, verifying minimality.
+Divide by $e^{-s|q_r|^2}$ and put $x=e^{-s/(r-3)}$.
+The resulting polynomials are specified in increasing order by
+\[
+\begin{array}{c|l}
+ 9P_6^*&1,-4,2,12,-21,4,28,-36,5,16,-16,12,7,8\\
+ 16P_7^*&1,0,-10,16,-5,-16,60,-96,46,80,-200,272,-196,-176,550,-592,328,336 .
+\end{array}
+\]
+The least Bernstein coefficients of $P_6^*,P_7^*$ on
+$[0,1/4]$, $[0,1/3]$ are $1337363/50331648$ and
+$8634031/344373768$, both above $1/50$.
+
+In the frequency sums divide by $e^{-2b}$. In increasing powers
+of $y=e^{-2b}\le1/75$, coefficientwise lower bounds are
+\[
+ (.57,-5,0,-19,0),\qquad (.65,-5,0,-1,-45).
+\]
+Both lower polynomials exceed $1/2$ on this interval. The counts
+for the same strict cutoffs are $1152,1690$ images and $4159,14673$
+frequencies. Each normalized tail is again below $1/100$.
+This excludes both exceptional duals.
+
+\section{A three-coordinate test in type A}\label{inter}
+
+We now treat $\Lambda_{k,d}$ when both $k,d\ge2$. Write $n=kd$
+and $L=n-3$. The reason for a block of three is that negation
+pairs the two nonzero residues modulo three. Accordingly the
+direct sum and its Fourier transform each leave only one progression
+after cancellation. For $n\ge10$ put
+\[
+ q=(1,1,-2,0,\ldots,0)/3,\qquad u=\Pi(1,1,1,0,\ldots,0).
+\]
+
+\begin{proposition}\label{threetest}
+For every $s>0$ and $n\ge10$,
+$\langle u,\grad\Theta_s(q)\rangle<0$ on $\R^{n-1}/\Lambda_{k,d}$,
+identifying the hyperplane with $\R^{n-1}$.
+\end{proposition}
+
+To see why this suffices, the gradient along $q+vu$ is parallel
+to $u$ by permutations within each block modulo root translations.
+We have $q\perp u$. The points on this line are shortest for
+small $|v|$. Indeed the spread stays one. Within each coset modulo
+$A_{n-1}$ every period is a permutation of a projected indicator
+of size $j$ plus roots, where $0\le j<n$ is a multiple of $k$.
+For the distance test it suffices to use the indicators and roots.
+To check this, take integer representatives of sum $j$. Replace
+two entries differing by at least two by entries one unit closer
+to each other. The squared distance to a point of spread at most
+one cannot increase, since the original difference is at least
+one more than the corresponding coordinate difference of the
+point. Continue to a zero-one vector. At $q$ any top sum for
+$0<j<n$ is at most $2/3$, strictly below
+$j(n-j)/(2n)\ge(n-2)/n$ for $2\le j\le n-2$.
+Apply \eqref{line}.
+
+\subsection*{Exchanging the time ranges}
+With the masses of Section~\ref{A}, define
+\begin{equation}\label{progression}
+ T_{k,d}(s)=\sum_{b\equiv1\bmod k}
+    (L+3b)\,e^{-sD(b)}H_L(b),\qquad D(b)=\frac{(L+3b)^2}{3nL}.
+\end{equation}
+We show that the negative of the derivative in
+Proposition~\ref{threetest} has the sign both of $T_{k,d}(s)$
+and of $T_{d,k}(\pi^2/s)$. Thus it suffices to prove positivity
+for $s\ge\pi$, uniformly in the two indices.
+
+Write a lattice vector as $\Pi z$, identifying integer vectors
+modulo common shifts. Let $a,b$ be the sums in the first three
+and the last $L$ coordinates. Then $a+b\equiv0\bmod k$.
+Choose $a=-1,0,1$ by the common shift. The first three
+coordinates of the displacement $q-\Pi z$ have sum
+\[
+                 Y=3(a+b)/n-a .
+\]
+It is also the pairing of the displacement with $u$. The first
+block before projection has entries $1/3-z_1,1/3-z_2,1/3-(1+z_3)$.
+Thus by centering each block the image mass for these sums equals
+\[
+             e^{-snY^2/(3L)}H_3(1+a)H_L(b).
+\]
+In the first moment we can subtract $H_3(1)$ from $H_3(1+a)$
+because $(a,b)\mapsto(-a,-b)$ reverses $Y$.
+Only $a=-1$ remains, with multiplier
+$H_3(0)-H_3(1)>0$ by Lemma~\ref{order}, and $nY=L+3b$.
+
+For the Fourier sum use the dual lattice and set $s'=\pi^2/s$.
+Now $a+b\equiv0\bmod d$. The frequency $\Pi z$ has phase
+$a/3\bmod1$ at $q$ and pairs to $-Y$ with $u$. The block
+masses are $H_3(a)H_L(b)$ at $s'$, with the same Gaussian in
+$Y$ at that parameter. The negative derivative introduces
+$-Y\sin(2\pi a/3)$ up to a positive factor. Opposite terms
+agree and $a=0$ contributes nothing. Keeping $a=-1$ gives
+exactly the other sign assertion.
+
+\subsection*{Two bounds for a block}
+For the rest of the proof take $s\ge s_0=157/50$, $z=e^{-s}<1/23$
+and $\beta=101/100$. Use the coefficients
+\[
+       C_m(j)=[X^j]\left(\sum_{i\in\Z}z^{i^2}X^i\right)^m,
+       \qquad H_m(j)=z^{-j^2/m}C_m(j).
+\]
+For $1\le a\le r\le L/2$ we have
+\begin{align}
+ \frac{H_L(r)}{H_L(a)}
+ &\le \frac{\binom Lr}{\binom La}\,\beta^{r-a}
+          e^{-s(r-a)(1-(r+a)/L)}, \label{binratio}\\
+ \frac{H_L(0)}{H_L(1)}
+ &\le (1/L+3z/2)e^{s(1-1/L)} . \label{zeroratio}
+\end{align}
+
+To prove the first bound, $C_m$ is log concave. Indeed for a
+positive log concave sequence $c$, the matrix $(c(i-j))_{i,j\in\Z}$
+has nonnegative minors of order two by comparison of successive
+ratios. This property passes to products by expanding each minor
+over ordered index pairs, with absolute convergence here. Start with
+$z^{i^2}$. Since $C_m(m-j)=z^{m-2j}C_m(j)$ by $i\mapsto1-i$,
+$z^{-j} C_m(j)$ is symmetric about $m/2$ and log concave.
+In particular for $D_j=C_{L-1}(j)$,
+\[
+       D_{r-1-i}\le z^{-i}D_{r-1}\qquad(i\ge0,\quad r\le L/2).
+\]
+Count the sum of the $L$ entries, or $L$ minus that sum, by
+symmetry. With $\xi=z^2$ we obtain
+\begin{align*}
+ r C_L(r)
+ &=L\sum_i i z^{i^2}D_{r-i}
+ \le LzD_{r-1}\sum_{i\ge1}i\xi^{i-1},\\
+ (L-r+1)C_L(r-1)
+ &=L\sum_i(1-i)z^{i^2}D_{r-1-i}
+ \ge LD_{r-1}\left(1-\sum_{i\ge2}(i-1)\xi^{i-1}\right).
+\end{align*}
+Here $i^2-i\ge 2(i-1)$ for $i\ge2$. Dividing gives the extra
+factor $(1-3\xi+\xi^2)^{-1}<\beta$. Multiply the successive
+bounds and restore the Gaussian to get \eqref{binratio}.
+
+For \eqref{zeroratio} set $b_m=C_m(1)/C_m(0)$. The coefficients
+are even and nonincreasing for nonnegative indices. Keeping two
+terms in the numerator and using $2\sum_{i\ge1}z^{i^2}<2.01z$
+in the denominator gives
+\[
+ b_{m+1}\ge\frac{b_m+z}{1+2.01zb_m}.
+\]
+This increasing map takes $x/(1+1.5x)$ to at least
+$(x+z)/(1+1.5(x+z))$ for $x\ge0$, by cross multiplication.
+Starting with $b_1=z$ gives \eqref{zeroratio}.
+
+\section{Sign of the progression}\label{signproof}
+
+We prove \eqref{progression} is positive. For large $L$ we compare
+the negative terms near each multiple of $L$ with positive terms
+near zero. The other negative terms have exponentially small block
+mass. At the remaining ranks we give a finite rational estimate.
+
+\subsection*{Large blocks}
+Suppose $L\ge140$. After dividing the sum by $L$, the unsigned
+weights multiplying $H_L(b)$ are
+\[
+ w(x)=x e^{-s x^2/(3p)},\qquad x=|1+3b/L|,
+                  \qquad p=n/L\in[1,143/140].
+\]
+Write $P$ for the entire positive part of this divided sum.
+In particular $P\ge w(p)H_L(1)$.
+
+First take a negative term with $b=-jL+c$, $j\ge1$,
+$0<|c|<L/6$. Compare it to the positive index
+\[
+          b'=1-k\lfloor(|c|+1)/k\rfloor.
+\]
+Then $1\le|b'|\le |c|$ and $1/2\le1+3b'/L\le p$.
+Thus $H_L(b)\le H_L(b')$ and $w(1+3b'/L)\ge w(p)$.
+For the latter use unimodality, $w(1/2)>w(1)$ and decrease
+above one. For each $j$ and each sign of $c$, at most one
+term maps to each $b'$ since $c$ lies in a single residue class
+modulo $k$.
+
+For $j=1$ and positive or negative $c$ respectively, the ratios
+of unsigned weights are bounded by
+\[
+       w(3/2)/w(p)<.43,\qquad w(2)/w(p)<.10 .
+\]
+Indeed both ratios decrease with $s$ and increase with $p$
+in the stated ranges. The case $j=1,c=0$ requires $k=2$,
+since $-L\equiv3\bmod k$. Compare this index with $b'=-1$.
+Since $D(-L)-D(-1)=1-1/L$, \eqref{zeroratio} gives ratio
+at most $2L(1/L+3z/2)/(L-3)<.15$ including the masses.
+
+For $j\ge2$ send $c=0$, when present, to $b'=1$ and allow
+the loss $H_L(0)/H_L(1)\le e^s$. With $v_j=3j-3/2$ the total
+relative to $P$ for these $j$, including all $|c|<L/6$, is at most
+\[
+ 3\sum_{j\ge2}e^s w(v_j)/w(p)
+ \le 3\sum_{j\ge2} v_j e^{4.3-v_j^2}<.001.
+\]
+Use $s=s_0$ for the maximum, $s_0/(3p)>1$ and successive
+ratio below $1/2$ in the last sum.
+
+It remains to treat distances $r=\operatorname{dist}(b,L\Z)\ge L/6$.
+We claim that
+\begin{equation}\label{smallmass}
+ \sum_{L/6\le r\le L/2} H_L(r)
+ \le 4.4 H_L(1)\exp\big(-.033L-(s-s_0)L/14\big).
+\end{equation}
+In \eqref{binratio} take $a=\lfloor L/16\rfloor$ and
+$r_0=\lceil L/6\rceil$. For $t\in(0,1)$ put
+\[
+ f(t)=-t\log t-(1-t)\log(1-t)+t\log\beta-s_0 t(1-t).
+\]
+Then
+\[
+ \log(H_L(r_0)/H_L(1))
+ \le L(f(r_0/L)-f(a/L))-(s-s_0)L/14.
+\]
+Indeed $H_L(a)\le H_L(1)$, and in the binomial ratio
+$\log((L-i+1)/i)$ is at most the integral of $\log((L-x)/x)$
+from $i-1$ to $i$ for $i\le L/2$. Use convexity and the value at
+the midpoint. The change in $t(1-t)$ is at least
+$5/36-15/256>1/14$.
+On $[.055,1/16]$ the function $f$ is concave with both endpoint
+values above $.05$. It decreases on $[1/6,.18]$ and $f(1/6)<.017$.
+These intervals contain $a/L$ and $r_0/L$, respectively.
+
+For $r_0<i\le L/3$, the next ratio $H_L(i)/H_L(i-1)$ is below
+$3/4$. In \eqref{binratio} bound it, with $t=i/L$, by
+\[
+        \frac{71}{70}\beta\frac{1-t}{t}e^{-s_0(1-2t)} .
+\]
+Its logarithm is convex on $[1/6,1/3]$, so check the endpoints.
+Sum the geometric bound and use monotonicity past $L/3$. The
+factor is at most $4+L(3/4)^{L/6-2}<4.4$, proving \eqref{smallmass}.
+
+For each such $r$, write $b=-jL\pm r$. In the negative part
+there are at most three indices for $j=0,1$ together.
+At $s_0$, $\max w/w(p)\le e^{1.07}/\sqrt{2e}<1.3$.
+For $j\ge2$, $x\ge3j-5/2$. The extra ratios sum to less than
+$.001$ by $w(x)/w(p)\le x e^{1.07-x^2}$ at $s_0$.
+As $s$ increases the ratios grow by at most $e^{(s-s_0)p/3}$,
+absorbed by \eqref{smallmass}. Thus the rest of the negative part
+is at most $4\cdot4.4 e^{-.033L}P<.18P$.
+Adding the bounds gives strictly less than $P$.
+
+\subsection*{The finite range}
+For $10\le n\le142$ normalize the unsigned terms of
+\eqref{progression} by the positive term with index
+$h=-1$ for $k=2$, $h=1$ otherwise.
+Use $s\ge s_0$ for $k\ge3$. For $k=2$ use either $s_0\le s\le4$
+or $s\ge4$. Write $v$ for the lower endpoint in use. A lower
+bound $B$ on the positive sum after normalization is one,
+except for $k=2$ on $[s_0,4]$, where the additional term with
+index $1$ gives
+\[
+                   B=1+\frac{n}{n-6}e^{-16/n}.
+\]
+
+For $-2L<b<-L/3$ in the progression put $r=\operatorname{dist}(b,L\Z)$.
+When $r\ge1$, set $a=\min(r,\max(1,\lfloor L/16\rfloor))$ and take
+\[
+ G=D(b)-D(h)+(r-a)(1-(r+a)/L),
+ \qquad M=\beta^{r-a}\binom Lr\Big/\binom La.
+\]
+When $r=0$ take
+\[
+          G=D(b)-D(h)-1+1/L,\qquad M=1/L+3e^{-v}/2.
+\]
+Every $G$ so obtained is nonnegative. Thus by
+\eqref{binratio}--\eqref{zeroratio} the normalized term is at most
+\[
+                  R_b=\frac{|L+3b|}{L+3h}M e^{-vG}.
+\]
+For $b=-2L-i$, $i\ge0$, use $H_L(0)/H_L(1)\le e^s$.
+The normalized tail is at most
+\[
+ \frac{35}{4}e^{-s_0(35/6-10/21-1)}
+             \sum_{i\ge0}(1+.09i)(.81)^i < 10^{-4},
+\]
+since $D(-2L-i)\ge35/6+10i/142$ and $D(h)\le10/21$.
+
+Here are the finite comparisons. The last two columns give
+the worst pair in the calculation and a strict upper bound
+for $(10^{-4}+\sum R_b)/B$.
+\[
+\begin{array}{c|c|r|c|c}
+ k & s & \#(k,d)&(k,d)&\text{bound}\\ \midrule
+ 2 &[s_0,4]&67&(2,5)&.953\\
+ 2 &[4,\infty)&67&(2,5)&.949\\
+ \ge3 &[s_0,\infty)&371&(3,47)&.926
+\end{array}
+\]
+To reproduce the table, loop over $2\le k\le71$ and
+$2\le d\le\lfloor142/k\rfloor$, omitting $kd<10$.
+Start at $b=1-k$ and subtract $k$ until $b\le-2L$, skipping
+$b\ge-L/3$. Check $G\ge0$ and add $R_b$. For $x\ge0$ replace
+$e^{-x}$ in each upper bound by
+$(\sum_{i=0}^{16}(x/16)^i/i!)^{-16}$ and round each resulting
+$R_b$ up to a multiple of $10^{-12}$. Use the Taylor polynomial
+of degree 15 for $e^{-16/n}$ in the lower bound.
+This proves Proposition~\ref{threetest}.
+
+\subsection*{A second finite calculation}
+There is also a check of the finite range directly from
+\eqref{progression} without the block ratio estimates.
+This gives a separate way to reproduce the signs.
+Set $E=4/3$ for $k\ge3$, $E=4/3-4/n$ for $k=2$.
+After division by $z^E$ the term at $b$ is
+\[
+ (L+3b) z^{D(b)+r(1-r/L)-E}
+ [X^r]\left(\sum_{i\in\Z} z^{i(i-1)}X^i\right)^L ,
+ \qquad r=\operatorname{dist}(b,L\Z).
+\]
+Keep only $-4L\le b\le1$. All higher terms are positive.
+All displayed powers are nonnegative in this range, checked
+by rational comparison in the same loop. On the 24 equal
+subintervals of $[0,1/23]$ take the left endpoint for each
+positive term and the right endpoint for each negative term.
+This works because the polynomial factors have nonnegative
+coefficients.
+
+Retain $|i|\le8$. For $z\le Z=.044$ the error in any coefficient
+is below $10^{-50}$ by the bound
+\[
+    139\,\frac{2Z^{72}}{1-Z}
+             \left(2+\frac{2Z^2}{1-Z^2}\right)^{138}.
+\]
+The omitted negative tail is below $10^{-25}$.
+Indeed $D(-4L)-E>26$, successive distances squared increase by
+at least $22/142$ when $b$ decreases one unit, and
+$H_L(b)\le H_L(0)\le(1+2Z/(1-Z))^{139}$. Sum the resulting
+geometric bound with linear factor $11L+3i$ for $i\ge0$,
+using $1/23$ for $z$ in the powers from $D-E$.
+The resulting lower bound for $T_{k,d}(s)/z^E$ exceeds 12 in
+all $438\cdot24$ comparisons.
+
+\section{The remaining small lattices}\label{smallints}
+
+For $n=4$ the map of Section~\ref{Adual} sends $\Lambda_{2,2}$
+to $\Z^3$, since adding a projected pair adds a unit vector
+to $D_3$. Similarly, $D_4^+$ has an orthonormal basis of half
+vectors. Use the four rows of the order-four Hadamard matrix
+with positive first row and column, divided by two, and note
+the covolume is one.
+
+For $(n,k)=(8,4),(9,3)$ the lattice $\Lambda_{k,d}$ is $E_7,E_8$,
+respectively. To see this use $e_i-e_{i+1}$ for $1\le i\le n-2$
+and the negative of the projection of the indicator of the first
+$k$ entries. The added vector has squared length two and attaches
+at node $k$ of the chain. The determinants are $2,1$, respectively,
+equal to $n/d^2$, so the generated sublattice is the whole lattice.
+Taking duals covers $(n,k)=(8,2)$ as well.
+
+For $n=6$ take the following $q,u$ to prove
+$\langle u,\grad\Theta_s(q)\rangle>0$.
+\[
+\begin{array}{c|c|c}
+ k&6q&6u\\ \midrule
+ 2&(3,1,0,0,-1,-3)&6q\\
+ 3&(2,2,-4,0,0,0)&(2,2,2,-2,-2,-2)
+\end{array}
+\]
+For $k=2$ the top two and top four sums equal $2/3$, and the
+spread is one, so the segment to $q$ minimizes.
+For $k=3$ the top three sum to $2/3<3/4$, so the line test
+in Section~\ref{inter} still applies with $u$ twice the direction
+there. The derivative sign differs from that in higher dimensions.
+
+Use the image and frequency sums of Section~\ref{typeE}, with
+linear factors $\langle\lambda-q,u\rangle$ and
+$-\langle\mu,u\rangle$ respectively, the latter multiplied by
+$\sin(2\pi\langle\mu,q\rangle)$. Use the same cutoffs and switch.
+The tail estimates apply since the covolumes $\sqrt6/d$ and their
+reciprocals are at most $\sqrt3$, $|u|<1$, and the minimum lengths
+are at least one. For the latter, the shortest projected integer
+vector in each nonzero class of sum $j$ modulo six has squared
+length $j(6-j)/6$ with $2\le j\le4$.
+
+In each sum factor out the exponential at the first nonzero
+coefficient, of squared length $e$. Write the remaining polynomial
+in $x=e^{-\delta s}$ or $e^{-\delta\pi^2/s}$. In the frequency
+rows also factor out $\sqrt3/2$, the only nonzero absolute sine.
+The column $c$ gives the constant coefficient. The last column
+bounds the polynomial from below after dropping all positive
+nonconstant terms and replacing $x$ by its upper bound $U$.
+\[
+\begin{array}{c|c|r|c|c|c|c|c}
+ k&\text{sum}&\#&e&\delta&U&c&\text{lower bound}\\ \midrule
+ 2&\text{image}&368&5/9&1/3&1/4&1/9&.039\\
+ 2&\text{frequency}&1703&3/2&1/2&17/50&2/3&.395\\
+ 3&\text{image}&237&5/6&1/6&1/2&1&.562\\
+ 3&\text{frequency}&2343&4/3&1/3&1/2&4&.993
+\end{array}
+\]
+For the enumeration of Section~\ref{typeE} use the basis
+$\Pi(k e_1),e_i-e_1$ with $2\le i\le5$ for the image lattice,
+and replace $k$ by $6/k$ for the frequencies.
+Indeed fix the last integer entry to be zero by a common shift.
+Use the coordinates of $q$ in the first basis as the image center.
+The bounds after restoring the sine exceed $3/100$ before the
+tail of $1/100$. This finishes Theorem~\ref{dual}.
+
+\subsection*{Consequences for positive mixtures}
+For each component excluded in Theorems~\ref{root} and~\ref{dual},
+the test uses either a strictly
+positive radial derivative or a nonzero line derivative of fixed
+sign in \eqref{line}. The proof applies also to nonzero positive integrals
+over heat times when the kernel is finite and differentiable off
+the pole and the line derivative can be taken under the integral.
+For products take the other factors at the pole. Their values are
+positive and have zero spatial gradient. In particular the same
+classification holds off the pole for the integral kernels of
+$(-\Delta)^{-\gamma}$ on mean-zero functions, for every $\gamma>0$.
+Use the integral in Section~7 with extra weight
+$t^{\gamma-1}/\Gamma(\gamma)$. The same convergence argument applies.
+In the positive cases one integrates strict differences between
+distinct positive distances on a minimizing segment.
+
+\section*{Reproducibility}
 The accompanying verification code is from revision
 \texttt{3ea4277881e1} of
 \begin{center}
@@ -675,7 +1767,37 @@ checks the constants by rational arithmetic and compares
 direct and dual enclosures at 330 points. The proofs use neither
 program.
 
-\begin{thebibliography}{9}
+The programs for Sections~\ref{A}--\ref{Edual} are at revision
+\texttt{0c23cbe4d69b}.
+The image and dual computations in \path{verify/audit_flat_edges.py}
+check $1071$ derivatives in type $A$ and $198$ in type $D$,
+including the predicted symmetry zeros. The proofs in those sections
+are analytic. For Section~\ref{typeE},
+\path{verify/check_flat_roots.py} carries out the rational calculation
+above. As a second calculation, \path{verify/audit_flat_roots.py}
+enumerates dominant weights and their reflection orbits, retaining
+the integral simple-root coordinates for the images. It checks the
+polynomials by interval evaluation and bounds the tails by successive
+circle sums. A third check in \path{verify/check_flat_parity.py}
+uses products of one-variable sums in integral and half-integral
+coordinates of $E_8$ with a parity restriction. The three calculations
+also cover Section~\ref{Edual}, using \path{verify/check_flat_duals.py},
+\path{verify/audit_flat_duals.py} and the same parity program.
+The first checks the numerical bounds of Section~\ref{Adual}.
+The second adds 460 sample tests of the classical cases.
+
+For Sections~\ref{inter}--\ref{smallints}, revision
+\texttt{36ce9fd56141} includes \path{verify/check_flat_intermediate.py}
+for the constants and both tables. As a separate finite proof,
+\path{verify/audit_flat_intermediate.py} encloses
+\eqref{progression} on 24 intervals of $0\le e^{-s}\le1/23$
+for each of the 438 pairs, directly from products of one-variable
+series. It also checks the rank-five polynomials by coordinate
+products. The comparison in \path{verify/audit_flat_exchange.py}
+uses both full lattice sums and both progressions at sample times,
+including vanishing tests in dimensions seven and eight.
+
+\begin{thebibliography}{99}
 \bibitem{B}C. Bachoc, P. Moustrou, F. Vallentin and M.~C. Zimmermann,
 \href{https://doi.org/10.1017/fms.2026.10169}{\emph{Polarization of lattices:
 stable cold spots and spherical designs}},
@@ -684,6 +1806,12 @@ Forum Math. Sigma \textbf{14} (2026), e25.
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
 Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
 \href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{C}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/classification.pdf}{\emph{Geodesic heat kernel monotonicity on compact symmetric spaces}},
+revision \texttt{9264392} (2026), Sections 4--7.
+\bibitem{X}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
+revision \texttt{78782b8} (2026), Sections 2--4 and 8.
 \bibitem{R}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
 revision \texttt{7ef6707} (2026), Sections 2 and 5.
@@ -691,6 +1819,9 @@ revision \texttt{7ef6707} (2026), Sections 2 and 5.
 \emph{Classification of critical points of heat kernels on flat
 tori and Riemann theta functions}, preprint, version 3 (2026).
 \href{https://arxiv.org/abs/2611.19067}{arXiv:2611.19067}.
+\bibitem{Et}P. Etingof,
+\href{https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf}{\emph{Lie groups and Lie algebras}},
+MIT OpenCourseWare, 18.745 (2020), Lecture 23.
 \bibitem{LWZ}C.-G. Long, J. Wei and W. Zou,
 \href{https://journals.sns.it/index.php/annaliscienze/article/download/6900/2358}{\emph{The classification of critical points of heat kernel on tori
 and application to elliptic equation and Mueller--Ho conjecture}},
