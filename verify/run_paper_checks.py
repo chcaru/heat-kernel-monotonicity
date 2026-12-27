@@ -78,6 +78,9 @@ CHECKS = {
         "check_flat_intermediate",
         "audit_flat_intermediate",
         "audit_flat_exchange",
+        "check_flat_coordinates",
+        "audit_flat_coordinates",
+        "audit_flat_codes",
     ),
     "short-rises": (
         "check_short_rises",

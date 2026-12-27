@@ -580,13 +580,14 @@ def flat_tables(logs):
     from fractions import Fraction as F
     from math import comb
 
+    import check_flat_coordinates as axes
     import check_flat_duals as star
     import check_flat_roots as root
 
     paper = read(ROOT / "paper/flat-surfaces.tex")
     part = paper.split(r"\label{typeE}", 1)[1]
     arrays = re.findall(r"\\begin\{array\}\{[^}]*\}(.*?)\\end\{array\}", part, re.S)
-    check(len(arrays) == 8, "missing or repeated flat table")
+    check(len(arrays) == 10, "missing or repeated flat table")
 
     def data(i):
         body = arrays[i].split(r"\midrule")[-1].strip().rstrip(".")
@@ -648,7 +649,18 @@ def flat_tables(logs):
         ["3", r"\text{image}", "237", "5/6", "1/6", "1/2", "1", ".562"],
         ["3", r"\text{frequency}", "2343", "4/3", "1/3", "1/2", "4", ".993"],
     ], "A5 coefficients and counts")
-    print("Five exceptional polynomials, Bernstein minima, frequency and type A tables agree")
+    limits = re.search(r"minima of these lower bounds exceed, in row order,\s*\$([^$]+)\$",
+                       part)
+    check(limits, "coordinate table lower bounds")
+    lower = numbers(limits[1])
+    check(len(lower) == len(data(9)) == 4, "four coordinate ranges")
+    displayed = []
+    for span, a, b in data(9):
+        lo, hi = numbers(span.strip("{}[]"))
+        displayed.append((100*lo, 100*hi, 1000*F(a), 1000*F(b)))
+    check(displayed == list(axes.ROWS), "coordinate constants in the printed table")
+    check(lower == numbers("1.0112,1.1557,1.1779,1.0808"), "rounded coordinate bounds")
+    print("Five exceptional polynomials, Bernstein minima, frequency, type A and circle tables agree")
     if not logs:
         return
     for label, v in minima.items():
@@ -666,7 +678,23 @@ def flat_tables(logs):
     check("10512 intervals for 438 pairs" in read(logs / "audit_flat_intermediate.log")
           and "1796 comparisons" in read(logs / "audit_flat_exchange.log"),
           "second calculation and duality samples")
+    run = read(logs / "check_flat_coordinates.log")
+    results = rows(r"^(\d+)\.\.(\d+) A=(\d+) B=(\d+) min>(\d+)/100000 at j=(\d+)", run)
+    check(len(results) == 4, "expected four coordinate comparisons")
+    for i, (a, b, A, B, bound, j) in enumerate(results):
+        # The log records a strict lower bound, rounded down to five places.
+        check((a, b, A, B) == displayed[i] and F(bound, 100000) >= lower[i]
+              and 50 <= j <= 399, "computed circle bounds")
+    calc = read(logs / "audit_flat_coordinates.log")
+    boxes, direct = capture(r"(\d+) boxes, minimum exceeds (\d+)/10000", calc)
+    samples = sum(map(int, re.findall(r"(\d+)(?: derivative)? comparisons", calc)))
+    cases, = capture(r"sets through rank five: (\d+)", read(logs / "audit_flat_codes.log"))
+    check(direct > 10000 and (boxes, samples, cases) == (1188000, 924, 2068),
+          "independent Fourier proof and sample counts")
+    check(r"$1{,}188{,}000$ boxes" in text and "924 choices" in text
+          and "2068 sets" in text, "printed circle and code counts")
     print("The progression estimates and five exceptional minima match the recorded output")
+    print("All four rows, 1188000 boxes, 924 comparisons and 2068 binary sets match the logs")
 
 
 def pieri_transcript(logs):
