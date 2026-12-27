@@ -2,12 +2,15 @@
 
 [Paper](../paper/short-rises.pdf) · [Source](../paper/short-rises.tex) · [Interval verification](../verify/check_short_rises.py) · [Numerical diagnostics](../verify/audit_short_rises.py)
 
-All theorems in this paper have analytic proofs. The geometric
+The general results have analytic proofs. The SU(4) interval in
+Proposition 8.3 also uses finite rational certificates. The geometric
 hypotheses include compactness and simple connectivity. The proof uses
 the action fixing both endpoints on the set of shortest geodesics.
 Several competing orbits can occur on a quotient.
 [Sections 7 and 8](../paper/short-rises.pdf#page=10) also have
-[Lean statements](../lean/CommonStatement.lean) on SU(n).
+[Lean statements](../lean/CommonStatement.lean) on SU(n), including
+the [order classification](../lean/DegreeStatement.lean) and
+[joint regularity](../lean/RegularityStatement.lean).
 
 ## The order of the quantifiers
 
@@ -108,16 +111,34 @@ with comparison points allowed to move on the rays.
 the short-time control for positive mixtures from decay of values.
 [Proposition 7.2](../paper/short-rises.pdf#page=12) gives the exact
 class of positive measures for absolute convergence away from the pole.
-The proof uses exponential decay through two derivatives. For necessity
-it suffices to test arbitrarily close to the pole at small times and
-a single fixed pair at large times. For every β > 0 the centered
+Even if both points move, absolute convergence along one sequence
+of distinct pairs approaching one point on the diagonal suffices.
+For a nonzero positive measure and time-dependent subtraction $ρ$,
+the exact conditions are
+
+* $\int_{(0,1)}e^{-b/t}\,d\nu<\infty$ for every $b>0$,
+* $\int_{[1,\infty)}e^{-t(n^2-1)/n}\,d\nu<\infty$, and
+* $\rho-\mathbf 1_{[1,\infty)}\in L^1(\nu)$.
+
+A maximum principle on a complex half disk gives a holomorphic
+extension in exponential charts and hence joint real analyticity
+off the diagonal. In degrees two and three these mixtures decrease
+strictly on all shortest rays when comparing positive radii. All
+higher degrees have an interval of strict increase.
+
+[Proposition 7.3](../paper/short-rises.pdf#page=13) gives the
+remaining test. Exactly when $\int_{(0,1)}t^{-(n^2-1)/2}\,d\nu$
+is finite, the integral extends continuously and has a unique
+maximum at its pole. Otherwise it tends to positive infinity as
+the distance between the points tends to zero. For every β > 0 the centered
 Mellin kernel is integrable with mean zero. Its action on each positive
 eigenmode is multiplication by the inverse β power of the eigenvalue.
 For β = 1 it satisfies the Green identity on all intrinsic C² tests.
-The formalization includes the integral identities, the exact convergence
-test and the common-interval criterion. The fixed-ray derivative theorem
-on general spaces, the full regularity result and the sharp asymptotics,
-including persistence, have written proofs.
+The continuous range is exactly β > (n²−1)/2. Equality belongs to
+the divergent range. The formalization includes the integral identities,
+both convergence tests, analyticity, the degree classification and the
+common-interval criterion. The fixed-ray derivative theorem on general
+spaces, persistence and the sharp asymptotics have written proofs.
 
 ## A list independent of the time cutoff and the measure
 
@@ -143,13 +164,13 @@ the exceptional coordinate first. Inversion does not change heat.
   prescribes any $u_k>0$ tending to zero, widths $0<v_k\le1$ work
   in this sense exactly when $v_k/u_k\to0$.
 
-[Theorem 8.1](../paper/short-rises.pdf#page=13) includes the analogous
+[Theorem 8.1](../paper/short-rises.pdf#page=14) includes the analogous
 criterion for each $1\le j<m/2$. Lean proves sufficiency for $j=1$.
 The proof of necessity tests one sufficiently small fixed time on a
 subsequence. The radial curvature at the foot grows like $t^{-2}$
 in the logarithm while the edge slope stays bounded.
 
-[Theorem 8.2](../paper/short-rises.pdf#page=14) gives the first two
+[Theorem 8.2](../paper/short-rises.pdf#page=15) gives the first two
 terms of the time at which the whole interval acquires positive
 derivative, uniformly as $u,v/u\to0$ on a fixed edge. The leading
 time is the positive solution of
@@ -161,7 +182,7 @@ expansion.
 
 For $n=4$, $k=11$ gives the exact ray used in
 [Proposition C.7](../paper/su-projections.pdf#page=42).
-[Proposition 8.3](../paper/short-rises.pdf#page=16) determines
+[Proposition 8.3](../paper/short-rises.pdf#page=17) determines
 when the entire interval $[143/144,1]$ is strictly increasing.
 There is one threshold
 
@@ -186,7 +207,7 @@ python verify/audit_su4_onset.py
 
 For the mathematical proofs in Lean, follow the
 [build instructions](../lean/README.md) and run
-`python verify/check_common_ray.py --fresh`.
+`python verify/check_analytic_mix.py --fresh`.
 
 ### Enclosures on rational rays
 

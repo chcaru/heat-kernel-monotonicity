@@ -56,9 +56,13 @@ sufficiently early rise persists at all later times. We give
 one explicit sequence of rays and intervals that works eventually
 for each positive lower time bound and for each nonzero positive mixture
 converging absolutely off the pole, including the Green kernel.
-We determine the onset time to two terms. Lean proofs cover the
-common-interval criterion, the explicit sequence and the mixture
-results on $\SU(n)$.
+We determine the onset time to two terms. On $\SU(n)$ for $n\ge2$,
+absolute convergence along one sequence approaching the diagonal
+implies joint real analyticity off it. A single inverse moment
+decides between continuity and divergence at the pole. The mixture
+decreases along every minimizing segment at positive radii precisely
+in degrees two and three. Lean proofs cover the common-interval
+criterion, the explicit sequence and these mixture results.
 \end{abstract}
 \maketitle
 
@@ -901,34 +905,112 @@ $\int D_Xk_s(x)D_Xk_s(gx)\,dx$. Square, use Cauchy--Schwarz
 against Haar probability and apply \eqref{eq:gradient} twice.
 The remaining integral is $\int k_s(x)k_s(gx)\,dx=k_t(g)$.
 
+\subsection{A local convergence test}
+The next result includes degrees two and three. Only the
+subtraction may have either sign.
+
 \begin{proposition}\label{prop:exact}
-For a positive Borel measure $\nu$ on $(0,\infty)$, the integral
-defining $H$ in Corollary~\ref{cor:mix} converges absolutely
-at every $x\ne o$ if and only if
+On $\SU(n)$, $n\ge2$, let $\nu$ be a nonzero positive Borel
+measure on $(0,\infty)$ and $\rho$ a real function of time.
+For
+\[
+ H_\rho(a,x)=\int_0^\infty\big(K_t(a,x)-\rho(t)\big)\,d\nu(t)
+\]
+the following three conditions are equivalent.
+\begin{enumerate}
+\item It converges absolutely along some sequence of pairs
+$(a_i,x_i)$ with $a_i\ne x_i$ tending to a point on the diagonal.
+\item It converges absolutely at every pair $a\ne x$.
+\item $\rho-\mathbf 1_{[1,\infty)}\in L^1(\nu)$ and
 \begin{equation}\label{eq:envelope}
  \int_{(0,1)} e^{-b/t}\,d\nu(t)<\infty\quad\text{for every }b>0,
  \qquad \int_{[1,\infty)}e^{-\lambda t}\,d\nu(t)<\infty .
 \end{equation}
-In this class $H$ is twice continuously differentiable off the pole,
-and has a rise if $\nu\ne0$.
+\end{enumerate}
+Under these conditions $H_\rho$ is jointly real analytic off the
+diagonal. For each pole $a$, in degrees two and three it decreases
+strictly along every minimizing segment from $a$, comparing positive
+radii. In every higher degree it increases on an open interval of
+a minimizing segment from $a$.
 \end{proposition}
 \begin{proof}
-On compact sets away from the pole the heat kernel is
-$O(e^{-c/t})$ near zero for some $c>0$, by \cite[Theorem 3.5]{L}.
-The diagonal grows only polynomially. Thus \eqref{eq:gradient}
-and \eqref{eq:curv} give the same conclusion with a smaller $c$
-through two derivatives. Indeed one may polarize the second
-derivative along geodesics to recover the Hessian. At infinity
-use the $C^2$ estimate in Section~\ref{sec:persist}. This proves
-sufficiency, and the proof of Corollary~\ref{cor:mix} applies.
+By translation the samples $a_i^{-1}x_i$ are distinct from $1$
+and tend to $1$. We first prove necessity from these samples alone.
+Fix one sample $x$. Given $b>0$, take
+$0<c<\min(4b,d(1,x)^2)$ and another sample $y$ with $d(1,y)^2<c$.
+By \eqref{eq:varadhan}, $e^{c/(4t)}(k_t(y)-k_t(x))\to+\infty$.
+Thus $k_t(y)-k_t(x)\ge e^{-b/t}$ for $0<t<a$ with $0<a\le1$.
 
-Conversely, for any $b>0$ take $x$ with $0<d(o,x)^2<4b$.
-By \eqref{eq:varadhan} and positivity, $K_t(o,x)$ dominates a
-positive multiple of $e^{-b/t}$ on $(0,1)$. For $t\ge1$, choose
-two points $x,y$ off the pole on the rising interval of
-Theorem~\ref{thm:common} for $\tau=1$. The difference
-$K_t(o,y)-K_t(o,x)$ dominates a positive multiple of $e^{-\lambda t}$.
-The subtractions cancel, proving necessity.
+For $t\ge a$ the function
+$e^{\lambda t}(k_t(z)-k_t(x))$ extends continuously to the
+product of $[a,\infty]$ with the group. Its value at infinity is
+a positive multiple of $\Re\tr(z-x)$, by the first modes as in
+Section~\ref{sec:persist}. The multiplier is $n$ in degree two,
+where the defining representation is self-dual, and $2n$ otherwise.
+At $z=1$ this extension is strictly positive, including at finite
+times. Indeed $k_t(1)-k_t(x)$ is half the squared $L^2$ distance
+of $k_{t/2}$ from its translate by $x$. Equality would force the
+defining Fourier coefficient, a nonzero scalar matrix, to be
+fixed by multiplication by $x$. Compactness therefore gives a
+sample $z$ with $k_t(z)-k_t(x)\ge C e^{-\lambda t}$ for all
+$t\ge a$, $C>0$. Both differences are integrable. This proves
+\eqref{eq:envelope}, including finite mass on $[a,1]$.
+
+Conversely \eqref{eq:envelope} gives absolute convergence of $H$
+in Corollary~\ref{cor:mix} everywhere off the pole. On compact sets
+there the heat kernel is $O(e^{-c/t})$ at zero for some $c>0$ by
+\cite[Theorem 3.5]{L}. At infinity use the first-mode estimate.
+Thus comparison at $x$ also forces the stated condition on $\rho$,
+which changes $H$ only by a finite constant. This proves the
+equivalence. In the two lower degrees integrate the strict
+comparisons for each time \cite{CG}. For $n\ge4$, the argument
+of Corollary~\ref{cor:mix} applies since \eqref{eq:gradient}
+and polynomial growth on the diagonal give the same short-time
+estimate with a smaller $c$ for first derivatives. By
+\eqref{eq:curv} the same holds for second derivatives.
+
+Here is a proof for all orders at once. Fix $g\ne1$ and set
+$\delta=d(1,g)$, $r=\delta/4$. In the complexified Lie algebra
+use the holomorphic extension $k_t(g\exp Z)$ given by the character
+series. For a unit Lie algebra vector $Y$ the differential of a
+unitary representation with Casimir $\mu$ has operator norm at most
+$\sqrt\mu$ on $Y$. This follows by completing $Y$ to an orthonormal
+frame in the sum of squares. For real Lie algebra vectors $A,Y$,
+$|A|\le r$, $|Y|=1$, put
+\[
+ F(w)=k_t(g\exp(A+rwY)),\qquad w\in\C .
+\]
+In each representation the exponential has norm at most
+$e^{r|\Im w|\sqrt\mu}$. Indeed, differentiate the squared norm
+of a vector under the exponential with exponent scaled from zero
+to one. Only the Hermitian part contributes. This proves normal
+convergence on compact sets by comparison with the half-time
+series at the identity. It gives, for $|w|\le1$, $0<t\le1$,
+\[
+ |F(w)|\le e^{r^2/(2t)} k_{t/2}(1)
+               \le C_\delta e^{\delta^2/(16t)}.
+\]
+For $-1\le w\le1$ the distance to the pole is at least $\delta/2$,
+so the Gaussian bound gives $|F(w)|\le C_\delta e^{-\delta^2/(32t)}$.
+
+Write $q(w)=w^2-2iw$. Its real part is nonnegative on the
+diameter and at least one on the upper unit semicircle. Apply
+the maximum principle on the upper half disk to
+\[
+ F(w)\exp\big((1-3q(w))\delta^2/(32t)\big).
+\]
+Since $\Re q(is)\le1/4$ for $0\le s\le1/8$, we get
+\[
+ |k_t(g\exp(A+iB))|\le C_\delta e^{-\delta^2/(128t)}
+       \qquad (|A|\le r,\ |B|\le r/8).
+\]
+For $B\ne0$ take $Y=B/|B|$. On this same set the character
+series with the constant removed is $O(e^{-\lambda t})$ for
+$t\ge1$, by factoring out this exponential and using normal
+convergence at time one. Hence the integral extends holomorphically
+to a neighborhood of zero. Cauchy's formula justifies differentiation
+of every order under the integral. Composing with the real analytic
+map $(a,x)\mapsto a^{-1}x$ gives the two-point assertion.
 \end{proof}
 
 For example, $e^{1/\sqrt t}\,dt$ on $(0,1)$ satisfies
@@ -936,14 +1018,44 @@ For example, $e^{1/\sqrt t}\,dt$ on $(0,1)$ satisfies
 against this measure. No assignment of a value at the pole is
 needed for this result.
 
+\begin{proposition}\label{prop:pole}
+Assume the equivalent conditions of Proposition~\ref{prop:exact}.
+Write $N=n^2-1$. The integral converges absolutely on the diagonal
+if and only if
+\begin{equation}\label{eq:pole}
+        \int_{(0,1)} t^{-N/2}\,d\nu(t)<\infty .
+\end{equation}
+In this case it is continuous everywhere, and for each pole the
+unique global maximum occurs there. Otherwise $H_\rho(a,x)\to
++\infty$ as $d(a,x)\downarrow0$, with both points allowed to move.
+\end{proposition}
+\begin{proof}
+The part from $t\ge1$ is continuous by the uniform large-time
+estimate. On $(0,1)$ the subtraction is integrable. There are
+positive constants $c,C$ such that
+\[
+ 0<k_t(g)\le k_t(1),\qquad c\,t^{-N/2}\le k_t(1)\le C\,t^{-N/2}
+       \qquad(0<t\le1).
+\]
+Use the ordinary on-diagonal asymptotic \cite[Theorem 1.1]{L}
+and compactness away from time zero. This gives the equivalence.
+Dominated convergence gives continuity in the finite case, and
+the strict peak at every time gives uniqueness. In the infinite
+case apply Fatou's lemma to the nonnegative short-time integrand
+$k_t(a^{-1}x)$ as $a^{-1}x\to1$.
+\end{proof}
+
 \subsection{The integral identities}
 For $g\ne1$ put
 \[
  P_\beta(g)=\frac1{\Gamma(\beta)}
        \int_0^\infty t^{\beta-1}(k_t(g)-1)\,dt,\qquad\beta>0.
 \]
-Any value at the pole gives the same $L^1$ kernel. Its mean is
-zero. Indeed
+Taking $\rho=1$, Proposition~\ref{prop:pole} gives a continuous
+extension exactly for $\beta>(n^2-1)/2$. At and below this threshold
+the limit at the pole is $+\infty$, in particular for the Green
+kernel $\beta=1$. In either case any value at the single point
+gives the same $L^1$ kernel. Its mean is zero. Indeed
 $\int|k_t-1|\le2$ by unit mass, and the large-time bound is
 $O(e^{-\lambda t})$. Fubini therefore applies to any continuous
 test $f$. For $C^2$ tests the heat equation and integration by
@@ -959,7 +1071,7 @@ $\int P_\beta(a^{-1}x)f(x)\,dx=\mu^{-\beta}f(a)$.
 
 \section{An explicit list of rays}\label{sec:list}
 
-On an edge as in Section~\ref{sec:persist} put $p=j/m$ and use
+Return to $n\ge4$. On an edge as in Section~\ref{sec:persist} put $p=j/m$ and use
 the unit interval for the ray parameter. The data at index $k$
 are the endpoint $y(p-u_k)$ and the interval $[1-v_k,1]$.
 In particular the following choice uses only rational turns and
@@ -972,7 +1084,6 @@ $n=4$ and $k=11$, the edge parameter is $1/4$ and the test
 interval begins at $143/144$. We determine the threshold for
 that particular test in Proposition~\ref{prop:eleven}.
 
-\newpage
 \begin{theorem}\label{thm:list}
 Fix $1\le j<m/2$. Suppose $u_k>0$, $0<v_k\le1$ and $u_k\to0$. The following
 conditions are equivalent.
@@ -1046,7 +1157,6 @@ For $u>0$ and $v\ge0$ put
  \Phi=\frac{(1-\rho)S_0+\rho S_1}{2-\rho}.
 \end{equation}
 
-\newpage
 \begin{theorem}\label{thm:threshold}
 For $u$ and $v/u$ sufficiently small, the times with
 $f'_t(r,y_u)>0$ on the entire closed interval $[1-v,1]$
@@ -1377,7 +1487,8 @@ The rational checks for the early range and the bracket are in \path{verify/chec
 seven-point interpolation in each variable, exact through degree
 six. The character coefficients come from interlacing, and the
 elementary functions use Taylor bounds with outward rounding.
-A separate calculation in \path{verify/audit_su4_onset.py}
+
+The independent check in \mbox{\path{verify/audit_su4_onset.py}}
 uses the product rule, four Taylor bounds on $[L,13]$ and
 comparison with the first two terms beyond 13. It rechecks the
 crossing by both the image formula and the Jacobi--Trudi identity.
@@ -1391,18 +1502,28 @@ classical heat equation in \path{lean/MetricStatement.lean}.
 The verification covers Theorem~\ref{thm:common},
 \eqref{eq:varadhan}, \eqref{eq:gradient}, \eqref{eq:curv},
 Corollary~\ref{cor:mix}, the integral identities, the exact
-convergence criterion and the rise of Proposition~\ref{prop:exact}.
+convergence criterion for $H$ in high degree and its rise.
 It gives the sufficient direction of Theorem~\ref{thm:list}
 for $j=1$, including \eqref{eq:list}. The code uses the inverse
 diagonal matrix with the exceptional coordinate first.
-Run \texttt{python verify/check\_common\_ray.py --fresh}.
+The accompanying revision \texttt{966f9815d89a} adds
+\path{lean/DegreeStatement.lean} and \path{lean/SmallRanks/}.
+These give the local convergence criterion for arbitrary $\rho$
+and the degree classification on all isometric intervals.
+Revision \texttt{a3dfc560e6cb} includes
+\path{lean/RegularityStatement.lean} and \path{lean/AnalyticMix/}.
+It completes Propositions~\ref{prop:exact} and~\ref{prop:pole},
+including moving pairs, joint analyticity in the same exponential
+charts as the metric and the critical case for $P_\beta$.
+Run \texttt{python verify/check\_analytic\_mix.py --fresh}
+to replay these libraries together.
 
 The general symmetric-space estimates, fixed-ray derivative
-theorem, two continuous derivatives for mixtures, necessity in
-Theorem~\ref{thm:list}, persistence and the sharp asymptotics
+theorem, necessity in Theorem~\ref{thm:list}, persistence and the sharp asymptotics
 are proved analytically in this paper. The finite checks in
 Proposition~\ref{prop:eleven} use separate Python programs.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
