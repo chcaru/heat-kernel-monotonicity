@@ -45,23 +45,22 @@ the end. This preprint has not undergone independent peer review.}
 formula, maximum principle, cut locus}
 
 \begin{abstract}
-On $\SU(n)$ with its standard metric we prove a dichotomy.
-For $n=2,3$ the heat kernel decreases strictly on every nonconstant
-minimizing geodesic from its pole at every positive time. For each
-$n\ge4$ and every positive time some such geodesic contains an
-interval of increase. We give an analytic proof by cases with explicit
-finite inequalities.
-Strict decrease also holds on $\SO(N)$ and $\Sp(r)$, so
-$\SU(4)$ and its quotient $\SO(6)$ give opposite answers.
+For $n\ge2$ and $t>0$, the heat kernel on $\SU(n)$ at time $t$
+decreases strictly on every nonconstant minimizing geodesic
+from its pole exactly for $n=2,3$. In each higher degree some such geodesic
+contains an interval of increase. We give an analytic proof by
+cases and a Lean verification using a uniform winding inequality.
+Strict decrease holds on $\SO(N)$ and $\Sp(r)$, so $\SU(4)$ and
+its quotient $\SO(6)$ give opposite answers.
 For $n\ge5$ we show that $e^{2\pi i/n}I$ changes from a local
 minimum through a cubic saddle to a local maximum and classify
-the nearby critical orbits. For $n=4$ this point remains a local
-minimum. The central results use interval computations for
-degrees five through 48. In the positive cases the heat kernel
-is Morse--Bott and has the same levels as the real trace up to
-a diffeomorphism and an increasing change of value. We also prove that the generating function
-of the total winding of nonintersecting Brownian bridges on a
-circle has only simple negative real zeros.
+the nearby critical orbits. For $n=4$ it remains a local minimum.
+The central results use interval computations in degrees five
+through 48. In the positive cases the heat kernel is Morse--Bott
+and has the same levels as the real trace up to a diffeomorphism
+and an increasing change of value. The generating function of total
+winding for nonintersecting Brownian bridges on a circle has only
+simple negative real zeros.
 \end{abstract}
 \maketitle
 
@@ -92,6 +91,12 @@ the compact group $\Sp(r)\subset\mathrm U(2r)$ in their defining matrix
 representations. The heat kernel is a density for Haar probability
 measure. A constant rescaling of the metric only changes the time scale.
 
+For a counterexample it suffices to find one shortest logarithm with
+positive outward derivative. Even at the cut locus this gives a rise
+on an interval strictly before the cut. In the negative cases below,
+repeated eigenvalues are useful for finding such logarithms.
+
+\newpage
 \begin{theorem}\label{thm:main}
 \leavevmode
 \begin{enumerate}
@@ -108,42 +113,33 @@ The argument uses the same elementary bounds in every such degree.
 \end{enumerate}
 \end{theorem}
 
-Thus among the special unitary groups with $n\ge2$, precisely $\SU(2)$
-and $\SU(3)$ have the property at every positive time. To classify
-the groups with this all-time property it suffices to use
-Sections~\ref{sec:positive} and~\ref{sec:negative} after the
-preliminaries. Our proof here that \emph{no single time} works for
-$\SU(4)$ uses the explicit bounds
-in Appendix~\ref{app:four}. For degrees five through 48 a determinant
-of one-variable Gaussian sums makes a different proof feasible.
-Sections~\ref{sec:edet} and~\ref{sec:late} deal with short and long
-times, and Appendix~\ref{app:high} certifies the entire interval
-between them. Sections~\ref{sec:middle}--\ref{sec:small} give an
-analytic proof for the same degrees. They use neighboring ensemble
-sizes, estimates on minors and finite character sums. For all higher degrees a strict local maximum at one
-specified point gives a rise at all but the shortest times.
+Sections~\ref{sec:positive} and~\ref{sec:negative} suffice to
+classify the groups with decrease at \emph{all} times.
+To exclude \emph{every single} time, Appendix~\ref{app:four}
+treats $\SU(4)$. In degrees five through 48 the determinant
+in Section~\ref{sec:edet} and the character estimates in
+Section~\ref{sec:late} cover short and long times.
+Appendix~\ref{app:high} certifies the intervening interval.
+Sections~\ref{sec:middle}--\ref{sec:small} give a second, analytic
+proof using neighboring ensemble sizes, minors and finite character
+sums. In higher degrees a strict local maximum at a specified point
+gives a rise at all but the shortest times.
 
-A companion paper \cite{Projections} gives a single proof of the
-negative conclusion in all degrees $n\ge4$ by a strict inequality
-for a winding mean. We spell out the connection after
-Lemma~\ref{lem:edge}. The proofs in this paper are independent of
-that comparison. In particular the time of the change of type at a
-central element is a separate question.
+The companion paper \cite{Projections} proves the obstruction for
+all $n\ge4$ by a single winding inequality. See the discussion after
+Lemma~\ref{lem:edge}. The proofs by cases and the central transition
+estimates are independent of that comparison.
+Appendix~\ref{app:lean} gives the low-degree argument used in a
+Lean verification of the full $\SU(n)$ dichotomy. It tests every
+isometric interval, without assuming smoothness.
 
-The edge also gives quantitative information about the rise.
-Theorem~\ref{thm:layer} gives the limiting logarithmic profile with
-three derivatives. Corollaries~\ref{cor:amplitude} and~\ref{cor:best}
-give its next term and locate the ray with the largest endpoint
-derivative on a specified subsegment. These quantitative estimates are analytic.
-
-On the positive side, the critical set at each time
-is particularly simple. For $\SO(N)$ and $\Sp(r)$ it is given by $g^2=I$.
-For $\SU(3)$ it consists of the center and a single conjugacy class of
-saddles, as shown in Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}.
-Theorem~\ref{thm:trace} compares the angular derivatives with those
-of the real trace up to the chamber walls and matches the level
-sets equivariantly. Corollary~\ref{cor:spincold} transfers the
-antipodal minimum to two local minima on the spin double cover.
+The critical set is $\{g:g^2=I\}$ on $\SO(N)$ and $\Sp(r)$.
+On $\SU(3)$ it consists of the center and one conjugacy class of
+saddles (Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}).
+Theorem~\ref{thm:trace} compares angular derivatives with those
+of the real trace up to the walls and matches level sets
+equivariantly. Corollary~\ref{cor:spincold} lifts the antipodal
+minimum to two local minima on the spin double cover.
 
 \begin{corollary}\label{cor:cover}
 At every positive time geodesic decrease holds on $\SO(6)$ and fails on
@@ -208,6 +204,12 @@ from $z_1$ is asymptotic to a positive constant times
 $|t-\tau_n|$ for $k<n/2$ and to a positive constant times
 $\sqrt{\tau_n-t}$ for $k=n/2$.
 \end{theorem}
+
+The edge test also quantifies the rise. Theorem~\ref{thm:layer}
+gives a limiting logarithmic profile with three derivatives.
+Corollaries~\ref{cor:amplitude} and~\ref{cor:best} give its next
+term and locate the ray with the largest endpoint derivative on
+a specified subsegment. These estimates are analytic.
 
 A consequence of the proof is a factorization of the generating
 function for the total winding number of nonintersecting Brownian
@@ -1889,53 +1891,206 @@ $0.566,0.163,0.0444$. At $n=12$, $z=12$ the correction makes the
 estimate worse. This is a large-degree expansion. These checks
 are diagnostics and play no role in the sign proof.
 
-\section*{Checks and disclosure}
-An earlier exploratory search suggested a transition near $t=0.736$
-on $\SU(4)$. It perturbed repeated angles and maximized over a finite
-sample. The edge identity and Appendix~\ref{app:four} rule out that
-transition. The analytic parts (1) and (2) of Theorem~\ref{thm:main}
-require no computation. Part (3) has an analytic proof in
-Sections~\ref{sec:middle}--\ref{sec:small}. Its finite arithmetic
-includes the spectral sums in Section~\ref{sec:small}, with
-148 terms up to duality across nine degrees. The separate proof
-of the stronger edge sign in these degrees uses
-\eqref{eq:smallrank} and Appendix~\ref{app:high}. Part (4) uses
-the ten elementary estimates in Section~\ref{sec:table}. All
-bounds are given in the text. The stronger central and critical orbit results use
-Section~\ref{sec:remaining} for $5\le n\le48$, independently of
-Appendix~\ref{app:high}. The
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
-gave a separate proof for degrees five through ten by exact
-rational inequalities. The present method replaces that calculation.
+\section{A second proof in degrees two and three}\label{app:lean}
 
-For the central transition use
+We give the argument used for the positive cases of the formal
+$\SU(n)$ classification. There are two reductions. Multiplying
+by the Weyl denominator lets us compare two smooth functions on a
+closed triangle, including the collision sides. An equality case
+for lengths then handles segments given only by their distance
+function. Neither reduction requires a strong maximum principle.
+
+\subsection*{A comparison for finite sums}
+For $n=3$ use \eqref{eq:triangle}. For $n=2$ take $(a,-a)$ with
+$0\le a\le\pi$ and suppress the variable $b$. Put
+\[
+ F(g)=n+\Re\tr g,\qquad
+ U_k(t,g)=\int K_t(g,x)F(x)^k\,dx,\qquad k=1,2,\ldots .
+\]
+Since $F$ is a finite linear combination of characters, so is
+each power by tensor products. Its heat evolution multiplies each
+character by $e^{-tC_\lambda}$, either by \eqref{eq:PW} or by
+differentiating the pairing and using the eigenvalue equation.
+Thus $U_k$ is smooth through $t=0$ with initial data $F^k$.
+For $n=3$ we may make the symmetry in $b$ explicit by adding the
+reflection in $b=0$, which doubles the values by inversion and
+permutation symmetry. Write $U$ for the restriction of the evolution
+to the indicated angles. Its initial derivatives are nonpositive.
+Indeed $F\ge0$, and in degree three
+\[
+ F=3+2\cos a\cos b+\cos(2b),\quad
+ F_a=-2\sin a\cos b,\quad F_b=-2\sin b(\cos a+2\cos b)
+\]
+with $\cos b\ge1/2$. In degree two $F=2+2\cos a$.
+
+Write $h_\pm=(a\pm3b)/2$. Set
+\[
+ E=\begin{cases}
+ e^{-t/2}\sin a & n=2,\\
+ e^{-2t}\sin a\,\sin h_+\,\sin h_- & n=3,
+ \end{cases}
+ \qquad L_0=\tfrac12\partial_{aa}+\tfrac16\partial_{bb}.
+\]
+In degree two take all $b$ derivatives to be zero.
+Both $E$ and $V=EU$ solve $\partial_t v=L_0v$ on the whole
+torus algebra. In fact the factors in $E$ give the Weyl
+denominator times $e^{-t|\rho|^2}$ up to a constant.
+Clearing the denominator in each character gives a finite sum of
+plane waves of the required frequency, including on the walls by
+continuity. In particular all their spatial derivatives solve
+the same equation.
+
+The functions
+\[
+ P=V_a-UE_a=EU_a,\qquad Q=V_b-UE_b=EU_b
+\]
+vanish on $a=\pi$ and $a=3b$. On $b=0$, $Q=0$ and $P$ is even
+under reflection. If the maximum of $P,Q$ on the closed chamber
+up to some time $T$ is $M>0$, it occurs at a positive time with
+$E>0$. The maximizing component has a spatial local maximum in
+the plane, using the reflection for $P$ if needed. Its time
+derivative is nonnegative, also at $T$ by the left derivative.
+
+Let $c$ be the value of $U$ at this point and keep $c$ constant
+in $w=V-cE$. Locally, with $A=E_a/E$ and $B=E_b/E$,
+\[
+ P=w_a-Aw,\qquad Q=w_b-Bw .
+\]
+At the point $w=0$, $w_a=P$, $w_b=Q$. Thus the terms containing
+second derivatives of $A,B$ drop out and at that point
+\[
+ (\partial_t-L_0)P=A_a P+\tfrac13 A_b Q,\qquad
+ (\partial_t-L_0)Q=B_a P+\tfrac13 B_b Q .
+\]
+In degree three direct differentiation gives
+\begin{align*}
+ A_b=B_a&=\tfrac34(\csc^2 h_- -\csc^2 h_+)\ge0,\\
+ A_a+\tfrac13 A_b&=-\csc^2 a-\tfrac12\csc^2 h_+,\qquad
+ B_a+\tfrac13 B_b=-\tfrac32\csc^2 h_+ .
+\end{align*}
+The first sign follows from $\sin^2 h_+-\sin^2 h_-=\sin a\sin(3b)$.
+In either row with maximizing component $M$, the right hand side
+is at most $M$ times the strictly negative row sum. In degree two
+the single coefficient is $-\csc^2 a$. This contradicts the
+nonnegative left hand side.
+
+Consequently $U$ decreases weakly along each ray. For example one
+can first increase $a$ and then $b$ between two successive points
+of a ray in the triangle, taking limits at the walls. To pass to
+the point source, note that $F$ has a unique maximum $2n$ at $e$.
+Outside any neighborhood its supremum is strictly smaller than
+its infimum on a sufficiently small ball about $e$. That ball
+has positive Haar measure, so $F^k/\int F^k$ concentrates at $e$.
+Passing to the limit in the two values gives the same order for
+$K_t$. Analyticity excludes a plateau by the strict maximum at
+the pole. The verification uses the identity
+\[
+ 2(K_t(e)-K_t(g))=
+ \int\big(K_{t/2}(e,x)-K_{t/2}(g,x)\big)^2\,dx .
+\]
+Equality would give equal translates by continuity. Testing against
+each character and cancelling the nonzero heat multipliers would
+give equal values of $F$ at $e$ and $g$, forcing $g=e$.
+
+\subsection*{Recovering a diagonal ray from distances}
+Let $\gamma:[0,R]\to\SU(n)$ preserve distances, $R>0$. Translate
+to make $\gamma(0)=e$. We give the argument for arbitrary $n$.
+In any orthonormal basis,
+\[
+ \sum_i\arccos^2(\Re g_{ii})\le d(e,g)^2 .
+\]
+Indeed, each column moves on the real unit sphere in $\C^n$.
+Its length dominates the angle between its endpoints. The Euclidean
+norm of the list of column lengths is at most the integral of the
+Euclidean norm of the column speeds, which is the trace-metric
+length. Take the infimum.
+
+Suppose $d(e,g)=D<\pi$ and choose a basis in which a shortest
+logarithm is diagonal with angles $\theta_i$, so
+$\sum_i\theta_i^2=D^2$ and $|\theta_i|<\pi$. For a metric midpoint
+$z$ let $\alpha_i,\beta_i$ be the angles traversed by column $i$
+between $e,z$ and $z,g$, respectively. Then
+\[
+ D^2\le\sum_i(\alpha_i+\beta_i)^2
+ \le 2\sum_i(\alpha_i^2+\beta_i^2)\le D^2 .
+\]
+The first step is the spherical triangle inequality and the last
+uses the two distances $D/2$. Thus $\alpha_i=\beta_i=|\theta_i|/2$
+and equality holds in each triangle inequality. The unique short
+great-circle arc has midpoint $e^{i\theta_i/2}$ times column $i$
+of $e$, also valid for a constant column. This determines $z$
+and gives $z^2=g$.
+
+Apply this to $D=\min(R,\pi/2)$. Repeated bisection and continuity
+give a single diagonal exponential up to $D$. The translated
+midpoint identity
+\[
+ \gamma(s-D)^{-1}\gamma(s)
+ =\big(\gamma(s-D)^{-1}\gamma(s-D/2)\big)^2
+\]
+extends it by steps of $D/2$ to $R$. The endpoint logarithm has norm
+$R$ since the initial velocity has norm one. Lemma~\ref{lem:spread}
+applies. This proves strict decrease for all isometric intervals in
+degrees two and three, without a differentiability assumption.
+
+\subsection*{Formal scope and numerical checks}
+The accompanying revision \texttt{966f9815d89a} contains
+\path{lean/DegreeStatement.lean}. The statement \texttt{shape}
+gives the diagonal form and \texttt{strict} gives strict order on
+the closed interval. The proof of \texttt{main} joins this argument
+to the uniform obstruction in \cite{Projections}. It constructs the
+normalized kernel on the Riemannian matrix group, proves uniqueness
+and decides geodesic monotonicity at each individual time and pole.
+The witnesses in the negative cases are smooth.
+
+As a separate check, \path{verify/check_low_angles.py} at revision
+\texttt{82661154391e} uses symmetric powers and the Gaussian
+determinant, with both tails enclosed. The two calculations agree
+on 553 values and 756 strictly negative directional derivatives at
+seven times from $1/16$ to $16$. At a repeated pair the comparison
+uses the tangent direction, differentiating the highest derivative
+column in the confluent determinant. The character expansion also
+checks 252 symmetry conditions. All difference intervals contain
+zero and have absolute bound below $10^{-78}$. These tests include
+points within $10^{-16}$ radians of a collision.
+
+\section*{Checks and disclosure}
+A numerical search suggested a transition near $t=0.736$ on
+$\SU(4)$. It perturbed repeated angles and maximized over a
+finite sample. The edge identity and Appendix~\ref{app:four}
+rule out that transition. The proof by cases of
+Theorem~\ref{thm:main} is analytic. Part (3) uses finite sums
+in Sections~\ref{sec:middle}--\ref{sec:small}, with 148 terms
+up to duality across nine degrees. Part (4) uses the ten estimates
+in Section~\ref{sec:table}. The stronger edge sign follows from
+\eqref{eq:smallrank} and Appendix~\ref{app:high}.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
+gave separate rational inequalities for degrees five through ten.
+
+The central transition and critical orbits in degrees five through
+48 use Section~\ref{sec:remaining} independently of
+Appendix~\ref{app:high}. Run
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_su_center.py}{\texttt{check\_su\_center.py}}
-with the same dependencies as the edge calculation. The
-accompanying script \path{verify/check_printed_tables.py}
-compares the totals with the two programs' output.
+with the same dependencies as the edge calculation.
+\path{verify/check_printed_tables.py} compares both outputs with
+the text.
 
 The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/HeatKernel.lean}{Lean~4 source}
 checks the zero sum, lattice inequalities, sign and padding in
 Proposition~\ref{prop:witness}. A
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/Bounds.lean}{separate file}
-checks the last trigonometric inequality in
-Proposition~\ref{prop:short} and selected scalar bounds in
-Appendix~\ref{app:four}. For the uniform argument in the companion
-paper, the accompanying Lean sources at revision
-\texttt{0ba7b13fb840} give two further checks.
-\path{lean/SpectralStatement.lean}
-proves the rise of the explicit Weyl series along a length-minimizing
-one-parameter path for every $n\ge4$ and $t>0$.
-\path{lean/KernelStatement.lean}
-also verifies existence and uniqueness for the heat equation
-in matrix coordinates with Haar point-source data. The other
-groups and the central transition are outside that formalization.
+checks the last trigonometric inequality in Proposition~\ref{prop:short}
+and selected bounds in Appendix~\ref{app:four}.
+The formal dichotomy in Appendix~\ref{app:lean} uses the uniform
+argument in \cite{Projections} for $n\ge4$. It does not cover the
+proof by cases, the other groups, the critical orbit results or the
+central transition.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
 Sections~\ref{sec:edet}--\ref{sec:small}, the extended
-computations and Appendix~\ref{app:high} were generated
-by AI.
+computations, Appendices~\ref{app:high} and~\ref{app:lean},
+and the Lean verification were generated by AI.
 
 \begin{thebibliography}{99}
 \bibitem{AOCMM}

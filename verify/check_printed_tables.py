@@ -35,6 +35,10 @@ def capture(regex, s):
     return tuple(map(int, m.groups()))
 
 
+def rows(pattern, log):
+    return [tuple(map(int, row)) for row in re.findall(pattern, log, re.M)]
+
+
 def statistics(records, low, high):
     xs = [x for n in range(low, high + 1) for x in records[n]]
     return (
@@ -162,6 +166,24 @@ def onset(logs):
         results = read(ROOT / "results/short-rises.md")
         check(all(x in results for x in parts), "recorded threshold")
         print("The two all-time checks agree on the SU(4) threshold and bracket")
+
+
+def angular(logs):
+    p = " ".join(read(ROOT / "paper/su-n-heat-kernel.tex").split())
+    values, directions = capture(
+        r"agree on (\d+) values and (\d+) strictly negative directional derivatives", p
+    )
+    (symmetry,) = capture(r"also checks (\d+) symmetry conditions", p)
+    expected = (values, directions, symmetry)
+    check(expected == (553, 756, 252), "low-degree numerical totals")
+    check(r"absolute bound below $10^{-78}$" in p, "angular tolerance")
+    if logs:
+        s = read(logs / "check_low_angles.log")
+        runs = rows(r"^n=(\d+) t=.* values=(\d+) negative derivatives=(\d+) symmetry checks=(\d+)", s)
+        check([row[0] for row in runs] == [2]*7 + [3]*7, "low-degree coverage")
+        check(tuple(map(sum, zip(*(row[1:] for row in runs), strict=True))) == expected, "angular totals")
+        check("All residuals contain zero and have magnitude below 1e-78." in s, "angular bound")
+        print(f"Low degrees {values} values, {directions} negative derivatives, {symmetry} symmetries")
 
 
 def su(logs):
@@ -302,9 +324,6 @@ def type_c3(logs):
     from audit_psp3 import LEFT as tick, UNIT
     from check_c3 import cases
     from check_psp3 import T_LEFT, T_DEN
-
-    def rows(pattern, log):
-        return [tuple(map(int, row)) for row in re.findall(pattern, log, re.M)]
 
     paper = read(ROOT / "paper/psp3.tex")
     pair = capture(r"0\.(\d{16})<t_\*<0\.(\d{16})", paper)
@@ -492,6 +511,7 @@ if __name__ == "__main__":
     short_rises(args.logs)
     schedule(args.logs)
     onset(args.logs)
+    angular(args.logs)
     su(args.logs)
     type_c3(args.logs)
     early_c3(args.logs)
