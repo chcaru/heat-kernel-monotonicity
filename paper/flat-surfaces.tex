@@ -11,12 +11,12 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \raggedbottom
-\hypersetup{pdftitle={Geodesic heat kernel monotonicity on flat surfaces and tori with irreducible reflection symmetry},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={Geodesic heat kernel monotonicity on flat surfaces and two classes of tori with reflections},pdfauthor={Chris Caruso}}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
 \subjclass[2020]{Primary 58J35, 35K08. Secondary 53C20, 11F27, 11H06}
-\keywords{Heat kernel, flat torus, Klein bottle, root lattice, Weyl group, geodesic monotonicity, Jacobi theta function}
+\keywords{Heat kernel, flat torus, Klein bottle, root lattice, Weyl group, binary linear code, geodesic monotonicity, Jacobi theta function}
 \date{December 2026}
 \thanks{AI generated the arguments, text and accompanying code.
 The results have not undergone independent peer review.}
@@ -25,7 +25,7 @@ The results have not undergone independent peer review.}
 \newcommand{\grad}{\nabla}
 \newcommand{\Vol}{\operatorname{vol}}
 \title[Heat on flat surfaces and tori with reflections]{Geodesic heat kernel monotonicity on flat surfaces\\
-and tori with irreducible reflection symmetry}
+and two classes of tori with reflections}
 \begin{document}
 \begin{abstract}
 A connected closed flat surface has a geodesically decreasing heat
@@ -37,14 +37,17 @@ of a horizontal derivative at a vertex of the Voronoi cell. In the
 remaining rhombic case a vertical derivative is controlled by a
 comparison on the round three-sphere. In any dimension a closed flat
 manifold has constant heat diagonal at some positive time if and
-only if it is a flat torus. We also classify tori whose lattice
-reflections act irreducibly, and orthogonal products of such tori.
-Geodesic decrease at one time holds exactly for orthogonal sums of
-scaled copies of $A_1$, $A_2$ and $D_4$. The proof includes all lattices
-between each simply laced root lattice and its dual. It uses an order
-of Gaussian masses on cosets, a three-coordinate test exchanged with
-its dual by Poisson summation and finite sign calculations. Both
-classifications hold for nonzero finite positive sums of heat kernels.
+only if it is a flat torus. We give a single-time classification for
+two classes of tori and their orthogonal products. The lattice
+reflections may act irreducibly, or the lattice may be invariant
+under independent changes of coordinate signs in an orthonormal
+basis. Exactly the orthogonal sums of scaled copies of $A_1$, $A_2$
+and $D_4$ work. The first proof orders Gaussian masses on cosets
+and uses a three-coordinate test exchanged with its dual by Poisson
+summation. The second uses a comparison for circles of unequal radii
+and projection onto subspaces of a binary linear code. The surface
+and irreducible classifications extend to finite positive sums of
+heat kernels.
 \end{abstract}
 \maketitle
 
@@ -190,6 +193,26 @@ the half-grid. It is invariant under coordinate interchange and
 neither axis contains a shorter period. The only other possibility
 adds the center of the square, again giving a square lattice.
 \end{proof}
+
+A different symmetry assumption allows reducible actions with
+arbitrarily many distinct scales.
+
+\begin{theorem}\label{orthant}
+Let a full lattice be invariant under independent changes of
+coordinate signs in some orthonormal basis. Its torus has geodesic decrease at some
+positive time if and only if the lattice is an orthogonal sum of
+scaled copies of $A_1,A_2,D_4$. In that case decrease is strict
+at every positive time.
+\end{theorem}
+
+This includes all quotients of rectangular tori by subgroups of
+the half-period translations. For example, if one simultaneously
+identifies the antipodes of $n\ge3$ circles of arbitrary radii,
+only four equal circles work. By the product property one can mix
+factors from Corollary~\ref{reflection} and Theorem~\ref{orthant}.
+The extension to finite positive sums in the preceding results
+does not enter the proof of Theorem~\ref{orthant}. We leave
+the mixture question for this larger system of shifts open.
 
 For general flat tori the classification in \cite[Section 7]{C}
 assumes infinitely many good times. We use the same geometric tests
@@ -1752,8 +1775,698 @@ $t^{\gamma-1}/\Gamma(\gamma)$. The same convergence argument applies.
 In the positive cases one integrates strict differences between
 distinct positive distances on a minimizing segment.
 
+\section{Independent changes of sign}\label{axes}
+
+We prove Theorem~\ref{orthant}. The argument has three parts.
+First we classify rectangles with a single simultaneous half-period,
+allowing all side lengths to vary. We then treat the condition that
+an even number of coordinates have shifted. Finally, projection
+to selected coordinates reduces general systems of half-periods
+to these two cases and a few intersections of four-term relations.
+
+Let the lattice be invariant under all the coordinate reflections
+in some orthonormal basis. Write $2\pi R_i$ for the primitive period
+on axis $i$. Subtraction of the reflected image of any period
+shows that its $i$th coordinate is in $\pi R_i\Z$. Hence the torus is
+a product of circles of radii $R_i$, divided by a binary linear
+code $C\subseteq\mathbb F_2^n$ acting by half-periods. We will also
+use such presentations without requiring primitive axial periods.
+
+Use angles $r_i$ and put
+\[
+ x_i=t/R_i^2,\qquad a_i=\pi^2/(4x_i),\qquad p_x(r)=h(x,r).
+\]
+Up to a fixed positive factor the kernel in these coordinates is
+\begin{equation}\label{codeheat}
+   \kappa(r)=\sum_{c\in C}\prod_i p_{x_i}(r_i-\pi c_i).
+\end{equation}
+For $0\le r_i\le\pi$ a shortest lift within term $c$ has angular
+coordinates $r_i-\pi c_i$. At a tied endpoint either sign of $\pi$
+works. Among the terms minimize $\sum a_i(r_i-\pi c_i)^2$. At a
+good time we must have
+\begin{equation}\label{coderad}
+       \sum_i(r_i-\pi c_i)\partial_i\kappa(r)\le0
+\end{equation}
+for each shortest lift. The metric weights enter the minimization,
+but cancel from this derivative. At an angle $0$ or $\pi$ both
+circle derivatives vanish.
+
+We use the following circle quantities, with $g_x=-p'_x/\sin r$.
+Here primes on circle functions indicate angular derivatives.
+\[
+ \begin{array}{ll}
+ P(x)=-(\log p_x)'(\pi/2), & Q(x)=-(\log g_x)'(\pi/2),\\
+ L(x)=xP(x),\quad N(x)=xQ(x),&
+ G(x)=x(P(x)^2-P(x)Q(x)).
+ \end{array}
+\]
+Thus $Q(x)$ here is the unscaled three-sphere slope. The equation
+$p'_x=-\sin r\,g_x$ gives $p''_x/p_x=PQ$ at the equator.
+There $G/x$ is the angular derivative of the circle slope.
+By Section~\ref{Ddual}, Lemma~\ref{sphere} and concavity,
+\begin{equation}\label{circleorder}
+   0<P-Q\le 2/\pi,\qquad N\ \text{nonincreasing}.
+\end{equation}
+Indeed $P-Q$ is the derivative of the circle slope divided by
+its value, positive by the linear factors in the cosine variable
+and at most $2/\pi$ by the chord from zero.
+
+For $s>0$ denote the theta constants by
+\[
+ \theta_2(s)=\sum_{j\in\Z}e^{-s(j+1/2)^2},\qquad
+ \theta_3(s)=\sum_{j\in\Z}e^{-sj^2},\qquad
+ \theta_4(s)=\sum_{j\in\Z}(-1)^je^{-sj^2}.
+\]
+We need the identities
+\begin{align}
+ P(x)&=\theta_2(4x)\theta_3(4x)
+       =\tfrac12\theta_2(2x)^2
+       =2e^{-x}\left(\sum_{j\ge0}e^{-2xj(j+1)}\right)^2,
+       \label{circleP}\\
+ L(x)&=\tfrac\pi4\theta_4(\pi^2/(2x))^2,\qquad
+ P(x)Q(x)=\frac{d}{dx}\log\theta_4(4x).\label{circleL}
+\end{align}
+Indeed $2\pi p_x(\pi/2)=\theta_4(4x)$ and
+$-2\pi p'_x(\pi/2)=2e^{-x}\prod_{j\ge1}(1-e^{-8jx})^3$
+by differentiating the triple product \cite{DLMF}. The latter
+equals $\theta_2\theta_3\theta_4$ at $4x$. For the square identity
+use the sum and difference of two half-integers, of opposite
+parity. Now use Poisson summation and the circle heat equation.
+Thus $L$ is strictly decreasing by the product for $\theta_4$.
+
+For time derivatives set $\alpha=-xP'/P$, $\gamma=-xQ'/Q$.
+With $z=e^{-4x}$ we have
+\begin{equation}\label{circlepowers}
+ 2e^{-x}(1+z)^2\le P\le\frac{2e^{-x}}{(1-z)^2},\quad
+ \alpha\ge x\left(1+\frac{8z}{1+z}\right),\quad
+ \gamma\ge3x,\quad Q\ge4e^{-3x}.
+\end{equation}
+The first two bounds follow from \eqref{circleP}. In the
+logarithmic derivative the mean of the triangular indices
+$j(j+1)/2$ only increases on including $j\ge2$.
+To see the last two, in $v=\cos r$ the function $e^x g_x$
+satisfies $f_x=(1-v^2)f_{vv}-3vf_v$.
+Its normalized Taylor coefficients in
+$\partial_v\log f=S_1-S_2v+S_3v^2+\cdots$ satisfy
+$S_3\le S_1S_2$. Indeed take finite products for $p_x$ first.
+The derivative of each polynomial still has all its roots
+below $-1$ by Rolle's theorem, so the $S_j$ are power sums of
+positive numbers. Pass to the limit near zero. Differentiation
+of the equation gives $Q'=S_1'=-3Q-2S_1S_2+2S_3\le-3Q$.
+Finally $e^{3x}Q\to4$ by the circle Fourier series.
+
+\subsection*{Short circle times}
+For $0<x\le1$ put $a=\pi^2/(2x)$ and $z=e^{-a}$.
+Use the probability on $k\in\Z$ proportional to $z^{k(2k-1)}$.
+Writing $M_a$ and $V_a$ for its mean and variance, the Gaussian
+images at $\pi/2$ give
+\begin{equation}\label{circleimage}
+ L(x)=\pi/4-\pi M_a,\qquad G(x)=1/2-2a V_a .
+\end{equation}
+We record bounds used below. The prime on $M_a$ now means
+differentiation in $a$.
+\begin{equation}\label{circlemom}
+ .9z<M_a,-M'_a<1.1z,\qquad V_a<1.1z,\qquad
+                     a(M_a-V_a)\ \text{strictly decreasing}.
+\end{equation}
+In fact $a>4.9$, $z<1/130$. The exponents $m=k(2k-1)$ are
+distinct, beginning with $0,1,3$. Each of $|k|,k^2,k(k-1)$
+is at most $m$, so in estimating the first two moments of $m$
+or the normalizer use
+$\sum_{m\ge3}m^jz^m\le3^j z^3/(1-2z)$ for $j=0,1,2$.
+The first bounds follow at once, using
+$-M'_a=\mathbb E(km)-M_a\mathbb E m$.
+For the last write $M_a-V_a=M_a^2-\mathbb E[k(k-1)]$.
+Its derivative is at most
+$-2(.9z)^2+10z^3<-1.5z^2$, while its value is at most $(1.1z)^2$.
+In particular $G(x)>.4$ on this range.
+
+\section{A simultaneous half-period in two or three coordinates}\label{shift3}
+
+Take $C$ generated by the all-ones word. To display the dependence
+on the geometric weights, write $z(a,u),Z(a),z_g(a,u)$ for the
+ratios of Section~\ref{Ddual} at circle time $x=\pi^2/(4a)$.
+The three-sphere comparison of Sections~5--6 gives
+\begin{equation}\label{trianglevalue}
+ z_g(3b,1/3)=Z(b),\qquad
+ a\longmapsto z_g(a,b/a)\ \text{strictly increasing for }a>b.
+\end{equation}
+Indeed put $\tau=\pi^2/(4b)$ and $\alpha=b/a$ in the comparison
+of centered averages. Also $z_g(a,\cdot)$ is strictly concave by
+Lemma~\ref{sphere}, as for $z$ in Section~\ref{Ddual}.
+
+We need the two endpoint estimates
+\begin{equation}\label{endpointcircle}
+  Z\ \text{is strictly convex with }Z(0+)=0,\qquad
+           \pi Q\big(\pi^2/(8b)\big)<2Z(b).
+\end{equation}
+For convexity, the Fourier product gives
+\[
+  Z(b)=4\sum_{i,j\ge0}
+   \frac{\exp(-(2i+1)(2j+1)\pi^2/(4b))}{2j+1}.
+\]
+This tends to zero with $b$ and has positive second derivative
+for $0<b\le1$. The image product gives instead
+\[
+ Z(b)=b-\log 2+2\sum_{j\ge1}(-1)^{j-1}\log(1+e^{-4jb}).
+\]
+For $b\ge1$ the positive quantities
+$j^2 e^{-4jb}/(1+e^{-4jb})^2$ decrease strictly with $j$,
+so the second derivative is again positive. Both series can be
+differentiated locally uniformly. They give $Z(b)>4e^{-\pi^2/(4b)}$
+and $Z(b)>b-\log2$.
+
+Put $x=\pi^2/(8b)$. For $x\le1$, \eqref{circleimage} gives
+$\pi Q=\pi P-\pi G/L<2b-1.6<2Z(b)$.
+For $x\ge1$, the circle product in the cosine variable has
+coefficients $c_j=1/\cosh((2j+1)x)$, $j\ge0$.
+Thus $P=\sum c_j$ and $Q=P-\sum c_j^2/P<2\sum_{j\ge1}c_j$.
+Consequently $\pi Q<4\pi e^{-3x}/(1-e^{-2x})<8e^{-2x}$.
+This proves \eqref{endpointcircle}.
+
+\begin{lemma}\label{smallshift}
+With a simultaneous half-period, two circles admit a good time
+exactly at squared-radius ratio one or three, up to interchange.
+Three circles never admit a good time.
+\end{lemma}
+\begin{proof}
+Suppose some angles are at endpoints and the others at the common
+angle $\pi(1-u)/2$ with $0\le u<1$. The two terms tie if
+\[
+ u\sum_{\rm free} a_i=\sum_{r_i=\pi}a_i-\sum_{r_i=0}a_i .
+\]
+Then \eqref{coderad} requires the sum of the free partials to vanish
+since their common displacement changes sign. With only one free
+coordinate of weight $A$ this says
+\begin{equation}\label{onefreecircle}
+ z_g(A,u)=\sum_{r_i=\pi} Z(a_i)-\sum_{r_i=0}Z(a_i).
+\end{equation}
+For two unequal weights $A>B$ take $u=B/A$. By
+\eqref{trianglevalue} this forces $A=3B$. The two positive
+cases give the square and triangular lattices.
+
+For three weights $A\ge B\ge C$ the equal case was excluded in
+Section~\ref{Ddual}. Suppose $A\le B+C$ and $B>C$. Take $A$
+free with imbalance $B-C$. By convexity and \eqref{endpointcircle},
+\[
+ Z(B)-Z(C)>\frac{B-C}{B}Z(B)>
+ \frac{\pi(B-C)}{2B}Q\big(\pi^2/(8B)\big)
+ \ge z_g\big(A,(B-C)/A\big).
+\]
+For the last step increase $A$ to $2B$ by \eqref{trianglevalue}
+and use the tangent of $z_g$ at zero. This contradicts
+\eqref{onefreecircle}. When $A< B+C$ and $A>B=C$, take $C$ free
+with imbalance $A-B$ and apply the same inequality with
+$(A,B,C)$ replaced by $(C,A,B)$. At $A=2B=2C$ the lattice is
+similar to $D_3$. Indeed for side lengths $(\sqrt2,1,1)$ the
+similarity $(x,y,z)\mapsto(\sqrt2 x,y+z,y-z)$ takes the two
+cosets onto the parts of $D_3$ with first coordinate even and odd.
+
+It remains that $A>B+C$. Apply \eqref{onefreecircle} with the two
+imbalances $B+C,B-C$. Averaging and using strict concavity gives
+\[
+ Z(B)=\tfrac12\left[z_g(A,(B+C)/A)+z_g(A,(B-C)/A)\right]
+       < z_g(A,B/A).
+\]
+Thus $A>3B$. Now take $C$ at $\pi$ and both other angles free,
+$u=C/(A+B)<1/3$. Each free partial is strictly negative. To see
+this, the two required log comparisons are
+\[
+ z_g(A,u)+z(B,u)>Z(C),\qquad z(A,u)+z_g(B,u)>Z(C).
+\]
+Indeed in the term differentiated replace the corresponding $p$ by
+$g$, since the two sine factors agree.
+For the first, $z_g(A,u)>3u Z(A/3)\ge u A Z(B)/B$ and
+$z(B,u)>u Z(B)$ by concavity, \eqref{trianglevalue} and the
+increase of $Z(b)/b$. The sum exceeds $C Z(B)/B\ge Z(C)$.
+For the second the sum is greater than
+$u[Z(A)+3Z(B/3)]$. By strict convexity,
+$Z(3B)+3Z(B/3)>4Z(B)$. Since
+$Z(A)-Z(3B)\ge(A/B-3)Z(B)$, the desired bound follows again.
+This contradicts the vanishing sum of partials.
+\end{proof}
+
+\section{A simultaneous half-period in higher dimension}\label{shift4}
+
+At the all-equatorial point every partial vanishes. At a good
+time the radial derivative $r\cdot\nabla\kappa$ has a maximum
+there on the cut hyperplane $\sum_i a_i(r_i-\pi/2)=0$.
+The Hessian divided by $\kappa$ has diagonal $P_iQ_i$ and
+off-diagonal $P_iP_j$, where $P_i=P(x_i)$ and $Q_i=Q(x_i)$.
+Tangential differentiation of the radial derivative therefore
+forces
+\begin{equation}\label{circleeq}
+ x_i P_i\left(Q_i+\sum_{j\ne i}P_j\right)
+    =L(x_i)\sum_jP_j-G(x_i)
+     \quad\text{independent of }i .
+\end{equation}
+
+\begin{lemma}\label{largeshift}
+For $0<x<y$,
+\begin{equation}\label{circleE}
+ E=(L(x)-L(y))(P(x)+3P(y))-G(x)+G(y)>0 .
+\end{equation}
+Consequently a simultaneous shift on four or more circles admits
+a good time only on four equal circles.
+\end{lemma}
+
+\begin{proof}
+For the consequence take $x=\min x_i$ and $y=\max x_i$.
+If they differ, the row at $x$ exceeds the one at $y$ by at
+least $E$, since $L,P$ decrease. For identical radii use
+Section~\ref{Ddual}. We prove \eqref{circleE} in three ranges.
+
+\subsection*{Short times}
+Suppose $y\le1$. Put $a=\pi^2/(2y)$, $b=\pi^2/(2x)$ and $p_a=1-4M_a$, with
+$p_b$ defined likewise. By \eqref{circleimage},
+\[
+ 2E=(b p_b+3a p_a)(M_a-M_b)-4(aV_a-bV_b).
+\]
+Since $a(M_a-V_a)$ decreases, we have
+\[
+ 2E\ge (b-a)(M_a+3M_b)
+     -4(bM_b+3aM_a)(M_a-M_b).
+\]
+By \eqref{circlemom}, $bM_b\le1.1 a e^{-a}$ and
+$M_a-M_b\le1.1(b-a)e^{-a}$. The right side is positive since
+$16(1.1)^2 a e^{-a}<.9$ for $a\ge4.9$.
+
+\subsection*{Intermediate times}
+Suppose $1\le y\le4$. With $k=y/x$ set
+\[
+ D=\frac{E}{L(y)P(x)}
+ =\frac{N(x)}{L(y)}+\frac3k-1-\frac{2P(y)+Q(y)}{P(x)} .
+\]
+Holding $x$ fixed,
+\begin{align}
+ \frac{d}{dk}(kD)&=C(y)N(x)+\frac{H(y)}{P(x)}-1,\label{partialE}\\
+ C(y)&=\frac{\alpha(y)}{L(y)},\qquad
+ H(y)=2(\alpha(y)-1)P(y)+(\gamma(y)-1)Q(y).\nonumber
+\end{align}
+We show that this derivative is positive. Start at $y=x$ if
+$x\ge1$, where $D=0$, or at $y=1$ if $x<1$, where $D>0$
+by the preceding range.
+
+The following table gives lower bounds $C(y)>A$ and $H(y)>B$.
+In each row $AN(x)+B/P(x)>1.01$ for $0<x\le4$.
+\[
+\begin{array}{c|rr}
+ y & A & B\\ \midrule
+ {[1,2]} & 1.48 & .58\\
+ {[2,2.8]} & 3.65 & .43\\
+ {[2.8,3.4]} & 8.2 & .31\\
+ {[3.4,4]} & 14.9 & .215
+\end{array}
+\]
+Here are the details of the finite check. For each interval
+$[a,b]$ of length $.01$ in a row, starting at its left endpoint
+and proceeding by $.01$, compare $A,B$ with the lower bounds
+from \eqref{circlepowers}
+\[
+ \frac{e^a}2(1-e^{-4a})^2\left(1+\frac8{e^{4b}+1}\right),
+ \qquad 4e^{-b}\left[a-1+8a e^{-4b}+(3a-1)e^{-2b}\right].
+\]
+For $x\le1/2$, \eqref{circleimage}--\eqref{circlemom} give
+$L(x)>.785$ since $e^{-\pi^2}<1/18000$. Use
+$N(x)>.785-.637 x$ by \eqref{circleorder} and $1/P(x)>1.27x$.
+It suffices to check the two ends. On $[1/2,4]$ take
+$u=j/100,v=(j+1)/100$, $50\le j<400$. For $u\le x\le v$ use
+\[
+ AN(x)+B/P(x)\ \ge\
+       4Av e^{-3v}+\tfrac12 B e^u(1-e^{-4u})^2 .
+\]
+The minima of these lower bounds exceed, in row order,
+$1.0112,1.1557,1.1779,1.0808$. All comparisons use
+$e^w$ for $0\le w\le16$ between the Taylor sum through degree
+64 and that sum plus half its last term, taking reciprocals for
+negative arguments. Indeed every subsequent ratio is below $1/4$.
+
+\subsection*{Long times}
+Suppose $y\ge4$. Write $v=x/y$ and $r=N(x)/L(y)$. By \eqref{circleP},
+$P(y)/P(x)\le e^{x-y}$. If $v\ge1/2$ then
+$r\ge Q(y)/P(x)$ since $N$ and $P$ decrease. Also
+$3v-1>2e^{-y(1-v)}$ by convexity of the exponential and comparison
+at $1/2$ and $1$. Thus $D>0$.
+
+For $v\le1/2$ we compare $r+3v-1$ with $3e^{-y(1-v)}$.
+If $v\le1/4$, use $N(x)\ge N(y/4)$ and \eqref{circlepowers} to
+get $r>.49e^{y/4}>1+3e^{-3y/4}$. If $1/4\le v\le1/2$ put
+$d=3v-1$. By the same bounds,
+\[
+ r+d\ge2v(1-e^{-4y})^2 e^{-yd}+d
+    >.49 e^{-yd}+d\ge\frac{1+\log(.49 y)}{y}>3e^{-y/2}.
+\]
+For the last comparison $y e^{-y/2}$ decreases, and at four use
+$\log w\ge2(w-1)/(w+1)$ for $w\ge1$. This proves $D>0$ and
+completes the proof.
+\end{proof}
+
+\section{An even number of shifts}\label{evenaxes}
+
+Now take all binary words of even weight on $n\ge3$ coordinates.
+Write
+\[
+ b(x)=\frac{p_x(0)-p_x(\pi)}{p_x(0)+p_x(\pi)}
+     =\frac{\theta_2(4x)}{\theta_3(4x)},\qquad
+ f(x)=xP(x)Q(x),\qquad T=\prod_i b(x_i).
+\]
+Here $0<b(x)<1$ decreases strictly with $x$ by
+\eqref{endpointcircle}, since $b(x)=\tanh(Z(\pi^2/(4x))/2)$.
+
+\begin{lemma}\label{pairtest}
+At a good time every pair $x=x_i<y=x_j$ satisfies
+\begin{equation}\label{evenpair}
+ f(x)-f(y)=(y-x)T\theta_3(4x)^2\theta_3(4y)^2.
+\end{equation}
+There are at most two distinct values of $x_i$.
+For every unequal pair we must have
+$\prod_{k\ne i,j} b(x_k)>b(x)b(y)$.
+\end{lemma}
+\begin{proof}
+Set just $r_i,r_j$ at the equator and all other angles at zero.
+Now only the empty shift and the shift of this pair are shortest.
+The same is true locally on their cut line in the two active
+coordinates. The gradient vanishes at the point by joint flipping
+of the pair. In the Hessian divided by $\kappa$ the diagonal is
+as before and the mixed entry is
+$P(x)P(y)\prod_{k\ne i,j}b(x_k)$.
+Indeed the two signs in the mixed entry multiply to the parity
+sign of the remaining shifts, which range freely with constant
+multiplicity. As in \eqref{circleeq}, equate the two weighted
+row sums. This gives \eqref{evenpair} by \eqref{circleP}.
+
+The function $U(x)=\theta_3(4x)^{-2}$ is strictly concave.
+For $x\ge\pi/4$ write $h(x)=\theta_3(4x)$. Then
+$(h')^2\le(h-1)h''$ by Cauchy--Schwarz and
+$h\le 1+2/(e^\pi-1)<3/2$, giving $U''<0$.
+For the remaining range use $U(x)=(4x/\pi)U(\pi^2/(16x))$
+from Poisson summation. Twice differentiating preserves the
+sign of the second derivative. But adding \eqref{evenpair}
+for $(x,y),(y,z)$ with $x<y<z$ and comparing with $(x,z)$
+would give
+\[
+ (z-x)U(y)=(y-x)U(z)+(z-y)U(x).
+\]
+This proves the assertion about the number of distinct times.
+
+For the strict inequality in the lemma we prove
+\begin{equation}\label{fprime}
+                -f'(x)>\theta_2(4x)^4.
+\end{equation}
+If $x\ge1$, expand the logarithm in \eqref{circleL} by the
+triple product. The series for $P Q$ is a sum of positive
+multiples of $e^{-4jx}$, $j\ge1$, with first term $8e^{-4x}$.
+Thus $-f'(x)\ge8(4x-1)e^{-4x}$, whereas
+$\theta_2(4x)^4\le16e^{-4x}/(1-e^{-8x})^4<24e^{-4x}$.
+If $x\le1$, put $a=\pi^2/(4x)$, $h=e^{-a}<.09$ and take
+triangular numbers $m=j(j+1)/2$, $j\ge0$, with weights
+proportional to $h^{2m}$. By Poisson summation,
+$\theta_4(4x)=\sqrt{\pi/(4x)}\,\theta_2(a)$. Consequently
+\begin{align*}
+ f(x)&=-1/2+a/4+2a\,\mathbb E m,\\
+ -f'(x)&=\frac{a}{4x}\big(1+8\mathbb E m-16a\operatorname{Var}m\big),
+ & \theta_2(4x)^4&=\frac{a}{4x}\theta_4(a)^4 .
+\end{align*}
+Summing over all positive integers gives
+$\operatorname{Var}m\le h^2(1+h^2)/(1-h^2)^3<1.1h^2$.
+As $a>2.45$, $16a(1.1h^2)<4h$, and
+$\theta_4(a)^4\le(1-1.9h)^4<1-5h$ by the alternating series.
+This proves \eqref{fprime}.
+
+Finally $V(x)=\theta_2(4x)^{-2}$ is convex, since
+$V(x)=(4x/\pi)\theta_4(\pi^2/(4x))^{-2}$.
+Expand by the triple product to get a positive sum of convex
+functions $x e^{-c/x}$, $c\ge0$. Bounding $V$ by its chord gives
+\[
+ f(x)-f(y)>\int_x^y V(s)^{-2}\,ds\ \ge\
+        \frac{y-x}{V(x)V(y)} .
+\]
+Combining with \eqref{evenpair} gives $T>b(x)^2 b(y)^2$,
+as asserted.
+\end{proof}
+
+\begin{lemma}\label{pairlimit}
+If a mixed pair occurs at a good time in the even code with
+$n\ge3$, its times satisfy $y<3x$.
+\end{lemma}
+\begin{proof}
+For $y\ge3x$ we claim
+\begin{equation}\label{thirdpair}
+ f(x)-f(y)\ \ge\ (y-x)P(x)P(y).
+\end{equation}
+This contradicts \eqref{evenpair}, whose right side has the
+additional factor $\prod_{k\ne i,j} b(x_k)<1$.
+At $y=3x$ equality in \eqref{thirdpair} follows from
+\eqref{circleeq} for the good triangular pair of
+Lemma~\ref{smallshift}.
+For fixed $x$ and $y\ge\max(3x,3/2)$ the left side increases
+by \eqref{fprime}, whereas the right side decreases since
+$\alpha(y)>y\ge y/(y-x)$. Thus it suffices to treat
+$3x\le y\le3/2$.
+
+Divide the difference in \eqref{thirdpair} by $P(x)P(y)$ and
+differentiate in $x$ with $y$ fixed. The result is
+\[
+ \frac{N'(x)}{P(y)}+1-\frac{N(y)\alpha(x)}{L(x)} .
+\]
+We prove it is negative up to $x=y/3$. Write
+$a=\pi^2/(2y)>3.2$, $d=\pi^2/(2x)\ge3a$ and define
+$p(a)=4L(y)/\pi$, $q(a)=4N(y)/\pi$. By \eqref{circleimage},
+which as an identity holds for all positive times,
+\[
+ p(a)=1-4M_a,\qquad q(a)=p(a)+\frac{16V_a-4/a}{p(a)} .
+\]
+Since $k^2\ge k$ for integers, $V_a\ge M_a(1-M_a)$.
+Also $0<p(a)=\theta_4(a)^2<1-3e^{-a}$ by the alternating
+series, so $M_a>0$. Consequently
+$p(a)(q(a)-1+4/a)\ge (12-16/a)M_a>0$. As $\alpha(x)\ge1$ and $L(x)<\pi/4$,
+\[
+ P(y)\left(1-\frac{N(y)\alpha(x)}{L(x)}\right)
+ \le\frac2\pi p(a)<\frac2\pi-e^{-a}.
+\]
+On the other hand $-N'(x)=d^2q'(d)/(2\pi)$.
+In differentiating $q(d)$, the coefficient of $p'(d)\ge0$
+is $1+(4/d-16V_d)/p(d)^2>0$ by \eqref{circlemom}.
+Moreover $p(d)>.99$ and $-V'_d\le\mathbb E(k^2m)<1.1e^{-d}$
+by the same moment bounds, using $M'_d<0$. Hence
+\[
+ -N'(x)\ge\frac2\pi-3d^2e^{-d}>\frac2\pi-e^{-a},
+\]
+since $27a^2e^{-2a}<1$ for $a\ge3.2$.
+The derivative is negative as claimed, proving \eqref{thirdpair}.
+\end{proof}
+
+\begin{proposition}\label{parityaxis}
+For the even code on $n\ge3$ coordinates there is a good time
+exactly for $n=4$ with all four radii equal.
+\end{proposition}
+\begin{proof}
+If all are equal apply Section~\ref{typeD}. Otherwise
+Lemma~\ref{pairtest} gives two distinct times $x<y$.
+In three coordinates rotate the two equal axes by $45$ degrees.
+In integer coordinates for these half-periods, even sum gives
+the square generated by $(1,1),(1,-1)$, and odd sum gives its
+translate by the center. The third coordinate therefore gives
+a simultaneous half-period in the new rectangle, excluded by
+Lemma~\ref{smallshift}.
+
+For $n\ge4$, if at most two coordinates have time $x$,
+take a mixed pair. The remaining product is at most $b(x)b(y)$,
+contradicting Lemma~\ref{pairtest}.
+If at least three coordinates have time $x$, perform the test of
+Section~\ref{typeD} on three of them with all other angles zero.
+In units of their common half-period the point is $(2/3,1/3,1/3)$.
+The unconstrained nearest integers have odd sum and the cost to
+correct parity in the triple is $1/3$ in squared distance.
+A change outside costs at least $x/y>1/3$ by
+Lemma~\ref{pairlimit}. Hence the line used there is still shortest
+in a neighborhood, and its derivative must vanish.
+
+The normalized alternating factor supplied by the remaining axes
+is now $\prod_{\rm rest}b(x_i)$ in place of $b(x)^{n-3}$.
+By the dimension-four identity the derivative vanishes exactly
+if this product equals $b(x)$. In fact it is strictly smaller,
+since at least one remaining time equals $y$. This contradiction
+proves the proposition.
+\end{proof}
+
+\section{Projection to a binary subspace}\label{flatbinary}
+
+We finish the proof of Theorem~\ref{orthant}. Write the code
+in \eqref{codeheat} as
+\[
+ C=\{(\ell(v_1),\ldots,\ell(v_n)):\ell\in W^*\},
+\]
+where the columns $v_i$ span a binary vector space $W$.
+A zero column splits off a circle. We use the following closure rule.
+
+\begin{lemma}\label{closure}
+Choose a subspace $U\subseteq W$ and keep all coordinates whose
+columns belong to $U$. If the original kernel is geodesically
+decreasing at a given time, so is the kernel on the retained
+coordinates with their projected code.
+\end{lemma}
+\begin{proof}
+Set all other coordinates at the equator. They add the same cost
+to every term, so each shortest projected lift extends to a shortest
+lift. In \eqref{codeheat} they supply a common positive factor.
+In addition every omitted partial vanishes. With the values on
+$U$ fixed, the two values on any column outside $U$ occur equally
+often, with the two derivatives opposite. Thus \eqref{coderad}
+reduces to its projected version for every endpoint. By changing
+signs we can use the indicated range of angles. Apply the radial
+inequality along a minimizing segment.
+\end{proof}
+
+A \emph{circuit} of distinct nonzero columns is a minimal dependent
+set. Its sum is zero and its projected code has exactly the single
+even-parity condition. We will keep copies of a column together
+until we have treated repetitions. Call a set of distinct columns
+closed if it contains every nonzero column of the configuration in
+its span. A shortest circuit containing a specified column is
+closed. Indeed an additional column in its span splits the circuit
+into two shorter circuits meeting in that column. Write the extra
+column as a sum of one part, hence also of the complementary part.
+Each part has at least two members and is independent.
+
+\subsection*{Repeated columns}
+Apply Lemma~\ref{closure} to the line through each nonzero column.
+All copies of the column have a single simultaneous shift.
+Lemmas~\ref{smallshift} and~\ref{largeshift} leave just multiplicities
+one, two and four. At four all radii coincide. At two the radii are
+equal or their squares have ratio three.
+
+An unequal pair must split off as an independent triangular torus.
+Suppose instead its column belongs to the span of the other
+distinct columns. Restrict to a shortest circuit through it.
+By closure this leaves an even condition on the blocks of copies.
+Use the point with the following angles.
+\begin{itemize}
+\item On the triangular block take $(\pi/3,\pi)$ in decreasing
+order of radius.
+\item On one other block take all angles $\pi/2$.
+\item On every remaining block take all angles zero.
+\end{itemize}
+Both choices in the triangular block have the same cost. The two
+shortest words are therefore the empty word and the word flipping
+the first two indicated blocks. In the triangular block the
+partials vanish, since the equatorial block gives equal weights
+to the two triangle terms and the triangle gradient is zero there
+by Section~5. This statement applies after summing over every
+choice on the zero-angle blocks. The endpoint partials vanish too.
+
+However, every equatorial partial is strictly negative. To see this
+write $F_j^0,F_j^1$ for the products within a block at shift zero
+or one. Twice the even sum is
+\[
+       \prod_j(F_j^0+F_j^1)+\prod_j(F_j^0-F_j^1).
+\]
+Each equatorial derivative annihilates the first product
+and gives a negative derivative of the equatorial difference. All the
+other differences are positive. For the triangle with weights
+$3a,a$ this follows from
+$z(3a,1/3)>z_g(3a,1/3)=Z(a)$ by Section~\ref{Ddual} and
+\eqref{trianglevalue}. The lift flipping the equatorial
+block violates \eqref{coderad}. This proves the splitting assertion.
+
+For each equal pair in a repeated block rotate its coordinates
+by $45$ degrees. In units of the original half-period, integers
+$i,j$ of the same parity become $(i+j)/2,(i-j)/2$ in units
+$\sqrt2$ times as long. These new integers are arbitrary subject
+to the sum having the original common parity. Thus the two
+occurrences of $v$ are replaced by the columns $w,w+v$, using a
+fresh independent $w$ for each pair. Use two pairs for a block
+of four. No two new columns coincide, even across blocks.
+This leaves only distinct nonzero columns to analyze.
+
+\subsection*{Closed circuits}
+By Lemma~\ref{closure} and Proposition~\ref{parityaxis}, every
+closed circuit consists of four columns of equal radii.
+Every circuit is a binary sum of closed circuits by the splitting
+argument above, and every relation is a sum of circuits by successive
+removal of minimal dependencies. Hence the whole relation space
+is generated by these four-term relations. In particular there
+is a linear form taking value one on every column, since all
+relations have even length. Regard the columns as points of the
+resulting affine hyperplane. A four-term relation is an affine
+plane of four points. We show that any two such planes are disjoint.
+
+\subsection*{Two common points}
+If two distinct planes meet in two points, their affine span has
+dimension three. Keeping the columns in their linear span therefore
+leaves six, seven or eight of the eight points of an affine cube.
+All have the same radius. In fact the union already has six
+points of equal radius and any additional point completes a
+plane with three of them. Indeed there are seven planes through the new point and only
+three through both it and a specified other point.
+
+With six points, the two relations say that the parities of
+three pairs must all agree. There are no further relations since
+the linear rank is four. Rotating each pair, now using the even
+square and its center as in Proposition~\ref{parityaxis}, gives
+a simultaneous half-period in dimension six, excluded by
+Lemma~\ref{largeshift}.
+
+With seven or eight points we obtain respectively a lattice
+similar to $E_7^*$ or $E_8$. Here are the identifications.
+In common half-period units write
+$\Lambda(C)=\{m\in\Z^n:m\bmod2\in C\}$.
+The full eight-point code consists of the affine linear functions
+on $\mathbb F_2^3$. Its fourteen nonconstant words have weight
+four. It equals its orthogonal code, since all weights are divisible
+by four and the dimension is four. For seven points omit one
+position. The orthogonal code is obtained from the eight-point
+code by keeping words zero at the omitted position and then
+deleting that position. Its seven nonzero words have weight four.
+
+In either case $\Lambda(C^\perp)/\sqrt2$ is integral and even.
+It is generated by roots of squared length two, namely the
+coordinate vectors $\pm\sqrt2 e_i$ and all sign choices on
+weight-four words divided by $\sqrt2$. These exhaust its roots
+and give respectively $126$ and $240$. The system is irreducible
+since every two coordinates belong to a common weight-four word.
+In the seven-point case choose an affine plane through the two
+points avoiding the omitted one. Thus by the root classification
+these lattices are $E_7,E_8$. Finally
+$\Lambda(C)^*=\tfrac12\Lambda(C^\perp)$ by direct pairing.
+Both possibilities were excluded in Sections~\ref{typeE}
+and~\ref{Edual}.
+
+\subsection*{One common point}
+Two planes meeting only at $a$ are $a+U,a+V$ for two-dimensional
+direction spaces with $U\cap V=0$. There can be no further column
+in their affine span. Indeed such a column would be $a+u+v$ with
+$0\ne u\in U$, $0\ne v\in V$, giving the plane through
+$a,a+u,a+v,a+u+v$ with two common points with the first plane.
+We may therefore project onto just the seven columns of the union.
+Their linear rank is five, so there are exactly two independent
+even conditions, one on each plane.
+
+Apply the three-coordinate test of Section~\ref{typeD} to the
+three unshared coordinates of the first plane, keeping the rest
+zero. The same line of shortest representatives works, since a
+parity correction inside the triple costs $1/3$ at the point and a
+change outside costs at least one. Permutation and sign symmetries
+are the same on the active triple. Write $b=b(x)$ at the common
+time. For a given parity on the triple the shared coordinate must
+have that bit, and the other triple must have the same parity.
+Thus the outside weights for even and odd are proportional to
+$(1+b)(1+b^3)$ and $(1-b)(1-b^3)$. Their difference divided by
+their sum is
+\[
+                      \frac{b+b^3}{1+b^4}>b .
+\]
+By the dimension-four identity the line derivative cannot vanish.
+This rules out the last intersection.
+
+The relations are now generated by disjoint even conditions on
+quadruples of equal radii. Each quadruple gives $D_4$, and
+unconstrained coordinates give circles. Restoring the triangular
+factors proves Theorem~\ref{orthant}.
+\qed
+
 \section*{Reproducibility}
-The accompanying verification code is from revision
+The planar verification code is from revision
 \texttt{3ea4277881e1} of
 \begin{center}
 \url{https://github.com/chcaru/heat-kernel-monotonicity/}
@@ -1796,6 +2509,23 @@ series. It also checks the rank-five polynomials by coordinate
 products. The comparison in \path{verify/audit_flat_exchange.py}
 uses both full lattice sums and both progressions at sample times,
 including vanishing tests in dimensions seven and eight.
+
+For Sections~\ref{axes}--\ref{flatbinary}, revision
+\texttt{b3e97d0323ab} contains three programs.
+Rational bounds in \path{verify/check_flat_coordinates.py}
+verify the constants and all entries of the finite comparison.
+The independent check in \path{verify/audit_flat_coordinates.py}
+applies the Fourier
+series directly to \eqref{partialE} on $1{,}188{,}000$ boxes.
+It also compares the angular derivatives and Hessian tests in
+the two series at 924 choices. These samples include equality
+in \eqref{thirdpair} and perturbations of size $10^{-25}$.
+Finally \path{verify/audit_flat_codes.py} checks the reductions
+on the 2068 sets of odd-weight columns containing the coordinate
+basis through rank five. For all eight ways of omitting one
+point of the affine cube, and for the full cube, it constructs
+simple roots and checks their diagrams. The proof in
+Section~\ref{flatbinary} applies in arbitrary rank.
 
 \begin{thebibliography}{99}
 \bibitem{B}C. Bachoc, P. Moustrou, F. Vallentin and M.~C. Zimmermann,
