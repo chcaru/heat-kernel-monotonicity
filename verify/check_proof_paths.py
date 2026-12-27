@@ -5,7 +5,7 @@ The checks inspect values, not declaration signatures, imports or source text.
 They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
 replay and axiom reports see check_first_foot.py, check_matrix_heat.py,
-check_metric_heat.py, check_common_ray.py and check_small_ranks.py.
+check_metric_heat.py, check_common_ray.py, check_small_ranks.py and check_analytic_mix.py.
 """
 
 from __future__ import annotations
@@ -349,8 +349,208 @@ DegreeStatement.fractional SmallRanks.classify_power SmallRanks.classify_mixture
 SmallRanks.classify_power CommonRay.power_admissible
 SmallRanks.classify_power CommonRay.potential_eq
 DegreeStatement.green DegreeStatement.fractional
+RegularityStatement.main SmallRanks.LocalTest.centering
+RegularityStatement.main AnalyticMix.along_iff AnalyticMix.sequence_test
+AnalyticMix.along_iff MatrixHeat.su_top_group
+RegularityStatement.main SmallRanks.Centering.formula
+RegularityStatement.main AnalyticMix.translated AnalyticMix.analytic_group AnalyticMix.analytic_manifold AnalyticMix.transition_at MetricHeat.localCoord_center
+AnalyticMix.translated AnalyticMix.in_coordinates MetricHeat.localCoord_center
+AnalyticMix.analytic_group AnalyticMix.group_map MetricHeat.coord_analytic
+AnalyticMix.analytic_group AnalyticMix.inclusion MetricHeat.Axes.contMDiff_iff
+AnalyticMix.inclusion AnalyticMix.real_patch
+AnalyticMix.transition_at AnalyticMix.transition_to MetricHeat.coord_analytic
+AnalyticMix.transition_to AnalyticMix.real_patch
+AnalyticMix.transition_at AnalyticMix.transition_from MetricHeat.Axes.center_mem
+AnalyticMix.transition_from MetricHeat.localCoord_center
+AnalyticMix.transition_from MetricHeat.Axes.patch_zero
+AnalyticMix.transition_from MetricHeat.Axes.transition
+AnalyticMix.transition_from AnalyticMix.reverse_chart
+AnalyticMix.transition_from AnalyticMix.transition_to
+AnalyticMix.transition_at MetricHeat.Axes.patch_continuous
+AnalyticMix.transition_at MetricHeat.Axes.write_coord
+RegularityStatement.main AnalyticMix.centered AnalyticMix.canonical AnalyticMix.short_part AnalyticMix.early_control AnalyticMix.first_bound CommonRay.Bounds.initial
+AnalyticMix.centered AnalyticMix.patch_ne MetricHeat.Axes.patch_continuous
+AnalyticMix.patch_ne MetricHeat.Axes.patch_zero
+AnalyticMix.centered SmallRanks.Centering.formula
+AnalyticMix.canonical AnalyticMix.long_part AnalyticMix.late_control AnalyticMix.anchored_bound AnalyticMix.anchored_joint AnalyticMix.anchor_joint CommonRay.sector_cont
+AnalyticMix.long_part AnalyticMix.real_integral AnalyticMix.analytic_integral AnalyticMix.rate_pos
+AnalyticMix.real_integral AnalyticMix.embed_bound AnalyticMix.embed_apply
+AnalyticMix.analytic_integral AnalyticMix.convergence_radius AnalyticMix.coeff_bound AnalyticMix.step_estimate
+AnalyticMix.convergence_radius AnalyticMix.rate_pos
+AnalyticMix.analytic_integral AnalyticMix.coeff_integrable AnalyticMix.coeff_cont AnalyticMix.coeff_bound
+AnalyticMix.coeff_integrable AnalyticMix.coeff_bound
+AnalyticMix.analytic_integral AnalyticMix.coeff_bound
+AnalyticMix.analytic_integral AnalyticMix.diagonal_series
+AnalyticMix.long_part AnalyticMix.late_smooth AnalyticMix.anchor_smooth AnalyticMix.sector_smooth MatrixHeat.neighborhood
+AnalyticMix.late_smooth AnalyticMix.patch_smooth
+AnalyticMix.sector_smooth MatrixHeat.normal_sum
+AnalyticMix.sector_smooth MatrixHeat.term_smooth
+AnalyticMix.sector_smooth CommonRay.shade_small
+AnalyticMix.long_part AnalyticMix.late_joint AnalyticMix.scaled_joint AnalyticMix.anchored_joint AnalyticMix.patch_smooth
+AnalyticMix.late_joint AnalyticMix.scalar_joint CommonRay.Bounds.joint
+AnalyticMix.scalar_joint CommonRay.kernel_bounds
+AnalyticMix.scaled_joint AnalyticMix.atTime_joint
+AnalyticMix.long_part CommonRay.Admissible.moment
+AnalyticMix.long_part AnalyticMix.late_real CommonRay.group_difference
+AnalyticMix.late_real AnalyticMix.patch_real MetricHeat.Axes.patch_val
+AnalyticMix.late_real AnalyticMix.ratio_identity CommonRay.factor_pos
+AnalyticMix.late_control CommonRay.density_decay
+AnalyticMix.late_control AnalyticMix.ratio_pos CommonRay.factor_pos
+AnalyticMix.canonical AnalyticMix.patch_ne
+AnalyticMix.canonical CommonRay.mixture_integrable
+AnalyticMix.canonical CommonRay.Admissible.support
+AnalyticMix.short_part AnalyticMix.real_integral
+AnalyticMix.short_part AnalyticMix.early_smooth MatrixHeat.field_smooth
+AnalyticMix.early_smooth AnalyticMix.patch_smooth
+AnalyticMix.short_part AnalyticMix.early_joint AnalyticMix.patch_smooth
+AnalyticMix.early_joint MatrixHeat.kernel_smooth
+AnalyticMix.short_part CommonRay.Admissible.moment
+AnalyticMix.short_part AnalyticMix.early_real AnalyticMix.patch_real
+AnalyticMix.early_real MatrixHeat.field_value
+AnalyticMix.early_control AnalyticMix.early_joint
+AnalyticMix.early_control CommonRay.damp_pos
+AnalyticMix.first_bound CommonRay.kernel_bounds
+AnalyticMix.first_bound MetricHeat.Axes.patch_continuous
+AnalyticMix.first_bound MetricHeat.Axes.patch_zero
+AnalyticMix.first_bound AnalyticMix.patch_bounded MatrixHeat.gauge_cont
+AnalyticMix.patch_bounded AnalyticMix.patch_smooth
+AnalyticMix.first_bound AnalyticMix.field_growth AnalyticMix.rough_bound AnalyticMix.field_comparison AnalyticMix.part_mass AnalyticMix.sector_mass Weyl.summable
+AnalyticMix.field_growth AnalyticMix.absorb MatrixHeat.damped_diagonal
+AnalyticMix.absorb MatrixHeat.half_time
+AnalyticMix.absorb MatrixHeat.frameCost_pos
+AnalyticMix.rough_bound Weyl.factorials_pos
+AnalyticMix.field_comparison AnalyticMix.total_mass Turns.point_zero
+AnalyticMix.total_mass Weyl.density_spec
+AnalyticMix.part_mass MatrixHeat.term_summable
+AnalyticMix.part_mass MatrixHeat.term_bound
+AnalyticMix.part_mass Weyl.weight_bound
+AnalyticMix.sector_mass AnalyticMix.mode_mass Weyl.vandermonde_product
+AnalyticMix.mode_mass Weyl.character_origin
+AnalyticMix.first_bound AnalyticMix.small_height
+AnalyticMix.first_bound AnalyticMix.lift_bound AnalyticMix.slice AnalyticMix.embed_apply
+AnalyticMix.lift_bound AnalyticMix.propagated AnalyticMix.boosted AnalyticMix.boundary AnalyticMix.real_barrier
+AnalyticMix.propagated AnalyticMix.boost_norm
+AnalyticMix.propagated AnalyticMix.real_barrier
+AnalyticMix.boosted AnalyticMix.boost_norm
+AnalyticMix.lift_bound AnalyticMix.embed_bound
+AnalyticMix.first_bound AnalyticMix.early_smooth
+AnalyticMix.first_bound AnalyticMix.early_real
+RegularityStatement.main SmallRanks.classify_centered
+RegularityStatement.main AnalyticMix.extension_iff AnalyticMix.no_extension AnalyticMix.punctured SmallRanks.approach
+AnalyticMix.extension_iff AnalyticMix.infinite_limit AnalyticMix.decomposition AnalyticMix.at_pole AnalyticMix.diagonal_test AnalyticMix.diagonal_bounds CommonRay.Bounds.joint
+AnalyticMix.infinite_limit AnalyticMix.pole_divergence AnalyticMix.divergent
+AnalyticMix.pole_divergence AnalyticMix.punctured
+AnalyticMix.pole_divergence AnalyticMix.early_measurable CommonRay.Bounds.joint
+AnalyticMix.early_measurable CommonRay.kernel_bounds
+AnalyticMix.pole_divergence AnalyticMix.short_iff
+AnalyticMix.pole_divergence CommonRay.mixture_integrable
+AnalyticMix.pole_divergence MatrixHeat.density_nonneg
+AnalyticMix.pole_divergence Weyl.density_cont
+AnalyticMix.pole_divergence AnalyticMix.diagonal_test AnalyticMix.early_measurable
+AnalyticMix.diagonal_test MatrixHeat.density_pos
+AnalyticMix.infinite_limit AnalyticMix.large_cont CommonRay.density_decay
+AnalyticMix.large_cont CommonRay.Bounds.measurable
+AnalyticMix.large_cont CommonRay.kernel_bounds
+AnalyticMix.large_cont CommonRay.Admissible.moment
+AnalyticMix.large_cont Weyl.density_cont
+AnalyticMix.decomposition CommonRay.mixture_integrable
+AnalyticMix.decomposition AnalyticMix.split CommonRay.Admissible.support
+AnalyticMix.at_pole AnalyticMix.short_iff
+AnalyticMix.at_pole AnalyticMix.tail_integrable CommonRay.density_decay
+AnalyticMix.tail_integrable CommonRay.Admissible.moment
+AnalyticMix.tail_integrable CommonRay.Bounds.measurable
+AnalyticMix.tail_integrable CommonRay.kernel_bounds
+AnalyticMix.at_pole CommonRay.Admissible.support
+AnalyticMix.diagonal_bounds CommonRay.kernel_bounds
+AnalyticMix.diagonal_bounds AnalyticMix.positive_bounds
+AnalyticMix.diagonal_bounds MatrixHeat.leading_pos
+AnalyticMix.diagonal_bounds MatrixHeat.diagonal_limit
+AnalyticMix.diagonal_bounds MatrixHeat.density_pos
+AnalyticMix.diagonal_bounds AnalyticMix.scale_cancel
+AnalyticMix.extension_iff AnalyticMix.Extends.of_continuous
+AnalyticMix.extension_iff AnalyticMix.finite_continuous AnalyticMix.decomposition
+AnalyticMix.finite_continuous AnalyticMix.small_cont AnalyticMix.early_measurable
+AnalyticMix.small_cont MatrixHeat.density_pos
+AnalyticMix.small_cont SmallRanks.peak_strict
+AnalyticMix.small_cont AnalyticMix.diagonal_test
+AnalyticMix.small_cont Weyl.density_cont
+AnalyticMix.finite_continuous AnalyticMix.large_cont
+RegularityStatement.main AnalyticMix.finite_continuous
+RegularityStatement.main AnalyticMix.finite_max AnalyticMix.integrable_everywhere AnalyticMix.centering_at_pole AnalyticMix.at_pole
+AnalyticMix.finite_max CommonRay.negative_mean
+AnalyticMix.finite_max CommonRay.Admissible.nonzero
+AnalyticMix.finite_max CommonRay.Admissible.support
+AnalyticMix.finite_max SmallRanks.peak_strict
+AnalyticMix.integrable_everywhere SmallRanks.Centering.formula
+RegularityStatement.main AnalyticMix.to_diagonal MatrixHeat.su_top_group
+RegularityStatement.main AnalyticMix.infinite_limit
+RegularityStatement.criterion AnalyticMix.along_iff
+RegularityStatement.criterion SmallRanks.local_criterion
+RegularityStatement.criterion CommonRay.Admissible.moment
+RegularityStatement.atlas AnalyticMix.analytic_group
+RegularityStatement.atlas AnalyticMix.inclusion
+RegularityStatement.analytic AnalyticMix.translated
+RegularityStatement.analytic AnalyticMix.centered
+RegularityStatement.coordinate AnalyticMix.centered
+RegularityStatement.order SmallRanks.classify_centered
+RegularityStatement.absolute AnalyticMix.centering_at_pole
+RegularityStatement.extension AnalyticMix.extension_iff
+RegularityStatement.finite AnalyticMix.integrable_everywhere
+RegularityStatement.finite AnalyticMix.finite_continuous
+RegularityStatement.finite MatrixHeat.su_top_group
+RegularityStatement.finite AnalyticMix.finite_max
+RegularityStatement.closed_segments AnalyticMix.full_order SmallRanks.UnitInterval.away
+RegularityStatement.closed_segments SmallRanks.classify_centered
+RegularityStatement.closed_segments AnalyticMix.finite_max
+RegularityStatement.divergence AnalyticMix.to_diagonal
+RegularityStatement.divergence AnalyticMix.infinite_limit
+RegularityStatement.mellin CommonRay.potential_int
+RegularityStatement.mellin AnalyticMix.translated
+RegularityStatement.mellin AnalyticMix.mellin_analytic AnalyticMix.centered
+AnalyticMix.mellin_analytic AnalyticMix.power_centering CommonRay.power_admissible
+AnalyticMix.power_centering CommonRay.power_integral
+AnalyticMix.power_centering CommonRay.offset_measurable
+AnalyticMix.mellin_analytic AnalyticMix.power_eq CommonRay.power_measurable
+AnalyticMix.power_eq CommonRay.power_finite
+AnalyticMix.power_eq CommonRay.power_ae
+RegularityStatement.mellin SmallRanks.classify_power
+RegularityStatement.threshold AnalyticMix.at_identity AnalyticMix.centering_at_pole
+AnalyticMix.at_identity AnalyticMix.power_centering
+AnalyticMix.at_identity AnalyticMix.power_test CommonRay.power_measurable
+AnalyticMix.at_identity CommonRay.power_ae
+AnalyticMix.at_identity CommonRay.power_measurable
+AnalyticMix.at_identity CommonRay.power_finite
+RegularityStatement.threshold AnalyticMix.mellin_extension AnalyticMix.no_extension
+AnalyticMix.mellin_extension AnalyticMix.mellin_divergence AnalyticMix.infinite_limit
+AnalyticMix.mellin_divergence AnalyticMix.power_centering
+AnalyticMix.mellin_divergence AnalyticMix.power_test
+AnalyticMix.mellin_divergence AnalyticMix.power_eq
+AnalyticMix.mellin_extension AnalyticMix.Extends.of_continuous
+AnalyticMix.mellin_extension AnalyticMix.mellin_continuous AnalyticMix.power_eq
+AnalyticMix.mellin_continuous AnalyticMix.finite_continuous
+AnalyticMix.mellin_continuous AnalyticMix.power_centering
+AnalyticMix.mellin_continuous AnalyticMix.power_test
+RegularityStatement.threshold AnalyticMix.mellin_continuous
+RegularityStatement.threshold AnalyticMix.mellin_divergence
+RegularityStatement.green RegularityStatement.mellin
+RegularityStatement.green AnalyticMix.to_diagonal
+RegularityStatement.green AnalyticMix.green_divergence AnalyticMix.mellin_divergence
 """
 ROOTS = {
+    "RegularityStatement.main",
+    "RegularityStatement.criterion",
+    "RegularityStatement.atlas",
+    "RegularityStatement.analytic",
+    "RegularityStatement.coordinate",
+    "RegularityStatement.order",
+    "RegularityStatement.absolute",
+    "RegularityStatement.extension",
+    "RegularityStatement.finite",
+    "RegularityStatement.closed_segments",
+    "RegularityStatement.divergence",
+    "RegularityStatement.mellin",
+    "RegularityStatement.threshold",
+    "RegularityStatement.green",
     "DegreeStatement.main",
     "DegreeStatement.at_time",
     "DegreeStatement.any_solution",
@@ -406,7 +606,7 @@ ROOTS = {
 
 def name(x: str) -> str:
     if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.",
-                     "CommonStatement.", "DegreeStatement.")):
+                     "CommonStatement.", "DegreeStatement.", "RegularityStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -469,12 +669,13 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "SmallRanks").strip().splitlines()[-1])
+    print(run("lake", "build", "AnalyticMix").strip().splitlines()[-1])
     edges = paths()
     groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": [],
-              "CommonStatement": [], "DegreeStatement": []}
+              "CommonStatement": [], "DegreeStatement": [], "RegularityStatement": []}
     for a, b in edges:
         reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "RegularityStatement" if a.startswith(("RegularityStatement.", "AnalyticMix.")) else
                   "DegreeStatement" if a.startswith(("DegreeStatement.", "SmallRanks.")) else
                   "CommonStatement" if a.startswith(("CommonStatement.", "CommonRay.")) else
                   "MetricStatement" if a.startswith(("MetricStatement.", "MetricHeat.")) else
