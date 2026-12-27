@@ -38,31 +38,24 @@ cut locus, midpoint, restricted roots}
 \newcommand{\cF}{\mathcal F}
 
 \begin{abstract}
-On a simply connected compact Riemannian symmetric space the heat
-kernel decreases strictly along each fixed nonconstant minimizing segment from
-the pole at all sufficiently small times. The time bound can depend
-on the segment. On a maximal flat we locate every short-time rise
-near one of finitely many points and give a necessary and sufficient
-test there. Displacements along a face are of order at most $t$,
-and those normal to it are of order at most $t^3$. We determine
-the sharp leading terms of the largest logarithmic radial derivative
-and the largest logarithmic gain. On $\SU(n)$ for $n\ge4$ these
-have orders $t$ and $t^4$. In high degree the two extrema select
-different faces. On the same groups a nonempty set of times
-admits one ray with a common interval of increase exactly when
-the times are bounded away from zero. For rays ending on an
-edge between consecutive nonidentity central vertices, every
-sufficiently early rise persists at all later times. We give
-one explicit sequence of rays and intervals that works eventually
-for each positive lower time bound and for each nonzero positive mixture
-converging absolutely off the pole, including the Green kernel.
-We determine the onset time to two terms. On $\SU(n)$ for $n\ge2$,
-absolute convergence along one sequence approaching the diagonal
-implies joint real analyticity off it. A single inverse moment
-decides between continuity and divergence at the pole. The mixture
-decreases along every minimizing segment at positive radii precisely
-in degrees two and three. Lean proofs cover the common-interval
-criterion, the explicit sequence and these mixture results.
+On a simply connected compact symmetric space, the heat kernel
+decreases strictly along each fixed nonconstant minimizing segment
+from the pole at all sufficiently small times. The bound can depend on the
+segment. On a maximal flat we locate all short-time increases near
+finitely many points and give a necessary and sufficient test there.
+We determine the leading constants for the largest logarithmic
+radial derivative and gain. On $\SU(n)$, $n\ge4$, these have
+orders $t$ and $t^4$ and in high degree select different faces.
+One minimizing ray has a common interval of increase for a set of
+times exactly when they are bounded away from zero. We give
+explicit rational directions, determine the onset time to two
+terms and show that comparing only endpoint values doubles the
+optimal width to this accuracy. A single interval also works for
+all positive powers of the inverse Laplacian. We characterize
+absolute convergence and geodesic monotonicity for positive heat
+mixtures on $\SU(n)$, $n\ge2$. Lean proofs cover these mixture
+and common-interval results. On one ray in degree four we certify
+the complete evolution of the minimum with time and with order.
 \end{abstract}
 \maketitle
 
@@ -92,7 +85,10 @@ Section~\ref{sec:formal} gives a second route to the common-interval
 criterion using only a pointwise short-time limit.
 Section~\ref{sec:list} gives a single rational list of witnesses
 and a two-term law for the time when a specified interval starts
-working.
+working. The same list works for whole families of measures.
+Section~\ref{sec:eleven} treats one member of this list in detail,
+tracking the minimum along the ray for all times and all real
+Mellin orders.
 The distinction is already visible in degree four. To keep
 seeing a rise as the time tends to zero, one must vary the
 direction. Even in an optimal direction the interval of increase
@@ -1082,7 +1078,7 @@ radii, independently of the time or the measure,
 Discard the initial indices with $u_k\ge p$. For instance, if
 $n=4$ and $k=11$, the edge parameter is $1/4$ and the test
 interval begins at $143/144$. We determine the threshold for
-that particular test in Proposition~\ref{prop:eleven}.
+that particular test in Theorem~\ref{thm:eleven}.
 
 \begin{theorem}\label{thm:list}
 Fix $1\le j<m/2$. Suppose $u_k>0$, $0<v_k\le1$ and $u_k\to0$. The following
@@ -1092,12 +1088,17 @@ conditions are equivalent.
 \item For each $\tau>0$, all sufficiently late members of the
 list give a strict increase throughout the indicated interval for
 every $t\ge\tau$.
-\item For each nonzero positive measure satisfying
-\eqref{eq:envelope}, all sufficiently late members give a strict
-increase of $H$ throughout the indicated interval.
+\item For each $H_\rho$ satisfying Proposition~\ref{prop:exact},
+all sufficiently late intervals avoid the pole and give a strict
+increase of $H_\rho$ throughout.
+\item For arbitrarily small fixed $t>0$ and all sufficiently large
+$k$ depending on $t$ one has just the weak comparison
+\[
+ f_t(1-v_k,y(p-u_k))\le f_t(1,y(p-u_k)).
+\]
 \end{enumerate}
 In the second assertion the radial derivative of the kernel is
-at least $c u_k e^{-\lambda t}$, in the third that of $H$ is
+at least $c u_k e^{-\lambda t}$, in the third that of $H_\rho$ is
 at least $c u_k$, for some $c>0$ and all sufficiently large $k$.
 The bounds include both endpoints. The constants and the threshold
 index may depend on $\tau$ or on the measure. The same list works
@@ -1108,32 +1109,120 @@ Put $u=p-D>0$. At $y(D)$ the dilation derivative is $-u$ times
 the derivative in $D$. For the family $e^{\lambda t}(K_t-1)$,
 $t\ge\tau$, the latter derivative is uniformly negative near $p$,
 and the radial second derivatives are bounded by Section~\ref{sec:persist}.
-For any one $H$ the same two facts follow from
+For any one $H_\rho$ the same two facts follow from
 Proposition~\ref{prop:exact} by integration and continuity.
 Thus in each case the radial derivative at $1-v$ is bounded
 below by $A u-Mv$ for some $A>0$ and $M\ge0$, for all small $u,v$.
 This gives a bound by $A u/2$ on a whole triangle
 $0\le v\le B_0 u$, proving sufficiency.
 
-If $v_k\ge\epsilon u_k$ along a subsequence for some $\epsilon>0$,
-test at the interior radius $1-\epsilon u_k/2$. At each fixed
-$t>0$ the logarithmic radial derivative there is
+Each of the two strict assertions implies the fourth, using point
+masses for the third. Suppose now that the fourth holds. First,
+$v_k\to0$. Otherwise pass to a subsequence with $v_k\to v_*>0$.
+By continuity we get the same comparison at $q$ between radii
+$1-v_*$ and $1$, for arbitrarily small times. This contradicts
+\eqref{eq:varadhan}, since the distances are different.
+
+Write $y_u=y(p-u)$ and set
 \[
- u_k\left[-\left.\frac{d}{dD}G_t(y(D))\right|_{D=p}
-                -\tfrac{\epsilon}2 f''_t(1,q)\right]+o_t(u_k).
+ A_t=-\left.\frac{d}{dD}G_t(y(D))\right|_{D=p},
+ \qquad C_t=f''_t(1,q).
 \]
-As $t\downarrow0$ the first term in brackets tends to
-$m h(p)$ by \eqref{eq:face}, while
-$t^2 f''_t(1,q)\to\kappa_q>0$ by \eqref{eq:blow}.
-Fix a small positive time making the bracket negative.
-This rules out both assertions, using the point mass at that
-time for the third.
+Taylor's theorem and the endpoint identity give, at fixed $t>0$,
+\[
+ \frac{f_t(1,y_u)-f_t(1-v,y_u)}v
+  =u\big(A_t+o_t(1)\big)-\frac v2\big(C_t+o_t(1)\big)
+  \qquad(u,v\downarrow0).
+\]
+As $t\downarrow0$, $A_t\to m h(p)>0$ by \eqref{eq:face},
+while $t^2 C_t\to\kappa_q>0$ by \eqref{eq:blow}.
+Thus $\limsup_k v_k/u_k\le 2A_t/C_t$ for arbitrarily small
+$t>0$. Sending $t$ to zero proves the first assertion.
 \end{proof}
 
 In particular \eqref{eq:list} works for all finite positive
 nonzero mixtures without subtraction and for each $P_\beta$.
 The time and mixture assertions have the quantifiers in the
 order stated. No fixed index can serve all times.
+
+\subsection{Two widths near the foot}\label{sec:widths}
+At any fixed time with $C_t>0$, put $\chi_t=A_t/C_t$.
+Here $A_t>0$ by \cite[Theorem 1.1]{PR}. For all small $u>0$
+there are two distinct widths $0<a_t(u)<b_t(u)$ near zero.
+They are the unique positive solutions, in a fixed neighborhood
+of zero depending only on the time and edge, of
+\[
+ f'_t(1-a_t(u),y_u)=0,\qquad
+ f_t(1-b_t(u),y_u)=f_t(1,y_u).
+\]
+The first locates the minimum. The second locates the point
+on its other side at the height of the endpoint. In particular
+\begin{equation}\label{eq:double}
+ \lim_{u\downarrow0}\frac{a_t(u)}u=\chi_t,\qquad
+ \lim_{u\downarrow0}\frac{b_t(u)}u=2\chi_t,\qquad
+ \lim_{t\downarrow0}\frac{\chi_t}{t^2}=\frac{m h(p)}{\kappa_q}.
+\end{equation}
+Indeed $f_t$ is strictly convex on a fixed terminal interval
+by continuity. At width $wu$ its derivative divided by $u$
+tends to $A_t-wC_t$. The average derivative divided by $u$
+tends to $A_t-wC_t/2$. Testing on both sides of the two zeros
+proves existence and the first two limits. Strict convexity
+gives uniqueness and the last limit follows from the estimates
+above. The same argument applies directly to the heat density.
+At the foot its first radial derivative is zero, so dividing
+both derivatives defining $\chi_t$ by the density gives exactly
+the logarithmic ratio.
+
+Here is a second calculation of $C_t$ for $j=1$ which also
+explains the constant used in the formal proof. Put $d=n-2$,
+$p=1/(d+1)$ and $T=\pi^2/t$. Invert and permute the turns.
+At radius $1+h$ the lifts, before subtracting the mean, are
+$0$ repeated $d$ times, $h$ and $(1+h)p$, with integer shifts
+of sum one. Use the image determinant of \cite[Appendix C]{PR}.
+With $P(x)=(1,x,\ldots,x^{d+1})^{\mathsf T}$ its columns at
+lift $x$ are derivatives of $P(x)e^{-Tx^2}$. At the common zero
+turn take orders $0,\ldots,d-1$. Let $F_{r,k}$ be the sum of the
+determinants at $h=0$ with orders $r,k$ on the last two columns,
+in that order. For $i=0,1,2$ and each $k\ge0$ one has
+\begin{equation}\label{eq:gauss-ratio}
+ T^{-i-k}\frac{F_{d+i,k}}{F_{d,0}}\longrightarrow (-2)^i(-2p)^k.
+\end{equation}
+To see this, only the shifts adding one to a zero turn have
+minimum energy $1+p^2$. The remaining terms are exponentially
+smaller up to fixed powers of $T$, by the positive energy gap
+and Gaussian summability at $T=1$. At each zero turn replace the
+order-$r$ derivative by the same derivative after multiplying the
+column by $e^{Ts^2}$, with $s$ the displacement from that turn.
+This triangular change preserves the summed determinant on the
+first $d$ columns, since equal orders cancel by interchanging
+shifts. On the splitting column it can add only a multiple
+$(d+2)(d+1)T F_{d,k}$ when $r=d+2$.
+
+After the change, an unshifted zero gives $P^{(r)}(0)$ and
+the turn shifted by one gives $e^{-T}$ times a polynomial
+in $T$ with leading vector $(-2T)^rP(1)$. The column at $p$
+has leading vector $(-2Tp)^k P(p)$ after removing $e^{-Tp^2}$.
+Thus only the shift of the splitting column contributes to
+degree $d+i+k$. The remaining determinant with columns
+$P^{(s)}(0)$ for $0\le s<d$, $P(1)$ and $P(p)$ is nonzero by
+confluence. This proves \eqref{eq:gauss-ratio}.
+
+After removing the zero of order $d$ in $h$, the second derivative
+of the numerator divided by its value at zero is
+\[
+ \frac{2}{(d+1)(d+2)}
+ \frac{F_{d+2,0}+(d+2)p F_{d+1,1}
+               +\binom{d+2}{2}p^2 F_{d,2}}{F_{d,0}} .
+\]
+This follows by differentiating the two moving columns. The
+regularized sine denominator is independent of $T$ with zero
+first derivative at the foot. Subtracting the mean of the lifts
+supplies the factor $\exp(T(1+h)^2(1+p)^2/n)$. Its logarithmic
+derivative at zero is $J=2T(1+p)^2/n$. By stationarity the numerator
+before this correction has logarithmic derivative $-J$. Thus
+add $J-J^2+O(1)$ to the displayed second derivative ratio.
+Using \eqref{eq:gauss-ratio} gives
+$t^2 C_t\to 4\pi^4 d/((d+1)^2(d+2))$, as in \eqref{eq:constants}.
 
 \subsection{When a prescribed interval starts working}
 The displacement $u$ and width $v$ can go to zero at very different
@@ -1173,6 +1262,16 @@ The optimal common width of Theorem~\ref{thm:pers} satisfies
 \begin{equation}\label{eq:width2}
  W(t)=\frac{b}{2\kappa}t^3\big(1+(S_0+S_1)t+O(t^2)\big).
 \end{equation}
+For $v>0$ the times with $f_t(1,y_u)>f_t(1-v,y_u)$ are exactly
+$t>\theta_{\rm end}(u,v)$. The two values agree at the threshold
+and have the reverse strict order below it. The same two-term
+formula \eqref{eq:threshold} holds for $\theta_{\rm end}$ after
+replacing $v$ by $v/2$ throughout \eqref{eq:balance}.
+If only this strict endpoint comparison is required for all times
+above a cutoff, the corresponding supremum $W_{\rm end}$ satisfies
+\[
+ W_{\rm end}(t)=\frac b\kappa t^3\big(1+(S_0+S_1)t+O(t^2)\big).
+\]
 \end{theorem}
 
 \begin{proof}
@@ -1274,6 +1373,43 @@ Taking $R=1/2$ works since the endpoint slope is then positive.
 It gives the supremum up to $O(t^5)$, since $R(1-R)$ loses
 $(R-1/2)^2$ and the correction changes by $O(t|R-1/2|)$
 inside the scaled expression. Persistence gives \eqref{eq:width2}.
+
+For the endpoint comparison use the average derivative
+\[
+ J_t(v,y)=\frac1v\int_0^v f'_t(1-s,y)\,ds .
+\]
+We first justify persistence for this average. If $J_\tau(v,y)\ge0$
+at a sufficiently early time, some radial derivative is positive.
+Indeed the derivative cannot vanish on a whole interval by real
+analyticity and the strict maximum at the pole. Hence $y=y_u$,
+$0<u=O(\tau)$ and the endpoint derivative is positive and $O(u)$.
+Moreover $v=O(u\tau^2)$. To see this, every positive derivative
+has $s\le C u\tau^2$ by Section~\ref{sec:persist}. On the larger
+range $s\le C' u\tau^2$ with any fixed $C'>C$ the second derivative
+is at least $\kappa/(2\tau^2)$ by \eqref{eq:blow} for small $\tau$.
+Thus $J_\tau(C'u\tau^2,y)<0$ upon taking $C'$ large enough.
+Extending the integral further can only decrease its numerator.
+
+As in Section~\ref{sec:persist}, $d=\alpha u\le(2+O(\tau))\tau$.
+For $\tau\le t\le t_0$ the derivative of $t^2f'_t(1-s,y)$
+is $d[b(2t-d/2)+O(t^2)]$ uniformly over this larger range.
+Consequently $t^2J_t(v,y)$ is strictly increasing there.
+For $t\ge t_0$ the same normalized Hessian bound as before gives
+strict positivity on the entire interval. In particular even equality
+of the endpoint values at $\tau$ implies strict gain at all later times.
+
+Now average \eqref{eq:trade} over $0\le s\le v$, with $s$ in place
+of $v$. The expansion has $v/2$ in place of $v$ and the same uniform
+error bound. The sign test and time derivative on
+$[3\sigma/4,5\sigma/4]$ apply with this substitution throughout.
+The preceding persistence argument excludes even equality before
+the unique zero. To maximize the width, take the outermost zero
+of $J_t$ in the width variable on each ray admitting a gain.
+It exists by the bound just proved, and is unique by strict
+convexity in the relevant range. The width calculation above
+now gives twice the displayed expression in $R$, through the
+same relative order. Passing to the supremum permits equality
+at the limiting width. This proves the last assertion.
 \end{proof}
 
 For a fixed $u,v>0$, put $R=\alpha u/(2t)$ and
@@ -1335,7 +1471,7 @@ Use $(n,j)=(4,1),(5,1),(6,2),(8,3)$,
 $u=1/10000,1/1000000$ and $v=u^i$ with $i=2,3,4$.
 Write $T_*=\sigma-\Phi\sigma^2$. For all 24 choices the logarithmic
 slope at $1-v$ is negative at $T_*$ and positive at
-$T_*+2\sigma^3<\sigma$. The derivative of $t^2 f'_t$ is positive
+$T_*+2\sigma^3<\sigma$. The time derivative of $t^2 f'_t$ is positive
 at each test point. For the same eight choices of $n,j,u$, take
 $t=\alpha u$ and round
 \[
@@ -1346,158 +1482,526 @@ down to multiples of $10^{-60}$. The slopes at $1-v_+$ and
 $1-v_-$ are respectively negative and positive.
 These sample inequalities use the Gaussian bounds of Section~6.1
 with 1792-bit balls in \path{verify/check_ray_schedule.py}.
-They do not supply bounds on the asymptotic remainders.
+Independently, \path{verify/check_chord_schedule.py} compares
+the two heat values by the determinant at each radius. For the
+endpoint threshold, compute $\sigma,\Phi,T_*$ with $v/2$ in place
+of $v$. All 24 log gains at width $v$ are negative at
+$T_*-2\sigma^3$ and positive at $T_*+2\sigma^3$. For the eight
+width tests double the formula for $v_\pm$ before rounding.
+The gains have the corresponding signs. These finite checks do
+not supply bounds on the asymptotic remainders.
 
-\subsection{One index over the full time range}
-The asymptotics do not say which individual indices work at a
-given time. In degree four we can follow one of them exactly.
-This calculation is independent of the proofs of
-Theorems~\ref{thm:list} and~\ref{thm:threshold}.
+\subsection{One interval for all positive powers}\label{sec:orders}
+The quantifier on the measure in Theorem~\ref{thm:list} can be
+strengthened. For example, one can fix the same index $k$ before
+choosing any positive power of the inverse Laplacian.
 
-\begin{proposition}\label{prop:eleven}
-On $\SU(4)$ take $k=11$ in \eqref{eq:list}. The heat kernel
-is strictly increasing on $[143/144,1]$ precisely for
-$t\ge t_*$, with
+Call a nonzero positive measure satisfying \eqref{eq:envelope}
+admissible. Use only subtractions allowed by
+Proposition~\ref{prop:exact}. For $\beta\in\R$, put
+\begin{equation}\label{eq:mellin}
+ M_\beta(g)=\int_0^\infty t^{\beta-1}
+        (k_t(g)-\mathbf 1_{[1,\infty)}(t))\,dt,\qquad g\ne1 .
+\end{equation}
+This choice of subtraction works for all real orders.
+For $\beta>0$ one has $\Gamma(\beta)P_\beta=M_\beta-1/\beta$.
+
+\begin{theorem}\label{thm:orders}
+On $\SU(n)$, $n\ge4$, a set $E\subset\R$ of orders admits
+one minimizing ray with a common interval of strict increase of
+$M_\beta$ for all $\beta\in E$ if and only if $E$ is bounded below.
+The same criterion holds for the weaker requirement of a single
+pair $g_1,g_2$ with
 \[
- 1.534821781936 < t_* < 1.534821781937 .
+ 0<d(1,g_1)<d(1,g_2),\qquad M_\beta(g_1)\le M_\beta(g_2)
+                   \quad(\beta\in E).
 \]
-For $t>t_*$ the derivative is positive on this closed interval.
-At $t=t_*$ it vanishes only at the left endpoint.
-\end{proposition}
+For every sufficiently large $k$ in \eqref{eq:list} the whole
+interval works simultaneously for all $P_\beta$, $\beta>0$.
+In the unit interval parametrization their derivatives there satisfy
+\begin{equation}\label{eq:powers}
+ \frac{d}{ds}P_\beta(\exp_o(s y_{u_k}))
+      \ \ge\ c u_k\big(\lambda^{-\beta}-(2\lambda)^{-\beta}\big)
+\end{equation}
+with $c>0$ independent of $k,\beta$. All assertions translate to
+any pole.
+\end{theorem}
 \begin{proof}
-The turns are $w=(5,5,1,-11)/16$ up to permutation, since
-$D=1/4$. Write $r=143/144$. Inversion and permutation give
-the direction $(-1,11,-5,-5)/16$ of Proposition~C.7 in the
-accompanying update to \cite{PR} (revision \texttt{a6c9c8c2052a}).
-It gives strict convexity on $[39/40,1]$ for $t\ge3/2$, with
-one minimum moving strictly toward zero. At $r$ the two stated
-times give respectively negative and positive derivatives.
-For these signs use the character sum there through width nine.
-For width $m$ each tableau column has absolute total frequency
-at most $11\pi/8$, since it selects distinct entries of the
-direction. Thus the absolute derivative tail is at most
+We give a uniform version of the argument on any one of the
+edges of Theorem~\ref{thm:list}. Write
 \[
- \sum_{m\ge10}5m(m+1)^{14}e^{-3m(m+6)/4}<10^{-32}.
+ W_b(t)=\begin{cases}e^{-b/t}&t<1,\\ e^{-\lambda t}&t\ge1,\end{cases}
+ \quad Z_b(\nu)=\int W_b\,d\nu,\quad
+ L_{b,a}(\nu)=\int_{[a,\infty)} W_b\,d\nu.
 \]
-The first term doubled suffices. Both truncated derivatives
-have magnitude greater than $10^{-15}$. This proves the assertion
-for $t\ge3/2$ by continuity, including the distinction at equality.
+For each sufficiently small $b>0$ and any $a,C>0$, there are
+$c,B,u_0>0$ such that for $0<u<u_0$, $1-Bu\le s\le1$,
+\begin{equation}\label{eq:family}
+ Z_b(\nu)\le C L_{b,a}(\nu)
+ \quad\Longrightarrow\quad
+ \frac d{ds}H_\rho(o,\exp_o(sy_u))\ge c u Z_b(\nu)
+\end{equation}
+for every admissible $\nu$. Indeed choose $b$ so small that on a
+fixed compact neighborhood of $q$ away from the pole the first
+two flat derivatives of the heat density are $o(W_b(t))$ at zero.
+This follows from \eqref{eq:gradient}, \eqref{eq:curv} and the
+Gaussian bound. They are $O(W_b(t))$ at infinity by the spectral
+estimate of Section~\ref{sec:persist}.
 
-For clarity, here are direct checks for the late-time part.
-Use $z=e^{-(t-3/2)/4}$ and write
-$F(s,z)=z^{-15}(K_t(o,\exp_o(2\pi s w))-1)$.
-On $39/40\le s\le1$, $0<z\le1$, one has
-$F_{ss}>1/6$ and $F_{sz}/z^4<-1/200$. These signs alone
-suffice, since $F_s$ at $r$ then increases strictly with $t$.
-In the character sum of \cite[Appendix C]{PR} take partitions
-$\mu$ with $\mu_4=0$, width $m=\mu_1$ and
+At $s=1$ divide the radial derivative by $u$. The result is the
+negative of the derivative in $D$. For $t\ge a$ it is bounded
+below by $A W_b(t)$ for some $A>0$ and all small $u>0$,
+by compactness including the first mode at infinity.
+Choose $0<\delta<\min(a,1)$ so that for $t<\delta$ its magnitude
+is at most $A W_b(t)/(2C)$. On $[\delta,a]$ it is positive for
+all sufficiently small $u$. Integrating gives at least
+$A Z_b(\nu)/(2C)$ after division by $u$. Moving to $s$ costs
+at most a constant times $B Z_b(\nu)$ by the second derivative
+bound. This proves \eqref{eq:family} upon reducing $B$.
+
+Fix any admissible $\nu_0$. Choose $a$ small enough to take $C=2$
+for $\nu_0$. The same inequality holds for \emph{every} admissible
+$\nu=\phi\nu_0$ with $\phi\ge0$ nondecreasing. Indeed the later
+integral is at least $\phi(a)$ times its original value and
+the earlier one at most $\phi(a)$ times its original value.
+Thus $v_k=o(u_k)$ works uniformly over all such reweightings for
+each base measure. It remains necessary, since this includes
+$\phi=1$ and arbitrary point masses as base measures.
+
+For $\beta\ge\alpha$ use $t^{\alpha-1}dt$ as base measure.
+This proves sufficiency for any set bounded below. To see
+\eqref{eq:powers} take $\alpha=0$, $\beta>0$ and put
+$Z=Z_b(t^{\beta-1}dt)$. We have $Z\ge e^{-2\lambda}/2$ by
+restricting to $[1,2]$, and
+\[
+ \Gamma(\beta)\big(\lambda^{-\beta}-(2\lambda)^{-\beta}\big)
+ =\int_0^\infty t^{\beta-1}(e^{-\lambda t}-e^{-2\lambda t})\,dt
+ \le\lambda+Z .
+\]
+On $(0,1)$ we used $e^{-\lambda t}-e^{-2\lambda t}\le\lambda t$.
+This gives the claimed uniform constant. For any chosen index
+in this range, dividing by $|y_{u_k}|$ gives the bound per unit
+arclength.
+
+For the converse there is a distance formula valid for every
+$n\ge2$, including on the cut locus. For $p>0$, $g\ne1$, set
+$J_p(g)=M_{-p}(g)+1/p=\int_0^\infty t^{-p-1}k_t(g)\,dt$. Then
+\begin{equation}\label{eq:negative}
+ \lim_{p\to\infty}\left(\frac{J_p(g)}{\Gamma(p)}\right)^{-1/p}
+             =\frac{d(1,g)^2}{4} .
+\end{equation}
+Indeed, for $D=d(1,g)^2/4$ and $0<\epsilon<D$,
+\[
+ c_\epsilon e^{-(D+\epsilon)/t}\le k_t(g)\le
+ C_\epsilon e^{-(D-\epsilon)/t}\qquad(t>0)
+\]
+by \eqref{eq:varadhan}, positivity and convergence to one.
+Integrate against $t^{-p-1}dt$ and use the substitution $x=1/t$.
+Taking the indicated power and sending $\epsilon$ to zero proves
+\eqref{eq:negative}. At two distinct positive distances the
+nearer point therefore has strictly larger $M_{-p}$ for all
+large $p$. This excludes even the weak comparison for an order set
+unbounded below.
+\end{proof}
+
+\section{One direction in degree four}\label{sec:eleven}
+
+We now fix just one index, $k=11$ in \eqref{eq:list}. We can
+decide every comparison on this ray, including for times and
+orders outside the ranges given by asymptotics. This section uses
+finite certificates. None of the preceding results depends on them.
+
+Use turns $w=(5,5,1,-11)/16$ and write
+\[
+ g_s=\diag(e^{2\pi i s w_l}),\qquad k_t(s)=K_t(o,g_s),\qquad
+ r_*=\frac{143}{144}.
+\]
+Thus $0\le s\le1$ and $D=1/4$ in the notation of
+Section~\ref{sec:persist}. Write the first spectral coefficient as
+\[
+ A(s)=8\big(2\cos(5\pi s/8)+\cos(\pi s/8)+\cos(11\pi s/8)\big).
+\]
+
+\begin{theorem}\label{thm:eleven}
+For any $0\le r<s\le1$, $k_t(s)-k_t(r)$ is negative at small
+times. It changes sign exactly once, from negative to positive
+at a simple zero, if $A(s)>A(r)$. Otherwise it is strictly negative
+at all times. The same rule holds for $k'_t(s)$ with test $A'(s)>0$.
+
+There are three times $t_a<t_0<t_*$, determined by the unique
+zeros of $k'_t(1)$, $k_t(1)-k_t(r_*)$ and $k'_t(r_*)$, respectively.
+They satisfy
+\begin{equation}\label{eq:three}
+\begin{aligned}
+ 0.793675495827 &< t_a < 0.793675495828,\\
+ 1.211212990849 &< t_0 < 1.211212990850,\\
+ 1.534821781936 &< t_* < 1.534821781937 .
+\end{aligned}
+\end{equation}
+The heat kernel decreases strictly along the entire ray for
+$t\le t_a$. For $t>t_a$ it decreases strictly to a single minimum
+and then increases strictly. The minimizing radius moves strictly
+toward the pole from $1$ to the unique minimum $s_\infty$ of $A$,
+where
+\[
+ 0.979851165330 < s_\infty < 0.979851165331 .
+\]
+The kernel increases strictly on $[143/144,1]$ precisely for
+$t\ge t_*$. Its derivative there is positive except at the
+left endpoint at equality.
+\end{theorem}
+
+Thus the two endpoint values are already in increasing order
+throughout $(t_0,t_*)$, while the kernel still decreases on
+part of the interval.
+
+\begin{proof}
+We first give the argument from the sign tests, then detail their
+certificates. For $0<t\le1/2$ we will prove
+\begin{equation}\label{eq:sray}
+ k'_t(s)<0\quad(0<s\le1),\qquad
+ k''_t(s)>0\quad(4/5\le s\le1).
+\end{equation}
+For $t\ge1/2$ put $z=e^{-(t-1/2)/4}$ and
+$U(z)=z^{-15}(1+16z^{48})$. The three tests are
+\begin{equation}\label{eq:lray}
+\begin{aligned}
+ -\partial_z\big(U(z) k'_t(s)\big)/(s z^4)&>0 &&(0<s\le1),\\
+ z^{-15} k''_t(s)&>0 &&(4/5\le s\le1),\\
+ -e^{-15/8} A'(s)/s&>0 &&(0<s\le39/40).
+\end{aligned}
+\end{equation}
+In the first line $t=1/2-4\log z$. A single positive multiplier
+makes \emph{every} slope strictly increasing with time on this
+range. Integrating in $s$ gives the same statement for every
+difference. The limiting scaled slope is $e^{-15/8}A'(s)$, proving
+the rule including the case of a zero limit. At each zero the
+unscaled time derivative is strictly positive.
+
+The curvature test extends with a positive margin to $z=0$.
+Thus $A$ is strictly convex on the last fifth. Evaluating $A'$
+at the displayed bounds for $s_\infty$ gives opposite signs.
+Consequently $k'_t(s)<0$ for $0<s\le s_\infty$ at every finite
+time. Convexity and the endpoint test now give the two shapes.
+After $t_a$ the implicit function theorem gives a strictly
+negative velocity of the minimum. The limits at $t_a$ and at
+infinity follow by continuity of the scaled derivative and
+uniqueness of the respective zeros. This also proves the claim
+for the prescribed interval.
+
+\smallskip\noindent\emph{Spectral tests.}
+Use the character formula of \cite[Appendix C]{PR}. For a
+partition $\mu$ with $\mu_4=0$ let $m=\mu_1$ and put
 \[
  p=4\left(\sum_i(\mu_i-\bar\mu)^2+\sum_{i<j}(\mu_i-\mu_j)\right).
 \]
-Each nonconstant term of $F$ is a character times its dimension
-times $e^{-3p/8}z^{p-15}$. The lowest two levels are $15,20$.
-Through width seven form the Laurent polynomials in
-$e^{\pi i s/8}$ by Jacobi--Trudi. Split the $s$ interval into
-16 equal parts. On each, differentiate and bound the cosines by
-interval arithmetic, summing at each $p$ before replacing each
-strictly positive power of $z$ by $[0,1]$. In the second test the
-$p=15$ term drops out and the remaining powers are $p-20$.
-Both tails are bounded by
+Then $2m(m+6)\le p\le4m(m+4)$, by the two extremes for the
+lower bound and the variance bound and maximal linear sum for
+the upper bound. The first levels are $15,20$. Write
 \[
- \sum_{m\ge8} (m+1)^{14}(13m)^2\,4m(m+4)e^{-3m(m+6)/4}
-       <3.2\cdot10^{-17}
+ k_t(s)=1+\sum_{p\ge15} e^{-p/8}z^p A_p(s),\qquad
+ A_p(s)=\sum_{l\ge0} c_{pl}\cos(\pi l s/8),\quad A_{15}=A .
 \]
-since $2m(m+6)\le p\le4m(m+4)$.
-See \path{verify/audit_su4_interval.py} for these checks.
+The integers $c_{pl}$ are nonnegative. Compute each character
+by summing over interlacing rows of lengths $4,3,2,1,0$ starting
+with $\mu$. Weight each loss in row sum by the corresponding
+entry of $16w$, add, and take the absolute value of the result
+as $l$. Count with multiplicity $\dim\mu$, using reality of
+the sum by duality. In each tableau column distinct letters
+occur, so $l\le11m$. The sum of the coefficients at width $m$
+is at most $(m+1)^{14}$ by the dimension formula and counting
+partitions.
 
-We give the certificate that the derivative at $r$ stays negative
-for every $0<t\le3/2$. Set $T=\pi^2/t$, $L=13/2$ so $T>L$.
-Put $x=rw$, $z=x+k$ for $k\in\Z^4$ of sum zero,
-$V(z)=\prod_{i<j}(z_i-z_j)$. Subscripts $h,r$ denote
-directional derivatives in the first coordinate and along $w$.
-Write
+In the first test of \eqref{eq:lray} the multiplier of
+$-e^{-p/8} A'_p(s)/s$ is
 \[
- H=\sum_{i<j,\ w_i\ne w_j}\pi(w_i-w_j)\cot\big(\pi(x_i-x_j)\big),
- \qquad d_k=|z|^2-|x|^2 .
+ (p-15)z^{p-20}+16(p+33)z^{p+28},
 \]
-In the image formula the first two coordinates coincide, so
-differentiate once in $h$ before division by the sine product.
-The sine derivative is positive and its logarithmic derivative
-in $r$ is $H$. One may first subtract the mean from the perturbed
-coordinates to keep trace zero. This changes neither the differences
-nor the first derivative of the squared norm at trace zero.
-Differentiating in $r$ and only then removing $e^{-T|x|^2}$,
-the sign to verify is that of
+with the first summand omitted at $p=15$. The second term provides extra weight near $z=1$ without
+changing the limiting comparison at $z=0$. For all three tests a common bound
+at width $m$ is
 \[
- \mathcal S(T)=\sum_k e^{-d_k T}
- \left[V_{hr}-2T(w_1 V+z_1 V_r)
- -(2T\ip{w}{z}+H)(V_h-2Tz_1V)\right].
+ B_m=17(4m(m+4)+33)(m+1)^{14}(5m)^2 e^{-m(m+6)/4}.
 \]
-Here indices start at one and the Vandermonde and derivatives
-are evaluated at $z$.
+Indeed the angular frequencies are below $5m$. The sum from
+$m=14$ on is below $3\cdot10^{-6}$ by the first term doubled.
+Through width 13 drop levels $p>320$. The sum on these levels
+of $17(p+33)e^{-p/8}\sum_l c_{pl}(2l/5)^2$ is below
+$2\cdot10^{-4}$, bounding the discarded derivatives.
 
-For $m=\max_i|k_i|\ge4$ we have
-$d_k\ge\sum_i(k_i^2-|k_i|)\ge m(m-1)$ by centering the turns
-in an interval of radius $1/2$. Take $B=2m+2$.
-The four absolute bounds for $V,V_h,V_r,V_{hr}$ are
-$B^6,6B^5,6B^5,30B^4$. Using $-289<H<-288$ and allowing
-at most $B^3$ choices of $k$ gives the following absolute bound
-for the whole shell,
-\[
- 3000 T^2 B^{11}e^{-Tm(m-1)}.
-\]
-These bounds decrease in $T\ge L$ and sum
-to less than $10^{-16}$ by a geometric bound at $L$.
+In $x=s^2$, replace each cosine and $\sin y/y$ at $y=\pi l s/8$
+by its Taylor polynomial of degree 89 in $x$. The error is
+bounded by $\sum_{m=1}^{13} B_m (5m)^{180}/180!<2\cdot10^{-6}$,
+using $\sin y/y=\int_0^1\cos(ry)\,dr$.
+On the three $x$ intervals
+$[0,1]$, $[16/25,1]$, $[0,(39/40)^2]$ respectively, and $0\le z\le1$,
+take Bernstein coefficients of bidegree $(89,350)$. On the unit
+interval the coefficient at $i$ of a monomial of degree $j$ in
+degree $N$ is $\binom ij/\binom Nj$. Restrict by linear interpolation
+of these coefficients. All coefficients in the three tests exceed
+$0.65$, $4$, $1/16$ respectively. This proves \eqref{eq:lray}.
 
-Group the remaining triples of free integers by $d=d_k$ to write
-their contribution as $\sum_d e^{-dT} P_d(T)$ with quadratic or
-lower $P_d$. There are 118 groups. Keep the 15 with $d<5$.
-For the others, evaluate the absolute monomial bounds at $L$,
-where they are largest. Including the shells, the error is less
-than $2\cdot10^{-10}$. For a retained row put
+For the six signs in \eqref{eq:three} keep all levels through
+width 13. The same tail with $e^{-tm(m+6)/2}$ in place of
+$e^{-m(m+6)/4}$ is below $10^{-19}$. The results are negative
+at the lower bounds and positive at the upper bounds, all with
+magnitude greater than $10^{-17}$ after this allowance. The
+bounds for $s_\infty$ require only the first level.
+
+\smallskip\noindent\emph{Early times.}
+Put $T=\pi^2/t\ge19$, $Q=|w|^2=43/64$, $h=1-s$ and
+$V(x)=\prod_{i<j}(x_i-x_j)$. In the image formula of
+\cite[Appendix C]{PR}, differentiate the first coordinate
+at the repeated pair before dividing. Subtracting the mean
+does not change this derivative at trace zero. We get
+\begin{equation}\label{eq:wray}
+ k_t(s)=\frac{(\pi/t)^{15/2}e^{5t}}{384}\,
+         e^{-TQs^2}\frac{M(s,T)}{S(s)},\qquad
+ S(s)=\pi\sin^2(\pi s/4)\sin^2(\pi s)\sin(3\pi s/4),
+\end{equation}
+where, with $z=sw+l$ and $\partial_1$ the first coordinate derivative,
 \[
- q_d=1-d/5,\qquad
- e^{-Ld}P_d(L+s/5)=a_d+b_ds+c_ds^2.
+ \begin{split}
+ M&=\sum_{l\in\Z^4,\ \sum l_i=0} e^{-T(d_l+b_l h)} F_l,\qquad
+ F_l=\partial_1V(z)-2Tz_1V(z),\\
+ d_l&=|l|^2+2\ip{w}{l},\qquad b_l=-2\ip{w}{l}.
+ \end{split}
 \]
-Multiply the retained sum by $e^s$, where $s=5(T-L)\ge0$.
-The coefficient in the basis $s^j/j!$ is
+Here $z$ is a vector of lifts. Gaussian decay justifies the
+differentiations. The quotient $M/s^5$ is smooth and even at
+zero by \eqref{eq:wray} and inversion. At $s=1$ the quotient
+$M/h^2$ is smooth and positive.
+
+On $0<s\le4/5$ put $E=M-3s^5/64$, removing the $l=0$ term,
+and $R=E/s^5$. The cotangent partial fractions show that
+$(5/s-S'/S)/s$ is increasing, and its value at $4/5$ is below 17.
+The four intervals with endpoints $0,2/5,3/5,7/10,4/5$ give
 \[
- C_j=\sum_d\big(a_d q_d^j+j b_d q_d^{j-1}
-                           +j(j-1)c_d q_d^{j-2}\big).
+ |R|<1/250,\qquad |R'/s|<27/100 .
 \]
-The following finite inequalities suffice.
+On the first, bound these by $\sup |E^{(5)}|/5!$ and
+$2\sup |E^{(7)}|/7!$ respectively, using Taylor's formula
+with integral remainder and evenness of $R$. On the others
+bound $E,E'$ and use the left endpoint in the denominators.
+Since $2TQ-17>8$ and $8(3/64-1/250)>27/100$, the derivative
+in $s$ is strictly negative.
+
+For the last fifth put $D(h)=S(1-h)/h^2$,
+$L=\partial_h\log(e^{-TQs^2}/D)$ and
+$L_0=2TQs-11/14$. Then $L-L_0$ is nonnegative and nondecreasing.
+Indeed $(\log D)'(0)=\pi/4<11/14$, and $\log D$ is concave by
+the sine factors and concavity of $\log(\sin(\pi h)/h)$.
+Set
+\[
+ P_2=M,\qquad P_{j+1}=(h\partial_h+hL_0-j)P_j,\qquad
+ h^{-j}P_j=(\partial_h+L_0)^{j-2}(M/h^2).
+\]
+We check $h^{-j}e^{2hT}P_j>0$ for $j=3,4$, including the limits
+at zero. Replacing $L_0$ by $L$ preserves positivity of the two
+derivatives, since the additional terms have nonnegative factors.
+This proves \eqref{eq:sray}, remembering $\partial_s=-\partial_h$.
+
+Only three shifts have $d_l=0$. They are $0$,
+$(-1,0,0,1)$ and $(0,-1,0,1)$, with $b_l=0,2,2$ respectively. In the sum for $e^{2hT}P_j$ they contribute
+$e^{2hT}f(T,h)+g(T,h)$ where $\deg_T f\le j-2$,
+$\deg_T g\le j-1$. Take the Taylor series in $T$ at zero.
 \begin{enumerate}
-\item $C_j<-2\cdot10^{-9}$ for $0\le j<32$.
-\item Let $A_j$ be the contribution of $d=0,1/72$, and let
-$\Delta$ be the forward difference. Then $A_{32}<-10^{-5}$,
-$\Delta A_{32}<0$. For $B_j=q_{1/72}^{-j}\Delta^2 A_j$,
-the numbers $B_{32},\Delta B_{32},\Delta^2 B_{32}$ are negative.
-\item The sum of absolute monomial bounds in the other thirteen
-rows at $j=32$ is below $2\cdot10^{-6}$.
+\item Through degree 12, each coefficient is divisible by $h^j$.
+After division expand this finite part in $T-19$. For each
+power take Bernstein coefficients on $0\le h\le1/5$ in
+degree 24 (or a lower degree before elevation). All are nonnegative.
+For the constant power the coefficients exceed $7/10$ and
+$288$ for $j=3,4$ respectively.
+\item For degree $r\ge13$, divide the coefficient before removing
+$h^j$ by $(2h)^r/r!$. The result is
+\[
+ \sum_{i=0}^{j-2}\binom ri i!\,(2h)^{-i}[T^i] f(T,h).
+\]
+It is polynomial also in $h$ since $[T^i]f$ is divisible by $h^i$.
+At $r=13$ all forward differences in $r$ through order $j-2$,
+including order zero, have positive Bernstein coefficients on
+the same interval. Newton's formula gives the sign for every $r$.
+\item The other shifts together vanish to order at least $j$ at
+$h=0$ by cancellation in the full expression and the divisibility
+just checked. The bound for their $j$th derivative divided by
+$j!$ is below $1/5$ and $6$ respectively. Taylor's theorem thus
+bounds the error after division by $h^j$.
 \end{enumerate}
-Indeed $c_0=0$, so $B_j$ is quadratic and remains negative.
-Thus $A_j$ continues to decrease. In the other rows $d\ge49/96$,
-so the ratios of successive nonzero bounds are at most
-$q_d(j+1)/(j-1)<1$ for $j\ge32$. All coefficients are therefore
-below $-2\cdot10^{-9}$. Summing and removing the factor $e^s$
-shows $\mathcal S(T)<0$ even after allowing for the discarded terms.
 
-The rational checks for the early range and the bracket are in \path{verify/check_su4_onset.py}
-(revision \texttt{6df24f2bb62b}). For the Vandermonde use
-seven-point interpolation in each variable, exact through degree
-six. The character coefficients come from interlacing, and the
-elementary functions use Taylor bounds with outward rounding.
+For reproducibility we specify all image error bounds. Include
+$\max_i |l_i|\le2$ individually. In either variable $x=s$ or $h$,
+for an amplitude $\sum_i T^i B_i(x)$ times $e^{-T(a+bx)}$, bound
+the absolute derivative of order $r$ divided by $r!$ on $I$ by
+\[
+ \sum_i\sum_{j=0}^r
+  T^{i+r-j} e^{-T\min_I(a+bx)}
+  \left\|B_i^{(j)}/j!\right\|_I
+        \frac{|b|^{r-j}}{(r-j)!}.
+\]
+For the interior use the largest absolute Bernstein coefficient
+on $I$, and at the wall sum the absolute monomial bounds at
+$h=1/5$. In the latter calculation include the multiplier
+$e^{2hT}$ in the exponential. For the error terms in each check
+$19\min_I(a+bx)>i+r$, so evaluate at $T=19$.
 
-The independent check in \mbox{\path{verify/audit_su4_onset.py}}
-uses the product rule, four Taylor bounds on $[L,13]$ and
-comparison with the first two terms beyond 13. It rechecks the
-crossing by both the image formula and the Jacobi--Trudi identity.
+For shells $m=\max_i|l_i|\ge3$ put $B=2m+2$. Center the turns
+in an interval of radius $1/2$. The exponential cost, allowing
+also for the wall multiplier, is at least $m(m-1)-2/5$.
+There are at most $B^3$ shifts. The sum of absolute polynomial
+coefficients of $F_l$ in $s$ or $h$ is at most $5B^7T$, by its
+seven linear factors or the differentiated product. Each step
+from $P_j$ to $P_{j+1}$ costs at most $4BT$ in this norm and
+adds at most two to the degree. Each ordinary differentiation
+costs at most $3BT$, including the exponential, since the
+polynomial degree is at most 11 and $|b|\le 2B$.
+For either test the shell is therefore bounded by
+\[
+ 10^5 B^{17} T^8 e^{-(m(m-1)-2/5)T}.
+\]
+At most seven differentiations, or two steps and four
+differentiations, are used. These bounds sum to less than
+$10^{-15}$ by doubling the first at $T=19$.
+
+The certificate \path{verify/check_su4_ray.py} in revision
+\texttt{ef7e9f82f5a0} uses rational arithmetic with directed
+rounding. For $\pi$ it uses Machin's formula. Trigonometric
+functions use Taylor bounds after range reduction, and
+exponentials use alternating bounds on $[0,1]$ and squaring.
+The independent check \path{verify/audit_su4_ray.py} takes an
+antisymmetric perturbation of the repeated pair, interpolates
+$V$ and uses Horner bounds at $T\ge39/2$ with shifts through
+shell three. For the spectral range it computes 560 characters by
+Jacobi--Trudi and uses local Taylor bounds and polynomial translation.
+The three tests of \eqref{eq:lray} take 423, 28 and 39 rectangles.
+The two comparisons at $r_*$ are also checked separately by the
+pairs of programs with suffixes \texttt{su4\_chord.py} and
+\texttt{su4\_onset.py}, using different splits in time.
 \end{proof}
 
-\subsection{Scope of verification}
-The accompanying revision \texttt{60822e241713} gives the reader
-statements in \path{lean/CommonStatement.lean} and the proofs
-in \path{lean/CommonRay/}. The kernel is characterized by the
+Every $H_\rho$ of Proposition~\ref{prop:exact} has negative
+derivative through $s_\infty$ at positive radii, and is strictly
+convex on the last fifth, by differentiation under the integral.
+It therefore decreases strictly throughout unless the endpoint
+derivative is positive, in which case there is a single minimum
+in $(s_\infty,1)$.
+
+\begin{corollary}\label{cor:eleven}
+For $M_\beta(g_s)$ the conclusions of Theorem~\ref{thm:eleven}
+hold at positive radii with time replaced by the real order $\beta$,
+starting at $\beta\to-\infty$. The corresponding three thresholds
+satisfy
+\begin{equation}\label{eq:orders}
+\begin{aligned}
+ -0.024974255267 &< \beta_a < -0.024974255266,\\
+  3.854339169750 &< \beta_0 < 3.854339169751,\\
+  5.912797531299 &< \beta_* < 5.912797531300 .
+\end{aligned}
+\end{equation}
+Let $s_0$ be the minimum location for $M_0$. Then
+\[
+ 0.999988695994 < s_0 < 0.999988695995 .
+\]
+On this ray $[s_0,1]$ is the largest common interval of strict
+increase for all $P_\beta$, $\beta>0$.
+\end{corollary}
+\begin{proof}
+Let $F(t)$ be either $k'_t(s)$ or $k_t(s)-k_t(r)$ for $0<r<s$.
+If it stays negative the same is true after integration. Otherwise,
+with $\tau$ its unique zero,
+\[
+ \tau^{-\beta}\int_0^\infty t^{\beta-1}F(t)\,dt
+       =\int_0^\infty (t/\tau)^\beta F(t)\,\frac{dt}{t}
+\]
+has strictly positive derivative in $\beta$, since
+$\log(t/\tau)F(t)>0$ except at $\tau$. The tails allow
+differentiation locally uniformly in $\beta$ by
+Proposition~\ref{prop:exact} and its proof. The limits are
+$-\infty,+\infty$ by restricting to a compact subinterval on the
+favored side of $\tau$ and bounding the opposite side by its
+absolute integral at order zero. Thus the same test with $A$
+decides every comparison. Strict convexity again gives the
+moving minimum. Its limiting radius is $s_\infty$ because each
+fixed radius above $s_\infty$ eventually has positive slope.
+Since $\beta_a<0$, the minimum for $\beta>0$ moves from $s_0$
+toward $s_\infty$. Taking $\beta\downarrow0$ gives sharpness.
+
+We give the details of the sign enclosures, which involve the
+absolute normalization in \eqref{eq:wray}. For
+$99/100\le s\le1$, $0<t\le a=1/20$, the kernel, its derivative
+and any difference in this range are bounded in absolute value by
+\[
+ 10^{19}t^{-25/2}e^{-6.4/t}.
+\]
+Indeed $\pi^2 Qs^2>6.4$, $D>1$ and $|D'/D|<6$ by the sine
+formula, using $\sin x/x=\int_0^1\cos(rx)\,dr$ near zero.
+Bound $M/h^2$ and its $h$ derivative by the suprema of
+$|\partial_h^j M|/j!$, $j=2,3$, respectively, by integral
+Taylor remainders. Each is below $10^{11}T^4$. For shells
+through two there are at most 125 terms of coefficient norm
+at most $5\cdot6^7 T$ and each derivative costs at most
+$7+6T\le7T$. Add the shell bound above.
+Substitution in \eqref{eq:wray} proves the estimate.
+
+For $-1\le\beta\le7$ the omitted integral up to $a$ is therefore
+bounded, with $q=6.4/a$, by
+\[
+ 10^{19}a^{-27/2} e^{-q}/(q-27/2)<10^{-21}.
+\]
+Use $t=a/x$ and $\log x\le x-1$ on $x\ge1$.
+For $t\ge a$ retain widths $m<65$ in the character expansion.
+With $L_m=m(m+6)/2$, the integrated tail is bounded by
+\[
+ 2(66)^{14}\,(13\cdot65)\,a^{-2}
+               e^{-L_{65}a}/(L_{65}-6/a)<10^{-21}.
+\]
+Here $t^{\beta-1}\le a^{-2} e^{6(t-a)/a}$ and the successive
+width bounds have ratios below $1/2$.
+
+Compute the values and slopes by differentiating Jacobi--Trudi
+using the complete symmetric functions. The 47905 characters,
+including the trivial one, give 4504 nonconstant levels. At level
+$p>0$ multiply the slope or difference by
+$(4/p)^\beta\Gamma(\beta,pa/4)$, using the upper incomplete
+Gamma function. The 256-bit ball calculation in
+\path{verify/check_su4_mellin.py} gives negative signs on
+the left and positive signs on the right in all four brackets.
+All eight magnitudes exceed $5\cdot10^{-18}$ after the two
+tail allowances.
+
+The check in \path{verify/audit_su4_mellin.py} instead uses
+57154 nonconstant confluent alternants and differentiates
+the quotient. At the triple collision one can first average the
+velocities over the repeated eigenvalue by symmetry.
+Integrate on ten successive dyadic intervals starting at $1/21$.
+On each write $t=c(1+x/3)$, $-1\le x\le1$, and integrate through
+Taylor degree 179. On $|x|=2$ the modulus of
+$(1+x/3)^{\beta-1}$ is below 22 and each heat factor is bounded
+by $e^{-cp/12}$. Summing the Cauchy remainder bounds gives
+less than $10^{-23}$. The early integral, widths $m\ge69$
+and remaining time tail are each below $10^{-23}$ by the same
+estimates as above, using $\max(a^{-2},a^6)$ at the start
+$a=2^{10}/21$ of the last tail.
+\end{proof}
+
+In fact $[s_0,1]$ works for any admissible measure of the form
+$\phi(t)\,dt/t$ with $\phi$ nonnegative and nondecreasing.
+For a slope on this interval multiply its signed integrand by
+$\phi(t)$ and compare with the constant multiplier $\phi(\tau)$
+at the crossing time. This gives a nonnegative integral and a
+strictly positive one at $s>s_0$. If $\phi(\tau)=0$, use that
+the measure is nonzero and concentrated above the crossing.
+
+For example, $\beta=1$ is between $\beta_a$ and $\beta_0$.
+The Green kernel increases on a terminal interval although
+$P_1(g_1)<P_1(g_{r_*})$. At $\beta=4$ the comparison is reversed
+but $P_4$ still decreases near $r_*$. At $\beta=6$ the entire
+interval $[r_*,1]$ has positive derivative. These comparisons use
+the same two points throughout.
+
+\clearpage
+\section*{Scope of verification}
+Revision \texttt{60822e241713} contains
+\path{lean/CommonStatement.lean} and \path{lean/CommonRay/}. The kernel is characterized by the
 classical heat equation in \path{lean/MetricStatement.lean}.
 The verification covers Theorem~\ref{thm:common},
 \eqref{eq:varadhan}, \eqref{eq:gradient}, \eqref{eq:curv},
@@ -1506,7 +2010,8 @@ convergence criterion for $H$ in high degree and its rise.
 It gives the sufficient direction of Theorem~\ref{thm:list}
 for $j=1$, including \eqref{eq:list}. The code uses the inverse
 diagonal matrix with the exceptional coordinate first.
-The accompanying revision \texttt{966f9815d89a} adds
+
+Revision \texttt{966f9815d89a} adds
 \path{lean/DegreeStatement.lean} and \path{lean/SmallRanks/}.
 These give the local convergence criterion for arbitrary $\rho$
 and the degree classification on all isometric intervals.
@@ -1515,15 +2020,35 @@ Revision \texttt{a3dfc560e6cb} includes
 It completes Propositions~\ref{prop:exact} and~\ref{prop:pole},
 including moving pairs, joint analyticity in the same exponential
 charts as the metric and the critical case for $P_\beta$.
-Run \texttt{python verify/check\_analytic\_mix.py --fresh}
-to replay these libraries together.
 
+Revision \texttt{78d9ea240c7e} gives \path{lean/WidthStatement.lean}
+and \path{lean/FootCurvature/}. It proves both directions in
+Theorem~\ref{thm:list} for $j=1$, the two local widths
+\eqref{eq:double} and the determinant limit \eqref{eq:gauss-ratio}.
+The formal calculation extracts the same minimum-energy term
+by tilting a Laurent series before selecting winding one.
+
+Revision \texttt{bb034dd1af3d} gives \path{lean/OrderStatement.lean}
+and \path{lean/JointRays/} for Theorem~\ref{thm:orders},
+\eqref{eq:family} and \eqref{eq:negative}, including uniformity
+over nondecreasing reweightings. The formal proofs of the ray
+constructions use $j=1$.
+
+From the project root replay all eight libraries with
+\begin{center}
+\texttt{python verify/check\_joint\_rays.py --fresh}
+\end{center}
+
+\noindent
 The general symmetric-space estimates, fixed-ray derivative
-theorem, necessity in Theorem~\ref{thm:list}, persistence and the sharp asymptotics
-are proved analytically in this paper. The finite checks in
-Proposition~\ref{prop:eleven} use separate Python programs.
+theorem, the other edges in Theorem~\ref{thm:list}, persistence
+and the joint time and width expansions are proved analytically
+in this paper. The finite checks in
+Section~\ref{sec:eleven} use separate Python programs in
+the accompanying
+\href{https://github.com/chcaru/heat-kernel-monotonicity}{project}
+under \path{verify/}, as specified in the proofs.
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},

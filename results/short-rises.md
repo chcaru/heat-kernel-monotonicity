@@ -2,15 +2,16 @@
 
 [Paper](../paper/short-rises.pdf) · [Source](../paper/short-rises.tex) · [Interval verification](../verify/check_short_rises.py) · [Numerical diagnostics](../verify/audit_short_rises.py)
 
-The general results have analytic proofs. The SU(4) interval in
-Proposition 8.3 also uses finite rational certificates. The geometric
+The general results have analytic proofs. The SU(4) example in
+Section 9 also uses rational and interval certificates. The geometric
 hypotheses include compactness and simple connectivity. The proof uses
 the action fixing both endpoints on the set of shortest geodesics.
 Several competing orbits can occur on a quotient.
 [Sections 7 and 8](../paper/short-rises.pdf#page=10) also have
 [Lean statements](../lean/CommonStatement.lean) on SU(n), including
 the [order classification](../lean/DegreeStatement.lean) and
-[joint regularity](../lean/RegularityStatement.lean).
+[joint regularity](../lean/RegularityStatement.lean). The formal
+ray constructions use the first edge.
 
 ## The order of the quantifiers
 
@@ -165,32 +166,98 @@ the exceptional coordinate first. Inversion does not change heat.
   in this sense exactly when $v_k/u_k\to0$.
 
 [Theorem 8.1](../paper/short-rises.pdf#page=14) includes the analogous
-criterion for each $1\le j<m/2$. Lean proves sufficiency for $j=1$.
-The proof of necessity tests one sufficiently small fixed time on a
-subsequence. The radial curvature at the foot grows like $t^{-2}$
-in the logarithm while the edge slope stays bounded.
+criterion for each $1\le j<m/2$. It suffices that for arbitrarily
+small fixed times, all sufficiently late indices give a weak
+comparison of the two endpoint values. First the widths must tend
+to zero by the logarithmic distance limit. Then at a single fixed
+small time the comparison forces $\limsup v_k/u_k\le 2A_t/C_t$,
+where $A_t$ is the negative edge derivative of log heat at the foot
+and $C_t$ the radial second derivative there. As $t\downarrow0$,
+$A_t$ tends to a positive constant and $t^2 C_t$ also tends to
+a positive constant. Section 8.1 gives a second calculation by a
+confluent determinant for the first edge.
 
-[Theorem 8.2](../paper/short-rises.pdf#page=15) gives the first two
+At fixed time with $C_t>0$ the interval begins at the minimum
+when its width is asymptotic to $u A_t/C_t$. The width for a
+second point at the same height as the endpoint is asymptotic to
+twice this. [WidthStatement](../lean/WidthStatement.lean) proves
+both directions of the list criterion for $j=1$, the two local
+widths and the determinant limit.
+
+[Theorem 8.2](../paper/short-rises.pdf#page=16) gives the first two
 terms of the time at which the whole interval acquires positive
 derivative, uniformly as $u,v/u\to0$ on a fixed edge. The leading
 time is the positive solution of
 $\alpha u/(2\sigma)+\kappa v/(A u\sigma^2)=1$. The next term
 is strictly negative. For $v=u^2$ the leading time is of order
 $\sqrt u$. For $v=u^3$ and smaller widths it is of order $u$.
-The best common width above a time cutoff also has a two-term
-expansion.
+For the two endpoint values alone, replace $v$ by $v/2$ in
+the formula for both terms. The best common width above a
+short-time cutoff doubles through the first two terms.
 
-For $n=4$, $k=11$ gives the exact ray used in
-[Proposition C.7](../paper/su-projections.pdf#page=42).
-[Proposition 8.3](../paper/short-rises.pdf#page=17) determines
-when the entire interval $[143/144,1]$ is strictly increasing.
-There is one threshold
+## One ray for all positive powers
 
-$$1.534821781936 < t_* < 1.534821781937.$$
+Write $M_\beta$ for the integral with weight $t^{\beta-1}\,dt$
+and subtraction $\mathbf 1_{[1,\infty)}$. This works off the
+pole for every real $\beta$. For positive $\beta$, the kernel
+$P_\beta$ of the inverse power is $(M_\beta-1/\beta)/\Gamma(\beta)$.
 
-Strict increase holds for $t\ge t_*$. At equality the slope is
-zero at the left endpoint only. The shorter interval in Proposition C.7
-starts at $199/200$ and works from $t=3/2$.
+[Theorem 8.3](../paper/short-rises.pdf#page=19) fixes **one**
+interval before choosing **any** $\beta>0$. For all sufficiently
+large $k$ the derivative of $P_\beta$ on the whole interval in
+the list is bounded below by
+$c u_k(\lambda^{-\beta}-(2\lambda)^{-\beta})$, with
+$\lambda=(n^2-1)/n$. More generally, every admissible base measure
+gives a common interval for all admissible reweightings by a
+nonnegative nondecreasing function of time. The proof bounds the
+fraction of weighted mass at arbitrarily small times uniformly.
+
+For real orders, a set admits a common rising interval for all
+its $M_\beta$ exactly if it is bounded below. Necessity already
+holds for weak comparison of a single pair at distinct positive
+distances. For $n\ge2$ and $g\ne1$,
+
+$$
+\lim_{p\to\infty}
+\left(\frac{M_{-p}(g)+1/p}{\Gamma(p)}\right)^{-1/p}
+=\frac{d(1,g)^2}4 .
+$$
+
+This follows by integrating the two exponential bounds from the
+short-time distance limit. [OrderStatement](../lean/OrderStatement.lean)
+includes the order criterion, the distance formula, the uniform
+family estimates and the unit-speed interpretation on the first edge.
+
+## One complete ray in degree four
+
+Take $n=4$, $k=11$. Up to inversion and permutation this gives
+the ray of [Proposition C.7](../paper/su-projections.pdf#page=42),
+with turns $(5,5,1,-11)/16$ and comparison radius $r_*=143/144$.
+[Theorem 9.1](../paper/short-rises.pdf#page=21) and
+[Corollary 9.2](../paper/short-rises.pdf#page=24) give three
+different thresholds in each parameter. The entries are open
+brackets of width $10^{-12}$.
+
+| Test | Heat time | Real Mellin order |
+|---|---|---|
+| Slope at 1 vanishes | (0.793675495827, 0.793675495828) | (−0.024974255267, −0.024974255266) |
+| Values at $r_*$ and 1 are equal | (1.211212990849, 1.211212990850) | (3.854339169750, 3.854339169751) |
+| Slope at $r_*$ vanishes | (1.534821781936, 1.534821781937) | (5.912797531299, 5.912797531300) |
+
+At the first threshold the minimum starts moving from 1 toward
+the pole. The endpoint becomes higher only after the second.
+Strict increase on $[143/144,1]$ holds from the third threshold
+onward, including equality. The common limiting minimum lies
+in (0.979851165330, 0.979851165331). Every slope at a positive
+radius and every pairwise difference changes sign at most once,
+from negative to positive, with the decision given by the first
+spectral coefficient. For Mellin kernels compare positive radii.
+
+For the positive inverse powers the largest common interval on
+this ray is $[s_0,1]$ with
+$0.999988695994 < s_0 < 0.999988695995$. This is the minimum
+of the order-zero kernel. The Green kernel has a terminal rise
+even though the value at 1 is below that at $143/144$.
 
 ## Reproduction
 
@@ -201,13 +268,20 @@ python verify/check_short_rises.py
 python verify/audit_short_rises.py
 python verify/check_edge_persistence.py
 python verify/check_ray_schedule.py
+python verify/check_chord_schedule.py
 python verify/check_su4_onset.py
 python verify/audit_su4_onset.py
+python verify/check_su4_chord.py
+python verify/audit_su4_chord.py
+python verify/check_su4_ray.py
+python verify/audit_su4_ray.py
+python verify/check_su4_mellin.py
+python verify/audit_su4_mellin.py
 ```
 
 For the mathematical proofs in Lean, follow the
 [build instructions](../lean/README.md) and run
-`python verify/check_analytic_mix.py --fresh`.
+`python verify/check_joint_rays.py --fresh`.
 
 ### Enclosures on rational rays
 
@@ -250,7 +324,11 @@ Eight more checks use the first two terms of the common width on
 the ray with $d=t$. They enclose the actual slopes at both ends
 of the predicted brackets. They provide sample signs only.
 
-For the **entire time axis** of Proposition 8.3 the
+The [direct endpoint check](../verify/check_chord_schedule.py)
+recomputes both values with 1,792-bit balls, covering 24 onset
+and eight width brackets with the altered asymptotics.
+
+For the **entire time axis** at the left comparison point the
 [rational certificate](../verify/check_su4_onset.py) uses exact
 Vandermonde interpolation and the Python standard library.
 It retains 15 grouped energies, checks 32 coefficients and
@@ -261,6 +339,26 @@ four Taylor estimates and a comparison with the two leading terms.
 They use the same image formula. The bracket is checked by interlacing,
 Jacobi–Trudi characters and the Gaussian determinant. Uniqueness
 in the late range follows from the moving minimum of Proposition C.7.
+The corresponding [endpoint certificate](../verify/check_su4_chord.py)
+uses 19 energies and 1,536 coefficients. Its
+[second check](../verify/audit_su4_chord.py) changes the winding
+sum, uses confluent columns and bounds 12 Taylor intervals.
+
+For [the whole ray](../verify/check_su4_ray.py) the early image
+bounds include both endpoints and the two derivatives at the wall.
+From time 1/2 a single positive multiplier makes every slope
+strictly increasing with time. The two-variable Bernstein tests
+are in degrees 89 and 350. A [separate calculation](../verify/audit_su4_ray.py)
+uses local polynomials on 423, 28 and 39 rectangles for the three
+tests, plus antisymmetric perturbation at the repeated pair.
+
+For the [order and radius brackets](../verify/check_su4_mellin.py)
+one method differentiates complete symmetric functions and uses the
+upper incomplete gamma function on 4,504 levels.
+The [second method](../verify/audit_su4_mellin.py) uses 57,154
+nonconstant alternants and Cauchy bounds over ten dyadic intervals.
+The printed-table check compares all eight sign enclosures including
+their tail allowances.
 
 ### Diagnostics
 
@@ -282,4 +380,4 @@ These are diagnostics. The image sum uses two shells and separates
 the repeated angles by a small perturbation. It estimates the
 derivative by central differences and the critical parameter by
 a secant step. The rounding enclosures omit errors from those
-approximations. No numerical sign check is needed in the proofs.
+approximations. The diagnostic approximations are used only for comparison.

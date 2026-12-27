@@ -143,29 +143,102 @@ def schedule(logs):
               "rational ray sign rows")
     check(f"{len(onsets)} onset sign changes and {len(widths)} width sign changes" in run,
           "two-term checks")
-    print("The 24 onset and eight width brackets agree with the prescribed rational rays")
+    chord = read(logs / "check_chord_schedule.log")
+    check(r"T_*-2\sigma^3" in part and "double the formula" in part, "gain scales")
+    for pattern, expected in (
+        (r"^(\d+) (\d+) (\d+) (\d+) sigma .* normalized gains ", onsets),
+        (r"^(\d+) (\d+) (\d+) t .* width gains ", widths),
+    ):
+        check(rows(pattern, chord) == expected, "direct endpoint comparison rows")
+    check(f"{len(onsets)} onset and {len(widths)} width sign changes" in chord,
+          "two-term gain checks")
+    print("The 24 onset and eight width brackets agree for both slopes and endpoint comparisons")
 
 
 def onset(logs):
+    from fractions import Fraction
+
+    import audit_su4_mellin as second
     import audit_su4_onset as audit
+    import audit_su4_ray as other
+    import check_su4_chord as chord
+    import check_su4_mellin as mellin
     import check_su4_onset as main
+    import check_su4_ray as ray
 
     paper = read(ROOT / "paper/short-rises.tex")
-    part = paper.split(r"\subsection{One index over the full time range}", 1)[1]
-    check(main.LEFT == audit.LEFT and main.DEN == audit.DEN == 10**12, "bracket agreement")
-    parts = [f"1.{main.LEFT-main.DEN+i:012}" for i in (0, 1)]
-    check(" < t_* < ".join(parts) in part and "[143/144,1]" in part, "onset bracket")
-    check(main.N == 32 and main.RATE == 5 and r"C_j<-2\cdot10^{-9}" in part
-          and "118 groups" in part and "15 with" in part, "grouped certificate")
-    if logs:
-        a = read(logs / "check_su4_onset.log")
-        b = read(logs / "audit_su4_onset.log")
-        line = " < threshold < ".join(parts)
-        check(line in a and line in b and "First 32 coefficients" in a, "onset times")
-        check(b.count("T from") == 4 and b.count("image log slope") == 2, "second calculation")
-        results = read(ROOT / "results/short-rises.md")
-        check(all(x in results for x in parts), "recorded threshold")
-        print("The two all-time checks agree on the SU(4) threshold and bracket")
+    part = paper.split(r"\label{sec:eleven}", 1)[1]
+    times = ray.CROSSINGS
+    moments = mellin.TESTS
+    check(times == other.CROSSINGS and moments == second.BINS, "two ray calculations")
+    check(times[1] == chord.LEFT and times[2] == main.LEFT == audit.LEFT, "three thresholds")
+    den = 10**12
+    check(all(m.DEN == den for m in (ray, main, audit, chord, mellin, second)), "units")
+    check(r"(5,5,1,-11)/16" in part and "[143/144,1]" in part, "ray and interval")
+
+    def decimal(n):
+        q, r = divmod(abs(n), den)
+        return ("-" if n < 0 else "") + f"{q}.{r:012}"
+
+    results = read(ROOT / "results/short-rises.md").replace("−", "-")
+    radius = 979851165330
+    for name, x in [
+        *zip(("t_a", "t_0", "t_*"), times, strict=True),
+        *zip((r"\beta_a", r"\beta_0", r"\beta_*", "s_0"), moments, strict=True),
+        (r"s_\infty", radius),
+    ]:
+        left, right = decimal(x), decimal(x+1)
+        check(f"{left} < {name} < {right}" in part.replace("&", ""), name + " in preprint")
+        check(left in results and right in results, name + " in results")
+    check(r"$(89,350)$" in part and (ray.ORDER-1, ray.DEGREE) == (89, 350), "Bernstein degrees")
+    check((ray.HEAD, ray.WIDTH, ray.CUT, ray.L) == (12, 14, 320, 19), "ray cutoffs")
+    check((mellin.WIDTH, second.CUT, second.DEPTH, second.PANELS) == (65, 69, 180, 10),
+          "Mellin cutoffs")
+    check("47905 characters" in part and "4504 nonconstant levels" in part and
+          "57154 nonconstant confluent alternants" in part, "character totals")
+    if not logs:
+        return
+
+    a = read(logs / "check_su4_onset.log")
+    b = read(logs / "audit_su4_onset.log")
+    line = f"{decimal(main.LEFT)} < threshold < {decimal(main.LEFT+1)}"
+    check(line in a and line in b and "First 32 coefficients" in a, "onset times")
+    check(b.count("T from") == 4 and b.count("image log slope") == 2, "second calculation")
+    a = read(logs / "check_su4_chord.log")
+    b = read(logs / "audit_su4_chord.log")
+    check(f"{decimal(chord.LEFT)} < endpoint threshold < {decimal(chord.LEFT+1)}" in a and
+          "First 1536 coefficients" in a, "endpoint certificate")
+    check(re.findall(r"^(\d+) / 1e12 ", b, re.M) == [str(chord.LEFT+i) for i in range(2)] and
+          "12 Taylor panels" in b, "independent endpoint tests")
+    a = read(logs / "check_su4_ray.log")
+    b = read(logs / "audit_su4_ray.log")
+    check(rows(r"^(\d+) < 10\^12 times threshold (\d+) < (\d+)", a) ==
+          [(n, j, n+1) for j, n in enumerate(times, 1)], "three ray brackets")
+    check(re.findall(r"^(\d+) \[(-?)\d", b, re.M) ==
+          [(str(n+i), sign) for n in times for i, sign in enumerate(("-", ""))],
+          "three independent ray tests")
+    check("423, 28 and 39 rectangles" in part and
+          all(f"{tag} {count} rectangles" in b for tag, count in
+              (("mixed", 423), ("second", 28), ("first", 39))), "Taylor subdivision")
+    c = read(logs / "audit_su4_interval.log")
+    check(f"{decimal(radius)} < minimum location < {decimal(radius+1)}" in c, "large-time limit")
+
+    def balls(record):
+        values = re.findall(r"^Test (\d+) (-?\d+) \[([-\d.e]+) \+/- ([\d.e-]+)\]", record, re.M)
+        check([(int(i), int(n)) for i, n, _, _ in values] ==
+              [(i, x+j) for i, x in enumerate(moments, 1) for j in (0, 1)], "order samples")
+        return [(Fraction(v), Fraction(e)) for _, _, v, e in values]
+
+    a = read(logs / "check_su4_mellin.log")
+    b = read(logs / "audit_su4_mellin.log")
+    check(a.count("47905 characters and 4504 levels") == 4 and
+          b.count("57154 nonconstant alternants") == 4, "two character counts")
+    for i, ((x, e), (y, f)) in enumerate(zip(balls(a), balls(b), strict=True)):
+        sign = 1 if i % 2 else -1
+        check(sign*x-e > Fraction("5e-18")+2*Fraction("1e-21") and
+              sign*y-f > Fraction("5e-18")+4*Fraction("1e-23"), "order sign margin")
+        check(abs(x-y) <= e+f+2*Fraction("1e-21")+4*Fraction("1e-23"), "order enclosures")
+    print("SU(4) agrees on three time and three order brackets, two radii and eight Mellin signs")
 
 
 def angular(logs):
