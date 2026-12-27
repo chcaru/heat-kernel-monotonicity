@@ -78,6 +78,14 @@ def scalar_bounds():
     assert 2-2*h**3 > F("1.9")
     assert 4*F("1.9")-6*F("1.9")**2*h > 5
     assert 1+2/(lower(pi0)-1) < F(3, 2)
+    # For a>3.2, d>=3a: q(a)>=1-4/a, and -N'(x) >= 2/pi - 3d^2 exp(-d).
+    d0 = F("9.6")
+    assert pi0**2/3 > F("3.2")
+    assert 1-4*big/lower(d0) > F(".99")
+    assert 16*big/lower(d0) < F(".99")**2
+    assert 16*big < 6*pi0*F(".99")
+    assert 27*F("3.2")**2 < lower(F("6.4"))
+    assert 2*F("1.9")-F("1.9")**2*h > 3 and 6 > pi1
     print("Image moments, endpoint bounds, large times and parity constants verified")
 
 

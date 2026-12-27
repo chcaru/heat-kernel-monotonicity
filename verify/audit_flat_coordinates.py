@@ -171,6 +171,20 @@ def triples():
     print(f"Three unequal circle tests: {count} derivative comparisons")
 
 
+def triangular_threshold():
+    count = 0
+    for base in (F(1, 2), F(1), F(3, 2), F(5, 3), F(2), F(4), F(6)):
+        for ratio in (3, 3+F(1, 10**25), F(301, 100), 4, 6, 8):
+            a = [base*ratio, base]
+            half = F(1, 2)
+            test(a, [half, half], repetition(2), range(2), int(ratio > 3), pair=(0, 1))
+            # The same angle on an even code has a strict excess even at ratio 3.
+            code = [word for word in product(range(2), repeat=4) if not sum(word) % 2]
+            test(a+[base]*2, [half, half, 0, 0], code, [0, 1], 1, pair=(0, 1))
+            count += 2
+    print(f"Two-coordinate ratio at and beyond three: {count} comparisons")
+
+
 def other_rows():
     count = 0
     for scale in (F(1, 2), F(2), F(6)):
@@ -207,4 +221,5 @@ if __name__ == "__main__":
     ctx.prec = 384
     compact()
     triples()
+    triangular_threshold()
     other_rows()
