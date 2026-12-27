@@ -1,10 +1,11 @@
-"""Confirm the named dependency paths behind the two public Lean statements.
+"""Confirm the named dependency paths behind the public Lean statements.
 
 Each arrow in ROUTES is an actual reference in a theorem proof expression.
 The checks inspect values, not declaration signatures, imports or source text.
 They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
-replay and axiom reports see check_first_foot.py and check_matrix_heat.py.
+replay and axiom reports see check_first_foot.py, check_matrix_heat.py and
+check_metric_heat.py.
 """
 
 from __future__ import annotations
@@ -58,9 +59,46 @@ MatrixHeat.Fundamental.reproduce MatrixHeat.dual_eq MatrixHeat.dual_deriv Matrix
 MatrixHeat.main MatrixHeat.rise
 MatrixHeat.main MatrixHeat.heat_pos MatrixHeat.density_pos MatrixHeat.analytic_path
 MatrixHeat.main MatrixHeat.heat_convolution MatrixHeat.semigroup
+MetricStatement.main MetricHeat.rise MatrixHeat.rise
+MetricStatement.main MetricHeat.coordinates_exist MetricHeat.Axes.dimension MetricHeat.canonical_total
+MetricHeat.Axes.dimension MetricHeat.frame_totals
+MetricHeat.coordinates_exist MetricHeat.axes_exist MetricHeat.real_basis
+MetricStatement.main MetricHeat.intrinsic_heat MatrixHeat.heat_from
+MetricHeat.intrinsic_heat MetricHeat.in_coordinates MetricHeat.Axes.regular_iff MetricHeat.glue_extension
+MetricHeat.Axes.regular_iff MetricHeat.Axes.Regular.local_extension MetricHeat.Axes.write_coord
+MetricHeat.in_coordinates MetricHeat.Axes.all_frames MetricHeat.Axes.beltrami_eq MetricHeat.Axes.contract
+MetricHeat.Axes.beltrami_eq MetricHeat.slope_complex
+MetricHeat.Axes.contract MetricHeat.Axes.component MetricHeat.Axes.flux_derivative MetricHeat.densityInv_deriv
+MetricHeat.Axes.flux_derivative MetricHeat.Axes.metric_even MetricHeat.Axes.column_adjoint
+MetricHeat.densityInv_deriv MetricHeat.deriv_even
+MetricHeat.Axes.component MetricHeat.slope_along
+MetricStatement.main MetricHeat.Kernel.unique MatrixHeat.From.unique
+MetricHeat.Kernel.unique MetricHeat.Kernel.in_frame MetricHeat.Axes.all_frames
+MetricStatement.geometry MetricHeat.Axes.lie MetricHeat.Axes.manifold MetricHeat.Axes.transition
+MetricStatement.geometry MetricHeat.Axes.compatible MetricHeat.Axes.isRiemannian
+MetricStatement.geometry MetricHeat.Axes.left MetricHeat.Axes.restrict MetricHeat.Axes.natural
+MetricStatement.geometry MetricHeat.Axes.right MetricHeat.dot_right
+MetricStatement.coefficients MetricHeat.Axes.metric_eq MetricHeat.Axes.chain
+MetricStatement.coefficients MetricHeat.Axes.metric_posDef MetricHeat.Axes.positive MetricHeat.Axes.nonneg
+MetricStatement.equation MetricHeat.Axes.regular_atlas MetricHeat.Axes.contMDiff_iff
+MetricStatement.any_solution MetricHeat.failure MetricHeat.Rising.failure
+MetricHeat.failure MetricHeat.Kernel.unique
+MetricHeat.rise MetricHeat.Axes.isometry MetricHeat.Axes.distance MetricHeat.Axes.standardDistance
+MetricHeat.Axes.standardDistance MetricHeat.Axes.arcEDist MetricHeat.Axes.distance_le
+MetricHeat.Axes.distance_le MetricHeat.Axes.path_eq MetricHeat.Axes.enorm_deriv MetricHeat.Axes.chain
+MetricHeat.Axes.distance_le MetricHeat.closedLength Turns.integral_length
+MetricHeat.Axes.arcEDist MatrixHeat.arc_distance
+MetricHeat.Axes.arcEDist MetricHeat.Axes.arcLength MetricHeat.Axes.speedArc MetricHeat.arc_unit
+MetricHeat.Axes.speedArc MetricHeat.Axes.enorm_deriv
+MetricHeat.Axes.speedArc MetricHeat.Axes.smoothArc MetricHeat.Axes.from_ambient
 """
 ROOTS = {
     "KernelStatement.main",
+    "MetricStatement.main",
+    "MetricStatement.geometry",
+    "MetricStatement.equation",
+    "MetricStatement.coefficients",
+    "MetricStatement.any_solution",
     "FirstFootStatement.existence",
     "FirstFootStatement.original_cdf",
     "FirstFootStatement.conclusion",
@@ -69,7 +107,7 @@ ROOTS = {
 
 
 def name(x: str) -> str:
-    if x.startswith(("FirstFootStatement.", "KernelStatement.")):
+    if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -132,13 +170,16 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "MatrixHeat").strip().splitlines()[-1])
+    print(run("lake", "build", "MetricHeat").strip().splitlines()[-1])
     edges = paths()
-    for reader in ("FirstFootStatement", "KernelStatement"):
-        first = reader == "FirstFootStatement"
-        inspect_reader(
-            reader, [(a, b) for a, b in edges if a.startswith("FirstFootStatement.") == first]
-        )
+    groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": []}
+    for a, b in edges:
+        reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "MetricStatement" if a.startswith(("MetricStatement.", "MetricHeat.")) else
+                  "KernelStatement")
+        groups[reader].append((a, b))
+    for reader, arrows in groups.items():
+        inspect_reader(reader, arrows)
     print(f"All {len(edges)} direct proof references checked.")
 
 
