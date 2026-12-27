@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import escape
 import io
 import json
 from pathlib import Path
@@ -31,7 +32,8 @@ PAPERS = {
     "su-n-heat-kernel": (
         "geodesic-heat-kernel-monotonicity-classical-groups",
         "Developed and checked the group comparisons, central transition estimates and "
-        "interval certificates. Drafted and revised the manuscript and verification code.",
+        "interval certificates. Proved the SU(n) dichotomy in Lean, including the two "
+        "low degrees. Drafted and revised the manuscript and verification code.",
     ),
     "classification": (
         "geodesic-heat-kernel-monotonicity-compact-symmetric-spaces",
@@ -51,8 +53,9 @@ PAPERS = {
     "short-rises": (
         "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
         "Developed the short-time analysis and persistence proof. Wrote and revised the "
-        "paper, implemented the numerical comparisons and bounds, and formalized the "
-        "common interval, explicit sequence, exact mixture class and Green identities on SU(n) in Lean.",
+        "paper and certified the time and order comparisons on one SU(4) ray. Formalized "
+        "the common interval criteria, mixture regularity, widths on the first edge and "
+        "joint results on inverse powers in Lean.",
     ),
     "psp3": (
         "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
@@ -65,7 +68,12 @@ PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
 COMMON = "60822e241713875875b97a3a3975feca6a1b5a50"
-EDITION = "d5e8f064b08438f564971b6405518471dbe45b63"
+DEGREES = "966f9815d89a356810500d24214a2b865cc396a3"
+REGULARITY = "a3dfc560e6cb8b2aeecca7234c04f27b882818e0"
+WIDTHS = "78d9ea240c7e7eee82cd8d4d33a5dc8dfeec8067"
+ORDERS = "bb034dd1af3dcbb90b8169fd31f7587b999e1a27"
+EDITION = "c17d3a8164fc12668c5bcb57bd784ac32361790d"
+REVIEW = "a0b49186c579873d835296da88e5920adc65f6fe"
 
 
 def digest(data: bytes) -> str:
@@ -93,6 +101,8 @@ def plain_abstract(tex: Path) -> str:
         "n=4": "n = 4",
         "n=2,3": "n = 2, 3",
         "m=n-1": "m = n − 1",
+        "t>0": "t > 0",
+        r"n\ge2": "n ≥ 2",
         r"n\ge4": "n ≥ 4",
         r"n\ge5": "n ≥ 5",
         r"1\le j<m": "1 ≤ j < m",
@@ -277,7 +287,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         "Build a package from a clean working tree",
     )
     head = git("rev-parse", "HEAD").decode().strip()
-    for commit in (PROOF, C3, GEOMETRY, COMMON, EDITION):
+    for commit in (PROOF, C3, GEOMETRY, COMMON, DEGREES, REGULARITY, WIDTHS, ORDERS, EDITION, REVIEW):
         git("merge-base", "--is-ancestor", commit, head)
     for ref, paths in (
         (
@@ -303,15 +313,31 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "verify/check_metric_heat.py",
             ],
         ),
+        (COMMON, ["lean/CommonRay", "lean/CommonRay.lean", "lean/CommonStatement.lean",
+                  "lean/CommonAudit.lean", "lean/CommonImportAudit.lean", "verify/check_common_ray.py"]),
+        (DEGREES, ["lean/SmallRanks", "lean/SmallRanks.lean", "lean/DegreeStatement.lean",
+                   "lean/RankAudit.lean", "lean/RankImportAudit.lean", "verify/check_small_ranks.py"]),
+        (REGULARITY, ["lean/AnalyticMix", "lean/AnalyticMix.lean", "lean/RegularityStatement.lean",
+                      "lean/AnalyticAudit.lean", "lean/AnalyticImportAudit.lean",
+                      "verify/check_analytic_mix.py"]),
+        (WIDTHS, ["lean/FootCurvature", "lean/FootCurvature.lean", "lean/WidthStatement.lean",
+                  "lean/WidthAudit.lean", "lean/WidthImportAudit.lean",
+                  "verify/check_foot_curvature.py"]),
         (
-            COMMON,
+            ORDERS,
             [
                 ":(glob)lean/**/*.lean",
                 "lean/lakefile.toml",
+                "lean/lean-toolchain",
+                "lean/lake-manifest.json",
                 "verify/check_first_foot.py",
                 "verify/check_matrix_heat.py",
                 "verify/check_metric_heat.py",
                 "verify/check_common_ray.py",
+                "verify/check_small_ranks.py",
+                "verify/check_analytic_mix.py",
+                "verify/check_foot_curvature.py",
+                "verify/check_joint_rays.py",
                 "verify/check_proof_paths.py",
                 "verify/ExportProject.lean",
                 "verify/check_external_kernels.py",
@@ -330,14 +356,13 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "verify/audit_psp3.py",
             ],
         ),
-        (EDITION, [
-            "paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py",
-            "verify/check_su4_interval.py", "verify/audit_su4_interval.py",
-            "verify/check_flat_reflections.py",
-            "verify/check_ray_schedule.py", "verify/check_su4_onset.py", "verify/audit_su4_onset.py",
-            "verify/check_edge_persistence.py", "verify/check_short_rises.py",
-            "verify/audit_short_rises.py", "results/short-rises.md",
-            "results/su-projections.md",
+        (EDITION, ["paper"]),
+        (REVIEW, [
+            ":(glob)verify/**/*.py",
+            ":(exclude)verify/prepare_alphaxiv.py",
+            "verify/requirements*.txt",
+            "results/short-rises.md", "results/su-projections.md",
+            "submission/verification/su4-pieri.txt",
         ]),
     ):
         require(
@@ -426,18 +451,115 @@ def zipped(files: dict[str, bytes]) -> bytes:
     return buffer.getvalue()
 
 
+SHORT_TITLES = (
+    "Central edges of SU(n)", "Classical groups", "Symmetric spaces",
+    "Flat surfaces", "Three spheres", "Short times and mixtures", "Adjoint spaces of type C₃",
+)
+
+TRANSCRIPTS = {
+    "first-foot": "Winding inequality and projection signs",
+    "matrix-heat": "Classical heat equation and uniqueness",
+    "metric-heat": "Riemannian metric and minimizing geodesics",
+    "common-ray": "One ray above a positive time cutoff",
+    "small-ranks": "The SU(n) classification",
+    "analytic-mix": "Analytic mixtures and limits at the pole",
+    "foot-curvature": "Widths on the first edge",
+    "joint-rays": "One ray for all positive inverse powers",
+    "proof-paths": "Direct references in proof terms",
+    "external-kernels": "Lean, Lean4Lean and Nanoda",
+    "su4-pieri": "SU(4) numerical example and transition brackets by exterior powers",
+    "preprints": "PDF comparison and revision checks",
+}
+
+
+def offline_index(
+    template: bytes, head: str, values: dict[str, dict], counts: dict[str, int],
+    files: dict[str, bytes],
+) -> bytes:
+    """Everything displayed or copied comes from the same metadata as the text forms."""
+    nav, articles = [], []
+    for i, ((stem, value), name) in enumerate(zip(values.items(), SHORT_TITLES, strict=True), 1):
+        n = f"{i:02d}"
+        key = f"{n}-{stem}"
+        tag = "p" + n
+        nav.append(f'<a href="#{tag}"><span>{n}</span> {escape(name)}</a>')
+
+        def button(field: str, label: str) -> str:
+            return (f'<button type="button" hidden data-copy="{tag}-{field}" '
+                    f'data-label="{label}" aria-label="Copy {label.lower()} for paper {n}">'
+                    f'Copy {label.lower()}</button>')
+
+        ai = value["ai_disclosure"]
+        tool, = ai["tools"]
+        stages = "".join(
+            f'<span>{stage.capitalize()} <b>{rating.upper() if rating == "ai" else rating}</b></span>'
+            for stage, rating in ai["stages"].items()
+        )
+        articles.append(f"""<article id="{tag}" aria-labelledby="{tag}-title">
+ <div class="row" style="margin-top:0">
+  <span class="num">{n} &nbsp; / &nbsp; {escape(name)} &nbsp; · &nbsp; {counts[stem]} pages</span>
+  {button("title", "Title")}
+ </div>
+ <h2 id="{tag}-title">{escape(value['title'])}</h2>
+ <div class="flex">
+  <a class="pdf" href="submit/{key}.pdf" target="_blank" rel="noreferrer">Open PDF {n} ↗</a>
+  <a href="fields/{key}.txt">Text form</a>
+  <a href="fields/{key}.json">JSON</a>
+ </div>
+ <div class="row"><strong>Author</strong>{button("author", "Author")}</div>
+ <p id="{tag}-author">{escape(", ".join(value['authors']))}</p>
+ <div class="row"><strong>Abstract</strong>{button("abstract", "Abstract")}</div>
+ <p id="{tag}-abstract" class="abstract">{escape(value['abstract'])}</p>
+ <div class="row"><strong>Suggested URL slug</strong>{button("slug", "Slug")}</div>
+ <p id="{tag}-slug" class="slug">{escape(value['url_slug'])}</p>
+ <section class="disclosure">
+  <div class="row"><h3>Proposed AI disclosure</h3>{button("work", "Contribution")}</div>
+  <div class="stages">{stages}</div>
+  <strong>{escape(tool["model"])} in {escape(tool["harness"])}</strong>
+  <p id="{tag}-work">{escape(tool['contribution'])}</p>
+ </section>
+ <a class="return" href="#top">Back to manuscripts ↑</a>
+</article>""")
+    reports = [
+        f'<li><a href="verification/{file}.txt">{escape(title)}</a></li>'
+        for file, title in TRANSCRIPTS.items()
+    ]
+    if "checks/report.json" in files:
+        data = json.loads(files["checks/report.json"])
+        reports.append(f'<li><a href="checks/report.json">Numerical checks · {len(data["runs"])} commands</a></li>')
+    body = template.decode("utf-8")
+    for name, txt in [
+        ("PAGES", str(sum(counts.values()))), ("HEAD", head),
+        ("NAV", "\n".join(nav)), ("ARTICLES", "\n".join(articles)), ("REPORTS", "\n".join(reports)),
+    ]:
+        require(body.count("@@" + name + "@@") == 1, "offline index template")
+        body = body.replace("@@" + name + "@@", txt)
+    ids = re.findall(r' id="([^"]+)"', body)
+    require(len(ids) == len(set(ids)), "duplicate HTML ids")
+    for link in re.findall(r' href="([^"]+)"', body):
+        if link.startswith("#"):
+            require(link[1:] in ids, f"bad reference {link}")
+        elif not link.startswith("https://www.alphaxiv.org/"):
+            require(link in files, f"missing local file {link}")
+    targets = re.findall(r' data-copy="([^"]+)"', body)
+    require(set(targets) <= set(ids) and len(targets) == len(values)*5, "copy targets")
+    return body.encode("utf-8")
+
+
 def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
     head, source = sources()
     require(not dest.exists(), "choose a new output folder")
     files = {}
     links = set()
     titles = []
+    counts = {}
     pages = 0
     for n, (stem, value) in enumerate(values.items(), 1):
         label = f"{n:02d}-{stem}"
         path = f"paper/{stem}.pdf"
         count, _ = inspect(ROOT / path, links, expected_title=value["title"])
         pages += count
+        counts[stem] = count
         titles.append(f"{n:02d}  {value['title']} ({count} pages)")
         files[f"submit/{label}.pdf"] = source[path]
         files[f"fields/{label}.txt"] = copy_text(value)
@@ -451,7 +573,10 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
         [
             "Heat kernel monotonicity | Local submission packet",
             "",
-            "Start with 01, the all-degree proof. Each numbered PDF is a separate candidate.",
+            "Extract the ZIP, then open index.html to browse the papers and copy a field.",
+            "Start with 01 for the single proof in all degrees. Read 02 for the full SU(n) dichotomy.",
+            "Paper 06 gives one interval for every positive power of the inverse Laplacian.",
+            "Each numbered PDF is a separate candidate. Do not submit the archive as a paper.",
             "Use the matching fields/*.txt for the title, authors, abstract and proposed AI disclosure.",
             "The JSON copies hold the same data. They do not submit anything.",
             "Confirm the byline, tool history, rights, track and absence of duplicates before submission.",
@@ -462,15 +587,23 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "",
             "sources.zip contains the repository sources, PDFs and instructions at the revision below.",
             "Open its SUBMISSION.md for working relative links. Older drafts are for reference only.",
+            "The verification/ directory collects the short transcripts and the SU(4) cross-check.",
             "See verify/EXTERNAL.md in that archive for the additional proof checkers.",
-            "The optional checks/ directory contains the full numerical transcripts when supplied.",
+            "Run python submission/check_packet.py PATH_TO_ZIP in the source tree to check this packet.",
+            ("The checks/ directory contains the full numerical transcripts and their hashes."
+             if logs else "The optional numerical transcripts were not included in this build."),
             "The checksums cover the saved bytes. They do not certify the mathematics.",
             "",
             "Matrix proof and checks      " + PROOF,
             "Riemannian proof and audits  " + GEOMETRY,
             "Common interval and mixtures " + COMMON,
+            "Degree classification       " + DEGREES,
+            "Analytic mixtures           " + REGULARITY,
+            "Widths on the first edge    " + WIDTHS,
+            "Joint order and full audits " + ORDERS,
             "Numerical sources, paper 7   " + C3,
             "Manuscripts                  " + EDITION,
+            "SU(4) cross-check            " + REVIEW,
             "Release                      " + head,
             "",
             "https://www.alphaxiv.org/docs/submission-policy",
@@ -478,6 +611,10 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "",
         ]
     ).encode("utf-8")
+    for stem in TRANSCRIPTS:
+        path = f"verification/{stem}.txt"
+        files[path] = source["submission/" + path]
+    files["index.html"] = offline_index(source["submission/index.html.in"], head, values, counts, files)
     files["SHA256SUMS"] = checksums(files)
     package_name = "heat-kernel-alphaxiv.zip"
     files[package_name] = zipped(files)

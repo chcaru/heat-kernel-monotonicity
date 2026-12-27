@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build FootCurvature ProofAudit
+Build completed successfully (4389 jobs).
++ lake env lean WidthImportAudit.lean
+1158 modules, 12211 declarations, 9988 theorem entries
+80162 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean WidthAudit.lean
+WidthAudit.lean: 139 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean WidthStatement.lean
+WidthStatement.lean: 14 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose FootCurvature
+replaying FootCurvature with --fresh
+Fresh kernel replay passed.

@@ -1,7 +1,11 @@
-+ lake build CommonRay
-Build completed successfully (4276 jobs).
++ lake build JointRays
+Build completed successfully (4406 jobs).
 FirstFootStatement and dependencies. Verified 5 direct theorem references.
 KernelStatement and dependencies. Verified 100 direct theorem references.
 MetricStatement and dependencies. Verified 67 direct theorem references.
 CommonStatement and dependencies. Verified 263 direct theorem references.
-All 435 direct proof references checked.
+DegreeStatement and dependencies. Verified 244 direct theorem references.
+RegularityStatement and dependencies. Verified 272 direct theorem references.
+WidthStatement and dependencies. Verified 384 direct theorem references.
+OrderStatement and dependencies. Verified 242 direct theorem references.
+All 1577 direct proof references checked.

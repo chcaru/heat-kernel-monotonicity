@@ -269,6 +269,16 @@ the nearby spatial critical manifolds and their normal indices.
 This local description has no implication that these are the only
 critical points on the whole group.
 
+[Appendix C](paper/su-n-heat-kernel.pdf#page=49) supplies a
+second argument in degrees two and three. The [formal dichotomy](lean/DegreeStatement.lean)
+covers every degree $n\ge2$ at each positive time. Review the
+boundary on the reflection side of the triangle and the extension
+from matrices on the diagonal to every isometric interval. The
+[angle check](verify/check_low_angles.py) compares the character
+sum and image determinant, including at repeated angles.
+The orthogonal and symplectic cases and the central transitions
+use the analytic and computational arguments in the paper.
+
 Submit the combined paper once. The shorter note explains the
 central transition, with the earlier inputs pinned to
 [revision 4853f8e](https://github.com/chcaru/heat-kernel-monotonicity/blob/4853f8e0f1cc8febb8c7b674abb6ecf5ca2332d1/paper/su-n-heat-kernel.pdf).
@@ -988,16 +998,24 @@ common-interval criterion with a quantitative lower bound for
 the derivative in arclength. The [Lean formalization](lean/CommonStatement.lean)
 includes the converse even for a single fixed comparison, the
 short-time logarithmic rate at arbitrary pairs of points, and the
-Green and fractional integral identities. It also proves the exact
-integrability criterion off the pole and the sufficient condition
-in [Theorem 8.1](paper/short-rises.pdf#page=13) on the first edge.
+Green and fractional integral identities. A [second set of statements](lean/RegularityStatement.lean)
+covers arbitrary subtractions, joint real analyticity and divergence
+at the pole, including the critical Mellin order.
 
-Section 8 specifies the same list of rays and intervals for every
-positive time cutoff and every admissible mixture. Ask reviewers
-to check the traceless block of the Hessian and the forward
-differences in the [early-time certificate](verify/check_su4_onset.py).
-The onset and common width expansions, necessity in Theorem 8.1
-and the general symmetric-space results use the written proof.
+[Section 8](paper/short-rises.pdf#page=14) gives one list of rays
+and intervals for every positive time cutoff and every admissible
+mixture. Lean covers [both directions of Theorem 8.1](lean/WidthStatement.lean)
+on the first edge and [the common order criterion](lean/OrderStatement.lean).
+The two-term onset and width expansions and the general symmetric-space
+estimates use the written proof. Review the traceless block of the
+Hessian and the small-time uniformity when the prescribed width varies.
+
+[Section 9](paper/short-rises.pdf#page=21) treats one complete ray
+in degree four. Review cancellation at each endpoint, the [two-variable
+sign calculation](verify/check_su4_ray.py) and its [independent check](verify/audit_su4_ray.py).
+The order thresholds use [incomplete Gamma integrals](verify/check_su4_mellin.py)
+and [a separate dyadic quadrature](verify/audit_su4_mellin.py).
+Keep these examples with the general results.
 
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 

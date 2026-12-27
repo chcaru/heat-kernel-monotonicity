@@ -1,27 +1,37 @@
 # Heat kernel monotonicity
 
-[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean theorem](lean/MetricStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
+[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean classification](lean/DegreeStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
 
 **On $\mathrm{SU}(n)$ for every $n\ge4$ and every $t>0$, the heat kernel increases along part of a minimizing geodesic.** The same direction works for every pole at that time. The [single proof in all degrees](paper/su-projections.pdf) shows that the first winding mean satisfies $\mathbb E L_1<1$. Its deficit controls the time derivative of a spatial slope on the edge, and a displacement from the perpendicular projection turns that slope into an increase before the cut.
 
 [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) constructs the unique classical heat kernel for Haar probability. [MetricStatement.main](lean/MetricStatement.lean) proves the rise from each pole on a smooth isometric copy of a real interval. It uses the same Riemannian metric for the coordinate Laplace–Beltrami formula and mathlib’s path distance. See the [scope and reproduction guide](lean/README.md).
+
+[DegreeStatement.main](lean/DegreeStatement.lean) also resolves the
+two lower degrees. For $n\ge2$, even one positive time with
+nonincrease on every minimizing geodesic is possible exactly for
+$n=2,3$. In those degrees the comparison is strict at all times
+on every isometric interval from the pole. See
+[Appendix C of the group paper](paper/su-n-heat-kernel.pdf#page=49).
 
 For a concrete example on SU(4), [Proposition C.7](paper/su-projections.pdf#page=42)
 gives a fixed ray and a derivative bound on its final half percent for
 every $t\ge3/2$. The [calculation](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
 also locates a moving minimum. For the all-degree theorem, the
 [additional checks](verify/EXTERNAL.md) export the formal proofs
-and replay all fifteen reader files.
+and replay all nineteen reader files.
 
 For **every positive cutoff** one direction and one closed interval
 work at all later times. [Theorem 7.1](paper/short-rises.pdf#page=10)
 gives an exponential lower bound in arclength. A fixed pair of
 points at distinct distances cannot witness even a weak reversal
 down to time zero. [The Lean proof](lean/CommonStatement.lean)
-gives one [explicit list of rays and intervals](paper/short-rises.pdf#page=12).
+gives one [explicit list of rays and intervals](paper/short-rises.pdf#page=14).
 It works eventually for each positive cutoff and for each nonzero
 positive heat mixture with absolute convergence off the pole,
-including the Green kernel.
+including the Green kernel. In fact,
+[one interval works simultaneously](paper/short-rises.pdf#page=19)
+for **every positive power of the inverse Laplacian**. See
+[the common order result](lean/OrderStatement.lean).
 
 The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -706,13 +716,23 @@ gives a rise for positive mixtures and for the Green kernel.
 short-time limit on the entire cut locus and a bound on spatial
 derivatives by heat values.
 
-[Section 8](paper/short-rises.pdf#page=13) gives a sharp condition
-on a prescribed sequence of widths and a two-term onset time for
-an individual interval. For example, in degree four the direction
-of Proposition C.7 works on $[143/144,1]$ exactly from a time between
-1.534821781936 and 1.534821781937. The [rational certificate](verify/check_su4_onset.py)
-and [second calculation](verify/audit_su4_onset.py) cover the
-entire time axis together with the moving-minimum argument.
+[Section 8](paper/short-rises.pdf#page=14) gives a sharp condition
+on a prescribed sequence of widths and a two-term onset time.
+Comparing only the endpoint values doubles the optimal width to
+the same order. The [criterion on the first edge](lean/WidthStatement.lean)
+is exact even for weak comparison at arbitrarily small fixed times.
+
+[Section 9](paper/short-rises.pdf#page=21) tracks every slope and
+every two-point comparison along the ray in Proposition C.7.
+The endpoint first exceeds the value at $143/144$ after a time
+between 1.211212990849 and 1.211212990850. The kernel increases
+on $[143/144,1]$ only from a later time between 1.534821781936 and
+1.534821781937. The [rational check](verify/check_su4_ray.py)
+and [second calculation](verify/audit_su4_ray.py) cover all radii
+and times. The [order comparison](paper/short-rises.pdf#page=24)
+gives the largest interval on this particular ray shared by all
+positive inverse powers. The [numerical record](results/short-rises.md)
+distinguishes the finite calculations from the general theorems.
 See [the scope of the formal proof](lean/README.md#one-interval-for-a-set-of-times).
 
 ## Classification on compact symmetric spaces
@@ -1084,6 +1104,11 @@ minimum has a positive fourth-order term in two directions.
 
 ## Reproduction
 
+The [submission guide](SUBMISSION.md#reproduce-the-release)
+lists the full commands for the seven papers. For the general
+SU(n) result, see [the Lean instructions](lean/README.md#build-and-audit).
+For the individual calculations use the commands below.
+
 The PSp(3) proof uses Python 3.12. The first two programs import the
 subdivision procedures from the sphere calculations in this directory.
 Section 8 of the paper explains both implementations.
@@ -1413,13 +1438,20 @@ selected bounds in Appendix A of the group paper. It also checks the
 slope, cotangent and concave-cost inequalities of the rank-one paper.
 For the [winding](lean/FirstFootAudit.lean), [matrix kernel](lean/KernelAudit.lean)
 and [Riemannian](lean/MetricAudit.lean) proofs, build with the pinned
-toolchain and run the three audits and the path check. The complete
-geometric classification remains outside Lean.
+toolchain. The first three commands below check those libraries.
+The following five check common intervals, the SU(n) classification,
+analyticity of mixtures, widths and uniformity in order.
+The classification on all compact symmetric spaces uses a written proof.
 
 ```
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
+python verify/check_common_ray.py --fresh
+python verify/check_small_ranks.py --fresh
+python verify/check_analytic_mix.py --fresh
+python verify/check_foot_curvature.py --fresh
+python verify/check_joint_rays.py --fresh
 python verify/check_proof_paths.py
 ```
 

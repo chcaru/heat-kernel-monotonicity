@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build JointRays ProofAudit
+Build completed successfully (4408 jobs).
++ lake env lean OrderImportAudit.lean
+1177 modules, 12339 declarations, 10097 theorem entries
+80308 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean OrderAudit.lean
+OrderAudit.lean: 69 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean OrderStatement.lean
+OrderStatement.lean: 17 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose JointRays
+replaying JointRays with --fresh
+Fresh kernel replay passed.

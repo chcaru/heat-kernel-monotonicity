@@ -20,6 +20,13 @@ and `schedule_times` in that file. For positive mixtures the same
 list works whenever the integral converges absolutely off the pole.
 See [the common-interval and mixture results](#one-interval-for-a-set-of-times).
 
+[DegreeStatement.main](DegreeStatement.lean) proves the full
+equivalence at every $t>0$, $n\ge2$. For positive mixtures see
+[the convergence and analyticity test](RegularityStatement.lean),
+[the sharp criterion for a prescribed width](WidthStatement.lean)
+and [one common segment for every positive inverse power](OrderStatement.lean).
+These use the same Riemannian distance and normalization.
+
 For the first projection, start with
 [FirstFootStatement.conclusion](FirstFootStatement.lean). Given just
 $n\ge4$ and $T>0$ it proves full support, normalization, absolute
@@ -1549,10 +1556,158 @@ statements for [Sections 6–8](../paper/short-rises.pdf#page=8).
   hold in a larger triangle of width proportional to $u$.
 * The [same list](CommonRay/Schedule.lean) works in `schedule_mixture`,
   `schedule_finite` and `schedule_fractional`. In particular the
-  index can depend on the measure or Mellin exponent. The
+  index in these statements can depend on the measure or Mellin
+  exponent. The joint results below remove the dependence on
+  positive order. The
   `schedule` result allows any $u_k>0$ tending to zero and
   $v_k>0$ with $v_k/u_k\to0$. See [the two conditions](CommonRay/Series.lean)
   for the width and the slope. All these directions use the first edge.
+
+### The exact degree criterion
+
+[DegreeStatement.main](DegreeStatement.lean) assumes $2\le n$ and
+$0<t$. It gives a metric realization on SU(n), the normalized
+heat kernel with uniqueness and, for each pole, both equivalences
+
+$$
+\text{nonincrease on every minimizing segment}
+\quad\Longleftrightarrow\quad n\le3
+\quad\Longleftrightarrow\quad
+\text{strict decrease on every nonconstant minimizing segment}.
+$$
+
+For $n\ge4$ the conclusion includes an interval of strict increase.
+See `any_solution` for a solution specified just by the PDE and
+point source, and `all_segments` and `strict` for the quantifiers on
+isometric intervals. The same distinction holds for positive mixtures
+at positive radii, including the Green kernel. See
+[Appendix C](../paper/su-n-heat-kernel.pdf#page=49) of the group paper.
+
+* [The column estimate](SmallRanks/Columns.lean) controls the sum of
+  squares of real spherical angles by the squared distance. Equality
+  for the two halves of a short diagonal segment forces
+  [a unique midpoint](SmallRanks/Midpoint.lean). Iteration and
+  [continuation](SmallRanks/Increment.lean) give [a fixed diagonal
+  representation](SmallRanks/Shape.lean) of any isometric interval,
+  with a [minimal traceless lift](SmallRanks/Width.lean). There is no
+  initial smoothness assumption in this step.
+* In degrees two and three start with the powers of
+  $n+\operatorname{Re}\operatorname{tr}$. These are
+  [finite character sums](SmallRanks/Peak.lean). Normalize the powers
+  by their integrals to [approximate a point source](SmallRanks/Testing.lean).
+  Multiplying by a [Weyl denominator](SmallRanks/Gauges.lean) turns
+  the evolution into a flat heat equation after including the
+  corresponding scalar exponential in the denominator.
+* On the triangle $0\le3y\le x\le\pi$, use the two derivatives
+  of the evolving function, each times the time-dependent denominator.
+  They vanish on $3y=x$ and $x=\pi$. At $y=0$ the vertical component
+  vanishes and the horizontal one is even under reflection.
+  At a possible positive maximum of either,
+  [subtract the value times the denominator](SmallRanks/Curvature.lean)
+  before differentiating. The off-diagonal signs and negative row
+  sums in the [two derivative equations](SmallRanks/Rows.lean)
+  exclude that maximum by the [comparison argument](SmallRanks/Barrier.lean).
+  The [chamber inequalities](SmallRanks/Chamber.lean) imply
+  nonincrease on rays. [Analyticity and separation from the pole](SmallRanks/NoPlateaus.lean)
+  give strict comparison. This last step makes no assertion about
+  a strict derivative at every radius.
+* [Dichotomy](SmallRanks/Dichotomy.lean) combines the positive cases
+  with the winding argument in degree four and above. For positive
+  mixtures, [absolute convergence near the pole](SmallRanks/Centering.lean)
+  already forces the exact two tails and integrable change of
+  subtraction. [Integration](SmallRanks/Average.lean) preserves the
+  comparison at positive radii in the low degrees.
+
+### Analyticity and the value at the pole
+
+[RegularityStatement.main](RegularityStatement.lean) concerns the function
+
+$$
+(a,x)\mapsto \int (K_t(a,x)-\rho(t))\,d\nu(t)
+$$
+
+with a nonzero positive measure on positive times. The hypothesis
+`Along` asks for absolute integrability along **one** sequence of
+off-diagonal pairs approaching a point on the diagonal. In `criterion`
+this is equivalent to integrability of $\exp(-b/t)$ near zero for
+every $b>0$, of $\exp(-\lambda t)$ at infinity and of
+$\rho-\mathbf1_{[1,\infty)}$ over the whole time range.
+Here $\lambda=(n^2-1)/n$. [Translation](AnalyticMix/Local.lean)
+allows both points to move. The result then holds at every pair
+away from the diagonal and gives joint real analyticity there.
+
+[Analytic changes of charts](AnalyticMix/Change.lean) use the same
+exponential coordinates as `MetricStatement`. A [complex bound](AnalyticMix/FieldGrowth.lean)
+and the real short-time decay propagate into a complex neighborhood
+by a [half-disk estimate](AnalyticMix/Barrier.lean). A [power-series
+integration theorem](AnalyticMix/Integral.lean) handles the integral.
+At the pole, [the diagonal comparison](AnalyticMix/Scale.lean)
+gives a continuous extension exactly when $t^{-(n^2-1)/2}$ is
+integrable on $(0,1)$. In that case there is a strict peak. Otherwise
+[the limit is positive infinity](AnalyticMix/Continuity.lean).
+For a [positive inverse power](AnalyticMix/Mellin.lean) the threshold
+is $\beta>(n^2-1)/2$, with divergence at equality.
+
+### The two widths on the first edge
+
+[WidthStatement.main](WidthStatement.lean) proves both directions of
+[Theorem 8.1](../paper/short-rises.pdf#page=14) for $j=1$ with
+$d=n-2\ge2$. Write $u_k>0$ for displacement from the projection
+in turns, $u_k\to0$, and $0<v_k\le1$ for the terminal width
+as a fraction of the distance. Even [a weak endpoint comparison](FootCurvature/Equivalence.lean)
+for arbitrarily small fixed times and all sufficiently large $k$
+is equivalent to $v_k/u_k\to0$. The index may depend on the time.
+That condition suffices for a strictly positive slope on the whole
+interval uniformly above each positive time cutoff, and for each
+admissible mixture.
+
+* The [short-time distance test](FootCurvature/Collapse.lean) first
+  forces $v_k\to0$. With $p=1/(d+1)$, let $A_t$ be minus the edge
+  derivative of the log density at $p$ and $C_t$ its radial second
+  derivative there. The [endpoint test](FootCurvature/ChordLimit.lean)
+  and [slope test](FootCurvature/Linear.lean) use derivatives of the
+  density itself. At the foot the radial derivative vanishes, so the
+  ratio $A_t/C_t$ is unchanged by this convention.
+* A [Laurent coefficient](FootCurvature/Extraction.lean) selects
+  winding one. The [leading determinant](FootCurvature/Initial.lean)
+  and [derivative ratios](FootCurvature/Selected.lean) give the
+  [curvature limit](FootCurvature/Rate.lean)
+  $t^2 C_t\to 4\pi^4d/((d+1)^2(d+2))$. Meanwhile
+  [the edge derivative](FootCurvature/Physical.lean) has a finite
+  nonzero limit. These estimates give [necessity](FootCurvature/Necessity.lean).
+* At fixed small time the [two local crossings](FootCurvature/Crossings.lean)
+  have widths asymptotic to $u A_t/C_t$ for zero slope and
+  $2u A_t/C_t$ for equal height. `unique` spells out the sign on
+  either side of each crossing. The joint expansion when the time
+  also varies is a separate argument in the paper.
+
+### Common intervals for families of measures
+
+[OrderStatement.interval](OrderStatement.lean) gives one unit-speed
+minimizing segment at each pole and one closed subinterval with
+a positive lower bound on the derivative of **every** positive
+inverse power. A constant independent of the order multiplies
+$\lambda^{-\beta}-(2\lambda)^{-\beta}$. The statement `explicit`
+uses the rational list and includes the extra factor $1/(k+1)$.
+See [Theorem 8.3](../paper/short-rises.pdf#page=19).
+
+* [Weight](JointRays/Weight.lean) uses $e^{-b/t}$ before time one
+  and $e^{-\lambda t}$ thereafter. A lower bound on the fraction
+  of this weighted mass above a positive time gives a [uniform
+  rising interval](JointRays/Uniform.lean). Every admissible base
+  measure works simultaneously with all its admissible reweightings
+  by [nonnegative nondecreasing functions](JointRays/Tilt.lean).
+  The [width criterion](JointRays/FamilyTest.lean) remains sharp
+  with this quantifier.
+* For [every real order](JointRays/RealOrder.lean) use the weight
+  $t^{\beta-1}dt$ and subtract $\mathbf1_{[1,\infty)}(t)$.
+  The [positive case](JointRays/AllPowers.lean) also gives the
+  centered, Gamma-normalized powers, by [a scalar estimate](JointRays/Normalize.lean).
+  For a set of real orders both the existence of one rising interval
+  and the weaker reversed comparison at two fixed distinct positive
+  distances are [equivalent to boundedness below](JointRays/Criterion.lean).
+  Necessity follows from the [distance limit](JointRays/Distance.lean)
+  for inverse moments, including on the cut locus.
 
 ### Scope boundary
 
@@ -1574,10 +1729,12 @@ The short-time limit for fixed comparisons does not assert a
 uniform sign for a derivative along an entire fixed ray. The
 general fixed-ray theorem, the sharp onset and the optimal width
 in the [short-time paper](../paper/short-rises.pdf) use the analytic
-proofs there. The full $C^2$ regularity assertion for mixtures and
-the converse width condition are outside the formalization. The
-[time threshold for one rational interval](../paper/short-rises.pdf#page=16)
-uses separate finite bounds in Python.
+proofs there. In particular the two-term width and onset expansions
+in Theorem 8.2 are separate from the fixed-time local limits in
+`WidthStatement`. The [complete SU(4) ray](../paper/short-rises.pdf#page=21)
+uses separate finite bounds in Python. The SO and Sp comparisons,
+central transitions and Morse–Bott results of the group paper
+remain outside Lean.
 
 ## Earlier bounds
 
@@ -1632,6 +1789,18 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 ```
 lake exe cache get
 lake build
+lake env lean OrderImportAudit.lean
+lake env lean OrderAudit.lean
+lake env lean OrderStatement.lean
+lake env lean WidthImportAudit.lean
+lake env lean WidthAudit.lean
+lake env lean WidthStatement.lean
+lake env lean AnalyticImportAudit.lean
+lake env lean AnalyticAudit.lean
+lake env lean RegularityStatement.lean
+lake env lean RankImportAudit.lean
+lake env lean RankAudit.lean
+lake env lean DegreeStatement.lean
 lake env lean CommonImportAudit.lean
 lake env lean CommonAudit.lean
 lake env lean CommonStatement.lean
@@ -1678,6 +1847,10 @@ python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
 python verify/check_common_ray.py --fresh
+python verify/check_small_ranks.py --fresh
+python verify/check_analytic_mix.py --fresh
+python verify/check_foot_curvature.py --fresh
+python verify/check_joint_rays.py --fresh
 python verify/check_proof_paths.py
 ```
 
@@ -1687,14 +1860,14 @@ imports into an empty Lean environment. This uses the same Lean
 kernel and can take several minutes.
 
 [Checking the same terms in other implementations](../verify/EXTERNAL.md)
-is optional. The driver compiles unmodified copies of the fifteen
+is optional. The driver compiles unmodified copies of the nineteen
 readers, replays their joint imports and sends the logical declarations
 to Nanoda. Its negative control substitutes a proposition for its proof
 in a disposable export. This step leaves the Lean files untouched.
 [In the recorded run](../submission/verification/external-kernels.txt),
-Nanoda checked 79,928 declarations and rejected the altered copy.
+Nanoda checked 81,325 declarations and rejected the altered copy.
 Lean4Lean replayed the entire import graph including unused imports.
-Both reports included all 479 requested theorem names.
+Both reports included all 1,168 requested theorem names.
 
 [ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
 to walk the kernel
@@ -1733,8 +1906,27 @@ The joint audit covers 1,048 project modules, 11,186 declarations,
 9,142 theorem entries and 78,977 reachable constants. The four
 named reports cover 3,352 results, plus 133 reader statements.
 
+The four further libraries extend that audit cumulatively. The
+two last columns count names added by that library and its reader.
+The module and declaration counts include the roots and generated
+entries. “Reachable” includes the dependency closure.
+
+| Library and driver | Modules | Declarations | Theorem entries | Reachable | Named | Reader |
+|---|---:|---:|---:|---:|---:|---:|
+| [SmallRanks](../verify/check_small_ranks.py) | 1,096 | 11,697 | 9,539 | 79,532 | [231](RankAudit.lean) | [17](DegreeStatement.lean) |
+| [AnalyticMix](../verify/check_analytic_mix.py) | 1,121 | 11,881 | 9,700 | 79,825 | [101](AnalyticAudit.lean) | [14](RegularityStatement.lean) |
+| [FootCurvature](../verify/check_foot_curvature.py) | 1,158 | 12,211 | 9,988 | 80,162 | [139](WidthAudit.lean) | [14](WidthStatement.lean) |
+| [JointRays](../verify/check_joint_rays.py) | 1,177 | 12,339 | 10,097 | 80,308 | [69](OrderAudit.lean) | [17](OrderStatement.lean) |
+
+Across all eight libraries the named reports cover 3,892 results,
+plus 195 reader statements. [OrderImportAudit](OrderImportAudit.lean)
+visits the entire project proof tree. To replay that tree once,
+use `python verify/check_joint_rays.py --fresh` after fetching the
+cache. The previous seven checks add the individual named lists
+and reader audits.
+
 [The path check](../verify/check_proof_paths.py) also inspects actual
-theorem proof expressions for 435 direct references. Start at
+theorem proof expressions for 1,577 direct references. Start at
 `MetricStatement.main` and follow `MetricHeat.rise`, `MatrixHeat.rise`, `spectral_rise`,
 `matrix_rise` and `radial_examples`, then take the branch through
 `spatial_negative`, `spatial_strictAntiOn`, `mixed_neg` and
@@ -1752,9 +1944,12 @@ uses the same `spatial_negative`. For the rational list,
 `schedule_times` uses `time_terminal`, `endpoint_rate` and
 `strict_edge`. The path through `schedule_mixture` passes through
 `mix_terminal`, `mean_rate`, `mean_foot` and `finite_edge`.
-These paths locate ingredients
-of the proofs. They are a selection from the full dependency graph
-checked by the four import audits.
+For the two lower degrees follow `DegreeStatement.main` to
+`SmallRanks.main` and `degree`, then the reductions for isometric
+segments and diagonal rays. For the order criterion start from
+`OrderStatement.orders` and compare `sufficient_lower` with
+`necessary_lower`. These paths are a selection from the full
+dependency graph checked by the eight import audits.
 
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report

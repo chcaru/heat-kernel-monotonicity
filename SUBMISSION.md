@@ -6,6 +6,11 @@ geodesic from each pole on which the heat kernel has strictly positive
 derivative on an open interval. At fixed $n,t$ the same generator works
 at every pole. For any $\tau>0$ one generator and one interval
 work simultaneously at all $t\ge\tau$.
+The [group paper](paper/su-n-heat-kernel.pdf) and
+[Lean classification](lean/DegreeStatement.lean) give the converse.
+For $n\ge2$, the degrees with decrease at even one positive time
+are exactly two and three. In both, decrease is strict on every
+nonconstant minimizing segment from the pole at every positive time.
 
 The result is worth submitting. A single argument covers all degrees
 and times, the obstruction occurs before the endpoint of a shortest
@@ -16,18 +21,21 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 192 pages. The numbers match the files in the
-local packet. Each row is one standalone PDF. Use the accompanying
-fields for that paper only.
+The seven papers total 202 pages. Extract the packet and open
+`index.html` to view the numbered PDFs and copy the fields for each
+one. Review **01** first, **02** for the full SU(n) classification and
+**06** for the results on fixed intervals and inverse powers. The
+remaining papers address different spaces and different time
+hypotheses. Each row corresponds to one standalone PDF.
 
 | Order | PDF and draft fields | Main result and limits |
 |---|---|---|
 | 01 | [Central edges](paper/su-projections.pdf) · [fields](submission/metadata/su-projections.json) | One proof of the strict winding bound for every degree and time, both signs and the middle equality, sharp slope ranges, and the geodesic rise. The principal formal result is here. |
-| 02 | [Classical groups](paper/su-n-heat-kernel.pdf) · [fields](submission/metadata/su-n-heat-kernel.json) | The dichotomy for SU(n), strict decrease on SO(N) and Sp(r), and the central transition for $n\ge5$. Its separate proof by cases shares the negative SU(n) conclusion with 01. Lead with the classification and the transition. |
+| 02 | [Classical groups](paper/su-n-heat-kernel.pdf) · [fields](submission/metadata/su-n-heat-kernel.json) | The dichotomy for SU(n), strict decrease on SO(N) and Sp(r), and the central transition for $n\ge5$. The analytic proof by cases and the [second argument in low degrees](paper/su-n-heat-kernel.pdf#page=49) complement 01. Lean covers the SU(n) dichotomy. Lead with the classification and transition. |
 | 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
 | 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=7) also locate the minima of positive sums on oblique tori. |
 | 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
-| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). It also gives a sequence of prescribed intervals and a two-term onset time. |
+| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). One interval also works for every positive power of the inverse Laplacian. Includes a sharp width test and the complete time and order comparison on one ray. |
 | 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
 
 A good time means nonincrease along every minimizing geodesic from the
@@ -43,8 +51,11 @@ are outside the numbered set.
 
 ## What the proof establishes
 
-The [earlier revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/9264392280ffebb16581cdd2193bc8345b6d2fd8)
-already contained the uniform mean inequality and its formal proof.
+The earlier revision already contained a proof of the [uniform mean inequality in Lean](https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/FirstFootStatement.lean).
+[Its formal proof ended](https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/README.md#scope-boundary)
+with a rise in the traceless Gaussian series and shortest lifts in
+turn coordinates. The identification with Riemannian heat and the
+passage to geodesics were analytic arguments in the paper.
 The new construction connects the inequality to the unique, normalized
 classical fundamental solution on the matrix group, with a direct
 comparison of lengths against piecewise $C^1$ competitors. The
@@ -70,7 +81,7 @@ the generator and the intrinsic distance in the same metric.
 3. At $D=p$ the dilation derivative vanishes. Move a little to the
    left. The derivative becomes $(D-p)F_1'(D)>0$.
    Continuity gives an interval strictly before the cut.
-   [Appendix C](paper/su-projections.pdf#page=36) supplies the
+   [§C.4](paper/su-projections.pdf#page=36) supplies the
    interior argument and [§C.8](paper/su-projections.pdf#page=41)
    compares lengths on every subsegment.
 4. [Equation (52)](paper/su-projections.pdf#page=26) fixes the
@@ -86,6 +97,17 @@ the generator and the intrinsic distance in the same metric.
    tensor measures the speed used in the length comparison. After
    rescaling by speed, the test segment is an isometric copy of
    a closed real interval for mathlib’s Riemannian distance.
+
+For the converse, [Appendix C of 02](paper/su-n-heat-kernel.pdf#page=49)
+uses finite heat evolutions of powers of $n+\operatorname{Re}\operatorname{tr}$.
+Two derivatives multiplied by a time-dependent Weyl denominator
+satisfy a coupled maximum principle on the closed triangle in degree
+three. At the reflecting side the horizontal component is even and
+the vertical one vanishes. In degree two there is just one component.
+Normalization gives a point source in the limit. Analyticity and
+strict maximality at the pole then exclude a constant subinterval.
+An equality argument for lengths handles even isometric intervals
+with no smoothness assumed.
 
 For a concrete check, set $t=3/2$ and $u=(-1,11,-5,-5)/16$.
 Along $\exp(2\pi i s\,\mathrm{diag}(u))$ in SU(4) the
@@ -108,8 +130,14 @@ $0.993431899454$ and $0.993431899455$.
 The [rational bounds](verify/check_su4_interval.py) and the
 [interval check](verify/audit_su4_interval.py) give
 [two verifications](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
-of the derivative signs. This illustration is separate from the
-uniform proof for all $n,t$.
+of the derivative signs. A [third calculation](verify/check_su4_pieri.py)
+uses exterior powers to recover 1,771 characters. It encloses the
+difference between the two displayed densities at
+$5.818096194401019\cdot10^{-6}$ to within $10^{-21}$.
+The same [calculation](submission/verification/su4-pieri.txt) checks
+the signs at the ends of the [six radius brackets](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
+and the three time brackets in 06. These point checks are separate from the uniform
+proof for all $n,t$.
 
 Paper 06 gives the exact time quantifier. For any nonempty set of
 positive times, one ray with one common interval of increase exists
@@ -128,7 +156,7 @@ $c\exp(-(t-\tau)(n^2-1)/n)$ for some $c>0$ independent of the
 pole and time. Conversely, if a set of positive times accumulates
 at zero, even a single fixed pair with the farther point at least
 as hot at all those times is impossible. The proof also gives
-the [mean-zero normalization and the Green identity](paper/short-rises.pdf#page=12).
+the [mean-zero normalization and the Green identity](paper/short-rises.pdf#page=13).
 
 ### A sequence of explicit directions
 
@@ -142,19 +170,35 @@ give strict increase on the whole interval $[1-u^2,1]$ simultaneously
 for all $t\ge\tau$. The same sequence works eventually for every
 nonzero positive mixture with an absolutely convergent integral
 off the pole. See [the exact integral test](paper/short-rises.pdf#page=12)
-and [Theorem 8.1](paper/short-rises.pdf#page=13).
+and [Theorem 8.1](paper/short-rises.pdf#page=14).
 The index threshold may depend on the lower bound or the measure.
 
-For $n=4$, $k=11$ gives the direction of Proposition C.7.
-[Proposition 8.3](paper/short-rises.pdf#page=16) shows exactly
-when this ray works on $[143/144,1]$. It starts working at a
-unique $t_*$ with $1.534821781936 < t_* < 1.534821781937$.
-At equality the derivative vanishes only at the left endpoint.
-The [rational certificate](verify/check_su4_onset.py) and
-[the second calculation](verify/audit_su4_onset.py) both rule
-out the earlier times. Three series evaluations confirm the
-bracket. The [two-term onset law](paper/short-rises.pdf#page=14)
-is a separate asymptotic result.
+More generally, for $u\downarrow0$ and a prescribed width $v>0$,
+the condition $v=o(u)$ is necessary and sufficient. Necessity
+already follows from weak comparison of just the two endpoints at
+arbitrarily small fixed times, eventually along the list.
+[Theorem 8.2](paper/short-rises.pdf#page=16) gives the first two
+terms of the onset time and the optimal width. If one asks only for
+a higher endpoint, the optimal width doubles through both terms.
+
+[Theorem 8.3](paper/short-rises.pdf#page=19) allows the same index
+for all positive powers of the inverse Laplacian, including the
+Green kernel. For the centered Mellin integral (28), a set of real
+orders admits a common rising interval exactly when it is bounded
+below. The distance limit (31) also holds at the cut locus.
+
+For $n=4$, $k=11$ gives the direction of Proposition C.7, up to
+inversion and permutation. [Theorem 9.1](paper/short-rises.pdf#page=21)
+tracks the minimum from its first motion near time $0.7936755$.
+The endpoint overtakes the point at $143/144$ near time $1.211213$.
+The whole interval $[143/144,1]$ increases strictly precisely from a
+time $t_*$ with $1.534821781936 < t_* < 1.534821781937$. At equality
+the derivative vanishes only at the left endpoint. The [rational
+certificate](verify/check_su4_ray.py) and [second calculation](verify/audit_su4_ray.py)
+cover every radius and time. [Corollary 9.2](paper/short-rises.pdf#page=24)
+gives the largest interval on this ray that works for all positive
+inverse powers. The [eight sign tests](results/short-rises.md#one-complete-ray-in-degree-four)
+use two methods of integration.
 
 ## What was verified
 
@@ -162,8 +206,17 @@ The matrix proof and associated checks are pinned at
 `0ba7b13fb840af2c9bfe97f05ca0786a91380467`.
 The Riemannian extension is at
 `75b6cf629690570b5582a5d1826d9048ae225455`.
-The common-interval proof, mixtures, Green identity and joint
-audits are at `60822e241713875875b97a3a3975feca6a1b5a50`.
+The common interval, mixtures and Green identity are at
+`60822e241713875875b97a3a3975feca6a1b5a50`.
+The subsequent proof revisions are
+
+| Result | Revision |
+|---|---|
+| SU(n) classification | `966f9815d89a356810500d24214a2b865cc396a3` |
+| Joint analyticity and the diagonal | `a3dfc560e6cb8b2aeecca7234c04f27b882818e0` |
+| Necessary and sufficient widths | `78d9ea240c7e7eee82cd8d4d33a5dc8dfeec8067` |
+| Joint powers and full Lean audits | `bb034dd1af3dcbb90b8169fd31f7587b999e1a27` |
+
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
@@ -172,8 +225,14 @@ Paper 06 uses the additional derivative check at
 `451a3e7d74466d1c28c1875dd55560f418644e58`.
 The prescribed interval tests are in `60822e241713`
 and `6df24f2bb62bfe1e59592060d524f7471f3898f0`.
+The angle checks in paper 02 are at
+`82661154391ef22ac234bfa53257ad48eac71234`.
+The remaining comparisons on the fixed ray in 06 are at
+`ef7e9f82f5a0ad7f16fae7711dce8bd869825830`.
 The seven TeX/PDF pairs and their tables are pinned at
-`d5e8f064b08438f564971b6405518471dbe45b63`.
+`c17d3a8164fc12668c5bcb57bd784ac32361790d`.
+The additional character calculation and its transcript are at
+`a0b49186c579873d835296da88e5920adc65f6fe`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -184,10 +243,14 @@ trees. The release can be built and checked locally before any push.
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
 | Common interval and mixtures | [CommonStatement.main](lean/CommonStatement.lean) fixes the generator, interval and derivative bound uniformly above a cutoff. The same file covers the pointwise short-time limit at every pair, the rational sequence, the exact convergence criterion for positive mixtures and the effect of the fractional integral on every positive eigenmode. [Transcript](submission/verification/common-ray.txt) |
-| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 11,186 declarations across 1,048 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 435 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
-| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 15 readers. Nanoda accepted all 79,928 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 54 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 826 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| SU(n) dichotomy | [DegreeStatement.main](lean/DegreeStatement.lean) derives the two equivalences and the strict rise. `all_segments` and `strict` include every isometric interval. [Transcript](submission/verification/small-ranks.txt) |
+| Mixture regularity | [RegularityStatement.main](lean/RegularityStatement.lean) proves off-diagonal real analyticity, the order criterion and the continuous or divergent alternatives at the pole. [Transcript](submission/verification/analytic-mix.txt) |
+| Widths | [WidthStatement.main](lean/WidthStatement.lean) gives both directions of the criterion on the first edge. `local_widths` includes the two different local crossings. [Transcript](submission/verification/foot-curvature.txt) |
+| Common orders | [OrderStatement.interval](lean/OrderStatement.lean) fixes the same segment for every positive inverse power. `orders` treats real orders, and `distance` gives the limiting squared distance divided by four. [Transcript](submission/verification/joint-rays.txt) |
+| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 12,339 declarations across 1,177 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 1,577 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
+| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 19 readers. Nanoda accepted all 81,325 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 63 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 836 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
@@ -196,13 +259,18 @@ the time derivative and weak convergence to a point mass. The proof
 defines the Laplace–Beltrami operator by the coordinate divergence
 formula. It does not invoke a separate Riemannian heat kernel library.
 The degree-four calculation in Proposition C.7, moving-zero
-asymptotics, the general fixed-ray theorem, the necessity of the
-width criterion, the onset asymptotics, the optimal width and
-the fixed-index calculation are outside the formal proof. Papers 02–05 and 07 rely on their
-written arguments and the checks specified in each. The interval
-and integer programs are separate from Lean. Replaying a proof in a
-fresh Lean kernel uses the same kernel implementation. The three
-fresh runs of the Riemannian proof gave identical reports.
+asymptotics, the general fixed-ray theorem, persistence, the
+joint onset and optimal width expansions and the calculations
+on the complete SU(4) ray are outside the formal proof. The
+formal constructions of common intervals use the first edge.
+For paper 02, the SO and Sp comparisons, the central transitions
+and the Morse–Bott results use the written arguments and the
+stated checks. Papers 03–05 and 07 likewise use the analytic
+arguments and any interval or integer checks specified in each.
+
+Replaying a proof in a fresh Lean kernel uses the same kernel
+implementation. The three fresh runs of the Riemannian proof
+gave identical reports.
 Lean4Lean follows Lean’s kernel closely. Nanoda uses a serialized
 export from Lean. See [the external checker guide](verify/EXTERNAL.md)
 for the differences in coverage. The three checkers test the same
@@ -239,6 +307,7 @@ The SU sweeps and full Lean builds can each take hours.
 python -m pip install -r verify/requirements-papers.txt
 python verify/prepare_alphaxiv.py
 python verify/run_paper_checks.py --full --jobs 3 --output ../heat-checks
+python verify/check_su4_pieri.py
 python verify/check_preprints.py --rebuild ../heat-pdfs --compare --history
 cd lean
 lake exe cache get
@@ -247,6 +316,10 @@ python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
 python verify/check_common_ray.py --fresh
+python verify/check_small_ranks.py --fresh
+python verify/check_analytic_mix.py --fresh
+python verify/check_foot_curvature.py --fresh
+python verify/check_joint_rays.py --fresh
 python verify/check_proof_paths.py
 ```
 
@@ -261,12 +334,28 @@ ZIP, separate PDFs and form fields. It makes no network requests.
 python verify/prepare_alphaxiv.py --logs ../heat-checks --output output/pdf/alphaXiv
 ```
 
-The packet contains `sources.zip` with the source tree, the tracked PDFs
-and the verification scripts. Open this guide inside that tree to use
-the relative links. The outer ZIP contains just the seven numbered PDFs
-in `submit/`, their fields and supporting material. `SHA256SUMS` records
-the uncompressed file hashes. No alphaXiv credentials are needed to
-reproduce it.
+The outer ZIP opens with an offline `index.html`. The seven numbered
+PDFs are in `submit/` and their matching text and JSON forms in
+`fields/`. Use `verification/` for the short transcripts, including the
+separate exterior-power calculation. The full numerical run is in
+`checks/` when `--logs` was used. `SHA256SUMS` records the uncompressed
+file hashes. The nested `sources.zip` holds the complete source tree,
+the tracked PDFs and the verification scripts. Extract it and open
+this guide inside that tree to use all the relative links. No alphaXiv
+credentials are needed to reproduce the packet.
+
+To check the finished ZIP with the Python standard library, run
+
+```text
+python submission/check_packet.py output/pdf/alphaXiv/heat-kernel-alphaxiv.zip --git .
+```
+
+The [packet check](submission/check_packet.py) compares the numbered
+PDFs, fields and transcripts with their source copies. It checks each
+numerical log and script against the run report. With `--git .` it
+also compares every file in `sources.zip` to the recorded commit.
+Omit that option when checking without a repository. For an independent
+integrity check, obtain the ZIP digest separately from the sender.
 
 ## Before sending
 
@@ -281,8 +370,8 @@ reproduce it.
    experiments, analysis and writing. Confirm the individual contributions
    and the complete tool history, including earlier sessions, before use.
 3. Make the proof and numerical revisions available to readers and
-   check them from a clean checkout. If using the project repository, verify the public
-   commit identifiers first. The local archive already contains the
+   check them from a clean checkout. If using the project repository,
+   verify the public commit identifiers first. The local archive already contains the
    proof files. Search by title and byline for existing versions and
    resolve any overlap before submitting a paper.
 4. Submit one PDF at a time. Use a new version for an existing paper.

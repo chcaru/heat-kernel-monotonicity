@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build AnalyticMix ProofAudit
+Build completed successfully (4352 jobs).
++ lake env lean AnalyticImportAudit.lean
+1121 modules, 11881 declarations, 9700 theorem entries
+79825 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean AnalyticAudit.lean
+AnalyticAudit.lean: 101 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean RegularityStatement.lean
+RegularityStatement.lean: 14 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose AnalyticMix
+replaying AnalyticMix with --fresh
+Fresh kernel replay passed.

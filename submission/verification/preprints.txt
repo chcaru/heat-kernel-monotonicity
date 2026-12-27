@@ -26,7 +26,7 @@ price-su3                       12 pages    395659 bytes
 psp3                            23 pages    542804 bytes
 radial-bridges                  12 pages    381604 bytes
 rank-one                         6 pages    299667 bytes
-short-rises                     18 pages    493296 bytes
+short-rises                     26 pages    586756 bytes
 strict-hurwitz                   7 pages    326767 bytes
 su-bulk                         15 pages    424210 bytes
 su-central-order                 9 pages    327618 bytes
@@ -36,7 +36,7 @@ su-fixed                         9 pages    350610 bytes
 su-linear                       14 pages    407707 bytes
 su-mean                         28 pages    554382 bytes
 su-motion                       10 pages    378953 bytes
-su-n-heat-kernel                50 pages    773393 bytes
+su-n-heat-kernel                52 pages    788591 bytes
 su-neighbors                    22 pages    467069 bytes
 su-order                        12 pages    383175 bytes
 su-peaks                        10 pages    357965 bytes
@@ -56,4 +56,4 @@ winding-limit                   17 pages    447339 bytes
 winding-tp                       9 pages    338708 bytes
 zero-contraction                12 pages    415301 bytes
 100 distinct repository revision/path pairs resolved
-Verified 57 papers, 826 pages, 247 distinct external links
+Verified 57 papers, 836 pages, 247 distinct external links

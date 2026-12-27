@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build SmallRanks ProofAudit
+Build completed successfully (4326 jobs).
++ lake env lean RankImportAudit.lean
+1096 modules, 11697 declarations, 9539 theorem entries
+79532 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean RankAudit.lean
+RankAudit.lean: 231 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean DegreeStatement.lean
+DegreeStatement.lean: 17 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose SmallRanks
+replaying SmallRanks with --fresh
+Fresh kernel replay passed.

@@ -31,8 +31,12 @@ abstract: >-
   operator and the Riemannian distance for the negative-trace metric.
   It gives an interval of strict increase on a unit-speed minimizing
   segment from every pole for every n at least four and every
-  positive time. Also included are
-  winding probability bounds, nearby Grassmannian critical manifolds, the comparison of heat
+  positive time. It proves the converse in degrees two and three, joint
+  analyticity and the diagonal criterion for positive heat mixtures,
+  a sharp width criterion on the first edge and a common interval for
+  every positive power of the inverse Laplacian. A separate calculation
+  treats every time and real Mellin order on one ray in degree four.
+  Also included are winding probability bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
   zero motion for arbitrary circle endpoints, classification of ordered
@@ -89,6 +93,8 @@ keywords:
   - Brownian cutoff profile
   - total variation
   - geodesic monotonicity
+  - Green kernel
+  - fractional Laplacian
   - compact Lie group
   - special unitary group
   - special orthogonal group
