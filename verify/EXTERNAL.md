@@ -94,7 +94,8 @@ cover the readers, and the exporter includes entire inductive families.
 The full import replays include unused declarations from dependencies.
 These counts therefore answer different questions.
 
-This is a reproducibility check. Lean4Lean follows the C++ implementation
+[The recorded run](../submission/verification/external-kernels.txt) is
+a reproducibility check. Lean4Lean follows the C++ implementation
 closely and can share its errors. Nanoda reads a serialized environment
 produced by Lean. None of these tools checks whether the formal statements
 express the intended mathematics, the narrative arguments outside

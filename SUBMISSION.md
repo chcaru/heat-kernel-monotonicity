@@ -145,6 +145,7 @@ trees. The release can be built and checked locally before any push.
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
+| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 14 readers. Nanoda accepted all 79,073 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
 | Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 51 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
 | Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 818 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
@@ -159,8 +160,11 @@ asymptotics and the other six papers remain
 mathematical manuscripts with the checks specified in each. The interval
 and integer programs are separate from Lean. Replaying a proof in a
 fresh Lean kernel uses the same kernel implementation. The three
-fresh runs of the Riemannian proof gave identical reports. For
-the additional implementations, see [the external checker guide](verify/EXTERNAL.md).
+fresh runs of the Riemannian proof gave identical reports.
+Lean4Lean follows Lean’s kernel closely. Nanoda uses a serialized
+export from Lean. See [the external checker guide](verify/EXTERNAL.md)
+for the differences in coverage. The three checkers test the same
+proofs. Matching the mathematical intent still needs human review.
 
 The review corrected two product descriptions in §10 of 05 and the
 root normalization in §5 of 06. The corresponding displayed identities

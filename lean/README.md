@@ -1593,6 +1593,10 @@ is optional. The driver compiles unmodified copies of the fourteen
 readers, replays their joint imports and sends the logical declarations
 to Nanoda. Its negative control substitutes a proposition for its proof
 in a disposable export. This step leaves the Lean files untouched.
+[In the recorded run](../submission/verification/external-kernels.txt),
+Nanoda checked 79,073 declarations and rejected the altered copy.
+Lean4Lean replayed 434,111 declarations including unused imports.
+Both reports included all 268 requested theorem names.
 
 [ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
 to walk the kernel
