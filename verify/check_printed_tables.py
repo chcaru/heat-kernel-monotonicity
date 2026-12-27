@@ -1,4 +1,4 @@
-"""Cross-check the published SU, sphere and type C3 tables against input data and optional stdout.
+"""Cross-check the published SU, sphere, flat and type C3 tables against input data and optional stdout.
 
 Run python verify/check_printed_tables.py [--logs DIR] from the root.
 For --logs save stdout from each of the named programs in DIR/<stem>.log,
@@ -575,6 +575,108 @@ def early_c3(logs):
     print("Both Pieri calculations agree on all six spectra and 216,006 strict signs")
 
 
+def flat_tables(logs):
+    """Read the displayed numbers, including zero polynomial coefficients."""
+    from fractions import Fraction as F
+    from math import comb
+
+    import check_flat_duals as star
+    import check_flat_roots as root
+
+    paper = read(ROOT / "paper/flat-surfaces.tex")
+    part = paper.split(r"\label{typeE}", 1)[1]
+    arrays = re.findall(r"\\begin\{array\}\{[^}]*\}(.*?)\\end\{array\}", part, re.S)
+    check(len(arrays) == 8, "missing or repeated flat table")
+
+    def data(i):
+        body = arrays[i].split(r"\midrule")[-1].strip().rstrip(".")
+        return [re.sub(r"\s+", "", s).split("&") for s in body.split(r"\\")]
+
+    def numbers(x):
+        return tuple(map(F, x.strip("()").split(",")))
+
+    def polynomial(row, expected, var, upper):
+        label, coeffs = row
+        check(label.endswith(var), label)
+        scale = int(label.removesuffix(var) or 1)
+        values = tuple(y/scale for y in numbers(coeffs))
+        check(values == tuple(expected), "integer coefficients of " + label)
+        n = len(values)-1
+        minimum = min(sum(values[j]*upper**j*F(comb(i, j), comb(n, j))
+                          for j in range(i+1)) for i in range(n+1))
+        check("$" + str(minimum) + "$" in part, f"{label} Bernstein minimum")
+        return minimum
+
+    minima = {}
+    for index, n in enumerate((6, 7, 8)):
+        label, marks, edge, t, q2, d2, sign = data(0)[index]
+        a, b, h, _, s, upper = root.DATA[n]
+        check(label == f"E_{n}" and numbers(edge) == (a, b) and F(t) == h
+              and int(sign) == s, "E edge and sign")
+        _, g, q, d, norm = root.geometry(n)
+        check(numbers(marks) == tuple(g[{6: 1, 7: 0, 8: 7}[n]]), "E marks")
+        check(F(q2) == norm and F(d2) == root.dot(d, root.mul(g, d)), "E norms")
+        minima[str(n)] = polynomial(data(1)[index], root.IMAGE[n], f"P_{n}", upper)
+        name, *pars, losses = data(2)[index]
+        check(name == label and tuple(map(F, pars)) == root.DUAL[n], "E Fourier parameters")
+        check(losses == ",".join(f"({j},{y})" for j, y in root.LOSSES[n].items()),
+              "E Fourier losses")
+        if n != 8:
+            minima[f"{n}*"] = polynomial(
+                data(4)[index], star.IMAGE[n], f"P_{n}^*", F(1, 10-n))
+    dual = part.split("coefficientwise lower bounds are", 1)[1].split(r"\]", 1)[0]
+    check(list(map(numbers, re.findall(r"\(([-.,\d]+)\)", dual)))
+          == list(star.DUAL.values()), "dual E frequency polynomials")
+    text = " ".join(part.split())
+    for table in (root.COUNTS, star.COUNTS):
+        images, duals = zip(*table.values())
+        for values, label in ((images, "images"), (duals, "frequencies")):
+            check("$" + ",".join(map(str, values)) + "$ " + label in text,
+                  "E vector counts " + label)
+    check(data(5) == [
+        ["2", "[s_0,4]", "67", "(2,5)", ".953"],
+        ["2", r"[4,\infty)", "67", "(2,5)", ".949"],
+        [r"\ge3", r"[s_0,\infty)", "371", "(3,47)", ".926"],
+    ], "finite type A comparison")
+    check(data(6) == [
+        ["2", "(3,1,0,0,-1,-3)", "6q"],
+        ["3", "(2,2,-4,0,0,0)", "(2,2,2,-2,-2,-2)"],
+    ], "A5 vectors")
+    check(data(7) == [
+        ["2", r"\text{image}", "368", "5/9", "1/3", "1/4", "1/9", ".039"],
+        ["2", r"\text{frequency}", "1703", "3/2", "1/2", "17/50", "2/3", ".395"],
+        ["3", r"\text{image}", "237", "5/6", "1/6", "1/2", "1", ".562"],
+        ["3", r"\text{frequency}", "2343", "4/3", "1/3", "1/2", "4", ".993"],
+    ], "A5 coefficients and counts")
+    print("Five exceptional polynomials, Bernstein minima, frequency and type A tables agree")
+    if not logs:
+        return
+    for label, v in minima.items():
+        name = "check_flat_duals" if label.endswith("*") else "check_flat_roots"
+        run = read(logs / (name + ".log"))
+        pat = rf"^E{re.escape(label)} image: .*minimum .*{v}$"
+        check(re.search(pat, run.replace("\r", ""), re.M), f"E{label} minimum in output")
+    a = read(logs / "check_flat_intermediate.log")
+    observed = rows(r"^Range \d: (\d+) rows, worst at \(k,d\)=\((\d+),(\d+)\), "
+                    r"share <= (\d+)/100000", a)
+    check(len(observed) == 3, "expected three finite comparisons")
+    for (_, _, count, pair, limit), (total, k, d, ratio) in zip(data(5), observed):
+        check(total == int(count) and numbers(pair) == (k, d) and F(ratio, 100000) < F(limit),
+              "finite type A output")
+    check("10512 intervals for 438 pairs" in read(logs / "audit_flat_intermediate.log")
+          and "1796 comparisons" in read(logs / "audit_flat_exchange.log"),
+          "second calculation and duality samples")
+    print("The progression estimates and five exceptional minima match the recorded output")
+
+
+def pieri_transcript(logs):
+    if logs:
+        recorded = read(ROOT / "submission/verification/su4-pieri.txt")
+        fresh = read(logs / "check_su4_pieri.log")
+        check(fresh.splitlines() == recorded.splitlines(), "SU(4) exterior-power transcript")
+        print("The SU(4) exterior-power brackets and values match the separate transcript")
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--logs", type=Path)
@@ -588,3 +690,5 @@ if __name__ == "__main__":
     su(args.logs)
     type_c3(args.logs)
     early_c3(args.logs)
+    flat_tables(args.logs)
+    pieri_transcript(args.logs)
