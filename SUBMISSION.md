@@ -4,7 +4,8 @@
 For every $n\ge4$ and **each** $t>0$, there is a unit-speed minimizing
 geodesic from each pole on which the heat kernel has strictly positive
 derivative on an open interval. At fixed $n,t$ the same generator works
-at every pole. The direction can depend on $t$.
+at every pole. For any $\tau>0$ one generator and one interval
+work simultaneously at all $t\ge\tau$.
 
 The result is worth submitting. A single argument covers all degrees
 and times, the obstruction occurs before the endpoint of a shortest
@@ -15,7 +16,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 184 pages. The numbers match the files in the
+The seven papers total 186 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -121,12 +122,22 @@ tests 12 fixed rays. [Corollary 6.2](paper/short-rises.pdf#page=9)
 also applies to the Green kernel and to positive mixtures with
 times tending to zero.
 
+[Theorem 7.1](paper/short-rises.pdf#page=10) strengthens the interval
+claim. At all $t\ge\tau$ the arclength derivative there exceeds
+$c\exp(-(t-\tau)(n^2-1)/n)$ for some $c>0$ independent of the
+pole and time. Conversely, if a set of positive times accumulates
+at zero, even a single fixed pair with the farther point at least
+as hot at all those times is impossible. The proof also gives
+the [mean-zero normalization and the Green identity](paper/short-rises.pdf#page=12).
+
 ## What was verified
 
 The matrix proof and associated checks are pinned at
 `0ba7b13fb840af2c9bfe97f05ca0786a91380467`.
-The Riemannian extension and joint proof audits are at
+The Riemannian extension is at
 `75b6cf629690570b5582a5d1826d9048ae225455`.
+The common-interval proof, mixtures, Green identity and joint
+audits are at `b9f0995c207895c407d872e7219b8c5720b8ce3e`.
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
@@ -134,7 +145,7 @@ at `3ea4277881e1f049960759d2acf48a872ee21623`.
 Paper 06 uses the additional derivative check at
 `451a3e7d74466d1c28c1875dd55560f418644e58`.
 The seven TeX/PDF pairs and their tables are pinned at
-`2e5dd6525099bad4b4fcdf2791ca14aedf3657dd`.
+`5cf90a97526d16f49ff136842cfa47e2c70ce823`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -144,10 +155,11 @@ trees. The release can be built and checked locally before any push.
 | Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
-| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
-| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 14 readers. Nanoda accepted all 79,073 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
+| Common interval and mixtures | [CommonStatement.main](lean/CommonStatement.lean) fixes the generator, interval and derivative bound uniformly above a cutoff. The same file covers the pointwise short-time limit at every pair, positive mixtures and the effect of the fractional integral on every positive eigenmode. [Transcript](submission/verification/common-ray.txt) |
+| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 11,066 declarations across 1,031 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 331 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
+| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 15 readers. Nanoda accepted all 79,798 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
 | Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 51 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 818 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 820 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
@@ -156,8 +168,9 @@ the time derivative and weak convergence to a point mass. The proof
 defines the Laplace–Beltrami operator by the coordinate divergence
 formula. It does not invoke a separate Riemannian heat kernel library.
 The degree-four calculation in Proposition C.7, moving-zero
-asymptotics and the other six papers remain
-mathematical manuscripts with the checks specified in each. The interval
+asymptotics, the general fixed-ray theorem and the sharp width
+are outside the formal proof. Papers 02–05 and 07 rely on their
+written arguments and the checks specified in each. The interval
 and integer programs are separate from Lean. Replaying a proof in a
 fresh Lean kernel uses the same kernel implementation. The three
 fresh runs of the Riemannian proof gave identical reports.
@@ -204,6 +217,7 @@ cd ..
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
+python verify/check_common_ray.py --fresh
 python verify/check_proof_paths.py
 ```
 

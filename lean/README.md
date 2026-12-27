@@ -11,6 +11,12 @@ gives the standard Riemannian distance. [KernelStatement.main](KernelStatement.l
 gives the equivalent matrix formulation. [The construction](#the-classical-kernel-at-every-pole)
 works already for $n\ge1$.
 
+[CommonStatement.main](CommonStatement.lean) gives one segment
+up to translation and one interval on which the derivative has
+a positive lower bound times $e^{-(t-\tau)(n^2-1)/n}$ for **all**
+$t\ge\tau$. The only inputs are $n\ge4$ and $\tau>0$.
+See [the common-interval and mixture results](#one-interval-for-a-set-of-times).
+
 For the first projection, start with
 [FirstFootStatement.conclusion](FirstFootStatement.lean). Given just
 $n\ge4$ and $T>0$ it proves full support, normalization, absolute
@@ -1468,6 +1474,56 @@ the following steps can be read independently.
   open subinterval. `any_solution` rules out geodesic nonincrease
   directly for any solution at a single pole.
 
+### One interval for a set of times
+
+[CommonStatement.lean](CommonStatement.lean) contains 14 reader
+statements for [Sections 6 and 7](../paper/short-rises.pdf#page=8).
+
+* `main` subtracts the identity value in the character series.
+  [The first frequency](CommonRay/Modes.lean) has energy
+  $\lambda=(n^2-1)/n$. The defining and dual characters agree
+  in real part, including on [singular spectra](CommonRay/Trace.lean).
+  After multiplication by $e^{\lambda(t-\tau)}$ the differences
+  extend with [continuous derivatives](CommonRay/Uniform.lean) to
+  $e^{\tau-t}=0$. At the perpendicular projection the edge slope
+  has [strict sign](CommonRay/Selection.lean) at finite times
+  by the mean inequality, and [at infinity](CommonRay/Limit.lean)
+  by the first frequency. Two compactness arguments choose the
+  displacement and then the closed interval. [Rescaling](CommonRay/Arc.lean)
+  supplies a common lower bound in arclength after the same exponential
+  factor, including at both ends of the interval.
+* `short_time` proves the [pointwise logarithmic heat limit](CommonRay/Varadhan.lean)
+  for every pair, including cut points. The [shortest logarithm](CommonRay/Intrinsic.lean)
+  realizes the Riemannian distance. The [confluent determinant](CommonRay/Newton.lean)
+  and [Gaussian estimates](CommonRay/Local.lean) supply a global upper
+  and a local lower estimate. The [midpoint argument](CommonRay/Midpoint.lean)
+  propagates the lower estimate by convolution.
+* `criterion` and `comparison` give the [sharp condition](CommonRay/Criterion.lean)
+  $\inf E>0$ for a nonempty set of positive times. It is equivalent
+  to having one rising interval and also to the existence of a
+  fixed comparison with the farther point at least as hot every
+  time. [Two family statements](CommonRay/Families.lean) give a
+  countable cover by fixed intervals and simultaneous ordering for
+  any finite list of fixed pairs at sufficiently small times.
+* `gradient` bounds the [squared slope](CommonRay/Gradient.lean) by
+  $4|X|^2 K_{t/2}(a,a)K_t(a,g)/t$ using the [semigroup](CommonRay/Differences.lean)
+  and [second derivatives](CommonRay/Hessian.lean). `mixtures`
+  requires a nonzero measure supported at positive times and one
+  [integrable weight](CommonRay/Measure.lean), equal to $t^k$ below
+  time one and $e^{-\lambda t}$ thereafter. The
+  [derivative under the integral](CommonRay/Mixture.lean) preserves
+  the [strict sign](CommonRay/Signs.lean) at the projection.
+  `increasing` expands the [conclusion](CommonRay/Positive.lean).
+  `finite` gives [uncentered finite mixtures](CommonRay/Offsets.lean).
+* `fractional` proves convergence off the pole and a rise for
+  [every Mellin exponent](CommonRay/Fractional.lean) $\beta>0$.
+  `mean_zero` proves the [Haar integral and normalization](CommonRay/Fubini.lean).
+  `green` gives the [distributional Green identity](CommonRay/Green.lean)
+  on all intrinsic $C^2$ tests. `multiplier` gives the factor
+  $\mu^{-\beta}$ on every [positive eigenmode](CommonRay/Eigen.lean)
+  with $-\Delta f=\mu f$. Each integral kernel gets its own
+  increasing segment.
+
 ### Scope boundary
 
 The [geometric theorem](GeometricStatement.lean) is a separate
@@ -1484,6 +1540,11 @@ is external. The global symmetric-space classification, the
 fixed-ray bounds of Proposition C.7, moving-zero asymptotics,
 the quantitative margin of Appendix E and
 higher total positivity results are outside this development.
+The short-time limit for fixed comparisons does not assert a
+uniform sign for a derivative along an entire fixed ray. The
+general fixed-ray theorem, the sharp onset and the optimal width
+in the [short-time paper](../paper/short-rises.pdf) use the analytic
+proofs there.
 
 ## Earlier bounds
 
@@ -1538,6 +1599,9 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 ```
 lake exe cache get
 lake build
+lake env lean CommonImportAudit.lean
+lake env lean CommonAudit.lean
+lake env lean CommonStatement.lean
 lake env lean MetricImportAudit.lean
 lake env lean MetricAudit.lean
 lake env lean MetricStatement.lean
@@ -1580,6 +1644,7 @@ python verify/check_first_foot.py
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
+python verify/check_common_ray.py --fresh
 python verify/check_proof_paths.py
 ```
 
@@ -1589,14 +1654,14 @@ imports into an empty Lean environment. This uses the same Lean
 kernel and can take several minutes.
 
 [Checking the same terms in other implementations](../verify/EXTERNAL.md)
-is optional. The driver compiles unmodified copies of the fourteen
+is optional. The driver compiles unmodified copies of the fifteen
 readers, replays their joint imports and sends the logical declarations
 to Nanoda. Its negative control substitutes a proposition for its proof
 in a disposable export. This step leaves the Lean files untouched.
 [In the recorded run](../submission/verification/external-kernels.txt),
-Nanoda checked 79,073 declarations and rejected the altered copy.
-Lean4Lean replayed 434,111 declarations including unused imports.
-Both reports included all 268 requested theorem names.
+Nanoda checked 79,798 declarations and rejected the altered copy.
+Lean4Lean replayed the entire import graph including unused imports.
+Both reports included all 407 requested theorem names.
 
 [ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
 to walk the kernel
@@ -1627,8 +1692,16 @@ modules with the roots included, 10,526 declarations, 8,573 theorem
 entries and 78,151 constants in the joint dependency closure. The
 three named reports cover 3,039 results, plus 110 reader statements.
 
+[CommonAudit.lean](CommonAudit.lean) covers 254 further results and
+[CommonStatement.lean](CommonStatement.lean) adds 14 reader statements.
+[The fourth script](../verify/check_common_ray.py) checks names and
+the coverage of all four trees by [CommonImportAudit.lean](CommonImportAudit.lean).
+The joint audit covers 1,031 project modules, 11,066 declarations,
+9,032 theorem entries and 78,858 reachable constants. The four
+named reports cover 3,293 results, plus 124 reader statements.
+
 [The path check](../verify/check_proof_paths.py) also inspects actual
-theorem proof expressions for 171 direct references. Start at
+theorem proof expressions for 331 direct references. Start at
 `MetricStatement.main` and follow `MetricHeat.rise`, `MatrixHeat.rise`, `spectral_rise`,
 `matrix_rise` and `radial_examples`, then take the branch through
 `spatial_negative`, `spatial_strictAntiOn`, `mixed_neg` and
@@ -1639,9 +1712,12 @@ lead to Weyl integration, the generator, uniqueness, the length
 comparison and the conversion to arclength. In the Riemannian
 part, follow `Axes.isometry` to `Axes.arcEDist` and `Axes.distance_le`,
 and `intrinsic_heat` to `Axes.all_frames` and `Axes.contract`.
-These paths locate
-ingredients of the proofs. They are a selection from the full
-dependency graph checked by the three import audits.
+For the common interval start at `CommonStatement.main`. Follow
+`CommonRay.common` to `select_interval`, `select_endpoint`,
+`strict_edge` and `finite_edge` to see where `profile_negative`
+uses the same `spatial_negative`. These paths locate ingredients
+of the proofs. They are a selection from the full dependency graph
+checked by the four import audits.
 
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report

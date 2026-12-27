@@ -983,6 +983,14 @@ and [Gaussian calculation](verify/check_edge_persistence.py) are
 separate from the formal proof of the sign. The same section treats
 mixtures with no lower time cutoff.
 
+[Section 7](paper/short-rises.pdf#page=10) proves the
+common-interval criterion with a quantitative lower bound for
+the derivative in arclength. The [Lean formalization](lean/CommonStatement.lean)
+includes the converse even for a single fixed comparison, the
+short-time logarithmic rate at arbitrary pairs of points, and the
+Green and fractional integral identities. The sharp common width
+and the general symmetric-space results use the written proof.
+
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 
 [Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex) · [Gaussian and Fourier checks](verify/audit_flat_surfaces.py)

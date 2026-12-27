@@ -50,8 +50,9 @@ PAPERS = {
     ),
     "short-rises": (
         "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
-        "Developed the short-time analysis and persistence proof, wrote and revised the "
-        "paper, and implemented the numerical comparisons and error bounds.",
+        "Developed the short-time analysis and persistence proof. Wrote and revised the "
+        "paper, implemented the numerical comparisons and bounds, and formalized the "
+        "common interval, positive mixtures and Green identities on SU(n) in Lean.",
     ),
     "psp3": (
         "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
@@ -63,7 +64,8 @@ PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
-EDITION = "2e5dd6525099bad4b4fcdf2791ca14aedf3657dd"
+COMMON = "b9f0995c207895c407d872e7219b8c5720b8ce3e"
+EDITION = "5cf90a97526d16f49ff136842cfa47e2c70ce823"
 
 
 def digest(data: bytes) -> str:
@@ -275,7 +277,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         "Build a package from a clean working tree",
     )
     head = git("rev-parse", "HEAD").decode().strip()
-    for commit in (PROOF, C3, GEOMETRY, EDITION):
+    for commit in (PROOF, C3, GEOMETRY, COMMON, EDITION):
         git("merge-base", "--is-ancestor", commit, head)
     for ref, paths in (
         (
@@ -293,12 +295,26 @@ def sources() -> tuple[str, dict[str, bytes]]:
         (
             GEOMETRY,
             [
+                "lean/MetricHeat",
+                "lean/MetricHeat.lean",
+                "lean/MetricAudit.lean",
+                "lean/MetricImportAudit.lean",
+                "lean/MetricStatement.lean",
+                "verify/check_metric_heat.py",
+            ],
+        ),
+        (
+            COMMON,
+            [
                 ":(glob)lean/**/*.lean",
                 "lean/lakefile.toml",
                 "verify/check_first_foot.py",
                 "verify/check_matrix_heat.py",
                 "verify/check_metric_heat.py",
+                "verify/check_common_ray.py",
                 "verify/check_proof_paths.py",
+                "verify/ExportProject.lean",
+                "verify/check_external_kernels.py",
             ],
         ),
         (
@@ -451,6 +467,7 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "",
             "Matrix proof and checks      " + PROOF,
             "Riemannian proof and audits  " + GEOMETRY,
+            "Common interval and mixtures " + COMMON,
             "Numerical sources, paper 7   " + C3,
             "Manuscripts                  " + EDITION,
             "Release                      " + head,

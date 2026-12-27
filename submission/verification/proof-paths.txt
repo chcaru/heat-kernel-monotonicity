@@ -1,6 +1,7 @@
-+ lake build MetricHeat
-Build completed successfully (4208 jobs).
++ lake build CommonRay
+Build completed successfully (4259 jobs).
 FirstFootStatement and dependencies. Verified 5 direct theorem references.
-KernelStatement and dependencies. Verified 99 direct theorem references.
+KernelStatement and dependencies. Verified 100 direct theorem references.
 MetricStatement and dependencies. Verified 67 direct theorem references.
-All 171 direct proof references checked.
+CommonStatement and dependencies. Verified 159 direct theorem references.
+All 331 direct proof references checked.

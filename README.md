@@ -11,7 +11,15 @@ gives a fixed ray and a derivative bound on its final half percent for
 every $t\ge3/2$. The [calculation](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
 also locates a moving minimum. For the all-degree theorem, the
 [additional checks](verify/EXTERNAL.md) export the formal proofs
-and replay all fourteen reader files.
+and replay all fifteen reader files.
+
+For **every positive cutoff** one direction and one closed interval
+work at all later times. [Theorem 7.1](paper/short-rises.pdf#page=10)
+gives an exponential lower bound in arclength. A fixed pair of
+points at distinct distances cannot witness even a weak reversal
+down to time zero. [The Lean proof](lean/CommonStatement.lean)
+also gives a rising segment for every positive heat mixture under
+two moment conditions, including the mean-zero Green kernel.
 
 The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -692,6 +700,9 @@ exactly when the times are bounded away from zero.**
 sufficiently early rise on rays ending between consecutive nonidentity
 central vertices. [Corollary 6.2](paper/short-rises.pdf#page=9)
 gives a rise for positive mixtures and for the Green kernel.
+[The further estimates](paper/short-rises.pdf#page=11) include a
+short-time limit on the entire cut locus and a bound on spatial
+derivatives by heat values. See [the scope of the formal proof](lean/README.md#one-interval-for-a-set-of-times).
 
 ## Classification on compact symmetric spaces
 

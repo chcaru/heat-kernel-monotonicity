@@ -1,6 +1,6 @@
 # Manuscript inventory
 
-The [submission guide](../SUBMISSION.md) selects **7 papers (184 pages)** from **57 (818 pages)** for the question of geodesic monotonicity.
+The [submission guide](../SUBMISSION.md) selects **7 papers (186 pages)** from **57 (820 pages)** for the question of geodesic monotonicity.
 
 Numbers identify the PDF order in the local release. “Read with” flags overlap or supplementary work. “Separate” marks other projects that need their own decisions. The two title corrections align PDF metadata with the typeset titles. The [research catalogue](../PAPERS.md) discusses review priorities.
 
@@ -13,7 +13,7 @@ The PDF and source checks cover every row. The detailed mathematical and computa
 | 03 | [Geodesic heat kernel monotonicity on compact symmetric spaces](../paper/classification.pdf) | 22 | [TeX](../paper/classification.tex) |
 | 04 | [Geodesic monotonicity at a single heat time on closed flat surfaces](../paper/flat-surfaces.pdf) | 9 | [TeX](../paper/flat-surfaces.tex) |
 | 05 | [A compact symmetric space with exactly one time of geodesic heat kernel decrease](../paper/isolated.pdf) | 18 | [TeX](../paper/isolated.tex) |
-| 06 | [Where the heat kernel can increase at short times on compact symmetric spaces](../paper/short-rises.pdf) | 10 | [TeX](../paper/short-rises.tex) |
+| 06 | [Where the heat kernel can increase at short times on compact symmetric spaces](../paper/short-rises.pdf) | 12 | [TeX](../paper/short-rises.tex) |
 | 07 | [A unique time of geodesic heat kernel decrease on adjoint spaces of type C3](../paper/psp3.pdf) | 23 | [TeX](../paper/psp3.tex) |
 | Read with 03 | [Heat kernel order in the G2 and F4 alcoves and a family of flat tori](../paper/exceptional.pdf) | 9 | [TeX](../paper/exceptional.tex) |
 | Read with 02 | [The edge derivative on SU(5), SU(6) and SU(7)](../paper/higher-su.pdf) | 4 | [TeX](../paper/higher-su.tex) |
