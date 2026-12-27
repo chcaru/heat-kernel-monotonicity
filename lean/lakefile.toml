@@ -1,5 +1,5 @@
 name = "heatkernel"
-defaultTargets = ["HeatKernel", "FirstFoot"]
+defaultTargets = ["HeatKernel", "FirstFoot", "MatrixHeat", "ProofAudit"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,9 @@ name = "HeatKernel"
 
 [[lean_lib]]
 name = "FirstFoot"
+
+[[lean_lib]]
+name = "MatrixHeat"
+
+[[lean_lib]]
+name = "ProofAudit"

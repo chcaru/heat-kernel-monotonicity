@@ -1,5 +1,14 @@
 # Lean 4 scope and reproduction
 
+For the heat kernel result, start with
+[KernelStatement.main](KernelStatement.lean). Given only $n\ge4$ and
+$t>0$, it supplies the unique classical heat kernel for Haar probability
+and a unit-speed minimizing segment from **each** pole along which the
+kernel has strictly positive derivative on a final open subinterval.
+The operator, regularity and point-source condition are expanded in
+the same file under `characterization`. [The construction](#the-classical-kernel-at-every-pole)
+works already for $n\ge1$.
+
 For the first projection, start with
 [FirstFootStatement.conclusion](FirstFootStatement.lean). Given just
 $n\ge4$ and $T>0$ it proves full support, normalization, absolute
@@ -1356,16 +1365,75 @@ the signs of the logarithmic slope and its physical-time derivative
 at $D=j/m$, $1\le j<m$. The [sharp ranges](FirstFoot/CentralRanges.lean)
 give the exact open images of the corrected slopes and ratios.
 
+### The classical kernel at every pole
+
+[MatrixHeat.lean](MatrixHeat.lean) imports the first projection proof
+and constructs the heat kernel without a hypothesis about the existence
+of a classical solution. Read [KernelStatement.lean](KernelStatement.lean)
+for statements at the level of matrices, lengths and integrals. In the
+notation of the paper, write $S_t$ for the explicit spectral series and
+$K_t(a,x)=S_t(a^{-1}x)$. Here $t$ is physical time and the generator is
+$\Delta$, with no factor $1/2$.
+
+* [Companion matrices](MatrixHeat/Companion.lean) supply ambient
+  polynomial versions of all determinant ratios. [Finite differences](MatrixHeat/Evaluation.lean)
+  identify them at collisions. [Normal convergence](MatrixHeat/Series.lean)
+  on complex time with positive real part gives smoothness on the entire
+  matrix space. The [eigenvalue identity](MatrixHeat/Eigen.lean) and
+  [termwise differentiation](MatrixHeat/Block.lean) give the
+  [classical equation](MatrixHeat/Flow.lean) in every Parseval frame.
+  The [two-point extension](MatrixHeat/Joint.lean) is jointly smooth.
+* The [minimum principle](MatrixHeat/Maximum.lean) applies first to
+  [finite sums](MatrixHeat/Finite.lean). Symmetrized powers of a
+  [peaked torus polynomial](MatrixHeat/Localized.lean) detect a
+  hypothetical negative value. [Nonnegativity](MatrixHeat/Positive.lean)
+  extends through collisions. [Concentration](MatrixHeat/Source.lean)
+  follows by controlling the first moment of $n-\operatorname{Re}\operatorname{tr}g$.
+* [Haar probability](MatrixHeat/Haar.lean) is constructed on the actual
+  compact group. [Green's identity](MatrixHeat/Green.lean) and
+  [constancy of harmonic functions](MatrixHeat/Harmonic.lean) compare
+  the group and torus means of each determinant ratio.
+  [Density](MatrixHeat/Dense.lean) gives the [Weyl integration formula](MatrixHeat/WeylFormula.lean)
+  for continuous class functions. [Mass and the point-source limit](MatrixHeat/Pole.lean)
+  then hold for Haar probability, the latter against arbitrary continuous
+  tests, including tests without conjugation symmetry.
+* [Uniqueness](MatrixHeat/Uniqueness.lean) uses neither a sign condition
+  nor a symmetry assumption on the competitor. The
+  [integral of two solutions at opposite times](MatrixHeat/Dual.lean)
+  is constant. [Uniform boundedness](MatrixHeat/Varying.lean) justifies
+  [passing to the initial time](MatrixHeat/Reproduction.lean) even for
+  signed densities. Translations give the [two-point identities](MatrixHeat/TwoPoint.lean),
+  including $\int K_s(a,x)K_t(x,b)\,dx=K_{s+t}(a,b)$ for Haar probability.
+  [Strict positivity](MatrixHeat/Strict.lean) uses this identity and
+  analytic continuation along exponentials.
+* The [on-diagonal limit](MatrixHeat/Diagonal.lean) is
+
+$$
+\lim_{t\downarrow0}t^{(n^2-1)/2}K_t(a,a)
+=\frac{\sqrt n\,\pi^{(n-1)/2}}{2^{n(n-1)/2}\prod_{j=0}^{n-1}j!}.
+$$
+
+  A [Gaussian upper bound](MatrixHeat/Gaussian.lean) from exponential
+  moments implies [locally uniform decay](MatrixHeat/Joint.lean)
+  faster than every power off the diagonal.
+* [Translated length comparison](MatrixHeat/Lengths.lean) gives an
+  isometric interval after division by the speed. The [final proof](MatrixHeat.lean)
+  transfers the strict derivative and strict order from the spectral
+  ray. At any fixed $t>0$ the same generator works at all poles.
+
 ### Scope boundary
 
-The [geometric theorem](GeometricStatement.lean) is an implication
-about positive classical solutions. The existence, smoothness,
-invariance, positivity and off-pole decay of the Riemannian heat
-kernel, the geometric interpretation of the sum of squares as the
-Laplace–Beltrami operator, and the Weyl integral formula identifying
-the chosen torus mass with Haar mass are standard external inputs.
-The alternative argument by Peter–Weyl inversion in Appendix A is
-also external. The global symmetric-space classification, the
+The [geometric theorem](GeometricStatement.lean) is a separate
+implication for class solutions with arbitrary positive pole strength.
+The [classical construction](KernelStatement.lean) proves existence,
+uniqueness, positivity, off-diagonal decay and Haar normalization in
+matrix coordinates. It works with the sum of exponential second
+derivatives for the negative-trace metric and lengths of actual
+matrix paths. Identifying that operator with an abstract manifold
+Laplace–Beltrami operator uses the usual bi-invariant metric argument
+in the paper. There is no formal comparison to a separate Riemannian
+heat kernel library. The alternative Peter–Weyl argument in Appendix A
+is external. The global symmetric-space classification, the
 moving-zero asymptotics, the quantitative margin of Appendix E and
 higher total positivity results are outside this development.
 
@@ -1411,9 +1479,8 @@ checks four further statements under the hypotheses in that file.
 | `reaction` | After multiplication by sin² r the combined singular terms for a cotangent drift are nonpositive at a positive maximum, given the slope bound. |
 | `four_distances` | A nondecreasing concave cost vanishing at zero satisfies the four-distance estimate, given the squared-distance bound. |
 
-The geometric, parabolic and representation-theoretic arguments remain
-outside these files. In particular the formalization does not derive
-the starting polynomial expressions from the heat kernel.
+These earlier files check only the stated ingredients. They do not
+derive their starting polynomial expressions from the heat kernel.
 
 ## Build and audit
 
@@ -1423,6 +1490,9 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 ```
 lake exe cache get
 lake build
+lake env lean KernelImportAudit.lean
+lake env lean KernelAudit.lean
+lake env lean KernelStatement.lean
 lake env lean ImportAudit.lean
 lake env lean FirstFootAudit.lean
 lake env lean FirstFootStatement.lean
@@ -1457,14 +1527,16 @@ and integer statements.
 ```
 python verify/check_first_foot.py
 python verify/check_first_foot.py --fresh
+python verify/check_matrix_heat.py --fresh
 ```
 
-The optional second command also runs
-`lake env leanchecker --fresh --verbose FirstFoot`. This replays all
-the declarations, including the imports, into an empty Lean environment.
-It uses the same Lean kernel and can take several minutes.
+The `--fresh` flag runs `lake env leanchecker --fresh --verbose` on
+the corresponding library. It replays all declarations including
+imports into an empty Lean environment. This uses the same Lean
+kernel and can take several minutes.
 
-[ImportAudit.lean](ImportAudit.lean) separately walks the kernel
+[ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
+to walk the kernel
 expressions of every declaration in the 885 FirstFoot modules and
 the root import, including private and generated declarations.
 It checks 9,603 starting declarations (7,820 theorem entries)
@@ -1474,6 +1546,15 @@ FirstFoot source file occurs in the import graph.
 
 [FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 2,615 selected results.
 The twelve standalone statement files check 85 further declarations.
+[KernelAudit.lean](KernelAudit.lean) and [KernelStatement.lean](KernelStatement.lean)
+add all 279 named theorems of MatrixHeat and 14 reader statements.
+[KernelImportAudit.lean](KernelImportAudit.lean) walks both libraries
+together. It starts at 10,185 declarations (8,280 theorem entries)
+across 951 modules, including the two roots, and reaches 73,559
+constants. [The second script](../verify/check_matrix_heat.py) compares
+the actual module list with both source trees and checks the named list
+against the new library's source files.
+
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

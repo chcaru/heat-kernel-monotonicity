@@ -296,16 +296,17 @@ def audit(filename: str, namespace: str, required: set[str]) -> int:
     return len(names)
 
 
-def audit_imports() -> None:
+def audit_imports(filename: str = "ImportAudit.lean",
+                  libraries: tuple[str, ...] = ("FirstFoot",)) -> None:
     """Audit the entire project, including declarations outside the named reports."""
-    report = run("lake", "env", "lean", "ImportAudit.lean")
-    expected = {"FirstFoot"} | {
+    report = run("lake", "env", "lean", filename)
+    expected = set(libraries) | {
         ".".join(p.relative_to(LEAN).with_suffix("").parts)
-        for p in (LEAN / "FirstFoot").rglob("*.lean")
+        for lib in libraries for p in (LEAN / lib).rglob("*.lean")
     }
     names = re.findall(r"^imported (\S+)\s*$", report, re.M)
     if len(names) != len(expected) or set(names) != expected:
-        raise SystemExit(f"FirstFoot module mismatch {sorted(set(names) ^ expected)[:15]}")
+        raise SystemExit(f"{filename} module mismatch {sorted(set(names) ^ expected)[:15]}")
     summary = re.search(
         rf"^{len(names)} modules, (\d+) declarations, (\d+) theorem entries\s+"
         rf"(\d+) reachable constants, only {re.escape(AXIOMS)}\s*$", report, re.M
@@ -326,7 +327,7 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
     print(run("lake", "env", "lean", "--version").strip())
-    print(run("lake", "build", "FirstFoot").strip().splitlines()[-1])
+    print(run("lake", "build", "FirstFoot", "ProofAudit").strip().splitlines()[-1])
     audit_imports()
     audit("FirstFootAudit.lean", "HeatKernel.FirstFoot", REQUIRED)
     audit("FirstFootStatement.lean", "FirstFootStatement",
