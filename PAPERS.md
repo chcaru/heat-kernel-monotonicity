@@ -2,8 +2,10 @@
 
 December 2026. Start with the [seven-paper submission guide](SUBMISSION.md)
 for the geodesic monotonicity results, exact versions, overlap decisions
-and verification record. This longer catalogue includes independent
-projects and superseded drafts. There is no claim of priority or
+and verification record. The [companion catalogue](submission/RELATED.md)
+explains how to search the full collection and reproduce the additional
+checks. This longer guide includes independent projects and superseded
+drafts. There is no claim of priority or
 independent peer review.
 
 ## Proposed alphaXiv papers
@@ -1122,8 +1124,11 @@ and identify which cases remain open.
 
 [Paper](paper/exceptional.pdf) · [Source](paper/exceptional.tex)
 
-High priority for a separate geometry preprint. The four-dimensional
-case explains the classification of dual checkerboard tori. The same
+Review alongside [paper 03](paper/classification.pdf) before separating
+it. The two papers share the enlarged reflection calculation. The
+four-dimensional case explains the classification of dual checkerboard
+tori. Decide whether to present the additional flat results in their
+own right after checking this overlap. The same
 coordinates give comparisons on two exceptional groups and spatial
 decrease on five other symmetric spaces. Have a specialist check the
 root normalizations, Lemma 3.1 for each root length and the use of
@@ -1159,7 +1164,6 @@ and the interval primitives they import.
 - Which other irreducible types can have an isolated good time?
 - What bounds the number of changes in the minimum set on a product
   of two spheres of arbitrary dimensions and radii?
-
 - Does the ordered comparison in time hold on the five nongroup spaces
   in the exceptional paper despite the obstruction in Proposition 7.1?
 - Which subgroups of antipodal flips on identical spheres admit a good

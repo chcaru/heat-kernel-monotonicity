@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Heat kernel papers · Research catalogue</title>
+<style>
+@@STYLE@@
+header{padding-bottom:20px}
+.search{margin:18px 0 4px}
+input{font:inherit;color:inherit;background:white;padding:9px 10px;border:1px solid var(--line);border-radius:4px;width:100%}
+input:focus-visible,summary:focus-visible{outline:3px solid var(--rule);outline-offset:1px}
+#result{display:block;font-size:.88rem;color:var(--note);margin:6px 0}
+nav a{padding:8px 6px 8px 0;font-size:.91rem;gap:10px}
+nav a span{min-width:1.4em;text-align:center}
+.group{padding:24px 0 0}
+.group h2{font-size:1.75rem;margin:0 0 10px}
+.context{margin:0 0 15px;color:var(--note);font-size:.95rem}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:2.35em 1fr 1.1em;gap:8px;align-items:start;padding:14px 0;cursor:pointer}
+summary::-webkit-details-marker {display:none}
+summary .id{color:var(--rule);font-size:.87rem;font-variant-numeric:tabular-nums;font-weight:600;padding-top:2px}
+summary .title{font:1.17rem/1.32 Georgia,"Times New Roman",serif}
+summary .title small{white-space:nowrap;font: .82rem/1.3 "Segoe UI",system-ui,sans-serif;color:var(--note);padding-left:6px}
+summary::after{content:"+";font-size:1.32rem;line-height:1.2;color:var(--link);justify-self:center}
+summary:hover .title,details[open] .title{color:var(--link)}
+details[open] summary::after{content:"−"}
+details[open] summary{padding-bottom:12px}
+.entry{padding:0 0 25px calc(2.35em + 8px)}
+.entry .context{color:var(--ink);background:#f8f1e8;border-left:3px solid var(--rule);padding:12px 15px;margin:12px 0}
+.entry button{font-size:.82rem}
+.entry .flex{gap:12px;font-size:.88rem}
+.entry .abstract{font-size:1.075rem}
+a.return{display:inline-block;font-size:.9rem;margin-top:10px}
+#checks{padding-top:28px}
+#checks p{margin:8px 0 16px}
+#empty{margin:22px 0;font:1.3rem/1.4 Georgia,serif}
+[hidden]{display:none!important}
+@media (max-width:850px){.search{margin-top:1px}nav{margin:0 0 12px}nav a{font-size:.81rem;gap:4px}.group{padding-top:20px}}
+@media (max-width:530px){.entry{padding-left:0}summary{grid-template-columns:2em auto 1em}summary .title{font-size:1.08rem}h1{font-size:2.2rem}}
+@media print{summary::after,a.return{display:none}details:not([open]) .entry{display:none}summary{break-after:avoid}.group{break-before:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+ <div class="eyebrow"><span>Author review &nbsp; / &nbsp; Chris Caruso</span><span>57 PDFs &nbsp; · &nbsp; @@PAGES@@ pages</span></div>
+ <h1>Heat kernel papers</h1>
+ <p class="lead">Start with 01 for the uniform proof and 02 for the classification on SU(n). Open a title to read the abstract, inspect the proof notes and copy submission fields. The last group contains companion drafts.</p>
+</header>
+<div class="layout">
+ <aside>
+  <div class="search" hidden>
+   <label for="query"><strong>Search papers</strong></label>
+   <input id="query" type="search" autocomplete="off" placeholder="Title, abstract or file">
+   <span id="result" role="status" aria-live="polite"></span>
+  </div>
+  <nav aria-label="Topics">
+@@NAV@@
+   <a href="#checks"><span>§</span> Verification and files</a>
+  </nav>
+  <h3>Before submission</h3>
+  <p>These are draft fields for the <a href="https://www.alphaxiv.org/docs/submission-policy" target="_blank" rel="noreferrer">alphaXiv AI Track</a>. Check rights, originality, author consent, AI contributions, prior versions and overlap. Review one paper at a time.</p>
+  <p>This local catalogue does not upload or publish anything.</p>
+ </aside>
+ <main>
+  <p id="empty" hidden>No matches. Try a shorter search or clear the search field.</p>
+@@GROUPS@@
+  <section id="checks">
+   <h2>Verification and files</h2>
+   <p>The <a href="SUBMISSION.md">proof guide</a> covers papers 01–07. It gives the exact scope of the Lean results and separates them from the analytic arguments and numerical certificates.</p>
+   <p>The <a href="PAPERS.md">research guide</a> explains overlap, open questions and suggested review priorities for the rest of the collection. The editorial notes beside each PDF are for the author. They are excluded from the submission fields.</p>
+   <p>All 57 papers underwent source, layout and PDF checks. @@REPORT@@ The results guides identify calculations used in proofs and exploratory tests. This collection makes no claim of independent peer review.</p>
+   <p><a href="submission/RELATED.md">Catalogue guide</a> &nbsp; · &nbsp; <a href="submission/INVENTORY.md">Inventory</a> &nbsp; · &nbsp; <a href="submission/verification/external-kernels.txt">Proof checkers</a> &nbsp; · &nbsp; <a href="SHA256SUMS">Checksums</a> &nbsp; · &nbsp; <a href="#top">Back to top</a></p>
+  </section>
+ </main>
+</div>
+<footer>Source revision &nbsp; <code>@@HEAD@@</code></footer>
+</div>
+<div id="alert" role="status" aria-live="polite"></div>
+<script>
+@@CLIPBOARD@@
+const groups = Array.from(document.querySelectorAll('.group'));
+const list = Array.from(document.querySelectorAll('details'));
+const search = document.getElementById('query');
+const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const keys = list.map(item=>normalize(item.id+' '+item.dataset.key+' '+item.closest('.group').querySelector('h2').textContent+' '+item.querySelector('summary').textContent+' '+item.querySelector('.abstract').textContent+' '+item.querySelector('.context').textContent));
+function filterPapers(){
+ const words=normalize(search.value).split(' ').filter(Boolean);
+ let visible=0;
+ list.forEach((item,i)=>{
+  item.hidden=!words.every(w=>keys[i].includes(w));
+  if(!item.hidden)visible+=1;
+ });
+ for(const group of groups){
+  let count=group.querySelectorAll('details:not([hidden])').length;
+  group.hidden=!count;
+  let tab=document.querySelector('nav a[href="#'+group.id+'"]');
+  tab.hidden=!count;
+  tab.querySelector('span').textContent=count;
+ }
+ document.getElementById('result').textContent=visible+' of '+list.length+' papers';
+ document.getElementById('empty').hidden=visible!==0;
+}
+function showEntry(){
+ const item=document.getElementById(location.hash.substring(1));
+ if(!item||item.tagName!=='DETAILS')return;
+ if(item.hidden){search.value='';filterPapers();}
+ item.open=true;
+ item.scrollIntoView();
+}
+document.querySelector('.search').hidden=false;
+search.addEventListener('input',filterPapers);
+window.addEventListener('hashchange',showEntry);
+filterPapers();
+showEntry();
+</script>
+</body>
+</html>

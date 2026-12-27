@@ -1,7 +1,8 @@
-"""Check a local submission ZIP with the Python standard library.
+"""Check a local submission or catalogue ZIP with the Python standard library.
 
 Usage from the repository root:
   python submission/check_packet.py output/pdf/alphaXiv/heat-kernel-alphaxiv.zip --git .
+  python submission/check_packet.py output/pdf/research-catalogue/heat-kernel-catalogue.zip --git .
 Drop --git . to check the contents without a Git repository.
 No archive code is run. Nothing is extracted or uploaded. These checks
 test consistency. They cannot authenticate an untrusted ZIP or prove a theorem.
@@ -49,58 +50,79 @@ def compare_git(repo, revision, src, names):
     print(f"All {len(blobs)} source files agree with Git revision {revision}.")
 
 
+def check_links(index, names, count):
+    ids = re.findall(r' id="([^"]+)"', index)
+    require(len(ids) == len(set(ids)), "index IDs")
+    for link in re.findall(r' href="([^"]+)"', index):
+        if link.startswith("#"):
+            require(link[1:] in ids, link)
+        elif not link.startswith("https://www.alphaxiv.org/"):
+            require(link in names, link)
+    targets = re.findall(r' data-copy="([^"]+)"', index)
+    require(set(targets) <= set(ids) and len(set(targets)) == len(targets) == 5 * count,
+            "copy targets")
+
+
+def check_form(z, src, number, stem, article):
+    fields = f"fields/{number}-{stem}"
+    form = z.read(fields + ".json")
+    if int(number) <= 7:
+        require(form == src.read(f"submission/metadata/{stem}.json"), fields)
+    record = json.loads(form)
+    text = z.read(fields + ".txt").decode().splitlines()
+    disclosure = record["ai_disclosure"]
+    tool, = disclosure["tools"]
+    model = f"{tool['model']} in {tool['harness']}"
+    require(model in text and escape(model) in article, model)
+    for stage, value in disclosure["stages"].items():
+        label = stage.capitalize()
+        value = "AI" if value == "ai" else value
+        require(f"{label} — {value}" in text and f"{label} <b>{value}</b>" in article, stage)
+    for key, value in (
+        ("title", record["title"]), ("author", ", ".join(record["authors"])),
+        ("abstract", record["abstract"]), ("slug", record["url_slug"]),
+        ("work", tool["contribution"]),
+    ):
+        literal = f'id="p{number}-{key}"'
+        match = re.search(literal + r"[^>]*>([^<]*)<", article)
+        require(match and match[1] == escape(value) and value in text, literal)
+        require(article.count(f'data-copy="p{number}-{key}"') == 1, literal)
+    for path in fields + ".json", fields + ".txt":
+        require(f'href="{path}"' in article, path)
+
+
 def check_forms(z, src, names, index):
     pdfs = sorted(name for name in names if name.startswith("submit/"))
     require(len(pdfs) == 7, "paper count")
+    require(sum(n.startswith("fields/") for n in names) == 14, "forms")
+    check_links(index, names, 7)
     for i, name in enumerate(pdfs, 1):
         number = f"{i:02d}"
         found = re.fullmatch(rf"submit/{number}-([a-z0-9-]+)\.pdf", name)
         require(found, name)
         stem = found[1]
-        fields = f"fields/{number}-{stem}"
         require(z.read(name) == src.read(f"paper/{stem}.pdf"), name)
-        form = z.read(fields + ".json")
-        require(form == src.read(f"submission/metadata/{stem}.json"), fields)
-        record = json.loads(form)
-        text = z.read(fields + ".txt").decode().splitlines()
-        disclosure = record["ai_disclosure"]
-        tool, = disclosure["tools"]
         start = index.index(f'<article id="p{number}"')
         article = index[start:index.index("</article>", start)]
-        model = f"{tool['model']} in {tool['harness']}"
-        require(model in text and escape(model) in article, model)
-        for stage, value in disclosure["stages"].items():
-            label = stage.capitalize()
-            value = "AI" if value == "ai" else value
-            require(f"{label} — {value}" in text and f"{label} <b>{value}</b>" in article, stage)
-        for key, value in (
-            ("title", record["title"]), ("author", ", ".join(record["authors"])),
-            ("abstract", record["abstract"]), ("slug", record["url_slug"]),
-            ("work", tool["contribution"]),
-        ):
-            literal = f'id="p{number}-{key}"'
-            match = re.search(literal + r"[^>]*>([^<]*)<", index)
-            require(match and match[1] == escape(value) and value in text, literal)
-            require(index.count(f'data-copy="p{number}-{key}"') == 1, literal)
-        for path in name, fields + ".json", fields + ".txt":
-            require(f'href="{path}"' in index, path)
+        require(f'href="{name}"' in article, name)
+        check_form(z, src, number, stem, article)
     print("Seven numbered PDFs, 14 forms and 35 copy fields agree.")
 
 
-def check_logs(z, src, names):
-    logs = {name for name in names if name.startswith("checks/")}
+def check_logs(z, src, names, prefix="checks/", expected=63):
+    logs = {n for n in names if n.startswith(prefix)}
     if not logs:
-        print("Optional numerical logs absent.")
+        print(f"Optional numerical logs absent in {prefix}")
         return
-    logs.remove("checks/report.json")
-    report = json.loads(z.read("checks/report.json"))
+    logs.remove(prefix + "report.json")
+    report = json.loads(z.read(prefix + "report.json"))
     runs = report["runs"]
-    require(report["full"] and len({r["name"] for r in runs}) == len(runs) == 63,
-            "numerical report")
+    require((expected != 63 or report["full"])
+            and len({r["name"] for r in runs}) == len(runs) == expected, "numerical report")
     for row in runs:
         stem = row["name"].split()[0]
-        log = "checks/" + row["output"]
-        require(log == "checks/" + row["name"].replace(" ", "_") + ".log", log)
+        log = prefix + row["output"]
+        require(log == prefix + row["name"].replace(" ", "_") + ".log", log)
         logs.remove(log)
         require(row["exit"] == 0 and sha256(z.read(log)).hexdigest() == row["output_sha256"], log)
         script = src.read(f"verify/{stem}.py")
@@ -109,6 +131,37 @@ def check_logs(z, src, names):
         }, stem)
     require(not logs, "unlisted numerical checks")
     print(f"Verified {len(runs)} exit codes, program hashes and log hashes.")
+
+
+def check_catalogue(z, repo, names):
+    revision, = re.findall(r"at revision ([0-9a-f]{40})\.", z.read("START-HERE.txt").decode())
+    index = z.read("index.html").decode()
+    require(revision in index, "index revision")
+    check_links(index, names, 45)
+    files = names - {"SHA256SUMS", "START-HERE.txt", "index.html"}
+    files = {n for n in files if not n.startswith(("checks/", "fields/"))}
+    pages = {n for n in files if n.startswith("paper/") and n.endswith(".pdf")}
+    require(len(pages) == 57, "catalogue PDF count")
+    require(sum(n.startswith("fields/") for n in names) == 90, "catalogue forms")
+    articles = re.findall(r'<details id="([a-z0-9-]+)" (.*?)</details>', index, re.S)
+    require(len(articles) == 57, "catalogue entries")
+    for i, (stem, article) in enumerate(articles, 1):
+        number = f"{i:02d}"
+        pages.remove(f"paper/{stem}.pdf")
+        require(f'data-key="{number} {stem}"' in article, stem)
+        for ext in ("pdf", "tex"):
+            require(f'href="paper/{stem}.{ext}"' in article, stem)
+        if i <= 45:
+            check_form(z, z, number, stem, article)
+        else:
+            require('class="abstract"' in article and "data-copy" not in article, stem)
+    print("All 57 catalogue entries, 90 forms and 225 copy fields agree.")
+    require(all(n.startswith(("checks/lead/", "checks/related/"))
+                for n in names if n.startswith("checks/")), "catalogue logs")
+    check_logs(z, z, names, "checks/lead/", 63)
+    check_logs(z, z, names, "checks/related/", 75)
+    if repo is not None:
+        compare_git(repo, revision, z, files)
 
 
 def check(path, repo=None):
@@ -121,6 +174,10 @@ def check(path, repo=None):
             require(sha256(z.read(name)).hexdigest() == digest, name)
             covered.add(name)
         require(len(rows) == len(covered) and covered == names - {"SHA256SUMS"}, "manifest")
+        if "sources.zip" not in names:
+            check_catalogue(z, repo, names)
+            print(f"Checked {len(covered)} catalogue entries against the manifest.")
+            return
         revision, = re.findall(r"^Release +([0-9a-f]{40})$", z.read("START-HERE.txt").decode(), re.M)
         index = z.read("index.html").decode()
         require(revision in index, "index revision")

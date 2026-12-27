@@ -1,6 +1,6 @@
 # Heat kernel monotonicity
 
-[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean classification](lean/DegreeStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
+[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean classification](lean/DegreeStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md) · [Searchable catalogue](submission/RELATED.md)
 
 **On $\mathrm{SU}(n)$ for every $n\ge4$ and every $t>0$, the heat kernel increases along part of a minimizing geodesic.** The same direction works for every pole at that time. The [single proof in all degrees](paper/su-projections.pdf) shows that the first winding mean satisfies $\mathbb E L_1<1$. Its deficit controls the time derivative of a spatial slope on the edge, and a displacement from the perpendicular projection turns that slope into an increase before the cut.
 

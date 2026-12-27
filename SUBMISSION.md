@@ -45,9 +45,11 @@ states its own geometric and computational argument.
 
 Keep the earlier first-edge, all-edge, phase and fixed-point drafts with
 01 and 02. The [inventory](submission/INVENTORY.md) groups all 57 PDFs
-and the [catalogue](PAPERS.md) identifies separate research questions.
-The two corrected PDF titles for the theta transform and winding flow
-are outside the numbered set.
+and the [research guide](PAPERS.md) identifies separate questions.
+The [companion catalogue](submission/RELATED.md) extends the numbering
+to all 57, adds draft fields for 38 papers and flags 12 to read with
+other work. It includes both corrected title records, for the theta
+transform and the winding flow.
 
 ## What the proof establishes
 

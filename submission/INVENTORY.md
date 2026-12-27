@@ -2,7 +2,7 @@
 
 The [submission guide](../SUBMISSION.md) selects **7 papers (202 pages)** from **57 (836 pages)** for the question of geodesic monotonicity.
 
-Numbers identify the PDF order in the local release. “Read with” flags overlap or supplementary work. “Separate” marks other projects that need their own decisions. The two title corrections align PDF metadata with the typeset titles. The [research catalogue](../PAPERS.md) discusses review priorities.
+Numbers identify the PDF order in the local release. “Read with” flags overlap or supplementary work. “Separate” marks other projects that need their own decisions. The two title corrections align PDF metadata with the typeset titles. The [research guide](../PAPERS.md) discusses review priorities. The [companion catalogue](RELATED.md) gives the extended numbering.
 
 The PDF and source checks cover every row. The detailed mathematical and computational review in this release concentrates on the numbered papers.
 
@@ -21,12 +21,12 @@ The PDF and source checks cover every row. The detailed mathematical and computa
 | Read with 01 | [Heat at all projected points on consecutive central edges of SU(n)](../paper/su-feet.pdf) | 13 | [TeX](../paper/su-feet.tex) |
 | Read with 01 / 02 | [One edge detects heat kernel increase on SU(n)](../paper/su-fixed.pdf) | 9 | [TeX](../paper/su-fixed.tex) |
 | Read with 01 | [A strict mixed derivative of the heat kernel on SU(n)](../paper/su-mean.pdf) | 28 | [TeX](../paper/su-mean.tex) |
-| Read with 01 | [Two moving points on central edges of SU(n)](../paper/su-motion.pdf) | 10 | [TeX](../paper/su-motion.tex) |
-| Read with 01 | [Neighboring circle heat determinants and a spatial derivative on SU(n)](../paper/su-neighbors.pdf) | 22 | [TeX](../paper/su-neighbors.tex) |
+| Read with 01 / su-times | [Two moving points on central edges of SU(n)](../paper/su-motion.pdf) | 10 | [TeX](../paper/su-motion.tex) |
+| Read with 01 / 02 | [Neighboring circle heat determinants and a spatial derivative on SU(n)](../paper/su-neighbors.pdf) | 22 | [TeX](../paper/su-neighbors.tex) |
 | Read with su-linear | [Successive central heat peaks on SU(n)](../paper/su-peaks.pdf) | 10 | [TeX](../paper/su-peaks.tex) |
 | Read with 01 | [An angular inequality for neighboring heat determinants](../paper/su-phase.pdf) | 7 | [TeX](../paper/su-phase.tex) |
 | Read with 02 | [No time of geodesic heat kernel decrease on SU(n) in degree at least four](../paper/su-uniform.pdf) | 27 | [TeX](../paper/su-uniform.tex) |
-| Read with 01 | [Zeros of circle heat determinants and the edges of SU(n)](../paper/su-winding.pdf) | 12 | [TeX](../paper/su-winding.tex) |
+| Read with 01 / 02 | [Zeros of circle heat determinants and the edges of SU(n)](../paper/su-winding.pdf) | 12 | [TeX](../paper/su-winding.tex) |
 | Separate | [Normalized diffusion on antipodal quotients of products of spheres](../paper/antipodal.pdf) | 9 | [TeX](../paper/antipodal.tex) |
 | Separate | [Schwarzian signs and ratios of derivatives for tilted beta means](../paper/beta-schwarz.pdf) | 13 | [TeX](../paper/beta-schwarz.tex) |
 | Separate | [Sharp covariance comparison for Dirichlet bridges and ground states](../paper/bridge-covariance.pdf) | 10 | [TeX](../paper/bridge-covariance.tex) |

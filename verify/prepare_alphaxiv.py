@@ -84,7 +84,9 @@ def checksums(files: dict[str, bytes]) -> bytes:
     return "".join(f"{digest(files[p])}  {p}\n" for p in sorted(files)).encode()
 
 
-def plain_abstract(tex: Path) -> str:
+def plain_abstract(
+    tex: Path, extra: dict[str, str] | None = None, *, citations: dict[str, str] | None = None,
+) -> str:
     """Copy the abstract, replacing this collection's mathematics with plain Unicode."""
     found = re.findall(
         r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex.read_text(encoding="utf-8"), re.S
@@ -120,6 +122,11 @@ def plain_abstract(tex: Path) -> str:
         "t^4": "t⁴",
     }
 
+    if extra:
+        terms.update(extra)
+    for key, citation in (citations or {}).items():
+        abstract = abstract.replace(r"\cite{" + key + "}", citation)
+
     def formula(m):
         expr = m[1]
         if re.fullmatch(r"\d+(?:\.\d+)?", expr):
@@ -128,25 +135,32 @@ def plain_abstract(tex: Path) -> str:
         return terms[expr]
 
     abstract = re.sub(r"\$([^$]+)\$", formula, abstract)
-    abstract = abstract.replace(r"Mart\'inez", "Martínez").replace("~", " ").replace("--", "–")
-    require(0 < len(abstract) <= 10000 and not re.search(r"[$\\]", abstract), "abstract format")
+    abstract = abstract.replace(r"\'i", "í").replace(r"\'e", "é").replace(r"\'a", "á")
+    abstract = abstract.replace("~", " ").replace("--", "–")
+    require(0 < len(abstract) <= 10000 and not re.search(r"[$\\]", abstract), f"{tex.name}: abstract format")
     return abstract
 
 
 def fields(stem: str) -> dict:
+    return author_form(stem, *PAPERS[stem])
+
+
+def author_form(
+    stem: str, slug: str, work: str, *, idea: str = "mixed", extra: dict[str, str] | None = None,
+) -> dict:
     tex = PAPER / f"{stem}.tex"
-    slug, work = PAPERS[stem]
+    require(idea in {"ai", "mixed", "human"} and work, "proposed disclosure")
     require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) and len(slug) <= 120, slug)
     authors = re.findall(r"\\author\{([^}]+)\}", tex.read_text(encoding="utf-8"))
     require(authors == ["Chris Caruso"], f"{stem}: verify authors")
     return {
         "title": source_title(tex),
         "authors": authors,
-        "abstract": plain_abstract(tex),
+        "abstract": plain_abstract(tex, extra),
         "url_slug": slug,
         "ai_disclosure": {
             "stages": {
-                "idea": "mixed",
+                "idea": idea,
                 "literature": "ai",
                 "experiments": "ai",
                 "analysis": "ai",
@@ -187,10 +201,10 @@ def copy_text(meta: dict) -> bytes:
 TOGETHER = {
     "su-mean": "01",
     "su-feet": "01",
-    "su-winding": "01",
+    "su-winding": "01 / 02",
     "su-phase": "01",
-    "su-neighbors": "01",
-    "su-motion": "01",
+    "su-neighbors": "01 / 02",
+    "su-motion": "01 / su-times",
     "su-uniform": "02",
     "higher-su": "02",
     "su-fixed": "01 / 02",
@@ -243,7 +257,8 @@ def inventory() -> str:
             "Numbers identify the PDF order in the local release. “Read with” flags overlap or "
             "supplementary work. “Separate” marks other projects that need their own decisions. "
             "The two title corrections align PDF metadata with the typeset titles. "
-            "The [research catalogue](../PAPERS.md) discusses review priorities.",
+            "The [research guide](../PAPERS.md) discusses review priorities. "
+            "The [companion catalogue](RELATED.md) gives the extended numbering.",
             "",
             "The PDF and source checks cover every row. The detailed mathematical and computational "
             "review in this release concentrates on the numbered papers.",
@@ -399,18 +414,21 @@ def sources() -> tuple[str, dict[str, bytes]]:
     return head, files
 
 
-def collect_logs(folder: Path, files: dict[str, bytes]) -> dict[str, bytes]:
+def collect_logs(
+    folder: Path, files: dict[str, bytes], *, companions: tuple[str, ...] | None = None,
+) -> dict[str, bytes]:
     report = (folder / "report.json").read_bytes()
     data = json.loads(report)
     dest = {"checks/report.json": report}
-    programs = [
+    programs = list(companions) if companions is not None else [
         *SU_SWEEPS,
         *(n for group in CHECKS.values() for n in group),
         "check_printed_tables",
     ]
     require(
-        data["full"] and sorted(r["name"] for r in data["runs"]) == sorted(programs),
-        "expected a complete --full run",
+        (companions is not None or data.get("full")) and
+        sorted(r["name"] for r in data["runs"]) == sorted(programs),
+        "expected a complete suite of checks",
     )
     for row in data["runs"]:
         stem = row["name"].split()[0]
@@ -472,41 +490,28 @@ TRANSCRIPTS = {
 }
 
 
-def offline_index(
-    template: bytes, head: str, values: dict[str, dict], counts: dict[str, int],
-    files: dict[str, bytes],
-) -> bytes:
-    """Everything displayed or copied comes from the same metadata as the text forms."""
-    nav, articles = [], []
-    for i, ((stem, value), name) in enumerate(zip(values.items(), SHORT_TITLES, strict=True), 1):
-        n = f"{i:02d}"
-        key = f"{n}-{stem}"
-        tag = "p" + n
-        nav.append(f'<a href="#{tag}"><span>{n}</span> {escape(name)}</a>')
+def template_text(source: dict[str, bytes], name: str) -> str:
+    body = source["submission/" + name].decode("utf-8")
+    for marker, file in (("@@STYLE@@", "style.css"), ("@@CLIPBOARD@@", "clipboard.js")):
+        require(body.count(marker) == 1, f"shared index element {marker}")
+        body = body.replace(marker, source["submission/" + file].decode("utf-8").rstrip())
+    return body
 
-        def button(field: str, label: str) -> str:
-            return (f'<button type="button" hidden data-copy="{tag}-{field}" '
-                    f'data-label="{label}" aria-label="Copy {label.lower()} for paper {n}">'
-                    f'Copy {label.lower()}</button>')
 
-        ai = value["ai_disclosure"]
-        tool, = ai["tools"]
-        stages = "".join(
-            f'<span>{stage.capitalize()} <b>{rating.upper() if rating == "ai" else rating}</b></span>'
-            for stage, rating in ai["stages"].items()
-        )
-        articles.append(f"""<article id="{tag}" aria-labelledby="{tag}-title">
- <div class="row" style="margin-top:0">
-  <span class="num">{n} &nbsp; / &nbsp; {escape(name)} &nbsp; · &nbsp; {counts[stem]} pages</span>
-  {button("title", "Title")}
- </div>
- <h2 id="{tag}-title">{escape(value['title'])}</h2>
- <div class="flex">
-  <a class="pdf" href="submit/{key}.pdf" target="_blank" rel="noreferrer">Open PDF {n} ↗</a>
-  <a href="fields/{key}.txt">Text form</a>
-  <a href="fields/{key}.json">JSON</a>
- </div>
- <div class="row"><strong>Author</strong>{button("author", "Author")}</div>
+def field_controls(tag: str, n: str, value: dict) -> tuple[str, str]:
+    """The two offline indexes use the same five fields and AI disclosure."""
+    def button(field: str, label: str) -> str:
+        return (f'<button type="button" hidden data-copy="{tag}-{field}" '
+                f'data-label="{label}" aria-label="Copy {label.lower()} for paper {n}">'
+                f'Copy {label.lower()}</button>')
+
+    ai = value["ai_disclosure"]
+    tool, = ai["tools"]
+    stages = "".join(
+        f'<span>{stage.capitalize()} <b>{rating.upper() if rating == "ai" else rating}</b></span>'
+        for stage, rating in ai["stages"].items()
+    )
+    return button("title", "Title"), f""" <div class="row"><strong>Author</strong>{button("author", "Author")}</div>
  <p id="{tag}-author">{escape(", ".join(value['authors']))}</p>
  <div class="row"><strong>Abstract</strong>{button("abstract", "Abstract")}</div>
  <p id="{tag}-abstract" class="abstract">{escape(value['abstract'])}</p>
@@ -517,7 +522,34 @@ def offline_index(
   <div class="stages">{stages}</div>
   <strong>{escape(tool["model"])} in {escape(tool["harness"])}</strong>
   <p id="{tag}-work">{escape(tool['contribution'])}</p>
- </section>
+ </section>"""
+
+
+def offline_index(
+    source: dict[str, bytes], head: str, values: dict[str, dict], counts: dict[str, int],
+    files: dict[str, bytes],
+) -> bytes:
+    """Everything displayed or copied comes from the same metadata as the text forms."""
+    nav, articles = [], []
+    for i, ((stem, value), name) in enumerate(zip(values.items(), SHORT_TITLES, strict=True), 1):
+        n = f"{i:02d}"
+        key = f"{n}-{stem}"
+        tag = "p" + n
+        nav.append(f'<a href="#{tag}"><span>{n}</span> {escape(name)}</a>')
+
+        copy_title, more = field_controls(tag, n, value)
+        articles.append(f"""<article id="{tag}" aria-labelledby="{tag}-title">
+ <div class="row" style="margin-top:0">
+  <span class="num">{n} &nbsp; / &nbsp; {escape(name)} &nbsp; · &nbsp; {counts[stem]} pages</span>
+  {copy_title}
+ </div>
+ <h2 id="{tag}-title">{escape(value['title'])}</h2>
+ <div class="flex">
+  <a class="pdf" href="submit/{key}.pdf" target="_blank" rel="noreferrer">Open PDF {n} ↗</a>
+  <a href="fields/{key}.txt">Text form</a>
+  <a href="fields/{key}.json">JSON</a>
+ </div>
+{more}
  <a class="return" href="#top">Back to manuscripts ↑</a>
 </article>""")
     reports = [
@@ -527,7 +559,7 @@ def offline_index(
     if "checks/report.json" in files:
         data = json.loads(files["checks/report.json"])
         reports.append(f'<li><a href="checks/report.json">Numerical checks · {len(data["runs"])} commands</a></li>')
-    body = template.decode("utf-8")
+    body = template_text(source, "index.html.in")
     for name, txt in [
         ("PAGES", str(sum(counts.values()))), ("HEAD", head),
         ("NAV", "\n".join(nav)), ("ARTICLES", "\n".join(articles)), ("REPORTS", "\n".join(reports)),
@@ -620,7 +652,7 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
     for stem in TRANSCRIPTS:
         path = f"verification/{stem}.txt"
         files[path] = source["submission/" + path]
-    files["index.html"] = offline_index(source["submission/index.html.in"], head, values, counts, files)
+    files["index.html"] = offline_index(source, head, values, counts, files)
     files["SHA256SUMS"] = checksums(files)
     check_index(files, len(values))
     package_name = "heat-kernel-alphaxiv.zip"
