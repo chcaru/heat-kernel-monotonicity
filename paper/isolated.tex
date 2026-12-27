@@ -1,3 +1,4 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
@@ -18,8 +19,8 @@
 \subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 33C45, 65G30}
 \keywords{Heat kernel, geodesic monotonicity, symmetric space, antipodal quotient, interval arithmetic}
 \date{December 2026}
-\thanks{Research draft. AI generated the arguments, text and accompanying verification code.
-The results have not undergone independent peer review.}
+\thanks{AI generated the arguments, text and accompanying verification code.
+This preprint has not undergone independent peer review.}
 \title[Exactly one time of geodesic decrease]{A compact symmetric space with exactly one time\\
 of geodesic heat kernel decrease}
 \begin{document}
@@ -149,7 +150,7 @@ is $\sum_i x_i\dd_{x_i}K$.
 
 We use the following spherical facts. Put $w_m=-\dd_r\log p_m$.
 It is positive and strictly concave on the interior of $[0,\pi]$,
-vanishes at the endpoints and satisfies $w_m>w_{m+2}$ in the
+vanishes at the endpoints and satisfies $w_m>w_{m+1}$ in the
 interior. At each interior angle $w_m$ is nonincreasing in time and
 $tw_m\le r/2$. See Appendix~\ref{inputs} and the stronger
 scaled comparison in \cite[Theorem 5.1]{R}. The dimension shift is
@@ -1001,11 +1002,15 @@ Suppose the radii differ and put
  x=\min u_i,\qquad y=\max u_i,\qquad k=y/x>1,\qquad
  h=1-1/k,\qquad s=my,\qquad d=1+2/m .
 \]
-For $n=2$ the difference in \eqref{rows}, smallest time minus
-largest, divided by $L(y)P(y)$ is
+For $n=2$ take the difference in \eqref{rows}, smallest time
+minus largest, and divide by the positive number $L(y)P(x)$.
+This gives
 \begin{equation}\label{two}
- E_2=\frac{Q(x)}{kP(y)}-h-\frac{Q(y)}{P(x)}
-     =r-h-\frac{Q(y)}{P(x)},\qquad r=\frac{N(x)}{L(y)} .
+ \begin{aligned}
+ E_2&=\frac{L(x)(Q(x)+P(y))-L(y)(Q(y)+P(x))}{L(y)P(x)}\\
+    &=\frac{Q(x)}{kP(y)}-h-\frac{Q(y)}{P(x)}
+      =r-h-\frac{Q(y)}{P(x)},\qquad r=\frac{N(x)}{L(y)} .
+ \end{aligned}
 \end{equation}
 For $n\ge3$ this normalized difference is at least
 \begin{equation}\label{three}
@@ -1216,7 +1221,7 @@ For the first assertion with distinct radii take $m$ to be the
 minimum dimension. Use the same $x,y$ and let $P_*,Q_*$ be the
 two slopes of the chosen smallest sphere in its actual dimension
 at $y$. They are at most $P(y),Q(y)$. Divide the row difference
-by $yP_*^2$. In \eqref{two} this replaces $P(y),Q(y)$ by
+by $yP_*P(x)$. In \eqref{two} this replaces $P(y),Q(y)$ by
 $P_*,Q_*$, increasing the lower bound weakly. Every remaining
 factor has slope at least $P_*$, so the bound \eqref{three}
 with the same replacements also increases weakly. For two factors
@@ -1236,8 +1241,12 @@ $L(x)-yP_*>0$.
 
 \section*{Reproduction}
 The three required programs are in the
-\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/main/verify}{verification directory}
-alongside this draft. Run them from the repository root using
+\path{verify/} directory of the accompanying code
+(revision \texttt{0ba7b13fb840}) from
+\begin{center}
+\url{https://github.com/chcaru/heat-kernel-monotonicity/}
+\end{center}
+Run them from the repository root using
 Python 3.10 or later with \texttt{python-flint} 0.9.0.
 \begin{verbatim}
 python verify/check_isolated.py
@@ -1256,13 +1265,24 @@ helpers, and recomputes the time tests from zonal recurrences.
 A separate standard-library
 program \texttt{audit\_isolated.py} verifies the brackets and
 Proposition~\ref{good} with integer interval arithmetic, a different
-triangulation and $9\,947$ terminal cells. It shares the analytic
-reduction and does not recheck the time axis. A second
-standard-library program, \texttt{audit\_radii.py}, verifies the
+triangulation and $9\,947$ terminal cells.
+
+A separate time audit, \texttt{audit\_isolated\_times.py}, splits
+in reciprocal time at early times ($15\,081$ intervals). At late
+times it multiplies the truncated products in $\mathbb Q(\sqrt2)$
+through harmonic degree 21 in each factor, retaining the terms of
+odd total degree. This gives polynomials in $q^2$ for $T_2$ and
+$T_3/q^2$ after cancellation. A union bound on omitted products
+gives error below $10^{-24}$ also for the derivative in $q^2$.
+The audit recovers all 23 finite brackets without a table and
+certifies the two late tests over 52 and 29 intervals, respectively.
+It also checks the seven intervals of Section~\ref{early}.
+
+The standard-library program \texttt{audit\_radii.py} verifies the
 finite part of Section~\ref{rEarly} by direct spectral derivatives
 and subdivision in reciprocal time. It uses 825 and $3\,964$
-intervals, respectively. Both audits are described in
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/main/results/isolated.md}{the verification note}.
+intervals, respectively. All three audits are described in
+\path{results/isolated.md}.
 The optional \texttt{diagnose\_isolated.py} compares the correction
 in Theorem~\ref{sequence} numerically via explicit polynomial
 coefficients. It is separate from the proof.

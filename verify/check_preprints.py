@@ -31,6 +31,26 @@ def require(cond, msg):
         raise ValueError(msg)
 
 
+def source_title(tex):
+    """Check the byline, disclosure and actual long title, including subtitles."""
+    src = tex.read_text(encoding="utf-8")
+    require(src.count(r"\begin{abstract}") == src.count(r"\end{abstract}") == 1, "abstract")
+    require(re.findall(r"\\author\{([^}]*)\}", src) == ["Chris Caruso"], "source byline")
+    require(re.search(r"\bAI\b|artificial intelligence|large language models?", src, re.I),
+            "AI disclosure missing")
+    require("1234567890abcdef1234567890abcdef12345678" not in src, "placeholder source URL")
+    title = re.search(r"\\title(?:\[.*?\])?\s*\{(.*?)\}\s*(?:\\|%)", src, re.S)
+    meta = re.search(r"pdftitle\s*=\s*\{(.*?)\}\s*[,}]", src, re.S)
+    require(title and meta, "missing long title or PDF title metadata")
+
+    def clean(t):
+        t = re.sub(r"\\(?:mathrm|mathbb)\b", "", t)
+        return re.sub(r"[^a-zA-Z0-9]", "", t).lower()
+
+    require(clean(title[1]) == clean(meta[1]), "long title differs from PDF title")
+    return " ".join(meta[1].split())
+
+
 def compile_tex(tex, dest, miktex):
     """Start with no auxiliaries, even if a previous local build exists."""
     out = dest / tex.stem
@@ -51,12 +71,14 @@ def compile_tex(tex, dest, miktex):
     return out / tex.with_suffix(".pdf").name
 
 
-def inspect(path, links, *, render=True):
+def inspect(path, links, *, render=True, expected_title=None):
     require(path.stat().st_size <= 50_000_000, "PDF exceeds 50 MB")
     with pdf.open(path) as doc:
         require(not doc.needs_pass and not doc.is_repaired and len(doc), "PDF damaged or locked")
         title = doc.metadata.get("title", "").strip()
         require(0 < len(title) <= 500, "missing or excessive title")
+        if expected_title is not None:
+            require(" ".join(title.split()) == expected_title, f"stale PDF title {title!r}")
         require(doc.metadata.get("author") == "Chris Caruso", "byline metadata")
         toc = doc.get_toc()
         require(toc and all(1 <= entry[2] <= len(doc) for entry in toc), "outline")
@@ -84,8 +106,9 @@ def inspect(path, links, *, render=True):
                     require(0 <= link.get("page", -1) < len(doc), f"unresolved link on p. {i}")
                     signature.update(str(link["page"]).encode())
             if render:
-                pix = page.get_pixmap(dpi=96, colorspace=pdf.csGRAY, alpha=False)
-                image = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+                pix = page.get_pixmap(dpi=96, colorspace=pdf.csRGB, alpha=False)
+                signature.update(pix.samples_mv)
+                image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("L")
                 bounds = ImageOps.invert(image).getbbox()
                 require(bounds, f"empty page {i}")
                 x, y, w, h = bounds
@@ -122,7 +145,7 @@ def main():
     parser.add_argument("--rebuild", type=Path, help="new scratch directory for isolated builds")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--compare", action="store_true",
-                        help="compare extracted text, bookmarks and links with the checked-in PDFs")
+                        help="also compare text, outlines, links and all rendered pages with paper/")
     parser.add_argument("--history", action="store_true", help="check GitHub blob links in local Git")
     args = parser.parse_args()
     sources = {p.stem: p for p in sorted(PAPER.glob("*.tex"))
@@ -155,10 +178,11 @@ def main():
                 continue
             published = tex.with_suffix(".pdf")
             path = rebuilt.get(tex, published)
-            pages, stamp = inspect(path, links)
+            title = source_title(tex)
+            pages, stamp = inspect(path, links, expected_title=title)
             if args.compare:
-                require((pages, stamp) == inspect(published, links, render=False),
-                        "extracted content differs from release PDF")
+                require((pages, stamp) == inspect(published, links, expected_title=title),
+                        "content or rendering differs from release PDF")
             print(f"{tex.stem:30s} {pages:3d} pages  {path.stat().st_size:8d} bytes")
             total += pages
         except (ValueError, OSError, RuntimeError) as exc:

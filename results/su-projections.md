@@ -76,9 +76,9 @@ strict signs for the extreme accelerations on every reflection axis
 in the indicated half-period. In particular $q/T$ increases strictly
 from $2D/n$ to $D$. The negative of the signed interval mass is
 $M=(2j-1+2D)T-nq$. This gives the explicit coefficient $M$ in
-the contour estimate (35).
+the contour estimate [(36)](../paper/su-projections.pdf#page=19).
 
-[Theorem E.1](../paper/su-projections.pdf#page=37) determines the
+[Theorem E.1](../paper/su-projections.pdf#page=43) determines the
 largest possible replacement $B$ for $M$ at each time.
 
 $$
@@ -135,6 +135,9 @@ python verify/check_su_feet_bounds.py
 python verify/check_su_feet_characters.py
 python verify/check_reflected_kernels.py
 python verify/check_radial_values.py
+python verify/check_heat_normalization.py
+python verify/check_projection_mean.py
+python verify/check_phase_margin.py
 python verify/audit_su_mean.py
 python verify/audit_su_feet.py
 ```
@@ -204,8 +207,76 @@ order of the logarithmic slopes. The
 [sharp statements](../lean/SharpStatement.lean) include the full
 constant with both factorial products for each $0\le j\le m$.
 
-The formal proof of interior increase for the traceless lattice sum
-uses the first edge. The identification with group heat, the geometric
-interpretation, the motion of the mixed zero and the error rates
-in the three-evaluation argument are analytic. See the
-[scope and reproduction guide](../lean/README.md).
+## From the first edge to a minimizing geodesic
+
+[FirstFootStatement.conclusion](../lean/FirstFootStatement.lean)
+has only the hypotheses $n\ge4$ and $T>0$. Specializing the
+[decomposition (17)](../paper/su-projections.pdf#page=6) at
+$D=1/(n-1)$ removes the elementary term. The two conditional
+means have strict opposite signs and the block sum is nonnegative.
+The proof uses the signs of the block sums, without requiring
+every summand to be nonnegative.
+
+[CentralStatement.projection](../lean/CentralStatement.lean)
+evaluates the slope and its derivative directly on the group.
+At any inner projection the derivative in **physical time** is
+$2\pi^2(j-\mathbb E L_j)/t^2$. At $j=1$ the spatial slope is
+negative and its physical-time derivative is positive. The
+factor has the opposite sign in inverse time $T=\pi^2/t$.
+The [interior argument](../lean/FirstFoot/RadialInterval.lean)
+transfers the sign to a positive derivative throughout a final
+open interval on a ray. The [length comparison](../lean/MatrixStatement.lean)
+includes piecewise $C^1$ competitors on every subsegment.
+
+The group theorem can now be read in four ways.
+
+- [KernelStatement.main](../lean/KernelStatement.lean) constructs
+  the unique classical solution in matrix coordinates for normalized
+  Haar measure. It needs only $n\ge4$ and $t>0$ for the strict rise
+  on a unit-speed minimizing segment from every pole. Its source
+  condition tests against all continuous functions. A competing
+  solution need not be positive or conjugation-invariant.
+  [Appendix F](../paper/su-projections.pdf#page=45) proves existence,
+  uniqueness, the exact leading diagonal constant and a Gaussian
+  upper bound that implies locally uniform off-diagonal decay.
+
+- [SpectralStatement.main](../lean/SpectralStatement.lean)
+  proves the rise for the explicit Weyl series and identifies
+  that series with the wrapped Gaussian by scalar Poisson summation.
+- [HeatStatement](../lean/HeatStatement.lean) proves existence and
+  uniqueness of the continuous class solution in character moments.
+- [GeometricStatement.main](../lean/GeometricStatement.lean)
+  assumes a positive classical class heat solution vanishing locally
+  uniformly off the identity as time approaches zero. It proves the
+  rise without assuming a spectral expansion or any normalization.
+  [Appendix C.7](../paper/su-projections.pdf#page=39) gives the argument.
+
+The [scope and reproduction guide](../lean/README.md) distinguishes
+the matrix proof from the abstract manifold interpretation of the
+Laplacian, the motion of the mixed zero, the sharp phase margin of
+Appendix E and error rates in the three-evaluation argument. To run
+the audits from the repository root use
+
+```
+python verify/check_first_foot.py --fresh
+python verify/check_matrix_heat.py --fresh
+```
+
+## Independent numerical checks
+
+The [absolute normalization check](../verify/check_heat_normalization.py)
+compares 42 values in degrees 2 through 6 using Gaussian and character
+sums with rigorous tails. In degree four at $t=3/2$ take
+$u=(-1,11,-5,-5)/16$. The values along the same minimizing
+exponential at $s=199/200$ and $999/1000$ are approximately
+$0.980141904774616$ and $0.980147722870810$, respectively.
+These are absolute densities for Haar probability.
+
+The [direct mean check](../verify/check_projection_mean.py)
+computes the mean from the differentiated tails and compares
+it with two evaluations of the mixed derivative. The 16 probes
+include $n=4$, $T=2$, $D=1/3$, where $\mathbb E L_1$ is about
+$0.9999986240296263$. They also include an off-projection case
+at $n=6$, $T=12$, $j=2$, $D=1/5$, where the raw mixed derivative
+is **positive** although $\mathbb E L_2<2$. The Gaussian
+correction is essential away from the projection.

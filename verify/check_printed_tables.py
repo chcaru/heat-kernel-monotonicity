@@ -1,0 +1,299 @@
+"""Cross-check the published SU, sphere and type C3 tables against input data and optional stdout.
+
+Run python verify/check_printed_tables.py [--logs DIR] from the root.
+For --logs save stdout from each of the named programs in DIR/<stem>.log,
+using the pinned python-flint version for the precise subdivision counts.
+This detects transcription errors. Run the actual sign proofs separately.
+"""
+
+from argparse import ArgumentParser
+from ast import literal_eval
+from pathlib import Path
+import re
+
+from audit_isolated import LEFT as SECOND_LEFT
+from check_isolated import LEFT
+from check_su_center import ROOTS
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def check(test, label):
+    if not test:
+        raise ValueError(label)
+
+
+def read(path):
+    data = path.read_bytes()
+    # Windows PowerShell redirection may write UTF-16LE with a BOM.
+    return data.decode("utf-16" if data.startswith(b"\xff\xfe") else "utf-8-sig")
+
+
+def capture(regex, s):
+    m = re.search(regex, s, re.M)
+    check(m, f"record not found: {regex}")
+    return tuple(map(int, m.groups()))
+
+
+def statistics(records, low, high):
+    xs = [x for n in range(low, high + 1) for x in records[n]]
+    return (
+        len(xs),
+        max(x[1] for x in xs),
+        sum(x[1] + 1 for x in xs),
+        sum(x[3] for x in xs),
+    )
+
+
+def panels(log):
+    rows = re.findall(r"^(?:panels )?(\d+) (\[\(.*\)\]) [\d.]+\s*$", log, re.M)
+    check(len(set(n for n, _ in rows)) == len(rows), "repeated degree")
+    return {int(n): literal_eval(data) for n, data in rows}
+
+
+def su(logs):
+    center = read(ROOT / "results/su-center.md")
+    edge = read(ROOT / "results/su-edge.md")
+    main = read(ROOT / "paper/su-n-heat-kernel.tex")
+    shared = read(ROOT / "paper/su-center-sections.tex")
+    roots = re.findall(r"(\d+)\s*&\s*(\d{9,11})\b", shared)
+    check(
+        len(roots) == 13 and {int(n): int(a) for n, a in roots} == ROOTS,
+        "transition bracket integers",
+    )
+    central = {}
+    boundary = {}
+    spatial = {}
+    for line in center.splitlines():
+        if re.match(r"^ *\d+ +\d+/", line):
+            n, *data = line.split()
+            central[int(n)] = [tuple(map(int, x.split("/"))) for x in data]
+        if "±" in line and line.startswith("| "):
+            n, *data = [s.strip() for s in line.strip("|").split("|")]
+            spatial[int(n)] = [s.replace("±", "+/-") for s in data]
+    for line in edge.splitlines():
+        if re.match(r"^\| \d+ \| \d+, ", line):
+            n, *data = [s.strip() for s in line.strip("|").split("|")]
+            boundary[int(n)] = [tuple(map(int, x.split(","))) for x in data if x != "—"]
+    check(
+        set(central) == set(range(4, 49)) and set(boundary) == set(range(5, 49)),
+        "degree ranges",
+    )
+    check(set(spatial) == ROOTS.keys(), "transition degrees")
+    for name, data, low, note in (
+        ("Center", central, 4, center),
+        ("Edge", boundary, 5, edge),
+    ):
+        total, largest, nodes, leaves = statistics(data, low, 48)
+        check(re.search(rf"\b{total}\b.*?{nodes:,}.*?{leaves:,}", note, re.S), name)
+        print(
+            f"{name} {total} panels, degree through {largest}, {nodes} nodes, {leaves} leaves"
+        )
+    for lo, hi in [(5, 10), (11, 20), (21, 32), (33, 48)]:
+        row = capture(rf"^{lo}--{hi}" + r"\s*&\s*(\d+)" * 4, main)
+        check(row == statistics(boundary, lo, hi), f"Appendix B, {lo} to {hi}")
+    print(
+        "13 center brackets and four Appendix B rows agree with the proof inputs and records"
+    )
+    if logs:
+        log = read(logs / "check_su_center.log")
+        check(panels(log) == central, "central panel log")
+        check(panels(read(logs / "check_su_edge.log")) == boundary, "edge panel log")
+        jets = {
+            int(n): re.findall(r"\[(.*?)\]", text)
+            for n, text in re.findall(r"^transition (\d+) (.*)$", log, re.M)
+        }
+        check(jets == spatial, "transition time and spatial derivatives")
+        for name, start, note in (("center", 4, center), ("edge", 5, edge)):
+            log = read(logs / f"audit_su_{name}.log")
+            rows = re.findall(r"^(\d+) (\d+) (?:weights,|\[)", log, re.M)
+            check([int(n) for n, _ in rows] == list(range(start, 49)), "weight ranges")
+            count = sum(int(k) for _, k in rows)
+            check(f"{count:,}" in note, "weight total")
+            print(f"Spectral comparison {name} {count} weights")
+        print(
+            "All panel parameters, subdivision counts and 39 transition enclosures reproduced"
+        )
+
+
+def isolated(logs):
+    paper = read(ROOT / "paper/isolated.tex")
+    note = read(ROOT / "results/isolated.md")
+    ticks = tuple(map(int, re.findall(r"&(\d{12})\b", paper)))
+    check(
+        len(ticks) == 23 and ticks == tuple(LEFT) == tuple(SECOND_LEFT),
+        "sphere brackets",
+    )
+    examples = [
+        (int(m), int(a), int(b))
+        for m, a, b in re.findall(r"^(\d+)&0\.(\d{12})&0\.(\d{12})", paper, re.M)
+    ]
+    check(
+        examples == [(m, k, k + 1) for m, k in enumerate(ticks[:4], 2)],
+        "early examples",
+    )
+    print(
+        "All 23 sphere brackets match both spatial programs and the first four examples"
+    )
+    if not logs:
+        return
+    proof = read(logs / "check_isolated_times.log")
+    audit = read(logs / "audit_isolated_times.log")
+    found = [
+        tuple(map(int, row))
+        for row in re.findall(
+            r"dimension +(\d+) lower tick (\d+), upper tick (\d+)", audit
+        )
+    ]
+    check(
+        found == [(m, k, k + 1) for m, k in enumerate(ticks, 2)],
+        "independent sphere roots",
+    )
+    rows = []
+    for name in ("check_isolated", "audit_isolated"):
+        log = read(logs / f"{name}.log")
+        cells = [
+            (int(k), int(d))
+            for k, d in re.findall(r"(?:leaves|cells) (\d+) depth (\d+)", log)
+        ]
+        check(len(cells) == 24, "number of covers")
+        rows.append((sum(k for k, _ in cells), max(d for _, d in cells)))
+    rows.extend(
+        [
+            capture(r"Endpoint comparisons: (\d+) maximum depth (\d+)", proof),
+            capture(r"Early through dimension 255 (\d+) intervals, depth (\d+)", audit),
+            capture(r"^Late intervals: (\d+) maximum depth (\d+)", proof),
+            capture(r"Late L=2 (\d+) intervals, depth (\d+)", audit),
+            capture(r"Four-factor late intervals: (\d+) maximum depth (\d+)", proof),
+            capture(r"Late L=3 (\d+) intervals, depth (\d+)", audit),
+        ]
+    )
+    for name in ("check_radii", "audit_radii"):
+        log = read(logs / f"{name}.log")
+        cells = [tuple(map(int, x)) for x in re.findall(r"\((\d+), (\d+)\)", log)]
+        check(len(cells) == 8, "radius comparisons")
+        for i in (0, 1):
+            rows.append(
+                (sum(k for k, _ in cells[i::2]), max(d for _, d in cells[i::2]))
+            )
+    printed = [
+        (int(a.replace(",", "")), int(b))
+        for a, b in re.findall(r"^\|[^|]+\| ([\d,]+) \| (\d+) \|", note, re.M)
+    ]
+    check(rows == printed, "sphere cover sizes and depths")
+    print("Independent time brackets and all 12 sphere verification totals reproduced")
+
+
+def type_c3(logs):
+    from audit_c3_signs import CASES
+    from audit_psp3 import LEFT as tick, UNIT
+    from check_c3 import cases
+    from check_psp3 import T_LEFT, T_DEN
+
+    def rows(pattern, log):
+        return [tuple(map(int, row)) for row in re.findall(pattern, log, re.M)]
+
+    paper = read(ROOT / "paper/psp3.tex")
+    pair = capture(r"0\.(\d{16})<t_\*<0\.(\d{16})", paper)
+    check(
+        T_LEFT == tick and T_DEN == UNIT == 10**16 and pair == (tick, tick + 1),
+        "PSp(3) bracket",
+    )
+    times = rows(r"^ [^&\r\n]+&(\d)&(\d)&(\d{2})&0\.(\d{14})(?:\\\\)?\r?$", paper)
+    check(
+        times == [(m, h, 3 + 6 * m + 3 * h, left) for m, h, left, _, _ in cases],
+        "C3 times and dimensions",
+    )
+    check(
+        100 * times[2][-1] <= tick and tick + 1 <= 100 * (times[2][-1] + 1),
+        "nested group brackets",
+    )
+    first, second = [
+        rows(r"^ (\d)&(\d)" + r"&(\d+)" * i + r"(?:\\\\)?\r?$", paper) for i in [5, 3]
+    ]
+    check(
+        [row[:5] for row in first] == [(m, h, c, n, k) for m, h, c, n, _, k in CASES],
+        "C3 first table",
+    )
+    check([row[:2] for row in second] == [row[:2] for row in first], "C3 second table")
+    check(
+        cases == [(m, h, t, k, c) for m, h, c, _, t, k in CASES],
+        "two sets of C3 inputs",
+    )
+    check(
+        sum(row[3] for row in first) == 2543 and "$2543$" in paper, "polynomial count"
+    )
+    print("PSp(3) and six C3 time brackets, dimensions, cutoffs and sign changes agree")
+    if not logs:
+        return
+    p = read(logs / "check_psp3.log")
+    a = read(logs / "audit_psp3.log")
+    for regex, record, source in [
+        (r"Spectral weights (\d+)", p, r"\$(\d+)\$ nonconstant triples"),
+        (r"Cosine products (\d+)", p, r"gives \$(\d+)\$ nonconstant cosine"),
+        (r"Angular products (\d+)", a, r"gives \$(\d+)\$ products and error"),
+        (
+            r"leaves (\d+) depth (\d+)",
+            p,
+            r"closes \$(\d+)\$ tetrahedra at maximum depth \$(\d+)\$",
+        ),
+        (
+            r"cells (\d+) depth (\d+)",
+            a,
+            r"closes \$(\d+)\$ cells at depth at most \$(\d+)\$",
+        ),
+    ]:
+        check(capture(regex, record) == capture(source, paper), regex)
+    n, j, k = capture(r"Bernstein coefficients (\d+) one sign change at (\d+)/(\d+)", p)
+    check(
+        n - 1
+        == capture(r"agree through degree (\d+)", a)[0]
+        == capture(r"Set \$N=(\d+)", paper)[0],
+        "group Bernstein degree",
+    )
+    check(
+        j + 1 == k and rf"j\le{j}$" in paper and rf"{k}\le j" in paper,
+        "group Bernstein switch",
+    )
+    log1 = read(logs / "check_c3.log")
+    terms = read(logs / "audit_c3.log")
+    log2 = read(logs / "audit_c3_signs.log")
+    check(
+        rows(r"^m \((\d+), (\d+)\) leaves (\d+) depth (\d+)", log1)
+        == [row[:2] + row[-2:] for row in first],
+        "Arb C3 covers",
+    )
+    check(
+        rows(r"^\((\d+), (\d+)\) (\d+) spherical", terms)
+        == [row[:2] + (row[3],) for row in first],
+        "input counts",
+    )
+    check(
+        rows(r"^Dimension \((\d+), (\d+)\) cells (\d+) depth (\d+)", log2)
+        == [row[:2] + row[-2:] for row in second],
+        "integer C3 covers",
+    )
+    check(
+        [int(x) for x in re.findall(r"^Retained (\d+)", log2, re.M)]
+        == [row[2] for row in second],
+        "product counts",
+    )
+    expected = [(k, c - (2 + 3 * m + 2 * h) + 1) for m, h, _, k, c in cases]
+    check(
+        rows(r"^Bernstein (\d+) (\d+)", log1) == expected
+        and rows(r"^Algebraic signs (\d+) switch (\d+)", log2)
+        == [(n, k) for k, n in expected],
+        "Bernstein counts",
+    )
+    print(
+        f"PSp(3) counts and both C3 subdivisions reproduced ({sum(r[-2] for r in first)} and {sum(r[-2] for r in second)} cells)"
+    )
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--logs", type=Path)
+    args = parser.parse_args()
+    isolated(args.logs)
+    su(args.logs)
+    type_c3(args.logs)

@@ -1,5 +1,6 @@
 % Compile twice from paper/ with pdflatex. Requires su-center-sections.tex.
 % For the finite checks see verify/check_su_edge.py and verify/check_su_center.py.
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,tikz,booktabs}
@@ -36,6 +37,9 @@
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
+\date{December 2026}
+\thanks{AI contributed to the proofs, code and writing as detailed at
+the end. This preprint has not undergone independent peer review.}
 \subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 43A90}
 \keywords{Heat kernel, minimizing geodesic, compact Lie group, Weyl integration
 formula, maximum principle, cut locus}
@@ -74,8 +78,9 @@ every nonconstant such segment. A derivative can vanish at the cut point.
 Alonso-Or\'an, Chamizo, Mart\'inez and Mas \cite{AOCMM} studied radial
 decrease and asked about decrease along individual geodesics. Burchard
 and Mart\'inez \cite{BM} proved strict decrease on the flat honeycomb
-torus, classified the flat two-tori with this property and asked for
-higher-dimensional examples. Their subsequent work \cite{BM2} proves a
+torus, classified the flat two-tori with geodesic decrease along
+an unbounded sequence of times and asked for higher-dimensional
+examples. Their subsequent work \cite{BM2} proves a
 rigidity theorem on the two-sphere. We consider compact groups, where
 conjugation reduces the problem to several angular variables. The
 constant-diagonal condition on spectral projections in \cite[Theorem~2.4]{BM}
@@ -104,10 +109,11 @@ The argument uses the same elementary bounds in every such degree.
 \end{theorem}
 
 Thus among the special unitary groups with $n\ge2$, precisely $\SU(2)$
-and $\SU(3)$ have the property at every positive time. The argument
-for this classification uses only Sections~\ref{sec:positive}
-and~\ref{sec:negative} after the preliminaries. The stronger assertion
-that \emph{no single time} works for $\SU(4)$ uses the explicit bounds
+and $\SU(3)$ have the property at every positive time. To classify
+the groups with this all-time property it suffices to use
+Sections~\ref{sec:positive} and~\ref{sec:negative} after the
+preliminaries. Our proof here that \emph{no single time} works for
+$\SU(4)$ uses the explicit bounds
 in Appendix~\ref{app:four}. For degrees five through 48 a determinant
 of one-variable Gaussian sums makes a different proof feasible.
 Sections~\ref{sec:edet} and~\ref{sec:late} deal with short and long
@@ -116,6 +122,13 @@ between them. Sections~\ref{sec:middle}--\ref{sec:small} give an
 analytic proof for the same degrees. They use neighboring ensemble
 sizes, estimates on minors and finite character sums. For all higher degrees a strict local maximum at one
 specified point gives a rise at all but the shortest times.
+
+A companion paper \cite{Projections} gives a single proof of the
+negative conclusion in all degrees $n\ge4$ by a strict inequality
+for a winding mean. We spell out the connection after
+Lemma~\ref{lem:edge}. The proofs in this paper are independent of
+that comparison. In particular the time of the change of type at a
+central element is a separate question.
 
 The edge also gives quantitative information about the rise.
 Theorem~\ref{thm:layer} gives the limiting logarithmic profile with
@@ -495,7 +508,10 @@ $2\pi$ shift, and exchange of the last two angles. By
 on a group neighborhood, including the side. A zero there contradicts
 strict negativity in the interior by the strong maximum principle.
 
-On $b=0$ and $a=3b$ the radial vector is tangent. On $a=\pi$ one has
+On $b=0$ and $a=3b$ the radial vector is tangent. On $a=3b$ the
+gradient $(p/2,q/6)$ in the metric $2\,da^2+6\,db^2$ is also tangent
+by reflection. Thus $p=q$, and $3p+q<0$ gives $p,q<0$ there.
+On $a=\pi$ one has
 $p=0$ by reflection and $bq<0$ away from the vertices. At a vertex two
 independent reflection normals force both first derivatives to vanish.
 The orbits have sizes $1,6,6$. Finally one can increase $a$ to $\pi$
@@ -825,6 +841,15 @@ permutations. Its average is
 This gives \eqref{eq:factor}. If $F_t'(u_0)\ne0$, the right side is
 positive on one side of $u_0$ near it.
 \end{proof}
+
+For the connection with \cite[Theorem~1.1]{Projections}, set
+$D=nu-1$. Then $F_t(u)$ is the profile denoted there by $F_1(D)$
+at inverse time $T=\pi^2/t$, and $D(u_0)=1/m$. Since $1<m/2$,
+that theorem gives $F_t'(u_0)=nF_1'(1/m)<0$ for all $n\ge4$.
+By \eqref{eq:factor}, taking $u<u_0$ sufficiently close to $u_0$
+gives a positive radial derivative at the endpoint, hence also
+on an interval before it by continuity. This deduces parts (2)--(4)
+from the companion theorem alone.
 
 \begin{figure}[ht]
 \centering
@@ -1343,8 +1368,9 @@ For comparison, the $\mathrm U(n)$ bridge in \cite[Theorem~1.1]{LM}
 uses the metric multiplied by $n$ and half the Laplacian. Its
 lifetime parameter is $2nt$ in our units and the limiting free
 energy has its singularity at $\pi^2$. Our estimate concerns a
-spatial derivative on $\SU(n)$. It leaves the behavior of this
-derivative at the limiting scale itself undecided.
+spatial derivative on $\SU(n)$. The sign at the limiting scale follows
+from \cite[Theorem~1.1]{Projections}. The estimate here does not
+give its asymptotic size there.
 
 \section{A logarithmic bound for the large-time edge test}\label{sec:late}
 
@@ -1467,8 +1493,8 @@ simplicity of the Lie algebra. Its trace is $\partial_t K_t$.
 Thus $z_1$ is a strict
 local maximum with negative definite Hessian. Every minimizing
 segment to it has a positive derivative immediately before its
-endpoint. This proves the conclusion without having to decide
-whether the particular edge derivative ever vanishes.
+endpoint. This argument requires no information about the
+edge derivative at these later times.
 \end{proof}
 
 For Theorem~\ref{thm:center}, Section~\ref{sec:turn} treats the two
@@ -1804,7 +1830,12 @@ If necessary, repeat on both halves by substituting $(v\pm1)/2$.
 A pass covers the closed interval including both ends.
 
 \subsection*{Reproduction}
-Use \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/main/verify/check_su_edge.py}{\texttt{verify/check\_su\_edge.py}}
+The programs for both interval computations are unchanged since
+revision \texttt{9264392} of
+\begin{center}
+\url{https://github.com/chcaru/heat-kernel-monotonicity/}
+\end{center}
+Use \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_su_edge.py}{\texttt{verify/check\_su\_edge.py}}
 with Python 3.12 and python-flint 0.9.0. Run without arguments
 for every degree. The code uses real and complex balls with
 $192+8n$ bits and adds $4N$ bits for polynomial conversion and
@@ -1877,18 +1908,34 @@ Appendix~\ref{app:high}. The
 gave a separate proof for degrees five through ten by exact
 rational inequalities. The present method replaces that calculation.
 
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a6e41fbaa26948642603c128bd957a5ca42d6c94/lean/HeatKernel.lean}{Lean~4 source (commit \texttt{a6e41fb})}
+For the central transition use
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_su_center.py}{\texttt{check\_su\_center.py}}
+with the same dependencies as the edge calculation. The
+accompanying script \path{verify/check_printed_tables.py}
+compares the totals with the two programs' output.
+
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/HeatKernel.lean}{Lean~4 source}
 checks the zero sum, lattice inequalities, sign and padding in
-Proposition~\ref{prop:witness}. A separate Lean file checks the last
-trigonometric inequality in Proposition~\ref{prop:short} and selected
-scalar bounds in Appendix~\ref{app:four}. The heat-kernel arguments
-are not formalized.
+Proposition~\ref{prop:witness}. A
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/Bounds.lean}{separate file}
+checks the last trigonometric inequality in
+Proposition~\ref{prop:short} and selected scalar bounds in
+Appendix~\ref{app:four}. For the uniform argument in the companion
+paper, the accompanying Lean sources at revision
+\texttt{0ba7b13fb840} give two further checks.
+\path{lean/SpectralStatement.lean}
+proves the rise of the explicit Weyl series along a length-minimizing
+one-parameter path for every $n\ge4$ and $t>0$.
+\path{lean/KernelStatement.lean}
+also verifies existence and uniqueness for the heat equation
+in matrix coordinates with Haar point-source data. The other
+groups and the central transition are outside that formalization.
 
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
 Sections~\ref{sec:edet}--\ref{sec:small}, the extended
 computations and Appendix~\ref{app:high} were generated
-by AI. This research draft has not undergone independent peer review.
+by AI.
 
 \begin{thebibliography}{99}
 \bibitem{AOCMM}
@@ -1918,6 +1965,11 @@ H.~I.~Bozma, W.~D.~Gillam and F.~\"Ozt\"urk,
 \emph{Morse--Bott functions on orthogonal groups},
 Topology Appl. \textbf{265} (2019), 106807.
 \arxiv{1807.05863}.
+
+\bibitem{Projections}
+C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$},
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-projections.pdf}{companion preprint} (2026).
 
 \bibitem{Frankel}
 T.~Frankel, \emph{Critical submanifolds of the classical groups

@@ -23,8 +23,8 @@
 \subjclass[2020]{Primary 58J35, 53C35. Secondary 22E30, 58E05, 65G30}
 \keywords{Heat kernel, geodesic monotonicity, compact simple Lie group, cut locus, Morse--Bott function, interval arithmetic}
 \date{December 2026}
-\thanks{Research draft. AI generated the arguments, text and accompanying verification code.
-The results have not undergone independent peer review.}
+\thanks{AI generated the arguments, text and accompanying verification code.
+This preprint has not undergone independent peer review.}
 \title[Isolated times of geodesic heat kernel decrease]{Isolated times of geodesic heat kernel decrease\\
 in type $C_3$}
 \begin{document}
@@ -702,8 +702,10 @@ Lemma~\ref{data} give both formulas and the claimed ratio.
 
 \section{A second calculation and reproduction}\label{audit}
 
-The finite checks are included with this draft in the
-\href{https://github.com/chcaru/heat-kernel-monotonicity}{companion repository}.
+The accompanying \path{verify/} directory and
+\path{results/psp3.md} come from the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/}{project repository}
+(revision \texttt{0ba7b13fb840}).
 Run from its root with Python 3.12 and \texttt{python-flint} 0.9.0
 for the first command. The second uses only the standard library.
 \begin{verbatim}
@@ -812,8 +814,9 @@ generator is $\mathcal L$, where
 This fixes the time scale, including for the nongroup spaces.
 The Cartan list gives the six possibilities below. For the
 covering types see \cite{Hel} and \cite[Tables 8.1--8.2]{Y}.
-The nongroup multiplicities are also tabulated for the noncompact
-duals in \cite[Appendix]{GH}. In these coordinates the simply connected
+For the classical multiplicities see the ordinary and long root
+columns in \cite[Table~1]{CM}, and for EVII see the exceptional
+table in \cite[Appendix]{GH}. In these coordinates the simply connected
 period lattice is $2\pi\mathbb Z^3$ and the full one is
 $\pi\Lambda$ with $\Lambda$ as in Section~\ref{short}.
 Indeed these are $2\pi$ times the coroot and coweight lattices
@@ -1064,11 +1067,13 @@ $(\pi,a(t),a(t))$ keeps the two singular roots of $E$.
 \subsection*{Reproducing the extension}
 Use the same Python and \texttt{python-flint} versions as in
 Section~\ref{audit}. The first command proves the finite inequalities
-for all six cases. The second checks the exact spherical inputs
-by another method.
+for all six cases. The second compares the exact spherical inputs
+with a polynomial calculation. The third uses that calculation
+directly to repeat the sign proofs.
 \begin{verbatim}
 python verify/check_c3.py
 python verify/audit_c3.py
+python verify/audit_c3_signs.py
 \end{verbatim}
 
 Specifically, put $y_i=\cos r_i$. On symmetric polynomials
@@ -1096,9 +1101,102 @@ $P(\one)P/\int P^2$ uses no norm product formula.
 Expand by the binomial theorem and compare with
 $d_\lambda R_\lambda$ in the cosine basis, including the constant
 term. All $2543$ nonconstant weights agree. This second test
-checks the eigenpolynomials, costs and masses. The general
-time and space inequalities use the first program, with the
-separate checks in Section~\ref{audit} for the group case.
+checks the eigenpolynomials, costs and masses.
+
+\subsection*{The sign check with integer arithmetic}
+Here is how the third program uses the second set of coefficients.
+Write $P(q)=\sum_{k=0}^N a_kq^k$ for the truncation of $T$.
+Perform the time test on the slightly longer interval
+$[0,b']$ with $b'=882497/10^6$. Differentiate each pair
+of cosines by first writing their product as a sum of two cosines
+at the sum and difference frequencies. This gives
+$a_k\in\mathbb Q(\sqrt{2})$. Clear positive denominators and form
+\[
+ (1+v)^N P\big(b'v/(1+v)\big).
+\]
+Its $j$th coefficient, before clearing denominators and divided
+by $\binom Nj$, is the Bernstein coefficient on $[0,b']$.
+Integer comparison of squares gives the same strict margins
+$10^{-6}$ and the same first negative indices as in the table.
+The program also repeats the two endpoint tests and the three
+tail bounds, using $b'$ in the first. It bounds the powers for
+the tails in units of $2^{-512}$, with the shell majorant for
+$a\ge75$ bounded using $883/1000$ as the exponential base.
+
+For the spatial check, let $P_0(r)$ be the retained cosine sum.
+Use the smaller per-product threshold $10^{-14}$. Set
+$R(r)=-r\cdot\nabla P_0(r)$, so that $\pi V_t(r/\pi)$ is $R$
+up to the discarded terms. For a multi-index $\gamma$ put
+\[
+ W_\gamma=\sum_\nu \sup |w_\nu|\,\nu^\gamma,\qquad
+ R_\gamma=-r\cdot\nabla\dd^\gamma P_0-|\gamma|\dd^\gamma P_0,
+\]
+where the suprema are bounded on the closed time bracket and the
+sum uses nonnegative frequencies. To bound a Hessian entry of $R$
+on a box, expand it to order two at the center. For the remainder
+bound the third derivatives of the entry by
+\[
+ |R_\gamma|\le 5W_\gamma+\pi\sum_i W_{\gamma+e_i},
+ \qquad |\gamma|=5 .
+\]
+Indeed these are the order-five derivatives of $R$. A bound for a
+multi-index $\delta$ of order three in the remainder is multiplied
+by $h^\delta/\delta!$ for the vector $h$ of angular half-widths.
+The angular tail is added after this step, with multiplier
+$3\pi+|\beta|$ for $\dd^\beta R$, $|\beta|\le2$.
+
+All centered derivatives use integer matrix products. Coefficients
+and trigonometric factors are rounded down on the grid $2^{-88}$.
+For factors of modulus at most one the error of a product of
+three is at most the sum of their errors. Each trigonometric
+error is checked to be at most $2^{-54}$ using half angles.
+Thus one adds $3\cdot 2^{-54}$ times the moment computed with
+the rounded weights, the error from the weights themselves
+and one final unit for division. The program repeats the
+critical-value and Hessian tests and uses the cubic subdivision
+from Section~\ref{audit}. Its cover sizes are
+\[
+\begin{array}{cc|rrr}
+ m&\ell&\text{products}&\text{cells}&\text{depth}\\ \hline
+ 1&1&311&1478&20\\
+ 2&1&375&2188&22\\
+ 2&2&203&596&14\\
+ 4&1&525&4041&24\\
+ 4&3&188&473&14\\
+ 8&1&913&18677&28
+\end{array}
+\]
+Both tests use the same analytic reduction. They differ in
+polynomial basis, arithmetic, spatial enclosures and initial
+tetrahedra.
+
+\subsection*{The two lifts at short times}
+The two fixed paths give a little more information for all six
+spaces. In the notation of Section~\ref{paths},
+\begin{equation}\label{eq:smallC}
+ \frac{tS(t)}{K_t(\pi E)}=-\frac{\pi}{4}+O(t+t^{\ell/2})
+ \qquad(t\downarrow0).
+\end{equation}
+To see this, set $\theta=\pi/4$. Up to a common positive factor
+the quotient heat kernel at $(\pi,\theta,\theta)$ is the sum of
+the covering kernels at that point and at
+$(0,\pi-\theta,\pi-\theta)$. Their squared distances are equal.
+At the first lift only the long root in the first coordinate is
+active, with multiplicity $\ell$. The second lift is off the cut.
+By the midpoint calculation in \cite[Section~2]{SR}, the leading
+powers multiplying the common Gaussian are $t^{-(d+\ell)/2}$
+and $t^{-d/2}$, respectively, where $d$ is the dimension.
+Indeed the product of two half-time kernels contributes $t^{-d}$
+and integration normal to the midpoint orbit contributes
+$t^{(d-\ell)/2}$ in the first case and $t^{d/2}$ in the second.
+The leading coefficients are strictly positive. Varying $\theta$
+stays on the same open face for the first lift, so the expansions
+after removing the respective Gaussians may be differentiated in
+$\theta$. The logarithmic derivatives are $-\theta/t+O(1)$
+and $(\pi-\theta)/t+O(1)$. Taking their weighted mean proves
+\eqref{eq:smallC}. Thus even the path corresponding to $D$ alone
+excludes all sufficiently small times. Analyticity of $S$ on
+$t>0$ leaves at most finitely many earlier candidates.
 
 \subsection*{Scope}
 On the group the two paths exclude all but one time because
@@ -1116,12 +1214,18 @@ set of good times of size greater than one remains open in this work.
 \bibitem{C}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/classification.pdf}{\emph{Geodesic heat kernel monotonicity on compact symmetric spaces}},
 revision \texttt{242e0a7} (2026).
+\bibitem{CM}M.~Caselle and U.~Magnea,
+\emph{Random matrix theory and symmetric spaces},
+\href{https://arxiv.org/abs/cond-mat/0304363}{arXiv:cond-mat/0304363}.
 \bibitem{I}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/isolated.pdf}{\emph{A compact symmetric space with exactly one time of geodesic heat kernel decrease}},
 revision \texttt{242e0a7} (2026).
 \bibitem{L}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/su-n-heat-kernel.pdf}{\emph{Geodesic monotonicity of heat kernels on compact classical groups}},
 revision \texttt{242e0a7} (2026).
+\bibitem{SR}C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/short-rises.pdf}{\emph{Where the heat kernel can increase at short times on compact symmetric spaces}},
+revision \texttt{9264392} (2026).
 \bibitem{M}D.~G. Maher,
 \emph{Wrapping Brownian motion and heat kernels I: compact Lie groups},
 \href{https://arxiv.org/abs/1005.4746}{arXiv:1005.4746}.

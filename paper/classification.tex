@@ -1,3 +1,4 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
@@ -23,16 +24,18 @@
 \subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 22E30, 52C07}
 \keywords{Heat kernel, geodesic monotonicity, symmetric space, cut locus, restricted roots, flat torus}
 \date{December 2026}
-\thanks{Research draft. AI generated the arguments, text and verification code.
-The results have not undergone independent peer review.}
+\thanks{AI generated the arguments, text and verification code.
+This preprint has not undergone independent peer review.}
 \title[Geodesic heat kernel monotonicity]{Geodesic heat kernel monotonicity on\\
 compact symmetric spaces}
 \begin{document}
 \begin{abstract}
-We classify compact connected Riemannian symmetric spaces on which
-the heat kernel decreases along every minimizing geodesic from its
-pole. Decrease at infinitely many distinct heat times implies strict
-decrease at every positive time. The list consists of Riemannian
+On a compact connected Riemannian symmetric space, suppose that
+at infinitely many distinct times the heat kernel is nonincreasing
+along every minimizing geodesic from its pole. We prove that it
+then decreases strictly along every nonconstant such geodesic at
+every positive time. We classify the spaces for which this holds.
+The list consists of Riemannian
 products of specified irreducible global forms, circles, triangular
 two-tori, $D_4$ tori and simultaneous antipodal quotients of pairs
 of identical round spheres. No reflection symmetry is assumed for
@@ -55,8 +58,10 @@ if $s\mapsto K_t(\gamma(s))$ is nonincreasing on every minimizing
 segment starting at $o$. The pole is immaterial by homogeneity.
 Burchard and Mart\'inez \cite{BM} found the example of the triangular
 two-torus and classified flat two-tori with decrease along an
-unbounded sequence of times. We start with that quantifier and
-then treat sequences tending to zero.
+unbounded sequence of times. They also obtained rigidity for general
+metrics on the two-sphere under the same time hypothesis
+\cite[Theorem~1.3]{BM2}. We start with that quantifier on symmetric
+spaces and then treat sequences tending to zero.
 
 \begin{theorem}\label{global}
 For a compact connected Riemannian symmetric space the following
@@ -81,8 +86,7 @@ on a minimizing segment at each sufficiently large heat time.
 In fact, by Theorem~\ref{finiteness} below, condition (1) may be
 weakened to decrease at \emph{infinitely many distinct positive times}.
 Every excluded space thus fails at all sufficiently small times as
-well. A companion paper, \emph{A compact symmetric space with exactly
-one time of geodesic heat kernel decrease}, exhibits a singleton
+well. A companion paper \cite{I} exhibits a singleton
 set of good times on three identical spheres of dimension at least
 two modulo simultaneous antipodes.
 The hypothesis of global symmetry matters. We do not classify
@@ -215,6 +219,9 @@ by folding toward that point. This last argument gives the same
 description for a flat torus.
 
 The restriction of the pole kernel is $W$-invariant and $\La$-periodic.
+Here the invariant subspace is taken for the connected isotropy
+of the transvection group. Larger groups of isometries can give
+additional symmetries of the pole kernel, used in Section~\ref{yes}.
 With $m_\alpha$ the restricted root multiplicity, its density and
 generator on the flat are, up to normalization of the density,
 \begin{equation}\label{rad}
@@ -379,13 +386,26 @@ and the Lipschitz chain rule.
 
 The initial positive part vanishes. Passing to a point source gives
 the asserted signs up to the boundary. Each ray has nonnegative
-coordinates after folding. Strict decrease as a function of the ray
-parameter follows from real analyticity for $t>0$ and nonconstancy
-near the pole. Indeed the pole Hessian is scalar by irreducibility
+coordinates after folding. We justify strictness also for rays
+contained in walls. The pole Hessian is scalar by irreducibility
 of $W$, and its trace on the manifold is $\dd_t K_t(o)<0$ by the
 heat trace. Here the scalar on the flat determines the full
 quadratic form since every tangent vector is conjugate into the flat.
-On the torus use the same trace argument directly.
+On the torus use the same trace argument directly. Thus the
+restriction of the kernel to a nonconstant ray is nonconstant near
+zero. It is analytic in the ray parameter, which precludes any
+interval of constancy.
+
+Indeed such a geodesic is an orbit of a one-parameter group of
+isometries. Its Killing field $X$ acts on each eigenspace of
+$-\Delta$ of eigenvalue $\lambda$ with operator norm at most
+$\|X\|_\infty\sqrt\lambda$, by the energy identity. For probability
+volume the squared norm of evaluation on this eigenspace equals
+its dimension $d_\lambda$ by homogeneity. Thus the $\lambda$ term
+of the heat kernel along the orbit extends to complex parameter
+$z$ with bound
+$d_\lambda\exp(-t\lambda+|z|\|X\|_\infty\sqrt\lambda)$.
+Local uniform convergence follows from the heat trace at $t/2$.
 \end{proof}
 
 \subsection*{The cube}
@@ -936,7 +956,10 @@ At first this holds at good times. Lemma~\ref{rigidity} extends it
 to every positive time.
 
 Use the compact product cover above. The two nearest branches are
-off their respective cut loci. In the flat direction from the first
+off their respective cut loci. This follows from minimality in
+each curved coset. A second shortest flat representative on either
+branch would give a third nearest period, since at least one
+curved component is nonzero. In the flat direction from the first
 pole their local kernels have the differentiated off-cut expansion
 \[
  k_t(x)=c\,t^{-N/2}e^{-|x|^2/(4t)}
@@ -946,7 +969,7 @@ pole their local kernels have the differentiated off-cut expansion
  {\sin(\pi\ip{\gamma}{x_i})}\right)^{m_\gamma/2},
 \]
 where $N=\dim M$ and the amplitude expansion holds in $C^2$
-\cite{L,N}. Use the limiting value at zero. At $p$,
+\cite[Theorem~1.1]{L}. Use the limiting value at zero. At $p$,
 $b=\nabla\log A(p)$ has components $b_i=\kappa_i z_i$, since
 the arguments $\ip{\gamma}{p}$ are $0,\pm1/2$.
 The second branch is reflected about $p$, with the same Hessian
@@ -1268,8 +1291,10 @@ On the open minimizing cell write the ordinary off-cut expansion as
        \left(\frac{\pi\gamma x}{\sin(\pi\gamma x)}\right)^{k_\gamma}.
 \]
 We use differentiated expansions on compact subsets off the cut
-and the uniform estimate $4t\log K_t(x)\to-d(o,x)^2$
-\cite{L,N}. Compact subsets can include chamber walls through zero.
+\cite[Theorem~1.1]{L} and Varadhan's uniform estimate
+$4t\log K_t(x)\to-d(o,x)^2$ in our time convention
+\cite[Section~2.1]{N}. Compact subsets can include chamber walls
+through zero.
 
 \begin{lemma}\label{stratum}
 On the line above, with a constant $C>0$ independent of $s$,
@@ -1345,14 +1370,20 @@ contribution. On the cutoff annulus the Gaussian and its derivatives
 are exponentially small in $1/\tau$. The compact heat kernel is
 polynomially bounded in $1/t$ there. Choosing $\epsilon$ small
 makes these errors exponentially small even after multiplication
-by $P$ and one differentiation. To bound the residual, apply
+by $P$ and one differentiation. At the lower endpoint $\tau=0$
+the undifferentiated integral tends to $U_t(q_s)$ for each fixed
+$t>0$, by translating to $q_s$ and scaling by $\sqrt{\tau}$.
+To bound the residual, apply
 the same calculation with $B_0$ alone. The integral
 $I(\tau)=\int\chi G_\tau U_{t-\tau}J_0\,dx$ satisfies
 $|I'|\le\|V\|_\infty I$ up to the annular error, so is bounded by
 a constant times $U_t(q_s)$ plus that error. Differentiating the
 residual in $s$ costs at most $C/\tau$ on the ball, and
 differentiating $P$ costs $C/t$. Integration of
-$\tau^2(1+1/\tau+1/t)$ proves the claimed bound.
+$\tau^2(1+1/\tau+1/t)$ proves the claimed bound. In particular
+one differentiates the integrated residual, whose majorant is
+integrable uniformly for $s$ in a closed subinterval. No estimate
+of $\dd_s U_t(q_s)$ is used to control that error.
 
 \smallskip
 \noindent\emph{Evaluation of the integral.}
@@ -1389,8 +1420,14 @@ Odd moments vanish. The Gaussian integral with $D$ contributes
 $t^{(r+M_0)/2}$ up to a fixed constant. Taylor expansion of the smooth factors, also
 after differentiation in $s$, now gives the power
 $t^{-(N+M_1)/2}$ and leading dependence $F(q_s)/h(q_s)$, as in
-\eqref{faceexp}. In particular $P U_t(q_s)$ is bounded, by the
-error estimate above and absorption. The normalized coefficient
+\eqref{faceexp}. For fixed $\epsilon$ one may translate the
+neighborhood with $x_*$, using a smooth cutoff equal to one on a
+smaller neighborhood. Moving that cutoff affects only exponentially
+small terms. The translated density is independent of $s$, so a
+Taylor remainder of order four integrates to $O(t^2)$ also after
+one $s$ derivative. The off-cut remainder has the same bound there.
+In particular $P U_t(q_s)$ is bounded, by the error estimate above
+and absorption. The normalized coefficient
 of $t$ is
 \[
  b(s)=(1-\epsilon)a_1(x_*)+\epsilon B_1(x_*,s)
@@ -1677,13 +1714,30 @@ convexity after translating by $2d$. For the second use
 $b+c<\pi$ and $t_c\ge|t_b|$. Both signs are nonnegative.
 \end{proof}
 
+\paragraph{Reproducibility.}
+The checks are in revision \texttt{9264392} of
+\begin{center}
+\url{https://github.com/chcaru/heat-kernel-monotonicity/}
+\end{center}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_classification.py}{root calculations}
+and an \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/audit_classification.py}{independent enumeration}
+check the exceptional frequencies and edge sums. The latter also
+recovers the short-time correction in type $B_3$.
+A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_global.py}{finite test}
+checks 30 acute triangles and 24,322 cut configurations in 9,867
+weighted binary spaces. The proof does not rely on these tests.
+
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{B} W.~Ballmann,
 \href{https://people.mpim-bonn.mpg.de/hwbllmnn/archiv/sym.pdf}{\emph{Symmetric spaces}}, lecture notes.
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
+Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
 \href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{BM2} A.~Burchard and \'A.~D. Mart\'inez,
+\emph{A new characterization of the round sphere},
+\href{https://arxiv.org/abs/2611.08751}{arXiv:2611.08751}.
 \bibitem{SU} C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/su-n-heat-kernel.pdf}{\emph{Geodesic monotonicity of heat kernels on compact classical groups}},
 revision \texttt{78782b8} (2026).
@@ -1696,6 +1750,9 @@ revision \texttt{78782b8} (2026).
 \bibitem{Q} C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
 revision \texttt{78782b8} (2026).
+\bibitem{I} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/isolated.pdf}{\emph{A compact symmetric space with exactly one time of geodesic heat kernel decrease}},
+revision \texttt{242e0a7} (2026).
 \bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
 Academic Press, 1978.
 \bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and convolution approximation of the heat kernel},

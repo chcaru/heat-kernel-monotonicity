@@ -24,13 +24,16 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \begin{document}
-\title[Heat on consecutive central edges]{A mixed derivative of heat on all consecutive central edges of $\SU(n)$}
+\title[Heat on consecutive central edges]{A mixed derivative of heat on\\ all consecutive central edges of $\SU(n)$}
+\thanks{AI generated the arguments, text and checks. This preprint has
+not undergone independent peer review.}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
+\date{December 2026}
 \subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
-\keywords{Heat kernel, cut locus, special unitary group, winding number,
-Calogero--Moser system}
+\keywords{Heat kernel, geodesic monotonicity, cut locus, special unitary group,
+winding number, Calogero--Moser system}
 \newcommand{\dd}{\mathop{}\!d}
 \newcommand{\coef}[1]{[w^{#1}]}
 \newcommand{\one}{\mathbf 1}
@@ -53,25 +56,24 @@ Calogero--Moser system}
 \newcommand{\ga}{\mathfrak a}
 \newcommand{\bv}{\mathfrak b}
 \begin{abstract}
-For $m=n-1$ we study heat on $\SU(n)$ at
-$\diag(e^{2\pi i j/m}I_m,1)$, $1\le j<m$.
-Each point is the perpendicular projection of the identity vertex
-onto an edge of the Weyl alcove. In the direction of increasing
-central index, the logarithmic slope and its inverse-time derivative
-both have sign $\sgn(2j-m)$ at every positive time. In particular
-for $n\ge4$ the first projection gives a strict rise along a nearby
-minimizing geodesic. We extend the comparison to an edge segment
-after removal of the shortest Gaussian and compute the total
-change in slope. We locate the sign change of the mixed derivative
-asymptotically at both ends of time. A single argument in all degrees uses conditional
-winding means, a contour in a strip and estimates for blocks of
-moving zeros. We bound the spread of the interaction potentials
-by summing future accelerations over half a period. A Lean~4 proof
-establishes the projection signs for the normalized Gaussian
-determinant, the strict mean bound on both families of segments,
-and the sharp ranges of slopes and ratios. A signed integral
-identity for every integer label gives a probability distribution
-on the cyclic group.
+For every $n\ge4$ and every positive time, the heat kernel of
+$\SU(n)$ increases on an open subinterval of a minimizing geodesic
+from the identity. We give a single proof in all degrees. Put
+$m=n-1$. On the edges between consecutive nonidentity central vertices,
+the perpendicular projection of the identity vertex is
+$\diag(e^{2\pi i j/m}I_m,1)$, $1\le j<m$. At that point the
+logarithmic slope toward the next central vertex and its derivative
+in inverse time both have sign $\sgn(2j-m)$. After removal of the
+shortest Gaussian, the strict inequalities extend to whole edge
+segments. We compute sharp bounds and the total variation of the
+slope there. At the first projection we prove $\E L_1<1$ for an integer
+winding statistic by comparing conditional means and summing
+over blocks of moving zeros with weights from a contour integral.
+In Lean~4 we prove the mean bound, slope signs and sharp ranges.
+We also construct the unique classical heat kernel in matrix
+coordinates for Haar probability and verify the rise on a
+unit-speed segment minimizing length against all piecewise
+$C^1$ competitors.
 \end{abstract}
 \maketitle
 
@@ -80,19 +82,21 @@ on the cyclic group.
 On spheres heat from a point decreases with the distance to that
 point \cite{ACMM}. For a nonradial kernel one can ask for decrease
 along each minimizing geodesic. Burchard and Mart\'inez \cite{BM}
-found nonradial examples and classified flat tori with this property.
+found nonradial examples and classified the two-dimensional flat
+tori with this property along an unbounded sequence of times.
 Here we study a family of directions in the cut locus of $\SU(n)$
 where a strict tangential derivative forces a radial increase nearby.
 
 Let $K_t$ be the heat kernel from the identity of $\SU(n)$,
 with metric $-\tr(XY)$, generator $\Delta$ and Haar probability.
 Put $T=\pi^2/t$, $m=n-1$ and $z_n=e^{2\pi i/n}I$. For
-$1\le j\le m-1$ consider the edge from $z_n^j$ to $z_n^{j+1}$,
+integer $j$ parametrize the edge from $z_n^j$ to $z_n^{j+1}$ by
 \[
  F_j(D)=K_t\left(z_n^j\exp(2\pi i D
              \diag(1/n,\ldots,1/n,-m/n))\right),\qquad 0\le D\le1 .
 \]
-The $T$ dependence is implicit. Write $a=(j+D)/n$. In turns, a
+The $T$ dependence is implicit. The profile has period $n$ in the
+index. For now take $1\le j<m$. Write $a=(j+D)/n$. In turns, a
 shortest traceless lift has $j$ entries $a-1$, then $m-j$ entries
 $a$, then $a-D$. Its spread is one, so for any integer change $k$
 of sum zero the increase in squared norm is at least
@@ -104,16 +108,27 @@ cross term. Its squared norm is
  \qquad p_j=\frac jm .
 \]
 Thus $p_j$ is the foot of the perpendicular from the identity
-vertex to this edge. Since $a=p_j$ there, the group element at the
-foot is $\diag(e^{2\pi i j/m}I_m,1)$. These points are precisely the
+vertex to this edge. To see that this calculation gives the group
+distance, recall that geodesics through the identity for a
+bi-invariant metric are one-parameter subgroups. A skew-Hermitian
+logarithm commutes with its exponential and they admit a common
+unitary eigenbasis, even at a repeated eigenvalue. Its angles in turns
+therefore differ from the displayed turns by a permutation and an
+integer shift of sum zero. Squared length is $4\pi^2$ times the
+squared norm in turns. At radius $s<1$, $s\ge0$, every nonzero
+shift increases the latter by at least $(1-s)\sum_i k_i^2$.
+
+Since $a=p_j$ at the foot, the group element there
+is $\diag(e^{2\pi i j/m}I_m,1)$. These points are precisely the
 nonidentity central elements of the standard embedded $\SU(n-1)$, and
-the edge direction is normal to that subgroup.
-Define
+the edge direction is normal to that subgroup. For every integer
+$j$ set $p_j=j/m$ and define
 \[
  \Ft_j(D)=\exp\left(\frac{Tm}{n}(D-p_j)^2\right) F_j(D) .
 \]
-Up to a factor independent of $D$ this removes the Gaussian for
-the shortest lift.
+For $0\le j\le m$ this removes the Gaussian for the shortest lift,
+up to a factor independent of $D$. For other labels the correction
+uses the displayed $p_j$ even though $F_j$ is periodic in $j$.
 
 \begin{theorem}\label{thm:main}
 For all $n\ge4$, $T>0$,
@@ -158,7 +173,13 @@ Thus for $n\ge4$ there is no positive time at which
 heat decreases along every minimizing segment from the identity.
 At the projection itself the dilation derivative vanishes.
 Appendix~\ref{sec:comparison} gives the first-edge construction
-directly in terms of two interior values of the traceless lattice sum.
+directly in terms of the traceless lattice sum on the open segment.
+Sections~\ref{sec:spectral}--\ref{sec:length} there give the
+spectral normalization, the derivation from the group heat
+equation and the length comparison used in Lean.
+Appendix~\ref{sec:construction} gives a direct construction
+from the series, including uniqueness without a sign or symmetry
+condition on a competing solution.
 
 \begin{figure}[htbp]
 \centering
@@ -223,7 +244,8 @@ formula holds for the other two arrays.
 Appendix~\ref{sec:detproof} proves these facts, using the
 normalization of \cite[Section 2]{C} and giving a direct proof
 of the zero theorem of \cite[Sections 2--4]{W}. In this normalization
-$A_j=\Gamma_n(T)e^{-T(j+D)^2/n} F_j(D)$.
+$A_j=\Gamma_n(T)e^{-T(j+D)^2/n} F_j(D)$, with the scalar given
+in \eqref{eq:haar}.
 
 For $0<D<1$ and integer $j$, define the winding statistic of
 \cite[Theorem 9.1]{N} by
@@ -245,6 +267,14 @@ In particular the statement for $j=1$ at the projection is
   =\left.\tfrac12\partial_T\partial_D\log F_1(D)\right|_{D=1/m}<0
     \qquad(n\ge4,\ T>0).
 \end{equation}
+In physical heat time the chain rule instead gives
+\begin{equation}\label{eq:physical}
+ \left.\partial_t\partial_D\log F_j(D)\right|_{D=p_j}
+   =\frac{2\pi^2}{t^2}\big(j-\E L_j(\pi^2/t,p_j)\big),
+ \qquad 1\le j<m .
+\end{equation}
+Thus the negative slope at the first projection increases to zero
+as $t\to\infty$ for every $n\ge4$.
 
 \subsection{Sharp bounds and the total change in slope}
 
@@ -318,12 +348,17 @@ both regimes.
 This concerns the zero of a mixed derivative. The zero of
 $\partial_D\log\Ft_j$ in \cite{W} concerns the integral of
 that derivative and has a different limit at short physical time.
+In a separate argument \cite[Corollary~1.2]{Order} proves
+uniqueness of both points on the whole edge for every positive
+time. Only their location relative to the projection there uses
+the present theorem.
 We give the proof of Proposition~\ref{prop:switch} in
 Appendix~\ref{sec:shortlimit}.
 
 \subsection{Strategy}
-We prove the stronger mean bound $\E L_j<j$ throughout the
-range in \eqref{eq:whole}. Proposition~\ref{prop:split} expresses its
+By inversion we need only the left segment
+$1\le j<m/2$, $0<D\le p_j$. We prove $\E L_j<j$ there.
+Proposition~\ref{prop:split} expresses its
 deficit using two conditional means with opposite signs,
 a weighted sum over the zeros of $A$ and a nonnegative
 elementary term. There are two main steps.
@@ -341,7 +376,15 @@ weights in the unfavorable order. Lemma~\ref{lem:cost} uses the force across the
 of the same block to bound the cost of each such reversal. The
 final estimates hold uniformly in the degree, using a
 bound on the spread of the gaps obtained by summing the forces
-over half the sites and integrating to infinity.
+over half the sites and integrating to infinity. In particular
+at the projection the elementary term in \eqref{eq:split}
+vanishes and the two steps give
+\[
+ j-\E L_j\ \ge\
+ \frac{\eta}{2n}\big((n-1)\vv-(n+1)\hh\big)>0,
+ \qquad \hh<0<\vv,\quad \eta>0 .
+\]
+This strict term is essential even in the first case $n=4$, $j=1$.
 
 This paper combines the earlier first-edge and multiple-edge
 arguments \cite{M,Feet}. The proof below includes the determinant,
@@ -1718,8 +1761,9 @@ Thus $-4L'=f$. The gaps $d_-,d_+$ are respectively the smallest
 and largest in the period. Indeed reflection at each singleton
 in $0,\ldots,h$ makes its right gap at most its left one.
 At the remaining singletons the comparisons reverse.
-The same statements hold for distances to the $k$th neighbors,
-for every $k\ge1$. In particular $d_-$ is concave and $d_+$ convex,
+The comparison at each singleton also holds between the distances
+to its $k$th neighbors on the right and left, for every $k\ge1$.
+In particular $d_-$ is concave and $d_+$ convex,
 by the signs of the accelerations.
 
 \begin{theorem}\label{thm:pressure}
@@ -2027,19 +2071,69 @@ extracts $\exp(-T(k+S)^2/d)$. The remaining expression is
  \frac{\Delta_0(u+\lambda)}{\delta(u+\lambda)}
                    e^{-T|u+\lambda|^2},
 \]
-since $\delta(u+\lambda)=(-1)^{(d-1)k}\delta(y)$. Up to a
-positive scalar depending only on $d,T$, this is
-$K_t(\diag(e^{2\pi i u_j}))$ by the compact group heat kernel
-formula \cite[Theorem~5, (5.16)]{Maher}. Indeed the inverse
-Jacobian factor for an angle difference $2\pi a$ is
-$\pi a/\sin\pi a$. The Gaussian of variance $2t$ gives exactly
-$T=\pi^2/t$ in turns for our metric. The spectral shift and Haar
-normalization are constant in $u$. For $d=1$ the remaining
-factor is one. Alternation and Taylor expansion remove collisions,
-and all Gaussian series and their derivatives converge normally
-on compact subsets with $T>0$. This proves positivity of the
-coefficients. For $d=n$, $y=(0,\ldots,0,D)$, inversion of
-the group element gives the formula for $A_k$ in Section~\ref{sec:main}.
+since $\delta(u+\lambda)=\delta(u)=(-1)^{(d-1)k}\delta(y)$.
+We derive the compact group heat formula here to specify its
+normalization (compare \cite[Theorem~5]{Maher}). Write
+$N=\binom d2$, $\rho_i=i-(d+1)/2$ for $1\le i\le d$, and
+$g(u)=\diag(e^{2\pi i u_j})$. We claim
+\begin{equation}\label{eq:haar}
+\begin{aligned}
+ \coef k P_y
+    &=e^{-T(k+S)^2/d}\Gamma_d(T)\,K_{\pi^2/T}(g(u)),\\
+ \Gamma_d(T)
+    &=\frac{\prod_{r=0}^{d-1}r!}{\sqrt d}
+      \left(\frac\pi T\right)^{(d-1)/2}
+      \left(\frac{2\pi}T\right)^N
+      e^{-\pi^2 d(d^2-1)/(12T)} .
+\end{aligned}
+\end{equation}
+For $d=1$ the group and $\Gamma_1$ are trivial.
+
+In the sum-zero hyperplane, $\Lambda$ has covolume $\sqrt d$
+by the Gram matrix of $e_i-e_d$, $i<d$. Its dual consists of
+vectors with integral coordinate differences. For Fourier phase
+$-2\pi i\langle\xi,x\rangle$, the transform on this hyperplane of
+$\Delta_0(x)e^{-T|x|^2}$ is
+\[
+ (\pi/T)^{(d-1)/2}(-i\pi/T)^N
+ \Delta_0(\xi)e^{-\pi^2|\xi|^2/T}.
+\]
+Indeed each coordinate difference acts by a tangential derivative
+on the Gaussian. Every term of degree below $N$ in the resulting
+polynomial cancels by alternation, since an alternating polynomial
+is divisible by every coordinate difference. Apply Poisson
+summation and group the dual vectors into permutation orbits.
+Repeated coordinates contribute zero. Each regular orbit has a
+unique increasing representative $\mu=\lambda+\rho$ for an
+increasing dominant weight $\lambda$ (weak inequalities).
+Writing $A_\mu(u)=\det[e^{2\pi i\mu_i u_j}]$, the orbit contributes
+$\Delta_0(\mu)A_\mu(u)$ times its Gaussian and the common scalar.
+
+The Weyl denominator is $A_\rho(u)=(2i)^N\delta(u)$.
+The character and dimension are $A_\mu/A_\rho$ and
+$\Delta_0(\mu)/\Delta_0(\rho)$, where
+$\Delta_0(\rho)=\prod_{r=0}^{d-1}r!$. For $-\tr(XY)$ the dual
+metric on weights in radians is Euclidean, so the eigenvalue
+of $-\Delta$ is $|\mu|^2-|\rho|^2$ with $|\rho|^2=d(d^2-1)/12$.
+For the representation-theoretic formulas see
+\cite[Theorem~8 and Eqs.~(2.5)--(2.7)]{Me}. With generator
+$\Delta$ the heat semigroup multiplies each matrix coefficient
+by $\exp(-t(|\mu|^2-|\rho|^2))$. At the identity its Fourier
+matrix is therefore this scalar times the identity matrix.
+Peter--Weyl inversion for Haar probability gives dimension times
+character times this scalar. (Inversion of the argument only
+interchanges dual representations.) Substitution proves \eqref{eq:haar}.
+
+All Gaussian series here and their derivatives converge normally
+on compact sets with $T>0$. At a collision modulo one, translate
+the individual turns by integers to make the turns in each
+cluster equal, adjusting the total winding. The alternating
+numerator is divisible locally by the Vandermonde in each cluster,
+as is the sine denominator with nonzero residual factor.
+Thus \eqref{eq:haar} extends across all walls. Positivity of heat
+on the connected group gives strict positivity of every coefficient.
+For $d=n$, $y=(0,\ldots,0,D)$, inversion of $g(u)$ gives the
+formula for $A_k$ in Section~\ref{sec:main}.
 
 \subsection{Wronskians}
 Order the turns in $[0,1)$ and use at each distinct turn $b$ the
@@ -2301,7 +2395,8 @@ Here a negative factorial in the denominator gives zero. Multiplying
 row $l$ by $(m-j+l)!$ gives falling factorials of increasing degree,
 so the determinant is nonzero.
 
-One more power is needed to resolve the zero near $1/2$.
+For the zero near $1/2$ take $n\ge4$, so that $b\ge2$.
+One more power is needed.
 Put $U_R=\sum_{i\in R} w_i^2$ and similarly for $U_L$.
 Write angle brackets for summation over $R$ with weights
 $\operatorname{sgn}(L,R)V_LV_R$. Since alternants of degree
@@ -2316,7 +2411,7 @@ times the sum of its variables. Thus, writing $\delta=m-2j$,
  \langle W_R^{b-2}(U_R+U_L)\rangle=0 .
 \]
 The second equality uses alternation once more after pulling the
-common sum of squares outside. Here $b\ge2$ for $n\ge4$.
+common sum of squares outside.
 
 Let $C=m+1/(D(1-D))$. In the remaining Vandermonde factors
 above, the coefficient of $h^2$ is
@@ -2505,7 +2600,7 @@ convergent. Differentiation of \eqref{eq:apT} now yields
 Smoothness permits interchanging the derivatives. Adding the
 quadratic correction gives \eqref{eq:mean}.
 
-\section{From the determinant to two interior values}\label{sec:comparison}
+\section{From the determinant to an interval of increase}\label{sec:comparison}
 
 Here are direct proofs of the two remaining steps in the formal
 argument. They give a quantitative comparison across winding labels
@@ -2521,8 +2616,7 @@ Take $n\ge2$, $m=n-1$ and $0<D<1$. Write
 for the turns $0^{[m]},D$. These are the raw coefficients used by
 the formalization. Thus $a_j=c_m\sin^m(\pi D)A_j$ with
 $c_m=\pi^{\binom m2}\prod_{r=0}^{m-1}r!$ by confluence. In particular
-$\mathcal F_j$ differs from $F_j$ by a positive factor independent
-of $D,j$. Put
+$\mathcal F_j=c_m\Gamma_n(T)F_j$ by \eqref{eq:haar}. Put
 \[
  \rho_n(T)=\exp\{-2\sqrt{3n}\,(\coth(T/2)-1)\},\qquad
  U_j=\partial_D\log\mathcal F_j .
@@ -2778,7 +2872,7 @@ Theorem~\ref{thm:main}, which compares a single mean with
 its index on a specified segment.
 
 \subsection{A collision along a ray}
-Put $d=n-2$ and use the inverse of the first-edge lift in
+Take $n\ge3$, put $d=n-2$ and use the inverse of the first-edge lift in
 Section~\ref{sec:main}, up to permutation,
 \[
  u=(D-a,1-a,-a,\ldots,-a),\qquad a=(1+D)/n .
@@ -2798,9 +2892,8 @@ For $0<D<1$ the function
 \end{equation}
 extends to $s=1$ with value $\mathcal F_1(D)$ and derivative
 $(D-1/m)\mathcal F_1'(D)$. For each $n\ge4$ and $T>0$, all
-$D$ sufficiently close to $1/m$ on its left and every $b<1$,
-there are $\max(0,b)<s_1<s_2<1$ with
-$0<\mathcal R_D(s_1)<\mathcal R_D(s_2)$.
+$D$ sufficiently close to $1/m$ on its left admit $0<b<1$
+such that $\mathcal R_D>0$ and $\mathcal R_D'>0$ on $(b,1)$.
 \end{proposition}
 
 \begin{proof}
@@ -2832,13 +2925,26 @@ logarithmic derivative $(mD-1)\pi\cot(\pi D)$. Finally
 $(1+D)/n-1/m=(D-1/m)/n$, giving the claimed derivative
 after including the exponential in \eqref{eq:interior}.
 
+For clarity, the derivative of the extension is continuous at
+one. In fact write $f(h)=B(h,(1+h)D)$ and let $a,b$ denote
+$f^{(d)}(0),f^{(d+1)}(0)$. For $h\ne0$ the derivative of
+$d!f(h)/h^d$ is
+\[
+ d!\left(\frac{f'(h)-ah^{d-1}/(d-1)!}{h^d}
+           -d\,\frac{f(h)-ah^d/d!}{h^{d+1}}\right)
+ \ \longrightarrow\ \frac{b}{d+1}.
+\]
+The two Taylor expansions are justified by normal convergence.
+The remaining factors in \eqref{eq:interior}, after removal of
+the power of $h$, are smooth and nonzero near zero.
+
 The mixed identity and Proposition~\ref{prop:spread} give
 $\mathcal F_1'(1/m)<0$ for $n\ge4$. By continuity the
 derivative of $\mathcal R_D$ at one is positive throughout
 the specified left neighborhood in $D$. Its value there is
-positive. Take $s_1$ close enough to one that
-$0<\mathcal R_D(s_1)<\mathcal R_D(1)$ and then use continuity
-to choose $s_2$. The denominator in \eqref{eq:interior} never
+positive, so both inequalities persist on a final open interval.
+The mean value theorem gives strict increase there. The
+denominator in \eqref{eq:interior} never
 vanishes for $0<s<1$, since $-1<h<0$ and $0<z<z-h<1$.
 \end{proof}
 
@@ -2874,9 +2980,9 @@ Define
 The summands are absolutely summable for $T>0$.
 
 \begin{proposition}\label{prop:wrap}
-On the traceless hyperplane, \eqref{eq:wrap} is the group heat
-kernel in turn coordinates up to a positive scalar independent of
-$u$. For the lift in Proposition~\ref{prop:interior},
+On the traceless hyperplane,
+$\mathcal H_T(u)=\Gamma_n(T)K_{\pi^2/T}(g(u))$.
+For the lift in Proposition~\ref{prop:interior},
 \[
  \mathcal H_T(su)=\mathcal R_D(s)/c_m\qquad(0<s<1).
 \]
@@ -2923,6 +3029,295 @@ Finally for every traceless integer vector $v$,
 Inversion preserves heat and the norm.
 \end{proof}
 
+\subsection{Verification by scalar Poisson summation}\label{sec:spectral}
+Here is a second proof of the normalization, with the frequency
+indices and collision orders used in the formalization. Keep
+$\sum u_j=0$, $t=\pi^2/T$ and the descending powers in
+\eqref{eq:wrap}. Write
+\[
+ k_i=n-1-i,\qquad N=\binom n2,\qquad
+ f=\prod_i k_i!,\qquad \kappa=\frac{n(n^2-1)}{12}.
+\]
+For $\ell\in\Z^n$ put
+\[
+ V(\ell)=\det[\ell_j^{k_i}]=\prod_{i<j}(\ell_i-\ell_j),\qquad
+ J_u(\ell)=\left[(2\pi i\ell_a)^{r_j} e^{2\pi i\ell_a u_j}\right]_{a,j}.
+\]
+Then $\det J_u(k)=(2i)^N D_u\ne0$. Indeed, set $z_j=e^{2\pi i u_j}$.
+In row $a$ replace the monomial $z^{k_a}$ by the monic polynomial
+$\prod_{l>a}(z-z_l)$ before taking derivatives in the evaluation
+variable. This triangular change of basis preserves the determinant.
+For $a<j$ the root at $z_j$ has order at least $r_j+1$. On the
+diagonal the $r_j$ derivatives give $r_j!$ times the product over
+$l>j$ of
+\[
+ 2i e^{\pi i(u_j+u_l)}\beta(u_j-u_l),
+\]
+which equals $z_j-z_l$ for unequal nodes and $2\pi i z_j$ for
+coincident ones. The phases cancel in the full product.
+The confluent quotient $\det J_u(\ell)/\det J_u(k)$ is the continuous
+extension of the alternating quotient by the Taylor argument above.
+At the identity it equals $V(\ell)/f$.
+
+Choose one list modulo common integer translation by requiring
+$0\le h=\sum\ell_j<n$. The spectral formula is
+\[
+ K_t(g(u))=\frac{1}{n!}\sum_{h=0}^{n-1}
+ \sum_{\substack{\ell\in\Z^n\\ \sum\ell_j=h}}
+ \frac{V(\ell)}{f}\frac{\det J_u(\ell)}{\det J_u(k)}
+ e^{-t(|\ell|^2-h^2/n-\kappa)} .
+\]
+Indeed, repeated entries contribute zero and permutation signs cancel.
+In descending order, subtracting $(h/n)\one$ from $\ell$ gives a
+dominant weight plus the half-sum of positive roots in that order.
+The common shift does not change the quotient on the traceless
+hyperplane, first off the walls and then by continuity. This gives
+the same dimension, character and Casimir as in
+Appendix~\ref{sec:detproof}.
+
+To recover this series directly, denote by $\Lambda_q$ the numerator in
+\eqref{eq:wrap} with the constraint $\sum v_j=q$. Then
+\[
+ M(x)=\sum_{q\in\Z} \Lambda_q e^{qx}
+ =\det\left[
+ \left.\partial_y^{r_j}
+ \sum_{l\in\Z}(l+y)^{k_a}e^{-T(l+y)^2+(l+y)x}
+ \right|_{y=u_j}\right]_{a,j}.
+\]
+Indeed, terms from differentiating the linear exponential are
+combinations of columns of smaller order at the same node modulo
+one. Reindexing $l$ by one and translating the powers gives
+$M(x+2T)=e^{n(x+T)}M(x)$. Thus $\Psi_q=e^{Tq^2/n}\Lambda_q$ has period $n$.
+Set
+\[
+ B=(2T)^N(T/\pi)^{n/2},\qquad
+ G(v)=B e^{-nTv^2}M(2Tv),\qquad C=B\sqrt{\pi/(nT)}.
+\]
+Grouping the Gaussians $\Psi_q e^{-nT(v-q/n)^2}$ by residue and
+applying scalar Poisson summation gives the coefficient of
+$e^{-2\pi i h v}$ in $G$ as
+\[
+ \widehat G_h=C e^{-th^2/n}
+    \sum_{q=0}^{n-1} \Psi_q e^{2\pi i h q/n}.
+\]
+On the other hand, take $k_a$ derivatives in $v$ and $r_j$ in $y$ of
+\[
+ \sqrt{T/\pi}\sum_{l\in\Z}e^{-T(l+y-v)^2}
+   =\sum_{p\in\Z} e^{-tp^2} e^{2\pi i p(y-v)} .
+\]
+Evaluate at $y=u_j$ and form the determinant. The left side gives
+$G(v)$ by triangular row operations, since the leading coefficient
+of the polynomial in $l+y$ is $(2T)^{k_a}$. On the right, expand
+by columns and average over permutations of the frequencies to get
+\[
+ \widehat G_h=\frac{(-2\pi i)^N}{n!}
+ \sum_{\substack{\ell\in\Z^n\\\sum\ell_j=h}}
+   e^{-t|\ell|^2} V(\ell)\det J_u(\ell).
+\]
+All exchanges follow from polynomial times Gaussian bounds on
+compact parameter sets. Multiply both expressions by $e^{th^2/n}$
+and sum from $h=0$ to $n-1$. Orthogonality leaves $n C \Lambda_0$ on
+the first side. Now $n C\Gamma_n(T)=(4\pi)^N f e^{-t\kappa}$.
+Substitution of the denominator proves
+$\mathcal H_T(u)/\Gamma_n(T)=K_t(g(u))$ with all collisions allowed.
+
+\subsection{Identification from the heat equation}\label{sec:geometric}
+We give the second route used for the formal verification. It
+starts with the group equation and avoids a spectral assumption
+on its solution. In particular the normalization of volume can be
+left open when proving strict increase.
+
+\begin{proposition}\label{prop:geometric}
+Let $H_t$ be a positive conjugation-invariant solution of
+$\partial_t H=\Delta H$ on $\SU(n)$ for $t>0$, with continuous
+time derivative and $C^2$ spatial slices. Suppose $H_t\to0$
+locally uniformly away from the identity as $t\downarrow0$.
+Then $H_t=c S_t$ for a single $c>0$, where $S_t$ is the explicit
+series in Section~\ref{sec:spectral}. If $H_t$ has mass one for
+Haar probability, then $c=1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Reduction to the torus.}
+Fix a coordinate $b$ and write
+\[
+ Cx=x-\Big(\sum_i x_i\Big)e_b,\quad u=Cx,\quad
+ M=g(u),\quad A_p(u)=\det[e^{2\pi\mathrm i p_a u_j}],\quad
+ d(x)=A_k(Cx).
+\]
+Here $k$ is the descending staircase of Section~\ref{sec:spectral}.
+The variable $x_b$ is redundant. Integrals in $x$ are over the
+unit $n$-cube, giving probability measure on the determinant-one
+torus. Write
+\[
+ L=\frac1{4\pi^2}\Big(\sum_i\partial_i^2
+               -\frac1n\Big(\sum_i\partial_i\Big)^2\Big).
+\]
+For a $C^2$ class function $H$ set $a(x)=H(M)$. We claim
+\[
+ (L+\kappa)(ad)(x)=d(x)(\Delta H)(M).
+\]
+
+Indeed $\Delta$ is the sum, over a negative-trace orthonormal
+basis, of
+$Q(X)=\left.\partial_r^2 H(Me^{rX})\right|_{r=0}$, since
+the exponential curves are geodesics. One can equally sum over
+a real frame satisfying $\sum_X\langle Y,X\rangle X=Y$, since
+$Q$ is quadratic. The nonzero diagonal directions
+$D_i=2\pi\mathrm i\diag(Ce_i)$ have Gram matrix
+$4\pi^2(I+\one\one^\top)$ of size $n-1$.
+Contraction with its inverse gives
+$(\sum_i Q(D_i)-Q(\sum_i D_i)/n)/(4\pi^2)=La$.
+The remaining orthonormal directions are
+$R_{ij}(c)/\sqrt2$ for $i<j$, $c=1,\mathrm i$, where
+$R_{ij}(c)=cE_{ij}-\bar c E_{ji}$.
+
+Suppose first that the nodes $z_j=e^{2\pi\mathrm i u_j}$ are distinct.
+For $X=R_{ij}(c)$ put $Y=R_{ij}(c z_i/(z_j-z_i))$.
+Then $[Y,M]=MX$. The curve $e^{rY}Me^{-rY}$ has constant
+$H$-value and the same initial velocity as $Me^{rX}$.
+Subtracting their second derivatives cancels the Hessian
+of any local $C^2$ extension of $H$. The difference of accelerations
+is
+\[
+ MX^2-[Y,MX]=\mathrm i\cot(\pi(u_i-u_j))\,M(E_{ii}-E_{jj}).
+\]
+Thus the two normalized directions together contribute
+$\cot(\pi(u_i-u_j))(\partial_i-\partial_j)a/(2\pi)$.
+Each wave in $d$ has $L$-eigenvalue $-\kappa$. Differentiating
+the sine product for $d$ gives exactly the sum of these
+contributions times $d$ in the cross term of $L(ad)$.
+Indeed $C(I-\one\one^\top/n)C^\top=I-\one\one^\top/n$.
+This proves the claim off the walls. Both sides of the claimed
+identity are continuous on the whole torus.
+
+\emph{The tests at multiple eigenvalues.}
+For $p\in\Z^n$ put
+\[
+ \chi_p(u)=\frac{\det J_u(p)}{\det J_u(k)},\qquad
+ c_p=|p|^2-\frac{(\sum p_i)^2}n-\kappa .
+\]
+Here and below the quotient is defined even when $A_k=0$.
+For a useful uniform bound, set $h=\max_i |p_i|$.
+Let $B$ be lower bidiagonal with diagonal $z_i$ and
+subdiagonal one. If $P_i(z)=\prod_{l>i}(z-z_l)$, then
+$B[P_i(z_j)]=[P_i(z_j)]\diag(z_j)$, by evaluation at the nodes.
+The matrix with row $i$ equal to the last row of $B^{h+p_i}$
+therefore has determinant $\chi_p$ at distinct nodes. The common
+shift contributes $\prod_j z_j^h=1$. This polynomial expression
+persists at collisions. Explicitly, displace the turns by
+$\varepsilon(r_j-\bar r)$ with $\bar r=n^{-1}\sum_j r_j$.
+Within each cluster the shifts before centering are consecutive
+integers. Replacing the columns by successive forward differences
+and dividing by $\varepsilon^{r_j}$ gives the columns of $J_u$
+in the limit. The common centering contributes a phase tending
+to one. Applying this to both determinants proves the assertion
+and shows $A_k\chi_p=A_p$ everywhere.
+
+Consequently $|\chi_p|\le n!(2n)^{2nh}$ by matrix multiplication.
+This bound and the Gaussian imply uniform convergence of $S_t$
+for $t$ in compact subsets of $(0,\infty)$, since $0\le\sum p_i<n$
+in the sum. The resulting symmetric continuous function of phases
+gives a continuous class function on the group by unitary
+diagonalization and compactness.
+
+\emph{Evolution and initial data.}
+Define the moments
+\[
+ M_p(t)=\frac1{n!}\int H_t(g(Cx))\overline{\chi_p(Cx)}
+                        |d(x)|^2\,\dd x .
+\]
+The integrand equals $H_t(g(Cx))d(x)\overline{A_p(Cx)}$.
+The radial identity and periodic integration by parts give
+$M'_p=-c_p M_p$, since each wave of $A_p(Cx)$ has frequency
+a permutation of $p$ minus the $b$-entry of that permutation times $\one$.
+Differentiation in time is justified by joint continuity of the
+time derivative on compact positive-time intervals.
+In particular $M_k(t)=c$ is constant and strictly positive
+because $\chi_k=1$, $c_k=0$ and the regular set is open and nonempty.
+
+Put $W_t(x)=H_t(g(Cx))|d(x)|^2/(c\,n!)$. These nonnegative
+densities have integral one. For any continuous function of phases
+vanishing at the identity, its absolute value is small throughout
+a neighborhood of the identity. On the compact complement $W_t$
+is uniformly small. Splitting the integral proves convergence
+against every continuous phase test to evaluation at the identity.
+Thus $M_p(t)\to c\,V(p)/f$ and
+$M_p(t)=c\,V(p)e^{-t c_p}/f$.
+
+\emph{Uniqueness.}
+The moments of $S_t$ equal $V(p)e^{-t c_p}/f$. Indeed, after
+multiplication by $d$ each quotient becomes an alternant.
+Integrating the waves against $\overline{A_p}$ matches precisely
+the permutations of $p$ modulo common integer translation.
+For distinct entries there are $n!$ representatives in this
+orbit in the chosen strip, with their signs canceled by $V$.
+For repeated entries both sides are zero.
+
+For clarity, let $U$ be the difference of the two continuous
+class functions $H_t$ and $cS_t$. Then $U(g(Cx))d(x)$ is
+alternating in the torus variables and orthogonal to all
+alternants. Permutations preserve torus probability, so
+antisymmetrizing a single wave shows orthogonality to every
+wave. These tests determine the function pointwise. For example,
+at a fixed traceless $v$ use powers of
+\[
+ \sum_j(1+\cos(2\pi((Cx)_j-v_j))).
+\]
+This nonnegative trigonometric polynomial has maximum $2n$
+precisely at the phases of $v$. After division by the integral,
+its powers concentrate there by comparing the maximum outside
+a neighborhood with a strictly larger lower bound on a smaller
+open set of positive measure. Hence $Ud=0$ on the torus.
+Continuity across the walls and diagonalization give $U=0$
+on the group. Finally the Weyl integration formula for Haar
+probability \cite[Proposition~44.20]{Et} identifies $M_k$ with
+the group mass.
+\end{proof}
+
+The ordinary heat kernel has these hypotheses. Smoothness gives
+the spatial extensions used above, by a tubular neighborhood and
+a cutoff. Conjugation preserves the metric and the pole.
+Positivity holds on the connected group, and the uniform
+short-time estimate $4t\log K_t(g)\to-\dist(I,g)^2$
+\cite[Section~2.1]{Ne} gives the off-pole limit.
+The last use of Weyl integration is unnecessary for all the
+logarithmic derivatives and strict comparisons.
+Appendix~\ref{sec:construction} also proves the integration
+formula and constructs the classical solution directly.
+
+\subsection{A direct length comparison}\label{sec:length}
+We give the curve argument used in the formal proof. Take angles
+$\theta_j$ in radians with sum zero and spread at most $2\pi$.
+Let $g$ be a piecewise $C^1$ curve in $\SU(n)$ on $[0,1]$ from
+$I$ to $\diag(e^{i\theta_j})$, with Frobenius speed $v$, length
+function $\ell$ and total length $L$. Choose $c$ with
+$a_j=|\theta_j-c|\le\pi$ for all $j$. For $R>L$ put
+\[
+ q(s)=\frac{\ell(s)+(R-L)s}{R},\qquad H(s)=e^{-icq(s)}g(s).
+\]
+Then $q$ increases from zero to one and $v\le Rq'$ on the smooth
+pieces. Differentiating $\det g=1$ gives $\tr(g^*g')=0$, so
+\[
+ \|H'\|_F^2=v^2+n c^2(q')^2\le(R^2+n c^2)(q')^2 .
+\]
+For $0<\rho<1$ put $\alpha_j=\arccos(\rho\re H_{jj})$.
+Each column $w_j$ of $H$ lies on the real unit sphere in $\C^n$.
+Projecting the $j$th coordinate vector onto its tangent space gives
+$|(\re H_{jj})'|\le\sqrt{1-(\re H_{jj})^2}\,\|w_j'\|$.
+Thus $|\alpha_j'|\le\|w_j'\|$. By Cauchy--Schwarz,
+\[
+ \sum_j a_j(\alpha_j(1)-\alpha_j(0))
+   \le \|a\|\sqrt{R^2+n c^2}.
+\]
+This follows by integration on each piece and continuity through
+the corners. Let $\rho\uparrow1$ and then $R\downarrow L$. The left
+side tends to $\|a\|^2$, and $\|a\|^2=\|\theta\|^2+n c^2$.
+Consequently $L\ge\|\theta\|$, also when $a=0$. The diagonal
+one-parameter path attains the bound. Left translation and scaling
+the angles by any factor in $[0,1]$ prove minimality on every
+subsegment, including the terminal wall.
+
 \subsection{A numerical example in degree four}
 For a separate check take $t=3/2$, $D=1/4$, so
 $u=(-1,11,-5,-5)/16$. With Haar probability, write $k(s)$
@@ -2950,6 +3345,15 @@ Thus the tail is bounded by summing
 $(L+1)^{n^2-2} e^{-t(L^2/2+(n-1)L)}$ from $L=14$.
 The ratios decrease, giving a geometric bound below $2\cdot10^{-75}$.
 The accompanying script evaluates the 560 terms by ball arithmetic.
+A second check sums \eqref{eq:wrap} at both radii and divides
+by the explicit $\Gamma_4(T)$ of \eqref{eq:haar}. It bounds
+the omitted lifts by applying the determinant expansion and a
+union bound over the tails of the columns. For $|k|=q>|u_j|$,
+a column of derivative order $r$ has entries bounded by
+$C(1+q+|u_j|)^{n-1+r}\exp(-T(q-|u_j|)^2)$, with $C$ the sum
+of absolute polynomial coefficients after differentiation.
+The ratios of these bounds decrease. Both enclosures of each
+value agree to the digits shown above.
 This example plays no role in the analytic or formal proof.
 
 \section{An independent evaluation on the edge}\label{sec:example}
@@ -3023,6 +3427,73 @@ Its ratios decrease. For the example the first omitted shell
 is $L=13$. Sum the majorant geometrically from that shell
 before forming the mixed logarithmic derivative.
 
+\subsection{Summing the distribution directly}
+There is a way to evaluate the mean from \eqref{eq:law} without
+using \eqref{eq:mean} or differencing at nearby turns. At the
+same point $n=6$, $T=12$, $j=2$, $D=2/5$ it gives
+\[
+  1.98108952778830<\E L_2<1.98108952778832 .
+\]
+Here are details of the reduction. Sum
+$\one_{\{i\ge0\}}+\partial_D\tau_i$ over $i$. For each
+$0\le a<m$ take the two choices
+\[
+  (\sigma,y)=(-1,Y_a),\quad (1,Y_a-2T).
+\]
+Use $k\le j$ for the first choice and $k>j$ for the second in
+the two expressions for $\tau_i$ in Appendix~\ref{sec:lawproof}.
+The term $k=j$ cancels the indicator, since
+$\partial_D h_A(Y_i)=-1$. Write $h=h_A(y)$.
+At $y-2\sigma Tq$, $q=0,1,\ldots$, this mean becomes
+$h-\sigma nq$. For $\ell\ge1$ set
+\[
+ k=j+\sigma\ell,\quad
+ f_\ell=\frac{A_k}{A_j}e^{\sigma\ell y},\quad
+ \lambda_\ell=\partial_D\log(A_k/A_j),\quad
+ r_\ell=e^{-2T\ell}.
+\]
+The contribution at this $\ell$, summed over all $q$, is exactly
+\[
+  \frac{-\sigma f_\ell}{1-r_\ell}
+   \left[-1+\left(h-k-\frac{\sigma n r_\ell}{1-r_\ell}\right)
+                      \lambda_\ell\right].
+\]
+Indeed only the sums of $r_\ell^q$ and $qr_\ell^q$ occur.
+This leaves $2m$ rapidly converging series.
+
+For the error bound put $G_k=e^{T(k+D)^2/n}A_k$ and
+$g_k=\partial_D\log G_k$, both periodic in $k$. In the
+calculation one may multiply all coefficients by a common
+positive factor depending on $D$ (for example $\sin^m(\pi D)$),
+using the resulting $G_k,g_k$ throughout. With maxima over
+one period set $C=e^{T(j+D)^2/n}\max G_k/G_j$,
+$B=2\max|g_k|+2T/n$ and $d=1-e^{-2T}$. For
+$\ell>|j+D|$ the absolute value of the displayed contribution
+is at most
+\[
+ \frac C d\big(1+B(|h-j|+1+n/d)\big)
+     (1+\ell)^2 e^{-T(\ell-|j+D|)^2/n}.
+\]
+Indeed $\sigma y<0$ by the indexing and inversion symmetry of
+$H$, and $|\lambda_\ell|\le B(1+\ell)$. This proves absolute
+summability and gives a geometric tail once the ratio falls below one.
+To enclose the $Y_a$, bracket $m$ changes of sign of $H(-e^y)$
+on $(0,2T)$ and use \eqref{eq:array}. For $0\le y\le2T$
+the terms of index $|k|=s\ge1$ for $A(e^y)$, its first moment
+and their turn derivatives are bounded by
+\[
+ (1+s)^2 e^{-T(s-1)^2/n+2Ts}
+       \sum_{b=0}^{n-1} G_b(1+|g_b|+2T/n).
+\]
+The same estimate works for $H$ with $m$ in place of $n$ and
+no turn derivative. The coefficients and derivatives within a
+period use the column bounds of Appendix~\ref{sec:comparison}.
+For a separate evaluation of the mixed derivative, differentiating
+in $T$ raises one power in the Gaussian determinant by two and
+reverses the sign. Only the highest two powers can contribute,
+since all other replacements duplicate a power. This differentiation
+commutes with confluence and with the last turn derivative.
+
 \section{The sharp left phase margin}\label{sec:sharpmargin}
 
 This refinement of \eqref{eq:margin} is independent of the
@@ -3032,7 +3503,8 @@ Write $z=1-\cos\theta$. Both $\Delta$ and $\kk_\theta(T)$
 extend analytically to $z=0$.
 
 \begin{theorem}\label{thm:sharpmargin}
-At fixed $n,j,D,T$ the largest $B$ such that
+Fix $n\ge4$, $1\le j<m/2$, $0<D\le p_j$ and $T>0$.
+The largest $B$ such that
 \[
           \Delta(\theta)-\tfrac12 B\kk_\theta(T)\ge0
           \qquad (0<\theta<\pi)
@@ -3185,46 +3657,287 @@ and $T\kk_0(T)\to1$ by the same Fourier series, giving
 the asserted limit by squeezing.
 \end{proof}
 
+\section{Constructing the classical kernel}\label{sec:construction}
+
+We give a direct construction in the same variables as the
+comparison proof. It also specifies which identification of the
+kernel can be verified without taking a heat kernel theorem as an
+input. Use the metric, frame and Haar probability $\mu$ of
+Section~\ref{sec:geometric}. A classical solution here is continuous
+for $t>0$, has $C^2$ spatial extensions to matrix space at each
+such time and has jointly continuous time derivative equal to the
+sum of exponential second derivatives. The extensions need not be
+chosen continuously in time.
+
+\begin{proposition}\label{prop:construction}
+For $n\ge1$, let $S_t$ be the series of Section~\ref{sec:spectral},
+with no prior identification as a heat kernel. Then
+$P_t(a,x)=S_t(a^{-1}x)$ is the unique classical solution in $t,x$
+with
+\[
+ \lim_{t\downarrow0}\int P_t(a,x)F(x)\,\dd\mu(x)=F(a)
+ \quad\text{for every continuous real }F .
+\]
+It is jointly smooth, symmetric, strictly positive and has mass
+one. It satisfies the convolution law. For $n\ge4$, for each
+$t>0$ there is a unit-speed minimizing exponential segment from
+the identity whose left translate from every $a$ has strictly
+positive derivative of $P_t(a,\cdot)$ on a common final open
+subinterval.
+\end{proposition}
+
+\begin{proof}
+\emph{Smoothness through collisions.}
+Use $p,k,\chi_p,c_p,d$ and $g(Cx)$ as in
+Section~\ref{sec:geometric}. For a complex matrix $M$ let
+$B(M)$ be the companion matrix with first row the negatives of
+the coefficients of $z^{n-1},\ldots,1$ in $\det(zI-M)$, ones
+on the subdiagonal and zeros elsewhere. For $M=g(u)$ the column
+$(z_j^{k_i})_i$ is an eigenvector with eigenvalue $z_j$.
+Set $h=\max_i|p_i|$ and let $Q_p(M)$ be the determinant whose
+row $i$ is the last row of $B(M)^{h+p_i}$. Multiplying by the
+matrix of eigenvectors and taking determinants gives
+$A_k(u)Q_p(M)=A_p(u)$, using $\prod_j z_j=1$.
+The collision argument of Section~\ref{sec:geometric} gives
+$Q_p(g(u))=\chi_p(u)$ at all points. Since $Q_p$ is a polynomial
+in the characteristic coefficients, this gives an ambient
+polynomial for the whole class function.
+
+On a compact set of matrices, $|Q_p|\le n!B^{2nh}$ for a
+constant $B\ge1$. On a compact subset of $\re t>0$, with
+$0\le\sum p_i<n$, the factor $e^{-tc_p}$ is bounded in modulus
+by a constant times $e^{-a|p|^2}$ for some $a>0$. Thus the
+series with $Q_p$ in place of $\chi_p$ converges normally and
+admits termwise differentiation. This gives joint smoothness
+also for the extension in two matrix variables obtained by
+substitution of $a^*x$. The radial identity applied to $Q_p$
+and $d\chi_p=A_p$ gives $\Delta Q_p=-c_p Q_p$ on the regular
+set. Continuity extends this equality to every multiplicity.
+The series solves the heat equation, and it is real by the
+scalar Poisson calculation.
+
+\emph{Finite tests and positivity.}
+Temporarily take means on the torus with probability
+$\dd\nu=|d|^2\dd x/n!$. It is a probability by orthogonality
+of the staircase waves. Every symmetric trigonometric polynomial
+on the determinant-one torus is a linear combination of the
+$\chi_p$. Indeed its product with $d$ is alternating, hence
+a sum of alternants by antisymmetrizing each wave. Divide off
+the walls and extend by continuity.
+
+For such a test $U=\sum_p b_p\chi_p$ the finite evolution
+$\sum_p b_p e^{-tc_p}Q_p$ solves the group equation with those
+initial values. Its value at the identity is
+$\int S_t U\,\dd\nu$ by the moment calculation of
+Section~\ref{sec:geometric} and reality of $S_t$. A real
+nonnegative initial value gives a nonnegative real part for all
+$t$. Indeed, add $\varepsilon t$ to that real part and take a
+minimum on a compact time interval times the group. At a negative
+minimum the time derivative is nonpositive and each exponential
+second derivative nonnegative, contradicting the strict equation.
+Let $\varepsilon\downarrow0$.
+
+For fixed phases $v$ symmetrize powers of
+$W_v(u)=\sum_i(1+\cos(2\pi(u_i-v_i)))$. The preceding test and
+permutation invariance give $\int S_t W_v^q\,\dd\nu\ge0$
+for all positive integers $q$. If $S_t$ were negative at a
+regular point $v$, it would be bounded above by a negative
+constant on a neighborhood. On a smaller open set of positive
+$\nu$-measure, $W_v$ exceeds its maximum on the complement of
+the first neighborhood. Large powers give a contradiction.
+Continuity gives nonnegativity everywhere.
+
+\emph{The Haar mean and the initial value.}
+Here is a verification of the integration formula used in
+Proposition~\ref{prop:geometric}. Right invariance of Haar
+probability follows by uniqueness of left invariant probability.
+For $X$ in the frame let $D_X$ denote differentiation along
+$g\exp(rX)$. Differentiating the right translation identity and
+using the product rule gives
+\[
+ \int (\Delta U)V\,\dd\mu=-\sum_X\int (D_X U)(D_X V)\,\dd\mu
+      =\int U(\Delta V)\,\dd\mu .
+\]
+Each differentiation is justified by continuity on a compact
+set. Hence a $Q_p$ with $c_p\ne0$ has Haar mean zero. Its
+$\nu$-mean also vanishes, as a matching frequency of $A_p$
+and $A_k$ would force $p$ to be a permutation of $k$ up to a
+common shift, giving $c_p=0$. If $c_p=0$, take $U=Q_p$ and
+$V=\overline{Q_p}$. Full support of Haar measure and the frame
+identity give vanishing of all tangent derivatives. Every group
+element is an exponential of a traceless skew-Hermitian matrix,
+so $Q_p$ is constant. Thus the two means agree on finite tests.
+By trigonometric approximation on the torus and permutation
+averaging, these are dense in continuous class functions.
+Consequently the two means agree on every such function.
+
+Apply this first to $S_t$, then to $S_t J$, where
+$J(g)=n-\re\tr g$. The constant test has mean one under $S_t$,
+and $J$ restricts to a symmetric trigonometric polynomial
+vanishing at the identity. Its mean under $S_t$ tends to zero
+by finite evolution. Since $J>0$ away from the identity, the
+nonnegative probability $S_t\,\dd\mu$ assigns vanishing mass
+to the complement of each neighborhood of the identity. This
+proves convergence against all continuous tests. Left translation
+gives the equation and initial value for $P_t(a,\cdot)$.
+
+\emph{Uniqueness without a sign restriction.}
+Let $U$ be any classical solution with unit point source at the
+identity, and $V$ any classical solution. For $0<s<t$ and fixed
+$g$ the function
+\[
+ \int U_s(x)V_{t-s}(gx)\,\dd\mu(x)
+\]
+is constant in $s$ by the integral identity above and left
+invariance of the operator. To see that its value is $V_t(g)$,
+take a sequence $s_j\downarrow0$. The linear forms
+$F\mapsto\int U_{s_j}F\,\dd\mu$ on continuous functions converge
+pointwise, so their norms are bounded by the uniform boundedness
+principle. Thus uniform convergence of $V_{t-s_j}(g\,\cdot)$ to
+$V_t(g\,\cdot)$ suffices for passage to the limit. If $V$ too
+has unit point source, interchanging $U,V$ and changing variables
+at $s=t/2$ gives $V_t(g)=U_t(g^{-1})$. First take $V=U$,
+then $V=S$. This proves inversion symmetry and uniqueness.
+Translations now give symmetry of $P$ and
+\[
+ \int P_s(a,x)P_r(x,b)\,\dd\mu(x)=P_{s+r}(a,b)\qquad(r,s>0).
+\]
+
+If $S_{2s}(g)=0$, then $S_s(x)S_s(gx)=0$ for all $x$, by
+continuity, nonnegativity and full support. Pick $x_0$ with
+$S_s(x_0)>0$. Then $S_s$ vanishes near $gx_0$. Choose $X$ with
+$gx_0\exp X=x_0$. Analytic continuation along
+$gx_0\exp(rX)$ contradicts the choice of $x_0$. This proves
+strict positivity.
+
+Finally Section~\ref{sec:comparison} gives a rising exponential
+with squared speed $-\tr(X^2)>0$. By Section~\ref{sec:length},
+the distance between its points at $r\le s$ in $[0,1]$ equals
+$(s-r)\sqrt{-\tr(X^2)}$. Left translation preserves the
+length of every competitor. Dividing the parameter by the speed
+gives the stated unit-speed interval and preserves the sign
+of the derivative.
+\end{proof}
+
+\subsection{The normalization at short times}
+
+Two estimates give an independent check of the scale and of the
+decay assumption in Proposition~\ref{prop:geometric}. In the
+notation of Section~\ref{sec:spectral},
+\begin{equation}\label{eq:diaglimit}
+ \lim_{t\downarrow0} t^{(n^2-1)/2} S_t(I)
+    =\frac{\sqrt n\,\pi^{(n-1)/2}}{2^N f}.
+\end{equation}
+Indeed at $u=0$ the lift $v=0$ in \eqref{eq:wrap} has a
+triangular matrix with diagonal $k_i!$. For $T\ge1$ the sum of
+all other determinants is $O(T^N e^{-2(T-1)})$. To see this,
+differentiation $r_j$ times produces a polynomial of degree
+at most $r_j$ in $T$ times the Gaussian. The remaining bound
+after extracting $T^N e^{-2(T-1)}$ is a polynomial in the
+$|v_j|$ times $e^{-|v|^2}$, since a nonzero traceless integer
+list has $|v|^2\ge2$. The denominator is $f\pi^N$.
+Thus $\mathcal H_T(0)\to\pi^{-N}$. Substitution of
+$\Gamma_n(T)$ gives \eqref{eq:diaglimit}.
+
+For the Frobenius norm put
+$D_n=1+\sum_X(1+\|X\|^2+\|X^2\|^2)$ with a fixed frame as
+above. One has
+\begin{equation}\label{eq:tiltestimate}
+ S_t(g)\le S_{t/2}(I)
+ \exp\left(\frac{D_nt}{2}-\frac{J(g)}{4D_nt}\right).
+\end{equation}
+For a complex matrix $A$ write $U_A(x)=\exp(\re\tr(A(x-I)))$.
+Its exponential second derivative divided by $U_A$ in direction
+$X$ is
+$(\re\tr(AxX))^2+\re\tr(AxX^2)$. By Cauchy--Schwarz,
+$\Delta U_A\le D_n(1+\|A\|^2) U_A$.
+Integration by parts and the initial value therefore give
+$\int S_s U_A\,\dd\mu\le e^{D_n(1+\|A\|^2)s}$.
+Also $S_s(x)\le S_s(I)$ by Cauchy--Schwarz in the half-time
+product formula. Since $U_A(gx)U_{-Ag}(x)=U_A(g)$, the arithmetic
+and geometric mean inequality gives
+\[
+ 2\sqrt{U_A(g)} S_s(x)S_s(gx)
+ \le S_s(I)\big(S_s(gx)U_A(gx)+S_s(x)U_{-Ag}(x)\big).
+\]
+Integrate, using $\|Ag\|=\|A\|$, and take $A=(g^*-I)/(4D_ns)$.
+As $\|g-I\|^2=2J(g)$, this proves \eqref{eq:tiltestimate} for
+$t=2s$. Together the estimates give $t^{-q}P_t(a,x)\to0$
+locally uniformly for $a\ne x$, for every integer $q\ge0$.
+
 \section*{Scope and checks}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/README.md}{Lean~4 development}
-at revision \texttt{59a224e} proves the strict mean comparison on
-both families of segments. The
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/IndexedStatement.lean}{indexed statement}
-includes the defining probability sums. The argument for
-$\E L_1<1$ in every degree $n\ge4$ is the specialization
-$j=1$. The
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/CycleStatement.lean}{projection theorem}
-gives both signs and the equality case of Theorem~\ref{thm:main}
-for the normalized Gaussian determinant.
 
-For all $n\ge2$, $0<D<1$, $T>0$ and $j\in\Z$, the
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/IntegerStatement.lean}{integer statements}
-use the differentiated tails in their original indexing.
-The proof establishes existence, uniqueness, full support and
-integrability of the law, the mixed identity, the action of a
-period and inversion on the masses, and the integral formulas
-in Corollary~\ref{cor:integer}. The
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/59a224e88c354c4a53c1ce53aa4579401212cfd7/lean/SharpStatement.lean}{sharp limits}
-include Corollary~\ref{cor:total} and the pointwise limits of the
-normalized coefficient and its derivative in
-Proposition~\ref{prop:tilt}. The uniform error estimates in
-that proposition are analytic.
+The accompanying sources use Lean and mathlib 4.32.2. The proof
+revision is \texttt{0ba7b13fb840} in the project
+\begin{center}
+\url{https://github.com/chcaru/heat-kernel-monotonicity/}
+\end{center}
+Start with \texttt{FirstFootStatement.conclusion}
+and \texttt{KernelStatement.main}. The following files in
+\texttt{lean/} expand the statements used at successive steps.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Result\\
+\midrule
+\texttt{FirstFootStatement.lean} & The law and $\E L_1<1$ for $n\ge4$, $T>0$\\
+\texttt{IndexedStatement.lean} & The left segments in \eqref{eq:whole}\\
+\texttt{CycleStatement.lean} & Both signs, equality at the middle, \eqref{eq:physical}\\
+\texttt{IntegerStatement.lean} & Every integer winding and Corollary~\ref{cor:integer}\\
+\texttt{SharpStatement.lean} & Reflected law, limits and Corollary~\ref{cor:total}\\
+\texttt{MatrixStatement.lean} & Length and logarithm comparisons\\
+\texttt{SpectralStatement.lean} & Poisson identity and rise for the series\\
+\texttt{HeatStatement.lean} & Existence and uniqueness in character moments\\
+\texttt{CentralStatement.lean} & Group values and derivatives on the edges\\
+\texttt{GeometricStatement.lean} & Proposition~\ref{prop:geometric} with arbitrary pole strength\\
+\texttt{KernelStatement.lean} & Proposition~\ref{prop:construction}, \eqref{eq:diaglimit} and \eqref{eq:tiltestimate}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-Lean proves the zero theorem for two turns of arbitrary
+The mean theorem starts with the differentiated tails. It includes
+existence, uniqueness, full support and integrability of the law,
+the mixed identity and the action of a period and inversion on
+the masses. Lean proves the zero theorem for two turns of arbitrary
 multiplicities and obtains the initial velocities by majorization.
 It uses the central contour graph and nonnegative two-row minors
 at positive integer powers in Proposition~\ref{prop:foldkernel}.
 It proves \eqref{eq:spread} and the first-edge comparison
 \eqref{eq:interior}, including the transfer to \eqref{eq:wrap},
 absolute convergence, lattice and Weyl symmetries, inversion
-and strict interior minimality. The identification with group
-heat, the geodesic interpretation, the asymptotics for the moving
-zero and the sharp margin of Appendix~\ref{sec:sharpmargin}
-use the analytic arguments. The audited declarations use only
-propositional extensionality, classical choice and quotient
-soundness. A fresh kernel replay passed.
+and strict interior minimality. The sharp limits include the
+pointwise limits of the coefficient and its derivative in
+Proposition~\ref{prop:tilt}.
 
-Scripts check the probabilities, adjacent minor, mixed derivative,
+The group theorem constructs the kernel from the series, proves
+Weyl integration and gives a rising unit-speed exponential for
+every $n\ge4$ and $t>0$. It compares lengths on every subsegment
+with the integral of speed of piecewise $C^1$ competitors, and
+proves uniqueness of the shortest logarithm before the terminal
+wall. The generator is the sum of exponential second derivatives
+for the negative-trace metric. Its identification with the
+abstract Laplace--Beltrami operator, the alternative Peter--Weyl
+argument, the moving-zero asymptotics, the uniform remainder
+estimates in Proposition~\ref{prop:tilt} and
+Appendix~\ref{sec:sharpmargin} are outside the formal proof.
+
+After fetching the mathlib cache as in \path{lean/README.md},
+run the two audits from the project root.
+\begin{verbatim}
+python verify/check_first_foot.py --fresh
+python verify/check_matrix_heat.py --fresh
+\end{verbatim}
+The first checks 2,615 named results and 85 reader statements.
+The second adds 279 named results and 14 reader statements.
+A separate dependency check walks the kernel expressions starting
+at all 10,185 declarations in the two libraries, including private
+and generated ones. The only axioms reached are propositional
+extensionality, classical choice and quotient soundness. The
+option \texttt{--fresh} also replays each library and its imports
+in an empty Lean environment.
+
+Scripts in \texttt{verify/} check the probabilities, adjacent minor, mixed derivative,
 \eqref{eq:split}, phases, residues, drift, folded weights, blocks
 and examples. They check the exact amplitude in
 Proposition~\ref{prop:tilt} on all 77 labels in degrees two through
@@ -3235,17 +3948,26 @@ character and lift series at $T=n$ without controlling truncation
 or quadrature errors. A separate ball
 arithmetic check in 125 determinant rows tests 355 bounds from
 Appendix~\ref{sec:sharpmargin} and 1420 successive coefficient
-comparisons. The proofs use none of these computations.
-We leave the uncorrected mixed derivative away from projections open.
-
-AI generated the arguments, text and checks. This draft awaits independent peer review.
+comparisons. With explicit tails,
+\path{check_heat_normalization.py}
+compares 42 absolute values from the lattice and character sums.
+\path{check_projection_mean.py}
+compares the differentiated CDF with independent derivatives of
+the two series in 16 cases, including a strict deficit below
+$1.4\cdot10^{-6}$. The proofs use none of these computations.
+The strict segment bounds here concern the Gaussian-corrected
+profile. For instance at $n=6$, $T=12$, $j=2$, $D=1/5$ the
+uncorrected mixed derivative lies between $0.06025$ and $0.06026$,
+although the corrected one is negative.
 
 \begin{thebibliography}{99}
 \bibitem{ACMM} D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and
-A.~Mas, \emph{Pointwise monotonicity of heat kernels}, \arxiv{1807.11072}.
+A.~Mas, \emph{Pointwise monotonicity of heat kernels},
+Rev. Mat. Complut. \textbf{36} (2023), 207--220. \arxiv{1807.11072}.
 \bibitem{BM} A.~Burchard and \'A.~D.~Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and
-counterexamples}, \arxiv{2502.08212}.
+counterexamples}, Trans. Amer. Math. Soc. \textbf{378} (2025),
+6203--6225. \arxiv{2502.08212}.
 \bibitem{M} C.~Caruso, \emph{A strict mixed derivative of the heat
 kernel on $\SU(n)$}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-mean.pdf}{revision \texttt{0d11ce1}}.
@@ -3272,10 +3994,19 @@ the zeros of circle heat determinants}, research draft (2026),
 \bibitem{WA} C.~Caruso, \emph{A heat kernel test for beta scale mixtures},
 research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9e366dc403eebf484aee382ab6c527c05f9c468e/paper/winding-averages.pdf}{revision \texttt{9e366dc}}.
+\bibitem{Order} C.~Caruso, \emph{Total positivity of the edge law
+and a Hessian inequality on $\SU(n)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/b247a1b266e551366300ab0143bf7ffc42611357/paper/su-order.pdf}{revision \texttt{b247a1b}}.
 \bibitem{Dy} A.~Dyachenko, \emph{Hurwitz matrices of doubly infinite series},
 \arxiv{1608.04440}.
+\bibitem{Et} P.~Etingof, \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=244}{\emph{Lie Groups and Lie Algebras}},
+lecture notes, MIT OpenCourseWare, 2024.
 \bibitem{Maher} D.~G.~Maher, \emph{Wrapping Brownian motion and
 heat kernels I: compact Lie groups}, \arxiv{1005.4746}.
+\bibitem{Me} P.-L.~M\'eliot, \emph{The cut-off phenomenon for Brownian
+motions on symmetric spaces of compact type}, \arxiv{1210.0480}.
+\bibitem{Ne} R.~Neel, \emph{The small time asymptotics of the heat
+kernel at the cut locus}, \arxiv{math/0605700}.
 \bibitem{PS} G.~P\'olya and I.~J.~Schoenberg,
 \href{https://msp.org/pjm/1958/8-2/pjm-v8-n2-p11-s.pdf}{\emph{Remarks on de la Vall\'ee Poussin means and convex conformal maps of the circle}},
 Pacific J. Math. \textbf{8} (1958), 295--334.

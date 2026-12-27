@@ -1,9 +1,10 @@
 % Build from paper/ with pdflatex, twice.
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Where the heat kernel can increase at short times},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={Where the heat kernel can increase at short times on compact symmetric spaces},pdfauthor={Chris Caruso}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -24,6 +25,9 @@
 \begin{document}
 \title[Short-time rises on symmetric spaces]{Where the heat kernel can increase at short times on compact symmetric spaces}
 \author{Chris Caruso}
+\date{December 2026}
+\thanks{AI generated the arguments, text and accompanying verification code.
+This preprint has not undergone independent peer review.}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
 \subjclass[2020]{Primary 58J35, 35K08. Secondary 53C35, 22E30}
@@ -35,7 +39,7 @@ cut locus, midpoint, restricted roots}
 
 \begin{abstract}
 On a simply connected compact Riemannian symmetric space the heat
-kernel decreases strictly along each fixed minimizing segment from
+kernel decreases strictly along each fixed nonconstant minimizing segment from
 the pole at all sufficiently small times. The time bound can depend
 on the segment. On a maximal flat we locate every short-time rise
 near one of finitely many points and give a necessary and sufficient
@@ -68,6 +72,10 @@ down to time zero. Nevertheless, on $\SU(n)$ with $n\ge4$ there
 are failures at every positive time \cite{CG}. We determine
 where all small-time failures lie and how large they can be.
 The proof below is independent of that all-time result.
+The distinction is already visible in degree four. To keep
+seeing a rise as the time tends to zero, one must vary the
+direction. Even in an optimal direction the interval of increase
+shrinks on the scale $t^3$ in the unit parametrization.
 
 \subsection{A finite test}
 Use the tangent space $V$ of a maximal flat at $o$ and identify
@@ -282,7 +290,9 @@ $\alpha(x)=0$ for all active roots, since these give the same
 endpoint and length. Their differences span $N$. The invariant
 probability has full support. Thus the Hessian of the right side
 of \eqref{eq:blow} is strictly positive on $N$, being one fourth
-of the covariance under an everywhere positive tilt. By compactness
+of the covariance under an everywhere positive tilt. The covariance depends continuously on $p,w$ by the smooth
+orbit parametrization above. Compactness of the parameter balls
+and the unit sphere in $N$ now gives
 \begin{equation}\label{eq:stiff}
  \nabla_N^2 G_t(p+z)\ge c I/t^2,\qquad z\in N,\quad |z|\le t .
 \end{equation}
@@ -372,9 +382,12 @@ term into Lemma~\ref{lem:loss}. Since $\nabla_N G_t(p)=0$,
  R_t(p)&=\ip{a}{b_q(t)}-|a|^2/(2t)+O(|a|^2). \label{eq:quadratic}
 \end{align}
 The second formula follows from \eqref{eq:face}, which also gives
-$b_q(t)=B_q+O(t)$. At every time $R_t(q)=0$. If $b_q(t)\ne0$,
-taking $a$ a small positive multiple of it gives a rise by smoothness
-at that time. For small $t$ the two bounds imply the localization
+$b_q(t)=B_q+O(t)$. At every time $R_t(q)=0$, since $q\in N$.
+If $b_q(t)\ne0$,
+taking $a$ a small positive multiple of it gives $R_t(q+a)>0$
+by smoothness and $\nabla_N G_t(q+a)=0$. By continuity the
+radial derivative is then positive also at interior points
+sufficiently close to the endpoint. For small $t$ the two bounds imply the localization
 of Theorem~\ref{thm:test} even with $R_t\ge0$ and $x\ne0$.
 When every $b_q(t)$ vanishes, only the feet and zero can have
 $R_t=0$. This proves Theorem~\ref{thm:test}. Completing the square
@@ -416,6 +429,30 @@ uniformly for bounded $s\ge0$,
 This follows from \eqref{eq:quadratic} and \eqref{eq:accel}.
 The limiting slope at the endpoint is positive precisely inside
 the ball of center $B_q$ and radius $|B_q|$ in $T$.
+Figure~\ref{fig:window} shows how the slope and width combine.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[black!10] (0,0)--(0,1.8)--(4.5,0)--cycle;
+  \draw[->] (-.27,0)--(6.4,0) node[right] {$s=(1-r)/t^3$};
+  \draw[->] (0,-.7)--(0,2.38);
+  \node[above left] at (.02,2.10) {$\lim_{t\downarrow0} f'(1-t^3s)/t$};
+  \draw[very thick] (0,1.8)--(5.85,-.54);
+  \draw (-.075,1.8)--(.075,1.8);
+  \node[left] at (-.04,1.8) {$a$};
+  \draw (4.5,-.065)--(4.5,.065);
+  \node[below] at (4.5,-.06) {$a/\kappa_q$};
+  \node[below left] at (0,-.025) {$0$};
+  \node at (1.36,.52) {$a^2/(2\kappa_q)$};
+  \node[above right] at (2.65,.96) {$a-\kappa_q s$};
+\end{tikzpicture}
+\caption{The endpoint is at $s=0$.
+For $a=\ip{\xi}{B_q}-|\xi|^2/2>0$ the graph shows the limit
+of $f'(1-t^3s)/t$. The shaded area gives the coefficient of
+$t^4$ in the logarithmic gain.}
+\label{fig:window}
+\end{figure}
 
 For $R_t(y)>0$, integration of \eqref{eq:accel} gives
 \begin{equation}\label{eq:gain}
@@ -464,8 +501,11 @@ coordinates vanish. This point is in the relative interior.
 Tangent variations shift the extreme coordinates together by $u$,
 the other coordinates individually by $v_i$, with $mu+\sum v_i=0$.
 
-In \eqref{eq:B} the positive roots are pairwise differences with
-multiplicity two. For each middle coordinate the derivative of
+In the normalization of \eqref{eq:B} the restricted roots are
+\emph{half} the pairwise differences, with multiplicity two.
+Indeed the Jacobi curvature eigenvalue on the $ij$ plane is
+$(x_i-x_j)^2/4$ for the bi-invariant metric.
+For each middle coordinate the derivative of
 $\log A_q$ in such a variation is
 \[
  \left[\frac{m}{2\pi}(p/s-s/p)-\frac m2\cot(\pi s/m)\right](u-v_i)
@@ -510,19 +550,51 @@ minimizing and its single minimum satisfies
 This explains why a mesh of fixed directions misses the effect
 at sufficiently short times. The case $m=n-1$ is the edge from
 the first to the second nonidentity central element studied in
-\cite{CG,FE}. That edge works at every positive time with a
+\cite{CG,FE,PR}. That edge works at every positive time with a
 suitable displacement. Restricting to this edge loses a factor
 of order $n$ in the best short-time logarithmic derivative as
 $n$ increases.
 
-\section*{Scope and disclosure}
-The finite test is a small-time result. No time cutoff uniform in
+\subsection{Checks on the scale of the rise}
+The proofs use no numerical bounds. As a separate check, use
+$(n,m)=(4,3),(6,3),(6,5),(8,4),(8,6)$ and
+$t=1/100,1/500,1/2500$. Put $A=|B_q|^2/2$,
+$W=t^3 A/\kappa_q$, $J=t^4 A^2/(2\kappa_q)$.
+In turns, round $tmh_m/(4\pi^2)$ down to a multiple $b$ of
+$10^{-60}$. The middle turns are $b$ and the top turns are
+$(1-(n-m)b)/m$, with one bottom turn a unit below the top.
+Thus the turns sum to zero exactly and the endpoint is on the cut. With $w$ obtained by rounding $W$ down
+in the same way and $r_\pm=1-w(1\mp6t)$, all fifteen cases give
+\[
+ \begin{gathered}
+ f'(r_-)<0<f'(r_+)<f'(1),\qquad
+ f(1)>\max\{f(r_-),f(r_+)\},\\
+ \left|\frac{f'(1)}{tA}-1\right|<2t,\qquad
+ \left|\frac{f(1)-f(r_+)}{J}-1\right|<6t .
+ \end{gathered}
+\]
+These are sample inequalities, including a bracket for a
+stationary point. They require no assumption about the
+small-time cutoff of the theorems.
+
+The interval calculation in \path{verify/check_short_rises.py}
+from the \href{https://github.com/chcaru/heat-kernel-monotonicity/}{companion repository}
+(revision \texttt{0ba7b13fb840}) uses the confluent Gaussian sum
+of \cite[Appendix~C]{PR}. Add one turn to the bottom angle and
+use total winding $-1$. Within each coincident cluster the
+directional derivative is unchanged on averaging the velocities,
+by permutation invariance. When differentiating the numerator
+with that common velocity only the highest derivative column
+survives, since each lower one gives a duplicate column.
+The sine denominator is differentiated separately. Bounding
+each omitted column by a polynomial times a Gaussian and using
+the determinant expansion encloses both tails. A
+second calculation, \path{verify/audit_short_rises.py},
+uses two shells and finite differences as diagnostics only.
+
+The finite test is a small-time result. No cutoff uniform in
 degree is asserted. The connected midpoint orbit is essential to
 the argument as given. Quotients can have several competing orbits.
-The estimates are analytic. Artificial intelligence contributed
-substantially to the proofs, verification and writing, including
-generation of this draft. The results have not undergone independent
-peer review.
 
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
@@ -541,6 +613,9 @@ on $\SU(n)$}, research draft (2026),
 convolution approximation of the heat kernel}, \arxiv{1607.05152}.
 \bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat
 kernel at the cut locus}, \arxiv{math/0605700}.
+\bibitem{PR} C.~Caruso, \emph{A mixed derivative of heat on all consecutive
+central edges of $\SU(n)$}, preprint (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-projections.pdf}{revision \texttt{9264392}}.
 \bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
 compact symmetric spaces}, \arxiv{2204.11984}.
 \end{thebibliography}
