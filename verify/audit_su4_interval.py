@@ -14,18 +14,18 @@ from sympy import Poly, ZZ, symbols
 WIDTH = 8
 
 
-def rows():
+def rows(width=WIDTH):
     # Shift all four exponents by 5. Homogeneity undoes the shift.
     z = symbols("z")
     one = Poly(1, z, domain=ZZ)
-    h = [one] + [one*0] * (WIDTH + 1)
+    h = [one] + [one*0] * (width + 1)
     for k in (4, 16, 0, 0):
         for i in range(1, len(h)):
             h[i] += h[i-1] * (one * z**k)
     h.extend([one*0, one*0])  # h[-1] and h[-2]
     result = defaultdict(Counter)
     count = 0
-    for c, b, a in combinations_with_replacement(range(WIDTH), 3):
+    for c, b, a in combinations_with_replacement(range(width), 3):
         # Jacobi-Trudi for the three nontrivial rows.
         chi = (h[a] * (h[b] * h[c] - h[b+1] * h[c-1])
                - h[a+1] * (h[b-1] * h[c] - h[b+1] * h[c-2])
@@ -38,7 +38,7 @@ def rows():
             assert mult > 0
             result[p][power - 5*(a+b+c)] += d * int(mult)
         count += 1
-    assert count == comb(WIDTH + 2, 3) and result.pop(0) == {0: 1}
+    assert count == comb(width + 2, 3) and result.pop(0) == {0: 1}
     assert min(result) == 15 and min(p for p in result if p != 15) == 20
     assert all(row[-k] == value for row in result.values() for k, value in row.items())
     print(count, "characters,", len(result), "nonconstant Casimir levels")
