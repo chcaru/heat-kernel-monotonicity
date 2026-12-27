@@ -172,6 +172,10 @@ the symmetry boundary, even when $j$ grows with $n$.
 Thus for $n\ge4$ there is no positive time at which
 heat decreases along every minimizing segment from the identity.
 At the projection itself the dilation derivative vanishes.
+The ray can depend on time. In degree four, one explicit ray
+works for every $t\ge3/2$. On its final fortieth the minimum
+moves strictly toward the pole as $t$ increases
+(Proposition~\ref{prop:ray4}).
 Appendix~\ref{sec:comparison} gives the first-edge construction
 directly in terms of the traceless lattice sum on the open segment.
 Sections~\ref{sec:spectral}--\ref{sec:length} there give the
@@ -3354,7 +3358,137 @@ $C(1+q+|u_j|)^{n-1+r}\exp(-T(q-|u_j|)^2)$, with $C$ the sum
 of absolute polynomial coefficients after differentiation.
 The ratios of these bounds decrease. Both enclosures of each
 value agree to the digits shown above.
-This example plays no role in the analytic or formal proof.
+This example is independent of the general proof.
+
+\subsection{A moving minimum on a fixed ray}\label{sec:ray4}
+The two values above can also be separated by a short calculation
+with just the first ten characters and an explicit remainder. It gives
+a ray independent of time on a half-line of physical times.
+
+\begin{proposition}\label{prop:ray4}
+Keep $u=(-1,11,-5,-5)/16$ and put
+$k_t(s)=K_t(\diag(e^{2\pi i s u_l}))$. For each $t\ge3/2$
+the restriction to $[39/40,1]$ is strictly convex, with a unique
+critical point $s_*(t)$ in $(39/40,199/200)$. Moreover,
+\[
+ s_*'(t)<0,\qquad
+ k_t'(s)>\frac1{2000}e^{-15(t-3/2)/4}
+                    \quad(199/200\le s\le1).
+\]
+At $t=3/2$ the minimum lies to the right of $99/100$.
+\end{proposition}
+
+\begin{proof}
+Write $v=e^{-(t-3/2)/4}$, $q=e^{-3/8}$ and
+$f(s,v)=v^{-15}(k_t(s)-1)$. Each nontrivial character of Casimir $c_\lambda$
+has weight $d_\lambda q^p v^{p-15}$ with $p=4c_\lambda$.
+Use $z=e^{\pi i s/8}$ and put
+\[
+ X=z^{-1}+z^{11}+2z^{-5},\qquad
+ Y=z^{10}+z^{-10}+2(z^6+z^{-6}).
+\]
+These are the characters of the defining representation and its
+second exterior power.
+The sum in $f$ of widths one and two is
+$P(s,v)=\sum_p v^{p-15}U_p(s)$. The table gives the six
+levels, pairing conjugates. The identities follow by expanding
+the Schur determinants (or multiplying exterior characters).
+\[
+\begin{array}{r l r r r}
+\toprule
+p & q^{-p}U_p & a_p & b_p & d_p\\
+\midrule
+15&8\re X&6131&287054&2765\\
+20&6Y&-3686&124481&576\\
+32&15(|X|^2-1)&289&-14554&113\\
+36&20\re(X^2-Y)&-61&3061&26\\
+39&40\re(XY-\overline X)&-16&-1087&36\\
+48&20(Y^2-|X|^2)&1&-49&1\\
+\bottomrule
+\end{array}
+\]
+Here $a_p,b_p$ are the floors of $10^6U_p'(1),10^6U_p''(1)$,
+and $10^3\sup_s|U_p'''(s)|<d_p$. To check the integers, replace
+each real Fourier mode $\re z^k$ for derivative $r=1,2$ by
+$(k\pi/8)^r\cos((k+4r)\pi/8)$. For the third use $|k\pi/8|^3$
+after collecting equal powers. For $\pi,q$ and $\cos(l\pi/8)$,
+$l=1,2,3$, use respectively the lower bounds
+\[
+ 3.1415926,\quad 0.6872892787,\quad
+ 0.92387953,\quad 0.70710678,\quad 0.38268343,
+\]
+each with error below one unit of the last place. These follow
+from Machin's formula, the alternating exponential series through
+degrees nine and ten, and the half-angle identities.
+
+For the remainder $R=f-P$, set $A_L=4.4L$ and
+$M_L=\sum_{\lambda_1=L}d_\lambda^2 q^{4c_\lambda}$.
+Each column of a Schur tableau contributes to the power of $z$
+a subset sum of $-1,11,-5,-5$, of modulus at most $11$.
+Thus $A_L$ bounds its angular frequency. The width-three
+sums of squared dimensions at $p=55,60,63,64,71,84$ are
+$2592,4096,800,4050,7200,2500$, respectively, by the dimension
+product. This gives $M_3<4\cdot10^{-6}$. For $L\ge4$ use
+\[
+ M_L\le (L+1)^2 (L+3)^{12}q^{2L(L+6)}/324^2 .
+\]
+Indeed the three adjacent differences of the shifted exponents
+sum to $L+3$, so their product is at most $(L+3)^3/27$.
+Each of the three other differences is at most $L+3$ and the
+dimension denominator is $12$. Also $p\le 4L(L+4)$ since
+$\sum_i(\lambda_i-\bar\lambda)^2\le
+\sum_i(\lambda_i-L/2)^2\le L^2$ and the linear part is at most $4L$.
+
+Multiply the bounds for $M_L$ by $A_L$, $A_L^2$ and
+$4L(L+4)A_L$ respectively. From width four on, their ratios
+are bounded by $(5/4)^3(6/5)^2(8/7)^{12}q^{30}<1/1000$.
+Summing gives, uniformly for $0<v\le1$,
+\[
+ |R_s|<0.00006,\qquad |R_{ss}|<0.0008,\qquad
+ |v^{-4}R_{sv}|<0.006 .
+\]
+In the last bound the powers of $v$ are $p-20$. The series
+and the derivatives used here extend to $v=0$.
+
+Write $h=1-s\in[0,1/40]$. The table gives
+$P_{ss}(1,v)>0.270$ and $|P_{sss}|<3.6$, hence
+$f_{ss}>0.270-3.6h-0.0008>1/6$.
+For $v^{-4}P_{sv}$ the leading term is $5U_{20}'(s)$.
+For $p>20$ the sums of $(p-15)$ times the bounds on
+$|U_p'(1)|,|U_p''(1)|,\sup|U_p'''|$ are below
+$0.0067,0.34,3.4$, respectively. Taylor's theorem gives
+\[
+ v^{-4}f_{sv}
+ <5(-0.00368-0.124h+0.29h^2)
+    +0.0067+0.34h+1.7h^2+0.006<-1/200 .
+\]
+It remains to test $f_s$ on two opposite sides of the rectangle.
+At $v=0$ only $U_{15}$ remains, giving
+$f_s(39/40,0)<0.00614-0.287/40+1.4/40^2<0$.
+At $v=1$ the table gives
+$0.00265<P_s(1,1)<0.00267$ and $0.398<P_{ss}(1,1)<0.4$.
+Thus
+\[
+\begin{aligned}
+ f_s(199/200,1)&>0.00265-0.4/200-1.8/200^2-0.00006>1/2000,\\
+ f_s(99/100,1)&<0.00267-0.398/100+1.8/100^2+0.00006<0 .
+\end{aligned}
+\]
+Since $f_s$ increases in $s$ and decreases in $v$, this proves
+the bounds and uniqueness. Implicit differentiation gives
+$s_*'(t)=v f_{sv}/(4 f_{ss})<0$ at the minimum.
+\end{proof}
+
+The limit of $s_*(t)$ as $t\to\infty$ is the unique zero
+of $(\re X)'$ on $[39/40,1]$. The rational check
+\path{verify/check_su4_interval.py} also computes the first ten
+characters by interlacing rows. A separate check
+\path{verify/audit_su4_interval.py} uses Jacobi--Trudi through
+width seven and interval arithmetic on sixteen equal strips in
+$s$, bounding each positive power of $v$ by $[0,1]$ after
+collecting the terms of equal Casimir. It encloses $s_*(3/2)$
+between $0.993431899454$ and $0.993431899455$, and its limiting
+position between $0.979851165330$ and $0.979851165331$.
 
 \section{An independent evaluation on the edge}\label{sec:example}
 
@@ -3934,6 +4068,8 @@ File & Result\\
 \texttt{CycleStatement.lean} & Both signs, equality at the middle, \eqref{eq:physical}\\
 \texttt{IntegerStatement.lean} & Every integer winding and Corollary~\ref{cor:integer}\\
 \texttt{SharpStatement.lean} & Reflected law, limits and Corollary~\ref{cor:total}\\
+\texttt{GapStatement.lean} & Strict ordering of velocities and growth of gaps\\
+\texttt{ArcStatement.lean} & Terminal comparison and ranking of reflected arcs\\
 \texttt{MatrixStatement.lean} & Length and logarithm comparisons\\
 \texttt{SpectralStatement.lean} & Poisson identity and rise for the series\\
 \texttt{HeatStatement.lean} & Existence and uniqueness in character moments\\
@@ -3970,7 +4106,8 @@ generator and checks the distance against mathlib's infimum of
 curve lengths. The operator is defined by the displayed formula
 in Section~\ref{sec:coordinate}. The alternative Peter--Weyl
 argument, the moving-zero asymptotics, the uniform remainder
-estimates in Proposition~\ref{prop:tilt} and
+estimates in Proposition~\ref{prop:tilt},
+the degree-four example of Section~\ref{sec:ray4} and
 Appendix~\ref{sec:sharpmargin} are outside the formal proof.
 
 After fetching the mathlib cache as in \path{lean/README.md},
@@ -3992,6 +4129,10 @@ option \texttt{--fresh} also replays each library and its imports
 in an empty Lean environment. The last command checks direct
 references in the proof terms, including the route from the
 geodesic theorem back to the mean bound.
+For a further check, \path{verify/EXTERNAL.md} describes the
+replay of all fourteen reader files with Lean4Lean and the
+export of their proofs and the three libraries to the Rust
+type checker Nanoda.
 
 Scripts in \texttt{verify/} check the probabilities, adjacent minor, mixed derivative,
 \eqref{eq:split}, phases, residues, drift, folded weights, blocks

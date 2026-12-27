@@ -31,6 +31,8 @@ CHECKS = {
         "check_su_feet_characters",
         "check_reflected_kernels",
         "check_radial_values",
+        "check_su4_interval",
+        "audit_su4_interval",
         "check_heat_normalization",
         "check_projection_mean",
         "check_phase_margin",

@@ -78,7 +78,7 @@ from $2D/n$ to $D$. The negative of the signed interval mass is
 $M=(2j-1+2D)T-nq$. This gives the explicit coefficient $M$ in
 the contour estimate [(36)](../paper/su-projections.pdf#page=19).
 
-[Theorem E.1](../paper/su-projections.pdf#page=43) determines the
+[Theorem E.1](../paper/su-projections.pdf#page=45) determines the
 largest possible replacement $B$ for $M$ at each time.
 
 $$
@@ -135,6 +135,8 @@ python verify/check_su_feet_bounds.py
 python verify/check_su_feet_characters.py
 python verify/check_reflected_kernels.py
 python verify/check_radial_values.py
+python verify/check_su4_interval.py
+python verify/audit_su4_interval.py
 python verify/check_heat_normalization.py
 python verify/check_projection_mean.py
 python verify/check_phase_margin.py
@@ -235,7 +237,7 @@ The group theorem can now be read in five ways.
   `equation` and `laplacian` expand the point-source problem and
   the divergence formula. `lengths` computes mathlib's Riemannian
   distance on the segment, and `any_solution` excludes nonincrease
-  from any one pole. See [Appendix F.1](../paper/su-projections.pdf#page=47).
+  from any one pole. See [Appendix F.1](../paper/su-projections.pdf#page=49).
 
 - [KernelStatement.main](../lean/KernelStatement.lean) constructs
   the unique classical solution in matrix coordinates for normalized
@@ -243,7 +245,7 @@ The group theorem can now be read in five ways.
   on a unit-speed minimizing segment from every pole. Its source
   condition tests against all continuous functions. A competing
   solution need not be positive or conjugation-invariant.
-  [Appendix F](../paper/su-projections.pdf#page=45) proves existence,
+  [Appendix F](../paper/su-projections.pdf#page=47) proves existence,
   uniqueness, the exact leading diagonal constant and a Gaussian
   upper bound that implies locally uniform off-diagonal decay.
 
@@ -280,6 +282,43 @@ $u=(-1,11,-5,-5)/16$. The values along the same minimizing
 exponential at $s=199/200$ and $999/1000$ are approximately
 $0.980141904774616$ and $0.980147722870810$, respectively.
 These are absolute densities for Haar probability.
+
+### A fixed ray and a moving minimum
+
+For this same $u$, [Proposition C.7](../paper/su-projections.pdf#page=42)
+gives a lower bound for the whole final half percent of the segment.
+If $k_t(s)=K_t(\operatorname{diag}(e^{2\pi i s u_l}))$, then
+$$k_t'(s)>\frac{e^{-15(t-3/2)/4}}{2000},\qquad 199/200\le s\le1,\quad t\ge3/2.$$
+Here $s$ is the fraction of the length. On $[39/40,1]$ the profile
+is strictly convex and the unique critical point moves strictly toward
+the pole as $t$ increases. The assertion concerns this last part of
+the segment. No uniqueness claim is made on $[0,1]$.
+
+The [exact calculation](../verify/check_su4_interval.py) verifies the
+six low Casimir levels in two ways, using products of exterior characters
+and interlacing rows. Rational enclosures at the endpoint and a third
+derivative bound suffice. The [interval calculation](../verify/audit_su4_interval.py)
+starts from 120 Jacobi–Trudi determinants with width below eight. It
+groups terms at each Casimir before varying $v=e^{-(t-3/2)/4}$ over
+$[0,1]$. Each of the 16 strips covers the entire time range. With
+$f(s,v)=v^{-15}(k_t(s)-1)$ it checks $f_{ss}>1/6$ and
+$v^{-4}f_{sv}<-1/200$, using the continuous extensions at zero. The
+tail bound for both derivatives and $f_s$ is below $3.2\cdot10^{-17}$.
+
+| Time | Lower bound for the minimizing fraction | Upper bound |
+|---|---:|---:|
+| $3/2$ | 0.993431899454 | 0.993431899455 |
+| $2$ | 0.988448362079 | 0.988448362080 |
+| $3$ | 0.982668879198 | 0.982668879199 |
+| $5$ | 0.980093987330 | 0.980093987331 |
+| $10$ | 0.979851636131 | 0.979851636132 |
+| Limit as $t\to\infty$ | 0.979851165330 | 0.979851165331 |
+
+The last row is the zero of the derivative of the first nonconstant
+character contribution on this interval. The fixed-ray calculation is
+separate from the Lean theorem for every time and degree.
+
+### Computing the law directly
 
 The [direct mean check](../verify/check_projection_mean.py)
 computes the mean from the differentiated tails and compares

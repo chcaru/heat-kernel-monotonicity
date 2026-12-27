@@ -51,6 +51,35 @@ def panels(log):
     return {int(n): literal_eval(data) for n, data in rows}
 
 
+def degree_four(logs):
+    from check_su4_interval import TABLE
+
+    tex = read(ROOT / "paper/su-projections.tex")
+    proof = tex.split(r"\label{prop:ray4}", 1)[1].split(r"\section{", 1)[0]
+    rows = re.findall(r"^(\d+)&[^&\n]+&(-?\d+)&(-?\d+)&(\d+)\\\\", proof, re.M)
+    expected = [(p, *values) for p, values in TABLE.items()]
+    check([tuple(map(int, r)) for r in rows] == expected, "SU(4) derivative table")
+    check("2592,4096,800,4050,7200,2500" in proof, "SU(4) width-three masses")
+    print("SU(4) derivative bounds at all six Casimir levels agree")
+    if logs:
+        exact = read(logs / "check_su4_interval.log").replace("\r\n", "\n")
+        audit = read(logs / "audit_su4_interval.log").replace("\r\n", "\n")
+        observed = re.findall(r"^(\d+) +(-?\d+) +(-?\d+) +(\d+)$", exact, re.M)
+        check([tuple(map(int, r)) for r in observed] == expected, "SU(4) exact bounds")
+        locations = re.findall(
+            r"^t= *(\S+) +(0\.\d+) < minimum location < (0\.\d+)$", audit, re.M
+        )
+        check([r[0] for r in locations] == ["1.5", "2", "3", "5", "10", "infinity"],
+              "SU(4) times")
+        records = read(ROOT / "results/su-projections.md")
+        check(all(f"| {lo} | {hi} |" in records for _, lo, hi in locations),
+              "SU(4) minimum records")
+        check(all(x in proof for row in (locations[0], locations[-1]) for x in row[1:]),
+              "SU(4) moving minimum")
+        check("16 strips cover" in audit and "120 characters" in audit, "SU(4) cover")
+        print("Both SU(4) minimum brackets and the independent strip count agree")
+
+
 def su(logs):
     center = read(ROOT / "results/su-center.md")
     edge = read(ROOT / "results/su-edge.md")
@@ -375,6 +404,7 @@ if __name__ == "__main__":
     parser.add_argument("--logs", type=Path)
     args = parser.parse_args()
     isolated(args.logs)
+    degree_four(args.logs)
     su(args.logs)
     type_c3(args.logs)
     early_c3(args.logs)
