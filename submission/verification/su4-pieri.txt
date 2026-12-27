@@ -1,0 +1,16 @@
+1771 characters by the exterior-power Pieri rule
+t=1.5, s=199/200, 999/1000 [0.98014190477461596283381638151162 +/- 4.19e-33] [0.98014772287081036385328258144379 +/- 6.59e-34]
+rise in Haar density [5.81809619440101946619993217353e-6 +/- 1.44e-36]
+onset 793675495827 793675495828 units 1e-12 signs [-2.866894983e-14 +/- 2.72e-24] [4.856049207e-16 +/- 4.79e-26]
+equal endpoints 1211212990849 1211212990850 units 1e-12 signs [-7.756863698e-17 +/- 2.18e-27] [1.269756460e-17 +/- 4.72e-27]
+full interval 1534821781936 1534821781937 units 1e-12 signs [-2.054195780e-15 +/- 1.31e-25] [1.810168093e-15 +/- 3.93e-25]
+minimum t=1.5 993431899454 993431899455 units 1e-12 signs [-3.276484219e-13 +/- 3.04e-24] [8.370817232e-14 +/- 7.96e-25]
+minimum t=2 988448362079 988448362080 units 1e-12 signs [-2.618468876e-14 +/- 2.22e-24] [3.100766742e-14 +/- 4.38e-24]
+minimum t=3 982668879198 982668879199 units 1e-12 signs [-1.944514442e-16 +/- 2.81e-26] [1.017675654e-15 +/- 3.24e-25]
+minimum t=5 980093987330 980093987331 units 1e-12 signs [-5.866233296e-19 +/- 1.28e-29] [5.668770395e-20 +/- 3.83e-30]
+minimum t=10 979851636131 979851636132 units 1e-12 signs [-4.043594058e-27 +/- 4.46e-38] [5.672488134e-28 +/- 2.13e-38]
+minimum first mode 979851165330 979851165331 units 1e-12 signs [-4.197204227e-11 +/- 4.12e-21] [4.711617317e-11 +/- 3.56e-21]
+Slope at 199/200 and curvature at the left radius bound [0.000642739941350073128 +/- 4.39e-22] [0.411356594217113644 +/- 3.65e-19]
+560 characters, 188 nonconstant Casimir levels
+All widths through 13 agree with branching and all nonconstant frequencies agree with Jacobi-Trudi.
+Point and coefficient checks passed. These do not certify whole intervals.

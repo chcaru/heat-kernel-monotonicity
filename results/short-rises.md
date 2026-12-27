@@ -352,6 +352,18 @@ are in degrees 89 and 350. A [separate calculation](../verify/audit_su4_ray.py)
 uses local polynomials on 423, 28 and 39 rectangles for the three
 tests, plus antisymmetric perturbation at the repeated pair.
 
+An [additional calculation](../verify/check_su4_pieri.py) recovers the
+characters recursively using the exterior powers of the defining
+representation. Each step removes a column and solves the Pieri rule
+for its highest term. The remaining partitions have smaller height.
+For every width through 13, the integer coefficients match those from
+interlacing. All nonconstant frequencies also match Jacobi–Trudi.
+With all 1,771 characters through width 20 and a tail bound, this
+gives a third check of the two densities at time $3/2$ and the brackets
+for the three times and all six radii in [the accompanying table](su-projections.md#a-fixed-ray-and-a-moving-minimum).
+See the [transcript](../submission/verification/su4-pieri.txt).
+These point checks do not address the intervening times.
+
 For the [order and radius brackets](../verify/check_su4_mellin.py)
 one method differentiates complete symmetric functions and uses the
 upper incomplete gamma function on 4,504 levels.

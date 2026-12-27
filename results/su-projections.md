@@ -292,7 +292,8 @@ $$k_t'(s)>\frac{e^{-15(t-3/2)/4}}{2000},\qquad 199/200\le s\le1,\quad t\ge3/2.$$
 Here $s$ is the fraction of the length. On $[39/40,1]$ the profile
 is strictly convex and the unique critical point moves strictly toward
 the pole as $t$ increases. The assertion concerns this last part of
-the segment. No uniqueness claim is made on $[0,1]$.
+the segment. [Theorem 9.1 of the short-time paper](../paper/short-rises.pdf#page=21)
+extends the analysis to the entire segment and every positive time.
 
 The [exact calculation](../verify/check_su4_interval.py) verifies the
 six low Casimir levels in two ways, using products of exterior characters
@@ -315,8 +316,11 @@ tail bound for both derivatives and $f_s$ is below $3.2\cdot10^{-17}$.
 | Limit as $t\to\infty$ | 0.979851165330 | 0.979851165331 |
 
 The last row is the zero of the derivative of the first nonconstant
-character contribution on this interval. The fixed-ray calculation is
-separate from the Lean theorem for every time and degree.
+character contribution on this interval. An [additional check](../verify/check_su4_pieri.py)
+using exterior powers gives [opposite derivative signs](../submission/verification/su4-pieri.txt)
+at the two bounds in every row, as well as the two densities at time
+$3/2$. The fixed-ray calculation is separate from the Lean theorem for
+every time and degree.
 
 ### Computing the law directly
 
