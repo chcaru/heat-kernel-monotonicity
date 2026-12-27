@@ -1,8 +1,10 @@
 # Paper guide
 
-Research drafts, December 2026. The PDFs in this repository are
-working versions. Publication here records the arguments and code.
-There is no claim of priority or independent peer review.
+December 2026. Start with the [seven-paper submission guide](SUBMISSION.md)
+for the geodesic monotonicity results, exact versions, overlap decisions
+and verification record. This longer catalogue includes independent
+projects and superseded drafts. There is no claim of priority or
+independent peer review.
 
 ## Proposed alphaXiv papers
 
@@ -253,7 +255,10 @@ A separate geometry preprint after independent review. The time
 quantifier is the main point. For every n ≥ 4 and **every** positive
 time, some minimizing geodesic in SU(n) has an interval of increase.
 The proof is analytic by cases. It includes finite arithmetic in
-small degrees, with every estimate in the paper. On SU(2), SU(3),
+small degrees, with every estimate in the paper. A second route
+applies the structural inequality from the [central edge paper](paper/su-projections.pdf)
+at the first projection. The interval computations for the central
+transition are separate from the all-time obstruction. On SU(2), SU(3),
 SO(N) and Sp(r) there is strict decrease at all
 times. In particular SU(4) and its quotient SO(6) give opposite
 answers at each time. Theorem 1.3 gives a unique maximum **in time**
@@ -326,12 +331,16 @@ on both families of segments, the mixed derivative identity for every
 equality case at [every inner projection](lean/CycleStatement.lean).
 The [sharp limits](lean/SharpStatement.lean) include the exact slope
 and ratio ranges. The [interior comparison](lean/README.md#interior-values-along-a-minimal-segment)
-uses the first edge to prove a strict rise at two interior radii in
-traceless turn coordinates, including a
-[direct sum over all traceless shifts](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
-Link the [scope and reproduction guide](lean/README.md)
-in the submission. Ask a reviewer to check the normalization,
-the identification with group heat and the geometric interpretation.
+gives a positive derivative on a whole open interval. The
+[Poisson formula](lean/SpectralStatement.lean) includes all repeated
+eigenvalues. [KernelStatement.main](lean/KernelStatement.lean)
+constructs the unique classical heat kernel in matrix coordinates
+and proves the rise on a unit-speed minimizing exponential from
+every pole. [Appendix F](paper/su-projections.pdf#page=45) includes
+the Weyl integration argument and uniqueness even among signed
+solutions. Link the [scope and reproduction guide](lean/README.md)
+in the submission. Review should address the match to the
+Riemannian conventions, including physical time and arclength.
 
 Retain the [first edge](paper/su-mean.pdf) and the [extension](paper/su-feet.pdf)
 as supporting drafts. Three real exponential tilts now give a single
@@ -345,8 +354,8 @@ separate papers.
 Independent review should check the cancellation in Proposition 2.1,
 the boundary derivative at coincident poles, the real contour in
 Theorem 6.1 and the use of interlacing after the index shift in
-Sections 5–6. Check the force estimate in Lemma 7.1 and the reduction
-to (47), including the exceptional term in even degree.
+Sections 5–6. Check the force estimate in Theorem 7.1 and the reduction
+to (49), including the exceptional term in even degree.
 In Appendix A check the angular normalization, the compact maximum
 argument and the terminal step function for repeated turns. Check the alternating
 polynomial identity and its use at D = 1/2 in Appendix A.4. In
@@ -851,7 +860,7 @@ cutoff in degree follows from the asymptotic argument.
 
 ### Isolated times of geodesic heat kernel decrease in type C₃
 
-[Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial audit](verify/audit_c3.py)
+[Paper](paper/psp3.pdf) · [Source](paper/psp3.tex) · [Group proof](verify/check_psp3.py) · [Integer calculation](verify/audit_psp3.py) · [Six cases](verify/check_c3.py) · [Polynomial audit](verify/audit_c3.py) · [Second sign calculation](verify/audit_c3_signs.py) · [Proof record](results/psp3.md)
 
 Another strong stand-alone geometry paper. Theorem 1.1
 gives exactly one good time on a compact simple group. Theorem 9.1
@@ -871,11 +880,15 @@ Theorem 6.2. Ask a numerical analyst to audit the Bernstein margin
 with the infinite tail, the strict barycentric test and the two
 Hessian calculations. The programs import the two subdivision
 procedures from the sphere paper. Archive those two files and
-the four checks linked here. In Section 9 check the angular scale
+the five checks linked here. In Section 9 check the angular scale
 in the Jacobi formulas, the projection to even sums and the normal
 Hessian on singular orbits. The separate polynomial calculation
-tests every retained spectral input. The time and space inequalities
-for the five nongroup cases still need independent reproduction.
+tests every retained spectral input. A second program proves the
+time and space inequalities for all six cases using integer
+arithmetic and a different triangulation. It shares the analytic
+reduction and the tail bounds with the first. For the five nongroup
+spaces the two lifts exclude sufficiently small times. The number
+of good times below 1/8 remains open.
 
 ### A compact symmetric space with exactly one time of geodesic heat kernel decrease
 
@@ -898,10 +911,11 @@ test from Section 8 of the exceptional paper and the interpretation
 of the crossing in the cold-spots paper. Keep the circle result with
 the exceptional paper. Have a numerical analyst check the uniform
 dimension bounds and the time-axis proof in Sections 5–7. Two
-implementations verify the brackets and spatial inequality.
-The second does not repeat the time-axis proof. Two programs also
-verify the finite range in Section 11 by different derivatives.
-Archive all six programs and the verification note with the manuscript.
+implementations verify the brackets and spatial inequality. A
+[separate integer proof](verify/audit_isolated_times.py) checks
+the time axis without using the brackets as inputs. Two programs
+also verify the finite range in Section 11 by different derivatives.
+Archive all seven programs and the verification note with the manuscript.
 
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
@@ -932,7 +946,7 @@ special unitary groups in the classical paper.
 
 ### Where the heat kernel can increase at short times on compact symmetric spaces
 
-[Paper](paper/short-rises.pdf) · [Source](paper/short-rises.tex) · [Diagnostics](results/short-rises.md)
+[Paper](paper/short-rises.pdf) · [Source](paper/short-rises.tex) · [Checks with explicit Gaussian tails](results/short-rises.md)
 
 I would circulate this separately for geometric analysis review.
 It proves a finite criterion in the simply connected case and
@@ -951,7 +965,7 @@ before the large-degree limit. A joint estimate would be stronger.
 
 ### Geodesic monotonicity at a single heat time on closed flat surfaces
 
-[Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex)
+[Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex) · [Gaussian and Fourier checks](verify/audit_flat_surfaces.py)
 
 High priority for a shorter independent submission. This addresses
 the two questions after Proposition 4.4 of

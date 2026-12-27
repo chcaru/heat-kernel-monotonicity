@@ -13,3 +13,6 @@ __pycache__/
 .lake/
 lean/.lake/
 lakefile.olean
+
+# Local publication packet
+/output/pdf/

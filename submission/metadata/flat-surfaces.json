@@ -1,0 +1,24 @@
+{
+  "title": "Geodesic monotonicity at a single heat time on closed flat surfaces",
+  "authors": [
+    "Chris Caruso"
+  ],
+  "abstract": "A connected closed flat surface has a geodesically decreasing heat kernel at some positive time if and only if it is a rectangular or regular triangular flat torus. In either case the decrease is strict at every positive time. This answers two single-time questions of Burchard and Martínez. In the oblique case we determine the sign of a horizontal derivative at a vertex of the Voronoi cell. In the remaining rhombic case a vertical derivative is controlled by a comparison on the round three-sphere. In any dimension a closed flat manifold has constant heat diagonal at some positive time if and only if it is a flat torus. The surface classification also holds for nonzero finite positive sums of heat kernels.",
+  "url_slug": "geodesic-heat-kernel-monotonicity-closed-flat-surfaces",
+  "ai_disclosure": {
+    "stages": {
+      "idea": "mixed",
+      "literature": "ai",
+      "experiments": "ai",
+      "analysis": "ai",
+      "writing": "ai"
+    },
+    "tools": [
+      {
+        "model": "GPT-6.3",
+        "harness": "Codex",
+        "contribution": "Developed the single-time geometric and analytic arguments, drafted and revised the paper, and checked examples with direct and dual lattice sums."
+      }
+    ]
+  }
+}

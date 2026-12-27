@@ -1,0 +1,36 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build FirstFoot ProofAudit
+Build completed successfully (4081 jobs).
++ lake env lean ImportAudit.lean
+886 modules, 9603 declarations, 7820 theorem entries
+71983 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean FirstFootAudit.lean
+FirstFootAudit.lean: 2615 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean FirstFootStatement.lean
+FirstFootStatement.lean: 18 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean GapStatement.lean
+GapStatement.lean: 1 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean MatrixStatement.lean
+MatrixStatement.lean: 3 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean SpectralStatement.lean
+SpectralStatement.lean: 6 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean HeatStatement.lean
+HeatStatement.lean: 8 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean GeometricStatement.lean
+GeometricStatement.lean: 12 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean CentralStatement.lean
+CentralStatement.lean: 8 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean ArcStatement.lean
+ArcStatement.lean: 2 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean IndexedStatement.lean
+IndexedStatement.lean: 4 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean SharpStatement.lean
+SharpStatement.lean: 8 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean CycleStatement.lean
+CycleStatement.lean: 8 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean IntegerStatement.lean
+IntegerStatement.lean: 7 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose FirstFoot
+replaying FirstFoot with --fresh
+Fresh kernel replay passed.

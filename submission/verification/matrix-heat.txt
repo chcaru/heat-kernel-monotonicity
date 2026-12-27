@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build MatrixHeat ProofAudit
+Build completed successfully (4154 jobs).
++ lake env lean KernelImportAudit.lean
+951 modules, 10185 declarations, 8280 theorem entries
+73559 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean KernelAudit.lean
+KernelAudit.lean: 279 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean KernelStatement.lean
+KernelStatement.lean: 14 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose MatrixHeat
+replaying MatrixHeat with --fresh
+Fresh kernel replay passed.

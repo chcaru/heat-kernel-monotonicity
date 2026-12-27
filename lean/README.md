@@ -1528,6 +1528,7 @@ and integer statements.
 python verify/check_first_foot.py
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_proof_paths.py
 ```
 
 The `--fresh` flag runs `lake env leanchecker --fresh --verbose` on
@@ -1554,6 +1555,19 @@ across 951 modules, including the two roots, and reaches 73,559
 constants. [The second script](../verify/check_matrix_heat.py) compares
 the actual module list with both source trees and checks the named list
 against the new library's source files.
+
+[The path check](../verify/check_proof_paths.py) also inspects actual
+theorem proof expressions for 104 direct references. Start at
+`KernelStatement.main`, follow `MatrixHeat.rise`, `spectral_rise`,
+`matrix_rise` and `radial_examples`, then take the branch through
+`spatial_negative`, `spatial_strictAntiOn`, `mixed_neg` and
+`mean_lt_one`. This is the very bound used by
+`FirstFootStatement.conclusion`. The check continues to the
+conditional signs, contour and block estimates. Other branches
+lead to Weyl integration, the generator, uniqueness, the length
+comparison and the conversion to arclength. These paths locate
+ingredients of the proofs. They are a selection from the full
+dependency graph checked by the two import audits.
 
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report

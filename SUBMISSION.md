@@ -1,0 +1,189 @@
+# Geodesic heat kernel monotonicity
+
+**Start with [the proof on all central edges of SU(n)](paper/su-projections.pdf).**
+For every $n\ge4$ and **each** $t>0$, there is a unit-speed minimizing
+geodesic from each pole on which the heat kernel has strictly positive
+derivative on an open interval. At fixed $n,t$ the same generator works
+at every pole. The direction can depend on $t$.
+
+The result is worth submitting. A single argument covers all degrees
+and times, the obstruction occurs before the endpoint of a shortest
+segment, and the main claim can be checked in Lean from the heat
+equation. The distinction between a fixed ray and a ray chosen at
+each time is essential. This is a preprint recommendation. It makes
+no claim of priority or independent peer review.
+
+## Which papers belong together
+
+The numbers match the files in the local packet. Each row is one
+standalone PDF. Use the accompanying fields for that paper only.
+
+| Order | PDF and draft fields | Main result and limits |
+|---|---|---|
+| 01 | [Central edges](paper/su-projections.pdf) · [fields](submission/metadata/su-projections.json) | One proof of the strict winding bound for every degree and time, both signs and the middle equality, sharp slope ranges, and the geodesic rise. The principal formal result is here. |
+| 02 | [Classical groups](paper/su-n-heat-kernel.pdf) · [fields](submission/metadata/su-n-heat-kernel.json) | The dichotomy for SU(n), strict decrease on SO(N) and Sp(r), and the central transition for $n\ge5$. Its separate proof by cases shares the negative SU(n) conclusion with 01. Lead with the classification and the transition. |
+| 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
+| 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). |
+| 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
+| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | On simply connected compact symmetric spaces each fixed minimizing ray decreases at sufficiently short times. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. This explains the time quantifier in 01. |
+| 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time for PSp(3), between 0.3720387024543639 and 0.3720387024543640. For the other five spaces, the last good time is unique in $[1/8,\infty)$. Additional earlier times remain open. |
+
+A good time means nonincrease along every minimizing geodesic from the
+pole. The examples in 05 and 07 explain why the hypothesis of 03 cannot
+be reduced to one time. They share an angular obstruction. Each paper
+states its own geometric and computational argument.
+
+Keep the earlier first-edge, all-edge, phase and fixed-point drafts with
+01 and 02. The [inventory](submission/INVENTORY.md) groups all 57 PDFs
+and the [catalogue](PAPERS.md) identifies separate research questions.
+The two corrected PDF titles for the theta transform and winding flow
+are outside the numbered set.
+
+## What the proof establishes
+
+The [earlier revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/9264392280ffebb16581cdd2193bc8345b6d2fd8)
+already contained the uniform mean inequality and its formal proof.
+The new construction connects the inequality to the unique, normalized
+classical fundamental solution on the matrix group, with a direct
+comparison of lengths against piecewise $C^1$ competitors.
+
+1. Put $m=n-1$, $p=1/m$ and $T=\pi^2/t$. At the first perpendicular
+   projection $D=p$, [equation (17), p. 6](paper/su-projections.pdf#page=6)
+   expresses $1-\mathbb E L_1$ as
+   $$\frac{\eta}{2n}\big((n-1)\overline V-(n+1)\overline H\big)+\sum_i d_i b_i.$$
+   The term proportional to $1-mD$ vanishes. The first term is strictly
+   positive because $\eta>0$ and $\overline H<0<\overline V$.
+   [The phase bounds](paper/su-projections.pdf#page=19) and
+   [the block comparison](paper/su-projections.pdf#page=24) are the
+   key estimates. The weighted sum is nonnegative after grouping.
+   Individual summands can have either sign.
+2. At the projection the inverse-time derivative of the spatial log
+   slope is $2(\mathbb E L_1-1)<0$. The slope tends to zero as
+   $T\downarrow0$, so it is negative. In physical time its derivative
+   is $2\pi^2(1-\mathbb E L_1)/t^2>0$. See
+   [equations (8) and (9)](paper/su-projections.pdf#page=3).
+   The Gaussian correction matters off the projection.
+3. At $D=p$ the dilation derivative vanishes. Move a little to the
+   left. The derivative becomes $(D-p)F_1'(D)>0$.
+   Continuity gives an interval strictly before the cut.
+   [Appendix C](paper/su-projections.pdf#page=36) supplies the
+   interior argument and [§C.8](paper/su-projections.pdf#page=41)
+   compares lengths on every subsegment.
+4. [Equation (52)](paper/su-projections.pdf#page=26) fixes the
+   normalization for Haar probability. [Appendix F](paper/su-projections.pdf#page=45)
+   constructs the kernel and proves uniqueness even among signed
+   competitors with no symmetry assumption. The metric is negative
+   trace on skew-Hermitian matrices and the generator is $\Delta$.
+   Using $\Delta/2$ would rescale physical time.
+
+For a concrete check, set $t=3/2$ and $u=(-1,11,-5,-5)/16$.
+Along $\exp(2\pi i s\,\mathrm{diag}(u))$ in SU(4) the
+[character calculation](verify/check_radial_values.py) gives the following
+Haar densities, with an omitted tail below $2\cdot10^{-75}$.
+
+| Fraction $s$ of the segment | Density, rounded |
+|---|---:|
+| 199/200 | 0.980141904774616 |
+| 999/1000 | 0.980147722870810 |
+
+Both points are strictly interior. The calculation illustrates the
+conclusion. The proof for all $n,t$ does not depend on sampling.
+
+## What was verified
+
+The proof and computational sources are pinned at
+`0ba7b13fb840af2c9bfe97f05ca0786a91380467`.
+The seven TeX/PDF pairs and their tables are pinned at
+`2e79716e4933a3e713dbcd008cf5585225f97c94`.
+The distribution records its own commit in `START-HERE.txt`.
+Short revision identifiers in the manuscripts refer to those source
+trees. The release can be built and checked locally before any push.
+
+| Check | Evidence and boundary |
+|---|---|
+| Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
+| Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
+| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,185 declarations across 951 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 104 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 44 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 803 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+
+The route through Lean uses the classical matrix equation with spatial
+$C^2$ extensions, joint continuity of the kernel and its generator, and
+weak convergence to a point mass. The identification of the generator
+with the abstract Laplace–Beltrami operator is a geometric argument in
+the paper. The moving-zero asymptotics and the other six papers remain
+mathematical manuscripts with the checks specified in each. The interval
+and integer programs are separate from Lean. Replaying a proof in a
+fresh Lean kernel uses the same kernel implementation.
+
+The review corrected two product descriptions in §10 of 05 and the
+root normalization in §5 of 06. The corresponding displayed identities
+were checked against the calculations. Paper 07 now includes the
+small-time exclusion and a separate integer check of the six spatial
+and temporal calculations. See [the detailed proof records](results/)
+and the [formal scope](lean/README.md#scope-boundary).
+
+## Reproduce the release
+
+Use Python 3.12, the pinned packages, pdfLaTeX and the Lean toolchain
+selected by [elan](https://github.com/leanprover/elan). Start at the
+repository root. On memory-constrained machines, limit concurrency.
+The SU sweeps and full Lean builds can each take hours.
+
+```text
+python -m pip install -r verify/requirements-papers.txt
+python verify/prepare_alphaxiv.py
+python verify/run_paper_checks.py --full --jobs 3 --output ../heat-checks
+python verify/check_preprints.py --rebuild ../heat-pdfs --compare --history
+cd lean
+lake exe cache get
+cd ..
+python verify/check_first_foot.py --fresh
+python verify/check_matrix_heat.py --fresh
+python verify/check_proof_paths.py
+```
+
+Use new directories for the numerical logs and PDF builds.
+Without Git history, omit only `--history` from the PDF command.
+The Python check without `--full` omits both long SU sweeps and the
+comparison with the full logs. With a clean, full Git checkout, the
+following command validates the check records and produces a new local
+ZIP, separate PDFs and form fields. It makes no network requests.
+
+```text
+python verify/prepare_alphaxiv.py --logs ../heat-checks --output output/pdf/alphaXiv
+```
+
+The packet contains `sources.zip` with the source tree, the tracked PDFs
+and the verification scripts. Open this guide inside that tree to use
+the relative links. The outer ZIP contains just the seven numbered PDFs
+in `submit/`, their fields and supporting material. `SHA256SUMS` records
+the uncompressed file hashes. No alphaXiv credentials are needed to
+reproduce it.
+
+## Before sending
+
+1. Review the numbered PDF and the matching text form. The proposed
+   byline is **Chris Caruso**. Confirm authorship, author consent,
+   contact details, originality, rights and attribution.
+2. Use the [AI Track](https://www.alphaxiv.org/docs/submission-policy).
+   The drafts disclose AI-generated arguments, code and writing.
+   The [form fields](submission/metadata/) follow alphaXiv’s
+   [published metadata specification](https://www.alphaxiv.org/docs/mcp).
+   They propose mixed problem selection and AI work on literature,
+   experiments, analysis and writing. Confirm the individual contributions
+   and the complete tool history, including earlier sessions, before use.
+3. Make the exact proof revision available to readers and check it from
+   a clean checkout. If using the project repository, verify the public
+   commit identifiers first. The local archive already contains the
+   proof files. Search by title and byline for existing versions and
+   resolve any overlap before submitting a paper.
+4. Submit one PDF at a time. Use a new version for an existing paper.
+   alphaXiv screening does not provide mathematical peer review.
+   Earlier versions remain accessible. A direct submission grants
+   permanent hosting and distribution rights under the
+   [submission policy](https://www.alphaxiv.org/docs/submission-policy).
+   No optional Creative Commons grant is selected by this packet.
+
+The release program does not upload, publish, push or modify any online
+account. Record the final public links only after a submission succeeds.

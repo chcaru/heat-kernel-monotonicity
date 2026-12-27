@@ -1,8 +1,12 @@
 # Heat kernel monotonicity
 
-[Paper guide](PAPERS.md) · [Tests for beta scale mixtures](paper/winding-averages.pdf) · [Cyclic variation and circle heat zeros](paper/cyclic-order.pdf) · [Expansion at the cut locus](paper/cut-expansion.pdf) · [Third derivatives and moving endpoints](paper/gap-derivatives.pdf) · [Radial bridge endpoints](paper/radial-bridges.pdf) · [Sharp bridge covariances](paper/bridge-covariance.pdf) · [Character ratios](paper/character-ratios.pdf) · [Matrix time derivative](paper/heat-hessian.pdf) · [Heat and Brownian bridges](paper/time-concavity.pdf) · [Winding transition](paper/winding-limit.pdf) · [All consecutive central edges](paper/su-projections.pdf) · [Order at all times](paper/su-order.pdf) · [Threshold laws](paper/su-thresholds.pdf) · [Inverse-time curvature](paper/winding-flow.pdf) · [Motion at all heat times](paper/su-times.pdf) · [Degrees 4–12](paper/su-motion.pdf) · [Winding minors](paper/winding-tp.pdf) · [All times on SU(3)](paper/price-su3.pdf) · [All times for rank-one local factors](paper/price-products.pdf) · [Price at short times](paper/price-short.pdf) · [Price at large times](paper/price-quotients.pdf) · [Flat tori and relative entropy](paper/gaussian-heat.pdf) · [Central interpolation](paper/central-heat.pdf) · [First-foot inequality](paper/su-mean.pdf) · [Brownian cutoff profiles](paper/cutoff.pdf) · [Classification](paper/classification.pdf) · [Isolated times in type C₃](paper/psp3.pdf) · [Sphere quotients with one good time](paper/isolated.pdf) · [Flat surfaces](paper/flat-surfaces.pdf) · [Rank one](paper/rank-one.pdf) · [Classical groups](paper/su-n-heat-kernel.pdf) · [Heat profiles](paper/heat-profiles.pdf) · [Antipodal quotients](paper/antipodal.pdf) · [Ising entropy](paper/entropy.pdf) · [Moving zeros](paper/moving-zeros.pdf) · [Exceptional spaces](paper/exceptional.pdf) · [Cold spots](paper/cold-spots.pdf)
+[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean theorem](lean/KernelStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
 
-**The special unitary group draft now gives an analytic proof for every positive time.** On SU(2) and SU(3) the heat kernel
+**On $\mathrm{SU}(n)$ for every $n\ge4$ and every $t>0$, the heat kernel increases along part of a minimizing geodesic.** The same direction works for every pole at that time. The [single proof in all degrees](paper/su-projections.pdf) shows that the first winding mean satisfies $\mathbb E L_1<1$. Its deficit controls the time derivative of a spatial slope on the edge, and a displacement from the perpendicular projection turns that slope into an increase before the cut.
+
+[FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) proves existence and uniqueness of the classical heat kernel for Haar probability in matrix coordinates and the rise along a unit-speed minimizing segment. The [scope and reproduction guide](lean/README.md) describes the checks and the distinction between the matrix and abstract Riemannian formulations.
+
+The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
 pole. On each SU(n) for n ≥ 4, at each positive time some shortest
 path has an interval of strict increase. For n ≥ 5 we also locate
@@ -10,7 +14,7 @@ a change from a local minimum through a saddle to a local maximum
 at a fixed central point. In degree four the point stays a local minimum,
 as follows analytically by lifting the antipode of SO(6).
 
-[Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+[Combined paper](paper/su-n-heat-kernel.pdf) · [Earlier central transition note](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
 ### A heat kernel test for beta scale mixtures
 
@@ -190,8 +194,7 @@ case. For every integer label the [law and its symmetries](lean/IntegerStatement
 give an integrated comparison. The successive differences of the
 deficits $j-\mathbb E L_j$, averaged over $[0,T]$, are positive and
 sum to one over a period. The [instantaneous differences](paper/winding-averages.pdf)
-can change sign. The correspondence between the Gaussian determinant
-and group heat is analytic.
+can change sign. [CentralStatement.lean](lean/CentralStatement.lean) relates the determinant and its derivatives to the classical group kernel.
 
 ### Total positivity of the edge law and a Hessian inequality on SU(n)
 
@@ -391,11 +394,12 @@ between [two interior determinant values](lean/README.md#interior-values-along-a
 and identifies them with a [sum over the traceless lattice](lean/README.md#from-the-winding-coefficient-to-the-traceless-lattice).
 Both comparison points minimize strictly against nonzero integer
 shifts of sum zero.
-The SU(n) heat-kernel identification and geodesic interpretation
-use the analytic arguments in the paper. See the [formal scope](lean/README.md#scope-boundary)
-and [reproduction steps](lean/README.md#build-and-audit). Check the
-[standalone statement](lean/FirstFootStatement.lean) and run
-`python verify/check_first_foot.py` from this directory. A separate
+The [spectral identity](lean/SpectralStatement.lean) and
+[classical construction](lean/KernelStatement.lean) transfer this
+increase to the heat kernel on a whole open subinterval. The length
+comparison includes all piecewise smooth competitors. See the
+[formal scope](lean/README.md#scope-boundary) and
+[reproduction steps](lean/README.md#build-and-audit). A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
 SU(4) example at t = 3/2 with rational radii 199/200 and 999/1000.
 
@@ -820,7 +824,7 @@ of the rank-one spaces considered here.
 
 ## Geodesic monotonicity on compact classical groups
 
-[Combined paper](paper/su-n-heat-kernel.pdf) · [Uniform proof](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
+[Combined paper](paper/su-n-heat-kernel.pdf) · [Earlier central transition note](paper/su-uniform.pdf) · [Source](paper/su-n-heat-kernel.tex) · [Shared sections](paper/su-center-sections.tex) · [Verification guide](results/su-uniform.md)
 
 For a fixed time, does the heat kernel decrease as one travels from its
 pole along any minimizing geodesic, all the way to the cut point? The
@@ -1050,23 +1054,26 @@ for the characters and covers space with 747 tetrahedra. Both
 verify the critical values and curvature bounds. They share the
 geometric argument and the analytic tail estimates.
 
-For Theorem 9.1, run both commands below in the same environment.
+For Theorem 9.1, run the three commands below in the same environment.
 
 ```
 python verify/check_c3.py
 python verify/audit_c3.py
+python verify/audit_c3_signs.py
 ```
 
 The first checks the time and space inequalities for all six cases,
 including 52,684 tetrahedra. The second independently constructs all
 2,543 retained spherical polynomials and their spectral weights using
-exact polynomial integration. The second check covers the spectral
-inputs only.
+exact polynomial integration. The [third](verify/audit_c3_signs.py)
+uses those coefficients to verify the signs in time and space with
+integer arithmetic and a second subdivision of 27,453 tetrahedra.
+See [the check record](results/psp3.md).
 
 The [isolated-time proof](results/isolated.md) requires the first three
 programs below, tested with Python 3.12 and python-flint 0.9.0.
-The next two repeat the spatial calculation and the low-dimensional
-radius estimates with standard-library integer intervals. The last uses
+The next three use standard-library integer intervals to repeat the
+spatial, time and low-dimensional radius calculations. The last uses
 mpmath for a numerical comparison with the asymptotic formula.
 
 ```
@@ -1075,6 +1082,7 @@ python verify/check_isolated.py
 python verify/check_isolated_times.py
 python verify/check_radii.py
 python verify/audit_isolated.py
+python verify/audit_isolated_times.py
 python verify/audit_radii.py
 python verify/diagnose_isolated.py
 ```
@@ -1346,14 +1354,31 @@ spectral tail. See [the derivation](results/checks-2026-12-23.md).
 of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
 selected bounds in Appendix A of the group paper. It also checks the
 slope, cotangent and concave-cost inequalities of the rank-one paper.
-The first-foot work has a [separate audit](lean/FirstFootAudit.lean).
-The complete geometric classification remains outside Lean.
+For the [winding](lean/FirstFootAudit.lean) and [matrix kernel](lean/KernelAudit.lean)
+proofs, build with the pinned toolchain and run both audits. The complete
+geometric classification remains outside Lean.
+
+```
+python verify/check_first_foot.py --fresh
+python verify/check_matrix_heat.py --fresh
+```
+
+The [preprint checker](verify/check_preprints.py) builds every paper
+from its source in a new directory and compares the text, links, outline
+and rendered pages against each release PDF.
+
+```
+python -m pip install -r verify/requirements-papers.txt
+python verify/check_printed_tables.py
+python verify/check_preprints.py --rebuild build-compare --compare --history
+```
 
 To build the papers, run twice in `paper/` with an AMS LaTeX installation
 that includes TikZ, microtype, geometry, booktabs, mathtools and hyperref.
 The combined paper and the shorter uniform note both load `su-center-sections.tex`.
 
 ```
+pdflatex -halt-on-error su-projections.tex
 pdflatex -halt-on-error su-n-heat-kernel.tex
 pdflatex -halt-on-error su-uniform.tex
 pdflatex -halt-on-error su-fixed.tex

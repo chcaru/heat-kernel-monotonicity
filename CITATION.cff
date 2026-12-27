@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this software or the accompanying results, please cite the paper."
-title: "Heat kernel monotonicity — verification code"
+message: "If you use this software or its results, please cite the corresponding paper and the code revision."
+title: "Heat kernel monotonicity — formal proofs and verification code"
 abstract: >-
   Brownian cutoff profiles on compact classical groups and central
   quotients, the first correction to the trace approximation, a uniform
@@ -22,11 +22,14 @@ abstract: >-
   perpendicular projections onto consecutive central edges, the total
   variation of the corrected slope and the leading displacement of its
   mixed derivative zero at both ends of time, strict motion of two
-  points on central edges in degrees four through twelve, a Lean 4
-  proof of the first-foot winding mean inequality and the mixed derivative identity
-  for the normalized Gaussian coefficient, a formal proof of increase
-  along a minimal segment for the traceless Gaussian sum, winding probability
-  bounds, nearby Grassmannian critical manifolds, the comparison of heat
+  points on central edges in degrees four through twelve, Lean 4
+  proofs of the winding mean inequality, all integer winding laws,
+  the Poisson and Weyl identities through eigenvalue collisions, and
+  existence and uniqueness of the classical heat kernel on SU(n) in
+  matrix coordinates. The formal proof includes an interval of strict
+  increase on a unit-speed minimizing segment from every pole for
+  every n at least four and every positive time. Also included are
+  winding probability bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
   zero motion for arbitrary circle endpoints, classification of ordered
@@ -62,7 +65,8 @@ abstract: >-
   tori and quotients coupling different irreducible factors. Includes
   interval proofs of exactly one time of geodesic decrease on the simple
   group PSp(3), isolated times on all six adjoint spaces of restricted
-  type C3, and exactly one good time on three identical spheres modulo simultaneous antipodes
+  type C3 with separate polynomial and interval calculations, and
+  exactly one good time on three identical spheres modulo simultaneous antipodes
   in dimensions at least two, as well as the exclusion of all unequal
   radii at fixed sphere dimension at least two.
 authors:
@@ -76,6 +80,9 @@ license: MIT
 repository-code: "https://github.com/chcaru/heat-kernel-monotonicity"
 keywords:
   - heat kernel
+  - Lean 4
+  - formal verification
+  - Weyl integration
   - Brownian cutoff profile
   - total variation
   - geodesic monotonicity

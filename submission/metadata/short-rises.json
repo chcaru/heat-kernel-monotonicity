@@ -1,0 +1,24 @@
+{
+  "title": "Where the heat kernel can increase at short times on compact symmetric spaces",
+  "authors": [
+    "Chris Caruso"
+  ],
+  "abstract": "On a simply connected compact Riemannian symmetric space the heat kernel decreases strictly along each fixed nonconstant minimizing segment from the pole at all sufficiently small times. The time bound can depend on the segment. On a maximal flat we locate every short-time rise near one of finitely many points and give a necessary and sufficient test there. Displacements along a face are of order at most t, and those normal to it are of order at most t³. We determine the sharp leading terms of the largest logarithmic radial derivative and the largest logarithmic gain. On SU(n) for n ≥ 4 these have orders t and t⁴. In high degree the two extrema select different faces.",
+  "url_slug": "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
+  "ai_disclosure": {
+    "stages": {
+      "idea": "mixed",
+      "literature": "ai",
+      "experiments": "ai",
+      "analysis": "ai",
+      "writing": "ai"
+    },
+    "tools": [
+      {
+        "model": "GPT-6.3",
+        "harness": "Codex",
+        "contribution": "Developed the short-time analysis, wrote and revised the paper, and implemented the numerical comparisons and error bounds."
+      }
+    ]
+  }
+}

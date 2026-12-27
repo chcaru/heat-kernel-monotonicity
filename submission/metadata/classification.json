@@ -1,0 +1,24 @@
+{
+  "title": "Geodesic heat kernel monotonicity on compact symmetric spaces",
+  "authors": [
+    "Chris Caruso"
+  ],
+  "abstract": "On a compact connected Riemannian symmetric space, suppose that at infinitely many distinct times the heat kernel is nonincreasing along every minimizing geodesic from its pole. We prove that it then decreases strictly along every nonconstant such geodesic at every positive time. We classify the spaces for which this holds. The list consists of Riemannian products of specified irreducible global forms, circles, triangular two-tori, D₄ tori and simultaneous antipodal quotients of pairs of identical round spheres. No reflection symmetry is assumed for the flat part. A nearest-point triangle argument forces the lattice to split into root lattices. For central quotients we compare two shortest lifts, one regular and one conjugate. The latter dominates at short times, contradicting an identity forced by monotonicity at large times. We also derive a differentiable heat expansion on alcove faces. Its first correction resolves an exact cancellation on the oriented Grassmannian of three-planes in ℝ⁸.",
+  "url_slug": "geodesic-heat-kernel-monotonicity-compact-symmetric-spaces",
+  "ai_disclosure": {
+    "stages": {
+      "idea": "mixed",
+      "literature": "ai",
+      "experiments": "ai",
+      "analysis": "ai",
+      "writing": "ai"
+    },
+    "tools": [
+      {
+        "model": "GPT-6.3",
+        "harness": "Codex",
+        "contribution": "Developed and checked the geometric classification, root calculations and finite tests. Drafted and revised the manuscript and verification code."
+      }
+    ]
+  }
+}

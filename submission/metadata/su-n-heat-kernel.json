@@ -1,0 +1,24 @@
+{
+  "title": "Geodesic monotonicity of heat kernels on compact classical groups",
+  "authors": [
+    "Chris Caruso"
+  ],
+  "abstract": "On SU(n) with its standard metric we prove a dichotomy. For n = 2, 3 the heat kernel decreases strictly on every nonconstant minimizing geodesic from its pole at every positive time. For each n ≥ 4 and every positive time some such geodesic contains an interval of increase. We give an analytic proof by cases with explicit finite inequalities. Strict decrease also holds on SO(N) and Sp(r), so SU(4) and its quotient SO(6) give opposite answers. For n ≥ 5 we show that exp(2πi/n) I changes from a local minimum through a cubic saddle to a local maximum and classify the nearby critical orbits. For n = 4 this point remains a local minimum. The central results use interval computations for degrees five through 48. In the positive cases the heat kernel is Morse–Bott and has the same levels as the real trace up to a diffeomorphism and an increasing change of value. We also prove that the generating function of the total winding of nonintersecting Brownian bridges on a circle has only simple negative real zeros.",
+  "url_slug": "geodesic-heat-kernel-monotonicity-classical-groups",
+  "ai_disclosure": {
+    "stages": {
+      "idea": "mixed",
+      "literature": "ai",
+      "experiments": "ai",
+      "analysis": "ai",
+      "writing": "ai"
+    },
+    "tools": [
+      {
+        "model": "GPT-6.3",
+        "harness": "Codex",
+        "contribution": "Developed and checked the group comparisons, central transition estimates and interval certificates. Drafted and revised the manuscript and verification code."
+      }
+    ]
+  }
+}
