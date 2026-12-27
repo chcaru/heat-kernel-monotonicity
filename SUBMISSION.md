@@ -16,7 +16,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 186 pages. The numbers match the files in the
+The seven papers total 192 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -27,7 +27,7 @@ fields for that paper only.
 | 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
 | 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=7) also locate the minima of positive sums on oblique tori. |
 | 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
-| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). |
+| 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). It also gives a sequence of prescribed intervals and a two-term onset time. |
 | 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
 
 A good time means nonincrease along every minimizing geodesic from the
@@ -130,6 +130,32 @@ at zero, even a single fixed pair with the farther point at least
 as hot at all those times is impossible. The proof also gives
 the [mean-zero normalization and the Green identity](paper/short-rises.pdf#page=12).
 
+### A sequence of explicit directions
+
+For $k+1>n-1$, put $u=1/(k+1)$, $D=1/(n-1)-u$ and
+$z=(1+D)/n$. Take the turns
+
+$$(D-z,\ 1-z,\ -z,\ldots,-z).$$
+
+For every fixed lower bound $\tau>0$, all sufficiently large $k$
+give strict increase on the whole interval $[1-u^2,1]$ simultaneously
+for all $t\ge\tau$. The same sequence works eventually for every
+nonzero positive mixture with an absolutely convergent integral
+off the pole. See [the exact integral test](paper/short-rises.pdf#page=12)
+and [Theorem 8.1](paper/short-rises.pdf#page=13).
+The index threshold may depend on the lower bound or the measure.
+
+For $n=4$, $k=11$ gives the direction of Proposition C.7.
+[Proposition 8.3](paper/short-rises.pdf#page=16) shows exactly
+when this ray works on $[143/144,1]$. It starts working at a
+unique $t_*$ with $1.534821781936 < t_* < 1.534821781937$.
+At equality the derivative vanishes only at the left endpoint.
+The [rational certificate](verify/check_su4_onset.py) and
+[the second calculation](verify/audit_su4_onset.py) both rule
+out the earlier times. Three series evaluations confirm the
+bracket. The [two-term onset law](paper/short-rises.pdf#page=14)
+is a separate asymptotic result.
+
 ## What was verified
 
 The matrix proof and associated checks are pinned at
@@ -137,15 +163,17 @@ The matrix proof and associated checks are pinned at
 The Riemannian extension is at
 `75b6cf629690570b5582a5d1826d9048ae225455`.
 The common-interval proof, mixtures, Green identity and joint
-audits are at `b9f0995c207895c407d872e7219b8c5720b8ce3e`.
+audits are at `60822e241713875875b97a3a3975feca6a1b5a50`.
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
 at `3ea4277881e1f049960759d2acf48a872ee21623`.
 Paper 06 uses the additional derivative check at
 `451a3e7d74466d1c28c1875dd55560f418644e58`.
+The prescribed interval tests are in `60822e241713`
+and `6df24f2bb62bfe1e59592060d524f7471f3898f0`.
 The seven TeX/PDF pairs and their tables are pinned at
-`5cf90a97526d16f49ff136842cfa47e2c70ce823`.
+`d5e8f064b08438f564971b6405518471dbe45b63`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -155,11 +183,11 @@ trees. The release can be built and checked locally before any push.
 | Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
-| Common interval and mixtures | [CommonStatement.main](lean/CommonStatement.lean) fixes the generator, interval and derivative bound uniformly above a cutoff. The same file covers the pointwise short-time limit at every pair, positive mixtures and the effect of the fractional integral on every positive eigenmode. [Transcript](submission/verification/common-ray.txt) |
-| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 11,066 declarations across 1,031 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 331 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
-| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 15 readers. Nanoda accepted all 79,798 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 51 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 820 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Common interval and mixtures | [CommonStatement.main](lean/CommonStatement.lean) fixes the generator, interval and derivative bound uniformly above a cutoff. The same file covers the pointwise short-time limit at every pair, the rational sequence, the exact convergence criterion for positive mixtures and the effect of the fractional integral on every positive eigenmode. [Transcript](submission/verification/common-ray.txt) |
+| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 11,186 declarations across 1,048 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 435 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
+| Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 15 readers. Nanoda accepted all 79,928 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 54 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 826 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
@@ -168,8 +196,9 @@ the time derivative and weak convergence to a point mass. The proof
 defines the Laplace–Beltrami operator by the coordinate divergence
 formula. It does not invoke a separate Riemannian heat kernel library.
 The degree-four calculation in Proposition C.7, moving-zero
-asymptotics, the general fixed-ray theorem and the sharp width
-are outside the formal proof. Papers 02–05 and 07 rely on their
+asymptotics, the general fixed-ray theorem, the necessity of the
+width criterion, the onset asymptotics, the optimal width and
+the fixed-index calculation are outside the formal proof. Papers 02–05 and 07 rely on their
 written arguments and the checks specified in each. The interval
 and integer programs are separate from Lean. Replaying a proof in a
 fresh Lean kernel uses the same kernel implementation. The three

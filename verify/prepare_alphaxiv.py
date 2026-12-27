@@ -52,7 +52,7 @@ PAPERS = {
         "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
         "Developed the short-time analysis and persistence proof. Wrote and revised the "
         "paper, implemented the numerical comparisons and bounds, and formalized the "
-        "common interval, positive mixtures and Green identities on SU(n) in Lean.",
+        "common interval, explicit sequence, exact mixture class and Green identities on SU(n) in Lean.",
     ),
     "psp3": (
         "unique-time-geodesic-heat-kernel-decrease-adjoint-c3",
@@ -64,8 +64,8 @@ PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
-COMMON = "b9f0995c207895c407d872e7219b8c5720b8ce3e"
-EDITION = "5cf90a97526d16f49ff136842cfa47e2c70ce823"
+COMMON = "60822e241713875875b97a3a3975feca6a1b5a50"
+EDITION = "d5e8f064b08438f564971b6405518471dbe45b63"
 
 
 def digest(data: bytes) -> str:
@@ -334,6 +334,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
             "paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py",
             "verify/check_su4_interval.py", "verify/audit_su4_interval.py",
             "verify/check_flat_reflections.py",
+            "verify/check_ray_schedule.py", "verify/check_su4_onset.py", "verify/audit_su4_onset.py",
             "verify/check_edge_persistence.py", "verify/check_short_rises.py",
             "verify/audit_short_rises.py", "results/short-rises.md",
             "results/su-projections.md",

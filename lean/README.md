@@ -15,6 +15,9 @@ works already for $n\ge1$.
 up to translation and one interval on which the derivative has
 a positive lower bound times $e^{-(t-\tau)(n^2-1)/n}$ for **all**
 $t\ge\tau$. The only inputs are $n\ge4$ and $\tau>0$.
+For explicit rational turns and intervals see `schedule_geometry`
+and `schedule_times` in that file. For positive mixtures the same
+list works whenever the integral converges absolutely off the pole.
 See [the common-interval and mixture results](#one-interval-for-a-set-of-times).
 
 For the first projection, start with
@@ -1476,8 +1479,8 @@ the following steps can be read independently.
 
 ### One interval for a set of times
 
-[CommonStatement.lean](CommonStatement.lean) contains 14 reader
-statements for [Sections 6 and 7](../paper/short-rises.pdf#page=8).
+[CommonStatement.lean](CommonStatement.lean) contains 23 reader
+statements for [Sections 6–8](../paper/short-rises.pdf#page=8).
 
 * `main` subtracts the identity value in the character series.
   [The first frequency](CommonRay/Modes.lean) has energy
@@ -1515,6 +1518,18 @@ statements for [Sections 6 and 7](../paper/short-rises.pdf#page=8).
   the [strict sign](CommonRay/Signs.lean) at the projection.
   `increasing` expands the [conclusion](CommonRay/Positive.lean).
   `finite` gives [uncentered finite mixtures](CommonRay/Offsets.lean).
+* `curvature` bounds second derivatives by
+  $8|X|^2 K_{t/4}(a,a)\sqrt{K_t(a,g)}/t$. Split the time in half
+  and [differentiate once in each factor](CommonRay/Overlap.lean).
+  Apply [the gradient estimate twice](CommonRay/CurvatureDecay.lean).
+  This gives exponential decay off the pole through two derivatives.
+* `maximal` characterizes [absolute convergence](CommonRay/Maximal.lean)
+  away from the pole. For every $b>0$ the required weight is now
+  $e^{-b/t}$ below time one and $e^{-\lambda t}$ thereafter.
+  A [nearby point](CommonRay/NearZero.lean) forces each condition
+  at zero. A [fixed pair](CommonRay/FarTest.lean) forces the one at
+  infinity. `off_pole` proves a rise assuming only this convergence,
+  nonzero mass and positive times.
 * `fractional` proves convergence off the pole and a rise for
   [every Mellin exponent](CommonRay/Fractional.lean) $\beta>0$.
   `mean_zero` proves the [Haar integral and normalization](CommonRay/Fubini.lean).
@@ -1523,6 +1538,21 @@ statements for [Sections 6 and 7](../paper/short-rises.pdf#page=8).
   $\mu^{-\beta}$ on every [positive eigenmode](CommonRay/Eigen.lean)
   with $-\Delta f=\mu f$. Each integral kernel gets its own
   increasing segment.
+* `schedule_geometry` gives the [rational directions](CommonRay/Straight.lean)
+  in dimension $n=\ell+2$, including the speed change to arclength.
+  Put $u=1/(k+1)$ and $y=1/(\ell+1)-u$. In turns the entries are
+  $y,1,0,\ldots,0$ minus their average. Then `schedule_times`
+  gives a derivative bound $c u e^{-\lambda t}$ in the parameter
+  $r\in[1-u^2,1]$ for all large $k$ and all $t\ge\tau$.
+  The [bound for each time cutoff](CommonRay/TimeWedge.lean)
+  and [the bound for each measure](CommonRay/MixWedge.lean)
+  hold in a larger triangle of width proportional to $u$.
+* The [same list](CommonRay/Schedule.lean) works in `schedule_mixture`,
+  `schedule_finite` and `schedule_fractional`. In particular the
+  index can depend on the measure or Mellin exponent. The
+  `schedule` result allows any $u_k>0$ tending to zero and
+  $v_k>0$ with $v_k/u_k\to0$. See [the two conditions](CommonRay/Series.lean)
+  for the width and the slope. All these directions use the first edge.
 
 ### Scope boundary
 
@@ -1544,7 +1574,10 @@ The short-time limit for fixed comparisons does not assert a
 uniform sign for a derivative along an entire fixed ray. The
 general fixed-ray theorem, the sharp onset and the optimal width
 in the [short-time paper](../paper/short-rises.pdf) use the analytic
-proofs there.
+proofs there. The full $C^2$ regularity assertion for mixtures and
+the converse width condition are outside the formalization. The
+[time threshold for one rational interval](../paper/short-rises.pdf#page=16)
+uses separate finite bounds in Python.
 
 ## Earlier bounds
 
@@ -1659,9 +1692,9 @@ readers, replays their joint imports and sends the logical declarations
 to Nanoda. Its negative control substitutes a proposition for its proof
 in a disposable export. This step leaves the Lean files untouched.
 [In the recorded run](../submission/verification/external-kernels.txt),
-Nanoda checked 79,798 declarations and rejected the altered copy.
+Nanoda checked 79,928 declarations and rejected the altered copy.
 Lean4Lean replayed the entire import graph including unused imports.
-Both reports included all 407 requested theorem names.
+Both reports included all 479 requested theorem names.
 
 [ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
 to walk the kernel
@@ -1692,16 +1725,16 @@ modules with the roots included, 10,526 declarations, 8,573 theorem
 entries and 78,151 constants in the joint dependency closure. The
 three named reports cover 3,039 results, plus 110 reader statements.
 
-[CommonAudit.lean](CommonAudit.lean) covers 254 further results and
-[CommonStatement.lean](CommonStatement.lean) adds 14 reader statements.
+[CommonAudit.lean](CommonAudit.lean) covers 313 further results and
+[CommonStatement.lean](CommonStatement.lean) adds 23 reader statements.
 [The fourth script](../verify/check_common_ray.py) checks names and
 the coverage of all four trees by [CommonImportAudit.lean](CommonImportAudit.lean).
-The joint audit covers 1,031 project modules, 11,066 declarations,
-9,032 theorem entries and 78,858 reachable constants. The four
-named reports cover 3,293 results, plus 124 reader statements.
+The joint audit covers 1,048 project modules, 11,186 declarations,
+9,142 theorem entries and 78,977 reachable constants. The four
+named reports cover 3,352 results, plus 133 reader statements.
 
 [The path check](../verify/check_proof_paths.py) also inspects actual
-theorem proof expressions for 331 direct references. Start at
+theorem proof expressions for 435 direct references. Start at
 `MetricStatement.main` and follow `MetricHeat.rise`, `MatrixHeat.rise`, `spectral_rise`,
 `matrix_rise` and `radial_examples`, then take the branch through
 `spatial_negative`, `spatial_strictAntiOn`, `mixed_neg` and
@@ -1715,7 +1748,11 @@ and `intrinsic_heat` to `Axes.all_frames` and `Axes.contract`.
 For the common interval start at `CommonStatement.main`. Follow
 `CommonRay.common` to `select_interval`, `select_endpoint`,
 `strict_edge` and `finite_edge` to see where `profile_negative`
-uses the same `spatial_negative`. These paths locate ingredients
+uses the same `spatial_negative`. For the rational list,
+`schedule_times` uses `time_terminal`, `endpoint_rate` and
+`strict_edge`. The path through `schedule_mixture` passes through
+`mix_terminal`, `mean_rate`, `mean_foot` and `finite_edge`.
+These paths locate ingredients
 of the proofs. They are a selection from the full dependency graph
 checked by the four import audits.
 

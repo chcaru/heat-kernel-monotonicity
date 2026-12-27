@@ -4,10 +4,10 @@ nanoda 7aa17cf6d5aca6a298db935f5a317076db2d1e25
 + lake env lean --version
 Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
 + lake build CommonRay
-Build completed successfully (4259 jobs).
+Build completed successfully (4276 jobs).
 ArcStatement.lean: 2 statements
 CentralStatement.lean: 8 statements
-CommonStatement.lean: 14 statements
+CommonStatement.lean: 23 statements
 CycleStatement.lean: 8 statements
 FirstFootStatement.lean: 18 statements
 GapStatement.lean: 1 statements
@@ -20,17 +20,17 @@ MatrixStatement.lean: 3 statements
 MetricStatement.lean: 11 statements
 SharpStatement.lean: 8 statements
 SpectralStatement.lean: 6 statements
-Compiled 15 readers with 124 statements and HeatStatements
-Selected 1031 project modules, 11066 declarations
-Selected 15 reader modules, 162 declarations
-Exporting 11216 safe declarations, excluding 12 runtime companions
-Exported 79798 constants including dependencies
-Nanoda: Checked 79798 declarations with no errors
-Nanoda printed all 407 requested theorems and only [propext, Classical.choice, Quot.sound].
+Compiled 15 readers with 133 statements and HeatStatements
+Selected 1048 project modules, 11186 declarations
+Selected 15 reader modules, 173 declarations
+Exporting 11347 safe declarations, excluding 12 runtime companions
+Exported 79928 constants including dependencies
+Nanoda: Checked 79928 declarations with no errors
+Nanoda printed all 479 requested theorems and only [propext, Classical.choice, Quot.sound].
 Nanoda rejected the copy with an invalid proof of FirstFootStatement.conclusion.
 + leanchecker --fresh --verbose HeatStatements
 Fresh Lean kernel replay passed.
 + lean4lean --fresh --verbose HeatStatements
-Lean4Lean checked 434677 declarations
-Lean4Lean logged all 407 requested theorems.
+Lean4Lean checked 434807 declarations
+Lean4Lean logged all 479 requested theorems.
 All three kernel checks passed.

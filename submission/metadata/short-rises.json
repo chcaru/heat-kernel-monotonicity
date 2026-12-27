@@ -3,7 +3,7 @@
   "authors": [
     "Chris Caruso"
   ],
-  "abstract": "On a simply connected compact Riemannian symmetric space the heat kernel decreases strictly along each fixed nonconstant minimizing segment from the pole at all sufficiently small times. The time bound can depend on the segment. On a maximal flat we locate every short-time rise near one of finitely many points and give a necessary and sufficient test there. Displacements along a face are of order at most t, and those normal to it are of order at most t³. We determine the sharp leading terms of the largest logarithmic radial derivative and the largest logarithmic gain. On SU(n) for n ≥ 4 these have orders t and t⁴. In high degree the two extrema select different faces. On the same groups a nonempty set of times admits one ray with a common interval of increase exactly when the times are bounded away from zero. For rays ending on an edge between consecutive nonidentity central vertices, every sufficiently early rise persists at all later times. Positive mixtures, including the mean-zero Green kernel, also have a rise. We give Lean proofs of the common-interval criterion and the mixture results on SU(n).",
+  "abstract": "On a simply connected compact Riemannian symmetric space the heat kernel decreases strictly along each fixed nonconstant minimizing segment from the pole at all sufficiently small times. The time bound can depend on the segment. On a maximal flat we locate every short-time rise near one of finitely many points and give a necessary and sufficient test there. Displacements along a face are of order at most t, and those normal to it are of order at most t³. We determine the sharp leading terms of the largest logarithmic radial derivative and the largest logarithmic gain. On SU(n) for n ≥ 4 these have orders t and t⁴. In high degree the two extrema select different faces. On the same groups a nonempty set of times admits one ray with a common interval of increase exactly when the times are bounded away from zero. For rays ending on an edge between consecutive nonidentity central vertices, every sufficiently early rise persists at all later times. We give one explicit sequence of rays and intervals that works eventually for each positive lower time bound and for each nonzero positive mixture converging absolutely off the pole, including the Green kernel. We determine the onset time to two terms. Lean proofs cover the common-interval criterion, the explicit sequence and the mixture results on SU(n).",
   "url_slug": "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
   "ai_disclosure": {
     "stages": {
@@ -17,7 +17,7 @@
       {
         "model": "GPT-6.3",
         "harness": "Codex",
-        "contribution": "Developed the short-time analysis and persistence proof. Wrote and revised the paper, implemented the numerical comparisons and bounds, and formalized the common interval, positive mixtures and Green identities on SU(n) in Lean."
+        "contribution": "Developed the short-time analysis and persistence proof. Wrote and revised the paper, implemented the numerical comparisons and bounds, and formalized the common interval, explicit sequence, exact mixture class and Green identities on SU(n) in Lean."
       }
     ]
   }

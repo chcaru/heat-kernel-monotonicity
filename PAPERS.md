@@ -988,7 +988,15 @@ common-interval criterion with a quantitative lower bound for
 the derivative in arclength. The [Lean formalization](lean/CommonStatement.lean)
 includes the converse even for a single fixed comparison, the
 short-time logarithmic rate at arbitrary pairs of points, and the
-Green and fractional integral identities. The sharp common width
+Green and fractional integral identities. It also proves the exact
+integrability criterion off the pole and the sufficient condition
+in [Theorem 8.1](paper/short-rises.pdf#page=13) on the first edge.
+
+Section 8 specifies the same list of rays and intervals for every
+positive time cutoff and every admissible mixture. Ask reviewers
+to check the traceless block of the Hessian and the forward
+differences in the [early-time certificate](verify/check_su4_onset.py).
+The onset and common width expansions, necessity in Theorem 8.1
 and the general symmetric-space results use the written proof.
 
 ### Geodesic monotonicity at a single heat time on closed flat surfaces

@@ -18,8 +18,10 @@ work at all later times. [Theorem 7.1](paper/short-rises.pdf#page=10)
 gives an exponential lower bound in arclength. A fixed pair of
 points at distinct distances cannot witness even a weak reversal
 down to time zero. [The Lean proof](lean/CommonStatement.lean)
-also gives a rising segment for every positive heat mixture under
-two moment conditions, including the mean-zero Green kernel.
+gives one [explicit list of rays and intervals](paper/short-rises.pdf#page=12).
+It works eventually for each positive cutoff and for each nonzero
+positive heat mixture with absolute convergence off the pole,
+including the Green kernel.
 
 The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -702,7 +704,16 @@ central vertices. [Corollary 6.2](paper/short-rises.pdf#page=9)
 gives a rise for positive mixtures and for the Green kernel.
 [The further estimates](paper/short-rises.pdf#page=11) include a
 short-time limit on the entire cut locus and a bound on spatial
-derivatives by heat values. See [the scope of the formal proof](lean/README.md#one-interval-for-a-set-of-times).
+derivatives by heat values.
+
+[Section 8](paper/short-rises.pdf#page=13) gives a sharp condition
+on a prescribed sequence of widths and a two-term onset time for
+an individual interval. For example, in degree four the direction
+of Proposition C.7 works on $[143/144,1]$ exactly from a time between
+1.534821781936 and 1.534821781937. The [rational certificate](verify/check_su4_onset.py)
+and [second calculation](verify/audit_su4_onset.py) cover the
+entire time axis together with the moving-minimum argument.
+See [the scope of the formal proof](lean/README.md#one-interval-for-a-set-of-times).
 
 ## Classification on compact symmetric spaces
 
