@@ -1,5 +1,19 @@
 # Lean 4 scope and reproduction
 
+For the first projection, start with
+[FirstFootStatement.conclusion](FirstFootStatement.lean). Given just
+$n\ge4$ and $T>0$ it proves full support, normalization, absolute
+integrability and $\sum_{i\in\mathbb Z} i\Pr(L_1=i)<1$. The
+declarations immediately before it specify the zeros and the exact
+differentiated tail defining this law. [SpectralStatement.main](SpectralStatement.lean)
+gives the rise of the explicit Weyl heat series directly on
+$\mathrm{SU}(n)$ in physical time. [MatrixStatement.integral](MatrixStatement.lean)
+gives the length comparison with piecewise $C^1$ curves.
+[GeometricStatement.main](GeometricStatement.lean) starts from
+the heat equation in matrix directions and proves failure of
+nonincrease for every positive time. See [the hypotheses](#the-heat-equation-in-matrix-directions)
+and [scope boundary](#scope-boundary).
+
 ## Every integer label and complete turns
 
 [IntegerStatement.lean](IntegerStatement.lean) gives the CDF directly
@@ -54,8 +68,14 @@ $$
 $$
 
 Here $F_j$ is the uncorrected Gaussian determinant in the normalization of
-the [projection paper](../paper/su-projections.pdf). The identification
-with heat on the group is analytic. The [law](FirstFoot/FreeIndexed.lean)
+the [projection paper](../paper/su-projections.pdf).
+The [heat-time theorem](FirstFoot/PhysicalTime.lean) and its expanded
+statement in CycleStatement.lean also allow an arbitrary positive
+factor depending on $t$. For $T=\pi^2/t$, the spatial logarithmic
+slope is unchanged and its derivative in $t$ equals
+$2\pi^2(j-\mathbb E L_j)/t^2$, with sign $\operatorname{sgn}(m-2j)$.
+This does not require differentiating the factor. See the
+[group formulas](#group-values-on-every-central-edge) below. The [law](FirstFoot/FreeIndexed.lean)
 exists uniquely with all masses positive for every $m\ge1$, $j\ge1$,
 and $0<D<1$. In particular the symmetric case at $D=1/2$ includes
 $m=2,j=1$. At the central projection even the individual masses
@@ -158,6 +178,7 @@ Here are the results at the projection.
 | `spatial_zero_limit`, `spatial_negative`, `profile_negative`, `profile_rise` | The [slope decreases from zero](#the-zero-limit-and-strict-slope). Just to the left of the foot the product of displacement and ordinary derivative is positive. |
 | `radial_examples`, `radial_failure` | [Two interior evaluations](#interior-values-along-a-minimal-segment) give a strict rise along a minimizing ray in turn coordinates. The comparison transfers to any function satisfying the interior formula. |
 | `wrapped_family`, `wrapped_increase` | The [traceless lattice formula](#from-the-winding-coefficient-to-the-traceless-lattice) increases along both orientations of the ray. All proper subsegments minimize strictly. |
+| `wrapped_interval` | The derivative of this sum is positive throughout some interval $b<s<1$. The proof gives strict increase on that whole interval. |
 | `first_mean_of_law`, `first_moment` | The result applies to any [integer law](FirstFoot/IntegerLaw.lean) satisfying that definition. The sum of each integer times its mass converges absolutely and is below one. |
 
 The results with names ending in `_of_…` expose intermediate steps
@@ -244,8 +265,8 @@ nor the order of the reflected centers is assumed.
 Write $m=n-1$ and $0<D\le 1/m$. The first edge joins central
 vertices 1 and 2. The perpendicular projection from the origin
 has coordinate $1/m$. The [combined paper](../paper/su-projections.pdf)
-uses all consecutive edges. The mean inequality formalized here is
-the $j=1$ case, with the full turn interval.
+uses all consecutive edges. This section describes the $j=1$ case
+of the formal proof, with the full turn interval.
 
 The [turn parameter](FirstFoot/Motion.lean) stays fixed along the
 motion. The initial velocity of zero $i$ is $(2i+1+2D)/n$. At
@@ -928,12 +949,19 @@ of the edge determinant at h = 0, with multiplicity m at zero.
    [value G and derivative (y−1/m) ∂y G](FirstFoot/RadialDerivative.lean).
    The derivative is positive there. [Two interior radii](FirstFoot/RadialInterior.lean)
    suffice to witness the increase, even without a value assigned on the wall.
+4. [Expand the moving coefficient and its derivative](FirstFoot/RadialContinuity.lean)
+   to orders d+1 and d. These expansions give continuity of the derivative
+   after division by hᵈ, including the collision at zero.
+   [Transfer to the interior](FirstFoot/RadialInterval.lean) uses equality in
+   an open neighborhood of each radius in a final interval. Both a positive
+   derivative and strict increase hold there. No regularity or boundary
+   value of the candidate function is assumed in this transfer.
 
 ### From the winding coefficient to the traceless lattice
 
 The [wrapped Gaussian](FirstFoot/LatWrap.lean) uses only the vector
 of turns u, T and a sum over k ∈ ℤⁿ with zero sum. The short consumer
-spells out `wrapped_sum`, `wrapped_symmetries` and `wrapped_rise`.
+spells out `wrapped_sum`, `wrapped_symmetries`, `wrapped_rise` and `wrapped_interval`.
 Take the multiplicity order rⱼ to be the number of later coordinates
 congruent to uⱼ modulo one. The summand before normalization is the
 determinant whose entry in row i and column j is
@@ -945,7 +973,11 @@ determinant whose entry in row i and column j is
 Divide by the product of rⱼ! and the factors for i < j. The factor
 for uᵢ−uⱼ = x is sin(πx) unless x is integral, when it is π cos(πx).
 Lean proves the denominator is nonzero. The overall scalar depending
-only on time and dimension has been left out.
+only on time and dimension has been left out. In the paper's conventions,
+for traceless u, this sum equals $\Gamma_n(T)K_{\pi^2/T}(\exp(2\pi i\,\mathrm{diag}(u)))$.
+Appendix A derives $\Gamma_n$ by Poisson summation. The independent
+[interval check](../verify/check_heat_normalization.py) uses absolute
+values from both the character and lift series, with both tails bounded.
 
 1. [Translating the center](FirstFoot/LatTranslate.lean) acts by a
    triangular matrix on the spatial moments. On a complete cluster
@@ -1127,16 +1159,215 @@ For a marked motion the [strict ranking](FirstFoot/ArcRank.lean)
 does not depend on the turn or time. The arc starting at i is longer
 than the arc starting at k exactly when (i+k+l+1) mod 2n is below n.
 
+### Matrices and shortest logarithms
+
+[UnitaryTurns](FirstFoot/UnitaryTurns.lean) writes a skew-Hermitian
+logarithm as a unitary conjugate of a diagonal generator. If two
+diagonal exponentials are conjugate, a nonzero term of the determinant
+of the change of basis matches all phases at once. This accounts for
+repeated eigenvalues. Tracelessness makes the integer shifts sum to zero.
+[Logarithms](FirstFoot/Logarithms.lean) transfers the lattice comparison
+to every traceless skew-Hermitian logarithm. At a proper radius,
+exchanging any two equal phases would give a second minimizing lift
+unless the corresponding real turns were equal. This proves uniqueness
+of the minimizing matrix even when the eigenspaces have dimension
+greater than one.
+
+[UnitarySpectrum](FirstFoot/UnitarySpectrum.lean) supplies traceless
+turns for every special unitary matrix. The principal argument is
+continuous on the finite spectrum, including a possible eigenvalue
+$-1$. The determinant-one condition permits removal of a whole number
+of turns in one coordinate. The wrapped sum has the same value in
+every such diagonalization.
+
+[MatrixRise](FirstFoot/MatrixRise.lean) divides this sum by the explicit
+positive scalar $\Gamma_n(T)$ in Appendix A of the projection paper.
+The result is a class function on the actual matrix group. In
+[MatrixStatement.lean](MatrixStatement.lean), at $T=\pi^2/t$ and for
+all $t>0$, $n\ge4$, the curve $s\mapsto\exp(sX)$ is a one-parameter
+subgroup with velocity $\exp(sX)X$. For $0\le s\le1$, $sX$ minimizes
+$-\operatorname{tr}(Y^2)$ among traceless skew-Hermitian logarithms
+of $\exp(sX)$, uniquely for $s<1$. The class function has positive
+derivative and increases strictly on a final open interval before one.
+
+### Intrinsic length
+
+The speed of a matrix path is the square root of the sum of the squared
+moduli of the derivatives of its entries. On the special unitary group
+this is the speed for the negative trace metric. [HasLength](FirstFoot/CurveLength.lean)
+uses a continuous primitive of the speed away from finitely many corners.
+[LengthIntegral](FirstFoot/LengthIntegral.lean) proves the version with the
+ordinary integral of any piecewise continuous speed, stated explicitly
+in [MatrixStatement.integral](MatrixStatement.lean). This covers every
+piecewise $C^1$ competitor, including stationary arcs.
+
+1. [TangentTrace](FirstFoot/TangentTrace.lean) differentiates the
+   determinant-one condition to get $\operatorname{tr}(g^*g')=0$.
+   [ColumnAngle](FirstFoot/ColumnAngle.lean) bounds the derivative
+   of a regularized spherical angle by the speed of its unit column.
+2. With endpoint angles $\theta_j$ centered so $|\theta_j-c|\le\pi$,
+   rotate the competitor by a common phase $-cq(s)$. For any $R>L$ take
+   $q(s)=(\ell(s)+(R-L)s)/R$ with length function $\ell$ and total
+   length $L$. The [speed estimate](FirstFoot/PhaseSpeed.lean) and
+   [angle comparison](FirstFoot/AngleLength.lean) bound the weighted
+   angular displacement by $\|\theta-c\mathbf{1}\|\sqrt{R^2+nc^2}$.
+3. [LengthBound](FirstFoot/LengthBound.lean) takes both limits. The
+   displacement tends to $\|\theta-c\mathbf{1}\|^2=\|\theta\|^2+nc^2$,
+   so $L\ge\|\theta\|$. The [exponential realizes the bound](FirstFoot/PointLength.lean).
+   [Subsegments](FirstFoot/Subsegments.lean) proves the same comparison
+   on each closed subinterval, including one ending at the cut point.
+
+### From the lattice to the Weyl series
+
+[SpectralStatement.lean](SpectralStatement.lean) gives a formula for
+each spectral summand using integer lists, determinant ratios and
+the explicit Casimir in the negative trace metric. It contains no
+unevaluated representation-theoretic constants. Use traceless turns
+$u$, descending powers $n-1,\ldots,0$ and collision orders as above.
+
+* [WeylDenominator](FirstFoot/WeylDenominator.lean) proves the determinant
+  in the denominator is nonzero, including coincident eigenvalues
+  represented by different turns. The proof uses a [triangular polynomial
+  basis](FirstFoot/WeylBasis.lean) with a [confluent evaluation](FirstFoot/WeylConfluent.lean).
+  [WeylOrigin](FirstFoot/WeylOrigin.lean) evaluates the ratio at the
+  identity as the dimension product.
+* [WeylPeriod](FirstFoot/WeylPeriod.lean) and [WeylTheta](FirstFoot/WeylTheta.lean)
+  group the lattice numerator by total winding modulo $n$. The
+  [dual determinant](FirstFoot/WeylFourier.lean) yields a second
+  Fourier expansion of the same function. [Coefficient comparison](FirstFoot/WeylCoefficients.lean)
+  and a [finite Fourier sum](FirstFoot/WeylExtract.lean) recover
+  the traceless term from the frequencies with total $0,\ldots,n-1$.
+* [Alternation](FirstFoot/WeylAlternating.lean) gives both determinant
+  factors. [WeylScale](FirstFoot/WeylScale.lean) supplies the constants.
+  [WeylPoisson](FirstFoot/WeylPoisson.lean) gives absolute convergence
+  and equality with the wrapped sum divided by $\Gamma_n(\pi^2/t)$.
+  [WeylDensity](FirstFoot/WeylDensity.lean) proves reality, independence
+  of coordinates, permutation invariance of the summand and vanishing
+  at repeated frequencies. Summing over all orders accounts for $n!$.
+
+The conclusion of [SpectralStatement.main](SpectralStatement.lean)
+requires just $n\ge4$ and $t>0$. The one-parameter path in the group
+has nonzero constant speed, minimizes on every subsegment and has a
+unique shortest logarithm at every proper radius. The spectral series
+has positive derivative and is strictly increasing on some $b<s<1$.
+
+### Character moments and uniqueness
+
+[HeatStatement.lean](HeatStatement.lean) tests a class function using
+the determinant-one torus. For a fixed coordinate $b$ use
+$u=x-(\sum_i x_i)e_b$, with $x$ uniform on the unit cube. Coordinate
+$x_b$ drops out. Let $A_p(u)=\det[\exp(2\pi i p_a u_j)]$ and
+$k=(n-1,\ldots,0)$. The weight is $|A_k|^2/n!$ and $\chi_p$ is
+the continuous quotient $A_p/A_k$. With $g(u)$ the diagonal matrix
+of phases, the moments are
+
+$$
+M_p(t)=\frac{1}{n!}\int K_t(g(u))\overline{\chi_p(u)}|A_k(u)|^2\,dx .
+$$
+
+* [The moment evaluation](FirstFoot/WeylMoment.lean) gives
+  $M_p(t)=\chi_p(0)e^{-tc_p}$ for the spectral solution, where
+  $c_p=\sum p_i^2-(\sum p_i)^2/n-n(n^2-1)/12$. In particular the
+  [mass is one](FirstFoot/WeylHeat.lean) and
+  $\chi_p(0)M_p(t+s)=M_p(t)M_p(s)$. This last identity is an
+  identity of moments. It does not assume a Haar convolution theorem.
+* [Finite differences at collisions](FirstFoot/WeylRecover.lean)
+  recover the determinant columns without dividing by a vanishing
+  ordinary denominator. A [Newton basis](FirstFoot/WeylNewton.lean)
+  gives a [polynomial formula](FirstFoot/WeylPolynomial.lean)
+  and a bound uniform in the nodes. [Uniform summation](FirstFoot/WeylUniform.lean)
+  and [compact diagonalization](FirstFoot/WeylCompact.lean) prove
+  continuity of the function on the matrix group.
+* [Fourier uniqueness](FirstFoot/WeylFourierUnique.lean) uses
+  nonnegative trigonometric polynomials peaking at a prescribed list
+  of phases. [Alternation](FirstFoot/WeylAnti.lean) turns orthogonality
+  to all determinant tests into orthogonality to individual waves.
+  The scalar [evolution equation](FirstFoot/WeylEvolution.lean)
+  $M'_p=-c_p M_p$, $M_p(0+)=\chi_p(0)$ now determines all group
+  values of any continuous class solution. [Existence and uniqueness](FirstFoot/WeylSolution.lean)
+  in this moment formulation are both formalized.
+
+### The heat equation in matrix directions
+
+[GeometricStatement.main](GeometricStatement.lean) starts from a
+**classical** solution. Its hypotheses are spatial $C^2$ regularity
+expressed by extensions to matrices at each positive time, class
+invariance, continuous time derivative given by the group heat
+equation, positivity and locally uniform decay to zero away from the
+identity at time zero. It does not assume a heat expansion, any
+normalization constant, or a weak initial condition. It proves
+proportionality to the spectral solution with a **single** positive
+constant for all times. For $n\ge4$ it also proves the rise on a
+minimizing exponential and negates nonincrease even on proper
+interior radii. See Appendix C of the [paper](../paper/su-projections.pdf).
+
+1. The [metric](FirstFoot/GeometricSpeed.lean) is minus the real trace
+   of $XY$ on traceless skew-Hermitian matrices. Its squared speed is
+   exactly the one used in the length comparison. The
+   [operator on group values](FirstFoot/GeometricIntrinsic.lean)
+   sums the second derivatives at $r=0$ of $K_t(g\exp(rX))$ over
+   directions resolving the identity $\sum_X\langle Y,X\rangle X=Y$.
+   This holds for an orthonormal basis and for the
+   [explicit Parseval frame](FirstFoot/GeometricCanonical.lean)
+   supplied here. The [contraction](FirstFoot/GeometricContraction.lean)
+   and [quadratic expansion](FirstFoot/GeometricFrame.lean) equate
+   the sum to a formula in diagonal and two-entry rotations.
+2. [Comparing accelerations](FirstFoot/GeometricOrbit.lean) with a
+   conjugation path gives the two [rotation terms](FirstFoot/GeometricRotation.lean).
+   Their cotangent factors cancel in the product rule for $K_t d$,
+   where $d=A_k(u)$. [The radial identity](FirstFoot/GeometricRadial.lean)
+   extends to [all multiplicities](FirstFoot/GeometricWall.lean).
+   With $D_{\bf 1}=\sum_i\partial_i$ in the cube coordinates the
+   resulting [torus equation](FirstFoot/GeometricFlow.lean) is
+
+$$
+\partial_t(K_t d)
+=\left(\frac{\sum_i\partial_i^2-D_{\bf 1}^2/n}{4\pi^2}
+       +\frac{n(n^2-1)}{12}\right)(K_t d).
+$$
+
+3. [Translation of the periodic integral](FirstFoot/TorusTranslate.lean)
+   and [differentiation](FirstFoot/TorusIntegral.lean) give
+   the [Fourier multiplier](FirstFoot/TorusLaplacian.lean) and
+   [moment evolution](FirstFoot/TorusIdentification.lean).
+   The constant character gives [positive conserved mass](FirstFoot/GeometricMass.lean).
+   A [compactness estimate](FirstFoot/GeometricConcentration.lean)
+   and [off-pole decay](FirstFoot/GeometricPole.lean) give the weak
+   point-source limit after dividing by that mass.
+   [Uniqueness](FirstFoot/GeometricScale.lean) gives proportionality.
+   If the unit point-source condition is supplied directly,
+   [GeometricStatement.normalized](GeometricStatement.lean) gives
+   equality without a free scalar.
+
+### Group values on every central edge
+
+[CentralStatement.lean](CentralStatement.lean) places the distinguished
+entry first. Write $m=n-1$, $a=(j+D)/n$, $T=\pi^2/t$. The point is
+$\operatorname{diag}(e^{2\pi i(a-D)},e^{2\pi i a}I_m)$, for every integer
+$j$ and $0<D<1$. Its [density](FirstFoot/CentralEdge.lean) is
+
+$$
+\frac{\exp(T(j+D)^2/n) A_j(T,D)}
+     {c_m\Gamma_n(T)\sin^m(\pi D)}.
+$$
+
+The [projection formula](FirstFoot/CentralProjection.lean) gives
+the signs of the logarithmic slope and its physical-time derivative
+at $D=j/m$, $1\le j<m$. The [sharp ranges](FirstFoot/CentralRanges.lean)
+give the exact open images of the corrected slopes and ratios.
+
 ### Scope boundary
 
-Lean proves the indexed mean inequality, the mixed derivative and the
-strict comparisons for the corrected coefficient on every left segment.
-On the first segment it also proves the exact integral, both sharp
-ranges and the increase for the explicit traceless Gaussian series. It proves strict minimality at interior
-radii in turn coordinates. The identification with Riemannian heat
-and the passage from lifts to geodesics use the paper's analytic
-arguments. The right-hand edges, the full classification and
-the stronger total positivity statements remain outside this formal claim.
+The [geometric theorem](GeometricStatement.lean) is an implication
+about positive classical solutions. The existence, smoothness,
+invariance, positivity and off-pole decay of the Riemannian heat
+kernel, the geometric interpretation of the sum of squares as the
+Laplace–Beltrami operator, and the Weyl integral formula identifying
+the chosen torus mass with Haar mass are standard external inputs.
+The alternative argument by Peter–Weyl inversion in Appendix A is
+also external. The global symmetric-space classification, the
+moving-zero asymptotics, the quantitative margin of Appendix E and
+higher total positivity results are outside this development.
 
 ## Earlier bounds
 
@@ -1192,8 +1423,14 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 ```
 lake exe cache get
 lake build
+lake env lean ImportAudit.lean
 lake env lean FirstFootAudit.lean
 lake env lean FirstFootStatement.lean
+lake env lean MatrixStatement.lean
+lake env lean SpectralStatement.lean
+lake env lean HeatStatement.lean
+lake env lean GeometricStatement.lean
+lake env lean CentralStatement.lean
 lake env lean GapStatement.lean
 lake env lean ArcStatement.lean
 lake env lean IndexedStatement.lean
@@ -1210,11 +1447,12 @@ The first command fetches mathlib binaries on a fresh checkout.
 consumer that expands the ordered zeros, CDF, full support, normalization,
 absolute convergence, strict sum, mixed derivative, zero limit,
 strict signs, two interior values and the traceless Gaussian sum.
-The 17 checks include the integral of the first moment deficit
+The 18 checks include the interval of increase, the integral of the first moment deficit
 and the exact range of the corrected ratio.
 From the repository root, [the audit script](../verify/check_first_foot.py)
 builds the library and verifies the named dependency reports, including the
-arc, indexed, sharp and cycle statements.
+matrix, spectral, moment, geometric, central, arc, indexed, sharp, cycle
+and integer statements.
 
 ```
 python verify/check_first_foot.py
@@ -1226,7 +1464,16 @@ The optional second command also runs
 the declarations, including the imports, into an empty Lean environment.
 It uses the same Lean kernel and can take several minutes.
 
-[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 2,041 results.
+[ImportAudit.lean](ImportAudit.lean) separately walks the kernel
+expressions of every declaration in the 885 FirstFoot modules and
+the root import, including private and generated declarations.
+It checks 9,603 starting declarations (7,820 theorem entries)
+and follows 71,983 distinct constants in their dependency closure.
+It rejects any further axiom. The Python script checks that every
+FirstFoot source file occurs in the import graph.
+
+[FirstFootAudit.lean](FirstFootAudit.lean) prints the dependencies of 2,615 selected results.
+The twelve standalone statement files check 85 further declarations.
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report
 only `[propext, Classical.choice, Quot.sound]`. In particular the list

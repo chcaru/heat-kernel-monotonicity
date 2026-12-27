@@ -49,9 +49,15 @@ def characters(n, t, target):
 
 def spectral(n, cut, y, s):
     """Jacobi-Trudi at the actual eigenvalues. Haar probability."""
-    L, terms, tail = cut
     center = (1+y)/n
     turns = [s*(y-center), s*(1-center)] + [-s*center]*(n-2)
+    return spectral_turns(cut, turns)
+
+
+def spectral_turns(cut, turns):
+    """Evaluate a complete width cutoff at arbitrary traceless turns."""
+    L, terms, tail = cut
+    n = len(turns)
     h = [acb(1)] + [acb(0)]*(L+n)
     for u in turns:
         z = acb(2*u).exp_pi_i()
@@ -61,7 +67,17 @@ def spectral(n, cut, y, s):
     for indices, factor in terms:
         jacobi = [[h[r+j] if r+j >= 0 else 0 for j in range(len(indices))]
                   for r in indices]
-        total += factor*(acb_mat(jacobi).det() if indices else 1)
+        if not indices:
+            total += factor
+            continue
+        matrix = acb_mat(jacobi)
+        value = matrix.det()
+        # A zero pivot can make a determinant enclosure needlessly wide,
+        # even with exact roots of unity. Use the constant coefficient of
+        # the characteristic polynomial in that case.
+        if not value.rad() < arb("1e-80"):
+            value = (-1)**len(indices)*matrix.charpoly()[0]
+        total += factor*value
     # The finite cutoff includes each dual with the same width.
     assert total.imag.contains(0)
     return total.real + arb(0, tail)

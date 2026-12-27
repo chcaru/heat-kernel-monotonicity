@@ -148,6 +148,19 @@ theorem wrapped_rise (hn : 4 ≤ n) (ht : 0 < T) :
         0 < Lattice.wrap T (u • w) ∧ Lattice.wrap T (u • w) < Lattice.wrap T (v • w) :=
   wrapped_increase hn ht
 
+/-- Strict increase and positive derivative throughout one interval. -/
+theorem wrapped_interval (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃ w : Fin n → ℝ, ((∑ i, w i) = 0 ∧ ∀ k : Fin n → ℤ, (∑ i, k i) = 0 →
+        (∑ i, (w i)^2) ≤ ∑ i, (w i+k i)^2) ∧
+      (∀ s ∈ Set.Ico (0:ℝ) 1, (∑ i, s*w i) = 0 ∧
+        ∀ k : Fin n → ℤ, (∑ i, k i) = 0 → k ≠ 0 →
+          (∑ i, (s*w i)^2) < ∑ i, (s*w i+k i)^2) ∧
+      ∃ b ∈ Set.Ioo (0:ℝ) 1,
+        (∀ s ∈ Set.Ioo b 1, 0 < deriv (fun r : ℝ => Lattice.wrap T (r • w)) s) ∧
+        ∀ u v : ℝ, b < u → u < v → v < 1 → Lattice.wrap T (u • w) < Lattice.wrap T (v • w) := by
+  obtain ⟨w,h,h',b,hb,hd,hi⟩ := HeatKernel.FirstFoot.wrapped_interval hn ht
+  exact ⟨w,h,h',b,hb,hd,fun _ _ hu huv hv => hi ⟨hu,huv.trans hv⟩ ⟨hu.trans huv,hv⟩ huv⟩
+
 /-- The whole segment in the original indexing. No bound on the mean is an input. -/
 theorem segment_distribution (hn : 4 ≤ n) (ht : 0 < T) {D : ℝ}
     (h0 : 0 < D) (h1 : D ≤ 1 / ((n-1:ℕ):ℝ)) :
@@ -249,6 +262,7 @@ theorem slope_limits (hn : 2 ≤ n) {D : ℝ} (h0 : 0 < D) (hu : D < 1) :
 #print axioms wrapped_sum
 #print axioms wrapped_symmetries
 #print axioms wrapped_rise
+#print axioms wrapped_interval
 #print axioms segment_distribution
 #print axioms segment_derivatives
 #print axioms segment_ratios

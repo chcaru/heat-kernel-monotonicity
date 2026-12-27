@@ -11,8 +11,8 @@ excludes all unequal choices of radii at fixed dimension m ≥ 2.
 
 ## Reproduction
 
-Run the first three programs for the proof. The two audits repeat
-the spatial and unequal-radius calculations separately. The last one
+Run the first three programs for the proof. Three audits independently
+repeat the spatial, time and unequal-radius calculations. The last one
 is a numerical check of the asymptotic formula. Tested with Python
 3.12.10, python-flint 0.9.0 and mpmath 1.3.0.
 
@@ -22,6 +22,7 @@ python verify/check_isolated.py
 python verify/check_isolated_times.py
 python verify/check_radii.py
 python verify/audit_isolated.py
+python verify/audit_isolated_times.py
 python verify/audit_radii.py
 python verify/diagnose_isolated.py
 ```
@@ -31,8 +32,11 @@ python verify/diagnose_isolated.py
 | Spatial, Arb | 13,341 | 27 |
 | Spatial, integer intervals | 9,947 | 26 |
 | Early endpoint comparisons | 14,167 | 17 |
+| Early, integer intervals in reciprocal time | 15,081 | 16 |
 | Late sign or derivative | 251 | 11 |
+| Late, polynomial in exp(−2t) | 52 | 7 |
 | Four-factor late sign | 75 | 8 |
+| Four factors, polynomial in exp(−2t) | 29 | 4 |
 | Radius estimates, Arb, small range | 460 | 10 |
 | Radius estimates, Arb, derivative of kE₂ | 2,180 | 15 |
 | Radius estimates, integers, small range | 825 | 9 |
@@ -115,7 +119,52 @@ dimension two alone, and 451 and 330 for the single family m ≥ 25.
 To repeat just these two cases in the second implementation run
 `python verify/audit_isolated.py 2 25`.
 
+## Second time-axis implementation
+
+[The independent program](../verify/audit_isolated_times.py) uses only
+Python integers and fractions. It takes no brackets or coefficients from
+the primary calculation. It recovers all 23 pairs of consecutive
+$10^{-12}$ endpoints by bisection. The two programs share the analytic
+reduction, including the monotonicity of the endpoint ratios.
+
+For early times bisect in $1/t$ and compare by cross multiplication.
+Enclose exponentials by alternating series at one sixteenth of the
+argument followed by four squarings. The coefficient of $h^j$ in
+$(1-2h/\sqrt r+h^2)^{-(m-1)/2}$ times $j!\,r^{j/2}$ is an integer.
+Use its recurrence at $r=2,4$ to evaluate the two nontrivial cosines.
+The evolving majorant
+$B_j=\binom{j+m}{m}e^{-j(j+m-1)t}$ has decreasing ratio
+$(j+m+1)e^{-(2j+m)t}/(j+1)$. Once that ratio is below one half,
+the tail starting at $j$ is at most $2B_j$. Every acceptance test
+uses outward-rounded integer bounds, with more precision on retry.
+
+At late times put $q=e^{-t}$ and $y=q^2$. Multiply the spectral
+polynomials through degree 21 exactly in $\mathbb Q(\sqrt2)$ and retain
+terms whose total harmonic degree is odd. After canceling $q^m$ in
+$T_2$ and $q^{m+2}$ in $T_3/q^2$, only nonnegative integral powers
+of $y$ remain. Enclose each polynomial by interval Horner evaluation.
+Every interval either excludes zero or, for $T_2$, has strictly
+positive derivative in $y$. Check positivity of $T_3/q^2$ throughout.
+
+For the omitted products choose one factor with degree $j\ge22$.
+Charge it the entire loss from removing powers of $q$ and differentiating
+in $y$. With $R=17/25$ it is bounded by
+$a_j=27^j(j+26)^2 R^{j^2-5}$. Indeed the total exponent multiplier
+is at most the product of one plus the exponents of the factors.
+The ratio $a_{j+1}/a_j$ is decreasing and below one half from 22.
+Each remaining factor is bounded in this estimate by
+$A=\sum_{j=0}^{21} R^5a_j+2a_{22}$. A union bound over at most
+four choices gives $8A^3a_{22}<10^{-24}$ for either polynomial or
+its derivative, uniformly down to $y=0$. The seven intermediate
+intervals for unbounded dimension use rational upper bounds for
+logarithms via the odd series after reduction to $[1,2]$.
+
 ## Unequal radii
+
+In the row comparison in Section 10, the normalizing denominator
+is $yP(y)P(x)$, or $yP_*P(x)$ in the mixed case. An earlier
+description repeated the factor at $y$. The formula for $E_2$
+and the subsequent inequalities are unchanged.
 
 Theorem 10.1 needs numerical bounds only for sphere dimensions
 two through five. For two spheres a second cut condition is essential.

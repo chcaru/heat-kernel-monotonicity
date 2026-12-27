@@ -11,7 +11,6 @@ from itertools import permutations, product
 from math import comb, isqrt, prod
 from sys import argv
 from flint import fmpq as Q
-from check_c3 import C3, cases
 
 
 def require(ok, *data):
@@ -19,7 +18,8 @@ def require(ok, *data):
         raise ArithmeticError(data)
 
 
-def verify(m, ell, cut):
+def recover(m, ell, cut):
+    """Yield costs and masses in the averaged cosine basis, independently."""
     # Matrix of twice the generator on permutation-averaged monomials.
     @lru_cache(None)
     def matrix(p):
@@ -99,20 +99,26 @@ def verify(m, ell, cut):
         factor = 6 * sum(b.values()) / norm
         return {u: t * factor for u, t in fourier.items() if t}
 
-    o = C3(m, ell)
-    count = 0
     for i in range(1, isqrt(cut) + 1):
         for j in range(i + 1):
             for k in range((i + j) % 2, j + 1, 2):
                 p = i, j, k
                 cost = -matrix(p)[0]
-                require(cost == 2 * o.cas(p), p, "eigenvalue")
-                if cost > 2 * cut:
-                    continue
-                ref = compute(p)
-                main = {v: Q(w.numerator, w.denominator) for v, w in o.data(p).items()}
-                require(main == ref, p, "Fourier coefficients", ref, main)
-                count += 1
+                require(cost % 2 == 0, p, "integral cost")
+                if cost <= 2 * cut:
+                    yield p, cost // 2, compute(p)
+
+
+def verify(m, ell, cut):
+    from check_c3 import C3
+
+    o = C3(m, ell)
+    count = 0
+    for p, cost, ref in recover(m, ell, cut):
+        require(cost == o.cas(p), p, "eigenvalue")
+        main = {v: Q(w.numerator, w.denominator) for v, w in o.data(p).items()}
+        require(main == ref, p, "Fourier coefficients", ref, main)
+        count += 1
     print(
         (m, ell),
         count,
@@ -122,6 +128,8 @@ def verify(m, ell, cut):
 
 
 if __name__ == "__main__":
+    from check_c3 import cases
+
     for idx, (m, ell, left, early, cut) in enumerate(cases):
         if len(argv) == 1 or str(idx) in argv:
             verify(m, ell, cut)

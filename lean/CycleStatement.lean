@@ -3,6 +3,7 @@ A standalone consumer for the unrestricted law, the three signs at the
 projection and the positive distribution of time-integrated differences.
 -/
 import FirstFoot.OpenClassification
+import FirstFoot.PhysicalTime
 import FirstFoot.SignedEnd
 
 open HeatKernel.FirstFoot HeatKernel.FirstFoot.ThetaRows Finset Real Filter SignType
@@ -41,6 +42,18 @@ theorem projection (hj : 0 < j) (hm : j < m) (ht : 0 < T) :
       HasDerivAt S (2*(mean-j)) T ∧ sign (mean-j) = σ ∧ sign (S T) = σ ∧
       sign (deriv S T) = σ :=
   projection_classification hj hm ht
+
+/-- The same logarithmic slope for any positive normalization, in heat time. -/
+theorem heat_time (hj : 0 < j) (hm : j < m) {t : ℝ} (ht : 0 < t)
+    (C : ℝ → ℝ) (hc : ∀ s, 0 < s → 0 < C s) :
+    let q := projectionLaw hj hm (show 0 < π^2/t by positivity)
+    let mean := ∑' i : ℤ, i*q.mass i
+    let F := fun s y : ℝ => C s *
+      (exp (π^2/s*(j+y:ℝ)^2/(m+1))*Edge.coeff m (π^2/s) y j/sin (π*y)^m)
+    let S := fun s => deriv (fun y => log (F s y)) ((j:ℝ)/m)
+    HasDerivAt S (2*π^2/t^2*(j-mean)) t ∧
+      sign (S t) = sign (2*(j:ℝ)-m) ∧ sign (deriv S t) = sign ((m:ℝ)-2*j) :=
+  PhysicalTime.projection hj hm ht hc
 
 theorem middle (hj : 0 < j) (ht : 0 < T) :
     let q := projectionLaw hj (show j < 2*j by omega) ht
@@ -90,6 +103,7 @@ theorem limits (hm : 0 < m) (hj : j < m) (hD : 0 < D ∧ D < 1) :
 
 #print axioms cdf
 #print axioms projection
+#print axioms heat_time
 #print axioms middle
 #print axioms signed
 #print axioms comparison

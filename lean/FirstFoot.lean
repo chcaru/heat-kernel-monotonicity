@@ -15,6 +15,12 @@ import FirstFoot.ContourData
 import FirstFoot.RayData
 import FirstFoot.DualAll
 import FirstFoot.LatSegment
+import FirstFoot.RadialInterval
+import FirstFoot.PhysicalTime
+import FirstFoot.MatrixRise
+import FirstFoot.WeylSolution
+import FirstFoot.CentralRanges
+import FirstFoot.GeometricCriterion
 import FirstFoot.ContourImplicit
 import FirstFoot.ContourPotential
 import FirstFoot.FromMotion
@@ -706,6 +712,79 @@ theorem wrapped_increase (hn : 4 ≤ n) (ht : 0 < T) :
   have he : n = n-2+2 := by omega
   rw [he]
   exact ⟨_,hy⟩
+
+/-- The wrapped values rise on a whole final interval of a minimizing ray.
+The assertion uses the sum at interior points only. -/
+theorem wrapped_interval (hn : 4 ≤ n) (ht : 0 < T) :
+    ∃ w : Fin n → ℝ, Radial.minimal w ∧ (∀ s ∈ Set.Ico (0:ℝ) 1, Lattice.unique (s • w)) ∧
+      ∃ b ∈ Set.Ioo (0:ℝ) 1,
+        (∀ s ∈ Set.Ioo b 1, 0 < deriv (fun r : ℝ => Lattice.wrap T (r • w)) s) ∧
+        StrictMonoOn (fun r : ℝ => Lattice.wrap T (r • w)) (Set.Ioo b 1) := by
+  obtain ⟨y,hy⟩ := (radial_examples hn ht).exists
+  have h := Lattice.segment hy
+  have hi := Lattice.rising_interval (by omega : 0 < n-2) hy
+  have he : n = n-2+2 := by omega
+  rw [he]
+  exact ⟨_,h.1,h.2.1,hi⟩
+
+/-- A genuine SU(n) one-parameter subgroup minimizing length on every
+subsegment up to radius one, for the normalized wrapped Gaussian. -/
+theorem matrix_rise (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t) :
+    Turns.Rises (n := n) (Turns.value (Real.pi^2/t)) := by
+  have hT : 0 < Real.pi^2/t := by positivity
+  obtain ⟨y,hy⟩ := (radial_examples hn hT).exists
+  obtain ⟨b,hb,hd,hi⟩ := Lattice.rising_interval (by omega : 0 < n-2) hy
+  have he : n = n-2+2 := by omega
+  rw [he]
+  exact Turns.rise (by omega) hT (Lattice.segment hy).1
+    (Turns.lift_width hy.1 hy.2.2.1) hb hd hi
+
+/-- The same result for the Weyl character series in physical time.
+The equality with the normalized wrapped sum, including its scalar,
+is proved by Poisson summation in Weyl.heat_eq. The interpretation of
+the spectral formula as a heat kernel can also be obtained from
+the matrix equation below, without assuming a spectral formula. -/
+theorem spectral_rise (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t) :
+    Turns.Rises (n := n) (Weyl.density t) := by
+  rw [Weyl.density_eq (by omega : 0 < n) ht]
+  exact matrix_rise hn ht
+
+/-- No series or wrapping formula for the candidate is required.
+The scalar heat evolution with point-source initial character moments
+identifies its values also at repeated eigenvalues. -/
+theorem heat_obstruction (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t)
+    (b : Fin n) {K : ℝ → Turns.SU n → ℝ} (hc : Continuous (K t))
+    (hf : Weyl.ClassFunction (K t)) (h : Weyl.HeatTests b K) :
+    Turns.Rises (K t) := by
+  rw [Weyl.heat_unique b ht hc hf h]
+  exact spectral_rise hn ht
+
+/-- Every positive class heat flow with locally uniform decay off its
+pole rises on a minimizing subgroup. No Haar integral, pole strength,
+character identity or small-time rate is required as input. -/
+theorem geometric_rise (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t)
+    {b : Fin n} {K : ℝ → Turns.SU n → ℝ} {F : ℝ → Turns.Mat n → ℂ}
+    (h : Geometric.Flow b K F) (hd : Geometric.OffPole K)
+    (hp : ∀ s, 0 < s → ∀ g, 0 < K s g) : Turns.Rises (K t) := by
+  obtain ⟨c,hc,he⟩ := h.proportional hd hp
+  exact Geometric.rises_of_scale hc (he t ht) (spectral_rise hn ht)
+
+/-- The same obstruction using the sum of second derivatives of group
+values in any negative-trace orthonormal basis or Parseval frame. -/
+theorem intrinsic_rise (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t)
+    {ι : Type} [Fintype ι] {B : ι → Turns.Mat n} {h : Geometric.Frame B}
+    {K : ℝ → Turns.SU n → ℝ} (hc : Geometric.ClassicalFlow h K)
+    (hd : Geometric.OffPole K) (hp : ∀ s, 0 < s → ∀ g, 0 < K s g) :
+    Turns.Rises (K t) := by
+  obtain ⟨c,he,hv⟩ := hc.proportional (by omega) hd hp
+  exact Geometric.rises_of_scale he (hv t ht) (spectral_rise hn ht)
+
+theorem geometric_failure (hn : 4 ≤ n) {t : ℝ} (ht : 0 < t)
+    {ι : Type} [Fintype ι] {B : ι → Turns.Mat n} {h : Geometric.Frame B}
+    {K : ℝ → Turns.SU n → ℝ} (hc : Geometric.ClassicalFlow h K)
+    (hd : Geometric.OffPole K) (hp : ∀ s, 0 < s → ∀ g, 0 < K s g) :
+    ¬ Geometric.Nonincreasing (K t) :=
+  Geometric.not_nonincreasing (intrinsic_rise hn ht hc hd hp)
 
 end FirstFootTheorem
 
