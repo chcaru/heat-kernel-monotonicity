@@ -1,9 +1,10 @@
 /-
-Statements for Section 6 of short-rises. MetricStatement.lean spells
+Statements for Sections 6–8 of short-rises. MetricStatement.lean spells
 out the atlas, trace metric, length and heat equation. Here main
 constructs a single segment up to translation for the entire half-line
 of times. The integral kernels are measured against Haar probability.
-Their pointwise integral formulas are required to converge off the pole.
+The exact criterion for absolute convergence off the pole and the
+rational sequence of witnesses appear in maximal and schedule_times.
 -/
 import CommonRay
 
@@ -109,7 +110,7 @@ theorem mixtures (hn : 4 ≤ n) (h : Axes B) (hne : ν ≠ 0) (hp : ∀ᵐ t ∂
       exp (-t*(((n:ℝ)^2-1)/n)) else t^k) ν) :
     (∀ g : SU n, g ≠ 1 → Integrable (fun t => density t g - if 1 ≤ t then 1 else 0) ν) ∧
     Increases h (fun g : SU n => ∫ t, density t g - if 1 ≤ t then 1 else 0 ∂ν) := by
-  have hν : Admissible n ν := ⟨hne,hp,hi⟩
+  have hν : Admissible n ν := Admissible.of_moment hne hp hi
   exact ⟨fun _ hg => mixture_integrable (by omega) hν hg,positive hn h hν⟩
 
 theorem finite (hn : 4 ≤ n) (h : Axes B) [IsFiniteMeasure ν] (hne : ν ≠ 0)
@@ -146,6 +147,77 @@ theorem multiplier (hn : 2 ≤ n) (h : Axes B) (a : SU n) (f : SU n → ℝ)
     (∫ x, potential β (a⁻¹*x) * f x ∂haar hu) = μ ^ (-β) * f a :=
   fun hf => CommonRay.multiplier hn h a ((h.regular_atlas f).mpr hf) hp he hb
 
+theorem curvature (hn : 0 < n) (ht : 0 < t) {X : Mat n} (hX : Tangent X) (a g : SU n) :
+    |deriv (deriv (fun r => heat t a (g * ray X hX.path r))) 0| ≤
+    8 * (-(X*X).trace).re * (heat (t/4) a a / t) * √(heat t a g) := by
+  have hf := funext fun s => (CommonRay.first hn ht hX (a⁻¹*g) s).deriv
+  have hv := (CommonRay.second hn ht hX (a⁻¹*g) 0).deriv
+  rw [ray_start,mul_one] at hv
+  simp only [heat,← mul_assoc,inv_mul_cancel,hf,hv]
+  exact CommonRay.curvature hn ht hX _
+
+theorem maximal (hn : 4 ≤ n) (hne : ν ≠ 0) (hp : ∀ᵐ t ∂ν, 0 < t) :
+    (∀ x : SU n, x ≠ 1 → Integrable (fun t => density t x - if 1 ≤ t then 1 else 0) ν) ↔
+    (∀ b : ℝ, 0 < b → Integrable (fun t => if 1 ≤ t then
+      exp (-t*(((n:ℝ)^2-1)/n)) else exp (-b/t)) ν) :=
+  (CommonRay.maximal hn hne hp).trans ⟨fun h => h.moment,fun hi => ⟨hne,hp,hi⟩⟩
+
+theorem off_pole (hn : 4 ≤ n) (h : Axes B) (hne : ν ≠ 0) (hp : ∀ᵐ t ∂ν, 0 < t)
+    (hi : ∀ x : SU n, x ≠ 1 → Integrable (fun t => density t x - if 1 ≤ t then 1 else 0) ν) :
+    Increases h (fun g : SU n => ∫ t, density t g - if 1 ≤ t then 1 else 0 ∂ν) :=
+  positive hn h ((CommonRay.maximal hn hne hp).mp hi)
+
+/- In this group of statements n = ℓ + 2. The turns have one exceptional coordinate,
+    followed by one top coordinate and ℓ bottom coordinates, with zero sum. -/
+variable {ℓ : ℕ} {C : Fin d → Mat (ℓ+2)} {u v : ℕ → ℝ}
+
+theorem schedule_geometry (hm : 2 ≤ ℓ) (h : Axes C) :
+    ∀ᶠ k : ℕ in atTop,
+      let y := 1/((ℓ+1:ℕ):ℝ) - 1/((k:ℝ)+1)
+      let z := (1+y)/((ℓ:ℝ)+2)
+      let U : Fin (ℓ+2) → ℝ := Fin.cons (y-z) (Fin.cons (1-z) (fun _ => -z))
+      let R := √(cost (generator U))
+      y ∈ Set.Ioo (0:ℝ) 1 ∧ 0 < R ∧
+      (∀ r, (onAxis ℓ y r).val = point (r • U)) ∧ ∀ a : SU (ℓ+2),
+        let γ := fun r => a * onAxis ℓ y (r/R)
+        γ 0 = a ∧ h.Segment γ R ∧
+        (∀ r s, 0 ≤ r → r ≤ s → s ≤ R → h.space.dist (γ r) (γ s) = s-r) :=
+  rational_segment hm h
+
+theorem schedule_times (hm : 2 ≤ ℓ) (hτ : 0 < τ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in atTop,
+      let u := 1/((k:ℝ)+1)
+      let y := 1/((ℓ+1:ℕ):ℝ) - u
+      let J := Set.Icc (1-u^2) 1
+      y ∈ Set.Ioo (0:ℝ) 1 ∧ 1-u^2 ∈ Set.Ioo (0:ℝ) 1 ∧ ∀ a : SU (ℓ+2), ∀ t, τ ≤ t →
+        let f := fun s => heat t a (a * onAxis ℓ y s)
+        (∀ r ∈ J, c*u*exp (-t*(((↑(ℓ+2:ℕ):ℝ)^2-1)/↑(ℓ+2:ℕ))) ≤ deriv f r) ∧
+        StrictMonoOn f J :=
+  CommonRay.schedule_times hm hτ
+
+theorem schedule_mixture (hm : 2 ≤ ℓ) (hne : ν ≠ 0) (hp : ∀ᵐ t ∂ν, 0 < t)
+    (hi : ∀ x : SU (ℓ+2), x ≠ 1 → Integrable (fun t => density t x - if 1 ≤ t then 1 else 0) ν) :
+    Scheduled ℓ (fun x => ∫ t, density t x - if 1 ≤ t then 1 else 0 ∂ν) :=
+  CommonRay.schedule_mixture hm hne hp hi
+
+theorem schedule_finite (hm : 2 ≤ ℓ) [IsFiniteMeasure ν] (hne : ν ≠ 0)
+    (hp : ∀ᵐ t ∂ν, 0 < t) : Scheduled ℓ (fun x => ∫ t, density t x ∂ν) :=
+  CommonRay.schedule_finite hm hne hp
+
+theorem schedule_fractional (hm : 2 ≤ ℓ) (hb : 0 < β) :
+    Scheduled ℓ (fun x => (∫ t in Set.Ioi (0:ℝ), t ^ (β-1) * (density t x - 1)) / Gamma β) :=
+  CommonRay.schedule_fractional hm hb
+
+theorem schedule (hm : 2 ≤ ℓ) (hτ : 0 < τ)
+    (hu : ∀ k, 0 < u k) (hv : ∀ k, 0 < v k) (ht : Tendsto u atTop (𝓝 0))
+    (hs : Tendsto (fun k => v k/u k) atTop (𝓝 0)) :
+    Works ℓ (fun t : Set.Ici τ => density t.val) (fun t => fast (ℓ+2) t.val) u v ∧
+    ∀ ν : Measure ℝ, ν ≠ 0 → (∀ᵐ t ∂ν, 0 < t) → OffPoleIntegral (ℓ+2) ν →
+      Works ℓ (fun _ : Unit => mixture ν) (fun _ => 1) u v :=
+  ⟨(time_terminal hm hτ).works (fun _ => exp_pos _) hu hv ht hs,fun _ hne hp hi =>
+    (mix_terminal hm ((CommonRay.maximal (by omega) hne hp).mp hi)).works
+      (fun _ => zero_lt_one) hu hv ht hs⟩
+
 #print axioms main
 #print axioms short_time
 #print axioms criterion
@@ -160,6 +232,15 @@ theorem multiplier (hn : 2 ≤ n) (h : Axes B) (a : SU n) (f : SU n → ℝ)
 #print axioms mean_zero
 #print axioms green
 #print axioms multiplier
+#print axioms curvature
+#print axioms maximal
+#print axioms off_pole
+#print axioms schedule_geometry
+#print axioms schedule_times
+#print axioms schedule_mixture
+#print axioms schedule_finite
+#print axioms schedule_fractional
+#print axioms schedule
 
 end
 end CommonStatement

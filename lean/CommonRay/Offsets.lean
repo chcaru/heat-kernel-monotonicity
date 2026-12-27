@@ -75,7 +75,7 @@ theorem centered (hn : 2 ≤ n) (hν : Admissible n ν) (hi : Integrable (weight
 theorem finite_admissible (hn : 2 ≤ n) [IsFiniteMeasure ν] (hne : ν ≠ 0)
     (hν : ∀ᵐ t ∂ν, 0 < t) :
     Admissible n ν ∧ Integrable (weight n 0) ν := by
-  suffices hi : Integrable (weight n 0) ν from ⟨⟨hne,hν,0,hi⟩,hi⟩
+  suffices hi : Integrable (weight n 0) ν from ⟨Admissible.of_moment hne hν ⟨0,hi⟩,hi⟩
   refine (integrable_const (μ := ν) (1:ℝ)).mono' (weight_measurable _ _).aestronglyMeasurable ?_
   filter_upwards [hν] with t ht
   rw [Real.norm_eq_abs,abs_of_nonneg (weight_unit n t).1,weight]

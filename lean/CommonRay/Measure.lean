@@ -1,6 +1,6 @@
 /-
 Measures may accumulate at zero and may have infinite total mass.
-Integrability only tests a polynomial moment at zero and the first
+Integrability only tests arbitrarily weak exponential damping at zero and the first
 spectral decay rate at infinity.
 -/
 import CommonRay.Control
@@ -22,7 +22,35 @@ variable {X : Mat n} {F : ℝ → SU n → ℝ} {L : ℝ} {ν : Measure ℝ}
 structure Admissible (n : ℕ) (ν : Measure ℝ) : Prop where
   nonzero : ν ≠ 0
   support : ∀ᵐ t ∂ν, 0 < t
-  moment : ∃ k : ℕ, Integrable (weight n k) ν
+  moment : ∀ b : ℝ, 0 < b → Integrable (envelope n b) ν
+
+theorem envelope_measurable (n : ℕ) (b : ℝ) : Measurable (envelope n b) := by
+  unfold envelope fast damp
+  exact Measurable.ite measurableSet_Ici
+    (measurable_id.neg.mul measurable_const).exp (measurable_const.div measurable_id).exp
+
+theorem damp_le_power {b t : ℝ} (hb : 0 < b) (ht : 0 < t) (k : ℕ) :
+    damp b t ≤ (k.factorial:ℝ) / b^k * t^k := by
+  have hh := pow_div_factorial_le_exp (b/t) (div_pos hb ht).le k
+  have hf : (0:ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  rw [div_pow] at hh
+  rw [damp,neg_div,exp_neg]
+  have he := exp_pos (b/t)
+  field_simp at hh ⊢
+  linarith
+
+theorem Admissible.of_moment (hne : ν ≠ 0) (hp : ∀ᵐ t ∂ν, 0 < t)
+    (hi : ∃ k : ℕ, Integrable (weight n k) ν) : Admissible n ν := by
+  refine ⟨hne,hp,fun b hb => ?_⟩
+  obtain ⟨k,hk⟩ := hi
+  refine (hk.const_mul (max 1 ((k.factorial:ℝ) / b^k))).mono'
+    (envelope_measurable n b).aestronglyMeasurable ?_
+  filter_upwards [hp] with t ht
+  rw [Real.norm_eq_abs,abs_of_pos (envelope_pos _ _ _),envelope,weight]
+  split
+  · exact le_mul_of_one_le_left (exp_pos _).le (le_max_left _ _)
+  exact (damp_le_power hb ht k).trans
+    (mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_pos ht k).le)
 
 theorem offset_measurable (L : ℝ) : Measurable (offset L) :=
   Measurable.ite measurableSet_Ici measurable_const measurable_const
@@ -40,9 +68,8 @@ theorem Bounds.majorant (h : Bounds F L) (hn : 0 < n) (hν : Admissible n ν)
     (g : SU n) (hg : g ≠ 1) :
     ∃ U ∈ 𝓝 g, ∃ f, Integrable f ν ∧
       (∀ t, 0 < t → ∀ x ∈ U, ‖F t x - offset L t‖ ≤ f t) := by
-  obtain ⟨k,hk⟩ := hν.moment
-  obtain ⟨U,hu,A,_,he⟩ := h.control hn k g hg
-  exact ⟨U,hu,_,hk.const_mul A,he⟩
+  obtain ⟨b,hb,U,hu,A,_,he⟩ := h.control hn g hg
+  exact ⟨U,hu,_,(hν.moment b hb).const_mul A,he⟩
 
 theorem Bounds.integrable (h : Bounds F L) (hn : 0 < n) (hν : Admissible n ν)
     (g : SU n) (hg : g ≠ 1) :

@@ -29,6 +29,7 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.turn_minimizing
 
 -- Control
+#print axioms CommonRay.envelope_pos
 #print axioms CommonRay.kernel_bounds
 #print axioms CommonRay.derivative_bounds
 #print axioms CommonRay.Bounds.initial
@@ -48,6 +49,12 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.infimum
 #print axioms CommonRay.criterion
 #print axioms CommonRay.pair_criterion
+
+-- CurvatureDecay
+#print axioms CommonRay.haar_square
+#print axioms CommonRay.cost_nonnegative
+#print axioms CommonRay.curvature_sq
+#print axioms CommonRay.curvature
 
 -- Decay
 #print axioms CommonRay.error_bound
@@ -75,6 +82,12 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.dyadic
 #print axioms CommonRay.diagonal_rate
 
+-- EarlyCurvature
+#print axioms CommonRay.early_curvature
+#print axioms CommonRay.below_curvature
+#print axioms CommonRay.local_upper
+#print axioms CommonRay.axis_early
+
 -- EdgeLine
 #print axioms CommonRay.axis_tangent
 #print axioms CommonRay.edge_tangent
@@ -93,6 +106,17 @@ open HeatKernel.FirstFoot
 -- Families
 #print axioms CommonRay.countable
 #print axioms CommonRay.finite_pairs
+
+-- FarCurvature
+#print axioms CommonRay.axis_affine
+#print axioms CommonRay.axis_cont
+#print axioms CommonRay.axis_cost
+#print axioms CommonRay.rate_from
+#print axioms CommonRay.axis_rate
+#print axioms CommonRay.axis_far
+
+-- FarTest
+#print axioms CommonRay.far_test
 
 -- Fractional
 #print axioms CommonRay.potential_int
@@ -129,6 +153,10 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.zoom_pair
 #print axioms CommonRay.propagate
 
+-- Guard
+#print axioms CommonRay.compare_fast
+#print axioms CommonRay.guard
+
 -- Hessian
 #print axioms CommonRay.unit_bending
 #print axioms CommonRay.bending_scale
@@ -163,13 +191,26 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.leading_ne
 #print axioms CommonRay.local_lower
 
+-- LocalDecay
+#print axioms CommonRay.damp_pos
+#print axioms CommonRay.damp_double
+#print axioms CommonRay.damped_heat
+#print axioms CommonRay.early_heat
+#print axioms CommonRay.early_velocity
+
 -- Matrix
 #print axioms CommonRay.density_ray
 #print axioms CommonRay.lift_cost
 #print axioms CommonRay.lifted
 #print axioms CommonRay.matrix_bound
 
+-- Maximal
+#print axioms CommonRay.maximal
+
 -- Measure
+#print axioms CommonRay.envelope_measurable
+#print axioms CommonRay.damp_le_power
+#print axioms CommonRay.Admissible.of_moment
 #print axioms CommonRay.offset_measurable
 #print axioms CommonRay.Bounds.measurable
 #print axioms CommonRay.Bounds.majorant
@@ -201,6 +242,11 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.ray_cont
 #print axioms CommonRay.mixture_deriv
 
+-- MixWedge
+#print axioms CommonRay.mean_rate
+#print axioms CommonRay.mean_loss
+#print axioms CommonRay.mix_terminal
+
 -- Modes
 #print axioms CommonRay.shift_mode
 #print axioms CommonRay.cosine_zero
@@ -210,6 +256,10 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.low_constant
 #print axioms CommonRay.at_gap
 #print axioms CommonRay.sample
+
+-- NearZero
+#print axioms CommonRay.distance_test
+#print axioms CommonRay.near_zero_test
 
 -- Newton
 #print axioms CommonRay.linear_nonzero
@@ -230,6 +280,12 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.centered
 #print axioms CommonRay.finite_admissible
 #print axioms CommonRay.finite_mixture
+
+-- Overlap
+#print axioms CommonRay.speed_cont
+#print axioms CommonRay.correlation
+#print axioms CommonRay.shifted_first
+#print axioms CommonRay.shifted_second
 
 -- Pairing
 #print axioms CommonRay.paired_cont
@@ -270,6 +326,13 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.velocity_joint
 #print axioms CommonRay.velocity_cont
 
+-- Schedule
+#print axioms CommonRay.Terminal.single
+#print axioms CommonRay.schedule_times
+#print axioms CommonRay.schedule_mixture
+#print axioms CommonRay.schedule_finite
+#print axioms CommonRay.schedule_fractional
+
 -- Selection
 #print axioms CommonRay.finite_edge
 #print axioms CommonRay.strict_edge
@@ -277,12 +340,30 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.select_endpoint
 #print axioms CommonRay.select_interval
 
+-- Series
+#print axioms CommonRay.approaching
+#print axioms CommonRay.Terminal.works
+#print axioms CommonRay.spacing_pos
+#print axioms CommonRay.spacing_limit
+#print axioms CommonRay.Terminal.rational
+
 -- Signs
 #print axioms CommonRay.edge_velocity
 #print axioms CommonRay.axis_velocity
 #print axioms CommonRay.mean_identity
 #print axioms CommonRay.mean_foot
 #print axioms CommonRay.mean_endpoint
+
+-- Straight
+#print axioms CommonRay.onAxis_ne
+#print axioms CommonRay.axis_segment
+#print axioms CommonRay.rational_segment
+
+-- Strip
+#print axioms CommonRay.onAxis_val
+#print axioms CommonRay.onAxis_cont
+#print axioms CommonRay.strip
+#print axioms CommonRay.loss
 
 -- Test
 #print axioms CommonRay.beltrami_cont
@@ -300,6 +381,10 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.coefficient_sum
 #print axioms CommonRay.multiplicity_pos
 
+-- TimeWedge
+#print axioms CommonRay.endpoint_rate
+#print axioms CommonRay.time_terminal
+
 -- Trace
 #print axioms CommonRay.wave_spike
 #print axioms CommonRay.alternate_spikes
@@ -314,6 +399,11 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.last_character
 #print axioms CommonRay.real_trace
 #print axioms CommonRay.step_dimension
+
+-- Transfers
+#print axioms CommonRay.Terminal.affine
+#print axioms CommonRay.raw_terminal
+#print axioms CommonRay.potential_terminal
 
 -- Uniform
 #print axioms CommonRay.sector_sum
@@ -353,3 +443,6 @@ open HeatKernel.FirstFoot
 #print axioms CommonRay.at_wall
 #print axioms CommonRay.at_edge
 #print axioms CommonRay.finite_identity
+
+-- Wedge
+#print axioms CommonRay.triangular

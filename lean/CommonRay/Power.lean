@@ -75,8 +75,9 @@ theorem power_integral (hn : 2 ≤ n) (hb : 0 < β) :
   exact (mul_le_mul_of_nonneg_right (weight_le hn t) hp.le).trans_eq (by ring)
 
 theorem power_admissible (hn : 2 ≤ n) (hb : 0 < β) : Admissible n (powerLaw β) :=
-  ⟨power_nonzero β,(withDensity_absolutelyContinuous rayVolume (powerDensity β)).ae_le
-    rayVolume_pos,0,power_integral hn hb⟩
+  Admissible.of_moment (power_nonzero β)
+    ((withDensity_absolutelyContinuous rayVolume (powerDensity β)).ae_le rayVolume_pos)
+    ⟨0,power_integral hn hb⟩
 
 end
 end HeatKernel.FirstFoot.CommonRay

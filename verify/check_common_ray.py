@@ -15,6 +15,8 @@ from check_first_foot import LEAN, audit, audit_imports, run
 READERS = {
     "main", "short_time", "criterion", "comparison", "countable", "finite_pairs", "gradient",
     "increasing", "mixtures", "finite", "fractional", "mean_zero", "green", "multiplier",
+    "curvature", "maximal", "off_pole", "schedule_geometry", "schedule_times", "schedule_mixture",
+    "schedule_finite", "schedule_fractional", "schedule",
 }
 
 
@@ -32,6 +34,11 @@ def declarations() -> set[str]:
         "countable", "finite_pairs", "gradient", "density_decay", "velocity_decay",
         "mean_endpoint", "positive", "finite_mixture", "fractional", "green_integral",
         "potential_mean", "pairing_deriv", "green", "multiplier",
+        "damped_heat", "near_zero_test", "far_test", "maximal", "shifted_second", "curvature",
+        "axis_far", "axis_early", "guard", "strip", "loss", "triangular", "time_terminal",
+        "mix_terminal", "Terminal.works", "Terminal.rational", "onAxis_ne", "axis_segment",
+        "rational_segment", "Terminal.affine", "schedule_times", "schedule_mixture",
+        "schedule_finite", "schedule_fractional",
     } <= set(names):
         raise SystemExit("Missing, ambiguous or duplicate CommonRay theorem names")
     return {"CommonRay." + name for name in names}

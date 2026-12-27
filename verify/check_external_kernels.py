@@ -85,14 +85,14 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
             require({x.strip() for x in deps.split(",")} <= ALLOWED, f"Unexpected axiom in {n}")
         names.update(expected)
         print(f"{file.name}: {len(expected)} statements")
-    require(len(modules) == 15 and len(names) == 124, "Unexpected reader statement counts")
+    require(len(modules) == 15 and len(names) == 133, "Unexpected reader statement counts")
     imports = ["CommonRay", *modules]
     root = folder / (ROOT + ".lean")
     root.write_text("".join(f"import {m}\n" for m in imports), encoding="utf-8")
     compile_module(root, env)
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     names.update(name(x) for edge in paths() for x in edge)
-    require(len(names) == 407 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 479 and TARGET in names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -109,12 +109,12 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     print(log)
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     require(p.returncode == 0 and log.splitlines()[:3] == [
-        "Selected 1031 project modules, 11066 declarations",
-        "Selected 15 reader modules, 162 declarations",
-        "Exporting 11216 safe declarations, excluding 12 runtime companions",
+        "Selected 1048 project modules, 11186 declarations",
+        "Selected 15 reader modules, 173 declarations",
+        "Exporting 11347 safe declarations, excluding 12 runtime companions",
     ], "Export failed or declaration census changed")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
-    require(final is not None and int(final[1]) >= 11216, "Missing export total")
+    require(final is not None and int(final[1]) >= 11347, "Missing export total")
     with data.open("rb") as src:
         meta = json.loads(src.readline())["meta"]
     require(meta["format"]["version"] == "3.1.0" and meta["lean"]["version"] == "4.32.2",

@@ -136,8 +136,8 @@ CommonRay.hessian CommonRay.diagonal_rate CommonRay.half_convex MatrixHeat.produ
 CommonRay.gradient CommonRay.slope_sq
 CommonStatement.mixtures CommonRay.positive CommonRay.positive_edge CommonRay.mean_endpoint CommonRay.mean_foot CommonRay.finite_edge
 CommonRay.mean_endpoint CommonRay.mean_identity CommonRay.radial_identity
-CommonRay.positive_edge CommonRay.near_end CommonRay.mixture_deriv CommonRay.derivative_bounds CommonRay.gradient_rapid CommonRay.gradient
-CommonRay.gradient_rapid MatrixHeat.rapid
+CommonRay.positive_edge CommonRay.near_end CommonRay.mixture_deriv CommonRay.derivative_bounds CommonRay.early_velocity CommonRay.gradient
+CommonRay.early_velocity CommonRay.damped_heat MatrixHeat.gaussian_time
 CommonRay.derivative_bounds CommonRay.velocity_decay CommonRay.groupDiff_eq CommonRay.groupDiff_deriv CommonRay.family_deriv CommonRay.sum_regular
 CommonStatement.increasing MetricHeat.Axes.speedArc
 CommonStatement.finite CommonRay.finite_mixture CommonRay.positive
@@ -154,6 +154,61 @@ CommonRay.green CommonRay.pairing_limit
 CommonRay.green CommonRay.pairing_source MatrixHeat.heat_from
 CommonStatement.multiplier CommonRay.multiplier CommonRay.pairing_eigen CommonRay.pairing_deriv
 CommonRay.multiplier CommonRay.paired_potential
+CommonStatement.mixtures CommonRay.Admissible.of_moment CommonRay.damp_le_power
+CommonStatement.curvature CommonRay.curvature CommonRay.curvature_sq CommonRay.shifted_second CommonRay.shifted_first CommonRay.correlation CommonRay.overlap MatrixHeat.product
+CommonRay.curvature_sq CommonRay.gradient
+CommonRay.curvature_sq CommonRay.haar_square
+CommonRay.shifted_second MatrixHeat.haar_deriv
+CommonStatement.maximal CommonRay.maximal CommonRay.near_zero_test CommonRay.lower_rate
+CommonRay.near_zero_test CommonRay.distance_test CommonRay.common
+CommonRay.maximal CommonRay.far_test CommonRay.common
+CommonRay.maximal CommonRay.mixture_integrable CommonRay.kernel_bounds CommonRay.early_heat CommonRay.damped_heat
+CommonRay.kernel_bounds CommonRay.density_decay
+CommonStatement.off_pole CommonRay.maximal
+CommonStatement.off_pole CommonRay.positive
+CommonStatement.schedule_geometry CommonRay.rational_segment CommonRay.axis_segment Turns.minimizing
+CommonRay.rational_segment CommonRay.onAxis_val Turns.exponential
+CommonRay.axis_segment MetricHeat.Axes.distance
+CommonRay.axis_segment MetricHeat.Axes.isometry
+CommonStatement.schedule_times CommonRay.schedule_times CommonRay.time_terminal CommonRay.endpoint_rate CommonRay.strict_edge
+CommonRay.schedule_times CommonRay.Terminal.rational CommonRay.Terminal.works CommonRay.mono
+CommonRay.Terminal.works CommonRay.approaching
+CommonRay.Terminal.rational CommonRay.spacing_limit
+CommonRay.endpoint_rate CommonRay.uniform_lower
+CommonRay.endpoint_rate CommonRay.radial_identity
+CommonRay.time_terminal CommonRay.triangular
+CommonRay.time_terminal CommonRay.loss CommonRay.second
+CommonRay.time_terminal CommonRay.axis_far CommonRay.axis_rate CommonRay.rate_from CommonRay.groupDiff_cont CommonRay.linear_cont
+CommonRay.rate_from CommonRay.groupDiff_eq
+CommonRay.axis_rate CommonRay.axis_affine CommonRay.lift_line
+CommonRay.axis_far CommonRay.shifted_second
+CommonStatement.schedule_mixture CommonRay.schedule_mixture CommonRay.Terminal.single CommonRay.Terminal.rational
+CommonRay.schedule_mixture CommonRay.maximal
+CommonRay.schedule_mixture CommonRay.mix_terminal CommonRay.mean_rate CommonRay.mean_foot
+CommonRay.mean_rate CommonRay.mean_identity
+CommonRay.mean_rate CommonRay.mean_cont CommonRay.derivative_bounds
+CommonRay.mix_terminal CommonRay.triangular
+CommonRay.mix_terminal CommonRay.mean_loss CommonRay.loss
+CommonRay.mean_loss CommonRay.mixture_deriv
+CommonRay.mix_terminal CommonRay.strip CommonRay.onAxis_cont
+CommonRay.mix_terminal CommonRay.guard CommonRay.axis_early CommonRay.early_curvature CommonRay.damped_heat
+CommonRay.early_curvature CommonRay.slow_diagonal MatrixHeat.diagonal_limit
+CommonRay.axis_early CommonRay.below_curvature CommonRay.curvature
+CommonRay.guard CommonRay.axis_far
+CommonStatement.schedule_finite CommonRay.schedule_finite CommonRay.raw_terminal CommonRay.Terminal.affine CommonRay.onAxis_ne Radial.minimal_path
+CommonRay.onAxis_ne Turns.least_log
+CommonRay.schedule_finite CommonRay.Terminal.single
+CommonRay.raw_terminal CommonRay.mix_terminal
+CommonRay.raw_terminal CommonRay.finite_admissible CommonRay.Admissible.of_moment
+CommonStatement.schedule_fractional CommonRay.schedule_fractional CommonRay.potential_terminal CommonRay.mix_terminal
+CommonRay.schedule_fractional CommonRay.Terminal.single
+CommonRay.potential_terminal CommonRay.Terminal.affine
+CommonRay.potential_terminal CommonRay.potential_eq
+CommonRay.potential_terminal CommonRay.power_admissible CommonRay.Admissible.of_moment
+CommonStatement.schedule CommonRay.time_terminal
+CommonStatement.schedule CommonRay.mix_terminal
+CommonStatement.schedule CommonRay.maximal
+CommonStatement.schedule CommonRay.Terminal.works
 """
 ROOTS = {
     "CommonStatement.main",
@@ -170,6 +225,15 @@ ROOTS = {
     "CommonStatement.mean_zero",
     "CommonStatement.green",
     "CommonStatement.multiplier",
+    "CommonStatement.curvature",
+    "CommonStatement.maximal",
+    "CommonStatement.off_pole",
+    "CommonStatement.schedule_geometry",
+    "CommonStatement.schedule_times",
+    "CommonStatement.schedule_mixture",
+    "CommonStatement.schedule_finite",
+    "CommonStatement.schedule_fractional",
+    "CommonStatement.schedule",
     "KernelStatement.main",
     "MetricStatement.main",
     "MetricStatement.geometry",
