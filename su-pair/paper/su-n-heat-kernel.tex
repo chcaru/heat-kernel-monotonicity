@@ -1,0 +1,2267 @@
+% Use pdfLaTeX, three passes with shell escape disabled.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% For the finite checks see verify/check_su_edge.py and verify/check_su_center.py.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.16in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Geodesic monotonicity of heat kernels on compact classical groups},
+  pdfauthor={Chris Caruso}}
+\definecolor{ink}{RGB}{22,65,88}
+\definecolor{accent}{RGB}{165,65,23}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Vd}{\mathcal V}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\title[Geodesic monotonicity on compact classical groups]
+{Geodesic monotonicity of heat kernels\\ on compact classical groups}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\date{December 2026, v1.0-rc1}
+\thanks{AI generated substantial parts of the arguments, text and
+verification code. See the methodology statement. This preprint
+has had no independent peer review.}
+\subjclass[2020]{Primary 58J35, 35K08. Secondary 22E30, 43A90}
+\keywords{Heat kernel, minimizing geodesic, compact Lie group, Weyl integration
+formula, maximum principle, cut locus}
+
+\begin{abstract}
+For a fixed $t>0$, we ask whether the heat kernel decreases
+along every minimizing geodesic from its pole. On $\SU(n)$,
+$n\ge2$, the answer is yes exactly for $n=2,3$. The decrease
+is then strict. In every higher degree there is an interval of
+increase before the cut. We give a proof by cases. A Lean~4
+verification of this dichotomy uses the uniform winding
+inequality of the companion paper in degrees at least four.
+Strict decrease also holds on $\SO(N)$ for $N\ge2$ and on
+$\Sp(r)$ for $r\ge1$, so the double cover $\SU(4)\to\SO(6)$
+changes the answer. In the decreasing cases the kernel is
+Morse--Bott and its levels match those of the real trace
+up to a diffeomorphism and an increasing change of value.
+For $n\ge5$ the point $e^{2\pi i/n}I$ changes from a local
+minimum through a cubic saddle to a local maximum. We classify
+the nearby critical orbits. For $n=4$ the point remains a local
+minimum. These central results use interval bounds in degrees
+five through 48. We also obtain a factorization of the winding
+law for nonintersecting Brownian bridges on a circle.
+The other groups, critical sets and interval bounds are treated
+outside Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $K_t(p,q)$ be the heat kernel of a closed Riemannian manifold, with
+$\partial_t K_t=\Delta K_t$. At a fixed time $t>0$ it is
+\emph{geodesically decreasing} if, for every pole $p$ and every minimizing
+geodesic $\gamma$ starting at $p$, the function
+$s\mapsto K_t(p,\gamma(s))$ is nonincreasing up to the end of the
+minimizing segment. We use \emph{strictly} to mean strict decrease on
+every nonconstant such segment. A derivative can vanish at the cut point.
+
+Alonso-Or\'an, Chamizo, Mart\'inez and Mas
+\cite[Theorem~1.1 and Section~4]{AOCMM} studied radial decrease
+and asked about individual geodesics. Burchard and Mart\'inez
+\cite[Theorem~2.1]{BM} proved strict decrease on the flat honeycomb
+torus and classified the flat two-tori with geodesic decrease along
+an unbounded sequence of times. On a smooth two-sphere such a
+sequence forces roundness up to scale \cite[Theorem~1.3]{BM2}.
+The necessary constant-diagonal condition on spectral projections
+in \cite[Theorem~2.4]{BM}, for distinct positive times that do
+not converge to zero, is automatic on homogeneous spaces. For compact
+groups we study the off-diagonal variation in several angles.
+
+We use $-\tr(XY)$ on $\SU(n)$ and $-\frac12\tr(XY)$ on $\SO(N)$ and
+the compact group $\Sp(r)\subset\mathrm U(2r)$ in their defining matrix
+representations. The heat kernel is a density for Haar probability
+measure. A constant rescaling of the metric only changes the time scale.
+
+For a counterexample it suffices to find one shortest logarithm with
+positive outward derivative. Even at the cut locus this gives a rise
+on an interval strictly before the cut. In the negative cases below,
+repeated eigenvalues are useful for finding such logarithms.
+
+\newpage
+\begin{theorem}\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item On $\SO(N)$ for $N\ge2$, $\Sp(r)$ for $r\ge1$, $\SU(2)$ and
+$\SU(3)$ the heat kernel is strictly geodesically decreasing for every
+$t>0$.
+\item On $\SU(n)$ for $n\ge4$, at each $t>0$ and from every pole
+there is a minimizing geodesic along which the kernel increases
+on an open subinterval strictly before the cut point.
+\end{enumerate}
+\end{theorem}
+
+It follows that for each of these groups, decrease at a single
+time is equivalent to strict decrease at all positive times.
+Sections~\ref{sec:positive} and~\ref{sec:negative} settle the
+all-times property. For the statement at each individual time
+we give the following proof of (2).
+\begin{itemize}
+\item For $n=4$ Appendix~\ref{app:four} estimates a single edge
+at all times.
+\item For $5\le n\le48$ Sections~\ref{sec:middle}--\ref{sec:small}
+use neighboring ensemble sizes, minors and finite character sums.
+A second proof uses the edge determinant in Section~\ref{sec:edet},
+the character bounds in Section~\ref{sec:late} and the interval
+calculation in Appendix~\ref{app:high}.
+\item For $n\ge49$ a strict local maximum at a specified central
+point covers all but the shortest times. The short-time edge
+estimate completes the proof.
+\end{itemize}
+
+The companion paper \cite{Projections} gives a single proof of
+(2) using a winding inequality. The connection after
+Lemma~\ref{lem:edge} identifies the two edge parameters.
+Our proof by cases and our central transition estimates do
+not require that inequality. We share the shortest-logarithm
+test, the edge reduction and some determinant identities.
+Appendix~\ref{app:lean} gives the low-degree argument used in
+the Lean verification. In higher degrees that verification
+\emph{uses the companion proof}. It tests every isometric
+interval without assuming smoothness and settles exactly the
+$\SU(n)$ dichotomy in Theorem~\ref{thm:main}.
+
+The critical set is $\{g:g^2=I\}$ on $\SO(N)$ and $\Sp(r)$.
+On $\SU(3)$ it consists of the center and one conjugacy class of
+saddles (Propositions~\ref{prop:zeros} and~\ref{prop:othercrit}).
+Theorem~\ref{thm:trace} compares angular derivatives with those
+of the real trace up to the walls and matches level sets
+equivariantly. Corollary~\ref{cor:spincold} lifts the antipodal
+minimum to two local minima on the spin double cover.
+
+\begin{corollary}\label{cor:cover}
+At every positive time geodesic decrease holds on $\SO(6)$ and fails on
+its Riemannian universal cover.
+\end{corollary}
+\begin{proof}
+The action of $\SU(4)$ on $\bigwedge^2\mathbb C^4$ preserves the real
+six-dimensional fixed space of the conjugate-linear Hodge star. Its
+kernel is $\{\pm I\}$, as is seen from the pairwise eigenvalue products.
+The image is all of $\SO(6)$ by dimension. On a diagonal generator
+with angles $x_j$ summing to zero, the squared norm downstairs is
+$\frac12\sum_{i<j}(x_i+x_j)^2=\sum_j x_j^2$. Thus the cover is a local
+isometry with the given normalizations. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+On $\SU(n)$ a central element is a scalar matrix $z_k=e^{2\pi i k/n}I$.
+Following the heat kernel at the first such point $z_1$ also
+reveals a change of spatial type at a much smaller time scale.
+
+\begin{theorem}\label{thm:center}
+For every $n\ge5$ there is a unique $\tau_n>0$ at which
+$\partial_t K_t(z_1)=0$. This derivative is positive before
+$\tau_n$ and negative afterwards, with
+$\partial_t^2 K_{\tau_n}(z_1)<0$. Moreover $\tau_n<3\pi^2/n^2$ and
+\[
+ \tau_n=\frac{2\pi^2}{n^2}\left(1+\frac{\pi^2/3-3}{n}
+                                   +O(n^{-2})\right).
+\]
+In space $z_1$ is a strict local minimum for $t<\tau_n$ and a
+strict local maximum for $t>\tau_n$. At $t=\tau_n$ it is a saddle
+with zero Hessian and a nonzero cubic term.
+
+For $n=4$ one has $\partial_t K_t(z_1)>0$ at every positive
+time, and $z_1$ is always a strict local minimum.
+\end{theorem}
+
+For $n=2,3$ the point $z_1$ is always a global minimum
+by the sphere and $\SU(3)$ results.
+The minimum increases strictly in time by the semigroup property
+and strict positivity. Thus degree five is the first with a
+temporal peak at this point.
+
+
+The spatial transition has a local description in terms of complex
+Grassmannians. The index below counts negative normal directions.
+
+\begin{theorem}\label{thm:local}
+Let $n\ge5$. In a sufficiently small neighborhood of $z_1$
+the only critical point at time $\tau_n$ is $z_1$ itself.
+At nearby times $t\ne\tau_n$ the other critical points in this
+neighborhood form one conjugacy class diffeomorphic to
+$\mathrm{Gr}_k(\C^n)$ for each $k$ in the indicated range.
+\[
+\begin{array}{c|c|c}
+ & k & \text{index}\\ \hline
+ t<\tau_n & 1\le k\le n/2 & k^2\\
+ t>\tau_n & 1\le k<n/2 & (n-k)^2-1 .
+\end{array}
+\]
+Each class is a nondegenerate critical manifold. Its distance
+from $z_1$ is asymptotic to a positive constant times
+$|t-\tau_n|$ for $k<n/2$ and to a positive constant times
+$\sqrt{\tau_n-t}$ for $k=n/2$.
+\end{theorem}
+
+The edge test also quantifies the rise. Theorem~\ref{thm:layer}
+gives a limiting logarithmic profile with three derivatives.
+Corollaries~\ref{cor:amplitude} and~\ref{cor:best} give its next
+term and locate the ray with the largest endpoint derivative on
+a specified subsegment. These estimates are analytic.
+
+A consequence of the proof is a factorization of the generating
+function for the total winding number of nonintersecting Brownian
+bridges on a circle. Theorem~\ref{thm:zeros} and
+Corollary~\ref{cor:wind} give its zeros and a representation by
+independent Bernoulli variables, at every size and lifetime.
+The centered determinant is also the equal-turn case of the
+circle determinants in \cite{Projections}. We detail the
+normalization after Lemma~\ref{lem:fourier}.
+
+Our approach to the positive cases starts from the angular derivatives,
+as in the honeycomb argument of \cite[Proposition~3.1]{BM}.
+The maximal torus of $\SU(3)$ has that same flat geometry up to scale,
+but the group heat equation on class functions has a singular drift.
+The logarithm of its Weyl density is concave and, in suitable orthogonal
+coordinates, its mixed second derivatives are nonnegative. A weighted
+energy estimate then preserves the signs of all first derivatives.
+For the negative cases we use a different feature of the geometry.
+A minimizing logarithm can have several coordinates that agree modulo
+$2\pi$ but do not agree in $\R$. Averaging over those coordinates gives
+a one-variable obstruction at the cut locus. It detects a rise even
+when a search over regular points misses it.
+
+\section{Minimizing logarithms and the radial heat equation}
+\label{sec:geometry}
+
+Write $K_t(g)=K_t(e,g)$. By bi-invariance this is a class function,
+invariant also under inversion, and it suffices to work from $e$.
+Geodesics through $e$ are one-parameter subgroups. Every generator can
+be conjugated into a fixed maximal torus algebra, and the minimizing
+ones on $[0,1]$ are the shortest logarithms of their endpoints.
+
+For $\SU(n)$ write
+\[
+ V_n=\{x\in\R^n:\textstyle\sum_j x_j=0\},\qquad
+ g(x)=\diag(e^{ix_1},\ldots,e^{ix_n}),\qquad
+ Q_n=V_n\cap\Z^n .
+\]
+Let $\M_n$ be the set of $x\in V_n$ for which $s\mapsto g(sx)$
+minimizes on $[0,1]$. For the distance geometry see also
+\cite[Proposition~1.5 and Theorem~5.1]{DP}.
+
+\begin{lemma}\label{lem:spread}
+One has $\M_n=\{x\in V_n:\max_j x_j-\min_j x_j\le2\pi\}$.
+\end{lemma}
+\begin{proof}
+A trace-zero skew-Hermitian logarithm of $g(x)$ commutes with $g(x)$
+and may be diagonalized within each eigenspace. Its angles, matched to the
+diagonal entries, are $x-2\pi\nu$ with $\nu\in Q_n$. Conversely each
+such vector gives a logarithm. Hence minimality is equivalent to
+\[
+ \langle x,\nu\rangle\le\pi|\nu|^2\qquad(\nu\in Q_n).
+\]
+Taking $\nu=e_i-e_j$ gives the spread bound. For its converse let $c$
+be the midpoint of the extreme coordinates. Then
+\[
+ \langle x,\nu\rangle=\sum_j(x_j-c)\nu_j
+ \le\pi\sum_j|\nu_j|\le\pi\sum_j\nu_j^2 .
+\]
+The last inequality uses integrality. All nontrivial inequalities are
+strict if the spread is strictly less than $2\pi$.
+\end{proof}
+
+In all the groups let $u(t,x)$ denote the torus restriction of the
+kernel, using angles appropriate to the group, and set
+\begin{equation}\label{eq:radial}
+ R_t(x)=\left.\frac{d}{ds}u(t,sx)\right|_{s=1}=x\cdot\nabla_x u(t,x).
+\end{equation}
+Geodesic decrease at $t$ is equivalent to $R_t\le0$ on the minimizing
+set. Indeed, at $s>0$ the derivative along the ray is $R_t(sx)/s$.
+A positive value at a minimizing boundary point persists just inside
+by continuity.
+
+\subsection*{The heat equation on the torus}
+In orthogonal linear coordinates $y_i$ on a torus algebra let the metric
+be $\sum_i d_i^{-1}dy_i^2$, with $d_i>0$. Let $J$ denote the Weyl
+integration density, up to a positive constant. On regular points the
+restriction of a smooth central heat solution satisfies
+\begin{equation}\label{eq:radial-heat}
+ \partial_t u=Lu,\qquad
+ L=\frac1J\sum_i d_i\partial_i(J\partial_i).
+\end{equation}
+Indeed the gradients of class functions at regular torus elements are
+tangent to the torus, since the conjugacy orbit is normal to it.
+Applying Weyl integration to the Dirichlet form of two class functions
+and integrating by parts gives \eqref{eq:radial-heat}. Tests supported
+in a regular chamber may be extended by Weyl symmetry.
+
+We also use the character expansion
+\begin{equation}\label{eq:PW}
+ K_t(g)=\sum_\lambda D_\lambda e^{-t C_\lambda}\chi_\lambda(g),
+ \qquad C_\lambda=|\lambda+\rho|^2-|\rho|^2 ,
+\end{equation}
+where $\lambda$ runs over the irreducible highest weights of the group,
+$D_\lambda$ is the dimension and $\rho$ is the half-sum of the positive
+roots. This is the Peter--Weyl expansion with the metric dual norm
+in the Casimir formula (compare \cite[Proposition~2]{Maher}, with time
+$2t$). To check the scale, let $\delta$ be the Weyl denominator and
+$\Delta_T$ the flat Laplacian on the torus algebra. Locally on the
+regular set $J$ is proportional to $\delta^2$ and
+$\Delta_T\delta=-|\rho|^2\delta$. Thus
+$\delta Lf=(\Delta_T+|\rho|^2)(\delta f)$.
+By the Weyl character formula, $\delta\chi_\lambda$ is an alternant of
+frequencies of norm $|\lambda+\rho|$, giving the stated eigenvalue.
+For a circle this is the ordinary Fourier series.
+
+In particular the torus restriction is real analytic
+in the angles and in $t>0$. Indeed the weights have norm at most
+$|\lambda|$, the dimensions grow at most polynomially, and the
+Gaussian decay dominates every fixed exponential in $|\lambda|$
+locally for $\Re t>0$. This also justifies subsequent differentiation.
+Finally $K_t(e)>K_t(g)$ for $g\ne e$ by taking real parts in
+\eqref{eq:PW}. Each $\Re\chi_\lambda(g)\le D_\lambda$, and the
+representations separate points.
+
+\section{Preserving the signs of angular derivatives}
+\label{sec:positive}
+
+The following estimate allows the drift in \eqref{eq:radial-heat} to
+be singular at a chamber wall.
+
+\begin{lemma}\label{lem:energy}
+Let $\Omega$ be the interior of a bounded polytope in the positive
+orthant. Suppose $J>0$ in $\Omega$, $J$ is smooth on its closure,
+and $J\partial_i\partial_j\log J$ are bounded. Assume
+\begin{equation}\label{eq:H}
+ H=\nabla^2\log J\ \text{is negative semidefinite},\qquad
+ H_{ij}\ge0\quad(i\ne j)
+\end{equation}
+in $\Omega$. Let $u$ solve \eqref{eq:radial-heat} smoothly up to the
+walls and initial time. On each face assume either $J=0$ or that the
+face lies in a plane $y_k=c$ across which $u$ is even by reflection.
+If all $\partial_i u$ are initially nonpositive, they remain so.
+\end{lemma}
+
+\begin{proof}
+Write $w_i=\partial_i u$ and $v_i=\max(w_i,0)$. Differentiating in
+the interior gives
+\[
+ (\partial_t-L)w_i=\sum_j H_{ij}d_j w_j .
+\]
+Multiply by $Jd_i v_i$, integrate, and sum to obtain
+\begin{align*}
+ \frac12\frac d{dt}\int_\Omega J\sum_i d_i v_i^2
+ &=-\int_\Omega J\sum_{i,j}d_i d_j|\partial_j v_i|^2
+    +\int_\Omega J\sum_{i,j} d_i v_i H_{ij}d_j w_j\\
+ &\le \int_\Omega J\sum_{i,j} d_i v_i H_{ij}d_j v_j\le0 .
+\end{align*}
+On a face where $J$ vanishes the flux vanishes. On a reflection face
+$y_k=c$ the normal component $w_k$ vanishes and each tangential component has
+zero normal derivative. Thus there is no boundary term. The positive
+part is a valid Lipschitz test function by the chain rule, and the
+boundedness assumption makes the differentiated equation integrable
+after multiplication by $J$. In the first inequality the diagonal
+terms are unchanged since $v_iw_i=v_i^2$ and the off-diagonal terms
+can only increase. The initial energy is zero.
+\end{proof}
+
+In each application below the closed polytope represents minimizing
+logarithms modulo isometries fixing the pole. Apply Lemma~\ref{lem:energy}
+first to the heat evolution of a nonnegative smooth bump of mass one,
+a nonincreasing function of squared distance supported inside a normal
+ball at $e$. Its initial restriction is a nonincreasing function of
+$\sum_i d_i^{-1}y_i^2$. All indicated symmetries persist by uniqueness.
+Shrinking the support to the pole gives $K_t$ in $C^1$ at every fixed
+$t>0$ by smoothness of the heat kernel. Thus $u_i\le0$ throughout the
+closed polytope. The radial derivative is nonpositive, and decrease along
+each nonconstant minimizing ray is strict. A plateau would extend along
+the ray by analyticity and contradict the strict maximum at $e$.
+
+\subsection{Orthogonal and symplectic groups}\label{sec:BC}
+For $\SO(N)$ put $r=\lfloor N/2\rfloor$ and use rotation angles
+$\theta_1,\ldots,\theta_r$ in mutually orthogonal planes. For $\Sp(r)$
+use the eigenvalue pairs $e^{\pm i\theta_j}$. In each case the metric on
+the torus is $\sum_j d\theta_j^2$. The shortest logarithms have
+$|\theta_j|\le\pi$. Indeed every logarithm has angles congruent to the
+given ones up to permutations and signs, and each angle can be reduced
+modulo $2\pi$ independently. The kernel is invariant under permutations
+and all sign changes. In even orthogonal dimension a single sign change
+is realized by conjugation in $\mathrm O(N)$, which is an isometry fixing
+the identity. It suffices to work on
+$0\le\theta_r\le\cdots\le\theta_1\le\pi$.
+
+The classical Weyl densities \cite[pp.~3--4]{GT}, writing
+$\Sp(r)$ for the group denoted there by $\Sp(2r)$, are
+\[
+ J=\prod_{i<j}(\cos\theta_i-\cos\theta_j)^2
+       \prod_{j=1}^r h(\theta_j),\qquad
+ h(\theta)=
+ \begin{cases}
+ 1 &\SO(2r),\\
+ \sin^2(\theta/2)&\SO(2r+1),\\
+ \sin^2\theta&\Sp(r).
+ \end{cases}
+\]
+Each pair factor is a constant times the product of the squared sines
+of the half-sum and half-difference. Thus $\log J$ is concave, being
+a sum of concave log-sines of affine functions on this chamber, and
+$JH$ is bounded since each sine occurs squared. For $i\ne j$,
+\[
+ H_{ij}=\frac{2\sin\theta_i\sin\theta_j}
+                  {(\cos\theta_i-\cos\theta_j)^2}\ge0.
+\]
+Collision faces have $J=0$. At $0$ and $\pi$ evenness follows from
+sign symmetry and periodicity. Lemma~\ref{lem:energy} proves the
+assertion, including $\SU(2)\simeq\Sp(1)$ up to scale.
+
+\subsection{The special unitary group of degree three}\label{sec:three}
+Order the coordinates $x_1\ge x_2\ge x_3$ and put
+\begin{equation}\label{eq:triangle}
+ x=(a+b,-2b,b-a),\qquad 0\le3b\le a\le\pi .
+\end{equation}
+Indeed the ordering gives $3|b|\le a$, the spread bound gives
+$a\le\pi$, and inversion followed by reversal changes $b$ to $-b$.
+Here $|x|^2=2a^2+6b^2$. The Weyl density and its mixed derivative are
+\begin{align}
+ J&=\sin^2 a\ \sin^2\!\left(\frac{a+3b}2\right)
+                  \sin^2\!\left(\frac{a-3b}2\right),\label{eq:J3}\\
+ H_{ab}&=\frac32\left(\csc^2\!\left(\frac{a-3b}2\right)
+                       -\csc^2\!\left(\frac{a+3b}2\right)\right)\ge0 .
+ \label{eq:cross}
+\end{align}
+The sign follows since the difference of the squared sines, in the
+opposite order, is $\sin a\sin(3b)\ge0$. Again $\log J$ is concave and
+$JH$ is bounded. Since $J=0$ on $a=3b$ and $a=\pi$, and $b=0$ is a
+reflection side, Lemma~\ref{lem:energy} gives for every $t>0$
+\[
+ u_a\le0,\qquad u_b\le0,\qquad R_t=a u_a+b u_b\le0 .
+\]
+This proves Theorem~\ref{thm:main}(1).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.08, line join=round, font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.9,0);
+  \coordinate (Q) at (3.9,2.25167);
+  \fill[ink!7] (O)--(P)--(Q)--cycle;
+  \draw[thick,ink] (O)--(P)--(Q)--cycle;
+  \draw[->,accent,thick] (O)--(3.9,1.06);
+  \draw[->,ink] (1.9,0.516)--(2.76,0.516);
+  \draw[->,ink] (1.9,0.516)--(1.9,0.97);
+  \node[below] at (1.95,0) {$b=0$};
+  \node[right] at (3.9,1.15) {$a=\pi$};
+  \node[above,rotate=30] at (2,1.155) {$a=3b$};
+  \foreach \p in {O,P,Q} {\fill[ink] (\p) circle (1.65pt);}
+  \node[left] at (O) {$O$};
+  \node[below] at (P) {$P$};
+  \node[above] at (Q) {$Q$};
+\end{tikzpicture}
+\caption{A twelfth of the minimizing hexagon for $\SU(3)$ in
+$(a,\sqrt3\,b)$ coordinates. Along the marked ray both coordinates
+increase. The pole is $O$. The vertices $P$ and $Q$ correspond to $(\pi,0,-\pi)$
+and $\frac{2\pi}3(2,-1,-1)$.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{proposition}\label{prop:zeros}
+For each $t>0$, $R_t$ on $\M_3$ vanishes at precisely thirteen points,
+the permutations and negatives of the three vertices in
+Figure~\ref{fig:triangle}. The two nonidentity central elements of
+$\SU(3)$ are exactly the global minima of $K_t$. Its full critical set
+is the center together with the conjugacy class of $\diag(-1,1,-1)$,
+a family of saddles diffeomorphic to $\mathbb{CP}^2$.
+\end{proposition}
+\begin{proof}
+Put $p=u_a$, $q=u_b$. In the interior, each of $p,q$ satisfies
+$(\partial_t-L)w\le -Cw$ locally for a sufficiently large $C>0$,
+by the differentiated equation, \eqref{eq:cross} and $p,q\le0$.
+The strong maximum principle applied to $e^{Ct}w$ gives strict
+negativity. Otherwise $w$ would vanish on an open set at an earlier
+positive time, hence everywhere by analyticity, contradicting the
+strict maximum at the pole along that coordinate line.
+
+On the open sides $b=0$, $a=\pi$, $a=3b$ take respectively the
+tangential derivatives $w=p,q,3p+q$. Each is nonpositive and satisfies
+the same local inequality in the adjacent interior with $C$ bounded
+up to the side. For $p$ at $b=0$ and $q$ at $a=\pi$ the relevant
+diagonal entry of $H$ stays bounded. At $a=3b$ the derivative
+$3\partial_a+\partial_b$ kills the singular term
+$2\log\sin((a-3b)/2)$ in $\log J$. Thus the right hand side of the
+equation for $3p+q$ is a bounded linear combination of $p,q$ and is at
+most $C(-3p-q)$.
+
+To apply the principle at the side itself, work locally on the group.
+The angle velocities for these three derivatives are respectively
+$(1,0,-1)$, $(1,-2,1)$ and $(4,-2,-2)$. At each point of its open
+side the velocity is constant on every cluster of equal eigenvalues.
+For nearby matrices $g$, let $P_j(g)$ be the smooth spectral projections
+onto the separated clusters, and $v_j$ their assigned velocities.
+Then
+\[
+ W(t,g)=\left.\frac{d}{ds}K_t\left(g\exp\left(is\sum_j v_jP_j(g)\right)\right)
+         \right|_{s=0}
+\]
+is a smooth local class function. It restricts to $w$ on the chosen
+side and its adjacent chamber. Reflection across the side fixes the
+tangent direction, so the same sign and differential inequality hold
+on the reflected chamber. Here the reflections are respectively
+inversion with reversal, exchange of the extreme angles with a
+$2\pi$ shift, and exchange of the last two angles. By
+\eqref{eq:radial-heat} and continuity, $(\partial_t-\Delta)W\le-CW$
+on a group neighborhood, including the side. A zero there contradicts
+strict negativity in the interior by the strong maximum principle.
+
+On $b=0$ and $a=3b$ the radial vector is tangent. On $a=3b$ the
+gradient $(p/2,q/6)$ in the metric $2\,da^2+6\,db^2$ is also tangent
+by reflection. Thus $p=q$, and $3p+q<0$ gives $p,q<0$ there.
+On $a=\pi$ one has
+$p=0$ by reflection and $bq<0$ away from the vertices. At a vertex two
+independent reflection normals force both first derivatives to vanish.
+The orbits have sizes $1,6,6$. Finally one can increase $a$ to $\pi$
+and then $b$ to $\pi/3$, strictly decreasing the value on any nontrivial
+part of this path by the derivative signs just proved. The orbit of $Q$
+exponentiates to the two stated central elements.
+
+At a torus point the left-translated gradient of a class function lies
+in the torus algebra, since it is fixed by the adjoint action of the
+torus. Thus the vertices give critical points even on the singular
+orbits, and $R_t<0$ excludes all others.
+The conjugacy class of $\diag(-1,1,-1)$ consists of
+involutions with a one-dimensional $+1$ eigenspace, which identifies
+the orbit with $\mathbb{CP}^2$. Along $OP$ the value falls to $P$ and
+along $PQ$ it falls further. Hence every point of that orbit is a saddle.
+\end{proof}
+
+\begin{proposition}\label{prop:othercrit}
+On $\SO(N)$ and $\Sp(r)$, at each $t>0$ the critical set of $K_t$
+is exactly $\{g:g^2=I\}$. Its minima are the elements with every
+rotation angle equal to $\pi$. Thus the minimum is attained only at
+$-I$ in even orthogonal dimension and on $\Sp(r)$, and on the conjugacy
+class of $\diag(-I_{2r},1)$ on $\SO(2r+1)$.
+\end{proposition}
+\begin{proof}
+In the open chamber each $p_i=\partial_{\theta_i}u$ is strictly negative
+by the same interior maximum principle as above. At a boundary point
+with some angle $\theta\in(0,\pi)$ let $B$ be all indices having that
+angle. In the adjacent interior put $w=\sum_{i\in B}p_i$. Then
+\[
+ (\partial_t-L)w=\sum_j\Big(\sum_{i\in B}H_{ij}\Big)p_j\le -Cw
+\]
+locally for some $C>0$. Indeed the coefficients outside $B$ are
+nonnegative. For $j\in B$ the inner sum stays bounded, since the
+derivative $\sum_{i\in B}\partial_{\theta_i}$ annihilates the singular
+log-sines of differences within $B$, and all other factors involving
+$B$ stay away from zero.
+
+For the local lift, let $P_\pm$ be the spectral projections onto the
+clusters near $e^{\pm i\theta}$. The velocity $i(P_+-P_-)$ lies in the
+Lie algebra since the real or quaternionic structure interchanges the
+clusters and conjugates $i$ to $-i$. It rotates all the indicated planes
+at unit speed. The corresponding derivative of $K_t$ is smooth and
+equals $w$ in the ordered chamber. The sum is unchanged by reordering
+within the cluster or changing signs of the other angles. Thus its
+inequality extends by symmetry and continuity to a group neighborhood.
+The strong maximum principle gives $w<0$. In fact each $p_i$ in the
+cluster equals $w/|B|$ there by permutation symmetry. Thus $R_t<0$
+since $\theta>0$ and all other terms are nonpositive.
+
+If all angles belong to $\{0,\pi\}$, evenness and periodicity give
+zero gradient. These are precisely the elements squaring to $I$.
+Increasing an angle below $\pi$ strictly decreases the kernel, since
+the derivative is negative between collisions and there are only finitely
+many collisions with the fixed angles. This proves the assertion about
+minima.
+\end{proof}
+
+\subsection{Comparison with the trace up to the walls}
+
+Let $F(g)=\Re\tr(g)$ in the defining representation.
+For the classical critical manifolds of the trace see
+\cite{Frankel} and, for the orthogonal case, \cite[Section~3]{BGO}.
+We compare the heat kernel with this function at each positive time.
+Strict signs in the interior alone do not settle the second
+derivatives at a vertex.
+
+\begin{theorem}\label{thm:trace}
+On $\SO(N)$, $\Sp(r)$ and $\SU(3)$, in the respective closed chambers
+above, for every $t>0$ there are $0<c_t\le C_t<\infty$ such that
+\[
+ c_t(-\partial_i F)\le -\partial_i u(t,\cdot)
+                \le C_t(-\partial_i F)\qquad\text{for every }i .
+\]
+In particular $K_t$ is Morse--Bott. There is a diffeomorphism $\Phi$
+of the group, isotopic to the identity through conjugation-equivariant
+diffeomorphisms fixing the critical set pointwise, and an increasing
+diffeomorphism $\psi$ of $\R$ such that
+\[
+ K_t\circ\Phi=\psi\circ F .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $g_i=-\partial_i F$ and $w_i=-\partial_i u$.
+For the orthogonal and symplectic groups $g_i=2\sin\theta_i$.
+On the triangle for $\SU(3)$,
+\[
+ F=2\cos a\cos b+\cos(2b),\qquad
+ g_a=2\sin a\cos b,\qquad g_b=2\sin b(\cos a+2\cos b).
+\]
+All $g_i$ are positive inside. The upper bound follows from smoothness
+and reflection at each face where a component vanishes. In the
+triangle this uses $a=0,\pi$ and $b=0$ (evenness in $a$ follows by
+interchanging the extreme angles). At $Q$ one also uses $w_b(Q)=0$
+and $\pi-a\le3(\pi/3-b)$, since $\cos a+2\cos b$ is comparable to
+$\pi/3-b$ there.
+
+For the lower bound let $L F=-\kappa F$, which follows directly from
+substitution in the radial operator, with $\kappa=N-1,2r+1,8/3$ respectively. Write
+$\mathcal A v=Lv+H\operatorname{diag}(d_j)v$, where $L$ acts on
+each component.
+Thus $\mathcal A g=-\kappa g$ and $\partial_t w=\mathcal A w$.
+For a scalar test function $\phi$ put $v=e^{\kappa t}w-\phi g$.
+In the interior
+\[
+ (\partial_t-\mathcal A-\kappa)v_i
+ =g_i(D_i\phi-\partial_t\phi),\qquad
+ D_i\phi=L\phi+2\sum_j d_j(\partial_j\log g_i)\partial_j\phi .
+\]
+We use the negative-part version of Lemma~\ref{lem:energy} locally.
+If some components of $v$ are already nonnegative, keep their
+off-diagonal contributions on the right as sources for the other
+components. If the resulting right sides are nonnegative and $v\ge0$
+initially and on the artificial boundary, then $v\ge0$ throughout.
+Indeed the principal submatrix of $H$ still satisfies \eqref{eq:H},
+and the scalar term $\kappa$ is removed by an exponential factor.
+On reflection faces we take $\phi$ even, preserving the flux conditions.
+
+Fix a point $y^*$ of the closed chamber and use the squared distance
+$f=\sum_j(y_j-y_j^*)^2/d_j$ in the angular coordinates. In a sufficiently
+small ball all $D_i f$ are bounded. In fact with
+$E=\sum_j(y_j-y_j^*)\partial_j$ and $d$ the number of coordinates,
+\[
+ D_i f=2d+2E\log J+4E\log g_i .
+\]
+Each vanishing squared sine of an affine form in $J$ contributes
+$2+o(1)$ to $E\log J$, and each other factor contributes $o(1)$.
+Similarly $E\log g_i$ tends to one if $g_i(y^*)=0$ and to zero
+otherwise. For $g_b$ at $Q$ use the linear term in $\pi/3-b$ and
+the preceding bound on $\pi-a$. In particular $D_i f>1$ in a small
+ball at every vertex. Take balls small enough that all faces met
+contain the center, so $f$ is even at reflection faces.
+
+First suppose $y^*$ is not a vertex. Fix a positive time $t_0$.
+For the indices $j$ with $g_j(y^*)>0$ we know $w_j(t_0,y^*)>0$
+by the side and cluster arguments above. This set is nonempty.
+For each remaining $i$ there is such a $j$ with $H_{ij}\ge c g_i$
+for some $c>0$ throughout the nearby interior. For the classical
+angle coordinates use the formula for $H_{ij}$ with $\sin\theta_j$
+bounded below. On the triangle this follows from \eqref{eq:cross},
+whose numerator after taking the difference is proportional to
+$\sin a\sin(3b)$. Take a small cylinder $f\le R^2$,
+$|t-t_0|\le h<t_0$ and
+\[
+ \phi=\epsilon\left(\frac{t-t_0+h}{2h}-\frac f{R^2}\right).
+\]
+The known components of $v$ stay bounded below by a positive constant
+for small $\epsilon>0$. Their sources dominate any negative part of
+$g_i(D_i\phi-\partial_t\phi)$, which is bounded by a constant times
+$\epsilon g_i$. The initial and lateral conditions hold since
+$\phi\le0$ there. Comparison gives a positive lower multiple of $g$
+in a neighborhood of $(t_0,y^*)$.
+
+Finally take a vertex. Fix $0<h<t_0$ and choose $R$ small enough
+that $R^2<h/4$ and the sphere $f=R^2$ contains no vertices.
+By compactness the preceding comparison gives a uniform positive
+multiple on this sphere for $t_0-h\le t\le t_0$. Now take
+\[
+ \phi=\epsilon\big(f+(t-t_0)/2+h/4\big).
+\]
+It is nonpositive initially, satisfies the lateral comparison for
+small $\epsilon>0$ and has $D_i\phi-\partial_t\phi>0$ for every
+component. Comparison proves the lower bound also in this ball
+at $t_0$. A finite cover finishes the estimate.
+
+\smallskip
+\noindent\emph{Normal Hessians.}
+Consider every function $F_s=(1-s)F+sK_t$, $0\le s\le1$.
+The same two-sided bounds hold with modified positive constants.
+Hence the critical sets agree and are precisely the ones above.
+At an involution of $\SO(N)$ or $\Sp(r)$ the normal space to the
+conjugacy orbit, translated to the identity, is the sum of the two
+Lie algebras on the plus and minus eigenspaces. Indeed it is the
+centralizer algebra. Each normal vector can be diagonalized in
+these blocks. On the torus the Hessian is diagonal by independent
+reflections, strictly negative at a zero angle and strictly positive
+at a $\pi$ angle by the derivative bounds. There is no mixed term
+between the blocks. Indeed any pair of block directions can be
+put into torus form simultaneously, using the two block groups
+separately. Orthogonal conjugations of either determinant are
+allowed in the real case. Thus the full quadratic form is negative
+definite on the plus block and positive definite on the minus
+block. This includes zero-dimensional summands. The index is
+$\binom{N-2k}{2}$ on $\SO(N)$ for a minus space of dimension $2k$,
+and $(r-k)(2(r-k)+1)$ on $\Sp(r)$ for quaternionic minus dimension $k$.
+
+On $\SU(3)$ the Hessian at a central point is scalar by simplicity.
+On $a=3b$ the derivative bounds give a strictly negative second
+derivative at $O$ and a strictly positive one at $Q$, since
+$3g_a+g_b$ vanishes to first order at both ends. Inversion covers
+the other minimum. At $P$ the $a$ direction has strictly positive
+second derivative and the $b$ direction strictly negative, with
+no cross term by reflection. These directions represent the
+$\mathfrak{su}(2)$ and scalar summands of the centralizer
+$\mathfrak u(2)$, respectively. Block conjugation again suffices.
+The $\mathbb{CP}^2$ orbit therefore has index one. In every case
+the Hessian kills the orbit tangent space, and this is its full
+kernel.
+
+\smallskip
+\noindent\emph{Matching the levels.}
+The critical values have the same strict ordering along the path,
+with the two minima of $\SU(3)$ always tied. This follows by
+increasing angles one at a time, or following $OP$ and $PQ$.
+Choose a smooth family of increasing diffeomorphisms $\psi_s$
+of $\R$ starting at the identity and carrying the critical values of $F$
+to those of $F_s$. For example, flow a time-dependent vector field
+on the line equal to the prescribed velocities in disjoint small
+moving neighborhoods of the distinct values and cut off outside
+slightly larger ones. For $B_s=\psi_s^{-1}\circ F_s$ the critical
+values are fixed. Solve
+\[
+ dB_s(X_s)=-\partial_s B_s
+\]
+with $X_s$ zero on the critical manifolds. Off them use the gradient
+divided by its squared norm, multiplied by the right side. Near
+them, in coordinates $(x,y)$ with $y$ normal, the normal partials
+of $B_s$ are an invertible smooth matrix times $y$, by integration
+of the normal Hessian. The right side vanishes to second order in
+$y$ since the critical points and values are fixed. The same
+integration expresses it as a linear combination of the normal
+partials with coefficients vanishing at $y=0$. Patch by a partition
+of unity in space and parameter, then average over conjugation.
+The flow of $X_s$ keeps $B_s$ constant along trajectories. Its
+time-one map and $\psi_1$ have the required properties.
+The same conclusion for $\SU(2)$ follows from $\Sp(1)=\SU(2)$
+by rescaling time.
+\end{proof}
+
+\begin{corollary}\label{cor:spincold}
+On $\mathrm{Spin}(2r)$, $r\ge3$, with the lifted metric, the two
+points over $-I$ are strict local minima with positive definite
+Hessian and strictly positive time derivative at all positive times.
+In particular this proves the degree-four assertion of
+Theorem~\ref{thm:center} analytically.
+\end{corollary}
+\begin{proof}
+The two lifts are central by connectedness. They have equal heat
+density, since reflection of one coordinate induces an isometric
+automorphism interchanging them. Indeed in the Clifford model the
+lifts are the two signs of the product of all $2r$ orthonormal basis
+vectors, since $-I$ is the product of the corresponding reflections.
+For Haar probability the downstairs heat density is the mean over
+the fiber, by pushing down heat flow. Its time derivative at $-I$
+is strictly positive by the positive definite Hessian just proved
+and the heat equation. The same derivative upstairs is the trace
+of a scalar Hessian by simplicity, proving the claim.
+For $\SU(4)$ use directly the double cover in
+Corollary~\ref{cor:cover}. Its fiber over $-I$ is $\{iI,-iI\}$,
+and inversion interchanges the two points.
+\end{proof}
+
+\section{An obstruction on the special unitary groups}
+\label{sec:negative}
+
+\subsection{A fixed witness at large times}
+There is a short way to see the change from $n=3$ to $n=4$. Define
+\[
+ S(x)=\sum_j x_j\sin x_j,\qquad x\in V_n .
+\]
+For $n\ge3$ the first nonconstant term of \eqref{eq:PW} is
+$2n e^{-t C_*}\sum_j\cos x_j$, where $C_*=(n^2-1)/n$.
+Indeed the fundamental weights satisfy
+\[
+ \langle\omega_i,\omega_j\rangle=
+ \frac{\min(i,j)(n-\max(i,j))}{n},\qquad
+ C_{\omega_j}=\frac{j(n-j)(n+1)}n .
+\]
+All the inner products are positive, so the Casimir increases strictly
+in each Dynkin label. Its least nonzero value is attained only by the
+defining representation and its dual. The convergence bounds for
+\eqref{eq:PW} therefore give
+\begin{equation}\label{eq:limit}
+ e^{tC_*}R_t(x)\longrightarrow -2n S(x)
+ \quad\text{uniformly on }\M_n .
+\end{equation}
+
+\begin{proposition}\label{prop:witness}
+For $n\ge4$ let $x^*$ be the following vector padded with $n-4$ zeros.
+\[
+ x^*=(2,2,2\pi-6,2-2\pi).
+\]
+Then $x^*\in\M_n$ and $R_t(x^*)>0$ for all sufficiently large $t$.
+\end{proposition}
+\begin{proof}
+The sum is zero and the spread is $2\pi$ since $0<2\pi-6<2$.
+Lemma~\ref{lem:spread} applies. Periodicity and the sum-to-product
+identity give
+\[
+ S(x^*)=(6-2\pi)(\sin 2+\sin 6)
+       =2(6-2\pi)\cos 2\sin 4<0.
+\]
+The three factors after $2$ are negative by $3<\pi<4$. Now use
+\eqref{eq:limit}. One can also fix a strictly interior witness by
+multiplying $x^*$ by a constant sufficiently close to $1$ from below.
+\end{proof}
+
+For comparison, in the coordinates \eqref{eq:triangle} the real part
+of the defining character is $2\cos a\cos b+\cos(2b)$. Hence
+\[
+ S(x)=2a\sin a\cos b+2b\sin b\,(\cos a+2\cos b)\ge0
+\]
+on $\M_3$, with equality only at the indicated vertex orbits since
+$0\le b\le\pi/3$. Uniform convergence in \eqref{eq:limit} alone does
+not control the sign near these zeros. The heat equation argument in
+Section~\ref{sec:positive} supplies that control.
+
+\subsection{The edge identity at a fixed time}
+Let $m=n-1\ge3$. We now measure angles in turns, retaining $x$ in
+radians. For $1/n\le u\le2/n$ set
+\begin{align}
+ x(u)&=2\pi(\underbrace{u,\ldots,u}_{m-1},u-1,1-mu),
+       &u_0&=1/m, \label{eq:edge}\\
+ F_t(u)&=K_t\big(\diag(e^{2\pi i u}I_m,e^{-2\pi i m u})\big).
+ \nonumber
+\end{align}
+The last coordinate in turns lies between $u-1$ and $u$, so
+$x(u)\in\M_n$ and $u_0$ is interior to the parameter interval.
+
+\begin{lemma}\label{lem:edge}
+At every $t>0$,
+\begin{equation}\label{eq:factor}
+ R_t(x(u))=(u-u_0)F_t'(u).
+\end{equation}
+Consequently geodesic decrease at time $t$ requires $F_t'(u_0)=0$.
+\end{lemma}
+\begin{proof}
+At $g(x(u))$ the first $m$ eigenvalues coincide. The differential
+on diagonal velocities is invariant under permutations of their
+first $m$ entries, so we may average the radial velocity over these
+permutations. Its average is
+\[
+ 2\pi(u-1/m,\ldots,u-1/m,1-mu)=(u-u_0)x'(u).
+\]
+This gives \eqref{eq:factor}. If $F_t'(u_0)\ne0$, the right side is
+positive on one side of $u_0$ near it.
+\end{proof}
+
+For the connection with \cite[Theorem~1.1]{Projections}, set
+$D=nu-1$. Then $F_t(u)$ is the profile denoted there by $F_1(D)$
+at inverse time $T=\pi^2/t$, and $D(u_0)=1/m$. Since $1<m/2$,
+that theorem gives $F_t'(u_0)=nF_1'(1/m)<0$ for all $n\ge4$.
+By \eqref{eq:factor}, taking $u<u_0$ sufficiently close to $u_0$
+gives a positive radial derivative at the endpoint, hence also
+on an interval before it by continuity. This deduces part (2)
+from the companion theorem alone.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.22, font=\small, line join=round]
+ \coordinate (O) at (0,0);
+ \coordinate (L) at (-0.84853,2.4);
+ \coordinate (M) at (0,2.4);
+ \coordinate (R) at (1.69706,2.4);
+ \coordinate (X) at (-0.55,2.4);
+ \fill[ink!6] (L)--(O)--(R)--cycle;
+ \draw[ink] (L)--(O)--(R);
+ \draw[thick,ink] (L)--(R);
+ \draw[dashed,ink] (O)--(M);
+ \draw[ink] (0,2.24)--(0.16,2.24)--(0.16,2.4);
+ \draw[->,thick,accent] (O)--(X);
+ \draw[->,very thick,accent] (M)--(X);
+ \foreach \p in {O,L,M,R} {\fill[ink] (\p) circle (1.6pt);}
+ \node[below] at (O) {$0$};
+ \node[left] at (L) {$x(1/n)$};
+ \node[right] at (R) {$x(2/n)$};
+ \node[above,xshift=4pt] at (M) {$x(u_0)$};
+ \node[above,accent,xshift=-4pt] at (X) {$x(u)$};
+\end{tikzpicture}
+\caption{The plane of the edge and the pole, drawn for $n=4$.
+Averaging the radial velocity projects it onto the edge. The projected
+velocity reverses at the perpendicular foot $x(u_0)$.}
+\label{fig:edge}
+\end{figure}
+
+The character expansion makes $t\mapsto F_t'(u_0)$ real analytic.
+The leading characters contribute $2n(m\cos(2\pi u)+\cos(2\pi mu))$
+after rescaling, so
+\begin{equation}\label{eq:long}
+ \lim_{t\to\infty} e^{tC_*}F_t'(u_0)
+     =-4\pi nm\sin(2\pi/m)<0 .
+\end{equation}
+Its zeros are therefore isolated. In particular there can be no interval
+of positive times on which the property holds. To exclude accumulation
+at zero we compute the leading edge derivative at small times.
+
+\section{Heat flow near the cut locus at small times}\label{sec:short}
+
+Write $T=\pi^2/t$, $D=nu-1$ and
+\[
+ E(u)=(m-1)u^2+(u-1)^2+(1-mu)^2,\qquad
+ B_m(D)=\frac{D^{m-1}(1-D)}{\sin^m(\pi D)} .
+\]
+Notice that $E'(u_0)=0$ and $D(u_0)=1/m$.
+
+\begin{proposition}\label{prop:short}
+On a fixed neighborhood of $u_0$ one has, with $c(t)>0$ independent
+of $u$,
+\begin{equation}\label{eq:short}
+ F_t(u)=c(t)e^{-TE(u)} T^{m-1}
+      \big(B_m(D)+O(T^{-1})\big) \qquad(T\to\infty),
+\end{equation}
+where the error inside the parentheses is $O(T^{-1})$ also after one
+$u$ derivative. In particular $F_t'(u_0)<0$ for all sufficiently small $t$.
+\end{proposition}
+
+\begin{proof}
+For a vector $z$ write $\Vd(z)=\prod_{i<j}(z_i-z_j)$.
+For regular angles $2\pi y$ with $\sum_i y_i=1$, we use the wrapped
+Gaussian formula (compare \cite[Theorem~5]{Maher}, with the
+time scale fixed below by \eqref{eq:PW})
+\begin{equation}\label{eq:wrapped}
+ K_t(g(2\pi y))=
+ A(t)\,\frac{(-1)^m\displaystyle\sum_{\substack{k\in\Z^n\\ \sum k_i=-1}}
+      \Vd(y+k)e^{-T|y+k|^2}}
+ {\displaystyle\prod_{i<j}\sin\pi(y_i-y_j)},\qquad A(t)>0.
+\end{equation}
+Here we also use $g$ for diagonal angles summing to $2\pi$.
+
+We derive the formula to fix the sign and time scale. Set $p=\binom n2$.
+For $x\in V_n$ the Weyl character and dimension formulas give
+\[
+ K_t(g(x))=\frac{e^{t|\rho|^2}}
+ {\Vd(\rho)\prod_{i<j}2\mathrm i\sin((x_i-x_j)/2)}
+ \sum_{\mu\in Q_n^*}\Vd(\mu)e^{-t|\mu|^2+i\langle\mu,x\rangle}.
+\]
+Indeed the strictly dominant $\mu=\lambda+\rho$ represent the regular
+orbits of the dual lattice $Q_n^*$, and the alternant sign is absorbed
+by $\Vd(\mu)$. Here $Q_n^*$ consists of the trace-zero vectors with
+integral pairwise differences. By Poisson summation on $V_n$,
+\[
+ \sum_{\mu\in Q_n^*}e^{-t|\mu|^2+i\langle\mu,x\rangle}
+ =\sqrt n\,(\pi/t)^{m/2}\sum_{\nu\in Q_n}e^{-|x+2\pi\nu|^2/(4t)},
+\]
+since the covolume of $Q_n$ is $\sqrt n$. Apply $i^{-p}\Vd(\partial_x)$.
+On each Gaussian this introduces the factor
+$(i/(2t))^p\Vd(x+2\pi\nu)$. All lower-degree terms vanish, since the
+polynomial multiplying the Gaussian is alternating and hence divisible
+by $\Vd$. The derivatives are differences of coordinate derivatives,
+tangent to $V_n$. Now take $x=2\pi(y-e_n)$. The new lifts are $y+k$
+as in \eqref{eq:wrapped}, and the $m$ sine factors involving $n$ change
+sign. This proves the formula with
+\[
+ A(t)=\frac{\sqrt n\,e^{t|\rho|^2}}{2^p\Vd(\rho)}
+               (\pi/t)^{p+m/2}.
+\]
+
+Choose $w_1>\cdots>w_m$ with zero sum and set
+\[
+ y(h)=(u+h w_1,\ldots,u+h w_m,1-mu),\qquad d=\binom m2 .
+\]
+At $h=0$ the denominator in \eqref{eq:wrapped} has first nonzero
+coefficient $\pi^d\Vd(w)\sin^m(\pi D)$ at degree $d$. The numerator
+sum is alternating in the first $m$ entries, so all lower coefficients
+vanish. Equivalently its Taylor polynomials in the perturbations are
+alternating, hence divisible by their Vandermonde. We may take the
+quotient of the degree-$d$ coefficients. The common exponential
+$e^{-Th^2|w|^2}$ can be removed before extracting the coefficient.
+
+The shortest lifts at $u_0$ are precisely $k=-e_j$ for $1\le j\le m$.
+In fact at $h=0$, $u=u_0$, the excess squared length over $E(u_0)$ is
+\begin{equation}\label{eq:excess}
+ |k|^2-1-\frac2m k_n .
+\end{equation}
+The other unit lift has excess $2/m$. Otherwise $|k|^2$ is an odd
+integer at least $3$, so the excess is bounded below by
+$|k|^2-1-2|k|/3>0$. The gap persists near
+$u_0$ since the excess grows quadratically in $|k|$ uniformly there.
+After factoring out $e^{-TE(u)}$, the remaining lifts contribute
+$O(e^{-\eta T})$ for some $\eta>0$, also after differentiation.
+Indeed the fixed Taylor coefficient and one derivative introduce only
+polynomial factors in $T$ and $|k|$, absorbed by part of the Gaussian gap.
+
+For $k=-e_j$ the first nonzero power in $\Vd(y(h)-e_j)$ is
+$h^{d-(m-1)}$, with coefficient
+\[
+ (-1)^{m-j}\Vd(w_{\widehat j})D^{m-1}(D-1),
+\]
+where $w_{\widehat j}$ omits $w_j$. The remaining exponential is
+$e^{2Thw_j}$ after the common factors are removed. Thus the top power of
+$T$ in the degree-$d$ coefficient is $T^{m-1}$. Its sum is evaluated by
+expanding a Vandermonde determinant,
+\[
+ \sum_{j=1}^m(-1)^{m-j}\Vd(w_{\widehat j})w_j^{m-1}
+     =(-1)^{m-1}\Vd(w).
+\]
+Combining this with $D-1$ and the sign in \eqref{eq:wrapped} gives
+\eqref{eq:short}, with $c(t)=A(t)2^{m-1}/(\pi^d(m-1)!)$.
+The lower powers of $T$ have smooth coefficients on the chosen
+neighborhood, giving the claimed derivative estimate.
+
+Finally,
+\[
+ \frac{B_m'(1/m)}{m B_m(1/m)}
+ = m-1-\frac1{m-1}-\pi\cot(\pi/m)<0.
+\]
+Indeed $\pi\cot(\pi/m)>m\cos(\pi/m)$ and
+$\cos(\pi/m)\ge1-1/(m-1)$. The latter is equality for $m=3$ and follows
+for $m\ge4$ from $1-\cos z\le z^2/2$ and $\pi^2/2<16/3\le m^2/(m-1)$.
+Since $E'(u_0)=0$, the sign follows.
+\end{proof}
+
+\subsection*{Limits of the edge test}
+For each fixed $n\ge4$ the zero set of $F_t'(u_0)$ lies in a compact
+subinterval of $(0,\infty)$ by Proposition~\ref{prop:short} and
+\eqref{eq:long}. Analyticity makes this set finite.
+By Lemma~\ref{lem:edge} only those times could give geodesic
+decrease. To exclude them one may either prove the sign at all
+times or change the family of endpoints.
+For $n=4$, Appendix~\ref{app:four} proves strict negativity of
+$F_t'(1/3)$ throughout $(0,\infty)$, giving Theorem~\ref{thm:main}(2) in that degree.
+
+\begin{corollary}\label{cor:scale}
+Put $\beta=-B_m'(1/m)/B_m(1/m)>0$. For fixed
+$0<c<\beta/(2m)$ the choice $u=u_0-c/T$ gives
+\[
+ \frac{R_t(x(u))}{F_t(u)}
+     =\frac{cn}{T}(\beta-2mc)+O(T^{-2})>0
+\]
+for all sufficiently small $t$.
+\end{corollary}
+\begin{proof}
+Use $E''=2mn$ in the logarithmic derivative of \eqref{eq:short} and
+apply \eqref{eq:factor}.
+\end{proof}
+Thus one can find a rise at distance of order $t$ from $x(u_0)$ on the
+edge, even though for a fixed nonzero regular interior point the shortest
+Gaussian gives a negative radial derivative for all sufficiently small
+times. This distinction matters when sampling the angles numerically.
+
+\section{A determinant on the edge and uniform short times}\label{sec:edet}
+
+The fixed-degree expansion loses useful information when $T$ is
+comparable with $m$. We retain a whole polynomial from each lift.
+Put $X=2T$, $z=X/m$, $D_0=1/m$, and $E_0=E-1$. To avoid summing
+over vectors of lifts, use a Laurent variable $q$. Form a square
+matrix with columns $r=0,\ldots,m$ and rows given by
+\begin{align}
+ &\sum_{k\in\Z}q^k e^{-Tk^2}[s^j](k+s)^r e^{-Xks},
+       &&0\le j<m,\label{eq:top}\\
+ &\sum_{h\in\Z}q^h e^{-Th^2+XhD}(h-D)^r.
+       &&\text{last row}\label{eq:last}
+\end{align}
+Let $B(D)$ denote $[q^{-1}]$ of its determinant. The dependence on
+$T$ will usually be implicit. Then
+\begin{equation}\label{eq:det}
+ F_t(u)=A(t)\pi^{-d}e^{-TE_0(u)}
+                  \frac{B(D)}{\sin^m(\pi D)},\qquad d=\binom m2 .
+\end{equation}
+Indeed, use the perturbation of Section~\ref{sec:short}. Translate
+all variables in the Vandermonde by $-u$ and use ascending powers.
+The lift constraint gives the common exponential $e^{-TE_0}$.
+The first nonzero possible degree in the perturbations selects
+the powers $0,\ldots,m-1$ in their determinant. The two ascending
+Vandermondes contribute $(-1)^{p+d}=(-1)^m$, canceling the sign
+in \eqref{eq:wrapped}. All series converge normally on compact
+annuli for $\Re T>0$. Removable quotients are interpreted by continuity.
+
+\subsection{Removing a zero of order at least \texorpdfstring{$m$}{m}}
+Subtract the sum of the first $m$ rows weighted by $(-D)^j$ from
+the last row. Taylor's formula with integral remainder replaces
+the last row by $(-D)^m\sum_h q^h e^{-Th^2}C(h,D)$, where
+\[
+ C_r(h,D)=\mathbb E\big\{ e^{XhDv}
+ [s^m](h-Dv+s)^r e^{-Xhs}\big\},\qquad
+ d\mathbb P(v)=m(1-v)^{m-1}\,dv\quad(0<v<1).
+\]
+In particular $C(0,D)$ is the last coordinate vector. Write
+$J(D)=B(D)/D^m$ and
+\[
+ H=m\pi\cot(\pi/m),\quad \gamma=m^2-H,\quad
+ \mathcal L=-\partial_D-\gamma .
+\]
+Since $E_0'(u_0)=0$, the sign of $-F_t'(u_0)$ is the sign of
+$\mathcal L J(D_0)$.
+
+Expand by rows. For indices $k_0,\ldots,k_{m-1},h$ of sum $-1$,
+put $s_0=\sum_j k_j^2+h^2$. This is odd. Let
+$\ell_m(X)=(-1)^m L_m(X)$, where
+$L_m(X)=\sum_{j=0}^m\binom mj(-X)^j/j!$. The part of $e^T J(D)$
+with $s_0=1$ is
+\begin{equation}\label{eq:one}
+ J_1(D)=-\ell_m'(X)+
+ \mathbb E\{e^{-XDv}\ell_m(X(1+Dv))\}.
+\end{equation}
+For a single $k_j=-1$ the diagonal entries sum to
+$\sum_{j<m}L_j(X)=-L_m'(X)$ before the factor $(-1)^m$.
+For $h=-1$ take the last entry of $C(-1,D)$. This retains the
+unit lift omitted in the leading term of \eqref{eq:short}. At $D=0$,
+$J_1(0)=(-1)^m L_m^{(1)}(X)$ by the binomial formula. Generalized
+Laguerre polynomials with the same parameter and Gaussian weight
+already occur in the large-degree analysis of Gross and Matytsin
+\cite[eqs.~(2.31)--(2.33)]{GM}. Here the dependence on the
+displacement $D$ is essential for the radial test.
+
+\begin{proposition}\label{prop:uniform}
+For $m\ge10$ and $z\ge12$ one has $F_t'(u_0)<0$.
+For $4\le m\le9$ the same holds when $z\ge48$.
+\end{proposition}
+\begin{proof}
+The roots of $L_m$ lie in $(0,4m)$. Indeed $m!\ell_m$ is the
+characteristic polynomial of the tridiagonal matrix with diagonal
+$2j+1$ ($0\le j<m$) and off-diagonal $j+1$ between $j$ and $j+1$,
+by expansion of the last row and the binomial formula. This is $UU^t$
+for the lower bidiagonal matrix with diagonal $\sqrt{j+1}$ and
+subdiagonal $\sqrt j$ in row $j$. Use the absolute row sums for
+the upper bound. Hence for $y\ge X>4m$,
+\[
+ 0<\ell_m'(y)/\ell_m(y)\le 1/(z-4).
+\]
+Write $Q(v)=e^{-zv}\ell_m(X(1+v/m))$, $I=\mathbb E Q$.
+Integrating $(v(1-v)^m Q)'$ and using $Q'\ge-zQ$ gives
+$\mathbb E(vQ)\ge I/(m+1+z)$. Also $e^{-zv}\ge(1-v)^z$.
+Consequently
+\begin{align*}
+ \mathcal L J_1(D_0)
+ &\ge\left(\frac{mz(1-1/(z-4))}{m+1+z}-\gamma\right) I,\\
+ I&\ge\frac m{m+z}\frac{(X-4m)^m}{m!}.
+\end{align*}
+Here $0<\gamma\le16-4\pi<3.45$ by the cotangent partial fraction
+$\gamma=2\sum_{j\ge1}(j^2-m^{-2})^{-1}$. The bracket increases
+after replacing $\gamma$ by $3.45$ and increasing either variable.
+At the two lower corners $(m,z)=(10,12),(4,48)$ the resulting bounds
+exceed $1/2$ and $1/20$, respectively. Denote these constants by $c$.
+
+For the remaining rows use Cauchy's formula on $|s|=1/(z|k|)$
+when $k\ne0$. Suppress the Gaussian weights. Each nonzero-index
+top row has Euclidean norm at most $A_1 |k|^{2m}$, and the bottom
+row after $\mathcal L$ for $h\ne0$ has norm at most
+$A_1 B_1 |h|^{2m+1}e^{z|h|}$, where
+\[
+ A_1=\sqrt{m+1}(a e z)^m,\qquad B_1=4+m+X .
+\]
+Take $a=1.2$ in the first range and $1.3$ in the second. Indeed
+$1+1/m+1/z\le a$ and $|e^{-Xks}|\le e^m$. Differentiating
+the integrand costs at most $m+X|h|$ in this majorant.
+Zero-index rows have norm one on top and $\gamma$ below.
+
+By Hadamard's inequality multiply these bounds by $e^{-X(s_0-1)/2}$
+for the contribution to $e^T\mathcal L J$. Each product with
+$s_0\ge3$ decreases as $X$ grows, since its logarithmic derivative
+is at most
+\[
+ (ms_0+1)/X+s_0/m-(s_0-1)/2<0.
+\]
+The stated lower bound on $c I$ increases. It suffices to compare
+at $z=12$ or $48$. Put $Y=\log(m A_1)<X/2$. Replace the exponential
+by $e^{-X+3Y}e^{-Ys_0}$ and drop the sum constraint. For $b=0,z$,
+\[
+ 2\sum_{j\ge1}j^{2m+1}e^{-Yj^2+bj}\le3e^{-Y+b},
+\]
+since the ratio is at most $2^{2m+1}e^{-3Y+z}<1/3$ (use
+$Y>3m$ for $z=12$ and $Y>5m$ for $z=48$).
+The $m$ top rows cost at most $(1+3/m)^m$. The resulting comparison is
+\begin{equation}\label{eq:cost}
+ e^{3-X}(m A_1)^3 B_1(1+3e^z/m)
+ < c\,\frac{m}{m+z}\left(\frac{2m(z-4)}{m+1}\right)^m
+ \le c I .
+\end{equation}
+For clarity, the first ratio of left to right is below $1/100$ at
+both lower corners (use $2.718<e<2.719$). It decreases thereafter
+at fixed $z$. Indeed $(a z)^3 e^{3-z}<1/2$, the polynomial factors
+grow by at most $(1+1/m)^{11/2}$ per step, and the base of the
+power on the right is increasing and exceeds $14$. The last
+inequality uses the arithmetic-geometric mean on $m!$.
+\end{proof}
+
+\subsection{The edge profile as the degree grows}\label{sec:limit}
+
+For the next result the Gaussian estimates must retain cancellation
+within a row. Write $f(D)=F_t((1+D)/n)$ and put
+\[
+ \eta_m=(32\log(m)/m)^{2/3},\qquad
+ P_z(D)=\log\frac{\pi D}{\sin(\pi D)}-\frac z2 D^2 .
+\]
+
+\begin{theorem}\label{thm:layer}
+Uniformly for $4+\eta_m\le z\le12$, as $m\to\infty$,
+\begin{equation}\label{eq:profile}
+ \frac1m\log\frac{f(D)}{f(0)}
+      =P_z(D)+O(m^{-1}) \quad\text{in } C^3[0,1/64].
+\end{equation}
+In particular for bounded $w\ge0$, $u=(1+w/m)/n$,
+\begin{equation}\label{eq:boundedge}
+ \frac{R_t(x(u))}{F_t(u)}
+ =\frac{w(1-w)}m\left(z-\frac{\pi^2}3\right)+O(m^{-2}).
+\end{equation}
+Thus one fixed choice $w=1/2$ detects failure throughout this
+range once $m$ is large enough.
+\end{theorem}
+
+\begin{proof}
+Rescale row $j$ by $\sqrt{j!}\,X^{-j/2}$, including the bottom
+row at $j=m$, and column $r$ by the reciprocal factor for $r$.
+This preserves the determinant. For a shift $k\ne0$ and $y=Xk^2$
+the entries including their Gaussian weights, up to signs, are
+$e^{-y/2}a_{jr}(y)$ with
+\[
+ a_{jr}(y)=\sqrt{j!/r!}\,[s^j](\sqrt y-s)^r e^{\sqrt y s}.
+\]
+The generating function in two variables is
+$\exp(\sqrt y(s+t)-st)$ with denominators $\sqrt{j!r!}$.
+Thus the array is symmetric and
+\[
+ \sqrt{j+1}\,a_{j+1,r}=\sqrt y\,a_{jr}-\sqrt r\,a_{j,r-1}.
+\]
+For $y\ge4m$ and $0\le j,r\le m$ all entries are positive.
+Each step increasing one index multiplies the entry by at least
+$p_y=(\sqrt{y/m}+\sqrt{y/m-4})/2$. Indeed induct on the sum of
+the indices from $a_{00}=1$, using $\sqrt{y/m}-1/p_y=p_y$.
+The largest entry is $a_{mm}=\ell_m(y)$. Differentiating the
+generating function gives
+\[
+ \frac{\ell'_m(y)}{\ell_m(y)}
+ =\sqrt{m/y}\,\frac{a_{m-1,m}}{a_{mm}}
+ \le\frac{1-\sqrt{1-4m/y}}2 .
+\]
+
+For any $y\ge0$ the rows with entries $e^{-y/2}a_{jr}(y)$ have
+norm at most one upon finite truncation. Indeed the monomials
+$s^r/\sqrt{r!}$ are orthonormal for the complex Gaussian measure
+$\pi^{-1}e^{-|s|^2}\,d^2s$, and
+$g(s)\mapsto e^{-y/2+\sqrt y s}g(\sqrt y-s)$ is an isometry by
+a change of variable. Apply Bessel's inequality. Consequently
+$W(y)=e^{-y/2}\ell_m(y)$ satisfies $W(4m)\le1$. Integrating the
+logarithmic bound gives, with $W=W(X)$,
+\[
+ 0<W\le\exp\left(-\frac{m(z-4)^{3/2}}{3\sqrt{12}}\right)\le m^{-3}.
+\]
+On $y\ge 8m$ the logarithmic derivative of $W(y)$ is at most
+$-1/3$. Thus $W(Xk^2)\le W e^{-m k^2/2}$ for $|k|\ge2$.
+
+Here are details of uniformity for the last row. After scaling,
+translation of the power $(h+s)^r$ by $-Dv$ gives in column $r$
+a sum of the unshifted columns $r-l$ with factors
+$\sqrt{r!/(r-l)!}(-\sqrt X Dv)^l/l!$. Include $e^{XhDv}$
+and differentiate $i=0,1,2,3$ times in $D$. For $h\ne0$ an entry
+in modulus is at most
+\[
+ W(Xh^2)\,\mathbb E\big[(b_h v)^i e^{b_h Dv}\big],
+       \qquad b_h=X|h|+\sqrt{mX}\le16m|h|.
+\]
+For $|h|=1$ the expectation is bounded independently of $m$ since
+$(1-v)^{m-1}\le e^{-(m-1)v}$ and $b_hD\le m/4$.
+For $|h|\ge2$ use $(16m|h|)^i e^{m|h|/4}$, absorbed by the
+quadratic exponential. The zero-index rows give the identity.
+
+To see the determinant error explicitly, sum the row norms over
+nonzero shifts. Each sum is $O(\sqrt m\,W)$, also for the last
+row derivatives, and the part with absolute shift at least two is
+$O(\sqrt m\,W e^{-m/2})$ for large $m$. With at least three shifted
+rows, Hadamard's inequality and the binomial expansion give total
+$O((m^{3/2}W)^3)$. Two shifts summing to $-1$ require one with
+absolute value at least two, giving $O(m^3 W^2 e^{-m/2})$.
+One shift gives exactly $e^{-T}J_1$. Therefore
+\[
+ J/W=J_1/\ell_m(X)+O(m^{-3/2})\quad\text{in }C^3.
+\]
+The right-hand main term has bounded derivatives by the last-row
+estimate and is at least $(1+zD)^{-1}-1/2>1/3$, by
+\eqref{eq:one} and the same integral bound as before.
+It follows that $\log(J/W)$ is bounded in $C^3$.
+
+Now $E_0(u)-E_0(1/n)=(mD^2-2D)/n$. Substitution in
+\eqref{eq:det} gives \eqref{eq:profile}. At $D=0$ the group element
+is central and the first derivative vanishes exactly by permutation
+symmetry. Integrate the second derivative from zero and use
+$P_z''(0)=\pi^2/3-z$ and $R_t/F_t=(D-1/m)(\log f)'$.
+This gives \eqref{eq:boundedge}.
+\end{proof}
+
+
+\begin{corollary}\label{cor:amplitude}
+In the range of Theorem~\ref{thm:layer} let
+$\sigma=(1-\sqrt{1-4/z})/2$, $\tau=z-4$ and
+$\delta_m=1/(m\tau^{3/2})$. Then uniformly in $C^2[0,1/64]$,
+\begin{equation}\label{eq:amp}
+ \log\frac{f(D)}{f(0)}=mP_z(D)+
+ z(D+D^2/2)+\log\frac{1-z\sigma D}{1+z(1-\sigma)D}
+ +O(\delta_m).
+\end{equation}
+In particular the unscaled remainder tends to zero even at the
+lower end of the moving range. At the perpendicular foot,
+\[
+ \frac{F_t'(u_0)}{n F_t(u_0)}
+ =\frac{\pi^2}3-z+\frac{z+z^2\sqrt{1-4/z}}m+O(\delta_m/m).
+\]
+\end{corollary}
+
+\begin{proof}
+Set $R(y)=\ell_m'(y)/\ell_m(y)$ for $y\ge X$.
+The roots give $|R'(y)|\le R(y)/(X-4m)\le1/(2m\tau)$.
+The binomial formula gives the Laguerre equation
+$y\ell_m''+(1-y)\ell_m'+m\ell_m=0$, hence
+\[
+ (R(X)-\sigma)(R(X)-1+\sigma)=-R'(X)-R(X)/X .
+\]
+Since $R(X)\le\sigma$ and $1-2\sigma=\sqrt{\tau/z}$,
+$R(X)=\sigma+O(\delta_m)$. Thus for $a\ge0$,
+$g(a)=e^{-a}\ell_m(X+a)/\ell_m(X)$ differs from
+$e^{-(1-\sigma)a}$ by $O(\delta_m(1+a)^2)$, also for its first
+two derivatives. Indeed the logarithms have slopes differing by
+$O(\delta_m(1+a))$ and both slopes are at most $-1/2$.
+Use the derivative bound on $R$ for the second derivatives.
+
+In \eqref{eq:one} take $a=zDmv$. If $Y$ has the mean-one
+exponential law, we can set $v=1-e^{-Y/m}$, so
+$0\le Y-mv\le Y^2/(2m)$. Substitution and the finite moments of
+$Y$ give
+\[
+ \frac{J_1(D)}{\ell_m(X)}
+  =-\sigma+\mathbb E e^{-zD(1-\sigma)Y}+O(\delta_m)
+  =\frac1{1+zD(1-\sigma)}-\sigma+O(\delta_m)
+\]
+with two $D$ derivatives. For example each derivative of order
+$i\le2$ introduces $(zmv)^i$, bounded by $(12Y)^i$, and replacing
+$mv$ by $Y$ in the exponential and these factors costs $O(m^{-1})$
+after integration. Use the determinant error from the theorem,
+divide by the value at zero and use $z\sigma(1-\sigma)=1$.
+The quadratic exponential in \eqref{eq:det} contributes
+$-mz D^2/2+z(m/n)(D+D^2/2)$. This gives \eqref{eq:amp}.
+The approximation has zero slope at zero, as does the exact
+logarithm. Integrating the second derivative error
+over $[0,1/m]$ and expanding the smooth terms gives the last claim.
+\end{proof}
+
+\begin{corollary}\label{cor:best}
+For $m$ sufficiently large in the same range of $z$, set
+$c=z-\pi^2/3$ and $a=z+z^2\sqrt{1-4/z}$.
+Among the minimizing rays ending on $0\le D\le1/m$, the endpoint
+radial derivative has a unique maximizing parameter $w=mD$.
+Writing $\mathcal R(w)=R_t(x((1+w/m)/n))/f(0)$, one has
+\[
+ w_{\max}=\frac12-\frac{c}{16m}+O(\delta_m/m),\qquad
+ \max_{0\le w\le1}\mathcal R(w)
+ =\frac{c}{4m}-\frac{a/4+c^2/32}{m^2}+O(\delta_m/m^2).
+\]
+Every $0<w<1$ gives a positive endpoint derivative.
+\end{corollary}
+\begin{proof}
+Put $L(w)=\log(f(w/m)/f(0))$. Equation~\eqref{eq:amp} and the
+exact zero slope give, in $C^2[0,1]$,
+\[
+ L(w)=-\frac{cw^2}{2m}+\frac{aw^2}{2m^2}+O(\delta_m/m^2).
+\]
+Here $P_z'''(0)=0$, so its quartic remainder costs $O(m^{-3})$.
+By \eqref{eq:profile} with three derivatives $L'''=O(m^{-2})$.
+Consequently $\mathcal R=(w-1)L'e^L$ has second derivative
+$-2c/m+O(m^{-2})<0$ and vanishes at both ends. In $C^1$ we have
+\[
+ \mathcal R(w)=w(1-w)
+ \left(\frac c m-\frac{a+c^2w^2/2}{m^2}\right)+O(\delta_m/m^2).
+\]
+Its derivative at $1/2$ is $-c^2/(8m^2)+O(\delta_m/m^2)$.
+Apply the mean value theorem to this derivative and use
+$\inf c\ge4-\pi^2/3>0$. Substitution gives the maximum.
+\end{proof}
+
+In particular for any $\epsilon>0$ all times with
+$0<nt\le\pi^2/2-\epsilon$ fail in sufficiently high degrees,
+by Theorem~\ref{thm:layer} and Proposition~\ref{prop:uniform}.
+For comparison, the $\mathrm U(n)$ bridge in \cite[Theorem~1.1]{LM}
+uses the metric multiplied by $n$ and half the Laplacian. Its
+lifetime parameter is $2nt$ in our units and the limiting free
+energy has its singularity at $\pi^2$. Our estimate concerns a
+spatial derivative on $\SU(n)$. The sign at the limiting scale follows
+from \cite[Theorem~1.1]{Projections}. The estimate here does not
+give its asymptotic size there.
+
+\section{A logarithmic bound for the large-time edge test}\label{sec:late}
+
+\begin{proposition}\label{prop:late}
+For $n\ge5$ and $nt\ge\log n+11/2$ one has $F_t'(u_0)<0$.
+For $n\ge49$ the proof is analytic. The smaller degrees use one
+scalar inequality per degree.
+\end{proposition}
+\begin{proof}
+Write $\lambda=\sum_{i=1}^m a_i\omega_i$ and set $r_i=\min(i,n-i)$.
+Use $d_+$ for the sum of $r_i a_i$ over $i\le n/2$ and $d_-$ for
+the remaining sum. In this section $d=d_++d_-$.
+Realize the representation in a tensor product of exterior powers of
+the defining module and its dual by taking a highest weight vector.
+The frequencies of the edge character, measured in turns, thus have
+the form
+\[
+ k=d_+-d_--nj,\qquad -d_-\le j\le d_+ .
+\]
+Take expectation with multiplicities divided by dimension. Then
+$\mathbb E k=0$ by tracelessness and
+$\mathbb E k^2=nm C_\lambda/(n^2-1)$. Indeed the invariant trace
+form is proportional to the metric by simplicity. Sum over an
+orthonormal basis to get the Casimir and use squared speed $nm$
+without the factor $2\pi$.
+
+Put $\theta=2\pi/m$ and $A_\lambda=\mathbb E[k\sin(k\theta)]/\sin\theta$.
+As $n=m+1$, periodicity gives
+\[
+ \sin(k\theta)=\sin\big(\theta(d_+-d_--j)\big)
+             =\sin\big(\theta(m(d_+-d_-)+k)/n\big).
+\]
+For $d\le m/4$ this is increasing as a function of $k$ on its
+support, so $A_\lambda\ge0$ by covariance. For all $d$, subtract
+its value at $k=0$ in the last expression. The Lipschitz bound gives
+\begin{equation}\label{eq:cov}
+ |A_\lambda|\le \frac{\theta}{\sin\theta}\frac{C_\lambda}{n+1}
+ \le\frac{\theta}{\sin\theta}\frac{n}{n+1}(d+d^2/n).
+\end{equation}
+Indeed $2\langle\lambda,\rho\rangle=\sum r_i(n-r_i)a_i\le nd$,
+and the triangle inequality gives $|\lambda|\le d$.
+
+By \eqref{eq:PW}, $-F_t'(u_0)/(2\pi\sin\theta)$ is the sum of
+$D_\lambda^2 e^{-t C_\lambda} A_\lambda$. The pair with $d=1$
+contributes $2nm e^{-t C_*}$. Bound the absolute contributions
+from $d>m/4$, omitting $d=1$, at $t=b/n$, $b=\log n+11/2$.
+Their ratio to the leading pair can only decrease thereafter.
+
+\subsection*{Degrees at least 49}
+We claim
+\begin{equation}\label{eq:tilt}
+ \sum_\lambda D_\lambda^2\exp(d-b C_\lambda/n)
+ \le e^{n/16+2}.
+\end{equation}
+Separate the columns $r_i\le n/b$ from the larger ones.
+Dimensions are submultiplicative under addition of highest weights
+by the tensor construction, and $C_\lambda\ge\sum_i r_i(n-r_i)a_i$.
+For the small columns the exponential is bounded by $e^{(2-b)d}$.
+Extend both partitions, for the defining module and its dual, to
+all partitions of length at most $n$. Each contributes at most
+$(1-e^{2-b})^{-n^2}$ by the Cauchy identity
+$\sum_\mu s_\mu(1^n)^2 x^{|\mu|}=(1-x)^{-n^2}$ for Schur
+polynomials. This identity also follows by expanding
+$\det[(1-u_i v_j)^{-1}]$ by geometric series and Cauchy--Binet,
+dividing the Cauchy determinant formula by the two Vandermondes
+and setting $u_i=v_j=\sqrt x$ by continuity.
+The two factors together cost at most $e^{n/16}$ since
+$e^{2-b}=e^{-7/2}/n$.
+
+For a large column of height $r$ put $y=n/r\in[2,b]$. The log of
+its cost divided by $r$ is at most
+$3+2\log y-b(1-1/y)$ by $\binom nr\le(en/r)^r$.
+The maximum is at an endpoint and both endpoints are below $-0.3$
+for $b\ge\log49+11/2$. Since $n/b>5$, the total log cost is at most
+\[
+ -2\sum_{r\ge6}\log(1-e^{-0.3r})
+ \le\frac{2e^{-1.8}}{(1-e^{-0.3})(1-e^{-1.8})}<2.
+\]
+This proves \eqref{eq:tilt}. For the tail $d\ge n/4$ and
+$(d+d^2/n)e^{-d}$ decreases. As $\theta/\sin\theta<2$,
+the tail is bounded by
+\[
+ (5n/8)\,e^{-3n/16+2}<2nm e^{-b},
+\]
+which proves the assertion in these degrees.
+
+\subsection*{Degrees five through 48}
+A short finite test suffices. Set
+\[
+ p_i=\binom ni^2 e^{-b i(n-i)(n+1)/n^2},\quad L=2p_1,\quad
+ Z=\prod_i(1-p_i)^{-1},
+\]
+\[
+ U=\sum_i\frac{r_i p_i}{1-p_i},\quad V=\sum_i\frac{r_i^2p_i}{(1-p_i)^2}.
+\]
+All $p_i<1$. Positivity of the fundamental weight inner products
+gives $D_\lambda^2 e^{-b C_\lambda/n}\le\prod_i p_i^{a_i}$.
+Summing $d+d^2/n$ against this geometric product gives
+$Z(U+(U^2+V)/n)$, by its mean and variance after normalization.
+Remove the terms of degree one and, when $m\ge8$, of degree two.
+The bound on the ratio of the remaining absolute sum to the leading
+pair, by \eqref{eq:cov}, is
+\begin{equation}\label{eq:smallrank}
+ \frac{\theta}{\sin\theta}\frac{n^2}{n^2-1}
+ \frac{Z(U+(U^2+V)/n)-(1+1/n)L-
+ {\bf1}_{m\ge8}(2+4/n)(3p_1^2+2p_2)}{L}<\frac9{10}.
+\end{equation}
+The three products of two outer columns and the two single
+columns of height two explain the last subtraction. The inequalities
+on $p_i$ and \eqref{eq:smallrank} are verified by the function
+\texttt{late} in Appendix~\ref{app:high} at 192-bit precision.
+\end{proof}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main}(2) for $n\ge49$]
+For $n\ge49$ and $t\le3\pi^2/n^2$ we have $t\le\pi^2/(6(n-1))$.
+Apply Proposition~\ref{prop:uniform} and Lemma~\ref{lem:edge}.
+For all $t>\tau_n$ apply Theorem~\ref{thm:center}. At a central element the differential
+vanishes and the Hessian is scalar by conjugation invariance and
+simplicity of the Lie algebra. Its trace is $\partial_t K_t$.
+Thus $z_1$ is a strict
+local maximum with negative definite Hessian. Every minimizing
+segment to it has a positive derivative immediately before its
+endpoint. This argument requires no information about the
+edge derivative at these later times.
+\end{proof}
+
+For Theorem~\ref{thm:center}, Section~\ref{sec:turn} treats the two
+ends of the time axis, including the change of spatial type.
+Section~\ref{sec:bridge} uses a convex domain to reach $nt=5.55$.
+The discrete Gaussian determinants in Section~\ref{sec:hankel}
+are familiar from nonintersecting Brownian motions on the circle.
+In particular, the winding interpretation and the differential
+identity for the lattice shift are due to Liechty and Wang
+\cite[(185)--(186) and Proposition~4.1]{LW}. We give the details needed for our
+normalization. Section~\ref{sec:zeros} proves the zero theorem
+by counting sign changes on the line. Section~\ref{sec:test} turns
+the desired sign into an upper bound for a variance. Sections~\ref{sec:large} and~\ref{sec:table} prove that bound, using one comparison
+profile at seven adjacent sizes. The estimates for $n\ge49$ are
+elementary once the variance identities are available. Section~\ref{sec:remaining} treats the remaining
+time intervals in the lower degrees.
+
+\input{su-center-sections.tex}
+
+\appendix
+\section{Excluding exceptional times on \texorpdfstring{$\SU(4)$}{SU(4)}}
+\label{app:four}
+
+We prove $F_t'(1/3)<0$ by estimating the wrapped sum for $0<t\le1$
+and the character sum for $t\ge1$. All constants below refer to
+$-\tr(XY)$. Neither estimate requires a numerical search.
+
+\subsection{The wrapped sum for \texorpdfstring{$t\le1$}{t at most 1}}
+Here $T=\pi^2/t>39/4$. Use $w=(1,0,-1)$ in \eqref{eq:wrapped}.
+Write $y=y(h)$ as in Section~\ref{sec:short} and set
+\[
+ E_k(u)=|y(0)+k|^2,\qquad
+ C_k(u)=[h^3]\,\Vd(y(h)+k)e^{-2Th(k_1-k_3)} .
+\]
+The brackets mean coefficient extraction. Evaluate at $u=1/3$ unless
+otherwise indicated. By \eqref{eq:excess},
+\[
+ E_k=\tfrac23(1+\ell),\qquad
+ \ell=\tfrac32(|k|^2-1)-k_4\in\Z_{\ge0},\qquad E_k'=-8k_4.
+\]
+Set $P=12\pi\cot(\pi/3)=4\pi\sqrt3$, so $108/5<P<22$.
+Since the overall sign in \eqref{eq:wrapped} is negative and the
+denominator contributes logarithmic derivative $P$, it suffices to show
+\begin{equation}\label{eq:shortsum}
+ \sum_{\sum k_i=-1}e^{-2\ell T/3}
+       \big(C_k'+(8Tk_4-P)C_k\big)>0.
+\end{equation}
+
+\smallskip\noindent\textit{The first three shells.}
+For $\ell=0,1,2,3$ the possible $k$, up to permutations of the first
+three entries, are respectively
+\[
+ (-1,0,0,0),\quad (0,0,0,-1),\quad (-1,-1,0,1),\quad (-1,-1,1,0).
+\]
+Indeed $|k|^2$ is odd, and for $|k|^2\ge5$ the formula for $\ell$ and
+$k_4\le|k|$ give $\ell>3$. With $D=4u-1$, let
+\[
+ G(D)=4D^2(D-1)(T^2-3T)+4DT+6D^3-6D^2-6D-2 .
+\]
+On the first three shells the sums of $C_k(u)$ are respectively
+\[
+ G(D),\qquad 2(D+1)^3,\qquad -G(2-D).
+\]
+For the first, the middle shift contributes $2(D-1)(D^2+1)$.
+Each other shift contributes
+$2D[D(D-1)(T^2-3T+1)+T-2]$ by multiplying the six linear factors
+and the exponential through degree three. For the second shell the three
+pair differences in the first block multiply to $2h^3$. For the third,
+negate all differences and replace $(D,h)$ by $(2-D,-h)$ in the first.
+The six signs cancel and the cubic coefficient changes sign.
+
+At $D=1/3$, $G=-\frac4{27}(2T^2-15T+30)$ and
+$4G'=-\frac{16}3(T^2-6T+6)$, with $G'$ denoting differentiation in $D$.
+The contribution of $\ell=0$ to \eqref{eq:shortsum} is
+\[
+ \tfrac4{27}\big((2P-36)T^2+(216-15P)T+30P-216\big)>9.
+\]
+Indeed $2T^2-15T+30>0$, and replacing $P$ by $108/5$ gives an increasing
+quadratic on $[39/4,\infty)$ with initial value $47/5$.
+
+The $\ell=1$ contribution is
+$\frac{128}{27}(9-8T-P)e^{-2T/3}>-50Te^{-2T/3}$.
+For $\ell=2$ we have
+\[
+ 0<G(5/3)=\tfrac4{27}(50T^2-105T-6)<\tfrac{15}2 T^2,
+ \qquad 4G'(5/3)=\tfrac{16}3(15T^2-42T+18)>0 .
+\]
+Thus this shell contributes more than $-60T^3e^{-4T/3}$.
+Each of the two lower bounds exceeds $-1$. Here and below we use
+\begin{equation}\label{eq:small}
+ T^a e^{-2\ell T/3}<10^a 600^{-\ell}
+ \qquad(0\le a\le4,\ \ell\ge1).
+\end{equation}
+The left side is decreasing for $T\ge39/4$, and $e^{13/2}>600$
+already by the Taylor sum through degree ten.
+
+\smallskip\noindent\textit{The remaining shells.}
+For $\ell\ge3$ set $r=\sqrt{E_k}\ge\sqrt{8/3}$. We claim
+\[
+ |C_k'+(8Tk_4-P)C_k|\le210 T^4 r^{10}.
+\]
+On the complex polydisc $|h|,|u-1/3|\le1/(Tr)$ the vector $z=y(h)+k$
+satisfies
+\[
+ |z|\le r+\frac{\sqrt2+\sqrt{12}}{Tr}<\tfrac65r
+\]
+since $Tr^2\ge26$. We have $\sum_{i<j}|z_i-z_j|^2=4|z|^2$
+since $\sum z_i=0$. Hence $|\Vd(z)|\le(2|z|^2/3)^3<r^6$.
+The exponential in $C_k$ has modulus at most $e^{2\sqrt2}<21$
+since $|k_1-k_3|\le\sqrt2 r$. Cauchy's estimates in $h,u$ give
+$|C_k|\le21T^3r^9$ and $|C_k'|\le21T^4r^{10}$.
+Finally $|8k_4|=|E_k'|\le2\sqrt{12}\,r<7r$ and $P<2Tr$,
+which proves the claim.
+
+The three lifts with $\ell=3$ together contribute in modulus at most
+\[
+ 3\cdot210\cdot10^4(8/3)^5/600^3<4
+\]
+by \eqref{eq:small}. At any fixed $\ell\ge4$ there are at most
+$(2r+1)^3\le27r^3$ lifts by choosing the first three coordinates.
+Using $r^{13}\le r^{14}$, the remaining absolute sum is at most
+\[
+ 27\cdot210\cdot10^4\sum_{\ell\ge4}
+ \left(\tfrac23(1+\ell)\right)^7 600^{-\ell}<3.
+\]
+The ratio is at most $(6/5)^7/600<1/100$.
+Thus the sum in \eqref{eq:shortsum} is strictly greater than
+$9-1-1-4-3=0$.
+
+\subsection{The character sum for \texorpdfstring{$t\ge1$}{t at least 1}}
+Put $q=e^{-t/4}<39/50$, using the cubic Taylor lower bound for $e^{1/4}$.
+Write a highest weight in Dynkin labels $(a,b,c)$ with
+$s=a+b+c$, and set $d=\dim V_\lambda$ and $j=4C_\lambda$.
+The dimension and Casimir formulas give
+\begin{align*}
+ d&=(a+1)(b+1)(c+1)(a+b+2)(b+c+2)(s+3)/12,\\
+ j&=3a^2+4b^2+3c^2+4ab+2ac+4bc+12a+16b+12c .
+\end{align*}
+For the character restricted to our edge put
+\[
+ L_\lambda=-\frac1{\pi\sqrt3}\left.\frac d{du}
+ \Re\chi_\lambda\big(\diag(e^{2\pi i u}I_3,e^{-6\pi i u})\big)
+ \right|_{u=1/3}.
+\]
+We must prove
+\begin{equation}\label{eq:series}
+ -\frac{F_t'(1/3)}{\pi\sqrt3\,q^{15}}
+ =\sum_{s\ge1}\ \sum_{a+b+c=s}d L_\lambda q^{j-15}>0.
+\end{equation}
+The trivial character has zero derivative.
+
+To compute $L_\lambda$, take the partition $\lambda=(s,b+c,c,0)$.
+For each interlacing triple
+$s\ge r\ge b+c\ge v\ge c\ge h\ge0$, the branching rule
+\cite[Theorem~1]{RS} gives a term $d_3 e^{2\pi i k u}$ where
+\[
+ d_3=\tfrac12(r-v+1)(r-h+2)(v-h+1),\quad
+ k=4(r+v+h)-3(s+b+2c).
+\]
+Indeed the degree in the last variable is $s+b+2c-r-v-h$.
+The contribution to $L_\lambda$ is $d_3 k\epsilon(k)$, where
+$\epsilon(k)$ is $0,1,-1$ on residues $0,1,2$ modulo three.
+Interlacing gives $0\le s+b+2c-r-v-h\le s$. Since
+$s\le s+b+2c\le3s$, we get $|k|\le3s$.
+Summing the dimensions gives $\sum d_3=d$, hence $|L_\lambda|\le3sd$.
+
+For $s=1,2$ this short sum gives the following table. Dual labels
+$(c,b,a)$ have the same entries. We display one representative per
+pair and count both distinct labels in the sum.
+\[
+\begin{array}{c|rrrrrr}
+ (a,b,c)&(1,0,0)&(0,1,0)&(1,0,1)&(2,0,0)&(1,1,0)&(0,2,0)\\ \hline
+ j&15&20&32&36&39&48\\
+ d&4&6&15&10&20&20\\
+ L_\lambda&3&-12&24&-18&-6&48
+\end{array}
+\]
+Thus $s=1$ contributes $24-72q^5>3$, while $s=2$ contributes
+\[
+ 360q^{17}(1-q^4-\tfrac23 q^7)+960q^{33}>0.
+\]
+For the rest set $M_s=3s\sum_{a+b+c=s}d^2q^{j-15}$.
+The ten triples of sum three give
+\[
+ M_3=9q^{40}(2592+4096q^5+800q^8+4050q^9+7200q^{16}+2500q^{29})<2.
+\]
+Increasing $a,b,c$ by one, respectively, multiplies $d$ by at most
+$4,6,4$ by the product formula, since each factor ratio is largest at
+the zero label. The increments of $j$ are at least $15+2s,20+4s,15+2s$,
+respectively. Every triple in the next layer arises at least once,
+so for $s\ge3$
+\[
+ M_{s+1}\le\tfrac43(32q^{21}+36q^{32})M_s<\tfrac14 M_s .
+\]
+All numerical inequalities here follow by substitution of $39/50$ for
+$q$. The absolute tail is at most $4M_3/3<8/3$, proving
+\eqref{eq:series}. This completes the proof for $\SU(4)$.
+
+\section{Certifying the sign between the two time ranges}\label{app:high}
+
+\begin{proposition}\label{prop:between}
+For $5\le n\le48$ and $n\le T\le 6m$ one has $F_t'(u_0)<0$.
+For $5\le n\le10$ this holds up to $T=24m$.
+\end{proposition}
+
+This is the interval computation in the second proof for
+$5\le n\le48$. With Proposition~\ref{prop:uniform}
+and the inequality $\log48+11/2<\pi^2$ in Proposition~\ref{prop:late},
+it gives Theorem~\ref{thm:main}(2) in these degrees. The proof encloses a
+polynomial on each of several intervals and bounds the difference
+from the exact function on the whole interval.
+
+\begin{proof}
+Keep the notation of Section~\ref{sec:edet} and define
+\begin{equation}\label{eq:normG}
+ G(T)=m^m e^{-T/m^2}(HB-B')(D_0)
+ =\frac{-F_t'(u_0)\pi^d (m\sin(\pi/m))^m}
+              {n A(t)}\,e^{-T(1/m+1/m^2)} .
+\end{equation}
+Here $d=\binom m2$, $B'$ differentiates in $D$ and $E_0(u_0)=-1/m$.
+The first formula gives the values, the second gives a complex bound.
+
+\subsection*{Real evaluations}
+Use \eqref{eq:top} and replace the summands of \eqref{eq:last} by
+\[
+ q^h e^{-T(h-D_0)^2}
+ \left((H-2Th)(h-D_0)^r+r(h-D_0)^{r-1}\right).
+\]
+The $[q^{-1}]$ coefficient times $m^m$ is $G(T)$. Retain absolute
+indices at most $K$. The determinant has powers from $-nK$ to $nK$,
+so averaging $q$ times the determinant over the $(nK+2)$-th roots
+of unity gives the desired coefficient exactly for this truncation.
+
+Here are bounds for a real interval $l\le T\le u$ with $l\ge m$.
+Use the row and column scalings from Theorem~\ref{thm:layer}.
+For $h=K+1\ge3$, $y=2lh^2$ put
+\begin{align*}
+ U&=4n\,y^m e^{-y/2+m^2/y}/m!,&
+ C&=n(m^2+m+2u),\\
+ V&=4C(h+1)^{m+1}e^{-l(h-D_0)^2},&
+ W&=2K+1+U,\\
+ L&=C(2K+1)(K+1)^{m+1}+V .
+\end{align*}
+The omitted top and bottom row norms are bounded by $U,V$ respectively
+on $|q|=1$. Indeed a top entry for shift $k$ and $Y=2Tk^2\ge y$ is
+bounded using the two-variable generating function by
+\[
+ \frac{Y^{(j+r)/2}}{\sqrt{j!r!}} e^{-Y/2}
+ \sum_{a=0}^{\min(j,r)}\frac{(jr/Y)^a}{a!}
+ \le\frac{Y^m}{m!}e^{-Y/2+m^2/Y}.
+\]
+This decreases with $Y$. In the last row the scaling factor
+$\sqrt{m!/r!}(2T)^{(r-m)/2}$ is at most one, giving the majorant
+$C(|k|+1)^{m+1}e^{-l(|k|-D_0)^2}$. In both tails consecutive
+majorants have ratio below $1/2$, by
+$(1+1/h)^{2m+1}e^{-l(2h+1-2D_0)}<1/2$. This accounts for both
+signs in $U,V$. Each retained top shift has norm at most one by
+the Gaussian isometry. Telescoping in rows and applying Hadamard's
+inequality on the unit circle bounds the coefficient error in $G$ by
+\begin{equation}\label{eq:tailG}
+ m^m W^{m-1}(mUL+WV).
+\end{equation}
+
+\subsection*{A complex bound}
+We first record the real estimate $K_s(e)\le A(s)\pi^{-p}$ for
+$s>0$, $p=\binom n2$. To see it, consider Dirichlet heat kernels
+on the open trace-zero chamber $x_1>\cdots>x_n$ and its subdomain
+$x_1-x_n<2\pi$. In the chamber take the alternating sum of Euclidean
+Gaussians over permutations of the source $w$. For the subdomain
+also sum over translations $2\pi Q_n$ of those sources. Reflection
+pairs cancel on each boundary wall. Both sums have the required
+unit point mass in their domains at initial time, since only the
+original source is inside. Equivalently these are the images under
+the ordinary and affine Weyl groups. For uniqueness one can
+integrate each image sum in the source against a smooth test
+function supported compactly in the open domain. Its alternating
+extension is bounded and continuous, so Gaussian convolution
+gives the bounded solution with these initial values and zero
+wall data. The maximum principle applies even on the unbounded
+chamber, by adding and subtracting
+$\epsilon(1+|x|^2+2(n-1)t)$ on expanding balls and letting
+$\epsilon\downarrow0$. Compare the two solutions for nonnegative
+tests supported inside the smaller domain, then approximate a
+point mass there. This bounds the latter kernel above by the former.
+
+Divide by $\Vd(w)$ and let $w$ tend to zero along an interior ray.
+The first nonzero alternating term of the exponential determinant
+gives the same positive constant times
+$\Vd(x)e^{-|x|^2/(4s)}$ in the chamber and its translate sum in
+the alcove. Indeed the selected powers are $0,\ldots,n-1$, and the
+Gaussian ensures local uniform convergence with derivatives.
+Divide by $\prod_{i<j}\sin((x_i-x_j)/2)$, use the trace-zero version
+of \eqref{eq:wrapped} with $y=x/(2\pi)$ and let $x$ approach zero.
+This gives the asserted bound, with the common factor $(2\pi)^{-p}$
+for the Vandermonde in turns.
+
+For complex $T$ with $\Re T>0$, take $s=\Re(\pi^2/T)$,
+$\epsilon=1/n^2$ and $\nu=(n^2-1)/2$. Each edge frequency satisfies
+$|k|\le\sqrt{nm C_\lambda}$ since the negative square of the infinitesimal generator
+in a unit direction is bounded above by the Casimir, a sum of such
+operators. Thus by \eqref{eq:PW},
+\[
+ |F_t'(u_0)|\le 2\pi\sqrt{nm}(\epsilon s)^{-1/2}
+                     K_{(1-\epsilon)s}(e).
+\]
+Together with \eqref{eq:normG}, $d+m=p$, and $m\sin(\pi/m)\le\pi$,
+this gives
+\[
+ |G(T)|\le \frac{2\pi}{\sqrt{\epsilon s}}
+       \left(\frac{|T|}{(1-\epsilon)\Re T}\right)^\nu .
+\]
+In the ellipse with foci $l,u$, center $c$, half focal distance
+$d_0$ and semiaxes $a=d_0(\rho+\rho^{-1})/2$,
+$b_0=d_0(\rho-\rho^{-1})/2$ for $\rho>1$, require $a<c$.
+Use $s\ge\pi^2(c-a)/(c+a)^2$ and
+$|T|/\Re T\le\sqrt{1+b_0^2/(c^2-a^2)}$, obtained by maximizing
+$b_0^2(1-v^2)/(c+av)^2$ over $[-1,1]$. Call the resulting bound $M$.
+
+\subsection*{Interpolation and sign}
+On the interval write $T=c+d_0 v$. The degree $N$ interpolant at
+$v_j=\cos(j\pi/N)$, $0\le j\le N$, has uniform error at most
+\[
+ \frac{4M\rho^{-N}}{\rho-1}.
+\]
+Indeed on substituting $v=(w+w^{-1})/2$, Laurent coefficient bounds
+on $|w|=\rho$ give Chebyshev coefficients at most $2M\rho^{-j}$
+for positive $j$. Each higher cosine agrees on the nodes with one
+of degree at most $N$, by reduction modulo $2N$ and reflection.
+Both have norm at most one on the interval. Sum twice the omitted
+coefficient bounds.
+
+Enclose the node values with \eqref{eq:tailG} added to arithmetic
+error. Compute coefficients by the cosine sum
+$(2/N)\sum_{j=0}^N{}'' G(c+d_0 v_j)\cos(ij\pi/N)$ with half
+weight at $j=0,N$, then halve the coefficients $i=0,N$.
+Take their midpoints and add the sum of their radii to the uniform
+error, obtaining a total allowance $\delta$. Convert the midpoint
+polynomial $P$ to powers by the Chebyshev recurrence. Check
+\[
+ [v^0]P>\delta+\sum_{j\ge1}|[v^j]P|.
+\]
+If necessary, repeat on both halves by substituting $(v\pm1)/2$.
+A pass covers the closed interval including both ends.
+
+\subsection*{Reproduction}
+The two primary interval programs are included with this paper.
+Their sources agree with the files in revision \texttt{9264392} of
+\begin{center}
+\url{https://github.com/chcaru/heat-kernel-monotonicity/}
+\end{center}
+Use \path{verify/check_su_edge.py} in the extracted directory
+with Python 3.12 and python-flint 0.9.0. Run without arguments
+for every degree. The code uses real and complex balls with
+$192+8n$ bits and adds $4N$ bits for polynomial conversion and
+subdivision. All decisions needed for positivity are strict interval
+comparisons. The initial choice of parameters affects efficiency only.
+
+The endpoints are $n,2m,3m,4m,6m$, extended by $10m,16m,24m$
+for $n\le10$. Try $K\ge2$ and degrees $N=16,24,\ldots$ with
+$2\rho=3,\ldots,22$, aiming to make each analytic error less
+than a millionth of the smaller endpoint magnitude estimated with
+$K=4$. For each interval the program prints $K,N,2\rho$ and the
+number of terminal intervals. The following totals include both
+endpoints in each interpolant.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Intervals & Largest $N$ & Node values & Terminal intervals\\
+\midrule
+5--10 & 42 & 112 & 1778 & 861 \\
+11--20 & 40 & 80 & 1760 & 619 \\
+21--32 & 48 & 160 & 3688 & 1521 \\
+33--48 & 64 & 320 & 8488 & 3994 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every terminal comparison is strict. This proves $G>0$ on the
+claimed ranges and finishes the proof.
+\end{proof}
+
+\subsection*{Checks on the formulas}
+The companion \texttt{audit\_su\_edge.py} compares the determinant
+at $T=n$ with a character sum through $C_\lambda\le10n$ in each
+degree. The calculation uses the frequency code of the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
+and 47,973 highest weights in total. The largest observed
+relative difference is less than $2\cdot10^{-12}$. For the
+omitted part of $-F'_t(u_0)/(2\pi)$ use \eqref{eq:cov} and bound
+$(C_\lambda/n)\exp(-(\pi^2-7)C_\lambda/n)$ by its value at
+$C_\lambda/n=10$. Multiply by $\theta K_{7/n}(e)$. The program
+majorizes the latter heat trace by the product of the individual
+fundamental-weight ray sums, as in Section~\ref{sec:late}.
+On ray $i$ the dimension ratio from $h\omega_i$ to $(h+1)\omega_i$
+is $\prod_{j=0}^{i-1}(h+n-j)/(h+i-j)$ by the Weyl formula, and
+the Casimir is $i(n-i)h(h+n)/n$. Thus the term ratios decrease,
+allowing a geometric bound from $h=40$. All comparison errors lie
+within the calculated tails.
+
+For Corollary~\ref{cor:amplitude}, the option \texttt{--profile}
+evaluates the logarithmic slope for $n=12,24,48$ and $z=5,8,12$.
+At $z=5$ the absolute errors after the correction are approximately
+$0.566,0.163,0.0444$. At $n=12$, $z=12$ the correction makes the
+estimate worse. This is a large-degree expansion. These checks
+are diagnostics and play no role in the sign proof.
+
+\section{A second proof in degrees two and three}\label{app:lean}
+
+We give the argument used for the positive cases of the formal
+$\SU(n)$ classification. There are two reductions. Multiplying
+by the Weyl denominator lets us compare two smooth functions on a
+closed triangle, including the collision sides. An equality case
+for lengths then handles segments given only by their distance
+function. Neither reduction requires a strong maximum principle.
+
+\subsection*{A comparison for finite sums}
+For $n=3$ use \eqref{eq:triangle}. For $n=2$ take $(a,-a)$ with
+$0\le a\le\pi$ and suppress the variable $b$. Put
+\[
+ F(g)=n+\Re\tr g,\qquad
+ U_k(t,g)=\int K_t(g,x)F(x)^k\,dx,\qquad k=1,2,\ldots .
+\]
+Since $F$ is a finite linear combination of characters, so is
+each power by tensor products. Its heat evolution multiplies each
+character by $e^{-tC_\lambda}$, either by \eqref{eq:PW} or by
+differentiating the pairing and using the eigenvalue equation.
+Thus $U_k$ is smooth through $t=0$ with initial data $F^k$.
+For $n=3$ we may make the symmetry in $b$ explicit by adding the
+reflection in $b=0$, which doubles the values by inversion and
+permutation symmetry. Write $U$ for the restriction of the evolution
+to the indicated angles. Its initial derivatives are nonpositive.
+Indeed $F\ge0$, and in degree three
+\[
+ F=3+2\cos a\cos b+\cos(2b),\quad
+ F_a=-2\sin a\cos b,\quad F_b=-2\sin b(\cos a+2\cos b)
+\]
+with $\cos b\ge1/2$. In degree two $F=2+2\cos a$.
+
+Write $h_\pm=(a\pm3b)/2$. Set
+\[
+ E=\begin{cases}
+ e^{-t/2}\sin a & n=2,\\
+ e^{-2t}\sin a\,\sin h_+\,\sin h_- & n=3,
+ \end{cases}
+ \qquad L_0=\tfrac12\partial_{aa}+\tfrac16\partial_{bb}.
+\]
+In degree two take all $b$ derivatives to be zero.
+Both $E$ and $V=EU$ solve $\partial_t v=L_0v$ on the whole
+torus algebra. In fact the factors in $E$ give the Weyl
+denominator times $e^{-t|\rho|^2}$ up to a constant.
+Clearing the denominator in each character gives a finite sum of
+plane waves of the required frequency, including on the walls by
+continuity. In particular all their spatial derivatives solve
+the same equation.
+
+The functions
+\[
+ P=V_a-UE_a=EU_a,\qquad Q=V_b-UE_b=EU_b
+\]
+vanish on $a=\pi$ and $a=3b$. On $b=0$, $Q=0$ and $P$ is even
+under reflection. If the maximum of $P,Q$ on the closed chamber
+up to some time $T$ is $M>0$, it occurs at a positive time with
+$E>0$. The maximizing component has a spatial local maximum in
+the plane, using the reflection for $P$ if needed. Its time
+derivative is nonnegative, also at $T$ by the left derivative.
+
+Let $c$ be the value of $U$ at this point and keep $c$ constant
+in $w=V-cE$. Locally, with $A=E_a/E$ and $B=E_b/E$,
+\[
+ P=w_a-Aw,\qquad Q=w_b-Bw .
+\]
+At the point $w=0$, $w_a=P$, $w_b=Q$. Thus the terms containing
+second derivatives of $A,B$ drop out and at that point
+\[
+ (\partial_t-L_0)P=A_a P+\tfrac13 A_b Q,\qquad
+ (\partial_t-L_0)Q=B_a P+\tfrac13 B_b Q .
+\]
+In degree three direct differentiation gives
+\begin{align*}
+ A_b=B_a&=\tfrac34(\csc^2 h_- -\csc^2 h_+)\ge0,\\
+ A_a+\tfrac13 A_b&=-\csc^2 a-\tfrac12\csc^2 h_+,\qquad
+ B_a+\tfrac13 B_b=-\tfrac32\csc^2 h_+ .
+\end{align*}
+The first sign follows from $\sin^2 h_+-\sin^2 h_-=\sin a\sin(3b)$.
+In either row with maximizing component $M$, the right hand side
+is at most $M$ times the strictly negative row sum. In degree two
+the single coefficient is $-\csc^2 a$. This contradicts the
+nonnegative left hand side.
+
+Consequently $U$ decreases weakly along each ray. For example one
+can first increase $a$ and then $b$ between two successive points
+of a ray in the triangle, taking limits at the walls. To pass to
+the point source, note that $F$ has a unique maximum $2n$ at $e$.
+Outside any neighborhood its supremum is strictly smaller than
+its infimum on a sufficiently small ball about $e$. That ball
+has positive Haar measure, so $F^k/\int F^k$ concentrates at $e$.
+Passing to the limit in the two values gives the same order for
+$K_t$. Analyticity excludes a plateau by the strict maximum at
+the pole. The verification uses the identity
+\[
+ 2(K_t(e)-K_t(g))=
+ \int\big(K_{t/2}(e,x)-K_{t/2}(g,x)\big)^2\,dx .
+\]
+Equality would give equal translates by continuity. Testing against
+each character and cancelling the nonzero heat multipliers would
+give equal values of $F$ at $e$ and $g$, forcing $g=e$.
+
+\subsection*{Recovering a diagonal ray from distances}
+Let $\gamma:[0,R]\to\SU(n)$ preserve distances, $R>0$. Translate
+to make $\gamma(0)=e$. We give the argument for arbitrary $n$.
+In any orthonormal basis,
+\[
+ \sum_i\arccos^2(\Re g_{ii})\le d(e,g)^2 .
+\]
+Indeed, each column moves on the real unit sphere in $\C^n$.
+Its length dominates the angle between its endpoints. The Euclidean
+norm of the list of column lengths is at most the integral of the
+Euclidean norm of the column speeds, which is the trace-metric
+length. Take the infimum.
+
+Suppose $d(e,g)=D<\pi$ and choose a basis in which a shortest
+logarithm is diagonal with angles $\theta_i$, so
+$\sum_i\theta_i^2=D^2$ and $|\theta_i|<\pi$. For a metric midpoint
+$z$ let $\alpha_i,\beta_i$ be the angles traversed by column $i$
+between $e,z$ and $z,g$, respectively. Then
+\[
+ D^2\le\sum_i(\alpha_i+\beta_i)^2
+ \le 2\sum_i(\alpha_i^2+\beta_i^2)\le D^2 .
+\]
+The first step is the spherical triangle inequality and the last
+uses the two distances $D/2$. Thus $\alpha_i=\beta_i=|\theta_i|/2$
+and equality holds in each triangle inequality. The unique short
+great-circle arc has midpoint $e^{i\theta_i/2}$ times column $i$
+of $e$, also valid for a constant column. This determines $z$
+and gives $z^2=g$.
+
+Apply this to $D=\min(R,\pi/2)$. Repeated bisection and continuity
+give a single diagonal exponential up to $D$. The translated
+midpoint identity
+\[
+ \gamma(s-D)^{-1}\gamma(s)
+ =\big(\gamma(s-D)^{-1}\gamma(s-D/2)\big)^2
+\]
+extends it by steps of $D/2$ to $R$. The endpoint logarithm has norm
+$R$ since the initial velocity has norm one. Lemma~\ref{lem:spread}
+applies. This proves strict decrease for all isometric intervals in
+degrees two and three, without a differentiability assumption.
+
+\subsection*{Formal scope and numerical checks}
+The file \path{lean/DegreeStatement.lean} in the accompanying
+archive uses turns (multiply by $2\pi$ for the angles here),
+the trace metric, Haar probability and generator $\Delta$.
+The statement \texttt{shape}
+gives the diagonal form and \texttt{strict} gives strict order on
+the closed interval. The proof of \texttt{main} joins this argument
+to the uniform obstruction in \cite{Projections}. It constructs the
+normalized kernel on the Riemannian matrix group, proves uniqueness
+and decides geodesic monotonicity at each individual time and pole.
+The witnesses in the negative cases are smooth.
+For a statement in terms of curves, an orthonormal basis and
+a point source, see \path{submission/ReviewQuestions.lean}.
+Its \texttt{Geodesic.question} requires spatial slices admitting
+$C^2$ extensions, joint continuity of the solution and its
+Laplacian for $t>0$, the pointwise heat equation and convergence
+against every continuous real test function as $t\downarrow0$.
+The verification compares all solutions in this class.
+
+As a separate check, \path{verify/check_low_angles.py}
+uses symmetric powers and the Gaussian
+determinant, with both tails enclosed. The two calculations agree
+on 553 values and 756 strictly negative directional derivatives at
+seven times from $1/16$ to $16$. At a repeated pair the comparison
+uses the tangent direction, differentiating the highest derivative
+column in the confluent determinant. The character expansion also
+checks 252 symmetry conditions. All difference intervals contain
+zero and have absolute bound below $10^{-78}$. These tests include
+points within $10^{-16}$ radians of a collision.
+
+\section*{Checks, earlier versions and disclosure}
+A numerical search suggested a transition near $t=0.736$ on
+$\SU(4)$. It perturbed repeated angles and maximized over a
+finite sample. The edge identity and Appendix~\ref{app:four}
+rule out that transition. The proof by cases of
+Theorem~\ref{thm:main} uses analytic estimates and finite arithmetic.
+For $5\le n\le13$ the final character sums in Section~\ref{sec:small}
+use 148 terms up to duality across nine degrees. For $n\ge49$
+the proof uses the ten estimates in Section~\ref{sec:table}.
+For $5\le n\le48$ the stronger edge sign also follows from
+Proposition~\ref{prop:uniform}, \eqref{eq:smallrank}
+and Appendix~\ref{app:high}.
+
+This revises \cite{Previous}, which already states the all-time
+classification. The padded large-time example appears in
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/a6e41fbaa26948642603c128bd957a5ca42d6c94/paper/su-n-heat-kernel.pdf}{an earlier version}.
+An \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d3fb061efcbdf8fdd52bb72293b937b2f70faab0/paper/su-n-heat-kernel.pdf}{earlier Appendix B}
+gave rational inequalities in degrees five through ten.
+The calculations in \cite{Lower} overlap degrees five to seven.
+The shorter account \cite{Uniform} used the same source for the
+central sections as \cite{Previous}. Its treatment of that
+transition is subsumed here.
+
+The central transition and critical orbits in degrees five through
+48 use Section~\ref{sec:remaining} independently of
+Appendix~\ref{app:high}. In particular the proof of the
+$\SU(n)$ dichotomy in Lean takes no input from those runs.
+The programs in the archive \texttt{su-pair-v1.0-rc1}
+use paths relative to its root (\path{su-pair/} in the
+repository). The proof and numerical sources are at code
+revision \texttt{2058282b1d0c}. After installing the
+dependencies in \path{verify/requirements-papers.txt}, run
+\begin{verbatim}
+python verify/run_pair.py --full --jobs 3 --output ../pair-logs
+python verify/recheck_su_panels.py --jobs 4
+\end{verbatim}
+Use a new log directory. The first command runs both primary
+interval programs and \path{verify/check_pair_tables.py},
+which compares the printed tables with the inputs and logs.
+The second recomputes the signs using a shifted Fourier grid,
+different interpolation nodes and a different polynomial
+positivity test. It shares the analytic estimates and the FLINT
+arithmetic library. See \path{verify/README.md} and, for the
+proof checks, \path{lean/README.md}.
+
+The file \path{lean/HeatKernel.lean} checks the zero sum,
+lattice inequalities, sign and padding in
+Proposition~\ref{prop:witness}. The file \path{lean/Bounds.lean}
+checks the last trigonometric inequality in Proposition~\ref{prop:short}
+and selected bounds in Appendix~\ref{app:four}.
+The formal dichotomy in Appendix~\ref{app:lean} uses the uniform
+argument in \cite{Projections} for $n\ge4$. It does not cover the
+proof by cases, the other groups, the critical orbit results or the
+central transition. The winding-law interpretation is a
+written argument.
+
+\subsection*{Methodology and AI use}
+Large language models assisted with exploration, proof development,
+checking and programming, and generated substantial portions of the text.
+Sections~\ref{sec:edet}--\ref{sec:small}, the extended
+computations, Appendices~\ref{app:high} and~\ref{app:lean},
+and the Lean verification were generated by AI. OpenAI Codex
+also assisted with the literature review, manuscript revision,
+proof audit and a second implementation of the interval checks.
+All of these checks are internal. The work has had no independent
+peer review.
+
+\begin{thebibliography}{99}
+\bibitem{AOCMM}
+D.~Alonso-Or\'an, F.~Chamizo, \'A.~D.~Mart\'inez and A.~Mas,
+\emph{Pointwise monotonicity of heat kernels},
+Rev. Mat. Complut. \textbf{36} (2023), 207--220.
+\href{https://doi.org/10.1007/s13163-021-00417-8}{doi:10.1007/s13163-021-00417-8}.
+
+\bibitem{AF}
+Y.~Arjevani and M.~Field,
+\emph{Equivariant bifurcation, quadratic equivariants, and symmetry
+breaking for the standard representation of $S_n$}, \arxiv{2107.02422}.
+
+\bibitem{BM}
+A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
+\arxiv{2502.08212}.
+
+\bibitem{BM2}
+A.~Burchard and \'A.~D.~Mart\'inez,
+\emph{A new characterization of the round sphere}, preprint (2026).
+\arxiv{2611.08751}.
+
+\bibitem{BGO}
+H.~I.~Bozma, W.~D.~Gillam and F.~\"Ozt\"urk,
+\emph{Morse--Bott functions on orthogonal groups},
+Topology Appl. \textbf{265} (2019), 106807.
+\arxiv{1807.05863}.
+
+\bibitem{Projections}
+C.~Caruso, \emph{Heat kernel increase along minimizing geodesics on $\SU(n)$ for every $n\ge4$ and every positive time},
+companion preprint (2026), v1.0-rc1,
+\path{paper/su-projections.pdf}, revision \texttt{7d2533e8389f}.
+
+\bibitem{Previous}
+C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact
+classical groups}, \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-n-heat-kernel.pdf}{earlier version \texttt{9264392}} (2026).
+
+\bibitem{Uniform}
+C.~Caruso, \emph{No time of geodesic heat kernel decrease on
+$\SU(n)$ in degree at least four}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-uniform.pdf}{revision \texttt{9264392}}.
+
+\bibitem{Lower}
+C.~Caruso, \emph{The edge derivative on $\SU(5)$, $\SU(6)$ and
+$\SU(7)$}, research draft (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/higher-su.pdf}{revision \texttt{9264392}}.
+
+\bibitem{Frankel}
+T.~Frankel, \emph{Critical submanifolds of the classical groups
+and Stiefel manifolds}, in Differential and Combinatorial Topology,
+Princeton Univ. Press, 1965.
+\href{https://doi.org/10.1515/9781400874842-004}{doi:10.1515/9781400874842-004}.
+
+\bibitem{GT}
+D.~Garc\'ia-Garc\'ia and M.~Tierz,
+\emph{Matrix models for classical groups and Toeplitz$\pm$Hankel minors
+with applications to Chern--Simons theory and fermionic models},
+\arxiv{1901.08922v2} (2020).
+
+\bibitem{GM}
+D.~J.~Gross and A.~Matytsin, \emph{Instanton induced large $N$
+phase transitions in two and four dimensional QCD},
+Nucl. Phys. B \textbf{429} (1994), 50--74.
+\arxiv{hep-th/9404004}.
+
+\bibitem{LM}
+T.~L\'evy and M.~Ma\"ida, \emph{On the Douglas--Kazakov phase
+transition: weighted potential theory under constraint for
+probabilists}, \arxiv{1503.00502} (2015).
+
+\bibitem{Maher}
+D.~G.~Maher, \emph{Wrapping Brownian motion and heat kernels I:
+compact Lie groups}, \arxiv{1005.4746} (2010).
+
+\bibitem{Ne}
+R.~Neel, \emph{The small time asymptotics of the heat kernel
+at the cut locus}, \arxiv{math/0605700}.
+
+
+\bibitem{DP}
+D.~Pertici and A.~Dolcetti, \emph{Some Riemannian properties of
+$\SU_n$ endowed with a bi-invariant metric}, \arxiv{2402.12209} (2024).
+
+\bibitem{RS}
+C.~S.~Rajan and S.~Shrivastava,
+\emph{Relative Weyl character formula, relative Pieri formulas and
+branching rules for classical groups}, \arxiv{2310.00323} (2023).
+
+\bibitem{LW}
+K.~Liechty and D.~Wang, \emph{Nonintersecting Brownian motions on
+the unit circle}, \arxiv{1312.7390}. Equation numbers refer to
+the arXiv version.
+\end{thebibliography}
+\end{document}

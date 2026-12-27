@@ -18,10 +18,11 @@ python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
 python verify/check_small_ranks.py --fresh
+python verify/check_joint_rays.py
 python verify/check_proof_paths.py
 ```
 
-A scratch replay can take substantially longer than a normal build. Check the exit code of each command. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The last program inspects references in theorem bodies. [Additional checker instructions](../verify/EXTERNAL.md) include the pinned Lean4Lean and Nanoda builds, reader exports and negative controls.
+A scratch replay can take substantially longer than a normal build. Check the exit code of each command. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The joint library check audits the full import closure. The last program inspects references in theorem bodies. [Additional checker instructions](../verify/EXTERNAL.md) include the pinned Lean4Lean and Nanoda builds, reader exports and negative controls.
 
 ## Scope boundary
 

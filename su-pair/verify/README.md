@@ -1,17 +1,18 @@
 # Numerical reproduction for 01 and 02
 
-Run these commands in the extracted pair root with Python 3.12 in a new virtual environment. Create the log directories by running the commands. They refuse an existing output directory. All proof scripts need normal Python assertions enabled. Use a UTF-8 console or set `PYTHONUTF8=1`.
+Run these commands in the extracted pair root with Python 3.12 in a new virtual environment. Use a new directory for the full run. The program creates it. All proof scripts need normal Python assertions enabled. Use a UTF-8 console or set `PYTHONUTF8=1`.
 
 ```text
 python -m pip install -r verify/requirements-papers.txt
 python verify/check_su4_interval.py
 python verify/check_su4_pieri.py
+python verify/check_su4_figure.py
 python verify/run_pair.py --full --jobs 3 --output ../pair-logs
 python verify/check_pair_tables.py --logs ../pair-logs
 python verify/recheck_su_panels.py --jobs 4
 ```
 
-The two short commands illustrate 01 and are included in the full run. The full run launches 14 commands for 01, 13 for 02 and both long interval sweeps, then compares the records to the manuscript sources. It saves one log per command with hashes and exit codes in `report.json`. Without `--full` the two long sweeps and the log comparisons are omitted. Reproduce against the complete release including `paper/`. The intermediate source revision alone has no typeset tables.
+The interval and Pieri checks for 01 are included in the full run. The separate figure command tests all 21 plotted values and their rounding. The full run launches 14 commands for 01, 13 for 02 and both long interval sweeps, then compares the records to the manuscript sources. It saves one log per command with hashes and exit codes in `report.json`. Without `--full` the two long sweeps and the log comparisons are omitted. Reproduce against the complete release including `paper/`. The intermediate source revision alone has no typeset tables.
 
 ## Reading the results
 

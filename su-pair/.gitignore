@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+*.pyc
+.venv/
+*.aux
+*.log
+*.fls
+*.out
+*.synctex.gz
