@@ -1,10 +1,12 @@
-"""Cartesian check for E6, E7, E8 in flat-surfaces.tex.
+"""Cartesian check for E6, E7, E8 and their duals in flat-surfaces.tex.
 
 No root or frequency enumeration. Convolve one-variable polynomials, retaining
 the parity, degree, phase and first moment. The first n-1 coordinates are
 free, the remaining h=9-n coordinates are (-b,...,-b,b). The ambient E8 is
 the union of the integral and half-integral vectors of even sum. Restrict
-to this subspace for the images and project onto it for the frequencies.
+to this subspace for the roots and project onto it for the weights.
+Indeed the first n simple roots are part of an E8 basis. Any integral
+functional on them extends to E8, which is self-dual.
 The fundamental weights are solved for directly in these coordinates.
 
 Python 3.10+, standard library. check_flat_roots.py supplies the printed
@@ -14,6 +16,7 @@ lattice descriptions.
 from collections import Counter
 from fractions import Fraction as F
 
+import check_flat_duals as star
 from check_flat_roots import COUNTS, DATA, DUAL, IMAGE, LOSSES, sinebounds
 
 
@@ -26,8 +29,9 @@ def axes(n, labels):
     return x + [(2*labels[0]-x[0]+sum(x[1:]))/(9-n)]
 
 
-def series(n, q, d, dual):
+def series(n, q, d, dual, weights=False):
     h = 9-n
+    qd = sum(a*b for a, b in zip(q, d)) + (h-1)*q[-1]*d[-1]
     result = Counter()
     vectors = 0
     for shift in (F(0), F(1, 2)):
@@ -37,20 +41,18 @@ def series(n, q, d, dual):
         for i, (x, y) in enumerate(zip(q, d)):
             terms = []
             m = 1 if i < n-1 else h
-            # All |q_i| < 1. The image bound gives |z_i| < 4. For the last
-            # projected coordinate |h*z_i| < sqrt(11*h) and h <= 3.
+            # Total length < sqrt(11), since 1+sqrt(5) < sqrt(11).
+            # Thus |h*z_i| < sqrt(11*h) in the projected coordinate.
             assert abs(x) < 1
             for j in range(-8, 9):
-                if dual:
+                if dual != weights:
                     z = (j+(2-m)*shift)/m
-                    power = m*z*z
-                    phase = (m*z*x) % 1
                     parity = j % 2
                 else:
                     z = j+shift
-                    power = m*(z-x)**2
-                    phase = 0
                     parity = ((2-m)*j+(1-m)*int(2*shift)) % 2
+                power = m*(z if dual else z-x)**2
+                phase = (m*z*x) % 1 if dual else 0
                 if power < (11 if dual else 5):
                     terms.append(((power, phase, parity), m*z*y))
             tmp = {}
@@ -63,12 +65,12 @@ def series(n, q, d, dual):
                     tmp[key] = count+c, total+w+c*velocity
             poly = tmp
         for (r, a, b), (count, total) in poly.items():
-            # In the image calculation the eight subtracted shifts total
+            # In the restriction, the eight subtracted shifts total
             # either 0 or 4 and do not affect parity.
             if not b:
-                result[(r, a)] += total
+                result[(r, a)] += total if dual else total-count*qd
                 vectors += count
-    assert vectors == COUNTS[n][int(dual)]
+    assert vectors == (star.COUNTS if weights else COUNTS)[n][int(dual)]
     return result
 
 
@@ -109,6 +111,30 @@ def check(n):
     print(f"E{n}: parity products match image polynomial, counts and dual bounds")
 
 
+def check_dual(n):
+    q = axes(n, star.POINT[n])
+    start = sum(v*v for v in q)+(8-n)*q[-1]**2
+    entries = series(n, q, q, False, True)
+    assert {x: y for (x, _), y in entries.items() if y} == {
+        start+F(j, n-3): y for j, y in enumerate(star.IMAGE[n]) if y}
+    freq = series(n, q, q, True, True)
+    lower = Counter()
+    for (power, phase), value in freq.items():
+        if not value or 2*phase in (0, 1):
+            continue
+        if phase < F(1, 2):
+            value = -value
+        else:
+            phase = 1-phase
+        k = power/2-1
+        assert k.denominator == 1 and 0 <= k <= 4
+        lower[int(k)] += value*sinebounds(n+1)[phase][int(value < 0)]
+    assert all(lower[k] >= a for k, a in enumerate(star.DUAL[n]))
+    print(f"E{n}*: parity products match image polynomial, counts and dual bounds")
+
+
 if __name__ == "__main__":
     for rank in (6, 7, 8):
         check(rank)
+    for rank in (6, 7):
+        check_dual(rank)
