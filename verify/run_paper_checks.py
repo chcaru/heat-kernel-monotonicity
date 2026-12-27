@@ -63,6 +63,10 @@ CHECKS = {
         "audit_isolated_times",
         "check_radii",
         "audit_radii",
+        "check_sphere_codes",
+        "audit_sphere_codes",
+        "audit_sphere_fourier",
+        "audit_sphere_geometry",
         "diagnose_isolated",
     ),
     "flat-surfaces": (

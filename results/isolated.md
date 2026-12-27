@@ -7,23 +7,29 @@ by the map taking every coordinate to its antipode. The heat equation
 uses the Laplace–Beltrami operator with no factor of one half. For
 m ≥ 2, exactly three factors give a singleton set of good times.
 Replace the radius by R to multiply all times by R². Theorem 10.1
-excludes all unequal choices of radii at fixed dimension m ≥ 2.
+excludes all unequal choices of radii for a simultaneous flip at fixed
+dimension m ≥ 2. Theorem 1.3 classifies arbitrary subgroups of
+coordinate flips at common radius or common dimension m ≥ 2.
 
 ## Reproduction
 
-Run the first three programs for the proof. Three audits independently
-repeat the spatial, time and unequal-radius calculations. The last one
-is a numerical check of the asymptotic formula. Tested with Python
-3.12.10, python-flint 0.9.0 and mpmath 1.3.0.
+The first four programs supply the finite inequalities in the proof.
+The next six audit them and the algebraic reductions. The last
+program illustrates the asymptotic formula. Tested with Python
+3.12.10, python-flint 0.9.0, SymPy 1.14.0 and mpmath 1.3.0.
 
 ```
-python -m pip install python-flint==0.9.0 mpmath==1.3.0
+python -m pip install -r verify/requirements-papers.txt
 python verify/check_isolated.py
 python verify/check_isolated_times.py
 python verify/check_radii.py
+python verify/check_sphere_codes.py
 python verify/audit_isolated.py
 python verify/audit_isolated_times.py
 python verify/audit_radii.py
+python verify/audit_sphere_codes.py
+python verify/audit_sphere_fourier.py
+python verify/audit_sphere_geometry.py
 python verify/diagnose_isolated.py
 ```
 
@@ -41,6 +47,9 @@ python verify/diagnose_isolated.py
 | Radius estimates, Arb, derivative of kE₂ | 2,180 | 15 |
 | Radius estimates, integers, small range | 825 | 9 |
 | Radius estimates, integers, derivative of kE₂ | 3,964 | 11 |
+| Code inequalities, spectral endpoints | 719 | 10 |
+| Code inequalities, time Taylor products | 383 | 6 |
+| Code inequalities, integer Fourier sums | 3,801 | 10 |
 
 The scalar estimates for dimensions ≥ 256 also use seven intervals of
 the variable mt between 3 and 16. All remaining unbounded ranges use
@@ -200,6 +209,81 @@ The ratio of consecutive majorants is below one half. There are
 62 intervals in mx, and the my subdivision bisects in reciprocal
 time. The proof uses exact cross products for the final comparison.
 
+## Subgroups of coordinate antipodes
+
+[Theorem 1.3](../paper/isolated.pdf#page=2) treats arbitrary subgroups
+when the radii agree or the dimensions agree and are at least two.
+For the higher-dimensional factors, a good time requires that the
+generators flip disjoint groups of at most three identical factors.
+The triples must each be at their own exceptional time. At a common
+radius any circle part must also split off. For its classification
+see [the flat paper](../paper/flat-surfaces.pdf#page=3).
+When both radii and dimensions vary, the simultaneous-flip obstructions
+of Corollary 12.1 still apply under its hypotheses.
+
+At a tie between three shortest lifts a first-order comparison at
+the point only makes the three block derivatives equal. In Lemma 15.2
+the common excess cost varies on both sides while all three lifts
+continue to minimize. The weighted sum of the radial inequalities
+then forces their common value to be zero. This gives three scalar
+equations. For a double and two singleton blocks they contradict the
+disjunction in Lemma 14.1. The following computations cover the
+entire range in that lemma.
+
+- [Endpoint proof](../verify/check_sphere_codes.py). Section 13 controls
+  the loss of precision when both spherical parity ratios approach one.
+  For dimensions 2 through 47 the program first certifies 1,733 steps
+  using (26) and the elementary lower bound for $z$. Then it bisects
+  the remaining time interval in $s=mt$. The two comparisons use
+  the ratio of odd to even zonal sums at the edges of each angular
+  strip. An acceptance must cover every strip and also the separate
+  inequality at $v=1/3$. The program verifies the constants used
+  outside the compact range, the singleton estimates in Section 16,
+  and the circle comparison on 200 equatorial intervals.
+- [Taylor audit](../verify/audit_sphere_codes.py). Use the generating
+  function $(1-y^2)/(1-2py+y^2)^{(m+1)/2}$. At the left endpoint of
+  each proposed time interval, with length $L$, expand a degree-$j$
+  term as a polynomial in $u=(t-t_0)/L$ through degree 23. The
+  absolute error is at most the absolute degree-24 term at $u=1$,
+  since every derivative of $e^{-a u}$ for $a\ge0$ is largest in
+  absolute value at zero. Add this error and the spectral tail to
+  the constant ball. The spectral tail from $N=128$ is bounded by
+  $2\binom{N+m}{m}\exp(-t_0 N(N+m-1))$ in the relevant dimension.
+  Form the cross products of the polynomial enclosures for the
+  desired inequalities before bounding them on $0\le u\le1$.
+  A lower bound is the constant plus the sum of negative lower
+  endpoints of all higher coefficients. The calculation uses
+  256-bit Arb and six angular strips at $m=2$, one otherwise.
+  It uses the analytic small-time estimate for an initial portion
+  starting at dimension six. It needs no monotonicity in time
+  on its spectral intervals.
+- [Fourier audit](../verify/audit_sphere_fourier.py). Use integers in
+  units of $2^{-352}$, Machin's formula for $\pi$, alternating
+  series and multiple-angle recurrences. Evaluate the zonal sums
+  by the angular Fourier coefficients of Section 3. Their sum
+  is checked against the dimension of the eigenspace in each
+  degree. Use (26) through $s=m/24$ if that endpoint exceeds
+  $1/2$. For $t\ge1/24$, $e^{-t}\le24/25$. The tail from degree
+  112, even with one angular derivative, is below one integer
+  unit by the ratio bound in the code. Split in reciprocal time.
+  Use seven angular strips at $m=2$ and two otherwise. Direct
+  cosine differentiation at the equator gives a second check of
+  the circle inequality on 113 intervals.
+
+[The algebra audit](../verify/audit_sphere_geometry.py) differentiates
+the two barrier identities, verifies the algebra of the parity tests
+and checks the Hessian of each pair of block sizes. It also tests
+every binary subspace of lengths one through seven, including the
+zero subspaces. In all 32,501 codes it checks the shortest circuit
+reduction. At length seven the number of surviving patterns for
+identical spheres is 1,850 away from the exceptional time and 3,495
+at that time. These counts agree with a separate enumeration that
+chooses unused coordinates and partitions the rest into blocks of
+permitted sizes. The general proof is in Sections 15 and 16.
+
+[Recorded output](../submission/verification/sphere-codes.txt) includes
+the dimension counts for all three implementations.
+
 ## Large-dimension diagnostic
 
 Use the explicit zonal polynomials, unscaled densities and logarithms
@@ -217,5 +301,4 @@ in equation (2), with m + 70 decimal digits and cutoffs of 24 and
 
 Agreement at two cutoffs gives a diagnostic. The limit itself follows
 from the degree-two and degree-three calculation in Section 6.
-The time-axis proof has one full implementation. Neither the programs
-nor the manuscript have been independently refereed.
+The programs and the manuscript have not been independently refereed.

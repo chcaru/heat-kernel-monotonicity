@@ -384,12 +384,38 @@ def isolated(logs):
             rows.append(
                 (sum(k for k, _ in cells[i::2]), max(d for _, d in cells[i::2]))
             )
+    sphere = read(logs / "check_sphere_codes.log")
+    jet = read(logs / "audit_sphere_codes.log")
+    fourier = read(logs / "audit_sphere_fourier.log")
+    geometry = read(logs / "audit_sphere_geometry.log")
+    early, n, d = capture(r"Early steps: (\d+); spectral steps: (\d+), maximum depth (\d+)", sphere)
+    rows.extend([
+        (n, d),
+        capture(r"Taylor signs verified on (\d+) intervals, maximum depth (\d+)", jet),
+        capture(r"Verified (\d+) reciprocal intervals, maximum depth (\d+)", fourier),
+    ])
+    for output, label, target in [
+        (sphere, "Early intervals", early),
+        (sphere, "Spectral intervals", n),
+        (jet, "Time jets", rows[-2][0]),
+        (fourier, "Integer Fourier checks", rows[-1][0]),
+    ]:
+        line, = re.findall(rf"^{label} by dimension: ([\d ]+)\r?$", output, re.M)
+        values = list(map(int, line.split()))
+        check(len(values) == 46 and sum(values) == target, label)
+    check(r"1\,733$ intervals" in paper and "719 intervals" in paper and
+          "383 intervals" in paper and r"3\,801$ reciprocal" in paper and
+          [early] + [r[0] for r in rows[-3:]] == [1733, 719, 383, 3801],
+          "sphere code computations in manuscript")
+    check("200 equatorial intervals" in sphere and "differentiation: 113 intervals" in fourier
+          and "Codes through length seven: 32501" in geometry and "(29212, 1850, 3495)" in geometry,
+          "equatorial checks and binary census")
     printed = [
         (int(a.replace(",", "")), int(b))
         for a, b in re.findall(r"^\|[^|]+\| ([\d,]+) \| (\d+) \|", note, re.M)
     ]
     check(rows == printed, "sphere cover sizes and depths")
-    print("Independent time brackets and all 12 sphere verification totals reproduced")
+    print("Independent time brackets and all 15 sphere verification totals reproduced")
 
 
 def type_c3(logs):
