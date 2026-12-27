@@ -6,7 +6,7 @@ They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
 replay and axiom reports see check_first_foot.py, check_matrix_heat.py,
 check_metric_heat.py, check_common_ray.py, check_small_ranks.py,
-check_analytic_mix.py and check_foot_curvature.py.
+check_analytic_mix.py, check_foot_curvature.py and check_joint_rays.py.
 """
 
 from __future__ import annotations
@@ -809,8 +809,267 @@ WidthStatement.unique FootCurvature.Pattern.slopeZero
 WidthStatement.unique FootCurvature.Pattern.valueNeg
 WidthStatement.unique FootCurvature.Pattern.valuePos
 WidthStatement.unique FootCurvature.Pattern.valueZero
+OrderStatement.main JointRays.normalized_arc
+OrderStatement.interval OrderStatement.main
+OrderStatement.interval JointRays.multiplier_pos
+OrderStatement.orders JointRays.order_criterion
+OrderStatement.powers JointRays.all_positive
+OrderStatement.half_line JointRays.half_order
+OrderStatement.formula JointRays.order_integral
+OrderStatement.classify SmallRanks.classify_mixture
+OrderStatement.classify JointRays.all_orders
+OrderStatement.fraction CommonRay.potential_eq
+OrderStatement.raw_moment JointRays.raw_int
+OrderStatement.raw_moment JointRays.raw_pos
+OrderStatement.distance JointRays.distance_limit
+OrderStatement.negative_orders JointRays.fixed_pair
+OrderStatement.balanced JointRays.controlled
+OrderStatement.balanced JointRays.joint_strip
+OrderStatement.tilts JointRays.all_shifts
+OrderStatement.families JointRays.sharp_families
+OrderStatement.schedule JointRays.order_schedule
+OrderStatement.explicit JointRays.power_schedule
+OrderStatement.geometry CommonRay.rational_segment
+JointRays.normalized_arc JointRays.simultaneous
+JointRays.normalized_arc JointRays.normalized_strip
+JointRays.normalized_arc JointRays.multiplier_pos
+JointRays.controlled JointRays.light_rate
+JointRays.controlled JointRays.curved_rate
+JointRays.half_order JointRays.order_strip
+JointRays.half_order JointRays.simultaneous
+JointRays.half_order JointRays.mass_pos
+JointRays.half_order JointRays.all_orders
+JointRays.all_positive JointRays.positive_strip
+JointRays.all_positive JointRays.simultaneous
+JointRays.all_positive JointRays.factorMass_pos
+JointRays.order_criterion JointRays.necessary_lower
+JointRays.order_criterion JointRays.RisingOrders.pair
+JointRays.order_criterion JointRays.sufficient_lower
+JointRays.distance_limit JointRays.positive_dist
+JointRays.distance_limit JointRays.raw_below
+JointRays.distance_limit JointRays.squeeze_term
+JointRays.distance_limit JointRays.raw_pos
+JointRays.distance_limit JointRays.raw_above
+JointRays.sharp_families FootCurvature.sharp
+JointRays.sharp_families JointRays.families_test
+JointRays.sharp_families JointRays.all_shifts
+JointRays.sharp_families CommonRay.Terminal.works
+JointRays.sharp_families JointRays.mass_pos
+JointRays.order_schedule JointRays.order_strip
+JointRays.order_schedule CommonRay.Terminal.rational
+JointRays.order_schedule JointRays.mass_pos
+JointRays.order_schedule JointRays.all_orders
+JointRays.power_schedule CommonRay.Terminal.rational
+JointRays.power_schedule JointRays.normalized_strip
+JointRays.power_schedule JointRays.multiplier_pos
+JointRays.raw_int JointRays.positive_dist
+JointRays.raw_int JointRays.heat_below
+JointRays.raw_int JointRays.inverse_int
+JointRays.raw_int CommonRay.Bounds.joint
+JointRays.raw_int CommonRay.kernel_bounds
+JointRays.raw_int CommonRay.rayVolume_pos
+JointRays.raw_int MatrixHeat.heat_pos
+JointRays.raw_pos JointRays.raw_above
+JointRays.fixed_pair JointRays.distance_limit
+JointRays.fixed_pair JointRays.difference
+JointRays.fixed_pair JointRays.rate_strict
+JointRays.all_shifts JointRays.tilt_strip
+JointRays.all_shifts JointRays.affine
+JointRays.all_shifts JointRays.mass_pos
+JointRays.all_shifts SmallRanks.Centering.formula
+JointRays.all_orders CommonRay.power_admissible
+JointRays.all_orders CommonRay.power_nonzero
+JointRays.all_orders CommonRay.rayVolume_pos
+JointRays.all_orders JointRays.early_power
+JointRays.all_orders JointRays.weighted_int
+JointRays.all_orders CommonRay.power_integral
+JointRays.all_orders CommonRay.envelope_measurable
+JointRays.all_orders CommonRay.envelope_pos
+JointRays.order_integral JointRays.weighted_int
+JointRays.order_integral CommonRay.mixture_integrable
+JointRays.order_integral JointRays.all_orders
+JointRays.order_integral JointRays.weighted_integral
+JointRays.multiplier_pos CommonRay.gap_pos
+JointRays.joint_strip JointRays.joint_endpoint
+JointRays.joint_strip CommonRay.projection_bounds
+JointRays.joint_strip CommonRay.triangular
+JointRays.joint_strip JointRays.mass_pos
+JointRays.joint_strip CommonRay.mean_loss
+JointRays.joint_strip CommonRay.onAxis_ne
+JointRays.joint_strip CommonRay.Admissible.moment
+JointRays.normalized_strip JointRays.positive_strip
+JointRays.normalized_strip JointRays.compare_mass
+JointRays.normalized_strip JointRays.reweight
+JointRays.light_rate CommonRay.projection_bounds
+JointRays.light_rate CommonRay.endpoint_ne
+JointRays.light_rate CommonRay.early_velocity
+JointRays.light_rate CommonRay.edge_tangent
+JointRays.light_rate JointRays.light_general
+JointRays.light_rate CommonRay.endpoint_cont
+JointRays.curved_rate CommonRay.projection_bounds
+JointRays.curved_rate CommonRay.endpoint_ne
+JointRays.curved_rate CommonRay.axis_early
+JointRays.curved_rate CommonRay.axis_far
+JointRays.curved_rate CommonRay.strip
+JointRays.curved_rate CommonRay.damp_pos
+JointRays.curved_rate CommonRay.compare_fast
+JointRays.curved_rate CommonRay.envelope_pos
+JointRays.curved_rate JointRays.envelope_order
+JointRays.RisingOrders.pair SmallRanks.UnitInterval.dist
+JointRays.sufficient_lower JointRays.half_order
+JointRays.rate_strict JointRays.raw_pos
+JointRays.families_test FootCurvature.AllMixtures.test
+JointRays.families_test JointRays.tilt_self
+JointRays.families_test JointRays.mass_pos
+JointRays.heat_below CommonRay.upper_rate
+JointRays.heat_below JointRays.time_slice
+JointRays.heat_below CommonRay.damp_pos
+JointRays.heat_below JointRays.zoom_damp
+JointRays.heat_below JointRays.heat_below._simp_1_1
+JointRays.heat_below JointRays.heat_below._simp_1_2
+JointRays.raw_above JointRays.heat_above
+JointRays.raw_above JointRays.weighted_formula
+JointRays.raw_above JointRays.inverse_int
+JointRays.raw_above JointRays.raw_int
+JointRays.raw_above CommonRay.rayVolume_pos
+JointRays.raw_below JointRays.heat_below
+JointRays.raw_below JointRays.weighted_formula
+JointRays.raw_below JointRays.raw_int
+JointRays.raw_below JointRays.inverse_int
+JointRays.raw_below CommonRay.rayVolume_pos
+JointRays.difference JointRays.order_integral
+JointRays.difference JointRays.raw_int
+JointRays.necessary_lower JointRays.fixed_pair
+JointRays.tilt_strip JointRays.controlled
+JointRays.tilt_strip JointRays.eventually_balanced
+JointRays.tilt_strip JointRays.joint_strip
+JointRays.tilt_strip JointRays.Tilt.retains
+JointRays.order_strip JointRays.tilt_strip
+JointRays.order_strip JointRays.all_orders
+JointRays.order_strip JointRays.shift
+JointRays.factorMass_pos JointRays.mass_pos
+JointRays.factorMass_pos JointRays.all_orders
+JointRays.positive_strip JointRays.tilt_strip
+JointRays.positive_strip JointRays.all_orders
+JointRays.positive_strip JointRays.shift
+JointRays.positive_strip JointRays.affine
+JointRays.positive_strip JointRays.mass_pos
+JointRays.positive_strip CommonRay.potential_eq
+JointRays.weighted_int CommonRay.power_measurable
+JointRays.weighted_int CommonRay.power_finite
+JointRays.weighted_int CommonRay.power_ae
+JointRays.weighted_integral CommonRay.power_measurable
+JointRays.weighted_integral CommonRay.power_finite
+JointRays.weighted_integral CommonRay.power_ae
+JointRays.early_power CommonRay.damp_le_power
+JointRays.simultaneous CommonRay.Terminal.rational
+JointRays.simultaneous CommonRay.axis_segment
+JointRays.simultaneous CommonRay.spacing_pos
+JointRays.simultaneous Geometric.Tangent.path
+JointRays.simultaneous CommonRay.axis_tangent
+JointRays.simultaneous Turns.minimizing
+JointRays.simultaneous CommonRay.minimal_edge
+JointRays.simultaneous Turns.lift_width
+JointRays.simultaneous CommonRay.lift_cost
+JointRays.simultaneous CommonRay.mono
+JointRays.inverse_int JointRays.transform
+JointRays.joint_endpoint JointRays.minorant
+JointRays.joint_endpoint CommonRay.projection_bounds
+JointRays.joint_endpoint JointRays.integrate_bound
+JointRays.joint_endpoint CommonRay.speed_integrable
+JointRays.joint_endpoint CommonRay.axis_tangent
+JointRays.joint_endpoint CommonRay.endpoint_ne
+JointRays.affine Geometric.Tangent.path
+JointRays.affine CommonRay.axis_tangent
+JointRays.affine CommonRay.ray_cont
+JointRays.affine CommonRay.onAxis_ne
+JointRays.mass_pos CommonRay.negative_mean
+JointRays.mass_pos CommonRay.Admissible.nonzero
+JointRays.mass_pos CommonRay.Admissible.moment
+JointRays.mass_pos CommonRay.envelope_pos
+JointRays.mass_pos JointRays.mass_pos._simp_1_1
+JointRays.compare_mass CommonRay.gap_pos
+JointRays.compare_mass JointRays.normalized
+JointRays.compare_mass JointRays.minimum_mass
+JointRays.light_general CommonRay.damp_pos
+JointRays.light_general JointRays.envelope_order
+JointRays.time_slice Weyl.density_cont
+JointRays.time_slice MatrixHeat.su_compact
+JointRays.time_slice MatrixHeat.density_pos
+JointRays.time_slice MatrixHeat.haar_integrable
+JointRays.time_slice MatrixHeat.haar_mass
+JointRays.time_slice MatrixHeat.product
+JointRays.heat_above CommonRay.lower_rate
+JointRays.heat_above JointRays.time_slice
+JointRays.heat_above CommonRay.damp_pos
+JointRays.heat_above JointRays.zoom_damp
+JointRays.minorant CommonRay.endpoint_rate
+JointRays.minorant CommonRay.projection_bounds
+JointRays.minorant CommonRay.envelope_pos
+JointRays.minorant JointRays.envelope_at_most
+JointRays.minorant CommonRay.axis_velocity
+JointRays.minorant CommonRay.radial_identity
+JointRays.minorant CommonRay.edge_velocity
+JointRays.integrate_bound JointRays.late_int
+JointRays.integrate_bound CommonRay.Admissible.moment
+JointRays.integrate_bound CommonRay.Admissible.support
+JointRays.shift CommonRay.power_measurable
+JointRays.shift CommonRay.rayVolume_pos
+JointRays.Tilt.retains JointRays.signed_integral
+JointRays.Tilt.retains CommonRay.Admissible.support
+JointRays.Tilt.retains JointRays.sign_change
+JointRays.weighted_formula JointRays.transform
+JointRays.eventually_balanced JointRays.late_int
+JointRays.eventually_balanced CommonRay.envelope_pos
+JointRays.eventually_balanced CommonRay.Admissible.moment
+JointRays.eventually_balanced CommonRay.Admissible.support
+JointRays.eventually_balanced JointRays.mass_pos
+JointRays.minimum_mass JointRays.weighted_int
+JointRays.minimum_mass CommonRay.Admissible.moment
+JointRays.minimum_mass JointRays.all_orders
+JointRays.minimum_mass JointRays.box_integral
+JointRays.minimum_mass JointRays.weighted_integral
+JointRays.minimum_mass CommonRay.rayVolume_pos
+JointRays.minimum_mass CommonRay.gap_pos
+JointRays.minimum_mass CommonRay.envelope_pos
+JointRays.normalized JointRays.scale_integral
+JointRays.normalized JointRays.box_integral
+JointRays.normalized JointRays.weighted_int
+JointRays.normalized CommonRay.Admissible.moment
+JointRays.normalized JointRays.all_orders
+JointRays.normalized CommonRay.rayVolume_pos
+JointRays.normalized JointRays.budget
+JointRays.normalized JointRays.weighted_integral
+JointRays.signed_integral CommonRay.Admissible.moment
+JointRays.signed_integral JointRays.late_int
+JointRays.sign_change CommonRay.envelope_pos
+JointRays.late_int CommonRay.Admissible.moment
+JointRays.envelope_at_most CommonRay.gap_pos
+JointRays.budget CommonRay.gap_pos
+JointRays.budget JointRays.window_positive
+JointRays.budget CommonRay.envelope_pos
+JointRays.scale_integral JointRays.exponential_integral
+JointRays.scale_integral CommonRay.gap_pos
+JointRays.exponential_integral JointRays.weighted_integral
 """
 ROOTS = {
+    "OrderStatement.main",
+    "OrderStatement.interval",
+    "OrderStatement.orders",
+    "OrderStatement.powers",
+    "OrderStatement.half_line",
+    "OrderStatement.formula",
+    "OrderStatement.classify",
+    "OrderStatement.fraction",
+    "OrderStatement.raw_moment",
+    "OrderStatement.distance",
+    "OrderStatement.negative_orders",
+    "OrderStatement.balanced",
+    "OrderStatement.tilts",
+    "OrderStatement.families",
+    "OrderStatement.schedule",
+    "OrderStatement.explicit",
+    "OrderStatement.geometry",
     "WidthStatement.main",
     "WidthStatement.weak",
     "WidthStatement.times",
@@ -894,7 +1153,8 @@ ROOTS = {
 
 def name(x: str) -> str:
     if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.",
-                     "CommonStatement.", "DegreeStatement.", "RegularityStatement.", "WidthStatement.")):
+                     "CommonStatement.", "DegreeStatement.", "RegularityStatement.",
+                     "WidthStatement.", "OrderStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -957,13 +1217,14 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "FootCurvature").strip().splitlines()[-1])
+    print(run("lake", "build", "JointRays").strip().splitlines()[-1])
     edges = paths()
     groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": [],
               "CommonStatement": [], "DegreeStatement": [], "RegularityStatement": [],
-              "WidthStatement": []}
+              "WidthStatement": [], "OrderStatement": []}
     for a, b in edges:
         reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "OrderStatement" if a.startswith(("OrderStatement.", "JointRays.")) else
                   "WidthStatement" if a.startswith(("WidthStatement.", "FootCurvature.")) else
                   "RegularityStatement" if a.startswith(("RegularityStatement.", "AnalyticMix.")) else
                   "DegreeStatement" if a.startswith(("DegreeStatement.", "SmallRanks.")) else

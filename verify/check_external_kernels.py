@@ -85,14 +85,14 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
             require({x.strip() for x in deps.split(",")} <= ALLOWED, f"Unexpected axiom in {n}")
         names.update(expected)
         print(f"{file.name}: {len(expected)} statements")
-    require(len(modules) == 18 and len(names) == 178, "Unexpected reader statement counts")
-    imports = ["FootCurvature", *modules]
+    require(len(modules) == 19 and len(names) == 195, "Unexpected reader statement counts")
+    imports = ["JointRays", *modules]
     root = folder / (ROOT + ".lean")
     root.write_text("".join(f"import {m}\n" for m in imports), encoding="utf-8")
     compile_module(root, env)
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     names.update(name(x) for edge in paths() for x in edge)
-    require(len(names) == 1064 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 1168 and TARGET in names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -109,12 +109,12 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     print(log)
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     require(p.returncode == 0 and log.splitlines()[:3] == [
-        "Selected 1158 project modules, 12211 declarations",
-        "Selected 18 reader modules, 221 declarations",
-        "Exporting 12420 safe declarations, excluding 12 runtime companions",
+        "Selected 1177 project modules, 12339 declarations",
+        "Selected 19 reader modules, 240 declarations",
+        "Exporting 12567 safe declarations, excluding 12 runtime companions",
     ], "Export failed or declaration census changed")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
-    require(final is not None and int(final[1]) >= 12420, "Missing export total")
+    require(final is not None and int(final[1]) >= 12567, "Missing export total")
     with data.open("rb") as src:
         meta = json.loads(src.readline())["meta"]
     require(meta["format"]["version"] == "3.1.0" and meta["lean"]["version"] == "4.32.2",
@@ -234,7 +234,7 @@ def main() -> None:
     tools, out = args.tools.resolve(), args.output.resolve()
     check_tools(tools)
     print(run("lake", "env", "lean", "--version").strip())
-    print(run("lake", "build", "FootCurvature").strip().splitlines()[-1])
+    print(run("lake", "build", "JointRays").strip().splitlines()[-1])
     out.mkdir(parents=True, exist_ok=False)
     (out / "readers").mkdir()
     env = environment(out / "readers")

@@ -1,5 +1,5 @@
 /-
-Export all logical declarations in the seven proof libraries and selected
+Export all logical declarations in the eight proof libraries and selected
 reader modules. Dependencies are followed by lean4export. Run with
 the pinned exporter using verify/check_external_kernels.py.
 -/
@@ -8,7 +8,8 @@ import Export
 open Lean
 
 private def proofModule (m : Name) : Bool :=
-  [`FirstFoot, `MatrixHeat, `MetricHeat, `CommonRay, `SmallRanks, `AnalyticMix, `FootCurvature].any
+  [`FirstFoot, `MatrixHeat, `MetricHeat, `CommonRay, `SmallRanks, `AnalyticMix,
+   `FootCurvature, `JointRays].any
     fun p => p.isPrefixOf m
 
 def main (args : List String) : IO Unit := do
