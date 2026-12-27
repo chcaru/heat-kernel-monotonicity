@@ -63,7 +63,14 @@ CHECKS = {
         "diagnose_isolated",
     ),
     "flat-surfaces": ("audit_flat_surfaces", "check_flat_surfaces", "check_flat_reflections"),
-    "short-rises": ("check_short_rises", "audit_short_rises", "check_edge_persistence"),
+    "short-rises": (
+        "check_short_rises",
+        "audit_short_rises",
+        "check_edge_persistence",
+        "check_ray_schedule",
+        "check_su4_onset",
+        "audit_su4_onset",
+    ),
     "psp3": (
         "check_psp3",
         "audit_psp3",

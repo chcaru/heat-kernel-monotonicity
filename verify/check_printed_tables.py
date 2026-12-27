@@ -115,6 +115,55 @@ def short_rises(logs):
     print("Short-time checks agree for 15 brackets, 60 time derivatives and five face maxima")
 
 
+def schedule(logs):
+    from check_ray_schedule import EDGES, POWERS, SCALES
+
+    paper = read(ROOT / "paper/short-rises.tex")
+    part = paper.split(r"\subsection{Testing the correction}", 1)[1]
+    edges = ",".join(f"({n},{j})" for n, j in EDGES)
+    scales = ",".join(f"1/{k}" for k in SCALES)
+    powers = ",".join(str(i) for i in POWERS)
+    check(f"(n,j)={edges}" in part and f"u={scales}" in part, "rational ray inputs")
+    check(f"i={powers}" in part and r"T_*+2\sigma^3" in part, "rational ray onset")
+    check(r"\pm8t^2" in part and "1792-bit" in part, "rational ray width and precision")
+    if not logs:
+        return
+    run = read(logs / "check_ray_schedule.log")
+    widths = [(n, j, k) for n, j in EDGES for k in SCALES]
+    onsets = [(*p, i) for p in widths for i in POWERS]
+    for pattern, expected in (
+        (r"^(\d+) (\d+) (\d+) (\d+) T .* onset signs ", onsets),
+        (r"^(\d+) (\d+) (\d+) t .* width signs ", widths),
+    ):
+        check([tuple(map(int, g)) for g in re.findall(pattern, run, re.M)] == expected,
+              "rational ray sign rows")
+    check(f"{len(onsets)} onset sign changes and {len(widths)} width sign changes" in run,
+          "two-term checks")
+    print("The 24 onset and eight width brackets agree with the prescribed rational rays")
+
+
+def onset(logs):
+    import audit_su4_onset as audit
+    import check_su4_onset as main
+
+    paper = read(ROOT / "paper/short-rises.tex")
+    part = paper.split(r"\subsection{One index over the full time range}", 1)[1]
+    check(main.LEFT == audit.LEFT and main.DEN == audit.DEN == 10**12, "bracket agreement")
+    parts = [f"1.{main.LEFT-main.DEN+i:012}" for i in (0, 1)]
+    check(" < t_* < ".join(parts) in part and "[143/144,1]" in part, "onset bracket")
+    check(main.N == 32 and main.RATE == 5 and r"C_j<-2\cdot10^{-9}" in part
+          and "118 groups" in part and "15 with" in part, "grouped certificate")
+    if logs:
+        a = read(logs / "check_su4_onset.log")
+        b = read(logs / "audit_su4_onset.log")
+        line = " < threshold < ".join(parts)
+        check(line in a and line in b and "First 32 coefficients" in a, "onset times")
+        check(b.count("T from") == 4 and b.count("image log slope") == 2, "second calculation")
+        results = read(ROOT / "results/short-rises.md")
+        check(all(x in results for x in parts), "recorded threshold")
+        print("The two all-time checks agree on the SU(4) threshold and bracket")
+
+
 def su(logs):
     center = read(ROOT / "results/su-center.md")
     edge = read(ROOT / "results/su-edge.md")
@@ -441,6 +490,8 @@ if __name__ == "__main__":
     isolated(args.logs)
     degree_four(args.logs)
     short_rises(args.logs)
+    schedule(args.logs)
+    onset(args.logs)
     su(args.logs)
     type_c3(args.logs)
     early_c3(args.logs)

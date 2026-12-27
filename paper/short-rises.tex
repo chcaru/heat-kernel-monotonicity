@@ -52,10 +52,13 @@ different faces. On the same groups a nonempty set of times
 admits one ray with a common interval of increase exactly when
 the times are bounded away from zero. For rays ending on an
 edge between consecutive nonidentity central vertices, every
-sufficiently early rise persists at all later times. Positive
-mixtures, including the mean-zero Green kernel, also have a
-rise. We give Lean proofs of the common-interval criterion and
-the mixture results on $\SU(n)$.
+sufficiently early rise persists at all later times. We give
+one explicit sequence of rays and intervals that works eventually
+for each positive lower time bound and for each nonzero positive mixture
+converging absolutely off the pole, including the Green kernel.
+We determine the onset time to two terms. Lean proofs cover the
+common-interval criterion, the explicit sequence and the mixture
+results on $\SU(n)$.
 \end{abstract}
 \maketitle
 
@@ -83,6 +86,9 @@ all-time result. Section~\ref{sec:persist} combines them with a
 sign theorem for all times to study persistence and positive mixtures.
 Section~\ref{sec:formal} gives a second route to the common-interval
 criterion using only a pointwise short-time limit.
+Section~\ref{sec:list} gives a single rational list of witnesses
+and a two-term law for the time when a specified interval starts
+working.
 The distinction is already visible in degree four. To keep
 seeing a rise as the time tends to zero, one must vary the
 direction. Even in an optimal direction the interval of increase
@@ -567,7 +573,7 @@ of order $n$ in the best short-time logarithmic derivative as
 $n$ increases.
 
 \subsection{Checks on the scale of the rise}
-The proofs use no numerical bounds. As a separate check, use
+The proofs so far use no numerical bounds. As a separate check, use
 $(n,m)=(4,3),(6,3),(6,5),(8,4),(8,6)$ and
 $t=1/100,1/500,1/2500$. Put $A=|B_q|^2/2$,
 $W=t^3 A/\kappa_q$, $J=t^4 A^2/(2\kappa_q)$.
@@ -878,12 +884,59 @@ is convex, by the semigroup law and Cauchy--Schwarz at two half
 times. Its secant from $t/2$ bounds $-\partial_t k_t(1)$ above
 by $2k_{t/2}(1)/t$. Hence the quadratic upper Taylor bound along
 the entire one-parameter subgroup is nonnegative. Its discriminant
-gives \eqref{eq:gradient}. The diagonal grows only polynomially.
-On compact sets off the pole the kernel itself decays faster
-than any power, by \cite[Theorem 3.5]{L} or the exponential-moment
-argument in \path{lean/MatrixHeat/Rapid.lean} and its imports.
-This gives the short-time derivative bound in Corollary~\ref{cor:mix}.
+gives \eqref{eq:gradient}.
 
+Differentiating the two half-time factors separately gives the
+companion inequality
+\begin{equation}\label{eq:curv}
+ |D_X^2k_t(g)|\le\frac{8|X|^2}{t}k_{t/4}(1)\sqrt{k_t(g)} .
+\end{equation}
+Indeed, put $s=t/2$, $e_u=\exp(uX)$. Centrality and the semigroup
+law give
+\[
+ \int k_s(xe_u)k_s(gxe_v)\,dx=k_t(ge_{v-u}).
+\]
+The mixed derivative at zero represents $-D_X^2 k_t(g)$ as
+$\int D_Xk_s(x)D_Xk_s(gx)\,dx$. Square, use Cauchy--Schwarz
+against Haar probability and apply \eqref{eq:gradient} twice.
+The remaining integral is $\int k_s(x)k_s(gx)\,dx=k_t(g)$.
+
+\begin{proposition}\label{prop:exact}
+For a positive Borel measure $\nu$ on $(0,\infty)$, the integral
+defining $H$ in Corollary~\ref{cor:mix} converges absolutely
+at every $x\ne o$ if and only if
+\begin{equation}\label{eq:envelope}
+ \int_{(0,1)} e^{-b/t}\,d\nu(t)<\infty\quad\text{for every }b>0,
+ \qquad \int_{[1,\infty)}e^{-\lambda t}\,d\nu(t)<\infty .
+\end{equation}
+In this class $H$ is twice continuously differentiable off the pole,
+and has a rise if $\nu\ne0$.
+\end{proposition}
+\begin{proof}
+On compact sets away from the pole the heat kernel is
+$O(e^{-c/t})$ near zero for some $c>0$, by \cite[Theorem 3.5]{L}.
+The diagonal grows only polynomially. Thus \eqref{eq:gradient}
+and \eqref{eq:curv} give the same conclusion with a smaller $c$
+through two derivatives. Indeed one may polarize the second
+derivative along geodesics to recover the Hessian. At infinity
+use the $C^2$ estimate in Section~\ref{sec:persist}. This proves
+sufficiency, and the proof of Corollary~\ref{cor:mix} applies.
+
+Conversely, for any $b>0$ take $x$ with $0<d(o,x)^2<4b$.
+By \eqref{eq:varadhan} and positivity, $K_t(o,x)$ dominates a
+positive multiple of $e^{-b/t}$ on $(0,1)$. For $t\ge1$, choose
+two points $x,y$ off the pole on the rising interval of
+Theorem~\ref{thm:common} for $\tau=1$. The difference
+$K_t(o,y)-K_t(o,x)$ dominates a positive multiple of $e^{-\lambda t}$.
+The subtractions cancel, proving necessity.
+\end{proof}
+
+For example, $e^{1/\sqrt t}\,dt$ on $(0,1)$ satisfies
+\eqref{eq:envelope} although no power of $t$ is integrable there
+against this measure. No assignment of a value at the pole is
+needed for this result.
+
+\subsection{The integral identities}
 For $g\ne1$ put
 \[
  P_\beta(g)=\frac1{\Gamma(\beta)}
@@ -904,20 +957,451 @@ heat pairing is $e^{-\mu t}f(a)$ by the scalar differential
 equation. The Gamma integral gives
 $\int P_\beta(a^{-1}x)f(x)\,dx=\mu^{-\beta}f(a)$.
 
+\section{An explicit list of rays}\label{sec:list}
+
+On an edge as in Section~\ref{sec:persist} put $p=j/m$ and use
+the unit interval for the ray parameter. The data at index $k$
+are the endpoint $y(p-u_k)$ and the interval $[1-v_k,1]$.
+In particular the following choice uses only rational turns and
+radii, independently of the time or the measure,
+\begin{equation}\label{eq:list}
+ j=1,\qquad u_k=\frac{1}{k+1},\qquad v_k=\frac{1}{(k+1)^2}.
+\end{equation}
+Discard the initial indices with $u_k\ge p$. For instance, if
+$n=4$ and $k=11$, the edge parameter is $1/4$ and the test
+interval begins at $143/144$. We determine the threshold for
+that particular test in Proposition~\ref{prop:eleven}.
+
+\newpage
+\begin{theorem}\label{thm:list}
+Fix $1\le j<m/2$. Suppose $u_k>0$, $0<v_k\le1$ and $u_k\to0$. The following
+conditions are equivalent.
+\begin{enumerate}
+\item $v_k=o(u_k)$.
+\item For each $\tau>0$, all sufficiently late members of the
+list give a strict increase throughout the indicated interval for
+every $t\ge\tau$.
+\item For each nonzero positive measure satisfying
+\eqref{eq:envelope}, all sufficiently late members give a strict
+increase of $H$ throughout the indicated interval.
+\end{enumerate}
+In the second assertion the radial derivative of the kernel is
+at least $c u_k e^{-\lambda t}$, in the third that of $H$ is
+at least $c u_k$, for some $c>0$ and all sufficiently large $k$.
+The bounds include both endpoints. The constants and the threshold
+index may depend on $\tau$ or on the measure. The same list works
+after translation to any pole.
+\end{theorem}
+\begin{proof}
+Put $u=p-D>0$. At $y(D)$ the dilation derivative is $-u$ times
+the derivative in $D$. For the family $e^{\lambda t}(K_t-1)$,
+$t\ge\tau$, the latter derivative is uniformly negative near $p$,
+and the radial second derivatives are bounded by Section~\ref{sec:persist}.
+For any one $H$ the same two facts follow from
+Proposition~\ref{prop:exact} by integration and continuity.
+Thus in each case the radial derivative at $1-v$ is bounded
+below by $A u-Mv$ for some $A>0$ and $M\ge0$, for all small $u,v$.
+This gives a bound by $A u/2$ on a whole triangle
+$0\le v\le B_0 u$, proving sufficiency.
+
+If $v_k\ge\epsilon u_k$ along a subsequence for some $\epsilon>0$,
+test at the interior radius $1-\epsilon u_k/2$. At each fixed
+$t>0$ the logarithmic radial derivative there is
+\[
+ u_k\left[-\left.\frac{d}{dD}G_t(y(D))\right|_{D=p}
+                -\tfrac{\epsilon}2 f''_t(1,q)\right]+o_t(u_k).
+\]
+As $t\downarrow0$ the first term in brackets tends to
+$m h(p)$ by \eqref{eq:face}, while
+$t^2 f''_t(1,q)\to\kappa_q>0$ by \eqref{eq:blow}.
+Fix a small positive time making the bracket negative.
+This rules out both assertions, using the point mass at that
+time for the third.
+\end{proof}
+
+In particular \eqref{eq:list} works for all finite positive
+nonzero mixtures without subtraction and for each $P_\beta$.
+The time and mixture assertions have the quantifiers in the
+order stated. No fixed index can serve all times.
+
+\subsection{When a prescribed interval starts working}
+The displacement $u$ and width $v$ can go to zero at very different
+rates. There is a uniform two-term formula. Set
+\[
+ \ell=j(m-j),\qquad A=m h(p),\qquad
+ \alpha=A/b,\qquad \kappa=\kappa_q,\qquad y_u=y(p-u)=q+\alpha u B .
+\]
+Define
+\begin{align*}
+ L&=m\pi^2\csc^2(\pi p)-(m-j)/p^2-j/(1-p)^2,\\
+ G&=\frac{\ell}{2\pi^2 A}\big((1-p)^{-2}-p^{-2}\big),\qquad
+ E=\frac{m(n^2-2+2\ell)}{2\pi^2\ell},\\
+ S_0&=G+E,\qquad S_1=G+\frac{2L}{\alpha A}.
+\end{align*}
+For $u>0$ and $v\ge0$ put
+\begin{equation}\label{eq:balance}
+ \sigma=\frac{\alpha u/2+
+         \sqrt{(\alpha u/2)^2+4\kappa v/(Au)}}2,\qquad
+ \rho=\frac{\alpha u}{2\sigma},\qquad
+ \Phi=\frac{(1-\rho)S_0+\rho S_1}{2-\rho}.
+\end{equation}
+
+\newpage
+\begin{theorem}\label{thm:threshold}
+For $u$ and $v/u$ sufficiently small, the times with
+$f'_t(r,y_u)>0$ on the entire closed interval $[1-v,1]$
+are exactly $t>\theta(u,v)$, where
+\begin{equation}\label{eq:threshold}
+ \theta(u,v)=\sigma-\Phi\sigma^2+O(\sigma^3).
+\end{equation}
+Both $S_0$ and $S_1$ are positive. In particular the correction
+makes the onset earlier, uniformly over the relative sizes
+of $u,v$. For the list \eqref{eq:list} the onset is asymptotic to
+$\sqrt{\kappa/A}\,(k+1)^{-1/2}$. When $v=0$ it is
+$\alpha u/2-S_1(\alpha u/2)^2+O(u^3)$.
+The optimal common width of Theorem~\ref{thm:pers} satisfies
+\begin{equation}\label{eq:width2}
+ W(t)=\frac{b}{2\kappa}t^3\big(1+(S_0+S_1)t+O(t^2)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First let $t$ be small, $u=O(t)$ and $0\le v=O(ut^2)$.
+The constants in the next estimates can depend on the two implied
+bounds, as well as the fixed edge. Put $Z=y'(p)$, so
+$|Z|^2=4\pi^2m/n=\alpha A$. On an interior neighborhood of $p$
+the first correction to the logarithm on the edge is explicit,
+\begin{align*}
+ G_t(y(D))={}&c(t)-|y(D)|^2/(4t)
+      +\log\frac{D^{m-j}(1-D)^j}{\sin^m(\pi D)}\\
+     &-\frac{\ell t}{2\pi^2}
+             \left(m+\frac1D+\frac1{1-D}\right)+O(t^2).
+\end{align*}
+This is the confluent determinant expansion of
+\cite[Appendix A.4]{PR}, with inverse time $\pi^2/t$.
+The remainder holds through two $D$ derivatives. The displayed
+logarithm has derivatives $-A,L$ at $p$. Since the dilation
+derivative equals $-u$ times the $D$ derivative,
+\begin{equation}\label{eq:oneend}
+ \frac{f'_t(1,y_u)}{Au}
+   =1-\frac{\alpha u}{2t}+\frac{L}{A}u+Gt+O(t^2).
+\end{equation}
+
+To find the second derivative write $g=\exp_o y_u$ and take
+the Hessian of $\log K_t(o,\cdot)$ at $g$, translated to the
+identity. In the splitting into the traceless extreme block,
+the line of $Z$, and the $2m$ conjugacy directions, the first
+block is scalar by invariance under $\SU(m)$, and has zero
+mixed term with $Z$. The unit entry along $Z$ is $-1/(2t)+O(1)$
+by the edge formula. The conjugacy entries are bounded. Indeed
+the gradient lies along $Z$ and is $O(1)$ since $u=O(t)$.
+Each unit conjugacy tangent is realized by a conjugation curve
+of bounded acceleration, since the two eigenvalues stay separated.
+Differentiating the constant value along this curve proves the bound.
+
+By the time-differentiated midpoint formula in
+Section~\ref{sec:persist}, with orbit dimension $2\ell$,
+\[
+ \Delta\log K_t(o,g)=\partial_t\log K_t(o,g)-|\nabla\log K_t(o,g)|^2
+     =\frac{|q|^2}{4t^2}-\frac{n^2-1+2\ell}{2t}+O(1).
+\]
+Here $|y_u|^2-|q|^2=O(t^2)$. Subtract the line and conjugacy
+traces, and multiply by $|q|^2/(m^2-1)$ to get the Hessian on
+$(q,q)$. The component $-uZ$ of $y_u$ contributes only $O(t)$.
+Using $|q|^2=4\pi^2\ell/m$ we obtain
+\[
+ t^2 f''_t(1-v,y_u)=\kappa(1-Et)+O(t^2).
+\]
+Moving from $1$ to $1-v$ here costs $O(v/t)=O(t^2)$ by the
+third derivative estimate following \eqref{eq:blow}.
+Thus with $R_t^*=\alpha u/(2t)$,
+\begin{equation}\label{eq:trade}
+ \frac{f'_t(1-v,y_u)}{Au}=
+  1-R_t^*-\frac{\kappa v}{Au t^2}(1-Et)
+    +\frac{L}{A}u+Gt+O(t^2).
+\end{equation}
+
+For the threshold take $3\sigma/4\le t\le5\sigma/4$.
+The hypotheses on $u,v$ hold here since $\rho\le1$ and
+$\kappa v/(Au\sigma^2)=1-\rho$. The second derivative is positive
+throughout the test interval. The function $t^2 f'_t(1-v,y_u)$
+is strictly increasing on this time range. Indeed, as in
+Section~\ref{sec:persist}, its derivative is
+$Au(2t-\alpha u/2+O(t^2))$, since $v=O(ut^2)$.
+At the two times bounding the range, \eqref{eq:trade} has opposite
+signs uniformly in $\rho$. There is a unique crossing there.
+Persistence excludes every earlier time and gives every later
+time. Substitution of $t=\sigma+x\sigma^2$ in \eqref{eq:trade}
+for bounded $x$ gives
+\[
+ \sigma\big((2-\rho)x+(1-\rho)S_0+\rho S_1\big)+O(\sigma^2).
+\]
+Since $2-\rho\ge1$, testing just to each side of $x=-\Phi$
+at distance $C\sigma$ proves \eqref{eq:threshold} for large fixed $C$.
+
+For the signs put $z=p(1-p)$ and
+$U=\sum_{k\ge1}(k(k+1)+z)^{-1}$. The partial fractions for
+cotangent give $h(p)=(1-2p)U$, whence $2\pi^2zG=-m/U$.
+By comparison with $\sum(k(k+1))^{-1}=1$, $1/U\le1+z/2$.
+Also $L=m(1/z+V)$, where
+$V=\sum_{k\ge1}((k+p)^{-2}+(k+1-p)^{-2})\ge8/9$
+by just the first pair. Therefore
+\[
+ 2\pi^2 z S_0=m+2-1/m+2mz-m/U>0,\qquad
+ 2\pi^2 z S_1=n(1+zV)-m/U>0 .
+\]
+
+Finally take any ray on this edge with a rise at small $t$.
+By Section~\ref{sec:persist} we have $u=O(t)$ and the maximal
+rising interval has width $v=O(ut^2)$. At its inner end the
+slope is zero. Solving \eqref{eq:trade} for its width gives,
+with $R=R_t^*$,
+\[
+ \frac{2b}{\kappa}t^3 R
+   \big(1-R+((1-R)S_0+RS_1)t+O(t^2)\big).
+\]
+Taking $R=1/2$ works since the endpoint slope is then positive.
+It gives the supremum up to $O(t^5)$, since $R(1-R)$ loses
+$(R-1/2)^2$ and the correction changes by $O(t|R-1/2|)$
+inside the scaled expression. Persistence gives \eqref{eq:width2}.
+\end{proof}
+
+For a fixed $u,v>0$, put $R=\alpha u/(2t)$ and
+$V=2\kappa v/(bt^3)$. Then $t=\sigma$ exactly when
+$V=4R(1-R)$, and $R=\rho$ at this crossing. This gives
+a geometric interpretation of the leading term in
+\eqref{eq:threshold} (Figure~\ref{fig:trade}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=7.4cm,y=2.45cm,font=\small]
+ \fill[black!9] (0,0) parabola bend (.5,1) (1,0) -- cycle;
+ \draw[->] (-.04,0) -- (1.13,0) node[right] {$R$};
+ \draw[->] (0,-.08) -- (0,1.39) node[above] {$V$};
+ \draw[densely dotted] (0,1) -- (.5,1) -- (.5,0);
+ \draw[thick] (0,0) parabola bend (.5,1) (1,0);
+ \draw[thick,dashed] plot[domain=0:.555,samples=49] (\x,{8*\x*\x*\x});
+ \fill (.5,1) circle[radius=1.9pt];
+ \draw[very thick,->] (.421,.597) -- (.391,.478);
+ \node[right] at (.586,1.29) {$V=8R^3$};
+ \node[right] at (.866,.655) {$V=4R(1-R)$};
+ \node at (.598,.246) {rise};
+ \node[left] at (0,1) {$1$};
+ \node[below left] at (0,0) {$0$};
+ \node[below] at (.5,0) {$1/2$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\caption{The shaded region gives positive slope to leading order.
+One prescribed ray and width trace a cubic, shown for a crossing
+at the maximum of the parabola. The arrow points toward later
+times. The true entry is earlier by
+$\Phi\sigma^2+O(\sigma^3)$.}
+\label{fig:trade}
+\end{figure}
+
+There are three scales, visible directly in \eqref{eq:balance}.
+The transition occurs at $v$ of order $u^3$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Prescribed width & Leading term of $\theta(u,v)$\\
+\midrule
+$v=o(u^3)$ & $\alpha u/2$\\
+$v\sim c u^3$, $0<c<\infty$ &
+$u\big(\alpha/2+\sqrt{(\alpha/2)^2+4\kappa c/A}\big)/2$\\
+$u^3=o(v)$, $v=o(u)$ & $\sqrt{\kappa v/(Au)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus replacing $v_k=u_k^2$ by $v_k=u_k^3$ in \eqref{eq:list}
+trades a shorter interval for a much earlier onset, of order
+$1/(k+1)$. Shrinking the width further cannot improve that order
+for this sequence of displacements.
+
+\subsection{Testing the correction}
+Use $(n,j)=(4,1),(5,1),(6,2),(8,3)$,
+$u=1/10000,1/1000000$ and $v=u^i$ with $i=2,3,4$.
+Write $T_*=\sigma-\Phi\sigma^2$. For all 24 choices the logarithmic
+slope at $1-v$ is negative at $T_*$ and positive at
+$T_*+2\sigma^3<\sigma$. The derivative of $t^2 f'_t$ is positive
+at each test point. For the same eight choices of $n,j,u$, take
+$t=\alpha u$ and round
+\[
+ v_\pm=\frac{b t^3}{2\kappa}
+        \big(1+(S_0+S_1)t\pm8t^2\big)
+\]
+down to multiples of $10^{-60}$. The slopes at $1-v_+$ and
+$1-v_-$ are respectively negative and positive.
+These sample inequalities use the Gaussian bounds of Section~6.1
+with 1792-bit balls in \path{verify/check_ray_schedule.py}.
+They do not supply bounds on the asymptotic remainders.
+
+\subsection{One index over the full time range}
+The asymptotics do not say which individual indices work at a
+given time. In degree four we can follow one of them exactly.
+This calculation is independent of the proofs of
+Theorems~\ref{thm:list} and~\ref{thm:threshold}.
+
+\begin{proposition}\label{prop:eleven}
+On $\SU(4)$ take $k=11$ in \eqref{eq:list}. The heat kernel
+is strictly increasing on $[143/144,1]$ precisely for
+$t\ge t_*$, with
+\[
+ 1.534821781936 < t_* < 1.534821781937 .
+\]
+For $t>t_*$ the derivative is positive on this closed interval.
+At $t=t_*$ it vanishes only at the left endpoint.
+\end{proposition}
+\begin{proof}
+The turns are $w=(5,5,1,-11)/16$ up to permutation, since
+$D=1/4$. Write $r=143/144$. Inversion and permutation give
+the direction $(-1,11,-5,-5)/16$ of Proposition~C.7 in the
+accompanying update to \cite{PR} (revision \texttt{a6c9c8c2052a}).
+It gives strict convexity on $[39/40,1]$ for $t\ge3/2$, with
+one minimum moving strictly toward zero. At $r$ the two stated
+times give respectively negative and positive derivatives.
+For these signs use the character sum there through width nine.
+For width $m$ each tableau column has absolute total frequency
+at most $11\pi/8$, since it selects distinct entries of the
+direction. Thus the absolute derivative tail is at most
+\[
+ \sum_{m\ge10}5m(m+1)^{14}e^{-3m(m+6)/4}<10^{-32}.
+\]
+The first term doubled suffices. Both truncated derivatives
+have magnitude greater than $10^{-15}$. This proves the assertion
+for $t\ge3/2$ by continuity, including the distinction at equality.
+
+For clarity, here are direct checks for the late-time part.
+Use $z=e^{-(t-3/2)/4}$ and write
+$F(s,z)=z^{-15}(K_t(o,\exp_o(2\pi s w))-1)$.
+On $39/40\le s\le1$, $0<z\le1$, one has
+$F_{ss}>1/6$ and $F_{sz}/z^4<-1/200$. These signs alone
+suffice, since $F_s$ at $r$ then increases strictly with $t$.
+In the character sum of \cite[Appendix C]{PR} take partitions
+$\mu$ with $\mu_4=0$, width $m=\mu_1$ and
+\[
+ p=4\left(\sum_i(\mu_i-\bar\mu)^2+\sum_{i<j}(\mu_i-\mu_j)\right).
+\]
+Each nonconstant term of $F$ is a character times its dimension
+times $e^{-3p/8}z^{p-15}$. The lowest two levels are $15,20$.
+Through width seven form the Laurent polynomials in
+$e^{\pi i s/8}$ by Jacobi--Trudi. Split the $s$ interval into
+16 equal parts. On each, differentiate and bound the cosines by
+interval arithmetic, summing at each $p$ before replacing each
+strictly positive power of $z$ by $[0,1]$. In the second test the
+$p=15$ term drops out and the remaining powers are $p-20$.
+Both tails are bounded by
+\[
+ \sum_{m\ge8} (m+1)^{14}(13m)^2\,4m(m+4)e^{-3m(m+6)/4}
+       <3.2\cdot10^{-17}
+\]
+since $2m(m+6)\le p\le4m(m+4)$.
+See \path{verify/audit_su4_interval.py} for these checks.
+
+We give the certificate that the derivative at $r$ stays negative
+for every $0<t\le3/2$. Set $T=\pi^2/t$, $L=13/2$ so $T>L$.
+Put $x=rw$, $z=x+k$ for $k\in\Z^4$ of sum zero,
+$V(z)=\prod_{i<j}(z_i-z_j)$. Subscripts $h,r$ denote
+directional derivatives in the first coordinate and along $w$.
+Write
+\[
+ H=\sum_{i<j,\ w_i\ne w_j}\pi(w_i-w_j)\cot\big(\pi(x_i-x_j)\big),
+ \qquad d_k=|z|^2-|x|^2 .
+\]
+In the image formula the first two coordinates coincide, so
+differentiate once in $h$ before division by the sine product.
+The sine derivative is positive and its logarithmic derivative
+in $r$ is $H$. One may first subtract the mean from the perturbed
+coordinates to keep trace zero. This changes neither the differences
+nor the first derivative of the squared norm at trace zero.
+Differentiating in $r$ and only then removing $e^{-T|x|^2}$,
+the sign to verify is that of
+\[
+ \mathcal S(T)=\sum_k e^{-d_k T}
+ \left[V_{hr}-2T(w_1 V+z_1 V_r)
+ -(2T\ip{w}{z}+H)(V_h-2Tz_1V)\right].
+\]
+Here indices start at one and the Vandermonde and derivatives
+are evaluated at $z$.
+
+For $m=\max_i|k_i|\ge4$ we have
+$d_k\ge\sum_i(k_i^2-|k_i|)\ge m(m-1)$ by centering the turns
+in an interval of radius $1/2$. Take $B=2m+2$.
+The four absolute bounds for $V,V_h,V_r,V_{hr}$ are
+$B^6,6B^5,6B^5,30B^4$. Using $-289<H<-288$ and allowing
+at most $B^3$ choices of $k$ gives the following absolute bound
+for the whole shell,
+\[
+ 3000 T^2 B^{11}e^{-Tm(m-1)}.
+\]
+These bounds decrease in $T\ge L$ and sum
+to less than $10^{-16}$ by a geometric bound at $L$.
+
+Group the remaining triples of free integers by $d=d_k$ to write
+their contribution as $\sum_d e^{-dT} P_d(T)$ with quadratic or
+lower $P_d$. There are 118 groups. Keep the 15 with $d<5$.
+For the others, evaluate the absolute monomial bounds at $L$,
+where they are largest. Including the shells, the error is less
+than $2\cdot10^{-10}$. For a retained row put
+\[
+ q_d=1-d/5,\qquad
+ e^{-Ld}P_d(L+s/5)=a_d+b_ds+c_ds^2.
+\]
+Multiply the retained sum by $e^s$, where $s=5(T-L)\ge0$.
+The coefficient in the basis $s^j/j!$ is
+\[
+ C_j=\sum_d\big(a_d q_d^j+j b_d q_d^{j-1}
+                           +j(j-1)c_d q_d^{j-2}\big).
+\]
+The following finite inequalities suffice.
+\begin{enumerate}
+\item $C_j<-2\cdot10^{-9}$ for $0\le j<32$.
+\item Let $A_j$ be the contribution of $d=0,1/72$, and let
+$\Delta$ be the forward difference. Then $A_{32}<-10^{-5}$,
+$\Delta A_{32}<0$. For $B_j=q_{1/72}^{-j}\Delta^2 A_j$,
+the numbers $B_{32},\Delta B_{32},\Delta^2 B_{32}$ are negative.
+\item The sum of absolute monomial bounds in the other thirteen
+rows at $j=32$ is below $2\cdot10^{-6}$.
+\end{enumerate}
+Indeed $c_0=0$, so $B_j$ is quadratic and remains negative.
+Thus $A_j$ continues to decrease. In the other rows $d\ge49/96$,
+so the ratios of successive nonzero bounds are at most
+$q_d(j+1)/(j-1)<1$ for $j\ge32$. All coefficients are therefore
+below $-2\cdot10^{-9}$. Summing and removing the factor $e^s$
+shows $\mathcal S(T)<0$ even after allowing for the discarded terms.
+
+The rational checks for the early range and the bracket are in \path{verify/check_su4_onset.py}
+(revision \texttt{6df24f2bb62b}). For the Vandermonde use
+seven-point interpolation in each variable, exact through degree
+six. The character coefficients come from interlacing, and the
+elementary functions use Taylor bounds with outward rounding.
+A separate calculation in \path{verify/audit_su4_onset.py}
+uses the product rule, four Taylor bounds on $[L,13]$ and
+comparison with the first two terms beyond 13. It rechecks the
+crossing by both the image formula and the Jacobi--Trudi identity.
+\end{proof}
+
 \subsection{Scope of verification}
-The accompanying revision \texttt{b9f0995c2078} gives the reader
+The accompanying revision \texttt{60822e241713} gives the reader
 statements in \path{lean/CommonStatement.lean} and the proofs
-in \path{lean/CommonRay/}. The formalization uses the Haar-normalized
-kernel characterized by the classical heat equation in
-\path{lean/MetricStatement.lean}. It covers
-Theorem~\ref{thm:common}, \eqref{eq:varadhan}, \eqref{eq:gradient},
-Corollary~\ref{cor:mix}, and the two integral identities above.
-The moment exponent in the code is a natural number, which one
-can take to be $\lceil N\rceil$. Run
-\texttt{python verify/check\_common\_ray.py --fresh}.
-The general symmetric-space estimates, the fixed-ray derivative
-theorem, the onset time and the sharp common width in
-Theorem~\ref{thm:pers} are proved analytically in this paper.
+in \path{lean/CommonRay/}. The kernel is characterized by the
+classical heat equation in \path{lean/MetricStatement.lean}.
+The verification covers Theorem~\ref{thm:common},
+\eqref{eq:varadhan}, \eqref{eq:gradient}, \eqref{eq:curv},
+Corollary~\ref{cor:mix}, the integral identities, the exact
+convergence criterion and the rise of Proposition~\ref{prop:exact}.
+It gives the sufficient direction of Theorem~\ref{thm:list}
+for $j=1$, including \eqref{eq:list}. The code uses the inverse
+diagonal matrix with the exceptional coordinate first.
+Run \texttt{python verify/check\_common\_ray.py --fresh}.
+
+The general symmetric-space estimates, fixed-ray derivative
+theorem, two continuous derivatives for mixtures, necessity in
+Theorem~\ref{thm:list}, persistence and the sharp asymptotics
+are proved analytically in this paper. The finite checks in
+Proposition~\ref{prop:eleven} use separate Python programs.
 
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,

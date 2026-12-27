@@ -6,7 +6,7 @@ All theorems in this paper have analytic proofs. The geometric
 hypotheses include compactness and simple connectivity. The proof uses
 the action fixing both endpoints on the set of shortest geodesics.
 Several competing orbits can occur on a quotient.
-[Section 7](../paper/short-rises.pdf#page=10) also has
+[Sections 7 and 8](../paper/short-rises.pdf#page=10) also have
 [Lean statements](../lean/CommonStatement.lean) on SU(n).
 
 ## The order of the quantifiers
@@ -106,14 +106,70 @@ with comparison points allowed to move on the rays.
 
 [The derivative estimate](../paper/short-rises.pdf#page=11) yields
 the short-time control for positive mixtures from decay of values.
-The formal argument handles the full moment condition in Corollary 6.2,
-rounding the exponent N up to an integer. For every β > 0 the centered
+[Proposition 7.2](../paper/short-rises.pdf#page=12) gives the exact
+class of positive measures for absolute convergence away from the pole.
+The proof uses exponential decay through two derivatives. For necessity
+it suffices to test arbitrarily close to the pole at small times and
+a single fixed pair at large times. For every β > 0 the centered
 Mellin kernel is integrable with mean zero. Its action on each positive
 eigenmode is multiplication by the inverse β power of the eigenvalue.
 For β = 1 it satisfies the Green identity on all intrinsic C² tests.
-The formalization covers these results and the common-interval
-criterion. The fixed-ray derivative theorem on general spaces and
-the sharp asymptotics, including persistence, have written proofs.
+The formalization includes the integral identities, the exact convergence
+test and the common-interval criterion. The fixed-ray derivative theorem
+on general spaces, the full regularity result and the sharp asymptotics,
+including persistence, have written proofs.
+
+## A list independent of the time cutoff and the measure
+
+Put $m=n-1$, $p=1/m$, $u_k=1/(k+1)$ and $D=p-u_k>0$.
+On the first edge use the following turns, where $z=(1+D)/n$,
+
+$$
+ (D-z,\ 1-z,\ -z,\dots,-z).
+$$
+
+Multiply by $2\pi i$ and exponentiate after scaling by $r\in[0,1]$.
+These are the coordinates in [the Lean statements](../lean/CommonStatement.lean).
+They are the negatives of the angles in the paper, in turns and with
+the exceptional coordinate first. Inversion does not change heat.
+
+* For any $\tau>0$, all sufficiently large $k$ work on the entire
+  terminal interval $[1-u_k^2,1]$ at **all** $t\ge\tau$.
+* For each positive nonzero measure with absolutely convergent
+  off-pole integral, all sufficiently large $k$ work for that
+  mixture on the same prescribed intervals. This holds for the raw
+  integral of a finite measure and the centered inverse powers too.
+* The required index can depend on the cutoff or measure. If one
+  prescribes any $u_k>0$ tending to zero, widths $0<v_k\le1$ work
+  in this sense exactly when $v_k/u_k\to0$.
+
+[Theorem 8.1](../paper/short-rises.pdf#page=13) includes the analogous
+criterion for each $1\le j<m/2$. Lean proves sufficiency for $j=1$.
+The proof of necessity tests one sufficiently small fixed time on a
+subsequence. The radial curvature at the foot grows like $t^{-2}$
+in the logarithm while the edge slope stays bounded.
+
+[Theorem 8.2](../paper/short-rises.pdf#page=14) gives the first two
+terms of the time at which the whole interval acquires positive
+derivative, uniformly as $u,v/u\to0$ on a fixed edge. The leading
+time is the positive solution of
+$\alpha u/(2\sigma)+\kappa v/(A u\sigma^2)=1$. The next term
+is strictly negative. For $v=u^2$ the leading time is of order
+$\sqrt u$. For $v=u^3$ and smaller widths it is of order $u$.
+The best common width above a time cutoff also has a two-term
+expansion.
+
+For $n=4$, $k=11$ gives the exact ray used in
+[Proposition C.7](../paper/su-projections.pdf#page=42).
+[Proposition 8.3](../paper/short-rises.pdf#page=16) determines
+when the entire interval $[143/144,1]$ is strictly increasing.
+There is one threshold
+
+$$1.534821781936 < t_* < 1.534821781937.$$
+
+Strict increase holds for $t\ge t_*$. At equality the slope is
+zero at the left endpoint only. The shorter interval in Proposition C.7
+starts at $199/200$ and works from $t=3/2$.
 
 ## Reproduction
 
@@ -123,6 +179,9 @@ From the repository root, use Python 3.12 with python-flint 0.9.0.
 python verify/check_short_rises.py
 python verify/audit_short_rises.py
 python verify/check_edge_persistence.py
+python verify/check_ray_schedule.py
+python verify/check_su4_onset.py
+python verify/audit_su4_onset.py
 ```
 
 For the mathematical proofs in Lean, follow the
@@ -159,6 +218,28 @@ the Gaussian determinant in inverse time by raising a row power by
 two. It checks 12 endpoint sign changes and 60 positive time
 derivatives of the scaled slope. These are finite checks. They do
 not estimate the cutoff in Theorem 6.1.
+
+### Onset and width checks
+
+[The two-term test](../verify/check_ray_schedule.py) differentiates
+the Gaussian formula at 1,792-bit precision. There are 24 onset
+brackets from four edges, two displacements and three powers for
+the width. All use the second term in the predicted onset time.
+Eight more checks use the first two terms of the common width on
+the ray with $d=t$. They enclose the actual slopes at both ends
+of the predicted brackets. They provide sample signs only.
+
+For the **entire time axis** of Proposition 8.3 the
+[rational certificate](../verify/check_su4_onset.py) uses exact
+Vandermonde interpolation and the Python standard library.
+It retains 15 grouped energies, checks 32 coefficients and
+uses finite differences to control every higher coefficient.
+A decreasing geometric bound accounts for the tail. The
+[second calculation](../verify/audit_su4_onset.py) uses 118 groups,
+four Taylor estimates and a comparison with the two leading terms.
+They use the same image formula. The bracket is checked by interlacing,
+Jacobi–Trudi characters and the Gaussian determinant. Uniqueness
+in the late range follows from the moving minimum of Proposition C.7.
 
 ### Diagnostics
 
