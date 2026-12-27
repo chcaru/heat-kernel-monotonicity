@@ -5,7 +5,7 @@ The checks inspect values, not declaration signatures, imports or source text.
 They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
 replay and axiom reports see check_first_foot.py, check_matrix_heat.py,
-check_metric_heat.py and check_common_ray.py.
+check_metric_heat.py, check_common_ray.py and check_small_ranks.py.
 """
 
 from __future__ import annotations
@@ -209,8 +209,165 @@ CommonStatement.schedule CommonRay.time_terminal
 CommonStatement.schedule CommonRay.mix_terminal
 CommonStatement.schedule CommonRay.maximal
 CommonStatement.schedule CommonRay.Terminal.works
+DegreeStatement.main SmallRanks.main SmallRanks.degree SmallRanks.strict SmallRanks.Straight.strict SmallRanks.ray_strict
+DegreeStatement.at_time SmallRanks.degree
+DegreeStatement.any_solution SmallRanks.any_kernel MetricHeat.Kernel.unique
+SmallRanks.any_kernel SmallRanks.degree
+DegreeStatement.times DegreeStatement.at_time
+DegreeStatement.all_segments DegreeStatement.at_time
+DegreeStatement.all_segments SmallRanks.strict
+DegreeStatement.strict SmallRanks.strict
+DegreeStatement.midpoint SmallRanks.Halfway.unique SmallRanks.Halfway.diagonal SmallRanks.saturated
+DegreeStatement.midpoint SmallRanks.Halfway.reflect
+DegreeStatement.shape SmallRanks.Straight.shape SmallRanks.Straight.velocity SmallRanks.Straight.continuation
+DegreeStatement.shape SmallRanks.UnitInterval.restrict SmallRanks.UnitInterval.dist
+DegreeStatement.maximum SmallRanks.peak_strict
+DegreeStatement.diagonal SmallRanks.ray_strict
+SmallRanks.main MetricHeat.coordinates_exist
+SmallRanks.main MetricHeat.intrinsic_heat
+SmallRanks.main MetricHeat.Kernel.unique
+SmallRanks.main MetricHeat.rise
+SmallRanks.degree MetricHeat.rise
+SmallRanks.degree MetricHeat.Rising.failure
+SmallRanks.degree SmallRanks.decreasing SmallRanks.strict
+SmallRanks.degree SmallRanks.strict_implies
+SmallRanks.strict SmallRanks.UnitInterval.restrict
+SmallRanks.Straight.strict SmallRanks.Straight.shape SmallRanks.forced_width CommonRay.short_shift
+SmallRanks.forced_width CommonRay.has_width
+SmallRanks.forced_width SmallRanks.exact_cost CommonRay.arc_midpoint
+SmallRanks.exact_cost CommonRay.turn_minimizing
+SmallRanks.Straight.strict Weyl.density_conjugate
+SmallRanks.Straight.velocity CommonRay.intrinsic
+SmallRanks.Straight.continuation SmallRanks.fill_interval
+SmallRanks.Straight.continuation SmallRanks.Straight.half SmallRanks.Halfway.diagonal
+SmallRanks.Straight.continuation SmallRanks.propagate
+SmallRanks.Straight.continuation SmallRanks.Straight.extend SmallRanks.Halfway.reflect SmallRanks.Halfway.diagonal
+SmallRanks.Straight.extend SmallRanks.increment
+SmallRanks.Halfway.diagonal SmallRanks.column_bound SmallRanks.view_length CommonRay.intrinsic
+SmallRanks.column_bound Turns.HasLength.angle_bound
+SmallRanks.saturated SmallRanks.column_energy SmallRanks.angle_energy SmallRanks.triangle_angle SmallRanks.im_angle SmallRanks.cos_angle
+SmallRanks.saturated SmallRanks.column_diagonal Turns.unit_column
+SmallRanks.saturated SmallRanks.equal_phase SmallRanks.triangle_angle
+SmallRanks.saturated SmallRanks.angle_squared Turns.square_cost
+SmallRanks.ray_strict SmallRanks.analytic_diagonal MatrixHeat.analytic_path
+SmallRanks.analytic_diagonal Turns.exponential
+SmallRanks.ray_strict SmallRanks.peak_strict SmallRanks.heat_drop SmallRanks.product_heat MatrixHeat.heat_convolution
+SmallRanks.peak_strict SmallRanks.equal_pole SmallRanks.separates_poles SmallRanks.action_chi
+SmallRanks.equal_pole SmallRanks.bump_top MatrixHeat.gap_zero
+SmallRanks.equal_pole SmallRanks.bump_mode
+SmallRanks.ray_strict SmallRanks.ordered SmallRanks.pair_sorted SmallRanks.pair_radial SmallRanks.pair_order
+SmallRanks.ordered SmallRanks.triple_sorted SmallRanks.triple_radial SmallRanks.triple_order
+SmallRanks.ordered SmallRanks.unsort SmallRanks.diag_perm Weyl.density_conjugate
+SmallRanks.pair_order SmallRanks.pair_starter SmallRanks.pair_trace
+SmallRanks.pair_order SmallRanks.pair_reduction SmallRanks.pair_delta Geometric.sine_formula
+SmallRanks.pair_reduction SmallRanks.pair_separated SmallRanks.oscillation_angle
+SmallRanks.pair_order SmallRanks.gauge_two SmallRanks.flat_two SmallRanks.Flat.sine
+SmallRanks.pair_order SmallRanks.slice_order
+SmallRanks.triple_order SmallRanks.slice_order
+SmallRanks.triple_order SmallRanks.triple_reduction SmallRanks.triple_delta Geometric.sine_formula
+SmallRanks.triple_reduction SmallRanks.triple_separated SmallRanks.oscillation_angle
+SmallRanks.triple_order SmallRanks.mirror_density SmallRanks.diag_neg MatrixHeat.inversion
+SmallRanks.triple_order SmallRanks.triple_starter SmallRanks.triangle_cos
+SmallRanks.triple_starter SmallRanks.vertical
+SmallRanks.triple_starter SmallRanks.triple_trace
+SmallRanks.triple_order SmallRanks.gauge_three SmallRanks.hor_slope SmallRanks.ratio_diff
+SmallRanks.gauge_three SmallRanks.ver_slope SmallRanks.ratio_diff
+SmallRanks.gauge_three SmallRanks.deriv_three_x
+SmallRanks.gauge_three SmallRanks.deriv_three_y
+SmallRanks.gauge_three SmallRanks.strength_order
+SmallRanks.gauge_three SmallRanks.flat_three SmallRanks.Flat.sine
+SmallRanks.gauge_three SmallRanks.three_positive
+SmallRanks.gauge_three SmallRanks.three_zero
+SmallRanks.slice_order SmallRanks.point_source SmallRanks.detect SmallRanks.power_gap
+SmallRanks.detect SmallRanks.positive_integral
+SmallRanks.point_source SmallRanks.subtract_integrals
+SmallRanks.point_source SmallRanks.heat_at_one MatrixHeat.heat_symm
+SmallRanks.point_source SmallRanks.bump_top
+SmallRanks.slice_order SmallRanks.bump_mode MatrixHeat.Waves.pow
+SmallRanks.bump_mode MatrixHeat.peak_waves
+SmallRanks.bump_mode MatrixHeat.Waves.realize
+SmallRanks.slice_order SmallRanks.Starter.pow
+SmallRanks.slice_order SmallRanks.extend_test SmallRanks.Reduction.start_mode SmallRanks.Reduction.heat_mode SmallRanks.Separated.alt
+SmallRanks.Reduction.heat_mode MatrixHeat.chi_clear
+SmallRanks.Separated.alt Weyl.alternant_sum
+SmallRanks.Separated.alt Torus.casimir_permute
+SmallRanks.Separated.alt SmallRanks.Separated.mode
+SmallRanks.Reduction.start_mode SmallRanks.action_chi SmallRanks.real_class_mode MatrixHeat.chi_eigen
+SmallRanks.action_chi SmallRanks.eigen_mean MatrixHeat.average_deriv
+SmallRanks.eigen_mean MatrixHeat.haar_source
+SmallRanks.slice_order SmallRanks.Extension.evolution SmallRanks.Flat.even
+SmallRanks.slice_order SmallRanks.Evolution.along SmallRanks.Evolution.rectangle SmallRanks.Evolution.angular
+SmallRanks.Evolution.rectangle SmallRanks.line_le
+SmallRanks.Evolution.angular SmallRanks.Evolution.base SmallRanks.zero_even
+SmallRanks.Evolution.angular SmallRanks.nonpositive SmallRanks.attain SmallRanks.strip_compact
+SmallRanks.nonpositive SmallRanks.Top.horizontal SmallRanks.folded
+SmallRanks.nonpositive SmallRanks.Top.vertical SmallRanks.Top.maximum
+SmallRanks.Evolution.angular SmallRanks.defect_cont
+SmallRanks.Evolution.angular SmallRanks.Gauge.no_x SmallRanks.defect_comparison SmallRanks.compare
+SmallRanks.Evolution.angular SmallRanks.Gauge.no_y SmallRanks.defect_comparison
+SmallRanks.defect_comparison SmallRanks.Flat.subMultiple
+SmallRanks.compare SmallRanks.subtract_product SmallRanks.curvature Parabolic.rise
+SmallRanks.compare MatrixHeat.time_min
+SmallRanks.compare SmallRanks.Flat.heat SmallRanks.tone_t
+SmallRanks.Flat.heat SmallRanks.dx_tone SmallRanks.tone_x
+SmallRanks.Flat.heat SmallRanks.dy_tone SmallRanks.tone_y
+SmallRanks.Flat.heat SmallRanks.tone_twice
+DegreeStatement.convergence SmallRanks.local_criterion SmallRanks.LocalTest.centering SmallRanks.LocalTest.admissible SmallRanks.LocalTest.moment
+DegreeStatement.global_test SmallRanks.local_criterion
+DegreeStatement.maximal SmallRanks.absolute_criterion SmallRanks.LocalTest.admissible
+SmallRanks.absolute_criterion CommonRay.mixture_integrable
+SmallRanks.local_criterion SmallRanks.OffPole.localTest SmallRanks.approach Turns.same_phase
+SmallRanks.local_criterion SmallRanks.Centering.offPole SmallRanks.Centering.formula CommonRay.mixture_integrable
+SmallRanks.LocalTest.moment SmallRanks.early_gap SmallRanks.close_early CommonRay.upper_rate
+SmallRanks.close_early CommonRay.lower_rate
+SmallRanks.close_early SmallRanks.damp_zoom
+SmallRanks.LocalTest.moment SmallRanks.separate_at_infinity SmallRanks.compact_gap
+SmallRanks.separate_at_infinity CommonRay.group_cont
+SmallRanks.separate_at_infinity SmallRanks.scaled_gap CommonRay.group_difference
+SmallRanks.separate_at_infinity SmallRanks.scale_bound
+SmallRanks.separate_at_infinity SmallRanks.all_gaps CommonRay.either
+SmallRanks.all_gaps CommonRay.flat_limit
+SmallRanks.all_gaps SmallRanks.trace_gap
+SmallRanks.all_gaps MatrixHeat.gap_zero
+SmallRanks.all_gaps SmallRanks.peak_strict
+SmallRanks.LocalTest.moment SmallRanks.ConvergesAt.change_of_origin
+SmallRanks.LocalTest.moment SmallRanks.envelope_late
+DegreeStatement.mixtures SmallRanks.classify_local SmallRanks.classify_centered SmallRanks.classify_mixture
+SmallRanks.classify_local SmallRanks.LocalTest.centering
+SmallRanks.classify_local SmallRanks.Centering.offPole
+SmallRanks.classify_centered SmallRanks.Centering.formula
+SmallRanks.classify_centered SmallRanks.Classification.affine SmallRanks.StrictOff.affine SmallRanks.UnitInterval.away SmallRanks.UnitInterval.dist
+SmallRanks.Classification.affine CommonRay.Increases.affine
+SmallRanks.classify_mixture SmallRanks.classify SmallRanks.not_ordered
+SmallRanks.classify_mixture CommonRay.positive
+SmallRanks.classify_mixture SmallRanks.small_mixture CommonRay.negative_mean
+SmallRanks.small_mixture SmallRanks.strict
+SmallRanks.small_mixture CommonRay.mixture_integrable
+DegreeStatement.finite SmallRanks.classify_finite CommonRay.finite_admissible
+SmallRanks.classify_finite SmallRanks.classify_centered
+DegreeStatement.fractional SmallRanks.classify_power SmallRanks.classify_mixture
+SmallRanks.classify_power CommonRay.power_admissible
+SmallRanks.classify_power CommonRay.potential_eq
+DegreeStatement.green DegreeStatement.fractional
 """
 ROOTS = {
+    "DegreeStatement.main",
+    "DegreeStatement.at_time",
+    "DegreeStatement.any_solution",
+    "DegreeStatement.times",
+    "DegreeStatement.all_segments",
+    "DegreeStatement.strict",
+    "DegreeStatement.midpoint",
+    "DegreeStatement.shape",
+    "DegreeStatement.maximum",
+    "DegreeStatement.diagonal",
+    "DegreeStatement.convergence",
+    "DegreeStatement.global_test",
+    "DegreeStatement.maximal",
+    "DegreeStatement.mixtures",
+    "DegreeStatement.finite",
+    "DegreeStatement.fractional",
+    "DegreeStatement.green",
     "CommonStatement.main",
     "CommonStatement.short_time",
     "CommonStatement.criterion",
@@ -248,7 +405,8 @@ ROOTS = {
 
 
 def name(x: str) -> str:
-    if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.", "CommonStatement.")):
+    if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.",
+                     "CommonStatement.", "DegreeStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -311,12 +469,13 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "CommonRay").strip().splitlines()[-1])
+    print(run("lake", "build", "SmallRanks").strip().splitlines()[-1])
     edges = paths()
     groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": [],
-              "CommonStatement": []}
+              "CommonStatement": [], "DegreeStatement": []}
     for a, b in edges:
         reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "DegreeStatement" if a.startswith(("DegreeStatement.", "SmallRanks.")) else
                   "CommonStatement" if a.startswith(("CommonStatement.", "CommonRay.")) else
                   "MetricStatement" if a.startswith(("MetricStatement.", "MetricHeat.")) else
                   "KernelStatement")
