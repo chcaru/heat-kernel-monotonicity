@@ -2072,8 +2072,10 @@ The central transition and critical orbits in degrees five through
 Appendix~\ref{app:high}. Run
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/verify/check_su_center.py}{\texttt{check\_su\_center.py}}
 with the same dependencies as the edge calculation.
-\path{verify/check_printed_tables.py} compares both outputs with
-the text.
+The program \path{verify/check_printed_tables.py} at
+revision \texttt{81b85155e1c6} compares the printed entries
+with the inputs. Passing \texttt{--logs} with the directory of
+all saved logs also checks the two computations.
 
 The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/lean/HeatKernel.lean}{Lean~4 source}
 checks the zero sum, lattice inequalities, sign and padding in

@@ -4048,12 +4048,46 @@ locally uniformly for $a\ne x$, for every integer $q\ge0$.
 
 \section*{Scope and checks}
 
-The proofs use Lean and mathlib 4.32.2. The accompanying
-revision \texttt{75b6cf629690} includes the matrix proof of
-\texttt{0ba7b13fb840} and its Riemannian formulation. The project is at
+The formal proofs use Lean and mathlib 4.32.2. Revision
+\texttt{0e4c3f6719fe} contains the statements, proofs and checks at
 \begin{center}
 \url{https://github.com/chcaru/heat-kernel-monotonicity/}
 \end{center}
+The file \path{submission/ReviewQuestions.lean} imports only
+mathlib. Its first question starts with ordinary derivatives of Gaussian
+sums. For comparison with \eqref{eq:det}, set
+$c_m=\pi^{m(m-1)/2}\prod_{r=0}^{m-1}r!$. The two determinants
+in that file are
+\[
+ \texttt{lower}=c_m H(-e^x),\qquad
+ \texttt{middle}=c_m\sin^m(\pi D)e^{Dx}A(e^x).
+\]
+Indeed, reversing both axes of the transposed matrix preserves
+its determinant. Taylor expansion at the repeated turn gives
+the factorials, and the sine factors contribute the powers of
+$\pi$. The extra $e^{Dx}$ comes from using $e^{(k+y_i)x}$
+in each column. The file expands the second determinant in
+$e^{(k+D)x}$. The common factor in its coefficients cancels in
+\eqref{eq:law}. Even among summable signed masses of total one,
+the differentiated tails determine a unique law. Its positivity,
+integrability and the strict inequality in \eqref{eq:main} are conclusions.
+
+The second question defines distance by minimizing the integral of
+Frobenius speed over $C^1$ curves. It asks for attainment and the unique classical heat
+kernel for Haar probability. The generator sums ordinary second
+derivatives along $g\exp(sX)$ over any orthonormal basis of
+traceless skew-Hermitian matrices. The initial condition uses all
+continuous test functions. The kernel must decrease strictly on
+every isometric interval from the pole exactly in degrees two
+and three. In degree at
+least four it asks for one rising interval valid at every pole for
+all $t\ge\tau$, given any $\tau>0$. A third statement connects the
+two questions by \eqref{eq:physical} at $j=1$. It puts the
+exceptional diagonal entry first. This permutation has no effect
+on the heat value. The proofs in \path{submission/ReviewAnswers.lean}
+are \texttt{Winding.answer}, \texttt{Geodesic.answer} and
+\texttt{Geodesic.link} in the namespace \texttt{Review}.
+
 Start with \texttt{FirstFootStatement.conclusion}
 and \texttt{MetricStatement.main}. The following files in
 \texttt{lean/} expand the statements used at successive steps.
@@ -4113,26 +4147,28 @@ Appendix~\ref{sec:sharpmargin} are outside the formal proof.
 After fetching the mathlib cache as in \path{lean/README.md},
 run the following checks from the project root.
 \begin{verbatim}
+python submission/check_questions.py --fresh
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
 python verify/check_metric_heat.py --fresh
 python verify/check_proof_paths.py
 \end{verbatim}
-The first checks 2,615 named results and 85 reader statements.
-The second adds 279 named results and 14 reader statements.
-The third adds 145 named results and 11 reader statements. Its
-dependency check walks the kernel expressions starting at all
-10,526 declarations in the three libraries, including private
-and generated ones. The only axioms reached are propositional
-extensionality, classical choice and quotient soundness. The
-option \texttt{--fresh} also replays each library and its imports
-in an empty Lean environment. The last command checks direct
-references in the proof terms, including the route from the
-geodesic theorem back to the mean bound.
+The first command compiles the questions with the project
+removed from the import path, then loads the proofs and checks
+the answers. The second command checks 2,615 named results and
+85 reader statements. The third adds 279 results and 14 reader
+statements, the fourth 145 and 11. The dependency check through \texttt{MetricHeat}
+walks the kernel expressions starting at all 10,526 declarations,
+including private and generated ones. The only axioms reached
+are propositional extensionality, classical choice and quotient
+soundness. The option \texttt{--fresh} also replays the named
+module and its imports in an empty Lean environment. The last
+command checks direct references in the proof terms, including
+the route from the geodesic theorem back to the mean bound.
 For a further check, \path{verify/EXTERNAL.md} describes the
-replay of all fourteen reader files with Lean4Lean and the
-export of their proofs and the three libraries to the Rust
-type checker Nanoda.
+replay with Lean4Lean and the export to the Rust type checker
+Nanoda. This includes all nineteen reader files in the eight
+libraries of the full project, fourteen of them listed above.
 
 Scripts in \texttt{verify/} check the probabilities, adjacent minor, mixed derivative,
 \eqref{eq:split}, phases, residues, drift, folded weights, blocks
