@@ -48,7 +48,11 @@ and those normal to it are of order at most $t^3$. We determine
 the sharp leading terms of the largest logarithmic radial derivative
 and the largest logarithmic gain. On $\SU(n)$ for $n\ge4$ these
 have orders $t$ and $t^4$. In high degree the two extrema select
-different faces.
+different faces. On the same groups a nonempty set of times
+admits one ray with a common interval of increase exactly when
+the times are bounded away from zero. For rays ending on an
+edge between consecutive nonidentity central vertices, every
+sufficiently early rise persists at all later times.
 \end{abstract}
 \maketitle
 
@@ -71,7 +75,9 @@ This precludes even a finite list of fixed paths witnessing failures
 down to time zero. Nevertheless, on $\SU(n)$ with $n\ge4$ there
 are failures at every positive time \cite{CG}. We determine
 where all small-time failures lie and how large they can be.
-The proof below is independent of that all-time result.
+The short-time proofs in Sections~2--5 are independent of that
+all-time result. Section~\ref{sec:persist} combines them with a
+sign theorem for all times to study persistence and positive mixtures.
 The distinction is already visible in degree four. To keep
 seeing a rise as the time tends to zero, one must vary the
 direction. Even in an optimal direction the interval of increase
@@ -595,6 +601,182 @@ uses two shells and finite differences as diagnostics only.
 The finite test is a small-time result. No cutoff uniform in
 degree is asserted. The connected midpoint orbit is essential to
 the argument as given. Quotients can have several competing orbits.
+
+\section{One ray for an interval of times}\label{sec:persist}
+
+We now combine the small-time estimates with the all-time sign
+from \cite{PR}. Keep $n\ge4$, set $m=n-1$ and take an integer
+$1\le j<m/2$. With $a=(j+D)/n$ write
+\[
+ y(D)=2\pi\big(\underbrace{a-1,\ldots,a-1}_{j},
+      \underbrace{a,\ldots,a}_{m-j},a-D\big),\qquad 0\le D\le 1.
+\]
+This is one closed edge of $\cP$. Its interior foot is $q=y(j/m)$.
+Write $B=B_q$, $b=|B|^2>0$. By the calculation of
+\eqref{eq:constants}, $\ip{B}{y'}=-m h(j/m)<0$. In particular
+$y=q+dB$ with small $d>0$ lies on the edge.
+Put $f_t(r,y)=G_t(ry)$, with primes denoting derivatives in $r$.
+In this section we take Haar probability and write
+$\lambda=(n^2-1)/n$ for the spectral gap.
+
+\begin{theorem}\label{thm:pers}
+For all sufficiently small $\tau>0$, for every $y$ on this edge
+and $0<r\le1$,
+\[
+ f'_\tau(r,y)>0\quad\Longrightarrow\quad f'_t(r,y)>0
+                   \quad\text{for all }t\ge\tau .
+\]
+For each sufficiently small $d>0$ the ray ending at $q+dB$
+has a rise exactly at times $t>\tau_d$, where
+$\tau_d=d/2+O(d^2)$. Let $W(\tau)$ be the supremum of the lengths
+$0<w\le1$ for which a single endpoint on the edge gives $f'_t(r,y)>0$
+for every $1-w<r<1$ and every $t\ge\tau$. Then
+\[
+ W(\tau)>0\quad(\tau>0),\qquad
+ W(\tau)\sim\frac{b}{2\kappa_q}\,\tau^3\quad(\tau\downarrow0).
+\]
+\end{theorem}
+
+\begin{proof}
+We record the time regularity used below. In \eqref{eq:face} the
+$O(t)$ remainder has bounded time derivative, also after one
+tangential derivative. In \eqref{eq:blow} the error is $O(t)$
+through three $w$ derivatives and each of these errors has
+bounded time derivative at fixed $p,w$. Indeed the extra exponential
+in the midpoint proof is smooth down to $t=0$ by the integral
+formula for a first difference. After factoring out the minimum
+exponential at $p$ and the Gaussian power of $t$, the normal
+integral is a fixed Gaussian average of a smooth amplitude at
+normal coordinate $\sqrt t\,z$. Its time derivative is bounded.
+The apparent $t^{-1/2}$ term integrates to zero after replacing
+the normal gradient by its value at zero, and the difference is
+$O(\sqrt t\,|z|)$. Cutoffs away from zero give exponentially small
+errors. The differentiated remainder bounds for the two half
+kernels follow from \cite[Theorems 1.1 and 3.5]{L}. The leading
+averages are bounded away from zero on compact parameter sets,
+so the same argument applies after taking logarithms.
+
+The only other feet on the edge are its endpoints, where
+$T=\{0\}$ and the tangential gradients vanish. Thus any
+rise at time $\tau$ has $y=q+dB$, $d=O(\tau)$ and
+$f'_\tau(1,y)>0$ by Sections~3 and 4. At the endpoint
+\begin{equation}\label{eq:edge-time}
+ f'_t(1,y)
+ =d\left[-\frac{db}{2t}+
+        \ip{B}{\nabla_T\log A_q(q+dB)}+O(t)\right].
+\end{equation}
+The middle term is $b+O(|d|)$. Hence $0<d\le(2+O(\tau))\tau$,
+and \eqref{eq:gain} gives $0\le v=1-r\le C\tau^2d$
+whenever $f'_\tau(r,y)>0$.
+
+Fix $y,r$ in this range. For $\tau\le t\le t_0$, with $t_0$
+small and fixed, the endpoint estimate gives
+\[
+ \partial_t\big(t^2 f'_t(1,y)\big)
+      =d\big[b(2t-d/2)+O(t^2)\big].
+\]
+For $0\le u\le v$ one has
+$\partial_t(t^2 f''_t(1-u,y))=O(1)$.
+Indeed $t^2 f''_t$ is the $w$ Hessian in \eqref{eq:blow}
+evaluated on $(y,y)$ at $p=y$, $w=-uy/t$, and
+$|\partial_t w|=O(d)$. Integrating in $u$ costs $O(t^2d)$.
+Thus $\partial_t(t^2 f'_t(r,y))>0$ on this time range.
+
+For $t\ge t_0$ the family $e^{\lambda t}(K_t-1)$ on the flat extends continuously
+in $C^2$ to $t=\infty$, with limit $2n\sum_i\cos x_i$.
+Indeed the defining representation and its dual are the only
+first modes. The remaining character series with two derivatives
+converges uniformly for $t\ge t_0$ by the quadratic Casimir and
+polynomial dimension bounds of \cite{CG}.
+At $q$ the derivative in direction $B$ is positive for each finite
+$t$ by \cite[Theorem 1.1]{PR}, since $B$ points toward decreasing
+$D$. At infinity the derivative in $D$ is
+$-4\pi m\sin(2\pi j/m)<0$, giving the same strict sign in $B$.
+By compactness the normalized derivative in $B$ is bounded below
+by a positive constant near $q$. At $y$ the radial derivative
+is $d$ times this derivative, by reflection symmetry. Moving to
+$r$ costs at most $C v=O(\tau^2d)$ by the uniform Hessian bound.
+This proves persistence.
+
+For fixed small $d>0$ the bracket in \eqref{eq:edge-time} is
+negative for $t\le d/3$ and positive at $t=d$. On $[d/3,d]$
+its time derivative is $db/(2t^2)+O(1)>0$. Thus its unique
+zero there is $\tau_d=d/2+O(d^2)$. Section~4 rules out earlier
+rises and persistence covers every later time. Finally the
+largest terminal width at time $\tau$ alone is asymptotic to
+$\tau^3 b/(2\kappa_q)$ by \eqref{eq:gain} and
+\eqref{eq:edge-time}, taking $d=\tau$ for the lower bound.
+Persistence gives the same supremum for all $t\ge\tau$.
+Monotonicity of $W$ gives positivity for every cutoff.
+\end{proof}
+
+Inversion gives the same conclusion for $m/2<j<m$.
+When $2j=m$, inversion and a permutation fix the foot and
+reverse the edge, forcing $b_q(t)=0$. Section~3 and the
+terminal interval property of Section~4 then rule out every
+short-time rise on rays ending on that edge.
+
+In particular, on $\SU(n)$, $n\ge4$, a nonempty set of positive times admits one
+minimizing ray with a common open interval of increase exactly
+when its infimum is positive. Necessity follows from
+Theorem~\ref{thm:fixed}. A countable list of rays covers all times
+by using cutoffs $1/k$, whereas no finite list can do so.
+
+\begin{corollary}\label{cor:mix}
+Let $\nu$ be a nonzero positive Borel measure on $(0,\infty)$
+with $\int_0^1 t^N\,d\nu(t)+\int_1^\infty e^{-\lambda t}\,d\nu(t)
+<\infty$ for some $N\ge0$. Off the pole define
+\[
+ H(x)=\int_0^\infty
+  \big(K_t(o,x)-\mathbf 1_{[1,\infty)}(t)\big)\,d\nu(t).
+\]
+Then $H$ increases on an open interval of a minimizing ray.
+\end{corollary}
+\begin{proof}
+On compact subsets off the pole the Gaussian estimate of
+\cite[Theorem 3.5]{L} gives decay faster than every power
+at zero, also for first derivatives. The first-mode estimate
+controls the other end. Thus we can integrate the derivative
+in $B$ at $q$. It is strictly positive at every time, so the
+same holds for $H$ there. By the same affine reflections the
+radial derivative at $q+dB$ is positive for small $d>0$.
+Continuity gives an interval strictly before the cut.
+\end{proof}
+
+This includes every finite positive mixture, even with times
+approaching zero. Taking $d\nu=t^{\beta-1}dt/\Gamma(\beta)$,
+$\beta>0$, gives, up to an additive constant, the kernel of
+$(-\Delta)^{-\beta}$ on the orthogonal complement of the constants.
+Indeed replacing the subtraction by $1$ for all times changes
+only a finite constant, and integration on each positive
+eigenspace gives its eigenvalue to the power $-\beta$.
+In particular the Green kernel itself rises.
+
+\subsection{Checking the time derivative}
+Here is a separate numerical test of the scaling in
+Theorem~\ref{thm:pers}. Use
+$(n,j)=(4,1),(6,1),(6,2),(8,3)$ and
+$d=1/100,1/500,1/2500$. Round the last turn of $q+dB$,
+namely $dm h(j/m)/(4\pi^2)$, down to a multiple of $10^{-60}$,
+recovering the other turns by zero sum and unit spread. Write
+$w$ for $d^3 b/(2\kappa_q)$ rounded down the same way.
+For all twelve rays the endpoint slope is negative at
+$t=d(1-8d)/2$ and positive at $t=d(1+8d)/2$. At the single radius
+$r=1-w/2$, the values of $f'_t/(db)$ at $t=d/2,d,2d$ respectively
+lie within $15d$ of $-1,1/4,11/16$. At all five samples per ray,
+\[
+ \partial_t(t^2 f'_t)>0,\qquad
+ \left|\frac{\partial_t(t^2 f'_t)}{d^2 b}
+             -\left(\frac{2t}{d}-\frac12\right)\right|<15d .
+\]
+These finite checks in \path{verify/check_edge_persistence.py}
+(revision \texttt{451a3e7d7446}) use the method of Section~5.2 with
+winding $-j$.
+For the negative derivative in $\pi^2/t$ raise one row power
+by two and sum. Only the top two powers survive, since all
+other choices give a duplicate row. This also works after the
+column differentiation, and the sine denominator is independent
+of time. The checks give signs at the stated points only.
 
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,

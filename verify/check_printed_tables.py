@@ -80,6 +80,41 @@ def degree_four(logs):
         print("Both SU(4) minimum brackets and the independent strip count agree")
 
 
+def short_rises(logs):
+    from check_edge_persistence import EDGES, ERROR, SCALES, WINDOW
+
+    paper = read(ROOT / "paper/short-rises.tex")
+    part = paper.split(r"\subsection{Checking the time derivative}", 1)[1]
+    edges = ",".join(f"({n},{j})" for n, j in EDGES)
+    scales = ",".join(f"1/{k}" for k in SCALES)
+    check(f"(n,j)={edges}" in part and f"d={scales}" in part, "persistence inputs")
+    check(all(f"d(1{s}{WINDOW}d)/2" in part for s in "-+"), "onset interval")
+    check(f"<{ERROR}d" in part and f"within ${ERROR}d$" in part, "persistence errors")
+    if not logs:
+        return
+    early = read(logs / "check_short_rises.log")
+    pers = read(logs / "check_edge_persistence.log")
+    audit = read(logs / "audit_short_rises.log")
+    results = read(ROOT / "results/short-rises.md")
+    for run, data, names, count in (
+        (early, paper.split(r"\section{One ray", 1)[0], (4, 6, 8), 15),
+        (pers, part, (4, 6, 8), 12),
+    ):
+        rows = [tuple(map(int, g)) for g in
+                re.findall(r"^(\d+) (\d+) (\d+) endpoint ", run, re.M)]
+        pairs = [tuple(map(int, g)) for g in
+                 re.findall(r"\((\d+),(\d+)\)", data.split("$(n,", 1)[1].split("$", 1)[0])]
+        check(sorted(set(n for n, _ in pairs)) == list(names), "sample degrees")
+        check(len(rows) == count and rows == [(n, j, k) for n, j in pairs for k in SCALES],
+              "short-time sample list")
+    check("12 endpoint sign changes and 60 positive time derivatives" in pers,
+          "persistence derivatives")
+    checks = re.findall(r"^degree / maximizing m for slope and gain (\d+) (\d+) (\d+)", audit, re.M)
+    check(len(checks) == 5 and all(f"| {n} | {i} | {j} |" in results for n, i, j in checks),
+          "short-time extremal faces")
+    print("Short-time checks agree for 15 brackets, 60 time derivatives and five face maxima")
+
+
 def su(logs):
     center = read(ROOT / "results/su-center.md")
     edge = read(ROOT / "results/su-edge.md")
@@ -405,6 +440,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     isolated(args.logs)
     degree_four(args.logs)
+    short_rises(args.logs)
     su(args.logs)
     type_c3(args.logs)
     early_c3(args.logs)

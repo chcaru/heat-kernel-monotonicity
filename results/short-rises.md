@@ -18,9 +18,12 @@ Several competing orbits can occur on a quotient.
   face of the minimizing polytope in a maximal flat and keep it if
   it lies in the relative interior. At each such point take the
   gradient of the log density tangent to the face.
-* On SU(n), n ≥ 4, the [first projection](su-projections.md) gives a way to
-  find a rising path at every time. The path must be allowed to
-  change. The all-time proof and the short-time paper are independent.
+* **Fix a set of times.** On SU(n), n ≥ 4, one shortest ray has a
+  common interval of strict increase at all times in a nonempty set
+  if and only if its infimum is positive. A countable list of rays
+  suffices to witness all failures. A finite list cannot do so.
+  Sections 2–5 give the short-time proofs independently. Section 6
+  combines these with the [sign on central edges](su-projections.md).
 
 The geometric argument uses a midpoint integral and convexity after
 adding a quadratic in directions normal to the face. Section 3
@@ -51,6 +54,26 @@ As n increases the fractions tend respectively to 1/2 and 2/3.
 No joint estimate in n and t is claimed. Section 5.1 gives a single
 construction with m = 3 valid in every degree from four onward.
 
+## Persistence on central edges
+
+Let m = n − 1 and fix an edge with 1 ≤ j < m/2, its perpendicular
+foot q and the limiting tangent gradient B. Write b = |B|².
+Theorem 6.1 gives more than a single ray working above a cutoff.
+For all sufficiently small τ, every point with positive radial
+derivative at time τ on a ray ending on the edge keeps that sign
+for every t ≥ τ. The best common terminal width in the parametrization
+from 0 to 1 is asymptotic to bτ³/(2κ_q). The ray ending at q + dB,
+for small positive d, starts to exhibit a rise at a single threshold
+d/2 + O(d²). At the threshold itself the endpoint slope is zero.
+
+The time derivative argument uses the Gaussian expansion near
+the midpoint orbit. Multiplying the logarithmic slope by t² makes
+the time derivative positive in the small region where a rise can
+occur. For later times, the strict sign at the foot and the first
+eigenspace give a uniform lower bound after spectral rescaling.
+Corollary 6.2 integrates the same sign. It covers positive mixtures
+with times tending to zero and the Green kernel off its pole.
+
 ## Reproduction
 
 From the repository root, use Python 3.12 with python-flint 0.9.0.
@@ -58,6 +81,7 @@ From the repository root, use Python 3.12 with python-flint 0.9.0.
 ```
 python verify/check_short_rises.py
 python verify/audit_short_rises.py
+python verify/check_edge_persistence.py
 ```
 
 ### Enclosures on rational rays
@@ -80,9 +104,20 @@ modulo one. At that point symmetry permits replacing each velocity
 by the average over its cluster. Within every cluster only the
 highest derivative column contributes to the numerator derivative.
 
+### Time derivatives on fixed rays
+
+The [Section 6.1 check](../verify/check_edge_persistence.py) uses
+the same Gaussian tail estimates on twelve rational rays, including
+j = 2 and j = 3. There are two samples at the endpoint and three
+at one fixed interior radius on each ray. The program differentiates
+the Gaussian determinant in inverse time by raising a row power by
+two. It checks 12 endpoint sign changes and 60 positive time
+derivatives of the scaled slope. These are finite checks. They do
+not estimate the cutoff in Theorem 6.1.
+
 ### Diagnostics
 
-The second program enumerates 22,349 multiplicity patterns for degrees
+The diagnostic program enumerates 22,349 multiplicity patterns for degrees
 4 through 64. It sums angle derivatives and uses diagonal covariances
 of a random projector to check both leading maxima in Theorem 5.1.
 
