@@ -290,6 +290,86 @@ def type_c3(logs):
     )
 
 
+def early_c3(logs):
+    from check_c3 import cases
+    from check_c3_bounds import TABLE
+    from check_c3_early import LIMIT
+
+    paper = read(ROOT / "paper/psp3.tex")
+    bounds = paper.split(r"\label{eq:threeest}", 1)[1].split(r"\end{array}", 1)[0]
+    generated = paper.split(r"\text{generated}&\text{retained}", 1)[1].split(
+        r"\end{array}", 1
+    )[0]
+    kinds = [
+        r"\mathrm{CI}",
+        r"\mathrm{AIII}",
+        r"\text{group}",
+        r"\mathrm{DIII}",
+        r"\mathrm{CII}",
+        r"\mathrm{EVII}",
+    ]
+    expected = [tuple(map(str, row)) for row in TABLE]
+    counts = []
+
+    def row(name, source):
+        matches = [
+            line.strip().rstrip("\\").split("&")[1:]
+            for line in source.splitlines()
+            if line.strip().startswith(name + "&")
+        ]
+        check(len(matches) == 1, f"missing or repeated {name}")
+        return matches[0]
+
+    for name, values in zip(kinds, expected, strict=True):
+        check(row(name, bounds) == list(values[2:]), "three-value constants " + name)
+        counts.append((*values[:2], *row(name, generated)))
+    check([(r[0], r[1]) for r in TABLE] == [tuple(r[:2]) for r in cases], "C3 order")
+    check(f"$N={LIMIT}$" in paper and "$" + str(LIMIT + 1) + "$" in paper, "C3 degree")
+    check(sum(int(r[3]) for r in counts) == 1707225, "C3 weight count")
+    print("Early C3 degree, six derivative bounds and 1,707,225 retained weights agree")
+    if not logs:
+        return
+    constants = read(logs / "check_c3_bounds.log")
+    main = read(logs / "check_c3_early.log")
+    audit = read(logs / "audit_c3_early.log")
+    check(
+        [
+            tuple(line.split()[1:6])
+            for line in constants.splitlines()
+            if line.startswith("Bounds ")
+        ]
+        == expected,
+        "short-time numbers",
+    )
+    observed = re.findall(
+        r"^C3 (\d) (\d) generated (\d+) retained (\d+) compared (\d+) negative (\d+)",
+        main,
+        re.M,
+    )
+    check([r[:4] for r in observed] == counts, "Pieri weight counts")
+    check(
+        sum(int(r[4]) for r in observed) == 2543
+        and all(int(r[5]) == LIMIT + 1 for r in observed),
+        "Pieri comparisons",
+    )
+    other = re.findall(r"^Adjoint (\d) (\d) retained (\d+) negative (\d+)", audit, re.M)
+    check(
+        other == [(r[0], r[1], r[3], str(LIMIT + 1)) for r in counts],
+        "second sign calculation",
+    )
+
+    def fingerprints(s):
+        return re.findall(r"^Spectrum (\d) (\d) ([0-9a-f]{64})\s*$", s, re.M)
+
+    entries = fingerprints(main)
+    check(
+        [r[:2] for r in entries] == [v[:2] for v in expected]
+        and entries == fingerprints(audit),
+        "mismatched exact Q[sqrt(2)] spectra",
+    )
+    print("Both Pieri calculations agree on all six spectra and 216,006 strict signs")
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--logs", type=Path)
@@ -297,3 +377,4 @@ if __name__ == "__main__":
     isolated(args.logs)
     su(args.logs)
     type_c3(args.logs)
+    early_c3(args.logs)

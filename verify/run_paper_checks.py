@@ -62,7 +62,16 @@ CHECKS = {
     ),
     "flat-surfaces": ("audit_flat_surfaces", "check_flat_surfaces"),
     "short-rises": ("check_short_rises", "audit_short_rises"),
-    "psp3": ("check_psp3", "audit_psp3", "check_c3", "audit_c3", "audit_c3_signs"),
+    "psp3": (
+        "check_psp3",
+        "audit_psp3",
+        "check_c3",
+        "audit_c3",
+        "audit_c3_signs",
+        "check_c3_bounds",
+        "check_c3_early",
+        "audit_c3_early",
+    ),
 }
 
 

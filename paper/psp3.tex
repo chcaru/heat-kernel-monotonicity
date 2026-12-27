@@ -1,6 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\R}{\mathbb R}
 \newcommand{\dd}{\partial}
@@ -16,34 +17,35 @@
 \newcommand{\spa}{\mathfrak{sp}}
 \newcommand{\un}{\mathfrak u}
 \newcommand{\one}{\mathbf 1}
-\hypersetup{pdftitle={Isolated times of geodesic heat kernel decrease in type C3},pdfauthor={Chris Caruso}}
+\hypersetup{pdftitle={A unique time of geodesic heat kernel decrease on adjoint spaces of type C3},pdfauthor={Chris Caruso}}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
 \subjclass[2020]{Primary 58J35, 53C35. Secondary 22E30, 58E05, 65G30}
-\keywords{Heat kernel, geodesic monotonicity, compact simple Lie group, cut locus, Morse--Bott function, interval arithmetic}
+\keywords{Heat kernel, geodesic monotonicity, compact simple Lie group, cut locus, spherical polynomials, interval arithmetic}
 \date{December 2026}
 \thanks{AI generated the arguments, text and accompanying verification code.
 This preprint has not undergone independent peer review.}
-\title[Isolated times of geodesic heat kernel decrease]{Isolated times of geodesic heat kernel decrease\\
-in type $C_3$}
+\title[One time of heat kernel decrease in adjoint type $C_3$]{A unique time of geodesic heat kernel decrease\\
+on adjoint spaces of type $C_3$}
 \begin{document}
 \begin{abstract}
-Each of the six irreducible adjoint compact symmetric spaces of
-restricted type $C_3$ has an isolated time of strict geodesic
-heat kernel decrease. We locate the last such time in each case.
-On the compact simple Lie group $\Sp(3)/\{\pm I\}$ there is exactly
-one positive time at which the heat kernel decreases along every
-minimizing geodesic from its pole. At every other time one of two
-fixed paths to a common cut point has a rise just before the endpoint.
-Thus an isolated time can occur on an irreducible symmetric space.
-The proof isolates a simple zero of a character sum and certifies a
-spatial inequality throughout the closed domain of shortest logarithms.
-At the exceptional time the heat kernel is Morse--Bott with five
-critical conjugacy classes. A saddle crosses the cut there. For nearby
-times the largest density increase ends at the crossing point up to
-conjugacy. Its leading quadratic coefficient drops by a factor between
-$12.4$ and $12.5$ as the maximizing path switches.
+On every irreducible adjoint compact symmetric space of restricted
+type $C_3$ there is exactly one positive time at which the heat
+kernel decreases along every minimizing geodesic from its pole.
+At this time the decrease is strict. At every other time one of two
+fixed segments to a common cut point has a rise just before the
+endpoint. The six cases include the compact simple Lie group
+$\Sp(3)/\{\pm I\}$ and the exceptional space of type EVII.
+We locate all six times. At each of them the heat kernel is
+Morse--Bott with five critical isotropy orbits. A saddle crosses
+the cut there. Two equal-length lifts of the cut point compete
+at short times. Only one is conjugate to the pole. We compare
+their contributions using the radial heat equation. A recurrence
+for spherical polynomials and sign certificates isolate the
+only zero of the relevant derivative. A separate spatial test
+verifies the inequality throughout the closed domain of shortest
+logarithms at that zero.
 \end{abstract}
 \maketitle
 
@@ -100,11 +102,14 @@ and subdivision method as in \cite[Section 4]{I}, now with coupled
 type $C_3$ characters. Two programs check the group inequalities.
 Sections~\ref{crit} and \ref{rise} describe the motion of a critical
 class and locate the largest rise in the density.
-Theorem~\ref{adj} extends the crossing and the five critical
-orbits to every adjoint space of restricted type $C_3$, including
-the exceptional space of type EVII. For these five additional
-spaces the proof determines the last good time and leaves open
-the possibility of earlier ones.
+Theorem~\ref{adj} proves the same uniqueness of the good time
+on every adjoint space of restricted type $C_3$, including the
+exceptional space of type EVII. It also gives five critical orbits
+and the same change of maximizing path. The new short-time issue is
+that the alternating Gaussian formula for a group does not extend
+directly to these multiplicities. We compare two lifts using upper
+and lower solutions of the radial heat equation. A short recurrence
+at one point then makes a large spectral calculation possible.
 
 \section{Minimizing logarithms and the two paths}\label{paths}
 
@@ -155,7 +160,53 @@ $\pi(E-\one)$ have the same endpoint in $G$ and the latter has
 ordered absolute angles $\pi D$. Both are shortest, and their
 distinct terminal velocities make the point a cut point.
 Thus $S(t)=0$ is necessary. A positive endpoint derivative gives
-a rise on an open subinterval before the cut.
+a rise on an open subinterval before the cut. Figure~\ref{fig:paths}
+shows both paths and the signs proved below.
+
+\begin{figure}[tbp]
+\centering
+\definecolor{firstpath}{RGB}{158,64,28}
+\definecolor{secondpath}{RGB}{22,77,118}
+\begin{minipage}[c]{.41\textwidth}
+\centering
+\begin{tikzpicture}[line join=round,font=\small]
+ \coordinate (O) at (0,0);
+ \coordinate (U) at (1.93,.68236);
+ \coordinate (V) at (0,-2.04708);
+ \filldraw[fill=secondpath!4,draw=black!65]
+   (U)--(0,2.04708)--(-1.93,.68236)--(-1.93,-.68236)
+      --(V)--(1.93,-.68236)--cycle;
+ \draw[thin,densely dashed,black!50] (-1.93,0)--(1.93,0) (O)--(0,2.04708);
+ \draw[very thick,secondpath,->] (O)--(U);
+ \draw[very thick,firstpath,->] (O)--(V);
+ \fill (O) circle (1.4pt) node[above left] {$0$};
+ \fill[secondpath] (U) circle (1.5pt) node[above right] {$E$};
+ \fill[firstpath] (V) circle (1.5pt) node[below] {$E-\one$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\textwidth}
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Time & $t<\tau$ & $t=\tau$ & $t>\tau$\\
+\midrule
+$S(t)$ & $-$ & $0$ & $+$\\
+\textcolor{secondpath}{$J_t(E)$} & $-$ & $0$ & $+$\\
+\textcolor{firstpath}{$J_t(D)$} & $+$ & $0$ & $-$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\(\displaystyle J_t(D)=-3J_t(E).\)
+\end{minipage}
+\caption{Two shortest paths to one point. The section
+$x=(u,v,v)$ is drawn in coordinates $(u,\sqrt2 v)$ before taking
+ordered absolute values. It satisfies $|u|\le1$, $|u|+2|v|\le3/2$.
+The lower endpoint represents $D$. The signs apply to each of the
+six spaces at its own crossing time $\tau$.}
+\label{fig:paths}
+\end{figure}
 
 \section{A short-time sign at a singular point}\label{short}
 
@@ -705,9 +756,11 @@ Lemma~\ref{data} give both formulas and the claimed ratio.
 The accompanying \path{verify/} directory and
 \path{results/psp3.md} come from the
 \href{https://github.com/chcaru/heat-kernel-monotonicity/}{project repository}
-(revision \texttt{0ba7b13fb840}).
-Run from its root with Python 3.12 and \texttt{python-flint} 0.9.0
-for the first command. The second uses only the standard library.
+(revision \texttt{765e7b03a046}).
+Run from its root with Python 3.12 and the packages in
+\path{verify/requirements-papers.txt}, including
+\texttt{python-flint} 0.9.0 and \texttt{sympy} 1.14.0.
+The second command uses only the standard library.
 \begin{verbatim}
 python verify/check_psp3.py
 python verify/audit_psp3.py
@@ -797,7 +850,7 @@ The second cover closes $747$ cells at depth at most $23$.
 It also checks the level and curvature enclosures in
 Lemma~\ref{data}.
 
-\section{An isolated time in every adjoint case of type \texorpdfstring{$C_3$}{C3}}\label{allC}
+\section{A unique time in every adjoint case of type \texorpdfstring{$C_3$}{C3}}\label{allC}
 
 The angular domain also leads to a result beyond groups.
 Consider an irreducible compact symmetric space of restricted type
@@ -839,8 +892,7 @@ For example, on either Grassmannian the adjoint form identifies
 a three-plane with its orthogonal complement.
 
 \begin{theorem}\label{adj}
-Each adjoint space in the table has a last good time $\tau$.
-It is the only good time in $[1/8,\infty)$ and satisfies
+Each adjoint space in the table has exactly one good time $\tau$. It satisfies
 $L<\tau<L+10^{-14}$ for the indicated $L$.
 \[
 \begin{array}{lrrrr}
@@ -853,8 +905,11 @@ $L<\tau<L+10^{-14}$ for the indicated $L$.
  \mathrm{EVII}&8&1&54&0.14050464852273
 \end{array}
 \]
-At $\tau$ there is strict decrease in the interior of every
-nonconstant minimizing segment. The heat kernel has five
+At $\tau$ the derivative is strictly negative in the interior of every
+nonconstant minimizing segment. At all other times \eqref{ratio}
+gives a rise near the endpoint of one of the same two paths as for
+the group. The path corresponding to $D$ works below $\tau$ and
+that corresponding to $E$ works above it. The heat kernel has five
 Morse--Bott critical isotropy orbits, with the following normal
 dimensions and indices.
 \[
@@ -873,13 +928,12 @@ corresponding closed bracket $[L,L+10^{-14}]$, isotropy in place
 of conjugation and the interval $(12.39,12.70)$ for the limiting ratio.
 \end{theorem}
 
-For the group, Theorem~\ref{main} treats all earlier times as well.
-The short-time Gaussian sign proof uses the group multiplicities.
-For the other five cases we leave open the number of good times
-below $1/8$. Together with strict decrease on the simply connected
-forms \cite[Sections 2--3]{C}, the theorem gives existence of a
+We prove the assertion for $t\ge1/8$ in this section.
+Sections~\ref{sec:early} and \ref{sec:intermediate} exclude
+all shorter times. Together with strict decrease on the simply
+connected forms \cite[Sections 2--3]{C}, the theorem gives a
 good time on every irreducible compact symmetric space of restricted
-type $C_3$, with the times rescaled for other metric conventions.
+type $C_3$, with times rescaled for other metric conventions.
 
 \subsection*{The expansion with multiplicities}
 Let $\lambda_1\ge\lambda_2\ge\lambda_3\ge0$ be integers of even
@@ -1028,7 +1082,7 @@ The two splitting quantities in Lemma~\ref{data}, using the present
 $V_t$, exceed $0.015$. The tested value of
 $1+8H_{11}/(H_{22}+H_{23})$ at $E$ lies in $(12.39,12.70)$.
 
-\begin{proof}[Completion of the proof of Theorem~\ref{adj}]
+\begin{proof}[Geometry of the crossing in Theorem~\ref{adj}]
 It remains to translate the angular Hessians to the spaces.
 At regular points the gradient of an invariant function is tangent
 to the flat. By continuity, criticality is equivalent to vanishing
@@ -1194,18 +1248,576 @@ stays on the same open face for the first lift, so the expansions
 after removing the respective Gaussians may be differentiated in
 $\theta$. The logarithmic derivatives are $-\theta/t+O(1)$
 and $(\pi-\theta)/t+O(1)$. Taking their weighted mean proves
-\eqref{eq:smallC}. Thus even the path corresponding to $D$ alone
-excludes all sufficiently small times. Analyticity of $S$ on
-$t>0$ leaves at most finitely many earlier candidates.
+\eqref{eq:smallC}. The next section gives an explicit interval and
+a uniform bound for the sign.
+
+\section{A uniform sign up to time \texorpdfstring{$1/64$}{1/64}}\label{sec:early}
+
+The two lifts in \eqref{eq:smallC} have equal Gaussian exponents.
+Only one lift lies at a conjugate point. We will bound the extra
+power of $t$ there with explicit constants. This gives a second
+short-time argument for the group and covers all five other cases.
+
+\begin{proposition}\label{prop:early}
+For all six rows of Theorem~\ref{adj}, in its angular time scale,
+\[
+ \frac{tS(t)}{K_t(\pi E)}<-\frac{2}{125}
+ \qquad (0<t\le t_0=1/64).
+\]
+\end{proposition}
+
+Write $P=\pi^2$, $a=\pi/4$, $b=3a$, $h=2/5$ and use the
+covering density $H_t$ in probability measure. We need estimates at
+three points of the flat, in radians,
+\[
+ u=(\pi,a,a),\qquad v=(0,b,b),\qquad u'=(\pi,a+h,a+h).
+\]
+Set $p=m/2$, $k=\ell/2$, $d=3+6m+3\ell$. We give the
+comparisons in detail since a nonuniform expansion away from the
+cut would miss the factor $t^{-k}$ at $u$.
+
+\subsection*{Removing the radial drift}
+
+Work on $\pi\ge r_1\ge r_2\ge r_3\ge0$, using permutations as
+necessary. Write $s=|r|^2$. Use the nine forms $\beta=e_i$ and
+$(e_i\pm e_j)/2$, $i<j$, with exponents $k_\beta=k,p$, respectively.
+Put $z_\beta=\beta\cdot r$ and define
+\[
+ J=\prod_\beta\left(\frac{\sin z_\beta}{z_\beta}\right)^{k_\beta},
+ \quad g(z)=\csc^2 z-z^{-2},\quad g(0)=1/3,\quad
+ W=\sum_\beta k_\beta(k_\beta-1)|\beta|^2 g(z_\beta).
+\]
+Use Riemannian volume $V$ of the cover to set
+\[
+ G_t(r)=\frac{V}{(4\pi t)^{d/2}}
+ \exp\left((|\rho_m/2|^2-W(0))t-\frac{s}{4t}\right).
+\]
+For a multiplier $f$, the residual
+$(\dd_t-\mathcal L)(G_tf/J)$ divided by $G_t/J$ is
+\begin{equation}\label{eq:residual}
+ \mathcal D f=\dd_t f-\mathcal L_0 f+t^{-1}r\cdot\nabla f
+                                  +(W-W(0))f ,
+\end{equation}
+where
+\[
+ \mathcal L_0=\Delta_r+\sum_i\frac{\ell}{r_i}\dd_i
+     +2m\sum_{i<j}\frac{r_i\dd_i-r_j\dd_j}{r_i^2-r_j^2}.
+\]
+Indeed for $q=\prod(\sin z_\beta)^{k_\beta}$,
+\[
+ \frac{\Delta q}{q}=\sum_\beta k_\beta(k_\beta-1)|\beta|^2
+                 \csc^2 z_\beta-|\rho_m/2|^2.
+\]
+Put $x_i=\cos r_i$. To square
+$\dd_i\log q=k\cot r_i-p\sin r_i\sum_{j\ne i}1/(x_i-x_j)$, use
+\[
+ \frac{\sin^2 r_i+\sin^2 r_j}{(x_i-x_j)^2}
+ =\tfrac12\big(\csc^2\tfrac{r_i+r_j}{2}+
+                \csc^2\tfrac{r_i-r_j}{2}\big)-1,\qquad
+ \sum_i\frac{1-x_i^2}{\prod_{j\ne i}(x_i-x_j)}=-1.
+\]
+The constant is $-3k^2-6kp-5p^2$. Scaling toward zero gives
+the corresponding rational identity for $q/J$ with the constant
+removed. Conjugating the two radial operators by $q,q/J$ proves
+\eqref{eq:residual}.
+
+We will use
+\begin{align}
+ 0\le g(z)-1/3&\le(\pi-z)^{-2} &&(0\le z<\pi), \label{eq:gupper}\\
+ g(z)-1/3&\le z^2/3 &&(0\le z\le\sqrt6). \label{eq:glocal}
+\end{align}
+In the partial fractions for $\csc^2 z$, the sum after removing
+the poles at $0,\pi$ is convex between them with equal endpoint
+values $1/3-1/P$. Pairing positive and negative translates gives
+the lower bound and shows that $(g(z)-1/3)/z^2$ is increasing.
+At $\sqrt6$ use $\sin(\sqrt6)/\sqrt6\ge1003/3850$ by truncation
+through degree eleven.
+
+Here and below, comparison of $G_t f/J$ with $H_t$ uses the sign
+of $\mathcal D f$ and the ordinary boundary inequalities at the
+specified level of $s$, if any. We record the justification at the
+singular faces. The multipliers below are continuously differentiable
+and piecewise twice differentiable in the open chamber. On a
+closed positive time interval they are bounded up to the faces.
+A long-root factor $r_i/\sin r_i$ in $1/J$, raised to $k$,
+will either be multiplied by $(\pi-r_i)^k$ times a smooth function
+or be left uncapped when $k\ge1$. In the first case its product
+is smooth up to $\pi$. The polar weight is proportional to $q^2$.
+
+For a direct flux estimate truncate the chamber by
+$\pi-r_1,r_3,r_1-r_2,r_2-r_3\ge\epsilon$. With $F=G_tf/J$,
+\[
+ q^2|\nabla F|\le C\prod_\beta
+ \left(z_\beta^2(\pi-z_\beta)\right)^{k_\beta}
+ \left(1+\sum_{\beta\in I}\frac1{\pi-z_\beta}\right),
+\]
+where $I$ contains the sum roots and any uncapped long roots.
+This follows by differentiating the factors, using
+$q^2/J=\prod_\beta(z_\beta\sin z_\beta)^{k_\beta}$. For a pair
+sum the worst remaining power is $p-1=-1/2$. It is absorbed by
+the factor $(\pi-r_j)^k$ of the smaller coordinate $r_j$ of
+the pair. Thus the estimate tends uniformly to zero at the
+ordinary walls and at $\pi-r_1=\epsilon$, except possibly for
+an uncapped long root with $k=1$ at this last wall. In that case
+$F=G_t/J$ is an upper comparator diverging uniformly there,
+so the positive part of $H_t-F$ vanishes near the wall.
+The actual heat kernel is smooth in flat coordinates for every
+positive time.
+
+For an upper bound take $U=H_t-F$, for a lower bound $U=F-H_t$.
+In both cases $\dd_t U\le q^{-2}\operatorname{div}(q^2\nabla U)$.
+Use a smooth convex approximation $\eta$ to the positive part,
+zero on the negative half-line with $0\le\eta'\le1$.
+On the truncated region $D_\epsilon$ integration by parts gives
+\[
+ \frac d{dt}\int_{D_\epsilon}\eta(U)q^2\,dr
+ \le\int_{\dd D_\epsilon}\eta'(U)q^2\dd_{\mathbf n} U\,d\sigma .
+\]
+There is no flux jump at the internal joins, and $\eta'=0$ at
+any imposed boundary in $s$. Integrate between positive times, let
+$\epsilon\downarrow0$ by the preceding estimate and pass to $U_+$.
+Its integral is nonincreasing. All the comparators have the same
+leading Gaussian at the origin,
+with $f\to1$ uniformly on a neighborhood there. Their mass off
+each such neighborhood tends to zero by Gaussian decay and the
+integrability of $q^2/J$. Thus the initial positive part has zero
+limiting integral by the local heat expansion \cite[Theorem~1.1]{Lu}. This proves the
+comparisons, including finite values at singular points by continuity.
+
+\subsection*{A lower estimate at the conjugate lift}
+
+For $0<t\le t_0$ use
+\[
+ y_i=\frac{P-r_i^2}{2t},\quad X_i=r_i^2+t y_i,\quad
+ f=\prod_i w_*(y_i),\quad H_i=(\log w_*)'(y_i).
+\]
+Here $w_*$ denotes a scalar multiplier, distinct from the polar density.
+For a general such product, \eqref{eq:residual} gives
+\begin{equation}\label{eq:cap}
+\begin{split}
+ \frac{t^2\mathcal D f}{f}={}&t^2(W-W(0))+
+ \sum_i\big[-r_i^2(H_i'+H_i^2)-X_iH_i+(\ell+1)tH_i\big]\\
+ &+m\sum_{i<j}\frac{r_i^2 H_i-r_j^2 H_j}{y_j-y_i}.
+\end{split}
+\end{equation}
+Primes on $H$ are in $y$. For the lower comparison take
+\[
+ w_*(y)=\left(\frac{y}{y+c}\right)^k,\qquad
+ c=\begin{cases}6/5&(\ell=1),\\9/2&(\ell=2,3).\end{cases}
+\]
+On $s\le12$ we claim $\mathcal D f/f\le2s+1/4$.
+The pair terms of $W-W(0)$ are at most $2s$ in total, since
+$|z_\beta|\le\sqrt6$ there, the sum of their squared arguments is
+$s$ and $p(p-1)/2\le6$. For each long term, writing
+$A_+=\max(A,0)$ and suppressing the index,
+\[
+ t^2 k(k-1)(g(r)-1/3)\le k(k-1)r^2/y^2
+                       +k(k-1)_+t/y+t^2/12.
+\]
+Indeed $r^2\le t^2y^2/(\pi-r)^2=(\pi+r)^2/4\le X$ and the
+difference between $g(r)-1/3$ and $(\pi-r)^{-2}$ lies in $[-1/3,0]$.
+
+Now $H=kc/(y(y+c))>0$, and
+\[
+ \frac{-H'-H^2-H+k(k-1)/y^2}{H}
+ =-\frac{c-2k+(c-k+1)y/c}{c+y}\le-(1-2k/c).
+\]
+Also $(H_i-H_j)/(y_j-y_i)\le2H_i/y_j$ for $i<j$. Thus the
+remaining terms of \eqref{eq:cap} are nonpositive if for each $i$
+\begin{equation}\label{eq:lowercost}
+ (1-2k/c)r_i^2+\big(1-(k-1)_+/c\big)t y_i
+ \ \ge\
+ t\left(\ell+1+(k-1)_+
+    +m\sum_{j>i}\left(2+\frac{4r_j^2}{P-r_j^2}\right)\right).
+\end{equation}
+For $j>i$ we have $r_j^2\le6$, so each summand is below $8.23$.
+For $\ell\ge2$ the left side is at least $P/3$ and the right
+side is below $1.11$. For $\ell=1$ the left side is
+$P/2-r_i^2/3$. If $r_i^2\le7.5$ it exceeds $2.43$, while the
+right side is below $2.10$. Otherwise $r_j^2\le4.5$ for $j>i$.
+Each summand is below $5.36$, and the right side is below $1.38$
+against a lower bound $P/6$. This proves the claim.
+
+Multiply $f$ by
+\begin{equation}\label{eq:lowercap}
+ \exp\big(-(2s/3+1/4)t-36t^2\big)
+ \big(1-\exp((s-12)/(4t))\big).
+\end{equation}
+The first factor contributes at most $-2s-1/4$ to the relative
+residual since $\mathcal L_0 s=2d$ and $d\le54$.
+For $B=\exp((s-12)/(4t))$,
+$(\dd_t-\mathcal L_0+t^{-1}r\cdot\nabla)B/B=(12-2dt)/(4t^2)>0$.
+All gradient cross terms for the three factors are nonpositive
+because each factor is nonincreasing in each angle. We have obtained
+a subsolution with value zero at $s=12$.
+
+\subsection*{Upper estimates at both lifts}
+
+When $\ell\ge2$, also $m\ge2$ in the table.
+Then $W\ge W(0)$, so $G_t/J$ itself is an upper bound.
+For $\ell=1$ the long terms in $W$ are attractive.
+Use a scalar multiplier with the following logarithm, for $Y=6,40$,
+\begin{equation}\label{eq:uppercap}
+ \log w_Y(y)=
+ \begin{cases}
+ (Y+1-y)/2+\tfrac12\log(y/2)&0<y\le2,\\
+ Y/2-y/4&2\le y\le Y,\\
+ Y^2/(4y)&Y\le y.
+ \end{cases}
+\end{equation}
+Write $f_Y=\prod_i w_Y(y_i)$. We claim
+\begin{equation}\label{eq:twoupper}
+ \mathcal D f_{40}\ge0\quad\text{everywhere},\qquad
+ \mathcal D f_6\ge0\quad\text{on }s\le15 .
+\end{equation}
+
+Here are the scalar bounds for \eqref{eq:cap}. Write
+$\alpha_i=\tfrac14\min(1,Y^2/y_i^2)$ and $M_i=X_i\alpha_i$.
+By \eqref{eq:gupper} the term of index $i$, including its long
+potential, is bounded below by
+\[
+ D_i=-r_i^2(H_i'+H_i^2)-X_iH_i+2tH_i-X_i/(4y_i^2).
+\]
+If $y_i\le2$ we have $H_i=1/(2y_i)-1/2$, giving
+\[
+ D_i=r_i^2/4+t(3/(4y_i)+y_i/2-3/2)>.95 M_i .
+\]
+Otherwise $H_i=-\alpha_i$, and
+\[
+ D_i/M_i\ge 1-\alpha_i-\frac1{4y_i^2\alpha_i}
+              -\frac{2t}{X_i}-\frac2{y_i}\mathbf 1_{\{y_i>Y\}}.
+\]
+Since $2t/X_i<1/150$, this gives $D_i>.49 M_i$ on the
+constant part of $\alpha_i$ above $y_i=2$. On the tail it gives
+$D_i>.68 M_i$ for $Y=40$ and $D_i>.38 M_i$ for $Y=6$.
+
+To control the last sum in \eqref{eq:cap}, use
+\[
+ \frac{(H_j-H_i)_+}{y_j-y_i}\le B_Y(\alpha_i+\alpha_j),
+ \qquad B_{40}=1/40,\qquad B_6=1/60.
+\]
+Indeed only $y_j>Y$ needs checking. With $u_*=\max(Y,y_i)$
+the required ratio is bounded by
+$(u_*+y_j)/(u_*^2+y_j^2)\le\min(1/Y,5/(4y_j))$.
+For $s\le15$ and $j>i$, $r_j^2\le7.5$ and $y_j>75$.
+Splitting each pair as
+$2tH_i+r_j^2(H_i-H_j)/(y_j-y_i)$ shows that the loss charged
+to $M_i$ is at most $2m(B_Y+2t/X_i)$ times $M_i$.
+For $Y=6$ this fraction is below $.374$.
+For $Y=40$ it is below $.507$, and below $.46$ when
+$y_i\le40$ since then $X_i\ge P-40t$.
+This proves \eqref{eq:twoupper} when $m\ge2$.
+
+For $m=1$ the preceding pair loss is below $.064 M_i$ per
+index. The three difference roots cost at most $3t^2/(2P)$
+together by \eqref{eq:gupper}. For a sum root the cost is at most
+\[
+ Q_{ij}=\frac{P}{2(y_i+y_j)^2},
+\]
+since $\pi-r_i\ge t y_i/\pi$. If $y_j\le2$, the positive term
+$r_j^2/(2y_i y_j)$ from the pair split covers this charge.
+If $y_i\le2<y_j$, assign three quarters of $Q_{ij}$ to $i$
+and one quarter to $j$. These are at most $.38 M_i$ and
+$.14 M_j$, respectively. Indeed $Q_{ij}\le P/(2y_j^2)$,
+$X_i\ge P-2t$, and either $X_j\ge P-40t$ with
+$\alpha_j=1/4$, or $M_j\ge9P/(2y_j^2)$ on the tail.
+If $2<y_i\le y_j$, assign all of $Q_{ij}\le P/(8y_i^2)$ to
+$i$, costing at most $.14 M_i$ by the same bounds.
+Each index participates in two pairs. The remaining margin
+is at least $.03 M_i$ per index. Since $M_i\ge18 t^2/P$,
+this also covers the three difference roots. This proves
+\eqref{eq:twoupper}.
+
+The global bound now gives an effective boundary condition for
+the local one. On $s\le15$, $y_2>75$ and $y_3>155$. Thus
+$f_{40}/f_6\le\exp(17+400/75+400/155)<e^{25}$ by
+\eqref{eq:uppercap}. With $B=\exp(25+(s-15)/(5t))$ the
+multiplier $f_6(1+B)$ dominates $f_{40}$ at $s=15$.
+The extra contribution to the relative residual of $f_6 B$,
+multiplied by $5t^2$, is
+\[
+ 15+s/5-2dt+4\sum_i r_i^2 H_i
+ \ge15-4s/5-2dt>0.
+\]
+Here $H_i\ge-1/4$. Consequently, for $\ell=1$,
+\begin{equation}\label{eq:usable}
+ H_t(r)\le(G_t(r)/J(r))f_6(r)
+             \big(1+\exp(25+(s-15)/(5t))\big),\qquad s\le15.
+\end{equation}
+
+\subsection*{From values to derivatives}
+
+The cover has parallel Ricci tensor and nonnegative sectional
+curvature. Apply Hamilton's matrix estimate \cite{Ham} to
+$H_{t+\epsilon}$ and let $\epsilon\downarrow0$. Restriction to
+a totally geodesic flat shows that
+\[
+ r\longmapsto \log H_t(r)+s/(4t)
+\]
+is convex on every straight line, including across the walls.
+For $\ell\ge2$ this gives an upper bound at $u'$ by displacing
+its first coordinate inward by $\delta=\ell t/\pi$. The first
+derivative of $\log H_t$ in that coordinate vanishes at $\pi$,
+so $H_t(u')$ is bounded by the displaced value times
+$e^{\delta^2/(4t)}$. Apply $G_t/J$ at the displaced point.
+The two pairs involving that coordinate contribute no more than
+at $u'$ since $z/\sin z$ is increasing. The first long factor
+is bounded by $(\pi/\delta)^k$ using
+$\sin\delta/\delta\ge1-\delta/\pi$. The combined exponential
+cost relative to $G_t(u')$ is $e^{\pi\delta/(2t)}=e^k$.
+
+Here are details for reproducing the constants. Write $R(r)$ for
+$1/J(r)$ omitting a factor with argument $\pi$, and put
+\[
+ y(x)=\frac{P-x^2}{2t_0},\quad
+ B_0(s)=1+\exp(25+(s-15)/(5t_0)),\quad
+ s_0=P+2a^2,\quad s_1=P+2(a+h)^2.
+\]
+Use the following bounds for all $0<t\le t_0$,
+\begin{equation}\label{eq:threeest}
+ \frac{t^k H_t(u)}{G_t(u)}>L_*,
+ \qquad \frac{H_t(v)}{G_t(v)}<U_*,
+ \qquad \frac{t^k H_t(u')}{G_t(u')}<U'_* .
+\end{equation}
+For the first, round down
+\[
+ R(u)(P/c)^k
+ \left(\frac{y(a)}{y(a)+c}\right)^{2k}
+ \exp\big(-(2s_0/3+1/4)t_0-36t_0^2\big)
+ \big(1-e^{(s_0-12)/(4t_0)}\big).
+\]
+This follows from \eqref{eq:lowercap}, taking the limit in the first
+long factor. For $\ell=1$ round up, respectively,
+\[
+ R(v)e^{9/y(0)+18/y(b)} B_0(s_0),\qquad
+ R(u')\sqrt{P/2}\,e^{7/2+18/y(a+h)} B_0(s_1)
+\]
+from \eqref{eq:usable}. For $\ell\ge2$ round up
+$R(v)$ and $R(u')(P/\ell)^k e^k$. All replacements of $t$
+by $t_0$ weaken the estimates. The following entries are rounded
+outward.
+\[
+ \begin{array}{c|rrr}
+ \text{type}&L_*&U_*&U'_*\\ \hline
+ \mathrm{CI}&7.96&11.6&354\\
+ \mathrm{AIII}&22.7&34.5&1230\\
+ \text{group}&18.8&98&266\\
+ \mathrm{DIII}&185&304&14870\\
+ \mathrm{CII}&248&2872&8210\\
+ \mathrm{EVII}&12350&23540&2180000
+ \end{array}
+\]
+With $f_t(x)=H_t(\pi,x,x)$ and $g_t(x)=H_t(0,x,x)$,
+convexity gives
+\[
+ t\frac{f_t'(a)}{f_t(a)}\le -a+\frac{t}{h}\log(U'_*/L_*),
+ \qquad
+ t\frac{g_t'(b)}{g_t(b)}\ge -b.
+\]
+Use the secant to $a+h$ for the first inequality and the
+zero derivative at zero for the second. The lifted kernel
+is proportional to $f_t(a)+g_t(b)$ and its derivative uses
+$f_t'(a)-g_t'(b)$. Since $G_t(u)=G_t(v)$, their value ratio
+$g_t(b)/f_t(a)$ is below $t_0^k U_*/L_*<1/4$. In each row,
+\[
+ a-\frac{t_0}{h}\log(U'_*/L_*)-b\,t_0^k U_*/L_*>1/50.
+\]
+Division by $1+g_t(b)/f_t(a)$ proves Proposition~\ref{prop:early}.
+The six elementary evaluations are enclosed in
+\path{verify/check_c3_bounds.py}.
+
+\section{The intervening times}\label{sec:intermediate}
+
+\begin{proposition}\label{prop:intermediate}
+For all six rows of Theorem~\ref{adj}, $S(t)<0$ on $[1/64,1/8]$.
+\end{proposition}
+
+We give the finite certificate and its arithmetic specifications.
+Direct evaluation of very many full polynomials would be costly.
+Only a value and one derivative per weight are needed. Both can
+be computed by local recurrences in the weight lattice.
+
+\subsection*{The truncation}
+
+Take $N=36000$. Use the unscaled derivative $S(t)$ and
+$q=e^{-t}$, keeping $c_\lambda\le N$ in the expansion of
+Section~\ref{allC}. Write $P_N(q)$ for this polynomial.
+The discarded terms in absolute value are bounded by
+\begin{equation}\label{eq:earlytail}
+ 16\sum_{n>N}n^2(1+4\sqrt n)^{51} e^{-n/64}<10^{-84}.
+\end{equation}
+Indeed $n=c_\lambda$ is an integer and $\lambda_1\le\sqrt n$.
+There are at most $8n^{3/2}$ weights at that cost. Use
+\eqref{mass} and the bound $2\lambda_1$ for the derivative of
+a normalized polynomial. For the last inequality put
+$e^{-1/64}<8065/8192$. The ratio of consecutive majorants is
+below $(8065/8192)(1+1/N)^{53}<.99$. Start at $N$, replace
+$1+4\sqrt N$ by $761$, and multiply the first term by $100$.
+
+\subsection*{Values and derivatives by Pieri multiplication}
+
+Use also the odd sums on the cover, imposing even parity only
+when accumulating $P_N$. For $j=1,2,3$ let $E_j$ be the $j$th
+elementary symmetric function of the three $2\cos r_i$. Use
+Pieri multiplication by $E_j$ on $R_\mu$. It involves dominant
+$\nu=\mu+\epsilon$ with $\epsilon_i\in\{-1,0,1\}$. The number
+of nonzero steps is at most $j$ and has its parity. When this
+number equals $j$, put $I=\{i:\epsilon_i\ne0\}$,
+$\xi=\mu+\rho_m/2$, $z_i=\epsilon_i\xi_i$ for $i\in I$.
+The coefficient of $R_\nu$ is
+\begin{equation}\label{eq:pieri}
+\begin{split}
+ V_{\mu\nu}={}&\prod_{i\in I}\frac{z_i+k}{z_i}
+ \prod_{\substack{i\in I\\ h\notin I}}
+       \frac{(z_i+p)^2-\xi_h^2}{z_i^2-\xi_h^2}\\
+ &{}\cdot\prod_{\substack{i<i'\\i,i'\in I}}
+ \frac{(z_i+z_{i'}+p)(1+z_i+z_{i'}+p)}
+      {(z_i+z_{i'})(1+z_i+z_{i'})}.
+\end{split}
+\end{equation}
+Here $p=m/2$ and $k=\ell/2$ as before. This is the Jacobi
+Pieri rule \cite[Theorem~6.4]{VD}. In the notation of
+\cite[Theorem~2, (5.2)]{DE} take $g=p,g_1=0,g_2=k$,
+$x=\mathrm i r$. The multiplier there is the elementary
+symmetric function of $2\cos r_i-2$. Translation by the constant
+changes only terms with fewer steps. Reflection of all three
+cosines gives the parity assertion, also immediate from the
+root strings. For the displayed terms first cancel the common
+factor $1+2z_i$. The remaining denominators are nonzero for
+dominant steps. For example, when two signs differ and the larger
+coordinate goes down while the smaller goes up, the original
+parts differ by at least two. If both go down then both original
+parts are at least one. These are the only cases in which
+one must exclude a negative sum $z_i+z_{i'}=-1$.
+
+Process the nonzero weights of cost at most $N$ in increasing
+lexicographic order, starting from $R_0=1$. For target $\lambda$
+with $j$ equal largest parts subtract one from each of them to
+get $\mu$. In $E_jR_\mu$, $\lambda$ is the highest weight with
+strictly positive coefficient. Every other weight is strictly
+below it in dominance order, hence earlier in the enumeration
+and of smaller cost. Indeed the partial sums of a shift of the
+first $i$ parts are at most $\min(i,j)$, and $c_\lambda$ strictly
+increases in dominance order. Evaluate the product and its
+common-angle derivative at $(\pi,\pi/4,\pi/4)$ and solve for
+the two corresponding data of $R_\lambda$. Both are in
+$\mathbb Q(\sqrt2)$.
+
+For $j=2$ the only missing coefficient is diagonal. Recover it
+by evaluation at the origin, where the coefficients sum to $12$.
+For $j=3$ all three parts of $\mu$ coincide. There are at most
+two one-step terms, raising the first part or lowering the last.
+Writing $v_\nu$ for all coefficients, use
+\[
+ \sum_\nu v_\nu=8,\qquad \sum_\nu c_\nu v_\nu=8(c_\mu+d).
+\]
+These equations come from the value and the negative Laplacian
+at zero. Indeed $E_3=8-4|r|^2+O(|r|^4)$ there. The two costs are
+distinct when both terms occur. To make the derivative convention
+explicit, the inputs at $r=(\pi,a,a)$, $a=\pi/4$, are
+\[
+ \begin{array}{c|rr}
+  &E_j&\frac{d}{da}E_j(\pi,a,a)\\ \hline
+  1&-2+2\sqrt2&-2\sqrt2\\
+  2&2-4\sqrt2&-4+4\sqrt2\\
+  3&-4&8
+ \end{array}
+\]
+Differentiate the product identity for $E_j R_\mu$ before
+specializing. For each even-sum weight add $d_\lambda$ times
+the second datum of $R_\lambda$ to the coefficient at exponent
+$c_\lambda$.
+
+\subsection*{Integer verification}
+
+Put $a_0=3585/4096$. The interval
+$[a_0,9a_0/8]$ contains $[e^{-1/8},e^{-1/64}]$ by the
+alternating series. The following calculation bounds all
+degree-$N$ Bernstein coefficients of $P_N$ on this larger
+interval above by $-10^{-74}$. Together with
+\eqref{eq:earlytail} it proves Proposition~\ref{prop:intermediate}.
+
+Write $P_N(q)=\sum c_i q^i$, using $c_i$ here for coefficients
+of the polynomial. Build integer upper bounds $D_i$ for
+$2^{8192}a_0^i c_i$. Use a dyadic enclosure of $\sqrt2$ by
+integer square root, and multiply successive powers of $a_0$
+with outward rounding, both at $8192$ fractional bits. Round
+$c_i$ upward at that precision, then multiply by the appropriate
+endpoint of the power interval according to sign. Shift twice,
+using
+\[
+ \sum_i D_i(1+x)^i=\sum_j A_j x^j,\qquad
+ U_j=\left\lceil 2^{512-8192-3j} A_j\right\rceil,\qquad
+ \sum_j U_j(1+v)^{N-j}=\sum_i B_i v^i .
+\]
+Thus $2^{-512} U_j$ bounds the coefficient of $x^j$ in
+$P_N(a_0(1+x/8))$ from above. After $x=1/(1+v)$, multiplying
+by $(1+v)^N$ preserves this coefficientwise upper estimate.
+The integer tests are
+\[
+ 10^{74} B_i<-2^{512}\binom Ni,\qquad 0\le i\le N .
+\]
+This proves the claimed bound, also at the endpoints.
+
+\subsection*{Reproduction and second calculation}
+
+The columns count nonconstant weights generated and even-sum
+weights retained. Each row passes $36001$ integer inequalities.
+\[
+\begin{array}{c|rr}
+ \text{type}&\text{generated}&\text{retained}\\ \hline
+ \mathrm{CI}&596170&298105\\
+ \mathrm{AIII}&586355&293189\\
+ \text{group}&579552&289809\\
+ \mathrm{DIII}&567220&283634\\
+ \mathrm{CII}&554095&277052\\
+ \mathrm{EVII}&530837&265436
+\end{array}
+\]
+The following commands use the versions in Section~\ref{audit}.
+\begin{verbatim}
+python verify/check_c3_bounds.py
+python verify/check_c3_early.py
+python verify/audit_c3_early.py
+\end{verbatim}
+The first checks the constants of Section~\ref{sec:early} with
+rational arithmetic and $192$-bit balls. The second implements
+the integer certificate. As a check on conventions it also compares
+both data with the full cosine expansions for all $2543$ weights
+of Section~\ref{allC}.
+
+The third computes $d_\lambda R_\lambda$ directly by the transpose
+rule. In this basis the coefficients for the full steps are
+$V_{\nu\mu}$ by self-adjointness of multiplication and
+$\|R_\lambda\|^2=1/d_\lambda$. Recover each mass by dropping
+one unit from the last nonzero part, using
+$d_\mu V_{\mu\nu}=d_\nu V_{\nu\mu}$ and $d_{\mathbf0}=1$.
+The recurrence raises the first two parts whenever
+$\lambda_2>\lambda_3$. In the remaining cases raise the first
+part alone when $\lambda_1>\lambda_2$, and all three when they
+are equal. This gives the same coefficients in
+$\mathbb Q(\sqrt2)$ by a different order of calculation. It
+shares the Pieri identity and tail majorant. For the sign test
+use $640$-bit balls on the interval $[.88249,.9845]$ and perform
+both changes of polynomial variable without the intermediate
+integer bounds. All Bernstein coefficients are again below
+$-10^{-74}$.
+
+\begin{proof}[Conclusion of Theorem~\ref{adj}]
+Propositions~\ref{prop:early} and \ref{prop:intermediate}
+give $S(t)<0$ up to $1/8$. Section~\ref{allC} supplies exactly
+one simple zero thereafter with positive derivative, and verifies
+strict decrease at that zero. Equation~\eqref{ratio} provides
+a rising interval on one of the two fixed segments at every other
+time.
+\end{proof}
 
 \subsection*{Scope}
-On the group the two paths exclude all but one time because
-the scalar derivative has just one zero. A space with two isolated good
-times would need all analogous necessary tests to vanish together
-at two times and the spatial inequalities to hold at both.
-Whether a compact connected symmetric space can have a finite
+For each space considered here the two paths exclude all but one
+time because the scalar derivative has just one zero. Whether a compact connected symmetric space can have a finite
 set of good times of size greater than one remains open in this work.
 
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{BM}A.~Burchard and \'A.~D. Mart\'inez,
@@ -1217,6 +1829,17 @@ revision \texttt{242e0a7} (2026).
 \bibitem{CM}M.~Caselle and U.~Magnea,
 \emph{Random matrix theory and symmetric spaces},
 \href{https://arxiv.org/abs/cond-mat/0304363}{arXiv:cond-mat/0304363}.
+\bibitem{VD}J.~F. van Diejen,
+\emph{Properties of some families of hypergeometric orthogonal polynomials in several variables},
+Trans. Amer. Math. Soc. \textbf{351} (1999), 233--270,
+\href{https://arxiv.org/abs/q-alg/9604004}{arXiv:q-alg/9604004}.
+\bibitem{DE}J.~F. van Diejen and E.~Emsiz,
+\emph{Difference equation for the Heckman--Opdam hypergeometric function
+and its confluent Whittaker limit},
+\href{https://arxiv.org/abs/1411.0463}{arXiv:1411.0463}.
+\bibitem{Ham}R.~S. Hamilton,
+\href{https://doi.org/10.4310/CAG.1993.v1.n1.a6}{\emph{A matrix Harnack estimate for the heat equation}},
+Comm. Anal. Geom. \textbf{1} (1993), 113--126.
 \bibitem{I}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/isolated.pdf}{\emph{A compact symmetric space with exactly one time of geodesic heat kernel decrease}},
 revision \texttt{242e0a7} (2026).
@@ -1226,6 +1849,9 @@ revision \texttt{242e0a7} (2026).
 \bibitem{SR}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/short-rises.pdf}{\emph{Where the heat kernel can increase at short times on compact symmetric spaces}},
 revision \texttt{9264392} (2026).
+\bibitem{Lu}M.~Ludewig, \emph{Strong short time asymptotics
+and convolution approximation of the heat kernel},
+\href{https://arxiv.org/abs/1607.05152}{arXiv:1607.05152}.
 \bibitem{M}D.~G. Maher,
 \emph{Wrapping Brownian motion and heat kernels I: compact Lie groups},
 \href{https://arxiv.org/abs/1005.4746}{arXiv:1005.4746}.
