@@ -1,0 +1,4 @@
+# Tested on Python 3.12.10. PDF builds also need pdflatex on PATH.
+-r requirements-winding.txt
+PyMuPDF==1.27.2.3
+Pillow==12.2.0

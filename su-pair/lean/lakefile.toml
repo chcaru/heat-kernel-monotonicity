@@ -1,0 +1,37 @@
+name = "heatkernel"
+defaultTargets = ["HeatKernel", "FirstFoot", "MatrixHeat", "MetricHeat", "CommonRay", "SmallRanks", "AnalyticMix", "FootCurvature", "JointRays", "ProofAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.32.2"
+
+[[lean_lib]]
+name = "HeatKernel"
+
+[[lean_lib]]
+name = "FirstFoot"
+
+[[lean_lib]]
+name = "MatrixHeat"
+
+[[lean_lib]]
+name = "MetricHeat"
+
+[[lean_lib]]
+name = "CommonRay"
+
+[[lean_lib]]
+name = "SmallRanks"
+
+[[lean_lib]]
+name = "AnalyticMix"
+
+[[lean_lib]]
+name = "FootCurvature"
+
+[[lean_lib]]
+name = "JointRays"
+
+[[lean_lib]]
+name = "ProofAudit"
