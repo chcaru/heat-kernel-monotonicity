@@ -5,7 +5,8 @@ The checks inspect values, not declaration signatures, imports or source text.
 They show how the packaged arguments fit together. A dependency by itself
 does not establish that a lemma is logically necessary. For full kernel
 replay and axiom reports see check_first_foot.py, check_matrix_heat.py,
-check_metric_heat.py, check_common_ray.py, check_small_ranks.py and check_analytic_mix.py.
+check_metric_heat.py, check_common_ray.py, check_small_ranks.py,
+check_analytic_mix.py and check_foot_curvature.py.
 """
 
 from __future__ import annotations
@@ -535,8 +536,295 @@ RegularityStatement.threshold AnalyticMix.mellin_divergence
 RegularityStatement.green RegularityStatement.mellin
 RegularityStatement.green AnalyticMix.to_diagonal
 RegularityStatement.green AnalyticMix.green_divergence AnalyticMix.mellin_divergence
+WidthStatement.main FootCurvature.sharp FootCurvature.necessary FootCurvature.collapse FootCurvature.fixed_comparison MetricHeat.coordinates_exist
+FootCurvature.sharp CommonRay.Terminal.works
+FootCurvature.sharp CommonRay.time_terminal
+FootCurvature.sharp FootCurvature.HalfLines.test FootCurvature.endpoint_test
+FootCurvature.sharp CommonRay.Terminal.affine
+FootCurvature.sharp CommonRay.mix_terminal
+FootCurvature.sharp SmallRanks.Centering.formula
+FootCurvature.sharp FootCurvature.AllMixtures.test CommonRay.finite_admissible
+FootCurvature.AllMixtures.test FootCurvature.endpoint_test
+FootCurvature.necessary FootCurvature.early FootCurvature.critical_zero FootCurvature.critical_limit FootCurvature.edge_limit CommonRay.projection_bounds
+FootCurvature.early FootCurvature.convex_early FootCurvature.bend_limit CommonRay.projection_bounds
+FootCurvature.convex_early FootCurvature.kappa_pos FootCurvature.curvature_pos
+FootCurvature.convex_early FootCurvature.lane_pos MatrixHeat.heat_pos
+FootCurvature.bend_limit FootCurvature.denominator_expansion FootCurvature.Quadratic.pow FootCurvature.Quadratic.constant
+FootCurvature.denominator_expansion FootCurvature.Quadratic.arg_mul
+FootCurvature.denominator_expansion FootCurvature.sinc_expansion FootCurvature.Three.zero Radial.raise
+FootCurvature.sinc_expansion FootCurvature.Three.raise Radial.raise
+FootCurvature.sinc_expansion FootCurvature.Three.remove
+FootCurvature.sinc_expansion Radial.sine_remove
+FootCurvature.Three.zero Radial.order_zero
+FootCurvature.denominator_expansion FootCurvature.sin_linear FootCurvature.Quadratic.of_deriv FootCurvature.Three.zero
+FootCurvature.denominator_expansion FootCurvature.Quadratic.mul FootCurvature.Quadratic.first
+FootCurvature.denominator_expansion Radial.denominator_rate
+FootCurvature.denominator_expansion FootCurvature.Quadratic.first
+FootCurvature.Quadratic.pow FootCurvature.Quadratic.mul
+FootCurvature.bend_limit FootCurvature.remove_offset
+FootCurvature.bend_limit FootCurvature.rate_limit FootCurvature.second_limit FootCurvature.ratio_limit FootCurvature.limits Sharp.wave_amplitude
+FootCurvature.rate_limit FootCurvature.base_eq
+FootCurvature.ratio_limit Sharp.amplitude_pos
+FootCurvature.limits FootCurvature.scaled_limit FootCurvature.normalized_response FootCurvature.Response.mul FootCurvature.Lead.mul FootCurvature.factor_zero Terminal.Fast.rate
+FootCurvature.scaled_limit FootCurvature.Response.extract FootCurvature.Bound.regular
+FootCurvature.Response.extract Wronskians.determine
+FootCurvature.Response.extract Sampling.rapid_add
+FootCurvature.Response.extract FootCurvature.spike_rapid FootCurvature.spike_sum
+FootCurvature.Response.extract Sampling.rapid_smul
+FootCurvature.Response.extract Radial.add_value
+FootCurvature.Response.extract FootCurvature.spike_value Wronskians.series_real
+FootCurvature.spike_value FootCurvature.spike_sum
+FootCurvature.Response.extract Gaussian.value_scale
+FootCurvature.scaled_limit Sampling.rapid_smul
+FootCurvature.scaled_limit FootCurvature.tilt_rapid FootCurvature.stretch_twice
+FootCurvature.scaled_limit Radial.fast
+FootCurvature.scaled_limit Gaussian.value_scale
+FootCurvature.scaled_limit FootCurvature.tilt_value Wronskians.series_real
+FootCurvature.tilt_value FootCurvature.stretch_twice
+FootCurvature.scaled_limit Radial.represented
+FootCurvature.normalized_response FootCurvature.Response.smul FootCurvature.Lead.smul FootCurvature.Lead.scalar FootCurvature.Bound.scale Sampling.rapid_smul
+FootCurvature.Lead.scalar Gaussian.value_scale
+FootCurvature.normalized_response FootCurvature.other_response FootCurvature.propagated FootCurvature.Response.add FootCurvature.Lead.add FootCurvature.Bound.add Sampling.rapid_add
+FootCurvature.other_response FootCurvature.Lead.response
+FootCurvature.other_response FootCurvature.positive_lead FootCurvature.initial Terminal.scaled_sum
+FootCurvature.positive_lead FootCurvature.tail_one Terminal.scaled_expr
+FootCurvature.initial FootCurvature.tail_rapid Sampling.rapid_smul
+FootCurvature.tail_rapid Wronskians.rapid_sub
+FootCurvature.tail_rapid FootCurvature.row_rapid FootCurvature.row_expansion Gaussian.atom_sum
+FootCurvature.row_expansion FootCurvature.atom_identity
+FootCurvature.tail_rapid FootCurvature.spike_rapid
+FootCurvature.initial FootCurvature.tail_bound Terminal.scaled_expr
+FootCurvature.tail_bound FootCurvature.gap_lower
+FootCurvature.tail_bound Terminal.scaled_bound
+FootCurvature.initial FootCurvature.tail_identity Gaussian.value_scale
+FootCurvature.tail_identity Sampling.series_sub
+FootCurvature.tail_identity FootCurvature.row_rapid
+FootCurvature.tail_identity FootCurvature.spike_rapid
+FootCurvature.tail_identity Wronskians.series_real
+FootCurvature.tail_identity FootCurvature.row_expansion
+FootCurvature.tail_identity FootCurvature.spike_sum
+FootCurvature.propagated FootCurvature.Response.scalar FootCurvature.Lead.scalar
+FootCurvature.propagated FootCurvature.Response.smul
+FootCurvature.propagated FootCurvature.Response.agree
+FootCurvature.Lead.add FootCurvature.Bound.regular
+FootCurvature.Lead.add Radial.add_value
+FootCurvature.normalized_response FootCurvature.inner_response FootCurvature.adjusted_response FootCurvature.Lead.mul FootCurvature.Bound.add
+FootCurvature.inner_response FootCurvature.Response.scalar
+FootCurvature.inner_response FootCurvature.Response.add
+FootCurvature.inner_response FootCurvature.Response.agree
+FootCurvature.inner_response FootCurvature.adjust_at FootCurvature.convert_row
+FootCurvature.adjust_at Radial.repeated
+FootCurvature.inner_response FootCurvature.adjust_low Radial.repeated
+FootCurvature.adjust_low FootCurvature.adjust_at
+FootCurvature.adjusted_response FootCurvature.Lead.smul
+FootCurvature.adjusted_response FootCurvature.pivot_response FootCurvature.zero_lead FootCurvature.initial
+FootCurvature.pivot_response FootCurvature.Lead.smul
+FootCurvature.pivot_response FootCurvature.Lead.up FootCurvature.Bound.scale
+FootCurvature.Lead.up Gaussian.value_scale
+FootCurvature.pivot_response FootCurvature.Lead.constant FootCurvature.Bound.zero
+FootCurvature.Lead.constant Wronskians.series_real
+FootCurvature.pivot_response Terminal.forward
+FootCurvature.pivot_response FootCurvature.Lead.add
+FootCurvature.pivot_response FootCurvature.Lead.times
+FootCurvature.pivot_response Terminal.backward
+FootCurvature.pivot_response Terminal.adjusted_succ
+FootCurvature.zero_lead FootCurvature.tail_one
+FootCurvature.adjusted_response FootCurvature.higher_minor FootCurvature.Lead.higher FootCurvature.Lead.up
+FootCurvature.higher_minor FootCurvature.minor_response FootCurvature.pivot_response
+FootCurvature.minor_response Terminal.common_expand
+FootCurvature.minor_response Terminal.profile_expand
+FootCurvature.minor_response FootCurvature.Lead.mul FootCurvature.Bound.scale
+FootCurvature.Lead.mul FootCurvature.Bound.remainder FootCurvature.product_bound conv_sum
+FootCurvature.Bound.remainder conv_summable
+FootCurvature.Bound.remainder Sampling.rapid_smul
+FootCurvature.Bound.remainder Sampling.rapid_conv
+FootCurvature.Lead.mul FootCurvature.Bound.regular
+FootCurvature.Lead.mul Sampling.rapid_smul
+FootCurvature.Lead.mul Radial.add_value
+FootCurvature.Lead.mul Sampling.rapid_add
+FootCurvature.Lead.mul Sampling.rapid_conv
+FootCurvature.Lead.mul Gaussian.value_scale
+FootCurvature.Lead.mul FootCurvature.value_product Sampling.series_mul
+FootCurvature.value_product Wronskians.series_real
+FootCurvature.minor_response FootCurvature.Lead.smul
+FootCurvature.minor_response FootCurvature.Lead.up
+FootCurvature.minor_response FootCurvature.Lead.sum FootCurvature.Lead.constant
+FootCurvature.Lead.sum FootCurvature.Lead.add
+FootCurvature.adjusted_response FootCurvature.normalize
+FootCurvature.adjusted_response FootCurvature.Lead.sum
+FootCurvature.adjusted_response Radial.split
+FootCurvature.adjusted_response Radial.core_matches
+FootCurvature.normalized_response FootCurvature.Response.sum FootCurvature.Lead.sum
+FootCurvature.normalized_response FootCurvature.normalized_sum Radial.curve_sum
+FootCurvature.normalized_response Sharp.head_next
+FootCurvature.bend_limit FootCurvature.dual_time
+FootCurvature.bend_limit FootCurvature.bend_exact FootCurvature.density_agrees Lattice.universal_agrees
+FootCurvature.bend_exact FootCurvature.Quadratic.mul
+FootCurvature.bend_exact FootCurvature.lane_expansion FootCurvature.first Geometric.Tangent.path
+FootCurvature.lane_expansion FootCurvature.second Geometric.Tangent.path
+FootCurvature.second CommonRay.axis_tangent
+FootCurvature.second CommonRay.second
+FootCurvature.lane_expansion FootCurvature.stationary FootCurvature.at_end CommonRay.axis_velocity
+FootCurvature.at_end CommonRay.edge_velocity
+FootCurvature.at_end CommonRay.radial_identity
+FootCurvature.lane_expansion FootCurvature.Quadratic.of_deriv
+FootCurvature.first CommonRay.axis_tangent
+FootCurvature.first CommonRay.first
+FootCurvature.bend_exact FootCurvature.remove_offset
+FootCurvature.bend_exact FootCurvature.Quadratic.scale FootCurvature.Quadratic.mul
+FootCurvature.Quadratic.scale FootCurvature.Quadratic.constant
+FootCurvature.bend_exact FootCurvature.weighted_expansion FootCurvature.Quadratic.mul
+FootCurvature.weighted_expansion FootCurvature.adjust_expansion FootCurvature.Quadratic.of_deriv
+FootCurvature.adjust_expansion FootCurvature.adjust_first
+FootCurvature.weighted_expansion FootCurvature.joined_expansion FootCurvature.Three.remove
+FootCurvature.joined_expansion FootCurvature.expand_three FootCurvature.Three.zero
+FootCurvature.expand_three FootCurvature.Three.raise
+FootCurvature.expand_three FootCurvature.Three.add Radial.Expansion.add
+FootCurvature.expand_three FootCurvature.Three.scale Radial.Expansion.scale
+FootCurvature.joined_expansion Radial.system
+FootCurvature.joined_expansion Radial.restored
+FootCurvature.joined_expansion Radial.joined_zero
+FootCurvature.joined_expansion Edge.coeff_pos
+FootCurvature.joined_expansion FootCurvature.anchor Radial.restored
+FootCurvature.anchor Radial.joined_zero
+FootCurvature.joined_expansion FootCurvature.Quadratic.first
+FootCurvature.joined_expansion FootCurvature.lead_slope Radial.joined_rate
+FootCurvature.bend_exact FootCurvature.wall_identity Radial.denominator_zero
+FootCurvature.wall_identity Mixed.sine
+FootCurvature.wall_identity FootCurvature.endpoint_value CommonRay.from_left
+FootCurvature.endpoint_value FootCurvature.first
+FootCurvature.endpoint_value Radial.radial_derivative
+FootCurvature.endpoint_value Radial.onRay_one
+FootCurvature.wall_identity Radial.displaced_zero
+FootCurvature.wall_identity Radial.denominator_rate
+FootCurvature.bend_exact FootCurvature.Quadratic.unique_left
+FootCurvature.bend_exact Radial.denominator_zero
+FootCurvature.bend_exact Mixed.sine
+FootCurvature.bend_exact MatrixHeat.density_pos
+FootCurvature.density_agrees Turns.scale_pos
+FootCurvature.density_agrees Weyl.density_eq
+FootCurvature.density_agrees Geometric.Tangent.path
+FootCurvature.density_agrees CommonRay.axis_tangent
+FootCurvature.density_agrees Turns.value_ray
+FootCurvature.density_agrees Radial.trace_zero
+FootCurvature.density_agrees Radial.represents
+FootCurvature.density_agrees Radial.formula
+FootCurvature.critical_limit FootCurvature.bend_limit
+FootCurvature.critical_limit FootCurvature.kappa_pos
+FootCurvature.critical_limit FootCurvature.lane_pos
+FootCurvature.edge_limit FootCurvature.slope_at FootCurvature.density_agrees
+FootCurvature.slope_at SlopeLimit.profile_slope
+FootCurvature.slope_at FootCurvature.tangent Geometric.Tangent.path
+FootCurvature.tangent CommonRay.edge_tangent
+FootCurvature.tangent CommonRay.first
+FootCurvature.tangent CommonRay.ray_start
+FootCurvature.tangent CommonRay.endpoint_line
+FootCurvature.slope_at FootCurvature.endpoint_value
+FootCurvature.slope_at Mixed.positive
+FootCurvature.slope_at Mixed.profile_deriv
+FootCurvature.slope_at Mixed.corrected_deriv
+FootCurvature.edge_limit Sharp.slope_limit
+FootCurvature.edge_limit FootCurvature.dual_time
+FootCurvature.necessary FootCurvature.uniform_loss CommonRay.projection_bounds
+FootCurvature.uniform_loss FootCurvature.chord FootCurvature.second_mean
+FootCurvature.chord FootCurvature.first
+FootCurvature.chord FootCurvature.second
+FootCurvature.chord FootCurvature.at_end
+FootCurvature.uniform_loss FootCurvature.continuous_bend Geometric.Extension.smooth
+FootCurvature.continuous_bend MatrixHeat.extend
+FootCurvature.continuous_bend CommonRay.onAxis_cont
+FootCurvature.continuous_bend CommonRay.axis_cont
+FootCurvature.continuous_bend Geometric.square_eq
+FootCurvature.uniform_loss FootCurvature.continuous_edge Geometric.Extension.smooth
+FootCurvature.continuous_edge MatrixHeat.extend
+FootCurvature.continuous_edge CommonRay.endpoint_cont
+FootCurvature.collapse Weyl.density_cont
+FootCurvature.collapse CommonRay.onAxis_cont
+FootCurvature.fixed_comparison CommonRay.projection_bounds
+FootCurvature.fixed_comparison CommonRay.axis_segment
+FootCurvature.fixed_comparison CommonRay.ordered_pair
+WidthStatement.weak WidthStatement.main
+WidthStatement.times WidthStatement.main
+WidthStatement.mixtures WidthStatement.main
+WidthStatement.geometry CommonRay.axis_segment
+WidthStatement.coefficients FootCurvature.ratio_limit
+WidthStatement.radial FootCurvature.first
+WidthStatement.radial FootCurvature.second
+WidthStatement.radial FootCurvature.tangent
+WidthStatement.edge FootCurvature.edge_neg CommonRay.edge_velocity
+FootCurvature.edge_neg CommonRay.finite_edge
+FootCurvature.edge_neg CommonRay.factor_pos
+WidthStatement.edge CommonRay.projection_bounds
+WidthStatement.edge FootCurvature.at_end
+WidthStatement.edge FootCurvature.edge_limit
+WidthStatement.acceleration FootCurvature.bend_limit
+WidthStatement.critical_scale FootCurvature.scale_pos CommonRay.projection_bounds
+FootCurvature.scale_pos segment_sharp
+FootCurvature.scale_pos FootCurvature.kappa_pos
+WidthStatement.critical_scale FootCurvature.critical_limit
+WidthStatement.derivative_test FootCurvature.first
+WidthStatement.derivative_test FootCurvature.linear_limit CommonRay.projection_bounds
+FootCurvature.linear_limit FootCurvature.intermediate FootCurvature.second
+FootCurvature.intermediate FootCurvature.at_end
+FootCurvature.linear_limit FootCurvature.continuous_bend
+FootCurvature.linear_limit FootCurvature.continuous_edge
+WidthStatement.endpoint_test FootCurvature.chord_limit CommonRay.projection_bounds
+FootCurvature.chord_limit FootCurvature.chord
+FootCurvature.chord_limit FootCurvature.continuous_bend
+FootCurvature.chord_limit FootCurvature.continuous_edge
+WidthStatement.local_widths FootCurvature.early_crossings FootCurvature.convex_early
+FootCurvature.early_crossings FootCurvature.critical_pos FootCurvature.edge_neg
+FootCurvature.early_crossings FootCurvature.crossings FootCurvature.local_roots FootCurvature.block FootCurvature.rectangle
+FootCurvature.crossings FootCurvature.critical_pos
+FootCurvature.crossings FootCurvature.root_ratio
+FootCurvature.crossings FootCurvature.linear_limit
+FootCurvature.crossings FootCurvature.gain_pos
+FootCurvature.crossings FootCurvature.small
+FootCurvature.crossings FootCurvature.Pattern.slopePos
+FootCurvature.crossings FootCurvature.gain_neg
+FootCurvature.crossings FootCurvature.Pattern.slopeNeg
+FootCurvature.crossings FootCurvature.chord_limit
+FootCurvature.crossings FootCurvature.Pattern.valuePos
+FootCurvature.crossings FootCurvature.Pattern.valueNeg
+FootCurvature.local_roots FootCurvature.critical_pos
+FootCurvature.local_roots FootCurvature.dip FootCurvature.gain_neg
+FootCurvature.dip FootCurvature.chord_limit
+FootCurvature.dip FootCurvature.linear_limit
+FootCurvature.local_roots FootCurvature.start CommonRay.projection_bounds
+FootCurvature.start FootCurvature.continuous_edge
+FootCurvature.start FootCurvature.edge_neg
+FootCurvature.start FootCurvature.at_end
+FootCurvature.local_roots FootCurvature.past
+FootCurvature.local_roots FootCurvature.jump_deriv FootCurvature.first
+FootCurvature.local_roots FootCurvature.roots
+FootCurvature.local_roots FootCurvature.back_deriv FootCurvature.second
+FootCurvature.block FootCurvature.continuous_bend
+FootCurvature.block FootCurvature.back_deriv
+WidthStatement.unique FootCurvature.Pattern.positive
+WidthStatement.unique FootCurvature.Pattern.ordered
+WidthStatement.unique FootCurvature.Pattern.inside
+WidthStatement.unique FootCurvature.Pattern.slopeNeg
+WidthStatement.unique FootCurvature.Pattern.slopePos
+WidthStatement.unique FootCurvature.Pattern.slopeZero
+WidthStatement.unique FootCurvature.Pattern.valueNeg
+WidthStatement.unique FootCurvature.Pattern.valuePos
+WidthStatement.unique FootCurvature.Pattern.valueZero
 """
 ROOTS = {
+    "WidthStatement.main",
+    "WidthStatement.weak",
+    "WidthStatement.times",
+    "WidthStatement.mixtures",
+    "WidthStatement.geometry",
+    "WidthStatement.coefficients",
+    "WidthStatement.radial",
+    "WidthStatement.edge",
+    "WidthStatement.acceleration",
+    "WidthStatement.critical_scale",
+    "WidthStatement.derivative_test",
+    "WidthStatement.endpoint_test",
+    "WidthStatement.local_widths",
+    "WidthStatement.unique",
     "RegularityStatement.main",
     "RegularityStatement.criterion",
     "RegularityStatement.atlas",
@@ -606,7 +894,7 @@ ROOTS = {
 
 def name(x: str) -> str:
     if x.startswith(("FirstFootStatement.", "KernelStatement.", "MetricStatement.",
-                     "CommonStatement.", "DegreeStatement.", "RegularityStatement.")):
+                     "CommonStatement.", "DegreeStatement.", "RegularityStatement.", "WidthStatement.")):
         return x
     return "HeatKernel.FirstFoot." + x
 
@@ -669,12 +957,14 @@ run_cmd do
 
 
 def main() -> None:
-    print(run("lake", "build", "AnalyticMix").strip().splitlines()[-1])
+    print(run("lake", "build", "FootCurvature").strip().splitlines()[-1])
     edges = paths()
     groups = {"FirstFootStatement": [], "KernelStatement": [], "MetricStatement": [],
-              "CommonStatement": [], "DegreeStatement": [], "RegularityStatement": []}
+              "CommonStatement": [], "DegreeStatement": [], "RegularityStatement": [],
+              "WidthStatement": []}
     for a, b in edges:
         reader = ("FirstFootStatement" if a.startswith("FirstFootStatement.") else
+                  "WidthStatement" if a.startswith(("WidthStatement.", "FootCurvature.")) else
                   "RegularityStatement" if a.startswith(("RegularityStatement.", "AnalyticMix.")) else
                   "DegreeStatement" if a.startswith(("DegreeStatement.", "SmallRanks.")) else
                   "CommonStatement" if a.startswith(("CommonStatement.", "CommonRay.")) else
