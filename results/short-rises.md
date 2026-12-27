@@ -6,6 +6,8 @@ All theorems in this paper have analytic proofs. The geometric
 hypotheses include compactness and simple connectivity. The proof uses
 the action fixing both endpoints on the set of shortest geodesics.
 Several competing orbits can occur on a quotient.
+[Section 7](../paper/short-rises.pdf#page=10) also has
+[Lean statements](../lean/CommonStatement.lean) on SU(n).
 
 ## The order of the quantifiers
 
@@ -74,6 +76,45 @@ eigenspace give a uniform lower bound after spectral rescaling.
 Corollary 6.2 integrates the same sign. It covers positive mixtures
 with times tending to zero and the Green kernel off its pole.
 
+## A common interval in arclength
+
+[Theorem 7.1](../paper/short-rises.pdf#page=10) gives the following
+stronger lower bound on a single ray for any prescribed cutoff τ > 0.
+For all poles a, translating the same generator gives a unit-speed
+minimizing segment γ starting at a. On a fixed closed terminal
+interval of positive length, its kernel derivative satisfies
+
+$$
+\frac{d}{dr} K_t(a,\gamma(r)) >
+c\,e^{-(t-\tau)(n^2-1)/n}\quad(t\ge\tau).
+$$
+
+Here c > 0, the generator and the interval can depend on n and τ.
+This is the derivative of the Haar density in arclength.
+Theorem 6.1 uses the logarithm and a parameter from 0 to 1.
+
+For the converse it suffices to prescribe one pair of points with
+distinct distances to the pole. If the farther one has heat at least
+as large at all times in a nonempty set, that set is bounded away
+from zero. The [formal short-time proof](../lean/CommonRay/Varadhan.lean)
+uses the logarithmic rate including at the cut. Confluence and the
+Gaussian sums give the upper bound and a local lower bound. Repeated
+integration over a neighborhood of a midpoint gives the global lower
+bound. This proves eventual strict ordering for any finite list of
+fixed comparisons. Theorem 1.1 also excludes finitely many fixed rays
+with comparison points allowed to move on the rays.
+
+[The derivative estimate](../paper/short-rises.pdf#page=11) yields
+the short-time control for positive mixtures from decay of values.
+The formal argument handles the full moment condition in Corollary 6.2,
+rounding the exponent N up to an integer. For every β > 0 the centered
+Mellin kernel is integrable with mean zero. Its action on each positive
+eigenmode is multiplication by the inverse β power of the eigenvalue.
+For β = 1 it satisfies the Green identity on all intrinsic C² tests.
+The formalization covers these results and the common-interval
+criterion. The fixed-ray derivative theorem on general spaces and
+the sharp asymptotics, including persistence, have written proofs.
+
 ## Reproduction
 
 From the repository root, use Python 3.12 with python-flint 0.9.0.
@@ -83,6 +124,10 @@ python verify/check_short_rises.py
 python verify/audit_short_rises.py
 python verify/check_edge_persistence.py
 ```
+
+For the mathematical proofs in Lean, follow the
+[build instructions](../lean/README.md) and run
+`python verify/check_common_ray.py --fresh`.
 
 ### Enclosures on rational rays
 

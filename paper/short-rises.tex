@@ -52,7 +52,10 @@ different faces. On the same groups a nonempty set of times
 admits one ray with a common interval of increase exactly when
 the times are bounded away from zero. For rays ending on an
 edge between consecutive nonidentity central vertices, every
-sufficiently early rise persists at all later times.
+sufficiently early rise persists at all later times. Positive
+mixtures, including the mean-zero Green kernel, also have a
+rise. We give Lean proofs of the common-interval criterion and
+the mixture results on $\SU(n)$.
 \end{abstract}
 \maketitle
 
@@ -78,6 +81,8 @@ where all small-time failures lie and how large they can be.
 The short-time proofs in Sections~2--5 are independent of that
 all-time result. Section~\ref{sec:persist} combines them with a
 sign theorem for all times to study persistence and positive mixtures.
+Section~\ref{sec:formal} gives a second route to the common-interval
+criterion using only a pointwise short-time limit.
 The distinction is already visible in degree four. To keep
 seeing a rise as the time tends to zero, one must vary the
 direction. Even in an optimal direction the interval of increase
@@ -778,6 +783,142 @@ other choices give a duplicate row. This also works after the
 column differentiation, and the sine denominator is independent
 of time. The checks give signs at the stated points only.
 
+\section{A quantitative common interval and its verification}\label{sec:formal}
+
+The common-interval conclusion also follows with a lower bound on
+the derivative of the kernel itself. This argument uses one edge and
+avoids the uniform short-time expansions of Sections~2--4.
+
+\begin{theorem}\label{thm:common}
+On $\SU(n)$, $n\ge4$, fix $\tau>0$. There are $X$ in the Lie algebra,
+$0<b<R=|X|$ and $c>0$ such that for every pole $a$ the unit-speed
+geodesic $\gamma_a(r)=a\exp(rX/R)$ minimizes on $[0,R]$ and
+\[
+ \frac{d}{dr}K_t(a,\gamma_a(r))>c\,e^{-\lambda(t-\tau)}
+       \qquad(b\le r\le R,\quad t\ge\tau).
+\]
+Conversely, fix $a$ and a nonempty set $E\subset(0,\infty)$.
+Even the condition
+\[
+ \exists x,y\quad d(a,x)<d(a,y),\qquad
+ K_t(a,x)\le K_t(a,y)\quad(t\in E)
+\]
+is equivalent to $\inf E>0$.
+\end{theorem}
+\begin{proof}
+Take $j=1$. Subtract the value at the identity and multiply by
+$e^{\lambda(t-\tau)}$. As in Section~\ref{sec:persist}, this gives a
+family continuous with its first spatial derivatives on the
+compact parameter interval $0\le e^{\tau-t}\le1$. The derivative
+in $D$ at $D=1/m$ is negative everywhere on that interval. First
+choose a single $D$ slightly smaller than $1/m$ preserving the sign.
+At the endpoint the radial derivative in the unit parametrization
+is $D-1/m$ times that derivative. Compactness a second time gives
+a common positive lower bound on a whole closed terminal interval.
+Rescale by the speed and translate. Two points of this interval
+give the asserted comparison for $\tau=\inf E>0$.
+
+For the converse one only needs the pointwise Varadhan limit
+\cite{V}, including at cut points,
+\begin{equation}\label{eq:varadhan}
+ -4t\log K_t(a,x)\longrightarrow d(a,x)^2.
+\end{equation}
+Indeed for two distinct distances the closer point has larger heat
+for every sufficiently small time. This holds simultaneously for
+any fixed finite list of such comparisons.
+\end{proof}
+
+\subsection{The limit on the matrix group}
+Here are details of the direct route used in the formal proof.
+Take a shortest zero-sum logarithm of $a^{-1}x$, with angles in
+turns. Its width is at most one, since moving the two extremes
+one turn toward each other otherwise shortens it. The squared
+length $D_0$ is the sum of the squared angles in radians. The
+confluent image formula of \cite[Appendix~C]{PR} gives, at these
+fixed angles, an upper bound by a polynomial in $1/t$ times
+$e^{-D_0/(4t)}$. Indeed every lattice shift has squared length at
+least $D_0$, and after removing this exponential the polynomially
+weighted tails are bounded by summable Gaussians. Strictly before
+the cut the principal term alone gives a nonzero leading coefficient.
+In the confluent determinant one may replace monomials by the monic
+Newton polynomials with these nodes in order. At each repeated node
+the first nonzero derivative of the corresponding polynomial is a
+nonzero diagonal entry. All other shifts have a strict gap. Positivity
+then gives the lower bound on the logarithmic scale locally.
+
+More explicitly, suppose $e^{c/(4t)}K_t(a,x)\to\infty$ whenever
+$D_0<L$ and $c>D_0$. We can start with $L=\pi^2/4$, since then
+every angle has absolute value less than a quarter turn and even
+the doubled logarithm is minimizing. For $D_0<4L$ and $c>D_0$,
+both squared distances from a minimizing midpoint are less than
+$\min(L,c/4)$. The same holds on an open set of positive volume.
+At time $t/2$ apply the hypothesis there to both factors of the
+semigroup integral, with exponent parameter $c/4$ for each.
+Fatou's lemma gives divergence after multiplying by $e^{c/(4t)}$.
+Iteration proves the lower estimate everywhere, giving
+\eqref{eq:varadhan} without choosing a unique midpoint.
+
+\subsection{An estimate for mixtures}
+Write $k_t(g)=K_t(1,g)$. Let $D_X$ denote the derivative along
+$r\mapsto g\exp(rX)$ at zero. The estimate
+\begin{equation}\label{eq:gradient}
+ |D_X k_t(g)|^2\le \frac{4|X|^2}{t}\,k_{t/2}(1)\,k_t(g)
+\end{equation}
+lets us use just the off-pole decay of the kernel. Indeed, apply
+$\int F(x)F(ux)\,dx\le\int F^2$ to
+$F(x)=k_{t/2}(x)+k_{t/2}(gx)$. The semigroup law gives
+\[
+ k_t(gu)+k_t(gu^{-1})+2k_t(u)\le2k_t(g)+2k_t(1).
+\]
+With $u=\exp(rX)$ and $|X|=1$, taking second differences gives
+$D_X^2 k_t(g)\le-D_X^2 k_t(1)\le-\partial_t k_t(1)$.
+For the second inequality complete $X$ to an orthonormal frame
+and use maximality at the identity. The function $t\mapsto k_t(1)$
+is convex, by the semigroup law and Cauchy--Schwarz at two half
+times. Its secant from $t/2$ bounds $-\partial_t k_t(1)$ above
+by $2k_{t/2}(1)/t$. Hence the quadratic upper Taylor bound along
+the entire one-parameter subgroup is nonnegative. Its discriminant
+gives \eqref{eq:gradient}. The diagonal grows only polynomially.
+On compact sets off the pole the kernel itself decays faster
+than any power, by \cite[Theorem 3.5]{L} or the exponential-moment
+argument in \path{lean/MatrixHeat/Rapid.lean} and its imports.
+This gives the short-time derivative bound in Corollary~\ref{cor:mix}.
+
+For $g\ne1$ put
+\[
+ P_\beta(g)=\frac1{\Gamma(\beta)}
+       \int_0^\infty t^{\beta-1}(k_t(g)-1)\,dt,\qquad\beta>0.
+\]
+Any value at the pole gives the same $L^1$ kernel. Its mean is
+zero. Indeed
+$\int|k_t-1|\le2$ by unit mass, and the large-time bound is
+$O(e^{-\lambda t})$. Fubini therefore applies to any continuous
+test $f$. For $C^2$ tests the heat equation and integration by
+parts show that the heat pairing with $\Delta f$ is the time
+derivative of the pairing with $f$. Integration in time gives
+\[
+ \int P_1(a^{-1}x)\Delta f(x)\,dx=\int f(x)\,dx-f(a).
+\]
+If $-\Delta f=\mu f$, $\mu>0$, then $f$ has mean zero and the
+heat pairing is $e^{-\mu t}f(a)$ by the scalar differential
+equation. The Gamma integral gives
+$\int P_\beta(a^{-1}x)f(x)\,dx=\mu^{-\beta}f(a)$.
+
+\subsection{Scope of verification}
+The accompanying revision \texttt{b9f0995c2078} gives the reader
+statements in \path{lean/CommonStatement.lean} and the proofs
+in \path{lean/CommonRay/}. The formalization uses the Haar-normalized
+kernel characterized by the classical heat equation in
+\path{lean/MetricStatement.lean}. It covers
+Theorem~\ref{thm:common}, \eqref{eq:varadhan}, \eqref{eq:gradient},
+Corollary~\ref{cor:mix}, and the two integral identities above.
+The moment exponent in the code is a natural number, which one
+can take to be $\lceil N\rceil$. Run
+\texttt{python verify/check\_common\_ray.py --fresh}.
+The general symmetric-space estimates, the fixed-ray derivative
+theorem, the onset time and the sharp common width in
+Theorem~\ref{thm:pers} are proved analytically in this paper.
+
 \begin{thebibliography}{9}
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
 \emph{On monotonicity of heat kernels: a new example and counterexamples},
@@ -800,5 +941,9 @@ central edges of $\SU(n)$}, preprint (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-projections.pdf}{revision \texttt{9264392}}.
 \bibitem{SP} L.~Seco and M.~Patr\~ao, \emph{Counting geodesics on
 compact symmetric spaces}, \arxiv{2204.11984}.
+\bibitem{V} S.~R.~S. Varadhan, \emph{On the behavior of the fundamental
+solution of the heat equation with variable coefficients},
+\href{https://doi.org/10.1002/cpa.3160200210}{Comm. Pure Appl. Math.
+\textbf{20} (1967), 431--455}.
 \end{thebibliography}
 \end{document}
