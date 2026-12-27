@@ -1,5 +1,5 @@
 name = "heatkernel"
-defaultTargets = ["HeatKernel", "FirstFoot", "MatrixHeat", "MetricHeat", "CommonRay", "SmallRanks", "AnalyticMix", "FootCurvature", "JointRays", "ProofAudit"]
+defaultTargets = ["HeatKernel", "FirstFoot", "MatrixHeat", "MetricHeat", "CommonRay", "SmallRanks", "AnalyticMix", "FootCurvature", "JointRays", "ProofAudit", "ClassicalGroups"]
 
 [[require]]
 name = "mathlib"
@@ -35,3 +35,6 @@ name = "JointRays"
 
 [[lean_lib]]
 name = "ProofAudit"
+
+[[lean_lib]]
+name = "ClassicalGroups"
