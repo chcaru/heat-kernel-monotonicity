@@ -15,7 +15,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 177 pages. The numbers match the files in the
+The seven papers total 178 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -46,7 +46,9 @@ The [earlier revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/9
 already contained the uniform mean inequality and its formal proof.
 The new construction connects the inequality to the unique, normalized
 classical fundamental solution on the matrix group, with a direct
-comparison of lengths against piecewise $C^1$ competitors.
+comparison of lengths against piecewise $C^1$ competitors. The
+[Riemannian statement](lean/MetricStatement.lean) verifies both
+the generator and the intrinsic distance in the same metric.
 
 1. Put $m=n-1$, $p=1/m$ and $T=\pi^2/t$. At the first perpendicular
    projection $D=p$, [equation (17), p. 6](paper/su-projections.pdf#page=6)
@@ -76,6 +78,13 @@ comparison of lengths against piecewise $C^1$ competitors.
    competitors with no symmetry assumption. The metric is negative
    trace on skew-Hermitian matrices and the generator is $\Delta$.
    Using $\Delta/2$ would rescale physical time.
+5. [Appendix F.1](paper/su-projections.pdf#page=47) computes the metric
+   tensor in centered exponential charts. It equals the identity at
+   the center and is even, so the coordinate divergence formula
+   reduces to the sum of exponential second derivatives. The same
+   tensor measures the speed used in the length comparison. After
+   rescaling by speed, the test segment is an isometric copy of
+   a closed real interval for mathlib’s Riemannian distance.
 
 For a concrete check, set $t=3/2$ and $u=(-1,11,-5,-5)/16$.
 Along $\exp(2\pi i s\,\mathrm{diag}(u))$ in SU(4) the
@@ -92,12 +101,14 @@ conclusion. The proof for all $n,t$ does not depend on sampling.
 
 ## What was verified
 
-The Lean proofs and numerical sources for papers 01–06 are pinned at
+The matrix proof and associated checks are pinned at
 `0ba7b13fb840af2c9bfe97f05ca0786a91380467`.
+The Riemannian extension and joint proof audits are at
+`75b6cf629690570b5582a5d1826d9048ae225455`.
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 The seven TeX/PDF pairs and their tables are pinned at
-`eb455e3fe452b4eac22fb5d0e873287ed01c9fc2`.
+`868bdf436c03cb8733af3905c23e3c795ba1610b`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -106,15 +117,18 @@ trees. The release can be built and checked locally before any push.
 |---|---|
 | Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
-| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,185 declarations across 951 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 104 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
+| Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
+| Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
 | Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 47 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 811 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 812 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
-The route through Lean uses the classical matrix equation with spatial
-$C^2$ extensions, joint continuity of the kernel and its generator, and
-weak convergence to a point mass. The identification of the generator
-with the abstract Laplace–Beltrami operator is a geometric argument in
-the paper. The moving-zero asymptotics and the other six papers remain
+Lean verifies that local $C^2$ regularity agrees with existence of
+an ambient $C^2$ extension. The point-source problem also requires
+joint continuity of the kernel and its generator at positive times,
+the time derivative and weak convergence to a point mass. The proof
+defines the Laplace–Beltrami operator by the coordinate divergence
+formula. It does not invoke a separate Riemannian heat kernel library.
+The moving-zero asymptotics and the other six papers remain
 mathematical manuscripts with the checks specified in each. The interval
 and integer programs are separate from Lean. Replaying a proof in a
 fresh Lean kernel uses the same kernel implementation.
@@ -156,6 +170,7 @@ lake exe cache get
 cd ..
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_metric_heat.py --fresh
 python verify/check_proof_paths.py
 ```
 

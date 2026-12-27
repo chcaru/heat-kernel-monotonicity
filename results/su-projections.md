@@ -228,7 +228,14 @@ transfers the sign to a positive derivative throughout a final
 open interval on a ray. The [length comparison](../lean/MatrixStatement.lean)
 includes piecewise $C^1$ competitors on every subsegment.
 
-The group theorem can now be read in four ways.
+The group theorem can now be read in five ways.
+
+- [MetricStatement.main](../lean/MetricStatement.lean) states the
+  result for the Laplace–Beltrami equation and the intrinsic metric.
+  `equation` and `laplacian` expand the point-source problem and
+  the divergence formula. `lengths` computes mathlib's Riemannian
+  distance on the segment, and `any_solution` excludes nonincrease
+  from any one pole. See [Appendix F.1](../paper/su-projections.pdf#page=47).
 
 - [KernelStatement.main](../lean/KernelStatement.lean) constructs
   the unique classical solution in matrix coordinates for normalized
@@ -251,15 +258,17 @@ The group theorem can now be read in four ways.
   rise without assuming a spectral expansion or any normalization.
   [Appendix C.7](../paper/su-projections.pdf#page=39) gives the argument.
 
-The [scope and reproduction guide](../lean/README.md) distinguishes
-the matrix proof from the abstract manifold interpretation of the
-Laplacian, the motion of the mixed zero, the sharp phase margin of
-Appendix E and error rates in the three-evaluation argument. To run
-the audits from the repository root use
+The [scope and reproduction guide](../lean/README.md) explains the
+passage between matrix and intrinsic equations. The motion of the
+mixed zero, the sharp phase margin of Appendix E and error rates
+in the three-evaluation argument are outside the formal proof.
+Run the audits from the repository root.
 
 ```
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_metric_heat.py --fresh
+python verify/check_proof_paths.py
 ```
 
 ## Independent numerical checks

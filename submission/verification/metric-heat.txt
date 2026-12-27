@@ -1,0 +1,14 @@
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build MetricHeat ProofAudit
+Build completed successfully (4210 jobs).
++ lake env lean MetricImportAudit.lean
+981 modules, 10526 declarations, 8573 theorem entries
+78151 reachable constants, only propext, Classical.choice, Quot.sound
++ lake env lean MetricAudit.lean
+MetricAudit.lean: 145 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env lean MetricStatement.lean
+MetricStatement.lean: 11 distinct declarations, only [propext, Classical.choice, Quot.sound]
++ lake env leanchecker --fresh --verbose MetricHeat
+replaying MetricHeat with --fresh
+Fresh kernel replay passed.

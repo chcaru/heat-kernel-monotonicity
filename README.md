@@ -1,10 +1,10 @@
 # Heat kernel monotonicity
 
-[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean theorem](lean/KernelStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
+[Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean theorem](lean/MetricStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md)
 
 **On $\mathrm{SU}(n)$ for every $n\ge4$ and every $t>0$, the heat kernel increases along part of a minimizing geodesic.** The same direction works for every pole at that time. The [single proof in all degrees](paper/su-projections.pdf) shows that the first winding mean satisfies $\mathbb E L_1<1$. Its deficit controls the time derivative of a spatial slope on the edge, and a displacement from the perpendicular projection turns that slope into an increase before the cut.
 
-[FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) proves existence and uniqueness of the classical heat kernel for Haar probability in matrix coordinates and the rise along a unit-speed minimizing segment. The [scope and reproduction guide](lean/README.md) describes the checks and the distinction between the matrix and abstract Riemannian formulations.
+[FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) constructs the unique classical heat kernel for Haar probability. [MetricStatement.main](lean/MetricStatement.lean) proves the rise from each pole on a smooth isometric copy of a real interval. It uses the same Riemannian metric for the coordinate Laplace–Beltrami formula and mathlib’s path distance. See the [scope and reproduction guide](lean/README.md).
 
 The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
@@ -397,7 +397,10 @@ shifts of sum zero.
 The [spectral identity](lean/SpectralStatement.lean) and
 [classical construction](lean/KernelStatement.lean) transfer this
 increase to the heat kernel on a whole open subinterval. The length
-comparison includes all piecewise smooth competitors. See the
+comparison includes all piecewise smooth competitors. The
+[intrinsic proof](lean/MetricStatement.lean) identifies the operator in
+exponential coordinates and checks the minimizing property with
+mathlib's Riemannian distance. See the
 [formal scope](lean/README.md#scope-boundary) and
 [reproduction steps](lean/README.md#build-and-audit). A separate
 [character sum](results/su-mean.md#two-interior-values) certifies an
@@ -1364,13 +1367,16 @@ spectral tail. See [the derivation](results/checks-2026-12-23.md).
 of Proposition 4.1, the trigonometric sign from Proposition 5.1 and
 selected bounds in Appendix A of the group paper. It also checks the
 slope, cotangent and concave-cost inequalities of the rank-one paper.
-For the [winding](lean/FirstFootAudit.lean) and [matrix kernel](lean/KernelAudit.lean)
-proofs, build with the pinned toolchain and run both audits. The complete
+For the [winding](lean/FirstFootAudit.lean), [matrix kernel](lean/KernelAudit.lean)
+and [Riemannian](lean/MetricAudit.lean) proofs, build with the pinned
+toolchain and run the three audits and the path check. The complete
 geometric classification remains outside Lean.
 
 ```
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_metric_heat.py --fresh
+python verify/check_proof_paths.py
 ```
 
 The [preprint checker](verify/check_preprints.py) builds every paper

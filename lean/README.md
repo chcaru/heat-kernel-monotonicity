@@ -1,12 +1,14 @@
 # Lean 4 scope and reproduction
 
 For the heat kernel result, start with
-[KernelStatement.main](KernelStatement.lean). Given only $n\ge4$ and
+[MetricStatement.main](MetricStatement.lean). Given only $n\ge4$ and
 $t>0$, it supplies the unique classical heat kernel for Haar probability
 and a unit-speed minimizing segment from **each** pole along which the
 kernel has strictly positive derivative on a final open subinterval.
 The operator, regularity and point-source condition are expanded in
-the same file under `characterization`. [The construction](#the-classical-kernel-at-every-pole)
+the same file under `laplacian` and `equation`. The `lengths` statement
+gives the standard Riemannian distance. [KernelStatement.main](KernelStatement.lean)
+gives the equivalent matrix formulation. [The construction](#the-classical-kernel-at-every-pole)
 works already for $n\ge1$.
 
 For the first projection, start with
@@ -1421,6 +1423,51 @@ $$
   transfers the strict derivative and strict order from the spectral
   ray. At any fixed $t>0$ the same generator works at all poles.
 
+## The Riemannian formulation
+
+The [intrinsic proof](MetricHeat.lean) uses the same metric for the
+heat equation and the geodesic test. [Appendix F.1](../paper/su-projections.pdf#page=47)
+sets out the calculation. In [MetricStatement](MetricStatement.lean)
+the following steps can be read independently.
+
+* `basis` proves that the [orthonormal axes](MetricHeat/Axes.lean)
+  exist in [dimension $n^2-1$](MetricHeat/Dimension.lean). The
+  [local matrix logarithm](MetricHeat/Logarithm.lean) inverts
+  $x\mapsto g\exp(\sum_i x_i B_i)$ near its center. The
+  [charts](MetricHeat/Neighborhood.lean) give a [smooth atlas](MetricHeat/Atlas.lean)
+  for the existing group topology. `geometry` proves that this
+  [Lie group](MetricHeat/Group.lean) has a [bi-invariant metric](MetricHeat/Invariant.lean).
+* `trace_metric` computes the [smooth tensor](MetricHeat/Riemann.lean)
+  on the tangent bundle by the differential of the inclusion.
+  `coefficients` identifies the [coordinate matrix](MetricHeat/Coordinates.lean)
+  with this tensor on the chart vectors and proves positive definiteness.
+  At the identity the Frobenius form restricts to $-\operatorname{tr}(XY)$.
+* `laplacian` expands the [divergence formula](MetricHeat/Laplacian.lean)
+  at each center. The [metric is even](MetricHeat/Metric.lean)
+  and equals the identity at zero. Thus the first derivatives of
+  $\sqrt{\det G}\,G^{-1}$ vanish. `sum_of_squares` identifies the
+  result with the operator in **every** Parseval frame, on every
+  $C^2$ function. Local regularity in the atlas agrees with mathlib's
+  `ContMDiff`. The [extension proof](MetricHeat/Extension.lean)
+  builds an ambient extension by a partition of unity.
+* `equation` and `independent` specify the [point-source problem](MetricHeat/Equation.lean)
+  and show it is independent of the chosen orthonormal coordinates.
+  It requires joint continuity of the values and the spatial operator,
+  the time derivative, $C^2$ spatial slices and weak convergence
+  against all continuous real tests. Haar probability fixes the scale.
+* `lengths` checks speed, path length and `Manifold.riemannianEDist`.
+  [Every $C^1$ competitor](MetricHeat/Closed.lean) has
+  [the same length](MetricHeat/Path.lean) under the tangent-bundle
+  and matrix formulas. The [exponential](MetricHeat/Arc.lean)
+  attains the [distance bound](MetricHeat/Distance.lean) on every
+  subsegment. [Smooth joining paths](MetricHeat/Space.lean) ensure
+  finiteness for every pair of endpoints. `h.space.dist` explicitly
+  selects this intrinsic distance on the matrix subtype.
+* `main` gives a smooth [isometric embedding](MetricHeat/Isometry.lean)
+  of the entire closed interval and a positive derivative on a final
+  open subinterval. `any_solution` rules out geodesic nonincrease
+  directly for any solution at a single pole.
+
 ### Scope boundary
 
 The [geometric theorem](GeometricStatement.lean) is a separate
@@ -1429,10 +1476,10 @@ The [classical construction](KernelStatement.lean) proves existence,
 uniqueness, positivity, off-diagonal decay and Haar normalization in
 matrix coordinates. It works with the sum of exponential second
 derivatives for the negative-trace metric and lengths of actual
-matrix paths. Identifying that operator with an abstract manifold
-Laplace–Beltrami operator uses the usual bi-invariant metric argument
-in the paper. There is no formal comparison to a separate Riemannian
-heat kernel library. The alternative Peter–Weyl argument in Appendix A
+matrix paths. [The intrinsic proof](MetricStatement.lean) defines
+the Laplace–Beltrami operator by its coordinate divergence formula,
+then derives the matrix equation. There is no comparison to a
+separate pre-existing heat kernel library. The alternative Peter–Weyl argument in Appendix A
 is external. The global symmetric-space classification, the
 moving-zero asymptotics, the quantitative margin of Appendix E and
 higher total positivity results are outside this development.
@@ -1490,6 +1537,9 @@ The Lean toolchain and mathlib are pinned at v4.32.2. With
 ```
 lake exe cache get
 lake build
+lake env lean MetricImportAudit.lean
+lake env lean MetricAudit.lean
+lake env lean MetricStatement.lean
 lake env lean KernelImportAudit.lean
 lake env lean KernelAudit.lean
 lake env lean KernelStatement.lean
@@ -1528,6 +1578,7 @@ and integer statements.
 python verify/check_first_foot.py
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_metric_heat.py --fresh
 python verify/check_proof_paths.py
 ```
 
@@ -1556,18 +1607,30 @@ constants. [The second script](../verify/check_matrix_heat.py) compares
 the actual module list with both source trees and checks the named list
 against the new library's source files.
 
+[MetricAudit.lean](MetricAudit.lean) covers all 145 named theorems
+of MetricHeat. [MetricStatement.lean](MetricStatement.lean) adds
+11 reader statements. [The third script](../verify/check_metric_heat.py)
+checks both reports and verifies coverage of all three trees by
+[MetricImportAudit.lean](MetricImportAudit.lean). There are 981
+modules with the roots included, 10,526 declarations, 8,573 theorem
+entries and 78,151 constants in the joint dependency closure. The
+three named reports cover 3,039 results, plus 110 reader statements.
+
 [The path check](../verify/check_proof_paths.py) also inspects actual
-theorem proof expressions for 104 direct references. Start at
-`KernelStatement.main`, follow `MatrixHeat.rise`, `spectral_rise`,
+theorem proof expressions for 171 direct references. Start at
+`MetricStatement.main` and follow `MetricHeat.rise`, `MatrixHeat.rise`, `spectral_rise`,
 `matrix_rise` and `radial_examples`, then take the branch through
 `spatial_negative`, `spatial_strictAntiOn`, `mixed_neg` and
 `mean_lt_one`. This is the very bound used by
 `FirstFootStatement.conclusion`. The check continues to the
 conditional signs, contour and block estimates. Other branches
 lead to Weyl integration, the generator, uniqueness, the length
-comparison and the conversion to arclength. These paths locate
+comparison and the conversion to arclength. In the Riemannian
+part, follow `Axes.isometry` to `Axes.arcEDist` and `Axes.distance_le`,
+and `intrinsic_heat` to `Axes.all_frames` and `Axes.contract`.
+These paths locate
 ingredients of the proofs. They are a selection from the full
-dependency graph checked by the two import audits.
+dependency graph checked by the three import audits.
 
 The earlier audit, Bounds.lean and RankOne.lean check 13, 8 and 4 results
 respectively. Every declaration in these audits should report

@@ -62,7 +62,8 @@ PAPERS = {
 PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
-EDITION = "eb455e3fe452b4eac22fb5d0e873287ed01c9fc2"
+GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
+EDITION = "868bdf436c03cb8733af3905c23e3c795ba1610b"
 
 
 def digest(data: bytes) -> str:
@@ -274,7 +275,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         "Build a package from a clean working tree",
     )
     head = git("rev-parse", "HEAD").decode().strip()
-    for commit in (PROOF, C3, EDITION):
+    for commit in (PROOF, C3, GEOMETRY, EDITION):
         git("merge-base", "--is-ancestor", commit, head)
     for ref, paths in (
         (
@@ -287,7 +288,17 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "lean/KernelStatement.lean",
                 "lean/lean-toolchain",
                 "lean/lake-manifest.json",
+            ],
+        ),
+        (
+            GEOMETRY,
+            [
+                ":(glob)lean/**/*.lean",
                 "lean/lakefile.toml",
+                "verify/check_first_foot.py",
+                "verify/check_matrix_heat.py",
+                "verify/check_metric_heat.py",
+                "verify/check_proof_paths.py",
             ],
         ),
         (
@@ -430,7 +441,8 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "The optional checks/ directory contains the full numerical transcripts when supplied.",
             "The checksums cover the saved bytes. They do not certify the mathematics.",
             "",
-            "Proof and code, papers 1–6   " + PROOF,
+            "Matrix proof and checks      " + PROOF,
+            "Riemannian proof and audits  " + GEOMETRY,
             "Numerical sources, paper 7   " + C3,
             "Manuscripts                  " + EDITION,
             "Release                      " + head,

@@ -338,9 +338,12 @@ constructs the unique classical heat kernel in matrix coordinates
 and proves the rise on a unit-speed minimizing exponential from
 every pole. [Appendix F](paper/su-projections.pdf#page=45) includes
 the Weyl integration argument and uniqueness even among signed
-solutions. Link the [scope and reproduction guide](lean/README.md)
-in the submission. Review should address the match to the
-Riemannian conventions, including physical time and arclength.
+solutions. [MetricStatement.main](lean/MetricStatement.lean) uses
+an explicit smooth, bi-invariant Riemannian metric for both the
+divergence formula and the intrinsic distance. [Appendix F.1](paper/su-projections.pdf#page=47)
+gives the calculation in exponential coordinates. Link the
+[scope and reproduction guide](lean/README.md) in the submission
+and ask reviewers to check the time and arclength conventions.
 
 Retain the [first edge](paper/su-mean.pdf) and the [extension](paper/su-feet.pdf)
 as supporting drafts. Three real exponential tilts now give a single

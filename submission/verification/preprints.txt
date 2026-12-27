@@ -41,7 +41,7 @@ su-neighbors                    22 pages    467069 bytes
 su-order                        12 pages    383175 bytes
 su-peaks                        10 pages    357965 bytes
 su-phase                         7 pages    322017 bytes
-su-projections                  49 pages    768207 bytes
+su-projections                  50 pages    775333 bytes
 su-recovery                     10 pages    327147 bytes
 su-saddle                       15 pages    431964 bytes
 su-thresholds                   18 pages    465122 bytes
@@ -56,4 +56,4 @@ winding-limit                   17 pages    447339 bytes
 winding-tp                       9 pages    338708 bytes
 zero-contraction                12 pages    415301 bytes
 100 distinct repository revision/path pairs resolved
-Verified 57 papers, 811 pages, 246 distinct external links
+Verified 57 papers, 812 pages, 246 distinct external links

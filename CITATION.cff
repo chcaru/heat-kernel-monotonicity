@@ -25,10 +25,12 @@ abstract: >-
   points on central edges in degrees four through twelve, Lean 4
   proofs of the winding mean inequality, all integer winding laws,
   the Poisson and Weyl identities through eigenvalue collisions, and
-  existence and uniqueness of the classical heat kernel on SU(n) in
-  matrix coordinates. The formal proof includes an interval of strict
-  increase on a unit-speed minimizing segment from every pole for
-  every n at least four and every positive time. Also included are
+  existence and uniqueness of the classical heat kernel on SU(n).
+  The formal proof identifies the coordinate Laplace–Beltrami
+  operator and the Riemannian distance for the negative-trace metric.
+  It gives an interval of strict increase on a unit-speed minimizing
+  segment from every pole for every n at least four and every
+  positive time. Also included are
   winding probability bounds, nearby Grassmannian critical manifolds, the comparison of heat
   levels and trace levels on orthogonal and symplectic groups and SU(3),
   a factorization of the winding law for nonintersecting Brownian bridges,
