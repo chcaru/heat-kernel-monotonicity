@@ -10,13 +10,13 @@ cutoff                          10 pages    361793 bytes
 cyclic-order                    18 pages    454737 bytes
 entropy                          5 pages    272584 bytes
 exceptional                      9 pages    337318 bytes
-flat-surfaces                    9 pages    358807 bytes
+flat-surfaces                   33 pages    594253 bytes
 gap-derivatives                 16 pages    438405 bytes
 gaussian-heat                   10 pages    340339 bytes
 heat-hessian                    16 pages    449029 bytes
 heat-profiles                   10 pages    356073 bytes
 higher-su                        4 pages    286389 bytes
-isolated                        18 pages    445838 bytes
+isolated                        25 pages    512585 bytes
 moving-zeros                     9 pages    338652 bytes
 price-groups                     8 pages    357138 bytes
 price-products                   8 pages    329241 bytes
@@ -36,12 +36,12 @@ su-fixed                         9 pages    350610 bytes
 su-linear                       14 pages    407707 bytes
 su-mean                         28 pages    554382 bytes
 su-motion                       10 pages    378953 bytes
-su-n-heat-kernel                52 pages    788591 bytes
+su-n-heat-kernel                52 pages    788767 bytes
 su-neighbors                    22 pages    467069 bytes
 su-order                        12 pages    383175 bytes
 su-peaks                        10 pages    357965 bytes
 su-phase                         7 pages    322017 bytes
-su-projections                  52 pages    788864 bytes
+su-projections                  52 pages    792070 bytes
 su-recovery                     10 pages    327147 bytes
 su-saddle                       15 pages    431964 bytes
 su-thresholds                   18 pages    465122 bytes
@@ -55,5 +55,5 @@ winding-flow                    13 pages    395015 bytes
 winding-limit                   17 pages    447339 bytes
 winding-tp                       9 pages    338708 bytes
 zero-contraction                12 pages    415301 bytes
-100 distinct repository revision/path pairs resolved
-Verified 57 papers, 836 pages, 247 distinct external links
+101 distinct repository revision/path pairs resolved
+Verified 57 papers, 867 pages, 249 distinct external links

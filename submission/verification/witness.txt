@@ -1,0 +1,75 @@
+lean4lean 779c51fdea49c57c60f8039703605faae126b17f
+lean4export 86e4a339507466921dc8c5417c8cb1de1ce7df60
+nanoda 7aa17cf6d5aca6a298db935f5a317076db2d1e25
++ lake env lean --version
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
++ lake build JointRays
+Build completed successfully (4406 jobs).
+ReviewQuestions.lean  SHA-256 (LF) fe4171c39171ca08122146740224aba746dea3f4a6b428686ea7cda55f3cd885
+Compiled the three propositions without the project on LEAN_PATH.
+ReviewAnswers.lean  SHA-256 (LF) 20815ea143921933a5cf4090330f2fec80b9170be810322b18a98bb32b4d81ec
+'Review.Winding.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Geodesic.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Geodesic.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+SU4/Angles.lean  SHA-256 (LF) f73ea3934ffbcf8b39658f513749ddc0f46ab2b6399824632b8907e08bbe321a
+SU4/Answer.lean  SHA-256 (LF) c829a4dc026a3378aab34981f70cc93dd2f1fa99026ec875d39972c2ac85f886
+SU4/Blend.lean  SHA-256 (LF) 03b31602633eb63d364d06c8f335e3ca10ccfdfb2eed6892727953f6d3d3fdc5
+SU4/Block.lean  SHA-256 (LF) 949995af84d59c2c2c48e077021e68600655d900e9c2c58788ce5df20a67c124
+SU4/Branch.lean  SHA-256 (LF) 97f0b45b5afc0c3da77c9ae0a5c81e5a0661c0fd66dfc4203474f68368cc60e1
+SU4/Collect.lean  SHA-256 (LF) de56b7396ad71287f23ddf022cb66b5bf4c8ae60bdfdbea40f6bc3cf5149646c
+SU4/Cost.lean  SHA-256 (LF) 9b417679f93ed329a8e7851e81bd85e575f2055ab91273a5a7df2c4b6b9d91b1
+SU4/Frequency.lean  SHA-256 (LF) 232e3b31df5093e75e855d414df988e93b6e17b0e58cfde06cafc31011cc0697
+SU4/Index.lean  SHA-256 (LF) 91cbf4faca364ee6f0f5348ecd4457777c65633c19afe657d51706c7e1775b9c
+SU4/Layer.lean  SHA-256 (LF) 769f49b498fda1f7756ad04fceccf2aa5067f9c4213f02ea040e456cc538775e
+SU4/Major.lean  SHA-256 (LF) b613a9e1118907177014948482c96c8888bae8bd55f383e2c00ec5ad13b95604
+SU4/Motion.lean  SHA-256 (LF) efcb4ae18c341fc96cee03249b5b252c8050ec802c03ce968d333782ae4a360b
+SU4/Moving.lean  SHA-256 (LF) 919c520025014d8712dbed19decc7c048e34aaaa820b0c0a99c7bd18360e148b
+SU4/Path.lean  SHA-256 (LF) c8a5e025a50aeac145dc6573ee7bccbab04770ef5657ee63423a7f4f822fc727
+SU4/Question.lean  SHA-256 (LF) 496ca5ad6f6e24f8632d570c93012236d6679772914c2c79c9821474b0235736
+SU4/Rates.lean  SHA-256 (LF) ee5feb4d352d8e35600204a1eb54ba3420e0cd6196daa876fab0b463b52c224e
+SU4/Ray.lean  SHA-256 (LF) e207b60e5ecbbea4fbc4827f01c524c293cc7ddccc6fbf2c85898ff7e566c711
+SU4/Rows.lean  SHA-256 (LF) 2928c770937bec9e5eb2b0bf6097c2bb12d9d4d0ffcfd84f1023858671c98fce
+SU4/Series.lean  SHA-256 (LF) 4f234b0513af16c85237b05e0c4c3135be2589106a19337c9a168cc548a4f511
+SU4/Shapes.lean  SHA-256 (LF) 0d1535c7ebd6e5fd437869c49e2307430c1d51dbfc234ee4feb7a8dffefe0db2
+SU4/Shell.lean  SHA-256 (LF) f223b2e2d475b8559e4694cc3888aa307e8d315ecf94b359072d9b624e497380
+SU4/Sign.lean  SHA-256 (LF) 4dfbbe12e1886a429bb6d60c54792e9253925ed7741061c0f95152e74897821c
+SU4/Tail.lean  SHA-256 (LF) cb43442befcfbd5e3dd18208b3e68b2be3b3f51b793f61511bb384d78d92db55
+SU4/Taylor.lean  SHA-256 (LF) 0ac807531e257dd55f36ec702784f90d50573f962594ed476ee63983cce4b0da
+SU4/Uniform.lean  SHA-256 (LF) ab4947ea370ff413bf3d8e764fcd2029f8e0662220f566110ea00b3385aaf5da
+SU4/Weight.lean  SHA-256 (LF) 28f8ca0edb5ecb142b787e0131b7a650f0b307b58610618a145bb0b58f55930d
+SU4/Zero.lean  SHA-256 (LF) de94c868ea5ea0082609ecdc2a4c419e6db5ea88061d41cbbaf644dde0c7ca46
+Checked Branch Question
+Checked Weight
+Checked Index Frequency
+Checked Shell Path
+Checked Cost
+Checked Tail Angles
+Checked Series Rates
+Checked Shapes Layer
+Checked Collect Major
+Checked Block Uniform
+Checked Rows
+Checked Taylor
+Checked Blend
+Checked Sign
+Checked Zero
+Checked Moving
+Checked Motion
+Checked Ray
+'Review.Four.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Answer
+Compiled SU4.Question with only mathlib and ReviewQuestions on the import path.
+Selected 1177 project modules, 12339 declarations
+Selected 30 reader modules, 669 declarations
+Exporting 12995 safe declarations, excluding 13 runtime companions
+Exported 82123 constants including dependencies
+Nanoda: Checked 82123 declarations with no errors
+Nanoda printed all 5 requested theorems and only [propext, Classical.choice, Quot.sound].
+Nanoda rejected the copy with an invalid proof of FirstFootStatement.conclusion.
++ leanchecker --fresh --verbose HeatStatements
+Fresh Lean kernel replay passed.
++ lean4lean --fresh --verbose HeatStatements
+Lean4Lean checked 436463 declarations
+Lean4Lean logged all 5 requested theorems.
+All three checkers accepted the degree-four statement and proof.
+Witness checks passed.

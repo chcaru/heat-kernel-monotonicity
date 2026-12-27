@@ -3,7 +3,7 @@
   "authors": [
     "Chris Caruso"
   ],
-  "abstract": "On the quotient of three identical round spheres by simultaneous antipodes the heat kernel decreases along all minimizing geodesics from its pole at exactly one positive time, in every sphere dimension at least two. At this time the decrease is strict. At each other time one of two fixed segments has a rise just before the cut. The largest increase in the density vanishes quadratically at the unique time, with different coefficients on the two sides. For three unit two-spheres the unique time lies between 0.432396381318 and 0.432396381319. As the sphere dimension increases, the time is maximal in dimension four and converges to ½ log(1 + √2). With four or more identical spheres one fixed segment witnesses failure at all times. The proof combines an angular cut test, inequalities for spherical heat kernels and rigorous interval calculations covering the full regions of time and space. For any number of spheres of the same dimension at least two, a good time forces all radii to coincide. At common radius it forces all dimensions to coincide.",
+  "abstract": "On the quotient of three identical round spheres by simultaneous antipodes the heat kernel decreases along all minimizing geodesics from its pole at exactly one positive time, in every sphere dimension at least two. At this time the decrease is strict. At each other time one of two fixed segments has a rise just before the cut. The largest increase in the density vanishes quadratically at the unique time, with different coefficients on the two sides. For three unit two-spheres the unique time lies between 0.432396381318 and 0.432396381319. As the sphere dimension increases, the time is maximal in dimension four and converges to ½ log(1 + √2). With four or more identical spheres one fixed segment witnesses failure at all times. The proof combines an angular cut test, inequalities for spherical heat kernels and rigorous interval calculations covering the full regions of time and space. For arbitrary subgroups of coordinate antipodes we give a classification when either the radius is common or the sphere dimension is common and at least two. At a good time every sphere of dimension at least two is either unquotiented or belongs to an independent simultaneous flip of at most three identical spheres.",
   "url_slug": "one-time-of-geodesic-heat-kernel-decrease",
   "ai_disclosure": {
     "stages": {
@@ -17,7 +17,7 @@
       {
         "model": "GPT-6.3",
         "harness": "Codex",
-        "contribution": "Developed the quotient and rigidity arguments, wrote and revised the paper, and implemented the interval proofs and independent integer calculations."
+        "contribution": "Developed the isolated-time and rigidity results and the proof for arbitrary antipodal subgroups at common radius or common dimension. Wrote the paper, the interval proofs, the separate integer checks and the algebra audits."
       }
     ]
   }

@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import zipfile
 
@@ -41,14 +42,16 @@ PAPERS = {
         "tests. Drafted and revised the manuscript and verification code.",
     ),
     "flat-surfaces": (
-        "geodesic-heat-kernel-monotonicity-closed-flat-surfaces",
-        "Developed the single-time classification and reflection inequalities, drafted and "
-        "revised the paper, and checked examples with direct and dual lattice sums.",
+        "geodesic-heat-kernel-monotonicity-flat-surfaces-and-reflection-symmetry",
+        "Developed the single-time classifications for surfaces and tori with irreducible "
+        "or coordinate reflection symmetry. Wrote the paper and checked the sign estimates "
+        "and binary cases with lattice sums, polynomial products and interval arithmetic.",
     ),
     "isolated": (
         "one-time-of-geodesic-heat-kernel-decrease",
-        "Developed the quotient and rigidity arguments, wrote and revised the paper, and "
-        "implemented the interval proofs and independent integer calculations.",
+        "Developed the isolated-time and rigidity results and the proof for arbitrary "
+        "antipodal subgroups at common radius or common dimension. Wrote the paper, "
+        "the interval proofs, the separate integer checks and the algebra audits.",
     ),
     "short-rises": (
         "short-time-heat-kernel-increase-on-compact-symmetric-spaces",
@@ -72,7 +75,9 @@ DEGREES = "966f9815d89a356810500d24214a2b865cc396a3"
 REGULARITY = "a3dfc560e6cb8b2aeecca7234c04f27b882818e0"
 WIDTHS = "78d9ea240c7e7eee82cd8d4d33a5dc8dfeec8067"
 ORDERS = "bb034dd1af3dcbb90b8169fd31f7587b999e1a27"
-EDITION = "c17d3a8164fc12668c5bcb57bd784ac32361790d"
+SPECS = "00655d100da6e966a652eea77ef932a69beb695c"
+EDITION = "09cb49584655d6a1911cefc92220f2b31dbe2e86"
+NUMERICAL = "81b85155e1c64948a29de62a7844c1da5b7b9d7a"
 REVIEW = "a0b49186c579873d835296da88e5920adc65f6fe"
 
 
@@ -113,6 +118,8 @@ def plain_abstract(
         r"\E L_1<1": "E[L₁] < 1",
         r"e^{2\pi i/n}I": "exp(2πi/n) I",
         r"\R^8": "ℝ⁸",
+        "A_1": "A₁",
+        "A_2": "A₂",
         "D_4": "D₄",
         r"\frac12\log(1+\sqrt2)": "½ log(1 + √2)",
         "C_3": "C₃",
@@ -208,7 +215,7 @@ TOGETHER = {
     "su-uniform": "02",
     "higher-su": "02",
     "su-fixed": "01 / 02",
-    "exceptional": "03",
+    "exceptional": "03 / 04",
     "price-groups": "price-quotients",
     "su-peaks": "su-linear",
 }
@@ -302,7 +309,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         "Build a package from a clean working tree",
     )
     head = git("rev-parse", "HEAD").decode().strip()
-    for commit in (PROOF, C3, GEOMETRY, COMMON, DEGREES, REGULARITY, WIDTHS, ORDERS, EDITION, REVIEW):
+    for commit in (PROOF, C3, GEOMETRY, COMMON, DEGREES, REGULARITY, WIDTHS, ORDERS, SPECS, EDITION, REVIEW, NUMERICAL):
         git("merge-base", "--is-ancestor", commit, head)
     for ref, paths in (
         (
@@ -371,11 +378,17 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "verify/audit_psp3.py",
             ],
         ),
-        (EDITION, ["paper"]),
-        (REVIEW, [
+        (SPECS, ["submission/ReviewQuestions.lean", "submission/ReviewAnswers.lean",
+                 "submission/check_questions.py", "submission/check_witness.py", "submission/SU4",
+                 "lean/README.md", "verify/EXTERNAL.md"]),
+        (EDITION, ["paper", "submission/check_revisions.py"]),
+        (NUMERICAL, [
             ":(glob)verify/**/*.py",
             ":(exclude)verify/prepare_alphaxiv.py",
             "verify/requirements*.txt",
+        ]),
+        (REVIEW, [
+            "verify/check_su4_pieri.py",
             "results/short-rises.md", "results/su-projections.md",
             "submission/verification/su4-pieri.txt",
         ]),
@@ -384,6 +397,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
             not git("diff", "--name-only", ref, head, "--", *paths),
             f"review release revisions after changes relative to {ref}",
         )
+    subprocess.run([sys.executable, "submission/check_revisions.py"], cwd=ROOT, check=True)
     archive = git(
         "archive",
         "--format=tar",
@@ -471,10 +485,12 @@ def zipped(files: dict[str, bytes]) -> bytes:
 
 SHORT_TITLES = (
     "Central edges of SU(n)", "Classical groups", "Symmetric spaces",
-    "Flat surfaces", "Three spheres", "Short times and mixtures", "Adjoint spaces of type C₃",
+    "Flat surfaces and tori", "Sphere quotients", "Short times and mixtures", "Adjoint spaces of type C₃",
 )
 
 TRANSCRIPTS = {
+    "review": "Winding law, geodesics and physical time from mathlib-only statements",
+    "witness": "SU(4) moving minimum and derivative bound in Proposition C.7",
     "first-foot": "Winding inequality and projection signs",
     "matrix-heat": "Classical heat equation and uniqueness",
     "metric-heat": "Riemannian metric and minimizing geodesics",
@@ -486,6 +502,9 @@ TRANSCRIPTS = {
     "proof-paths": "Direct references in proof terms",
     "external-kernels": "Lean, Lean4Lean and Nanoda",
     "su4-pieri": "SU(4) numerical example and transition brackets by exterior powers",
+    "flat-roots": "Root lattices, intermediate lattices and duality checks",
+    "flat-coordinates": "Unequal circle radii and binary projections",
+    "sphere-codes": "Antipodal subgroups, spherical slopes and three parity computations",
     "preprints": "PDF comparison and revision checks",
 }
 
@@ -496,6 +515,40 @@ def template_text(source: dict[str, bytes], name: str) -> str:
         require(body.count(marker) == 1, f"shared index element {marker}")
         body = body.replace(marker, source["submission/" + file].decode("utf-8").rstrip())
     return body
+
+
+def proof_guide(source: dict[str, bytes], head: str, catalogue: bool = False) -> bytes:
+    """Embed measured profiles and quote the reader theorems from this exact revision."""
+    body = source["submission/guide.html.in"].decode("utf-8")
+    raw = source["submission/su4-profile.json"].decode("ascii").strip()
+    data = json.loads(raw)
+    require("<" not in raw and data["start"] == 9900 and data["denominator"] == 10000
+            and data["scale"] == 10**15, "profile data")
+    times = re.findall(r'aria-pressed="(?:true|false)">([0-9.]+)</button>', body)
+    require([v["time"] for v in data["profiles"]] == times and len(times) == 6
+            and all(len(v["samples"]) == 101 for v in data["profiles"]), "profile times")
+    tokens = {
+        "STYLE": source["submission/style.css"].decode("utf-8").rstrip(),
+        "DATA": raw,
+        "QUESTIONS": escape(source["submission/ReviewQuestions.lean"].decode("utf-8").replace("\r\n", "\n")),
+        "HEAD": head,
+        "LOG": "submission/verification" if catalogue else "verification",
+    }
+    for i, stem in enumerate(PAPERS, 1):
+        tokens[f"PDF{i:02d}"] = f"paper/{stem}.pdf" if catalogue else f"submit/{i:02d}-{stem}.pdf"
+    for module, name in re.findall(r"@@([A-Za-z]+)\.([a-z_]+)@@", body):
+        reader = f"lean/{module}Statement.lean"
+        lines = source[reader].decode("utf-8").replace("\r\n", "\n")
+        block, = re.findall(rf"^theorem {name} .*?(?=\n\n)", lines, flags=re.M | re.S)
+        title = f"{module}Statement.{name}"
+        tokens[f"{module}.{name}"] = (
+            f'<details><summary>Lean · <code>{title}</code></summary>\n'
+            f'  <pre><code data-lean="{title}">{escape(block)}</code></pre></details>'
+        )
+    for key, value in tokens.items():
+        body = body.replace(f"@@{key}@@", value)
+    require("@@" not in body and body.count("data-lean=") == 11, "proof guide")
+    return body.encode("utf-8")
 
 
 def field_controls(tag: str, n: str, value: dict) -> tuple[str, str]:
@@ -571,6 +624,9 @@ def offline_index(
 
 def check_index(files: dict[str, bytes], count: int) -> None:
     """Check local links after adding the manifest that hashes the index."""
+    proof = files["proof.html"].decode("utf-8")
+    for link in re.findall(r' href="([^"]+)"', proof):
+        require(link == "#top" or link.split("#")[0] in files, f"missing proof link {link}")
     body = files["index.html"].decode("utf-8")
     ids = re.findall(r' id="([^"]+)"', body)
     require(len(ids) == len(set(ids)), "duplicate HTML ids")
@@ -612,6 +668,7 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "Heat kernel monotonicity | Local submission packet",
             "",
             "Extract the ZIP, then open index.html to browse the papers and copy a field.",
+            "Open proof.html to follow the SU(n) proof and explore the example in degree four.",
             "Start with 01 for the single proof in all degrees. Read 02 for the full SU(n) dichotomy.",
             "Paper 06 gives one interval for every positive power of the inverse Laplacian.",
             "Each numbered PDF is a separate candidate. Do not submit the archive as a paper.",
@@ -625,7 +682,8 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "",
             "sources.zip contains the repository sources, PDFs and instructions at the revision below.",
             "Open its SUBMISSION.md for working relative links. Older drafts are for reference only.",
-            "The verification/ directory collects the short transcripts and the SU(4) cross-check.",
+            "The verification/ directory includes short reports on the Lean proof, SU(4), tori, spheres and PDFs.",
+            "Read submission/ReviewQuestions.lean for three statements that import only mathlib.",
             "See verify/EXTERNAL.md in that archive for the additional proof checkers.",
             "Run python submission/check_packet.py PATH_TO_ZIP in the source tree to check this packet.",
             ("The checks/ directory contains the full numerical transcripts and their hashes."
@@ -639,9 +697,11 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "Analytic mixtures           " + REGULARITY,
             "Widths on the first edge    " + WIDTHS,
             "Joint order and full audits " + ORDERS,
+            "Statements and proofs        " + SPECS,
             "Numerical sources, paper 7   " + C3,
             "Manuscripts                  " + EDITION,
             "SU(4) cross-check            " + REVIEW,
+            "Numerical suite              " + NUMERICAL,
             "Release                      " + head,
             "",
             "https://www.alphaxiv.org/docs/submission-policy",
@@ -652,6 +712,8 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
     for stem in TRANSCRIPTS:
         path = f"verification/{stem}.txt"
         files[path] = source["submission/" + path]
+    files["verification/README.md"] = source["submission/verification/README.md"]
+    files["proof.html"] = proof_guide(source, head)
     files["index.html"] = offline_index(source, head, values, counts, files)
     files["SHA256SUMS"] = checksums(files)
     check_index(files, len(values))

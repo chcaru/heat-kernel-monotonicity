@@ -21,9 +21,18 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 202 pages. Extract the packet and open
+The seven papers total 233 pages. Extract the packet and open
 `index.html` to view the numbered PDFs and copy the fields for each
-one. Review **01** first, **02** for the full SU(n) classification and
+one. Open `proof.html` for the four steps of the argument, the full
+mathlib-only statements and eleven excerpts from the Lean proofs. Change the time in the SU(4) example
+to see when the sign of an endpoint comparison can miss an interior
+decrease. Two character calculations and a Gaussian sum check the
+[612 values](submission/su4-profile.json) with
+[interval arithmetic](submission/check_profile.py). The character
+and Gaussian derivatives agree at each sample and at both ends of
+all five brackets for interior minima.
+
+Review **01** first, **02** for the full SU(n) classification and
 **06** for the results on fixed intervals and inverse powers. The
 remaining papers address different spaces and different time
 hypotheses. Each row corresponds to one standalone PDF.
@@ -33,8 +42,8 @@ hypotheses. Each row corresponds to one standalone PDF.
 | 01 | [Central edges](paper/su-projections.pdf) · [fields](submission/metadata/su-projections.json) | One proof of the strict winding bound for every degree and time, both signs and the middle equality, sharp slope ranges, and the geodesic rise. The principal formal result is here. |
 | 02 | [Classical groups](paper/su-n-heat-kernel.pdf) · [fields](submission/metadata/su-n-heat-kernel.json) | The dichotomy for SU(n), strict decrease on SO(N) and Sp(r), and the central transition for $n\ge5$. The analytic proof by cases and the [second argument in low degrees](paper/su-n-heat-kernel.pdf#page=49) complement 01. Lean covers the SU(n) dichotomy. Lead with the classification and transition. |
 | 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
-| 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=7) also locate the minima of positive sums on oblique tori. |
-| 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
+| 04 | [Flat surfaces and tori](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=8) locate minima on oblique tori. Two higher-dimensional classifications cover irreducible reflection symmetry and [independent changes of coordinate signs](paper/flat-surfaces.pdf#page=3), including orthogonal products. |
+| 05 | [Sphere quotients](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. [Theorem 1.3](paper/isolated.pdf#page=2) classifies arbitrary subgroups of coordinate antipodes at common radius or common dimension at least two. |
 | 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | Each fixed minimizing ray decreases at sufficiently short times on simply connected compact symmetric spaces. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. [One ray works above any positive cutoff](paper/short-rises.pdf#page=8). One interval also works for every positive power of the inverse Laplacian. Includes a sharp width test and the complete time and order comparison on one ray. |
 | 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
 
@@ -63,6 +72,15 @@ classical fundamental solution on the matrix group, with a direct
 comparison of lengths against piecewise $C^1$ competitors. The
 [Riemannian statement](lean/MetricStatement.lean) verifies both
 the generator and the intrinsic distance in the same metric.
+
+To check the interpretation, read [the statements](submission/ReviewQuestions.lean)
+first. They use sums over the integers, ordinary derivatives, matrix
+exponentials, curve lengths and Haar probability. At the first projection
+the proof constructs the law uniquely even among signed summable
+candidates of total mass one. It proves existence and uniqueness for the
+point-source equation and relates its slope to this law. The
+[conversion on p. 50](paper/su-projections.pdf#page=50) explains
+the determinant factors that cancel in the definition of the law.
 
 1. Put $m=n-1$, $p=1/m$ and $T=\pi^2/t$. At the first perpendicular
    projection $D=p$, [equation (17), p. 6](paper/su-projections.pdf#page=6)
@@ -127,7 +145,11 @@ $$k_t'(s)>\frac{1}{2000}e^{-15(t-3/2)/4}
 \quad\text{for }t\ge3/2,\quad 199/200\le s\le1.$$
 The variable $s$ measures the fraction of the minimizing segment.
 The last fortieth contains a unique local minimum, which moves
-toward the pole as $t$ increases. At $t=3/2$ it lies between
+toward the pole as $t$ increases. The [formal statement](submission/SU4/Question.lean)
+includes the distance formula for every subsegment, the derivative
+bound and the motion of the minimum. The [proof](submission/SU4/Answer.lean)
+uses the heat equation above. The separate numerical bounds locate
+the minimum at $t=3/2$ between
 $0.993431899454$ and $0.993431899455$.
 The [rational bounds](verify/check_su4_interval.py) and the
 [interval check](verify/audit_su4_interval.py) give
@@ -218,11 +240,21 @@ The subsequent proof revisions are
 | Joint analyticity and the diagonal | `a3dfc560e6cb8b2aeecca7234c04f27b882818e0` |
 | Necessary and sufficient widths | `78d9ea240c7e7eee82cd8d4d33a5dc8dfeec8067` |
 | Joint powers and full Lean audits | `bb034dd1af3dcbb90b8169fd31f7587b999e1a27` |
+| Independent statements, their proofs and the explicit SU(4) example | `00655d100da6e966a652eea77ef932a69beb695c` |
 
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
-at `3ea4277881e1f049960759d2acf48a872ee21623`.
+at `3ea4277881e1f049960759d2acf48a872ee21623`, the
+[exceptional and dual calculations](results/flat-surfaces.md#finite-sums-and-error-control)
+at `0c23cbe4d69b879d44faabe9d6f65ee94208e800` and the
+[intermediate lattice tests](results/flat-surfaces.md#the-three-coordinate-calculation)
+at `36ce9fd56141cd9d038f069cf88788fe82f8c909`.
+The [coordinate reflection checks](results/flat-surfaces.md#independent-changes-of-sign)
+are at `b3e97d0323ab0e4e21f8311c23151f593b48f39b`.
+The [sphere comparisons](results/isolated.md#subgroups-of-coordinate-antipodes)
+in paper 05 and the algebra audit are at
+`dfe290caa639941f28e3806f36b1f5fbd810fa63`.
 Paper 06 uses the additional derivative check at
 `451a3e7d74466d1c28c1875dd55560f418644e58`.
 The prescribed interval tests are in `60822e241713`
@@ -232,15 +264,20 @@ The angle checks in paper 02 are at
 The remaining comparisons on the fixed ray in 06 are at
 `ef7e9f82f5a0ad7f16fae7711dce8bd869825830`.
 The seven TeX/PDF pairs and their tables are pinned at
-`c17d3a8164fc12668c5bcb57bd784ac32361790d`.
+`09cb49584655d6a1911cefc92220f2b31dbe2e86`.
 The additional character calculation and its transcript are at
 `a0b49186c579873d835296da88e5920adc65f6fe`.
+The [combined runner](verify/run_paper_checks.py) and
+[printed table comparisons](verify/check_printed_tables.py)
+are at `81b85155e1c64948a29de62a7844c1da5b7b9d7a`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
 
 | Check | Evidence and boundary |
 |---|---|
+| Independent statement of the problem | [ReviewQuestions.lean](submission/ReviewQuestions.lean) imports only mathlib. Its two questions and the physical-time identity are proved in [ReviewAnswers.lean](submission/ReviewAnswers.lean). [Transcript](submission/verification/review.txt) |
+| Explicit SU(4) example | [Review.Four.answer](submission/SU4/Answer.lean) proves Proposition C.7 and the increase between the two interior points at every $t\ge3/2$. [Transcript](submission/verification/witness.txt) |
 | Uniform bound | [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) proves full support, total mass one, absolute integrability and the strict mean bound. [Transcript](submission/verification/first-foot.txt) |
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
@@ -251,8 +288,8 @@ trees. The release can be built and checked locally before any push.
 | Common orders | [OrderStatement.interval](lean/OrderStatement.lean) fixes the same segment for every positive inverse power. `orders` treats real orders, and `distance` gives the limiting squared distance divided by four. [Transcript](submission/verification/joint-rays.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 12,339 declarations across 1,177 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 1,577 direct references in the theorem proofs, including the use of the mean bound in both geodesic theorems. [Transcript](submission/verification/proof-paths.txt) |
 | Three proof checkers | Lean and Lean4Lean accepted the joint import of the proof and all 19 readers. Nanoda accepted all 81,325 exported declarations and rejected a copy with an invalid proof of the mean inequality. [Transcript](submission/verification/external-kernels.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 63 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 836 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 80 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares printed brackets, subdivision counts and lattice calculations against the proof data and logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 867 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
@@ -260,9 +297,8 @@ joint continuity of the kernel and its generator at positive times,
 the time derivative and weak convergence to a point mass. The proof
 defines the Laplace–Beltrami operator by the coordinate divergence
 formula. It does not invoke a separate Riemannian heat kernel library.
-The degree-four calculation in Proposition C.7, moving-zero
-asymptotics, the general fixed-ray theorem, persistence, the
-joint onset and optimal width expansions and the calculations
+The moving-zero asymptotics, general fixed-ray theorem, persistence,
+the joint onset and optimal width expansions and the calculations
 on the complete SU(4) ray are outside the formal proof. The
 formal constructions of common intervals use the first edge.
 For paper 02, the SO and Sp comparisons, the central transitions
@@ -271,8 +307,9 @@ stated checks. Papers 03–05 and 07 likewise use the analytic
 arguments and any interval or integer checks specified in each.
 
 Replaying a proof in a fresh Lean kernel uses the same kernel
-implementation. The three fresh runs of the Riemannian proof
-gave identical reports.
+implementation. Three fresh runs of the eight cumulative proof audits
+and the direct dependency checks gave identical reports after
+normalizing line endings. See the [verification records](submission/verification/README.md).
 Lean4Lean follows Lean’s kernel closely. Nanoda uses a serialized
 export from Lean. See [the external checker guide](verify/EXTERNAL.md)
 for the differences in coverage. The three checkers test the same
@@ -282,6 +319,57 @@ The review corrected two product descriptions in §10 of 05 and the
 root normalization in §5 of 06. The corresponding displayed identities
 were checked against the calculations. See [the detailed proof records](results/)
 and the [formal scope](lean/README.md#scope-boundary).
+
+### The exact scope of paper 04
+
+All connected closed flat surfaces are covered. The diagonal argument
+in [§2](paper/flat-surfaces.pdf#page=3) also excludes every closed
+connected flat nontorus in any dimension. For tori in higher dimensions
+there are two single-time results. The lattice reflections act
+irreducibly, or the lattice admits independent changes of coordinate
+signs in some orthonormal basis. Orthogonal products of tori of
+either kind are allowed. In these classes the complete list consists
+of sums of scaled $A_1,A_2,D_4$.
+
+The [three-coordinate test](paper/flat-surfaces.pdf#page=18) reduces
+both time ranges for the intermediate type A lattices to the same
+weighted sum. Two [finite proofs](results/flat-surfaces.md#the-three-coordinate-calculation)
+cover 438 ordered pairs in the remaining range after the uniform
+bound. The [exceptional cases](results/flat-surfaces.md#finite-sums-and-error-control)
+have three calculations using different lattice representations.
+[The transcript](submission/verification/flat-roots.txt) also records
+the sample comparisons.
+
+[Theorem 1.6](paper/flat-surfaces.pdf#page=3) covers every quotient of
+a rectangular torus by half-period translations. For a simultaneous
+antipodal shift on $n\ge3$ circles, only $n=4$ with equal radii works.
+This explains the circle exception to the sphere question in 05.
+The [short record](submission/verification/flat-coordinates.txt)
+contains the rational and Fourier checks and a finite test of the
+[projection argument](paper/flat-surfaces.pdf#page=30). This last
+classification concerns a single heat time. The finite-mixture
+extension in §§7 and 18 has narrower hypotheses. The single-time
+question for **all** higher-dimensional lattices remains open here.
+
+### What changes for spheres in paper 05
+
+[Theorem 1.3](paper/isolated.pdf#page=2) treats arbitrary groups
+of coordinate antipodes under either of two hypotheses. All radii
+agree, or all dimensions agree and are at least two. At a good time,
+the factors of dimension at least two are unquotiented or split into
+independent simultaneous flips on groups of at most three identical
+spheres. Every triple must be at its own exceptional time. At common
+radius circles must split off, and paper 04 decides their case.
+
+The [three shortest lifts](paper/isolated.pdf#page=20) stay tied as
+the common cost varies. This variation is essential for forcing all
+three partial derivatives to vanish. The [slope comparison](paper/isolated.pdf#page=17)
+then gives a contradiction in the last configuration with two
+singletons and a double. See the [three calculations](results/isolated.md#subgroups-of-coordinate-antipodes)
+and [recorded output](submission/verification/sphere-codes.txt).
+The enumeration of 32,501 codes of lengths one through seven tests
+the reduction. The proof applies in arbitrary length. Simultaneous
+variation of both radii and dimensions is outside this classification.
 
 ### How paper 07 rules out every earlier time
 
@@ -309,8 +397,9 @@ The SU sweeps and full Lean builds can each take hours.
 python -m pip install -r verify/requirements-papers.txt
 python verify/prepare_alphaxiv.py
 python verify/run_paper_checks.py --full --jobs 3 --output ../heat-checks
-python verify/check_su4_pieri.py
 python verify/check_preprints.py --rebuild ../heat-pdfs --compare --history
+python submission/check_revisions.py
+python submission/check_profile.py
 cd lean
 lake exe cache get
 cd ..
@@ -323,10 +412,16 @@ python verify/check_analytic_mix.py --fresh
 python verify/check_foot_curvature.py --fresh
 python verify/check_joint_rays.py --fresh
 python verify/check_proof_paths.py
+python submission/check_questions.py --fresh
+python submission/check_witness.py --fresh
 ```
 
 Use new directories for the numerical logs and PDF builds.
-Without Git history, omit only `--history` from the PDF command.
+Without Git history, omit `--history` from the PDF command and
+skip `check_revisions.py`. That [second check](submission/check_revisions.py)
+matches the printed revision labels and the project bibliography to
+the cited source trees. For the seven lead papers it also checks that
+the code references point to the same files as in the release.
 The Python check without `--full` omits both long SU sweeps and the
 comparison with the full logs. With a clean, full Git checkout, the
 following command validates the check records and produces a new local
@@ -339,7 +434,8 @@ python verify/prepare_alphaxiv.py --logs ../heat-checks --output output/pdf/alph
 The outer ZIP opens with an offline `index.html`. The seven numbered
 PDFs are in `submit/` and their matching text and JSON forms in
 `fields/`. Use `verification/` for the short transcripts, including the
-separate exterior-power calculation. The full numerical run is in
+exterior-power calculation and higher-dimensional lattice tests.
+The full numerical run is in
 `checks/` when `--logs` was used. `SHA256SUMS` records the uncompressed
 file hashes. The nested `sources.zip` holds the complete source tree,
 the tracked PDFs and the verification scripts. Extract it and open

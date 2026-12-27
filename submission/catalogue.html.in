@@ -49,6 +49,7 @@ a.return{display:inline-block;font-size:.9rem;margin-top:10px}
  <div class="eyebrow"><span>Author review &nbsp; / &nbsp; Chris Caruso</span><span>57 PDFs &nbsp; · &nbsp; @@PAGES@@ pages</span></div>
  <h1>Heat kernel papers</h1>
  <p class="lead">Start with 01 for the uniform proof and 02 for the classification on SU(n). Open a title to read the abstract, inspect the proof notes and copy submission fields. The last group contains companion drafts.</p>
+ <p style="margin-top:12px"><a href="proof.html">Follow the SU(n) proof and explore the SU(4) example →</a></p>
 </header>
 <div class="layout">
  <aside>
@@ -73,7 +74,7 @@ a.return{display:inline-block;font-size:.9rem;margin-top:10px}
    <p>The <a href="SUBMISSION.md">proof guide</a> covers papers 01–07. It gives the exact scope of the Lean results and separates them from the analytic arguments and numerical certificates.</p>
    <p>The <a href="PAPERS.md">research guide</a> explains overlap, open questions and suggested review priorities for the rest of the collection. The editorial notes beside each PDF are for the author. They are excluded from the submission fields.</p>
    <p>All 57 papers underwent source, layout and PDF checks. @@REPORT@@ The results guides identify calculations used in proofs and exploratory tests. This collection makes no claim of independent peer review.</p>
-   <p><a href="submission/RELATED.md">Catalogue guide</a> &nbsp; · &nbsp; <a href="submission/INVENTORY.md">Inventory</a> &nbsp; · &nbsp; <a href="submission/verification/external-kernels.txt">Proof checkers</a> &nbsp; · &nbsp; <a href="SHA256SUMS">Checksums</a> &nbsp; · &nbsp; <a href="#top">Back to top</a></p>
+   <p><a href="submission/RELATED.md">Catalogue guide</a> &nbsp; · &nbsp; <a href="submission/INVENTORY.md">Inventory</a> &nbsp; · &nbsp; <a href="submission/verification/README.md">Verification notes</a> &nbsp; · &nbsp; <a href="submission/verification/external-kernels.txt">Proof checkers</a> &nbsp; · &nbsp; <a href="SHA256SUMS">Checksums</a> &nbsp; · &nbsp; <a href="#top">Back to top</a></p>
   </section>
  </main>
 </div>

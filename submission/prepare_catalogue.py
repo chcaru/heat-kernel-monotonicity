@@ -27,10 +27,12 @@ LEAD = {
     "transition. Lean covers the SU(n) dichotomy. The transition uses separate checks.",
     "classification": "The hypothesis is infinitely many distinct times. Check both the "
     "flat splitting and the translations that couple several factors.",
-    "flat-surfaces": "The single-time result is stronger in dimension two. Check the "
-    "oblique and rhombic cases separately.",
-    "isolated": "The single good time is for three identical spheres in dimension at "
-    "least two modulo simultaneous antipodes. Check the angular and interval arguments.",
+    "flat-surfaces": "All closed flat surfaces are covered. Check the irreducible action "
+    "in Corollary 1.5 and independent changes of sign in Theorem 1.6 separately. "
+    "Review the duality argument in §16 and the cut and projection tests in §§20–23.",
+    "isolated": "Start with the single good time on three spheres. Theorem 1.3 treats "
+    "arbitrary subgroups at common radius or common dimension at least two. Check "
+    "the three tied lifts in §15 and both tests in Lemma 14.1.",
     "short-rises": "Compare the fixed-ray quantifier with 01. Check the common intervals, "
     "the diagonal convergence test and the separate SU(4) certificates.",
     "psp3": "Check §§9–11 for all six adjoint cases. The early-time radial estimate "
@@ -47,8 +49,8 @@ WITH = {
     "su-uniform": "Use the combined group manuscript 02 for the central transition.",
     "higher-su": "Earlier case analysis. The combined proofs in 01 and 02 cover these degrees.",
     "su-fixed": "Read with 01 and 02. The later uniform proof supersedes the split by degree.",
-    "exceptional": "Review with 03. The enlarged reflection calculations also appear in "
-    "the classification appendix. Assess the separate flat results before splitting.",
+    "exceptional": "Read the alcove proofs with 03 and the single-time flat results with 04. "
+    "The dual checkerboard calculation is also given in 04.",
     "price-groups": "Review with price-quotients, retaining explicit estimates for simple groups.",
     "su-peaks": "Review with su-linear. Check which refined asymptotics require a separate appendix.",
 }
@@ -147,7 +149,7 @@ def render(head, files, groups, forms, notes, report):
  </div>
 </details>""")
         sections.append("\n".join([*items, "</section>"]))
-    main.require(pages == 836 and number == 57, "page and paper totals")
+    main.require(pages == 867 and number == 57, "page and paper totals")
     main.history(links)
     for name, text in (
         ("PAGES", str(pages)), ("HEAD", head), ("REPORT", report),
@@ -173,10 +175,12 @@ def build(out: Path, logs: Path | None, lead_logs: Path | None):
             files[path.replace("checks/", f"checks/{label}/", 1)] = content
         reports.append(f'<a href="checks/{label}/report.json">{len(data)-1} {label} checks</a>')
     report = ("Numerical reports include " + " and ".join(reports) + ".") if reports else ""
+    files["proof.html"] = main.proof_guide(original, head, catalogue=True)
     files["index.html"] = render(head, files, groups, forms, notes, report)
     files["START-HERE.txt"] = (
         "Heat kernel papers | Local author catalogue\n\n"
         "Extract this ZIP. Open index.html and search by topic, title or file.\n"
+        "Open proof.html for the SU(n) proof guide and the example in degree four.\n"
         "01–07 correspond to the seven-paper submission guide.\n"
         "08–45 are other research drafts with proposed fields.\n"
         "46–57 are related drafts to read alongside the indicated papers.\n"

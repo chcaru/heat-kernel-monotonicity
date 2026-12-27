@@ -933,14 +933,24 @@ the analysis reviewer check the exponential comparison in Proposition
 The main theorem can be read independently. Disclose the overlap of
 Appendix A with the rank-one and moving-zeros papers, the scalar cut
 test from Section 8 of the exceptional paper and the interpretation
-of the crossing in the cold-spots paper. Keep the circle result with
-the exceptional paper. Have a numerical analyst check the uniform
+of the crossing in the cold-spots paper. The flat paper gives a general result
+for the circle component. Have a numerical analyst check the uniform
 dimension bounds and the time-axis proof in Sections 5–7. Two
 implementations verify the brackets and spatial inequality. A
 [separate integer proof](verify/audit_isolated_times.py) checks
 the time axis without using the brackets as inputs. Two programs
 also verify the finite range in Section 11 by different derivatives.
-Archive all seven programs and the verification note with the manuscript.
+
+[Theorem 1.3](paper/isolated.pdf#page=2) extends the classification
+to every subgroup of coordinate flips at common radius or common
+sphere dimension at least two. Review the shifted maximum principle
+in §13, the two alternatives in Lemma 14.1 and the variation of three
+equally short lifts in Lemma 15.2. The projection argument draws on
+§23 of the flat paper. The new ingredient is the three-path test for
+blocks containing several spheres. Keep the result with the isolated
+time paper. [The verification note](results/isolated.md#subgroups-of-coordinate-antipodes)
+describes three implementations of the finite parity inequalities
+and the reach of the combinatorial checks.
 
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
@@ -1019,17 +1029,17 @@ The order thresholds use [incomplete Gamma integrals](verify/check_su4_mellin.py
 and [a separate dyadic quadrature](verify/audit_su4_mellin.py).
 Keep these examples with the general results.
 
-### Geodesic monotonicity at a single heat time on closed flat surfaces
+### Geodesic heat kernel monotonicity on flat surfaces and two classes of tori with reflections
 
-[Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex) · [Gaussian and Fourier checks](verify/audit_flat_surfaces.py)
+[Paper](paper/flat-surfaces.pdf) · [Source](paper/flat-surfaces.tex) · [Proof notes](results/flat-surfaces.md) · [Gaussian and Fourier checks](verify/audit_flat_surfaces.py)
 
-High priority for a shorter independent submission. This addresses
+High priority for an independent submission. This addresses
 the two questions after Proposition 4.4 of
 [Burchard and Martínez, page 18](https://arxiv.org/pdf/2502.08212#page=18).
 The conclusion in dimension two has a single-time quantifier. The
 diagonal argument for nontori works in any dimension. Section 7
 locates a nonzero derivative at every farthest point of every
-excluded two-torus. [Section 8](paper/flat-surfaces.pdf#page=7) locates
+excluded two-torus. [Section 8](paper/flat-surfaces.pdf#page=8) locates
 global minima for finite positive sums by two reflections and a
 curvature test. The comparison with the preprint by
 [Chen, Long and Zhang, Theorem 1.1](https://arxiv.org/pdf/2611.19067#page=4)
@@ -1037,9 +1047,31 @@ uses their critical point classification only for the last observation
 on a single kernel. [The numerical checks](verify/check_flat_reflections.py)
 test both mirror comparisons including the limiting boundary signs.
 
+[Sections 9–18](paper/flat-surfaces.pdf#page=11) prove the analogous
+single-time result under irreducible reflection symmetry and for
+orthogonal products of these tori. The statement includes all
+intermediate lattices between a simply laced root lattice and its
+dual. Review the passage from primitive normals to a root system,
+the [three-coordinate test](paper/flat-surfaces.pdf#page=18), both
+[finite comparisons](results/flat-surfaces.md#the-three-coordinate-calculation)
+and the [exceptional lattice signs](results/flat-surfaces.md#finite-sums-and-error-control).
+
+[Theorem 1.6 and §§19–23](paper/flat-surfaces.pdf#page=23) give a
+second classification under independent changes of coordinate signs.
+In particular check the strict squared-radius ratio bound in
+[Lemma 22.2](paper/flat-surfaces.pdf#page=29). It keeps the three-coordinate
+test minimizing even when one outside period is shorter. In
+[Lemma 23.1](paper/flat-surfaces.pdf#page=30), projection retains
+**all** columns in the chosen binary subspace. The [two calculations](results/flat-surfaces.md#independent-changes-of-sign)
+of the Hessian bound supplement these geometric arguments.
+For arbitrary lattices the general classification requires infinitely
+many distinct times.
+
 Sections 5 and 6 use the three-sphere case of the rank-one argument.
 The proof is included for independent reading. Disclose the overlap,
 link the companion and coordinate the two versions before submission.
+Keep the earlier dual checkerboard calculation with this paper or the
+classification. Sections 9 and 13 give its argument in the flat setting.
 
 ### A sharp matrix heat inequality and a question of Price in compact rank one
 

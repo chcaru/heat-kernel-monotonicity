@@ -8,7 +8,9 @@ proof notes. Bookmark a paper by adding its filename stem to the URL,
 for example `index.html#su-projections`. Search, links within the
 archive and form fields work offline. If copying is blocked, the
 page selects the text for manual copying. The text files in `fields/`
-also work without JavaScript.
+also work without JavaScript. Open `proof.html` for a walkthrough of the
+SU(n) proof, exact Lean excerpts and the SU(4) example at six times.
+Run `python submission/check_profile.py` to verify the sample data.
 
 The numbering is for navigation. All 57 PDFs and their sources remain
 in `paper/`. The [inventory](INVENTORY.md) gives page counts and
@@ -58,8 +60,12 @@ The [additional suite](run_companion_checks.py) lists 75 commands.
 For example, the [matrix test](../verify/check_price_su3.py) enters
 the SU(3) proof, while the [spectral samples](../verify/check_rank_one.py)
 illustrate an analytic argument. The earlier exploratory PyTorch scan
-is outside both suites. The [separate SU(4) character calculation](../verify/check_su4_pieri.py)
-has a [short transcript](verification/su4-pieri.txt).
+is outside both suites. The [main suite](../verify/run_paper_checks.py)
+runs 80 commands, including the [SU(4) exterior-power check](../verify/check_su4_pieri.py),
+the [calculations for tori](../results/flat-surfaces.md) and three proofs
+of the [spherical comparisons](../results/isolated.md#subgroups-of-coordinate-antipodes).
+The [short transcripts](verification/README.md) explain how the
+independent checks relate to the proofs.
 
 ## Form fields
 

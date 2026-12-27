@@ -1,10 +1,10 @@
 {
-  "title": "Geodesic monotonicity at a single heat time on closed flat surfaces",
+  "title": "Geodesic heat kernel monotonicity on flat surfaces and two classes of tori with reflections",
   "authors": [
     "Chris Caruso"
   ],
-  "abstract": "A connected closed flat surface has a geodesically decreasing heat kernel at some positive time if and only if it is a rectangular or regular triangular flat torus. In either case the decrease is strict at every positive time. This answers two single-time questions of Burchard and Martínez. In the oblique case we determine the sign of a horizontal derivative at a vertex of the Voronoi cell. In the remaining rhombic case a vertical derivative is controlled by a comparison on the round three-sphere. In any dimension a closed flat manifold has constant heat diagonal at some positive time if and only if it is a flat torus. The surface classification also holds for nonzero finite positive sums of heat kernels. Two reflection inequalities locate the global minima of these sums in a strip on every oblique torus in reduced coordinates.",
-  "url_slug": "geodesic-heat-kernel-monotonicity-closed-flat-surfaces",
+  "abstract": "A connected closed flat surface has a geodesically decreasing heat kernel at some positive time if and only if it is a rectangular or regular triangular flat torus. In either case the decrease is strict at every positive time. This answers two single-time questions of Burchard and Martínez. In the oblique case we determine the sign of a horizontal derivative at a vertex of the Voronoi cell. In the remaining rhombic case a vertical derivative is controlled by a comparison on the round three-sphere. In any dimension a closed flat manifold has constant heat diagonal at some positive time if and only if it is a flat torus. We give a single-time classification for two classes of tori and their orthogonal products. The lattice reflections may act irreducibly, or the lattice may be invariant under independent changes of coordinate signs in an orthonormal basis. Exactly the orthogonal sums of scaled copies of A₁, A₂ and D₄ work. The first proof orders Gaussian masses on cosets and uses a three-coordinate test exchanged with its dual by Poisson summation. The second uses a comparison for circles of unequal radii and projection onto subspaces of a binary linear code. The surface and irreducible classifications extend to finite positive sums of heat kernels.",
+  "url_slug": "geodesic-heat-kernel-monotonicity-flat-surfaces-and-reflection-symmetry",
   "ai_disclosure": {
     "stages": {
       "idea": "mixed",
@@ -17,7 +17,7 @@
       {
         "model": "GPT-6.3",
         "harness": "Codex",
-        "contribution": "Developed the single-time classification and reflection inequalities, drafted and revised the paper, and checked examples with direct and dual lattice sums."
+        "contribution": "Developed the single-time classifications for surfaces and tori with irreducible or coordinate reflection symmetry. Wrote the paper and checked the sign estimates and binary cases with lattice sums, polynomial products and interval arithmetic."
       }
     ]
   }

@@ -1,0 +1,50 @@
++ python verify/audit_flat_edges.py
+A: 1071 edge derivatives, D: 198 edge derivatives
+Image and dual enclosures agree, including every symmetry zero tested.
++ python verify/check_flat_roots.py
+Both normalized tails are less than 1/100.
+E6 image: 375 vectors, 9 Bernstein coefficients, minimum 2765/6912
+E6 dual: 10423 vectors, lower bound 10500143/78643200 before tail
+E7 image: 930 vectors, 11 Bernstein coefficients, minimum 92469/262144
+E7 dual: 26393 vectors, lower bound 4943494770872114003277241931/19073486328125000000000000000 before tail
+E8 image: 2596 vectors, 15 Bernstein coefficients, minimum 649402/14348907
+E8 dual: 56881 vectors, lower bound 3742/28125 before tail
+All six exceptional sign tests passed.
++ python verify/audit_flat_roots.py
+E6: 22 orbits, 375 images, 10423 frequencies
+E7: 14 orbits, 930 images, 26393 frequencies
+E8: 7 orbits, 2596 images, 56881 frequencies
+All six tails < 1/200 and all 3072 interval polynomial tests passed.
++ python verify/check_flat_parity.py
+E6: parity products match image polynomial, counts and dual bounds
+E7: parity products match image polynomial, counts and dual bounds
+E8: parity products match image polynomial, counts and dual bounds
+E6*: parity products match image polynomial, counts and dual bounds
+E7*: parity products match image polynomial, counts and dual bounds
++ python verify/check_flat_duals.py
+Type A dual: strict circle comparisons in both ranges.
+E6* image: 1152 vectors, minimum Bernstein coefficient 1337363/50331648
+E6* dual: 4159 vectors, lower bound 849299/1687500 before tail
+E7* image: 1690 vectors, minimum Bernstein coefficient 8634031/344373768
+E7* dual: 14673 vectors, lower bound 4921843/8437500 before tail
++ python verify/audit_flat_duals.py
+E6*: 1152 images, 4159 frequencies, 1024 interval checks and both tails.
+E7*: 1690 images, 14673 frequencies, 1024 interval checks and both tails.
+460 classical derivative checks including symmetry zeros.
++ python verify/check_flat_intermediate.py
+Coefficient estimates, large ranks and tail constants passed.
+Range 1: 67 rows, worst at (k,d)=(2,5), share <= 95291/100000
+Range 2: 67 rows, worst at (k,d)=(2,5), share <= 94826/100000
+Range 3: 371 rows, worst at (k,d)=(3,47), share <= 92526/100000
+A5, k=2, image: 368 vectors, lower bound before tail > 39/1000
+A5, k=2, dual: 1703 vectors, lower bound before tail > 316/1000
+A5, k=3, image: 237 vectors, lower bound before tail > 562/1000
+A5, k=3, dual: 2343 vectors, lower bound before tail > 794/1000
++ python verify/audit_flat_intermediate.py
+Direct bounds on Gaussian products passed on 10512 intervals for 438 pairs.
+A5, k=2, image: 368 vectors from residue classes, 128 interval checks and tail.
+A5, k=2, dual: 1703 vectors from residue classes, 128 interval checks and tail.
+A5, k=3, image: 237 vectors from residue classes, 128 interval checks and tail.
+A5, k=3, dual: 2343 vectors from residue classes, 128 interval checks and tail.
++ python verify/audit_flat_exchange.py
+Both full sums and both progressions agree in 1796 comparisons.

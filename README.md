@@ -6,6 +6,14 @@
 
 [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) constructs the unique classical heat kernel for Haar probability. [MetricStatement.main](lean/MetricStatement.lean) proves the rise from each pole on a smooth isometric copy of a real interval. It uses the same Riemannian metric for the coordinate Laplace–Beltrami formula and mathlib’s path distance. See the [scope and reproduction guide](lean/README.md).
 
+To see the three central claims without any definitions from the
+proof libraries, read the [questions](submission/ReviewQuestions.lean).
+They define the winding statistic by Gaussian sums and the heat
+equation by matrix exponentials, then give the formula connecting
+the two. The [answers](submission/ReviewAnswers.lean) prove the
+claims. Run `python submission/check_questions.py --fresh` after
+[fetching the mathlib cache](lean/README.md#build-and-audit).
+
 [DegreeStatement.main](lean/DegreeStatement.lean) also resolves the
 two lower degrees. For $n\ge2$, even one positive time with
 nonincrease on every minimizing geodesic is possible exactly for
@@ -16,7 +24,10 @@ on every isometric interval from the pole. See
 For a concrete example on SU(4), [Proposition C.7](paper/su-projections.pdf#page=42)
 gives a fixed ray and a derivative bound on its final half percent for
 every $t\ge3/2$. The [calculation](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
-also locates a moving minimum. For the all-degree theorem, the
+also locates a moving minimum. The [Lean proof](submission/SU4/Answer.lean)
+starts from the [same point-source equation](submission/SU4/Question.lean).
+Run `python submission/check_witness.py --fresh` to verify it.
+For the all-degree theorem, the
 [additional checks](verify/EXTERNAL.md) export the formal proofs
 and replay all nineteen reader files.
 
@@ -820,12 +831,13 @@ At all other times one of two paths to the same cut point has a
 rise before the endpoint. The largest density increase vanishes
 quadratically as the time approaches the crossing from either side.
 
-At any **fixed dimension m ≥ 2**, Theorem 10.1 allows arbitrary radii.
+For a simultaneous flip at any **fixed dimension m ≥ 2**, Theorem 10.1
+allows arbitrary radii.
 If even two radii differ, no positive time works. For three or more
 factors of unequal radii, rises occur arbitrarily close to the point
 where every angular distance is π/2.
 
-| Round spheres of the same dimension m ≥ 2 | Good times |
+| Simultaneous antipodes on spheres of dimension m ≥ 2 | Good times |
 | --- | --- |
 | One or two identical factors | All positive times |
 | Three identical factors | Exactly one positive time |
@@ -842,9 +854,19 @@ then decreases strictly to log(1 + √2)/2. Scaling the common radius
 by R multiplies the time by R². Thus any prescribed positive time
 can be the only good one on a six-dimensional compact symmetric space.
 
-## Geodesic decrease at a single heat time on closed flat surfaces
+[Theorem 1.3](paper/isolated.pdf#page=2) handles **arbitrary subgroups of
+coordinate antipodes** at common radius or common dimension at least
+two. At a good time the identifications on the factors of dimension
+at least two split into independent simultaneous flips on disjoint
+sets of at most three identical spheres. Each triple must be at its
+exceptional time. At common radius the circle part splits off and is
+covered by the flat paper below. For example, on four unit two-spheres
+the two generators 1100 and 0011 give decrease at all times. Switching
+to 1110 and 0001 gives just one time. With 1100 and 0110 none works.
 
-[Paper](paper/flat-surfaces.pdf) · [LaTeX](paper/flat-surfaces.tex)
+## Geodesic heat kernel monotonicity on flat surfaces and two classes of tori with reflections
+
+[Paper](paper/flat-surfaces.pdf) · [LaTeX](paper/flat-surfaces.tex) · [Proof and calculations](results/flat-surfaces.md)
 
 The heat kernel on a connected closed flat surface decreases along every
 minimizing geodesic from every pole at **some positive time** precisely
@@ -859,11 +881,35 @@ every point farthest from the pole for every time. The proof of the
 three-sphere comparison used in this paper also appears in a more
 general form in the rank-one paper below.
 
-On an oblique torus, [two reflection inequalities](paper/flat-surfaces.pdf#page=7)
+On an oblique torus, [two reflection inequalities](paper/flat-surfaces.pdf#page=8)
 locate every minimum of a positive finite sum of heat kernels in one
 strip and its inverse, with one possible boundary point. The
 [checks](verify/check_flat_reflections.py) compare values, gradients
 and a second derivative in two different expansions.
+
+In higher dimensions, [Theorems 1.3 and 1.4](paper/flat-surfaces.pdf#page=2)
+treat every lattice between a simply laced root lattice and its dual,
+and orthogonal sums at independent scales. This covers tori whose
+lattice reflections act irreducibly and orthogonal products of such
+tori. Even one good time forces the lattice to be an orthogonal sum
+of scaled copies of $A_1,A_2,D_4$. Conversely, these give strict
+decrease at all positive times.
+
+[Theorem 1.6](paper/flat-surfaces.pdf#page=3) gives the same
+single-time conclusion whenever the lattice admits independent
+changes of sign in some orthonormal basis. This covers every
+quotient of a rectangular torus by a subgroup of the half-periods.
+For example, under a simultaneous antipodal shift on three or more
+circles of arbitrary radii, only four equal circles work. See the
+[unequal circle and binary projection arguments](results/flat-surfaces.md#independent-changes-of-sign).
+
+In [type A](paper/flat-surfaces.pdf#page=18) a three-coordinate
+comparison reduces both time ranges on intermediate lattices to
+the same sign problem. Poisson summation exchanges two integer
+indices. [Two calculations](results/flat-surfaces.md#the-three-coordinate-calculation)
+cover the finite range in the proof. For a general lattice in higher
+dimensions the [classification paper](paper/classification.pdf)
+requires infinitely many distinct good times.
 
 ## A sharp heat inequality in compact rank one
 
@@ -1151,20 +1197,24 @@ six derivative polynomials. Each method proves 216,006 strict
 Bernstein bounds on the intervening interval.
 See [the check record](results/psp3.md).
 
-The [isolated-time proof](results/isolated.md) requires the first three
+The [isolated-time proof](results/isolated.md) requires the first four
 programs below, tested with Python 3.12 and python-flint 0.9.0.
-The next three use standard-library integer intervals to repeat the
-spatial, time and low-dimensional radius calculations. The last uses
-mpmath for a numerical comparison with the asymptotic formula.
+The next six repeat the interval calculations or check the algebra
+and the projection to subsets of sphere coordinates. The last uses
+mpmath to illustrate the asymptotic formula.
 
 ```
-python -m pip install python-flint==0.9.0 mpmath==1.3.0
+python -m pip install -r verify/requirements-papers.txt
 python verify/check_isolated.py
 python verify/check_isolated_times.py
 python verify/check_radii.py
+python verify/check_sphere_codes.py
 python verify/audit_isolated.py
 python verify/audit_isolated_times.py
 python verify/audit_radii.py
+python verify/audit_sphere_codes.py
+python verify/audit_sphere_fourier.py
+python verify/audit_sphere_geometry.py
 python verify/diagnose_isolated.py
 ```
 
@@ -1240,12 +1290,15 @@ chosen from zero, one and two in units of log(2)/2.
 python verify/check_entropy.py
 ```
 
-The flat surface paper is analytic. This mpmath check compares the
-Gaussian images and Fourier harmonics at the prescribed points, including
-the rectangular and triangular limits.
+The single-time proof for surfaces is analytic. The following
+diagnostics include the rectangular and triangular limits. The
+[proof notes](results/flat-surfaces.md#reproduction) list the
+additional calculations for tori in higher dimensions. Some of
+those finite calculations enter the proofs.
 
 ```
 python verify/check_flat_surfaces.py
+python verify/audit_flat_surfaces.py
 python verify/check_flat_reflections.py
 ```
 

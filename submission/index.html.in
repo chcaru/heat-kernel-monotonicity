@@ -16,6 +16,7 @@
  <div class="eyebrow"><span>Preprint collection &nbsp; / &nbsp; Chris Caruso</span><span>@@PAGES@@ pages &nbsp; · &nbsp; Local copy</span></div>
  <h1>Heat kernel monotonicity</h1>
  <p class="lead">Start with 01 for the uniform proof on SU(n). Paper 02 gives the full degree classification. Paper 06 shows how to choose a single rising interval for every positive inverse power.</p>
+ <p style="margin-top:12px"><a href="proof.html">Follow the SU(n) proof and explore the SU(4) example →</a></p>
 </header>
 <div class="layout">
 <aside>
@@ -35,6 +36,7 @@
  <h2>Verification and files</h2>
  <p>The formal proof covers the winding inequality, the classical heat equation, the intrinsic distance and the SU(n) classification. It also covers the common interval and inverse power criteria. The other geometric arguments and the numerical certificates require separate review. These preprints have not undergone independent peer review.</p>
  <ul>
+  <li><a href="verification/README.md">What was checked and how to reproduce it</a></li>
 @@REPORTS@@
  </ul>
  <p>Use the <a href="SUBMISSION.md">submission guide</a> for the proof map and coverage of each paper. The <a href="sources.zip">source archive</a> includes the manuscripts, formal proofs, verification code and the guide with working internal links. The older drafts are for reference.</p>

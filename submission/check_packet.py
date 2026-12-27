@@ -63,6 +63,57 @@ def check_links(index, names, count):
             "copy targets")
 
 
+def check_guide(z, src, names, index, revision):
+    """Check quotations and the plotted figures against the included source files."""
+    page = z.read("proof.html").decode()
+    require(revision in page and 'href="proof.html"' in index and "@@" not in page, "proof guide")
+    ids = re.findall(r' id="([^"]+)"', page)
+    require(len(ids) == len(set(ids)), "guide IDs")
+    require(set(re.findall(r"byId\('([^']+)'\)", page)) <= set(ids), "guide controls")
+    for href in re.findall(r' href="([^"]+)"', page):
+        path, _, target = href.partition("#")
+        if not path:
+            require(target in ids, href)
+        else:
+            require(path in names, href)
+            if target:
+                require(path.endswith(".pdf") and re.fullmatch(r"page=[1-9]\d*", target), href)
+    note = "submission/verification/README.md"
+    name = note if z is src else note.removeprefix("submission/")
+    require(z.read(name) == src.read(note) and f'href="{name}"' in index, "verification notes")
+    data, = re.findall(r'<script type="application/json" id="samples">([^<]+)</script>', page)
+    require(data == src.read("submission/su4-profile.json").decode().strip(), "profile values")
+    source, = re.findall(r'<code data-source="ReviewQuestions">([^<]+)</code>', page)
+    for stem in ("ReviewQuestions", "ReviewAnswers"):
+        file = stem + ".lean"
+        body = src.read("submission/" + file).decode().replace("\r\n", "\n")
+        if stem == "ReviewQuestions":
+            require(source == escape(body), file)
+        line = file + "  SHA-256 (LF) " + sha256(body.encode()).hexdigest()
+        log = "submission/verification/review.txt" if z is src else "verification/review.txt"
+        require(line in z.read(log).decode().splitlines() and f'href="{log}"' in page, file)
+    path = "submission/verification/witness.txt" if z is src else "verification/witness.txt"
+    witness = z.read(path).decode().splitlines()
+    require(witness[-1] == "Witness checks passed." and f'href="{path}"' in page, path)
+    modules = [f for f in src.namelist() if f.startswith("submission/SU4/") and f.endswith(".lean")]
+    require(len(modules) == 27, "Proposition C.7 module count")
+    for file in [*modules, "submission/ReviewQuestions.lean", "submission/ReviewAnswers.lean"]:
+        body = src.read(file).decode().replace("\r\n", "\n")
+        line = file.removeprefix("submission/") + "  SHA-256 (LF) " + sha256(body.encode()).hexdigest()
+        require(line in witness, file)
+    rows = json.loads(data)["profiles"]
+    controls = re.findall(r'aria-pressed="(?:true|false)">([0-9.]+)</button>', page)
+    require([p["time"] for p in rows] == controls and len(controls) == 6 and
+            all(len(p["samples"]) == 101 for p in rows), "profiles")
+    snippets = re.findall(r'<code data-lean="([A-Za-z]+Statement)\.([a-z_]+)">([^<]+)</code>', page)
+    require(len({(module, name) for module, name, _ in snippets}) == len(snippets) == 11, "quotations")
+    for module, name, text in snippets:
+        lines = src.read(f"lean/{module}.lean").decode().replace("\r\n", "\n")
+        start = lines.index(f"\ntheorem {name} ") + 1
+        require(escape(lines[start:lines.index("\n\n", start)]) == text, f"{module}.{name}")
+    print("The proof guide matches the statements, 11 Lean theorems and six time profiles.")
+
+
 def check_form(z, src, number, stem, article):
     fields = f"fields/{number}-{stem}"
     form = z.read(fields + ".json")
@@ -109,7 +160,7 @@ def check_forms(z, src, names, index):
     print("Seven numbered PDFs, 14 forms and 35 copy fields agree.")
 
 
-def check_logs(z, src, names, prefix="checks/", expected=63):
+def check_logs(z, src, names, prefix="checks/", expected=80):
     logs = {n for n in names if n.startswith(prefix)}
     if not logs:
         print(f"Optional numerical logs absent in {prefix}")
@@ -117,7 +168,7 @@ def check_logs(z, src, names, prefix="checks/", expected=63):
     logs.remove(prefix + "report.json")
     report = json.loads(z.read(prefix + "report.json"))
     runs = report["runs"]
-    require((expected != 63 or report["full"])
+    require((expected != 80 or report["full"])
             and len({r["name"] for r in runs}) == len(runs) == expected, "numerical report")
     for row in runs:
         stem = row["name"].split()[0]
@@ -138,7 +189,8 @@ def check_catalogue(z, repo, names):
     index = z.read("index.html").decode()
     require(revision in index, "index revision")
     check_links(index, names, 45)
-    files = names - {"SHA256SUMS", "START-HERE.txt", "index.html"}
+    check_guide(z, z, names, index, revision)
+    files = names - {"SHA256SUMS", "START-HERE.txt", "index.html", "proof.html"}
     files = {n for n in files if not n.startswith(("checks/", "fields/"))}
     pages = {n for n in files if n.startswith("paper/") and n.endswith(".pdf")}
     require(len(pages) == 57, "catalogue PDF count")
@@ -158,7 +210,7 @@ def check_catalogue(z, repo, names):
     print("All 57 catalogue entries, 90 forms and 225 copy fields agree.")
     require(all(n.startswith(("checks/lead/", "checks/related/"))
                 for n in names if n.startswith("checks/")), "catalogue logs")
-    check_logs(z, z, names, "checks/lead/", 63)
+    check_logs(z, z, names, "checks/lead/", 80)
     check_logs(z, z, names, "checks/related/", 75)
     if repo is not None:
         compare_git(repo, revision, z, files)
@@ -187,15 +239,16 @@ def check(path, repo=None):
             require(z.read("SUBMISSION.md") == src.read("SUBMISSION.md"), "submission guide")
             transcripts = {n for n in files
                            if n.startswith("submission/verification/") and n.endswith(".txt")}
-            require(len(transcripts) == 12, "transcript count")
+            require(len(transcripts) == 17, "transcript count")
             for name in transcripts:
                 copy = name.removeprefix("submission/")
                 require(z.read(copy) == src.read(name) and f'href="{copy}"' in index, name)
+            check_guide(z, src, names, index, revision)
             check_forms(z, src, names, index)
             check_logs(z, src, names)
             if repo is not None:
                 compare_git(repo, revision, src, files)
-        print(f"Checked {len(covered)} entries, including the source ZIP and 12 transcripts.")
+        print(f"Checked {len(covered)} entries, including the source ZIP and 17 transcripts.")
 
 
 if __name__ == "__main__":

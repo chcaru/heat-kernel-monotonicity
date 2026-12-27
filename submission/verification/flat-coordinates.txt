@@ -1,0 +1,18 @@
++ python verify/check_flat_coordinates.py
+Image moments, endpoint bounds, large times and parity constants verified
+100..200 A=1480 B=580 min>101123/100000 at j=50
+200..280 A=3650 B=430 min>115578/100000 at j=131
+280..340 A=8200 B=310 min>117790/100000 at j=168
+340..400 A=14900 B=215 min>108086/100000 at j=197
+300 y intervals and 1400 x intervals verified with fractions
++ python verify/audit_flat_coordinates.py
+Direct Fourier derivative: 1188000 boxes, minimum exceeds 10560/10000
+Three unequal circle tests: 570 derivative comparisons
+Two-coordinate ratio at and beyond three: 84 comparisons
+Equatorial, triple and coupled-block tests: 270 comparisons
++ python verify/audit_flat_codes.py
+Binary sets through rank five: 2068 [('long', 1), ('pair6', 684), ('pair7', 1070), ('pair8', 268), ('point', 25), ('product', 20)]
+8 columns: 1 restrictions checked
+7 columns: 8 restrictions checked
+6 columns: 28 restrictions checked
+Projection cancellation and planar changes of axes verified
