@@ -62,7 +62,7 @@ CHECKS = {
         "audit_radii",
         "diagnose_isolated",
     ),
-    "flat-surfaces": ("audit_flat_surfaces", "check_flat_surfaces"),
+    "flat-surfaces": ("audit_flat_surfaces", "check_flat_surfaces", "check_flat_reflections"),
     "short-rises": ("check_short_rises", "audit_short_rises"),
     "psp3": (
         "check_psp3",
