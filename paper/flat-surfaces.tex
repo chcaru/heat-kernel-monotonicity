@@ -2,6 +2,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.14in,headheight=14pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\R}{\mathbb R}
 \newtheorem{theorem}{Theorem}[section]
@@ -37,7 +38,9 @@ remaining rhombic case a vertical derivative is controlled by a
 comparison on the round three-sphere. In any dimension a closed flat
 manifold has constant heat diagonal at some positive time if and
 only if it is a flat torus. The surface classification also holds for
-nonzero finite positive sums of heat kernels.
+nonzero finite positive sums of heat kernels. Two reflection
+inequalities locate the global minima of these sums in a strip
+on every oblique torus in reduced coordinates.
 \end{abstract}
 \maketitle
 
@@ -74,7 +77,10 @@ finite positive mixtures of heat kernels by Section~7. The relevant critical poi
 is prescribed by the geometry of the cut locus. A count of critical
 points alone would not decide whether it is stationary. For results on
 critical points on rectangular, hexagonal and rhombic tori see
-Long, Wei and Zou \cite{LWZ}. Here the test is the gradient at a
+Long, Wei and Zou \cite{LWZ}. Chen, Long and Zhang \cite{CLZ}
+classify the numbers and types of critical points on general flat
+two-tori. We compare locations in Section~\ref{strip}.
+Here the test is the gradient at a
 farthest point, with a fixed direction of strict sign at all times on
 every excluded two-torus. In the terminology of \cite{B}, the
 consequence for Gaussian minima applies at each individual parameter.
@@ -468,9 +474,195 @@ three-radius test of Section~3. For nontori the chosen Fourier
 coefficient of the diagonal in Section~2 has positive real part at
 all times, so it also survives positive summation.
 
+\section{Where a minimum can lie}\label{strip}
+
+Here is a stronger consequence of the estimate in Section~4.
+Use the coordinates of Section~3. Up to inversion and lattice
+translations each point has a representative in the rectangle
+$0\le x<1$, $0\le y\le b/2$.
+
+\begin{theorem}\label{location}
+Suppose $0<a<1/2$ and put $w=(1+a)/2$. Every global minimum of
+a nonzero finite positive sum of heat kernels from zero has a
+representative as above satisfying
+\[
+  1/2<x<w,\quad 0<y<b/2,\qquad\text{or}\qquad (x,y)=(w,b/2).
+\]
+In particular $(u+v)/2$ is the only half-period that can minimize.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=8.5cm,font=\small,line join=round]
+\fill[blue!9] (.5,0) rectangle (.68,.5);
+\fill[blue!30] (.5,0)--(.5,.5)--(.68,.5)--cycle;
+\draw[black!55] (0,0) rectangle (1,.5);
+\draw[black!70,thick] (.18,.5)--(.5,0)--(.68,.5)--cycle;
+\draw[dashed,blue!60!black] (.5,0)--(.5,.5) (.68,0)--(.68,.5);
+\draw[fill=white] (.5,.3848) circle(1.8pt) node[left=3pt] {$P$};
+\draw[fill=black] (.68,.5) circle(1.8pt);
+\node[above] at (.68,.5) {$(u+v)/2$};
+\node[above] at (.18,.5) {$v/2$};
+\node[below] at (.5,0) {$u/2$};
+\node[below] at (.68,0) {$w$};
+\node[below] at (0,0) {$0$};
+\node[left] at (0,.5) {$b/2$};
+\node[below] at (1,0) {$1$};
+\node at (.397,.294) {$T_+$};
+\end{tikzpicture}
+\caption{The rectangle of representatives for $a=0.36$, $b=1$.
+The open strip and the marked corner contain the minima up to inversion.
+The darker triangle is the intersection with $T_+$ from
+\cite[Theorem 1.1]{CLZ}, which applies to an individual heat kernel.
+The farthest point $P$ is on the excluded boundary.}\label{fig:region}
+\end{figure}
+
+\begin{proof}
+It suffices to prove the following strict comparisons for a single
+time. All of them persist under positive summation. Write
+$\delta=y/b\in[0,1/2]$, without requiring \eqref{p}.
+For $0<X<1/2$ there are constants $c,c'>0$ depending only on
+$a,b,t$ such that
+\begin{align}
+ K(X,y)-K(-X,y)&\ge c\,\delta\sin(2\pi X),\label{reflect1}\\
+ K(w+X,y)-K(w-X,y)&\ge c'(1/2-\delta)\sin(2\pi X).
+ \label{reflect2}
+\end{align}
+As in \eqref{row} we suppress a common positive factor independent
+of $X$ and $\delta$. For \eqref{reflect1} pair the rows $n,-n$.
+The horizontal factor is $h_1(X-na)-h_1(X+na)$. By the
+mean value theorem it is $2\sin(2\pi X)\sin(n\theta)$
+times a value of $f'$ on $[-1,1]$. Thus the large $C$ estimate of
+Section~4 applies without change. In the harmonic expansion, after
+division by $\sin(2\pi X)$, the multiplier of $S(j\theta)$ is
+$4e^{-\tau j^2}\sin(2\pi jX)/\sin(2\pi X)$.
+The first term is positive, and the same relative error bound
+applies by the sine inequality. Finally $D_1/\delta$ has a positive
+minimum after extension at zero.
+
+For \eqref{reflect2} pair the rows $-m,1+m$, $m\ge0$.
+The vertical weight is
+\[
+ E_m=e^{-C(m+\delta)^2}-e^{-C(m+1-\delta)^2},
+ \qquad E_m\le(2m+1)e^{-Cm^2}E_0 .
+\]
+Indeed the ratio of the two exponentials in the difference,
+smaller to larger, is $e^{-C(2m+1)(1-2\delta)}$.
+Now $E_0/(1/2-\delta)$ extends with positive minimum. Assume
+$\delta<1/2$, since at the endpoint the difference vanishes.
+The horizontal factor is
+\[
+ h_1(1/2+(m+1/2)a+X)-h_1(1/2+(m+1/2)a-X).
+\]
+As before this is $2\sin(2\pi X)\sin((m+1/2)\theta)$ times a
+value of $f'$. For $C\ge4$ the first term is positive and the
+relative error is at most
+\[
+ e^{C/3}\sum_{m\ge1}(2m+1)^2e^{-Cm^2}
+ \le10e^{-2C/3}<1 ,
+\]
+using a successive ratio at most $(25/9)e^{-3C}<1/10$.
+
+For $0<C\le4$ set $V(\phi)=\sum_{m\ge0}E_m\sin((m+1/2)\phi)$.
+The first harmonic involves $V(\theta)$. This is the imaginary part
+of $e^{i\theta/2}$ times the conjugate of \eqref{product}.
+The resulting argument lies between
+$\theta/2-\alpha(p_1)$ and $\theta/2$.
+Multiplying the sine of the lower bound by
+$|1+p_1e^{-i\theta}|$ gives $(1-p_1)\sin(\theta/2)$. Hence
+\[
+ V(\theta)\ge E_0\sin(\theta/2)
+ \prod_{l\ge1}(1-e^{-2Cl})^2(1-e^{-C(2l-1)})
+ \ge E_0\sin(\theta/2)e^{-\pi^2/(4C)}.
+\]
+For the extra odd product the negative logarithm is
+$\sum_{k\ge1}(2k\sinh(Ck))^{-1}\le\pi^2/(12C)$.
+On the other hand,
+\[
+ |V(j\theta)|\le j E_0\sin(\theta/2)
+ \sum_{m\ge0}(2m+1)^2 e^{-Cm^2}
+ \le 8j E_0\sin(\theta/2)(1+1/C)^3 .
+\]
+The multiplier in the horizontal series is
+$4(-1)^{j+1}e^{-\tau j^2}\sin(2\pi jX)$.
+Since $\tau\ge3\pi^2/16$, the harmonic tail estimate of Section~4
+holds here too. The relative error is at most
+$40(1+1/C)^3e^{-2\pi^2/C}\le40 e^{-(2\pi^2-3)/4}<1$.
+This proves both comparisons.
+
+\smallskip\noindent\emph{The shortest half-period.}
+We also need $K_{yy}(1/2,0)<0$. For $C\ge9/2$ sum by rows.
+Divide by the absolute value of the negative term from row zero.
+The sum of the other terms is at most
+\[
+ 2e^{C/3}\sum_{n\ge1}(2Cn^2-1)e^{-Cn^2}
+ \le (40/9)C e^{-2C/3}\le20e^{-3}<1,
+\]
+by the bound on $f(1)/f(-1)$ and $4e^{-3C}<1/10$.
+
+For $C\le9/2$ put $\beta=\pi^2/C>2$. In the dual series
+$-K_{yy}(1/2,0)$ is a positive multiple of
+\[
+ \sum_{j,k\in\Z}(-1)^j(k-ja)^2
+                  e^{-\beta(j^2 b^2+(k-ja)^2)} .
+\]
+Keep $j=0,k=\pm1$ and bound all terms with $j\ne0$ absolutely,
+dividing by $2e^{-\beta}$. The contribution of $j=\pm1$ is at most
+\[
+ \sum_{k\in\Z}(k-a)^2 e^{-2k(k-2a)}
+ \le \tfrac14+\tfrac14+e^{-2}
+       +2\sum_{k\ge2}(k+1/2)^2 e^{-2k(k-1)}
+ <\tfrac34+\tfrac17 .
+\]
+Here $b^2\ge1-a^2$. The $k=1$ term increases up to $a=1/2$,
+the $k=-1$ term decreases, and the series on the right has
+successive ratios below $1/100$.
+Uniformly in $z$,
+$\sum_{k\in\Z}(k-z)^2e^{-2(k-z)^2}\le
+e^{-1}+2\sum_{k\ge1}k^2 e^{-2k^2}<1$ by grouping distances
+between consecutive integers. Thus $|j|\ge2$ contributes at most
+$\sum_{j\ge2}e^{-2(3j^2/4-1)}<1/50$. These estimates use
+$e^2>7$, $e^3>20$ and $e^4>54$.
+
+\smallskip\noindent\emph{Boundaries.}
+For $0<y<b/2$, \eqref{reflect1} rules out $0<x<1/2$
+and \eqref{reflect2} rules out $w<x<1$.
+Taking one-sided limits in $X$ gives $K_x(0,y)>0$,
+$K_x(1/2,y)<0$ and $K_x(w,y)>0$. At $y=0$,
+\eqref{reflect1} and inversion give $K_y(X,0)>0$
+for $0<X<1/2$ and the opposite sign on the other half.
+The origin is a strict maximum by the Fourier series and
+$u/2$ was just excluded by curvature. At $y=b/2$, use
+inversion about $(w,b/2)$ in \eqref{reflect2} to obtain
+$K_y(w+X,b/2)<0$ and $K_y(w-X,b/2)>0$ for $0<X<1/2$.
+The only remaining alternative to $(w,b/2)$ is $v/2$, excluded by
+\eqref{reflect1}.
+\end{proof}
+
+\paragraph{An individual kernel.}
+Chen, Long and Zhang \cite[Theorem~1.1]{CLZ} prove that at
+each time a flat two-torus has either four critical points
+(the half-periods, including zero) or six. In the latter case the
+additional pair are the global minima. One has coordinates
+$\nu u+\mu v$ in $T_+=\{0<\nu,\mu<1/2,\ \nu+\mu>1/2\}$.
+Thus for $0<a<1/2$ the four-point case has its minimum at
+$(u+v)/2$. In the six-point case Theorem~\ref{location} sharpens
+the location of the point in $T_+$ to
+\[
+  1/2-a\mu<\nu<1/2,\qquad 0<\mu<1/2
+\]
+(Figure~\ref{fig:region}). Indeed this point is already the
+unique representative of its pair in the open horizontal band
+$0<y<b/2$ with $0\le x<1$. For $a=1/2$ and $b>\sqrt3/2$,
+Section~5 gives $K_y(P)<0$, whereas \eqref{rh} gives
+$K_y(1/2,b/2)>0$. Reflection gives $K_x=0$ on $x=1/2$.
+There is therefore a critical point strictly between $P$ and
+$(1/2,b/2)$. It is not a half-period, so it is one of the
+two global minima.
+
 \paragraph{Reproducibility.}
 The accompanying verification code is from revision
-\texttt{0ba7b13fb840} of
+\texttt{3ea4277881e1} of
 \begin{center}
 \url{https://github.com/chcaru/heat-kernel-monotonicity/}
 \end{center}
@@ -478,7 +670,10 @@ The script \path{verify/audit_flat_surfaces.py}
 checks the planar derivative signs and equality cases by comparing
 direct and dual Gaussian sums with explicit remainder bounds at
 90 parameter choices, including perturbations of size $10^{-18}$.
-These tests are independent of the proof.
+For Section~\ref{strip}, \path{verify/check_flat_reflections.py}
+checks the constants by rational arithmetic and compares
+direct and dual enclosures at 330 points. The proofs use neither
+program.
 
 \begin{thebibliography}{9}
 \bibitem{B}C. Bachoc, P. Moustrou, F. Vallentin and M.~C. Zimmermann,
@@ -492,6 +687,10 @@ Trans. Amer. Math. Soc. \textbf{378} (2025), 6203--6225.
 \bibitem{R}C.~Caruso,
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/7ef6707215c29540d20dd52285620714d0994b75/paper/rank-one.pdf}{\emph{A sharp matrix heat inequality and a question of Price in compact rank one}},
 revision \texttt{7ef6707} (2026), Sections 2 and 5.
+\bibitem{CLZ}Z.~Chen, C.-G. Long and S.~Zhang,
+\emph{Classification of critical points of heat kernels on flat
+tori and Riemann theta functions}, preprint, version 3 (2026).
+\href{https://arxiv.org/abs/2611.19067}{arXiv:2611.19067}.
 \bibitem{LWZ}C.-G. Long, J. Wei and W. Zou,
 \href{https://journals.sns.it/index.php/annaliscienze/article/download/6900/2358}{\emph{The classification of critical points of heat kernel on tori
 and application to elliptic equation and Mueller--Ho conjecture}},
