@@ -336,11 +336,11 @@ gives a positive derivative on a whole open interval. The
 eigenvalues. [KernelStatement.main](lean/KernelStatement.lean)
 constructs the unique classical heat kernel in matrix coordinates
 and proves the rise on a unit-speed minimizing exponential from
-every pole. [Appendix F](paper/su-projections.pdf#page=45) includes
+every pole. [Appendix F](paper/su-projections.pdf#page=47) includes
 the Weyl integration argument and uniqueness even among signed
 solutions. [MetricStatement.main](lean/MetricStatement.lean) uses
 an explicit smooth, bi-invariant Riemannian metric for both the
-divergence formula and the intrinsic distance. [Appendix F.1](paper/su-projections.pdf#page=47)
+divergence formula and the intrinsic distance. [Appendix F.1](paper/su-projections.pdf#page=49)
 gives the calculation in exponential coordinates. Link the
 [scope and reproduction guide](lean/README.md) in the submission
 and ask reviewers to check the time and arclength conventions.
@@ -366,7 +366,10 @@ Appendix B check the parity factor in the dilation, the moving
 argument in the time derivative and the two tail limits. In Appendix C
 check the mean correction, the displacement direction and the factor
 d! πᵈ in the interior quotient. The [independent character check](verify/check_radial_values.py)
-includes an explicit SU(4) example.
+includes an explicit SU(4) example. [Proposition C.7](paper/su-projections.pdf#page=42)
+proves a terminal derivative bound on this fixed ray for $t\ge3/2$.
+The local minimum in its final fortieth moves strictly toward the pole.
+See [the two checks](results/su-projections.md#a-fixed-ray-and-a-moving-minimum).
 Check the literature before making a priority claim.
 
 ### Total positivity of the edge law and a Hessian inequality on SU(n)

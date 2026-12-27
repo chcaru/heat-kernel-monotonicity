@@ -6,6 +6,13 @@
 
 [FirstFootStatement.conclusion](lean/FirstFootStatement.lean) constructs the law and proves the strict mean bound. [KernelStatement.main](lean/KernelStatement.lean) constructs the unique classical heat kernel for Haar probability. [MetricStatement.main](lean/MetricStatement.lean) proves the rise from each pole on a smooth isometric copy of a real interval. It uses the same Riemannian metric for the coordinate Laplace–Beltrami formula and mathlib’s path distance. See the [scope and reproduction guide](lean/README.md).
 
+For a concrete example on SU(4), [Proposition C.7](paper/su-projections.pdf#page=42)
+gives a fixed ray and a derivative bound on its final half percent for
+every $t\ge3/2$. The [calculation](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
+also locates a moving minimum. For the all-degree theorem, the
+[additional checks](verify/EXTERNAL.md) export the formal proofs
+and replay all fourteen reader files.
+
 The [classical groups paper](paper/su-n-heat-kernel.pdf) gives a second, analytic proof by cases. On SU(2) and SU(3) the heat kernel
 decreases strictly along every nonconstant shortest path from the
 pole. On each SU(n) for n ≥ 4, at each positive time some shortest

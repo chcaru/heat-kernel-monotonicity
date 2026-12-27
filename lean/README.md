@@ -1426,7 +1426,7 @@ $$
 ## The Riemannian formulation
 
 The [intrinsic proof](MetricHeat.lean) uses the same metric for the
-heat equation and the geodesic test. [Appendix F.1](../paper/su-projections.pdf#page=47)
+heat equation and the geodesic test. [Appendix F.1](../paper/su-projections.pdf#page=49)
 sets out the calculation. In [MetricStatement](MetricStatement.lean)
 the following steps can be read independently.
 
@@ -1481,7 +1481,8 @@ the Laplace–Beltrami operator by its coordinate divergence formula,
 then derives the matrix equation. There is no comparison to a
 separate pre-existing heat kernel library. The alternative Peter–Weyl argument in Appendix A
 is external. The global symmetric-space classification, the
-moving-zero asymptotics, the quantitative margin of Appendix E and
+fixed-ray bounds of Proposition C.7, moving-zero asymptotics,
+the quantitative margin of Appendix E and
 higher total positivity results are outside this development.
 
 ## Earlier bounds
@@ -1586,6 +1587,12 @@ The `--fresh` flag runs `lake env leanchecker --fresh --verbose` on
 the corresponding library. It replays all declarations including
 imports into an empty Lean environment. This uses the same Lean
 kernel and can take several minutes.
+
+[Checking the same terms in other implementations](../verify/EXTERNAL.md)
+is optional. The driver compiles unmodified copies of the fourteen
+readers, replays their joint imports and sends the logical declarations
+to Nanoda. Its negative control substitutes a proposition for its proof
+in a disposable export. This step leaves the Lean files untouched.
 
 [ImportAudit.lean](ImportAudit.lean) uses [ProofAudit.lean](ProofAudit.lean)
 to walk the kernel

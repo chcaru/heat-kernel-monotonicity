@@ -15,7 +15,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 178 pages. The numbers match the files in the
+The seven papers total 180 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -73,12 +73,12 @@ the generator and the intrinsic distance in the same metric.
    interior argument and [§C.8](paper/su-projections.pdf#page=41)
    compares lengths on every subsegment.
 4. [Equation (52)](paper/su-projections.pdf#page=26) fixes the
-   normalization for Haar probability. [Appendix F](paper/su-projections.pdf#page=45)
+   normalization for Haar probability. [Appendix F](paper/su-projections.pdf#page=47)
    constructs the kernel and proves uniqueness even among signed
    competitors with no symmetry assumption. The metric is negative
    trace on skew-Hermitian matrices and the generator is $\Delta$.
    Using $\Delta/2$ would rescale physical time.
-5. [Appendix F.1](paper/su-projections.pdf#page=47) computes the metric
+5. [Appendix F.1](paper/su-projections.pdf#page=49) computes the metric
    tensor in centered exponential charts. It equals the identity at
    the center and is even, so the coordinate divergence formula
    reduces to the sum of exponential second derivatives. The same
@@ -96,8 +96,19 @@ Haar densities, with an omitted tail below $2\cdot10^{-75}$.
 | 199/200 | 0.980141904774616 |
 | 999/1000 | 0.980147722870810 |
 
-Both points are strictly interior. The calculation illustrates the
-conclusion. The proof for all $n,t$ does not depend on sampling.
+Both points are strictly interior. In fact, on this one ray,
+[Proposition C.7](paper/su-projections.pdf#page=42) gives
+$$k_t'(s)>\frac{1}{2000}e^{-15(t-3/2)/4}
+\quad\text{for }t\ge3/2,\quad 199/200\le s\le1.$$
+The variable $s$ measures the fraction of the minimizing segment.
+The last fortieth contains a unique local minimum, which moves
+toward the pole as $t$ increases. At $t=3/2$ it lies between
+$0.993431899454$ and $0.993431899455$.
+The [rational bounds](verify/check_su4_interval.py) and the
+[interval check](verify/audit_su4_interval.py) give
+[two verifications](results/su-projections.md#a-fixed-ray-and-a-moving-minimum)
+of the derivative signs. This illustration is separate from the
+uniform proof for all $n,t$.
 
 ## What was verified
 
@@ -108,7 +119,7 @@ The Riemannian extension and joint proof audits are at
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
 The seven TeX/PDF pairs and their tables are pinned at
-`868bdf436c03cb8733af3905c23e3c795ba1610b`.
+`a6c9c8c2052a3fe255499facdb8b0dba99aa233c`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -119,8 +130,8 @@ trees. The release can be built and checked locally before any push.
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 47 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 812 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 49 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 814 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
@@ -128,10 +139,13 @@ joint continuity of the kernel and its generator at positive times,
 the time derivative and weak convergence to a point mass. The proof
 defines the Laplace–Beltrami operator by the coordinate divergence
 formula. It does not invoke a separate Riemannian heat kernel library.
-The moving-zero asymptotics and the other six papers remain
+The degree-four calculation in Proposition C.7, moving-zero
+asymptotics and the other six papers remain
 mathematical manuscripts with the checks specified in each. The interval
 and integer programs are separate from Lean. Replaying a proof in a
-fresh Lean kernel uses the same kernel implementation.
+fresh Lean kernel uses the same kernel implementation. The three
+fresh runs of the Riemannian proof gave identical reports. For
+the additional implementations, see [the external checker guide](verify/EXTERNAL.md).
 
 The review corrected two product descriptions in §10 of 05 and the
 root normalization in §5 of 06. The corresponding displayed identities

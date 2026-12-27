@@ -63,7 +63,7 @@ PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
-EDITION = "868bdf436c03cb8733af3905c23e3c795ba1610b"
+EDITION = "a6c9c8c2052a3fe255499facdb8b0dba99aa233c"
 
 
 def digest(data: bytes) -> str:
@@ -314,7 +314,11 @@ def sources() -> tuple[str, dict[str, bytes]]:
                 "verify/audit_psp3.py",
             ],
         ),
-        (EDITION, ["paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py"]),
+        (EDITION, [
+            "paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py",
+            "verify/check_su4_interval.py", "verify/audit_su4_interval.py",
+            "results/su-projections.md",
+        ]),
     ):
         require(
             not git("diff", "--name-only", ref, head, "--", *paths),
@@ -438,6 +442,7 @@ def package(dest: Path, values: dict[str, dict], logs: Path | None) -> None:
             "",
             "sources.zip contains the repository sources, PDFs and instructions at the revision below.",
             "Open its SUBMISSION.md for working relative links. Older drafts are for reference only.",
+            "See verify/EXTERNAL.md in that archive for the additional proof checkers.",
             "The optional checks/ directory contains the full numerical transcripts when supplied.",
             "The checksums cover the saved bytes. They do not certify the mathematics.",
             "",
