@@ -49,6 +49,26 @@ and their tracked files. It expects local binaries built from those
 sources with the usual target directories. It does not authenticate
 binaries. The project pins Lean and mathlib at v4.32.2.
 
+## A second set of statements
+
+To check the [mathlib-only problem definitions](../submission/ReviewQuestions.lean)
+and [their proofs](../submission/ReviewAnswers.lean), use the same tools
+with a separate output directory.
+
+```text
+python -u submission/check_questions.py --tools ../heat-tools --output ../heat-review
+```
+
+This run replaces the nineteen readers with the two files above
+and `FirstFootStatement.lean` for the negative control. It still
+includes all eight proof libraries. The first file is elaborated
+with the project's own build removed from the Lean search path.
+The second file uses the project to prove `Review.Winding.answer`,
+`Review.Geodesic.answer` and `Review.Geodesic.link`. The three
+answers and the original winding conclusion must all appear in
+the Nanoda and Lean4Lean reports. For a Lean-only replay without
+the additional tools, run `python submission/check_questions.py --fresh`.
+
 ## What goes to each checker
 
 1. Compile unmodified copies of all 19 `*Statement.lean` files, check

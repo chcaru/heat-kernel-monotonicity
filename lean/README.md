@@ -1,5 +1,27 @@
 # Lean 4 scope and reproduction
 
+For a short statement using only mathlib, read
+[ReviewQuestions.lean](../submission/ReviewQuestions.lean).
+It specifies the winding law by ordinary derivatives of scalar
+Gaussian sums and of the tails in equation (6) of
+[the paper](../paper/su-projections.pdf#page=3). The statements include
+existence and uniqueness. Even for a *signed* summable candidate of
+total mass one the rule forces positivity, finite absolute first
+moment and mean below one. The [normalization](../paper/su-projections.pdf#page=50)
+compares the two confluent determinants in the code and in the paper.
+
+The second question defines the distance by integrating Frobenius
+speed, and the generator by ordinary second derivatives along
+exponentials for any orthonormal basis. It asks for the unique
+normalized heat kernel, the degree criterion and the uniform rise.
+The third statement gives equation (9) in physical time at the first
+projection. The [three proofs](../submission/ReviewAnswers.lean)
+apply the results below. To run the check after fetching the mathlib
+cache, use `python submission/check_questions.py --fresh` from
+the repository root. The driver compiles the questions with only
+the pinned dependencies on `LEAN_PATH` before loading the project
+to check the proofs.
+
 For the heat kernel result, start with
 [MetricStatement.main](MetricStatement.lean). Given only $n\ge4$ and
 $t>0$, it supplies the unique classical heat kernel for Haar probability
