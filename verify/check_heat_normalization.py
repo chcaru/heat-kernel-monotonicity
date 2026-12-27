@@ -65,7 +65,8 @@ def column(y, r, powers, T, M):
     return tab, finite+tail, tail
 
 
-def gaussian(y, winding, T, *, mark=False, advance=None, column_deriv=None, target="1e-62"):
+def gaussian(y, winding, T, *, mark=False, advance=None, column_deriv=None,
+             target="1e-62", max_cut=24):
     """Coefficient of P_y. Descending powers and differences as in Appendix C.
 
     Optionally differentiate a single column, mark the last distinct
@@ -102,7 +103,7 @@ def gaussian(y, winding, T, *, mark=False, advance=None, column_deriv=None, targ
     scale = (-1)**((n-1)*abs(winding))/denominator
     # Bound the union of the n omitted tails by the Leibniz expansion.
     # Dropping the total-winding constraint here only enlarges the bound.
-    for M in range(5, 25):
+    for M in range(5, max_cut+1):
         data = [column(v, r, powers, T, M) for v, r in zip(y, orders)]
         tail = factorial(n)*sum(
             a[2]*prod(b[1] for j, b in enumerate(data) if i != j)

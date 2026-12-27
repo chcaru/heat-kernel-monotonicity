@@ -40,6 +40,8 @@ CHECKS = {
         "audit_su_feet",
     ),
     "su-n-heat-kernel": (
+        "check_su3",
+        "check_low_angles",
         "audit_su_analytic",
         "audit_su_middle",
         "audit_su_low",
