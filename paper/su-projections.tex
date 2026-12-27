@@ -4049,7 +4049,7 @@ locally uniformly for $a\ne x$, for every integer $q\ge0$.
 \section*{Scope and checks}
 
 The formal proofs use Lean and mathlib 4.32.2. Revision
-\texttt{0e4c3f6719fe} contains the statements, proofs and checks at
+\texttt{00655d100da6} contains the statements, proofs and checks at
 \begin{center}
 \url{https://github.com/chcaru/heat-kernel-monotonicity/}
 \end{center}
@@ -4138,11 +4138,16 @@ wall. Lean constructs the smooth Lie group atlas and bi-invariant
 metric, verifies the coordinate divergence formula for the
 generator and checks the distance against mathlib's infimum of
 curve lengths. The operator is defined by the displayed formula
-in Section~\ref{sec:coordinate}. The alternative Peter--Weyl
-argument, the moving-zero asymptotics, the uniform remainder
-estimates in Proposition~\ref{prop:tilt},
-the degree-four example of Section~\ref{sec:ray4} and
-Appendix~\ref{sec:sharpmargin} are outside the formal proof.
+in Section~\ref{sec:coordinate}.
+
+The proof of Proposition~\ref{prop:ray4} checks the six rows of the
+table and the three tail estimates. It identifies the moving
+minimum and proves the derivative bound for every $t\ge3/2$.
+Run \texttt{python submission/check\_witness.py --fresh} to check
+\path{submission/SU4/Question.lean} and its proof.
+The alternative Peter--Weyl argument, the moving-zero asymptotics,
+the uniform remainder estimates in Proposition~\ref{prop:tilt}
+and Appendix~\ref{sec:sharpmargin} are outside the formal proof.
 
 After fetching the mathlib cache as in \path{lean/README.md},
 run the following checks from the project root.

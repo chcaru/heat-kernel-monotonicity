@@ -19,7 +19,7 @@ NAME = re.compile(r"\b(?:(?:verify|lean|submission|paper)/[\w/.-]+(?:[.\w]|/)|\w
 # An explicit rule for each group of reproducibility directions. Default
 # editions also apply to adjacent unlabelled checks in the same manuscript.
 EDITIONS = {
-    "su-projections": ("0e4c3f6719fe", []),
+    "su-projections": ("00655d100da6", []),
     "su-n-heat-kernel": ("9264392", [
         ("966f9815d89a", r"DegreeStatement\.lean"),
         ("82661154391e", r"check_low_angles\.py"),
