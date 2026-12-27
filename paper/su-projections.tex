@@ -70,10 +70,10 @@ slope there. At the first projection we prove $\E L_1<1$ for an integer
 winding statistic by comparing conditional means and summing
 over blocks of moving zeros with weights from a contour integral.
 In Lean~4 we prove the mean bound, slope signs and sharp ranges.
-We also construct the unique classical heat kernel in matrix
-coordinates for Haar probability and verify the rise on a
-unit-speed segment minimizing length against all piecewise
-$C^1$ competitors.
+We construct the unique classical heat kernel for Haar probability,
+identify its generator by the coordinate Laplace--Beltrami formula
+and verify the rise on a smooth isometric copy of an interval
+for the intrinsic distance.
 \end{abstract}
 \maketitle
 
@@ -3819,6 +3819,53 @@ gives the stated unit-speed interval and preserves the sign
 of the derivative.
 \end{proof}
 
+\subsection{The metric in the equation and in the distance}\label{sec:coordinate}
+
+To see the same metric in the heat equation and the length test,
+take an orthonormal basis
+$B_1,\ldots,B_d$ for $-\tr(XY)$ on the traceless skew-Hermitian
+matrices, where $d=n^2-1$. At $g\in\SU(n)$ use
+\[
+ \Phi_g(x)=g\exp\Big(\sum_i x_i B_i\Big),\qquad
+ G_{ij}(x)=\re\tr\big((\partial_i\Phi_g(x))^*\,\partial_j\Phi_g(x)\big).
+\]
+Near $g$ the inverse reads off the basis coefficients of
+$\log(g^*M)$. Indeed the exponential has derivative the identity
+at zero. Local injectivity and $M^*M=I$ make this logarithm
+skew-Hermitian, and the determinant condition forces its small trace
+to vanish. The logarithm and coefficient maps extend smoothly to
+nearby ambient matrices. Thus the charts have smooth transitions.
+The ambient form $\re\tr(V^*W)$ induces a smooth metric preserved by
+both translations. It gives the specified form at the identity.
+Since $G(0)=I$, we may take the chart small enough that $G$ is
+positive definite throughout.
+
+For $F=f\circ\Phi_g$ the coordinate formula is
+\[
+ (\Delta f)(g)=\left.
+ \frac1{\sqrt{\det G}}\sum_i\partial_i
+ \Big(\sum_j\sqrt{\det G}\,(G^{-1})_{ij}\partial_j F\Big)
+ \right|_{x=0}.
+\]
+Left translation removes $g$ from $G$. At the identity,
+$\Phi_I(-x)=\Phi_I(x)^*$, so $G$ is even. The first derivatives
+of $\sqrt{\det G}\,G^{-1}$ therefore vanish at zero, leaving
+$\sum_i\partial_i^2 F(0)$. This proves the generator formula
+used in Section~\ref{sec:geometric} directly. Furthermore, local
+$C^2$ regularity on the group is equivalent to the extension
+condition above. For the nontrivial direction, compose the local
+representatives with the ambient extensions of the inverse charts
+and glue by a smooth partition of unity, using also the open
+complement of the group.
+
+Finally a $C^1$ curve $\gamma$ has speed
+$\sqrt{\re\tr(\dot\gamma^*\dot\gamma)}$ by the chain rule for
+the inclusion into matrix space. Every competitor in the intrinsic
+distance thus enters the comparison in Section~\ref{sec:length}.
+The smooth exponential attains the bound, so the arclength
+parametrization in Proposition~\ref{prop:construction} is an
+isometry from a real interval for this very distance.
+
 \subsection{The normalization at short times}
 
 Two estimates give an independent check of the scale and of the
@@ -3867,13 +3914,14 @@ locally uniformly for $a\ne x$, for every integer $q\ge0$.
 
 \section*{Scope and checks}
 
-The accompanying sources use Lean and mathlib 4.32.2. The proof
-revision is \texttt{0ba7b13fb840} in the project
+The proofs use Lean and mathlib 4.32.2. The accompanying
+revision \texttt{75b6cf629690} includes the matrix proof of
+\texttt{0ba7b13fb840} and its Riemannian formulation. The project is at
 \begin{center}
 \url{https://github.com/chcaru/heat-kernel-monotonicity/}
 \end{center}
 Start with \texttt{FirstFootStatement.conclusion}
-and \texttt{KernelStatement.main}. The following files in
+and \texttt{MetricStatement.main}. The following files in
 \texttt{lean/} expand the statements used at successive steps.
 \begin{center}
 \small
@@ -3892,6 +3940,7 @@ File & Result\\
 \texttt{CentralStatement.lean} & Group values and derivatives on the edges\\
 \texttt{GeometricStatement.lean} & Proposition~\ref{prop:geometric} with arbitrary pole strength\\
 \texttt{KernelStatement.lean} & Proposition~\ref{prop:construction}, \eqref{eq:diaglimit} and \eqref{eq:tiltestimate}\\
+\texttt{MetricStatement.lean} & The intrinsic equation and isometry in Section~\ref{sec:coordinate}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -3915,27 +3964,34 @@ Weyl integration and gives a rising unit-speed exponential for
 every $n\ge4$ and $t>0$. It compares lengths on every subsegment
 with the integral of speed of piecewise $C^1$ competitors, and
 proves uniqueness of the shortest logarithm before the terminal
-wall. The generator is the sum of exponential second derivatives
-for the negative-trace metric. Its identification with the
-abstract Laplace--Beltrami operator, the alternative Peter--Weyl
+wall. Lean constructs the smooth Lie group atlas and bi-invariant
+metric, verifies the coordinate divergence formula for the
+generator and checks the distance against mathlib's infimum of
+curve lengths. The operator is defined by the displayed formula
+in Section~\ref{sec:coordinate}. The alternative Peter--Weyl
 argument, the moving-zero asymptotics, the uniform remainder
 estimates in Proposition~\ref{prop:tilt} and
 Appendix~\ref{sec:sharpmargin} are outside the formal proof.
 
 After fetching the mathlib cache as in \path{lean/README.md},
-run the two audits from the project root.
+run the following checks from the project root.
 \begin{verbatim}
 python verify/check_first_foot.py --fresh
 python verify/check_matrix_heat.py --fresh
+python verify/check_metric_heat.py --fresh
+python verify/check_proof_paths.py
 \end{verbatim}
 The first checks 2,615 named results and 85 reader statements.
 The second adds 279 named results and 14 reader statements.
-A separate dependency check walks the kernel expressions starting
-at all 10,185 declarations in the two libraries, including private
+The third adds 145 named results and 11 reader statements. Its
+dependency check walks the kernel expressions starting at all
+10,526 declarations in the three libraries, including private
 and generated ones. The only axioms reached are propositional
 extensionality, classical choice and quotient soundness. The
 option \texttt{--fresh} also replays each library and its imports
-in an empty Lean environment.
+in an empty Lean environment. The last command checks direct
+references in the proof terms, including the route from the
+geodesic theorem back to the mean bound.
 
 Scripts in \texttt{verify/} check the probabilities, adjacent minor, mixed derivative,
 \eqref{eq:split}, phases, residues, drift, folded weights, blocks
