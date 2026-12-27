@@ -10,7 +10,7 @@ cutoff                          10 pages    361793 bytes
 cyclic-order                    18 pages    454737 bytes
 entropy                          5 pages    272584 bytes
 exceptional                      9 pages    337318 bytes
-flat-surfaces                    7 pages    325764 bytes
+flat-surfaces                    9 pages    358807 bytes
 gap-derivatives                 16 pages    438405 bytes
 gaussian-heat                   10 pages    340339 bytes
 heat-hessian                    16 pages    449029 bytes
@@ -56,4 +56,4 @@ winding-limit                   17 pages    447339 bytes
 winding-tp                       9 pages    338708 bytes
 zero-contraction                12 pages    415301 bytes
 100 distinct repository revision/path pairs resolved
-Verified 57 papers, 814 pages, 246 distinct external links
+Verified 57 papers, 816 pages, 246 distinct external links

@@ -809,6 +809,12 @@ every point farthest from the pole for every time. The proof of the
 three-sphere comparison used in this paper also appears in a more
 general form in the rank-one paper below.
 
+On an oblique torus, [two reflection inequalities](paper/flat-surfaces.pdf#page=7)
+locate every minimum of a positive finite sum of heat kernels in one
+strip and its inverse, with one possible boundary point. The
+[checks](verify/check_flat_reflections.py) compare values, gradients
+and a second derivative in two different expansions.
+
 ## A sharp heat inequality in compact rank one
 
 [Paper](paper/rank-one.pdf) · [LaTeX](paper/rank-one.tex)
@@ -1185,6 +1191,7 @@ the rectangular and triangular limits.
 
 ```
 python verify/check_flat_surfaces.py
+python verify/check_flat_reflections.py
 ```
 
 The rank-one proof is analytic. An optional mpmath diagnostic compares

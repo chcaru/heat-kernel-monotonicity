@@ -40,8 +40,8 @@ PAPERS = {
     ),
     "flat-surfaces": (
         "geodesic-heat-kernel-monotonicity-closed-flat-surfaces",
-        "Developed the single-time geometric and analytic arguments, drafted and revised "
-        "the paper, and checked examples with direct and dual lattice sums.",
+        "Developed the single-time classification and reflection inequalities, drafted and "
+        "revised the paper, and checked examples with direct and dual lattice sums.",
     ),
     "isolated": (
         "one-time-of-geodesic-heat-kernel-decrease",
@@ -63,7 +63,7 @@ PACKET = ROOT / "submission"
 PROOF = "0ba7b13fb840af2c9bfe97f05ca0786a91380467"
 C3 = "765e7b03a0466416eeb6ea7dfcac7303cd11ef7b"
 GEOMETRY = "75b6cf629690570b5582a5d1826d9048ae225455"
-EDITION = "a6c9c8c2052a3fe255499facdb8b0dba99aa233c"
+EDITION = "3826910791f57db212688759f4648c1b49ffa8bc"
 
 
 def digest(data: bytes) -> str:
@@ -317,6 +317,7 @@ def sources() -> tuple[str, dict[str, bytes]]:
         (EDITION, [
             "paper", "verify/check_printed_tables.py", "verify/run_paper_checks.py",
             "verify/check_su4_interval.py", "verify/audit_su4_interval.py",
+            "verify/check_flat_reflections.py",
             "results/su-projections.md",
         ]),
     ):

@@ -984,10 +984,15 @@ High priority for a shorter independent submission. This addresses
 the two questions after Proposition 4.4 of
 [Burchard and Martínez, page 18](https://arxiv.org/pdf/2502.08212#page=18).
 The conclusion in dimension two has a single-time quantifier. The
-diagonal argument for nontori works in any dimension. The last section
-also locates a nonzero derivative at every farthest point of every
-excluded two-torus. In evaluating novelty, compare with work on
-Gaussian cold spots and the location of torus critical points.
+diagonal argument for nontori works in any dimension. Section 7
+locates a nonzero derivative at every farthest point of every
+excluded two-torus. [Section 8](paper/flat-surfaces.pdf#page=7) locates
+global minima for finite positive sums by two reflections and a
+curvature test. The comparison with the preprint by
+[Chen, Long and Zhang, Theorem 1.1](https://arxiv.org/pdf/2611.19067#page=4)
+uses their critical point classification only for the last observation
+on a single kernel. [The numerical checks](verify/check_flat_reflections.py)
+test both mirror comparisons including the limiting boundary signs.
 
 Sections 5 and 6 use the three-sphere case of the rank-one argument.
 The proof is included for independent reading. Disclose the overlap,

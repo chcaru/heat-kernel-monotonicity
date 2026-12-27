@@ -1,6 +1,6 @@
 # Manuscript inventory
 
-The [submission guide](../SUBMISSION.md) selects **7 papers (180 pages)** from **57 (814 pages)** for the question of geodesic monotonicity.
+The [submission guide](../SUBMISSION.md) selects **7 papers (182 pages)** from **57 (816 pages)** for the question of geodesic monotonicity.
 
 Numbers identify the PDF order in the local release. “Read with” flags overlap or supplementary work. “Separate” marks other projects that need their own decisions. The two title corrections align PDF metadata with the typeset titles. The [research catalogue](../PAPERS.md) discusses review priorities.
 
@@ -11,7 +11,7 @@ The PDF and source checks cover every row. The detailed mathematical and computa
 | 01 | [A mixed derivative of heat on all consecutive central edges of SU(n)](../paper/su-projections.pdf) | 52 | [TeX](../paper/su-projections.tex) |
 | 02 | [Geodesic monotonicity of heat kernels on compact classical groups](../paper/su-n-heat-kernel.pdf) | 50 | [TeX](../paper/su-n-heat-kernel.tex) |
 | 03 | [Geodesic heat kernel monotonicity on compact symmetric spaces](../paper/classification.pdf) | 22 | [TeX](../paper/classification.tex) |
-| 04 | [Geodesic monotonicity at a single heat time on closed flat surfaces](../paper/flat-surfaces.pdf) | 7 | [TeX](../paper/flat-surfaces.tex) |
+| 04 | [Geodesic monotonicity at a single heat time on closed flat surfaces](../paper/flat-surfaces.pdf) | 9 | [TeX](../paper/flat-surfaces.tex) |
 | 05 | [A compact symmetric space with exactly one time of geodesic heat kernel decrease](../paper/isolated.pdf) | 18 | [TeX](../paper/isolated.tex) |
 | 06 | [Where the heat kernel can increase at short times on compact symmetric spaces](../paper/short-rises.pdf) | 8 | [TeX](../paper/short-rises.tex) |
 | 07 | [A unique time of geodesic heat kernel decrease on adjoint spaces of type C3](../paper/psp3.pdf) | 23 | [TeX](../paper/psp3.tex) |

@@ -15,7 +15,7 @@ no claim of priority or independent peer review.
 
 ## Which papers belong together
 
-The seven papers total 180 pages. The numbers match the files in the
+The seven papers total 182 pages. The numbers match the files in the
 local packet. Each row is one standalone PDF. Use the accompanying
 fields for that paper only.
 
@@ -24,7 +24,7 @@ fields for that paper only.
 | 01 | [Central edges](paper/su-projections.pdf) · [fields](submission/metadata/su-projections.json) | One proof of the strict winding bound for every degree and time, both signs and the middle equality, sharp slope ranges, and the geodesic rise. The principal formal result is here. |
 | 02 | [Classical groups](paper/su-n-heat-kernel.pdf) · [fields](submission/metadata/su-n-heat-kernel.json) | The dichotomy for SU(n), strict decrease on SO(N) and Sp(r), and the central transition for $n\ge5$. Its separate proof by cases shares the negative SU(n) conclusion with 01. Lead with the classification and the transition. |
 | 03 | [Compact symmetric spaces](paper/classification.pdf) · [fields](submission/metadata/classification.json) | On a compact connected symmetric space, infinitely many distinct good times imply strict decrease at all times. Gives the classification including flat factors and coupled quotients. Relies on earlier positive cases. |
-| 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). |
+| 04 | [Closed flat surfaces](paper/flat-surfaces.pdf) · [fields](submission/metadata/flat-surfaces.json) | Even one good time forces a rectangular or triangular torus. Answers the two single-time questions in [Burchard and Martínez, p. 18](https://arxiv.org/pdf/2502.08212#page=18). [Two reflections](paper/flat-surfaces.pdf#page=7) also locate the minima of positive sums on oblique tori. |
 | 05 | [Three spheres](paper/isolated.pdf) · [fields](submission/metadata/isolated.json) | Exactly one good time for three identical round spheres of dimension at least two modulo simultaneous antipodes. Includes rigidity for radii and dimensions. |
 | 06 | [Short times](paper/short-rises.pdf) · [fields](submission/metadata/short-rises.json) | On simply connected compact symmetric spaces each fixed minimizing ray decreases at sufficiently short times. For SU(n), $n\ge4$, the maximal logarithmic gain has order $t^4$. This explains the time quantifier in 01. |
 | 07 | [Restricted type C₃](paper/psp3.pdf) · [fields](submission/metadata/psp3.json) | Exactly one good time on each of the six irreducible adjoint spaces, including EVII. For PSp(3) the time lies between 0.3720387024543639 and 0.3720387024543640. Two fixed paths suffice to rule out every other time. |
@@ -118,8 +118,10 @@ The Riemannian extension and joint proof audits are at
 `75b6cf629690570b5582a5d1826d9048ae225455`.
 Paper 07 uses the additional numerical sources at
 `765e7b03a0466416eeb6ea7dfcac7303cd11ef7b`.
+Paper 04 uses the [additional reflection check](verify/check_flat_reflections.py)
+at `3ea4277881e1f049960759d2acf48a872ee21623`.
 The seven TeX/PDF pairs and their tables are pinned at
-`a6c9c8c2052a3fe255499facdb8b0dba99aa233c`.
+`3826910791f57db212688759f4648c1b49ffa8bc`.
 The distribution records its own commit in `START-HERE.txt`.
 Short revision identifiers in the manuscripts refer to those source
 trees. The release can be built and checked locally before any push.
@@ -130,8 +132,8 @@ trees. The release can be built and checked locally before any push.
 | Classical heat equation | [KernelStatement.main](lean/KernelStatement.lean) gives existence, uniqueness and the rise in arclength. The same file expands the class of solutions under `characterization`. [Transcript](submission/verification/matrix-heat.txt) |
 | Riemannian formulation | [MetricStatement.main](lean/MetricStatement.lean) constructs the coordinates and an increasing interval on a smooth minimizing geodesic. `equation` and `laplacian` display the PDE. `any_solution` rules out geodesic nonincrease at any one pole. [Transcript](submission/verification/metric-heat.txt) |
 | Formal dependencies | The [joint audit](lean/README.md#build-and-audit) starts from 10,526 declarations across 981 project modules. It finds only `propext`, `Classical.choice` and `Quot.sound`. The [path check](verify/check_proof_paths.py) tests 171 direct references in the theorem proofs, including the use of the mean bound in the geodesic theorem. [Transcript](submission/verification/proof-paths.txt) |
-| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 49 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
-| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 814 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
+| Independent formulas and finite calculations | [The suite](verify/run_paper_checks.py) runs 50 commands with `--full`. It includes [a direct CDF calculation](verify/check_projection_mean.py), [absolute normalization](verify/check_heat_normalization.py) and the interval and integer checks. [The last command](verify/check_printed_tables.py) compares the printed brackets and subdivision counts against the logs. |
+| Papers | [The PDF audit](submission/verification/preprints.txt) covers 57 papers and 816 pages. It compares rebuilt text, outline, link targets and every rendered page. It also verifies fonts, margins and historical Git paths. A link check in local Git does not establish public availability. |
 
 Lean verifies that local $C^2$ regularity agrees with existence of
 an ambient $C^2$ extension. The point-source problem also requires
