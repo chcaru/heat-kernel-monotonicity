@@ -40,7 +40,7 @@
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
-\date{December 2026, v1.0-rc1}
+\date{December 2026, v1.0}
 \thanks{AI generated substantial parts of the arguments, text and
 verification code. See the methodology statement. This preprint
 has had no independent peer review.}
@@ -49,26 +49,24 @@ has had no independent peer review.}
 formula, maximum principle, cut locus}
 
 \begin{abstract}
-For a fixed $t>0$, we ask whether the heat kernel decreases
-along every minimizing geodesic from its pole. On $\SU(n)$,
-$n\ge2$, the answer is yes exactly for $n=2,3$. The decrease
-is then strict. In every higher degree there is an interval of
-increase before the cut. We give a proof by cases. A Lean~4
-verification of this dichotomy uses the uniform winding
-inequality of the companion paper in degrees at least four.
-Strict decrease also holds on $\SO(N)$ for $N\ge2$ and on
-$\Sp(r)$ for $r\ge1$, so the double cover $\SU(4)\to\SO(6)$
-changes the answer. In the decreasing cases the kernel is
-Morse--Bott and its levels match those of the real trace
-up to a diffeomorphism and an increasing change of value.
-For $n\ge5$ the point $e^{2\pi i/n}I$ changes from a local
-minimum through a cubic saddle to a local maximum. We classify
-the nearby critical orbits. For $n=4$ the point remains a local
-minimum. These central results use interval bounds in degrees
-five through 48. We also obtain a factorization of the winding
-law for nonintersecting Brownian bridges on a circle.
-The other groups, critical sets and interval bounds are treated
-outside Lean.
+At any fixed time $t>0$, the heat kernel decreases strictly
+along every nonconstant minimizing geodesic from its pole on
+$\SO(N)$ for $N\ge2$, $\Sp(r)$ for $r\ge1$, $\SU(2)$ and
+$\SU(3)$. On $\SU(n)$ for $n\ge4$ it increases on an interval
+before the cut. Thus the double cover $\SU(4)\to\SO(6)$ changes
+the answer. In the decreasing cases the kernel is Morse--Bott
+and its levels match those of the real trace up to a
+diffeomorphism and an increasing change of value. For $n\ge5$
+the point $e^{2\pi i/n}I$ changes from a local minimum through
+a cubic saddle to a local maximum. We classify the nearby
+critical orbits. In degree four the point remains a local
+minimum. Lean~4 verifies the classification, the trace comparison
+and the central transition and orbit results. For $n\ge4$
+the formal proof of increase uses the companion paper.
+The formal transition proof includes integer certificates and
+is independent of the interval programs used in the text.
+We also factor the winding law of nonintersecting Brownian
+bridges on a circle.
 \end{abstract}
 \maketitle
 
@@ -138,14 +136,18 @@ estimate completes the proof.
 The companion paper \cite{Projections} gives a single proof of
 (2) using a winding inequality. The connection after
 Lemma~\ref{lem:edge} identifies the two edge parameters.
-Our proof by cases and our central transition estimates do
-not require that inequality. We share the shortest-logarithm
+Our proof by cases and central transition estimates are
+independent of that inequality. We share the shortest-logarithm
 test, the edge reduction and some determinant identities.
-Appendix~\ref{app:lean} gives the low-degree argument used in
-the Lean verification. In higher degrees that verification
-\emph{uses the companion proof}. It tests every isometric
-interval without assuming smoothness and settles exactly the
-$\SU(n)$ dichotomy in Theorem~\ref{thm:main}.
+
+Lean~4 verifies both parts of Theorem~\ref{thm:main}, including
+all isometric intervals in the decreasing cases. It uses
+Appendix~\ref{app:lean} for the low special unitary degrees,
+the companion argument for (2), and a positive series for the
+orthogonal and symplectic groups. Appendix~\ref{app:routes}
+describes these proof routes and the separate verification
+of the critical sets, levels, central transition and local
+orbits. Each group uses the metric and time scale specified above.
 
 The critical set is $\{g:g^2=I\}$ on $\SO(N)$ and $\Sp(r)$.
 On $\SU(3)$ it consists of the center and one conjugacy class of
@@ -771,19 +773,27 @@ In particular this proves the degree-four assertion of
 Theorem~\ref{thm:center} analytically.
 \end{corollary}
 \begin{proof}
-The two lifts are central by connectedness. They have equal heat
-density, since reflection of one coordinate induces an isometric
-automorphism interchanging them. Indeed in the Clifford model the
-lifts are the two signs of the product of all $2r$ orthonormal basis
-vectors, since $-I$ is the product of the corresponding reflections.
-For Haar probability the downstairs heat density is the mean over
-the fiber, by pushing down heat flow. Its time derivative at $-I$
-is strictly positive by the positive definite Hessian just proved
-and the heat equation. The same derivative upstairs is the trace
-of a scalar Hessian by simplicity, proving the claim.
-For $\SU(4)$ use directly the double cover in
-Corollary~\ref{cor:cover}. Its fiber over $-I$ is $\{iI,-iI\}$,
-and inversion interchanges the two points.
+Write $N=2r$. In the Clifford model the two lifts $P,zP$ of
+$-I$ are the two signs of the product of the $N$ orthonormal
+basis vectors. They are central. Conjugation by each basis
+vector interchanges them and induces an isometry, acting on the
+tangent algebra by conjugation $S_i$ by the corresponding
+coordinate reflection. Hence the two heat densities coincide.
+For Haar probability their mean is the downstairs value, by
+pushing down heat flow. Its time derivative is strictly positive
+by the positive definite Hessian downstairs and the heat equation.
+
+For the Hessians in translated coordinates, invariance gives
+$H_P(S_i X,Y)=H_{zP}(X,S_i Y)$. Summing over $i$ gives equality
+of the Hessians since $\sum_i S_i=(N-4)I$ on skew matrices and
+$N\ge6$. Their mean is the positive definite downstairs Hessian.
+The first derivatives vanish by centrality and conjugation
+invariance. This gives strict local minima.
+For $\SU(4)$ one may also use Corollary~\ref{cor:cover} directly.
+Inversion interchanges $iI$ and $-iI$, the points over $-I$,
+so their equal densities increase strictly in time. The Hessian
+there is scalar by simplicity, and its trace is the time
+derivative.
 \end{proof}
 
 \section{An obstruction on the special unitary groups}
@@ -2103,6 +2113,8 @@ checks 252 symmetry conditions. All difference intervals contain
 zero and have absolute bound below $10^{-78}$. These tests include
 points within $10^{-16}$ radians of a collision.
 
+\input{su-lean-guide}
+
 \section*{Checks, earlier versions and disclosure}
 A numerical search suggested a transition near $t=0.736$ on
 $\SU(4)$. It perturbed repeated angles and maximized over a
@@ -2126,15 +2138,33 @@ The shorter account \cite{Uniform} used the same source for the
 central sections as \cite{Previous}. Its treatment of that
 transition is subsumed here.
 
-The central transition and critical orbits in degrees five through
-48 use Section~\ref{sec:remaining} independently of
-Appendix~\ref{app:high}. In particular the proof of the
-$\SU(n)$ dichotomy in Lean takes no input from those runs.
-The programs in the archive \texttt{su-pair-v1.0-rc1}
-use paths relative to its root (\path{su-pair/} in the
-repository). The proof and numerical sources are at code
-revision \texttt{2058282b1d0c}. After installing the
-dependencies in \path{verify/requirements-papers.txt}, run
+The written proof of the central transition and critical orbits
+in degrees five through 48 uses Section~\ref{sec:remaining}
+independently of Appendix~\ref{app:high}. The Lean proof takes no
+input from either interval computation. For $5\le n\le13$ it
+checks exact certificates for the central signs. It treats $n\ge14$
+by analytic estimates including finite rational comparisons.
+
+The archive \texttt{su-pair-v1.0} uses paths relative to its
+root (\path{su-pair/} in the repository).
+The release collects the proof and numerical sources in
+\href{https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0}{\texttt{su-pair-v1.0}}.
+Use Lean and mathlib 4.32.2. After the build in
+\path{lean/README.md}, the following commands check the two
+libraries described in Appendix~\ref{app:routes}.
+\begin{verbatim}
+python verify/check_classical.py --output ../classical-logs
+python verify/check_classical.py --spin --output ../spin-logs
+\end{verbatim}
+The audits check imports, permitted axioms and named proof
+dependencies. For instance, the theorem in \path{AllCenters.lean}
+must depend on the polynomial identities, positivity tests
+and endpoint tests for each of the nine degrees. See
+\path{VERIFY.md} for the statement index and
+\path{verify/EXTERNAL.md} for the additional proof checkers.
+
+For the numerical work, install the dependencies in
+\path{verify/requirements-papers.txt} and run
 \begin{verbatim}
 python verify/run_pair.py --full --jobs 3 --output ../pair-logs
 python verify/recheck_su_panels.py --jobs 4
@@ -2148,25 +2178,26 @@ positivity test. It shares the analytic estimates and the FLINT
 arithmetic library. See \path{verify/README.md} and, for the
 proof checks, \path{lean/README.md}.
 
-The file \path{lean/HeatKernel.lean} checks the zero sum,
-lattice inequalities, sign and padding in
-Proposition~\ref{prop:witness}. The file \path{lean/Bounds.lean}
-checks the last trigonometric inequality in Proposition~\ref{prop:short}
-and selected bounds in Appendix~\ref{app:four}.
-The formal dichotomy in Appendix~\ref{app:lean} uses the uniform
-argument in \cite{Projections} for $n\ge4$. It does not cover the
-proof by cases, the other groups, the critical orbit results or the
-central transition. The winding-law interpretation is a
-written argument.
+The formal statements concern the heat equation and length
+metric in the specified matrix models. The comparison with
+the Riemannian terminology uses the usual invariant frame
+description of the Laplacian. For Grassmannians the model is
+the space of orthogonal projections of a fixed rank. The checks
+cover conclusions proved here, often by different arguments.
+In particular the classification does not certify the separate
+proof by cases, the printed interval tables or every intermediate
+estimate. The identification of the winding law with Brownian
+bridges uses the cited probability theorem.
 
 \subsection*{Methodology and AI use}
 Large language models assisted with exploration, proof development,
 checking and programming, and generated substantial portions of the text.
 Sections~\ref{sec:edet}--\ref{sec:small}, the extended
-computations, Appendices~\ref{app:high} and~\ref{app:lean},
-and the Lean verification were generated by AI. OpenAI Codex
-also assisted with the literature review, manuscript revision,
-proof audit and a second implementation of the interval checks.
+computations, Appendices~\ref{app:high}, \ref{app:lean}
+and~\ref{app:routes}, and the Lean verification were generated
+by AI. OpenAI Codex also assisted with the literature review,
+manuscript revision, proof audit and a second implementation
+of the interval checks.
 All of these checks are internal. The work has had no independent
 peer review.
 
@@ -2201,8 +2232,8 @@ Topology Appl. \textbf{265} (2019), 106807.
 
 \bibitem{Projections}
 C.~Caruso, \emph{Heat kernel increase along minimizing geodesics on $\SU(n)$ for every $n\ge4$ and every positive time},
-companion preprint (2026), v1.0-rc1,
-\path{paper/su-projections.pdf}, revision \texttt{7d2533e8389f}.
+companion preprint (2026),
+\href{https://github.com/chcaru/heat-kernel-monotonicity/releases/download/su-pair-v1.0/01-su-projections.pdf}{v1.0}.
 
 \bibitem{Previous}
 C.~Caruso, \emph{Geodesic monotonicity of heat kernels on compact

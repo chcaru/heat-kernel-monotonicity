@@ -1,5 +1,7 @@
 # Lean 4 scope and reproduction
 
+> This is the original development library. For the release of papers 01 and 02 use [the pair build](../su-pair/lean/README.md), which also covers the orthogonal, symplectic, central transition and spin theorems.
+
 For a short statement using only mathlib, read
 [ReviewQuestions.lean](../submission/ReviewQuestions.lean).
 It specifies the winding law by ordinary derivatives of scalar

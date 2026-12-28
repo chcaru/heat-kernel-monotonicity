@@ -1,5 +1,7 @@
 # Geodesic heat kernel monotonicity
 
+> **Historical planning document.** The two current editions, their [paper records](su-pair/papers.json) and [proof map](su-pair/VERIFY.md) are in [su-pair/](su-pair/). The seven-paper selection and the files in `submission/metadata/` below describe a previous plan. They are separate from the two-paper GitHub release.
+
 **Start with [the proof on all central edges of SU(n)](paper/su-projections.pdf).**
 For every $n\ge4$ and **each** $t>0$, there is a unit-speed minimizing
 geodesic from each pole on which the heat kernel has strictly positive

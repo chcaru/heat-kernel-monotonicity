@@ -34,7 +34,7 @@ methodology statement. This preprint has had no independent peer review.}
 \author{Chris Caruso}
 \address{Independent researcher, Seattle, WA, USA}
 \email{math@chriscaruso.dev}
-\date{December 2026, v1.0-rc1}
+\date{December 2026, v1.0}
 \subjclass[2020]{Primary 58J35, 22E30. Secondary 35K08, 37K10, 15B48}
 \keywords{Heat kernel, geodesic monotonicity, cut locus, special unitary group,
 winding number, Calogero--Moser system}
@@ -4136,13 +4136,11 @@ locally uniformly for $a\ne x$, for every integer $q\ge0$.
 \section*{Scope and checks}
 
 The verification files accompany this paper in the archive
-\texttt{su-pair-v1.0-rc1}. Paths are relative to the extracted
+\texttt{su-pair-v1.0}. Paths are relative to its extracted
 directory, called \path{su-pair/} in the repository. The proof
-sources use Lean and mathlib 4.32.2, code revision
-\texttt{2058282b1d0c}. The project home is
-\begin{center}
-\url{https://github.com/chcaru/heat-kernel-monotonicity/}
-\end{center}
+sources use Lean and mathlib 4.32.2.
+The release collects the proof and numerical sources in
+\href{https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0}{\texttt{su-pair-v1.0}}.
 The file \path{submission/ReviewQuestions.lean} imports only
 mathlib. Its first question starts with ordinary derivatives of Gaussian
 sums. For comparison with \eqref{eq:det}, set
@@ -4277,8 +4275,8 @@ command checks direct references in the proof terms, including
 the route from the geodesic theorem back to the mean bound.
 For a further check, \path{verify/EXTERNAL.md} describes the
 replay with Lean4Lean and the export to the Rust type checker
-Nanoda. This includes all nineteen reader files in the eight
-libraries of the full project, fourteen of them listed above.
+Nanoda. For the shared $\SU(n)$ development this includes all
+nineteen reader files, fourteen of them listed above.
 
 For Figure~\ref{fig:four} install the packages listed in
 \path{verify/requirements-papers.txt} and run
@@ -4334,8 +4332,8 @@ all consecutive central edges of $\SU(n)$}, earlier version (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-projections.pdf}{revision \texttt{9264392}}.
 \bibitem{Groups} C.~Caruso, \emph{Geodesic monotonicity of heat
 kernels on compact classical groups}, companion paper
-(\texttt{su-n-heat-kernel.pdf}, v1.0-rc1),
-\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-n-heat-kernel.pdf}{earlier version \texttt{9264392}} (2026).
+\href{https://github.com/chcaru/heat-kernel-monotonicity/releases/download/su-pair-v1.0/02-su-n-heat-kernel.pdf}{v1.0} (2026).
+See also the \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/9264392280ffebb16581cdd2193bc8345b6d2fd8/paper/su-n-heat-kernel.pdf}{earlier version \texttt{9264392}}.
 \bibitem{M} C.~Caruso, \emph{A strict mixed derivative of the heat
 kernel on $\SU(n)$}, research draft (2026),
 \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/0d11ce1fc9bd07e9934603c56b29cfeaddb43a4e/paper/su-mean.pdf}{revision \texttt{0d11ce1}}.

@@ -1,5 +1,20 @@
 # Heat kernel monotonicity
 
+## Current preprints · v1.0
+
+[Download the two-paper release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0) · [Sources and reproduction guide](su-pair/) · [Theorems and proof coverage](su-pair/VERIFY.md)
+
+| Paper | Result | Files |
+|---|---|---|
+| **01** | On SU(n) for every n ≥ 4 and every positive time, the heat kernel rises along part of a minimizing geodesic before the cut. | [PDF](su-pair/paper/su-projections.pdf) · [TeX](su-pair/paper/su-projections.tex) |
+| **02** | The heat kernel decreases strictly on SO(N), Sp(r), SU(2) and SU(3). The paper also identifies critical sets, trace levels and the first central transition. | [PDF](su-pair/paper/su-n-heat-kernel.pdf) · [TeX sources](su-pair/paper/) |
+
+For these editions use **[su-pair/](su-pair/)**. It contains the shared Lean proofs and the additional [classical group](su-pair/lean/ClassicalGroups/Decrease.lean), [central transition](su-pair/lean/ClassicalGroups/AllCenters.lean) and [spin](su-pair/lean/SpinCover/SpinResult.lean) proofs. Paper 02 uses 01 for the formal obstruction in higher SU degrees. Both preprints disclose substantial AI involvement. The checks are internal and do not cover every written argument.
+
+## Development history and other manuscripts
+
+The original collection below retains its paths and numbering. Its top-level `paper/` copies of 01 and 02, numerical records, proof counts and proposed submission material describe earlier work. Only the two editions above are in the v1.0 preprint release.
+
 [Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean classification](lean/DegreeStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md) · [Searchable catalogue](submission/RELATED.md)
 
 **On $\mathrm{SU}(n)$ for every $n\ge4$ and every $t>0$, the heat kernel increases along part of a minimizing geodesic.** The same direction works for every pole at that time. The [single proof in all degrees](paper/su-projections.pdf) shows that the first winding mean satisfies $\mathbb E L_1<1$. Its deficit controls the time derivative of a spatial slope on the edge, and a displacement from the perpendicular projection turns that slope into an increase before the cut.

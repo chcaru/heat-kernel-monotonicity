@@ -1,5 +1,7 @@
 # Paper guide
 
+> **Current editions of 01 and 02** are in the [two-paper release](su-pair/). Follow its [verification map](su-pair/VERIFY.md) for the expanded coverage. This catalogue preserves the older development editions and the wider project.
+
 December 2026. Start with the [seven-paper submission guide](SUBMISSION.md)
 for the geodesic monotonicity results, exact versions, overlap decisions
 and verification record. The [companion catalogue](submission/RELATED.md)

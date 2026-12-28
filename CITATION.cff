@@ -1,7 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this software or its results, please cite the corresponding paper and the code revision."
+message: "For the v1.0 preprints cite the titles and version in su-pair/papers.json and the proof revision in both papers. See su-pair/CITATION.cff for the verification sources."
 title: "Heat kernel monotonicity — formal proofs and verification code"
 abstract: >-
+  The two-paper release in su-pair includes Lean proofs of strict heat
+  decrease on special orthogonal and compact symplectic groups, the
+  special unitary classification, trace-level equivalence, a central
+  transition and local orbit classification, and antipodal minima on
+  the spin double cover in even dimensions at least six.
+  The development collection covers the following topics.
   Brownian cutoff profiles on compact classical groups and central
   quotients, the first correction to the trace approximation, a uniform
   sign test over the special unitary center in the later mixing window,

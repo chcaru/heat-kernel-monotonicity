@@ -22,7 +22,7 @@ PAPERS = {
     ),
     "su-n-heat-kernel": (
         "Geodesic monotonicity of heat kernels on compact classical groups",
-        ["su-n-heat-kernel.tex", "su-center-sections.tex"],
+        ["su-n-heat-kernel.tex", "su-center-sections.tex", "su-lean-guide.tex"],
     ),
 }
 AUTHOR = "Chris Caruso"
@@ -98,7 +98,10 @@ def build(name, title, sources, path, engine, miktex, match):
     for step in (1, 2, 3):
         with (out/f"pass-{step}.txt").open("wb") as log:
             subprocess.run(cmd, cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    read = lambda suffix: (out/(name+suffix)).read_text(encoding="utf8", errors="replace")
+
+    def read(suffix):
+        return (out/(name+suffix)).read_text(encoding="utf8", errors="replace")
+
     problems = re.findall(
         r"^.*(?:Warning:|Warning \(|^!|Overfull|Underfull|Missing character:|^.*Error:).*$",
         read(".log"), re.M)
@@ -125,6 +128,48 @@ def build(name, title, sources, path, engine, miktex, match):
     return result
 
 
+def publication(summary):
+    records = json.loads((ROOT/"papers.json").read_text(encoding="utf-8"))
+    home = "https://github.com/chcaru/heat-kernel-monotonicity"
+    version = "1.0"
+    tag = f"su-pair-v{version}"
+    check(records["version"] == version and
+          records["release"] == f"{home}/releases/tag/{tag}", "Version mismatch")
+    proof = records.get("proof_commit")
+    if proof is not None:
+        check(re.fullmatch("[0-9a-f]{40}", proof), "Expected full proof commit")
+        check(records["proof_sources"] == f"{home}/tree/{proof}/su-pair", "Proof location")
+    docs = records["papers"]
+    check(len(docs) == len(PAPERS) == 2, "Expected two preprints")
+    for i, (name, (title, _)) in enumerate(PAPERS.items()):
+        row = docs[i]
+        check(row["number"] == i+1 and row["title"] == title and row["authors"] == [AUTHOR],
+              "Paper identity", name)
+        check(row["pdf"] == f"paper/{name}.pdf" and row["tex"] == f"paper/{name}.tex",
+              "Source path", name)
+        check(row["download"] == f"{home}/releases/download/{tag}/{i+1:02}-{name}.pdf",
+              "Release asset", name)
+        links = summary["papers"][name]["external"]
+        check(docs[1-i]["download"] in links, "Companion link", name)
+        trees = [url for url in links if url.startswith(f"{home}/tree/")]
+        if proof is not None:
+            check(trees == [records["proof_sources"]], "Proof reference", name)
+        else:
+            check(not trees and records["release"] in links, "Snapshot reference", name)
+        tex = (ROOT/row["tex"]).read_text(encoding="utf-8")
+        check(r"\date{December 2026, v1.0}" in tex, "Date and version", name)
+        abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+        plain = " ".join(abstract.split()).replace("$", "").replace("~", " ")
+        for old, new in [(r"\SU", "SU"), (r"\SO", "SO"), (r"\Sp", "Sp"),
+                         (r"\ge", " ≥ "), (r"\to", " → "), ("t>0", "t > 0"),
+                         ("--", "–"), (r"e^{2\pi i/n}I", "exp(2πi/n) I"),
+                         (r"\sgn(2j-(n-1))", "sgn(2j − (n − 1))")]:
+            plain = plain.replace(old, new)
+        check(plain == row["abstract"], "Abstract mismatch", name, plain)
+    summary["version"] = version
+    summary["proof_commit"] = proof
+
+
 def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("--output", required=True, type=Path)
@@ -139,7 +184,8 @@ def main():
     summary = {"engine": version, "passes": 3, "papers": {}}
     for name, (title, sources) in PAPERS.items():
         summary["papers"][name] = build(name, title, sources, dest, engine, "MiKTeX" in version, args.match)
-    # Two cross-references to fixed locations in the companion.
+    publication(summary)
+    # Check the cross-references to fixed locations in the companion.
     a = (dest/"su-projections/su-projections.aux").read_text(encoding="utf-8")
     for label, number in [("thm:main", "1.1"), ("eq:det", "3"), ("eq:haar", "52")]:
         check("\\newlabel{"+label+"}{{"+number+"}" in a, "Companion numbering", label)

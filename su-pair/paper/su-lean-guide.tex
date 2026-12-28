@@ -1,0 +1,438 @@
+\section{Routes through the formal proofs}\label{app:routes}
+
+Here we describe the main changes of argument in the Lean proofs.
+Path names in this appendix are relative to
+\path{lean/ClassicalGroups/}. The theorem index in
+\path{VERIFY.md} also records which assertions have only a written
+proof. In particular a formal proof of a conclusion need not pass
+through the auxiliary estimates used in the text.
+
+\subsection*{Orthogonal and symplectic groups}
+The two statements in \path{Decrease.lean} quantify over every
+isometric copy of a closed interval, with no smoothness assumption
+on its parametrization. The underlying group is the group of
+unitary operators of determinant one commuting with an antiunitary
+operator. The specializations in \path{Classical.lean} impose the
+usual real or symplectic condition. For the real structure we
+take both parities of the dimension. For the quaternionic structure
+the determinant condition is automatic.
+
+For $P^{-1}Q$ take the $r$ eigenangle pairs $\pm\theta_i$ with
+$0\le\theta_i\le\pi$, and an extra zero angle in odd dimension.
+The distance is $\|\theta\|_2$. The length comparison uses the
+chord with square $\sum_i4\sin^2(\theta_i/2)$, the squared
+Frobenius distance divided by two. Taking the supremum over
+partitions and then the least length over continuous paths gives
+the stated distance. Equality along a segment forces the ordered
+angle vector from the base point to scale linearly with distance
+along that segment. This argument also applies at repeated angles
+and at the last point.
+
+The heat operator is the sum of second derivatives along
+$P\exp(sX_i)$ for a trace-orthonormal basis, with the factor
+$1/2$ in the inner product as in the introduction. The predicate
+\texttt{Kernel} requires $C^2$ spatial extensions, joint continuity
+of the solution and of this Laplacian at positive times, the
+pointwise heat equation, and convergence to the point source
+against continuous functions with respect to Haar probability.
+Existence, positivity, mass one and uniqueness are part of the
+verification. It suffices to work directly with this matrix
+operator and length metric.
+
+In place of the sign-preservation argument of Section~\ref{sec:BC}
+one can use a positive expansion. Put $x=(1+\cos\theta)/2$ and
+take $(\alpha,\beta)=(1/2,0),(1/2,1),(3/2,2)$ for $\SO(2r)$,
+$\SO(2r+1)$ and $\Sp(r)$ respectively. Write
+\[
+ q_k(x)=x^k\prod_{i=0}^{k-1}\frac{1+\beta+i}{\alpha+i},
+ \qquad \lambda_k=k(k+\beta).
+\]
+The one-variable operator
+$x(1-x)\partial_x^2+(\alpha-(1+\beta)x)\partial_x$
+sends $q_k$ to $\lambda_k(q_{k-1}-q_k)$ for $k\ge1$ and
+annihilates constants. Normalize its eigenpolynomials $P_j$ by
+\[
+ q_m=\sum_{j=0}^m
+      \left(\prod_{i=0}^{j-1}\frac{m-i}{m+1+\beta+i}\right)P_j .
+\]
+With $A(t,x)=\sum_{j\ge0}e^{-\lambda_j t}P_j(x)$ the formula
+for the kernel is a positive constant times
+\[
+ e^{t\sum_{j<r}\lambda_j}
+ \frac{\det[\partial_t^{\,r-1-i}A(t,x_l)]_{0\le i,l<r}}
+      {\prod_{i<l}(x_l-x_i)} .
+\]
+Newton interpolation gives the extension through collisions.
+The verification derives the group radial identity and the Weyl
+integral in this model. Orthogonality and integration of products
+of alternants identify the spectral moments and the point source.
+
+For clarity, expand the time derivatives in the $q_k$ basis.
+Start the one-variable heat flow at $q_m$ and pass to the limit
+$m\to\infty$ at positive times. For an increasing row set $K$
+the corresponding minor $D_K$ satisfies
+\[
+ D_K'+\left(\sum_{k\in K}\lambda_k\right)D_K
+    =\sum_{k\in K}\lambda_{k+1} D_{K:k\mapsto k+1},
+\]
+where repeats contribute zero. The starting minors are nonnegative
+because the derivatives at time zero are triangular in descending
+degree. Descending induction yields nonnegativity and monotonicity
+after the exponential integrating factor. These properties survive
+the limit. A zero would then give an interval of zeros, contradicting
+analyticity and the nonzero leading determinant at large time
+(\path{StrictMinors.lean}). Cauchy--Binet now gives Schur
+polynomials with positive coefficients. The branching rule gives
+coordinatewise increase on the nonnegative orthant. The term
+$\sum_i x_i$ gives a uniform positive lower derivative bound,
+and smoothness on the cube gives the upper bound. This proves
+strict decrease along the segments above and the comparison
+in Theorem~\ref{thm:trace}.
+
+\subsection*{Critical sets and levels}
+For $\SU(3)$ the low-degree comparison in Appendix~\ref{app:lean}
+is supplemented by a strict derivative estimate on the triangle
+\eqref{eq:triangle}. The proof of \texttt{Triangle.trace\_bounds}
+starts with the strict Hessian sign at the pole. Multiplication
+by the alternating sine product times $e^{-2t}$ gives a free
+heat equation with spatial operator
+$\frac12\partial_a^2+\frac16\partial_b^2$. A moving lower barrier
+compares the two weighted derivatives with those of the trace.
+It vanishes or has the favorable sign initially outside a
+neighborhood of the pole. The proof at a first contact uses
+the nonnegative off-diagonal terms from the logarithmic Hessian.
+The resulting bounds include the walls.
+
+For the trace comparison on the groups, use
+$F_s=(1-s)F+sK_t$ and $d=K_t-F$. Along this path the critical
+set is fixed, the critical levels keep their order, and the
+Hessian radical consists precisely of velocities tangent to the
+critical set. The files \path{Bott.lean} and \path{TriangleBott.lean}
+also give local coordinates straightening that set.
+The level-matching argument works in small steps of $s$.
+Interpolate the critical values of $d$ by a smooth function
+$\chi$ of $F_s$. The function $\chi(F_s)-d$ vanishes to second
+order on the critical set. Division in the normal coordinates
+expresses this difference as a quadratic form in the components
+of the differential of $F_s$. Smooth gluing and averaging over
+the group make the correction equivariant. The implicit function
+theorem then gives a small change of variables taking $F_{s+h}$
+to $F_s+h\chi(F_s)$ and fixing the critical set. The proof
+keeps the inverse smooth in the parameter and composes such
+steps. The resulting statement \texttt{LevelMatch} includes the
+isotopy and the smooth increasing bijection of the whole real line.
+
+\subsection*{Central derivatives}
+The formal argument for the transition uses no external interval
+files. For degree four, \path{FourthPeak.lean} identifies the
+central function by matching spectral sums with the value at
+$-I$ in $\SO(6)$. For $n\ge14$ the range $T\ge6n$ admits a
+uniform analytic treatment. The proof bounds an analytic
+remainder, controls ratios of the leading Laguerre polynomials
+by recurrence and proves strict concavity of the logarithm in
+the required range. For the rest of the time axis,
+\path{ThroughFourteen.lean} combines a comparison on the moving
+alcove, variance inequalities at neighboring sizes and a
+tilted bound on the character sum. It uses finitely many rational
+inequalities at intermediate sizes. The expansion of $\tau_n$
+comes from a separate large-$n$ argument in
+\path{CentralTransition.lean}.
+
+Here is a more detailed description of the sign check for
+$5\le n\le13$ on the half-line $T\ge n$. Let $H(T)$ be the
+bracket in \eqref{eq:temporal} and put
+\[
+ L(T)=\tfrac{N}{2}T-c\pi^2-\tfrac mn T^2,\quad
+ G(T)=T^2 H'(T)+L(T)H(T),\quad V(T)=nG(T)-(T-n)G'(T).
+\]
+Thus $G$ has the sign opposite to the physical time derivative.
+The useful certificate is $V>0$. Indeed $nG(n)=V(n)>0$ and
+\[
+ \frac{d}{dT}\frac{G(T)}{(T-n)^n}
+      =-\frac{V(T)}{(T-n)^{n+1}},\qquad T>n .
+\]
+Two opposite endpoint signs then suffice for uniqueness and
+simplicity. The same bracket serves for the two spatial signs
+at the zero.
+
+For the coefficient of order $h=0,3,4$ after removal of the
+order-$m$ zero, the entries used in the determinant are
+\[
+ B_{qr}(k,z)=[s^q](k+s)^r e^{-2zks}.
+\]
+The orders are $0,\ldots,m-1,m+h$ and $0\le r\le m$. Reversing all lift signs in
+\eqref{eq:top}--\eqref{eq:last} gives integer lifts of sum
+one, with overall factor $(-1)^m$. Group them by the sum $S$ of their
+squares. For retained shells the normalized answer is a finite
+sum of $e^{-2jT}$ times polynomials in $T$, where $S=2j+1$.
+The cutoff $R$ on $S$ is $29,27,27,27,27,27,29,29,31$ in
+increasing degree. On $|z-T|<1/32$ one has
+\[
+ |B_{qr}(k,z)|\le (7/6)^r 6^q e^{(T+1/32)k^2/3}.
+\]
+Use the radius $1/6$ in the coefficient estimate and
+$1/6+|k|\le(7/6)e^{(k^2-|k|)/3}$. There are $n!$
+permutation terms. Keep a factor $e^{-S}$ for summation and
+use $\sum_{k\in\Z}e^{-k^2}\le e$. Including the normalization
+$e^z$, the omitted part is bounded by
+\[
+ n!\,7^{mn/2+4}\exp\!\left(
+ T+0.05+n-(2T/3-1.05)(R+1)\right)
+ \ \le\ 10^{-11} e^{n-T}.
+\]
+Cauchy's estimates on the circle of radius $1/64$ multiply this
+last bound by $64$ and $8192$ for the two time derivatives.
+The error in $V$ is at most $1/10$, using
+$T^k e^{n-T}\le13^k$ for $0\le k\le3$.
+
+The tables in \path{Degree05.lean} through \path{Degree13.lean}
+contain integer coefficients. Each order $q$ is cleared by
+the odd part of $q!$. For a check by substitution at powers
+of two, a second positional variable records the exponent
+$Mk^2+k$ for each entry, $-5\le k\le5$. With the even $M$
+in each table, the slot $MS+1$ for a retained odd $S$ forces
+both the required energy and sum. Indeed an energy differing
+by one is excluded by parity, and a larger discrepancy would
+violate Cauchy--Schwarz with the chosen $M$. Every retained lift
+is in the indicated range. Elimination modulo a power of two,
+coefficient bounds and a divisibility argument at the chosen
+evaluation points prove the polynomial identities. The
+verification includes the passage from the modular calculations
+to the unrestricted analytic determinant.
+
+To see how the positivity check works, subtract $1/2$ from
+the finite approximation to $V$. Clear the common positive
+factor and test the two enclosing values of $\pi^2$ separately,
+using affine dependence. Translate by $x=T-n$ and round each
+coefficient down after enclosing $e^{-2jn}$. For $j>4$, discard
+positive coefficients and charge negative ones to $j=4$,
+which only decreases the expression on $x\ge0$. For the resulting
+sum $\sum_{j=0}^b e^{-2jx}p_j(x)$, multiply by $e^{2bx}$,
+check the value at zero, and differentiate. This replaces $p_j$
+by $p_j'+2(b-j)p_j$. The degree of the last polynomial drops.
+Discard empty last rows and repeat. Nonnegative boundary values
+prove nonnegativity by induction back through these steps.
+This gives a lower bound of $1/2$ before restoring the omitted
+part. The sign tests and the separate outward-rounded endpoint
+tests reduce to integer arithmetic inside the Lean kernel.
+
+As a separate check,
+\path{verify/check_central_certificates.py} reconstructs the
+tables by ordinary elimination over truncated integer power
+series. A shift $k$ contributes a power $Y^{14k^2-k}$. The
+coefficient of $Y^{14S-1}$ selects the desired shell. Evaluate
+at $mn/2+5$ distinct integers $T$ with $2T$ divisible by all
+primes through $m+4$. This clears the exponential denominators
+and gives one more sample than the degree bound $mn/2+4$. The pivots have
+constant term one. The program also repeats the sign check
+retaining all modes and checks the endpoint and spatial
+inequalities. Neither the tables nor their proofs require
+trust in this program.
+
+It remains to cover $T\le n$ for these nine degrees. The proof
+in \path{FewLate.lean} uses the character sum for the time
+derivative. Write $b_0=9.86$, $d_0=\lfloor n/4\rfloor+1$.
+Give a column of height $i$, $1\le i<n$, weight
+$h_i=\min(i,n-i)$ and put
+\[
+ q_i=\binom ni^2\exp\!\left(-\frac{b_0}n C_{\omega_i}+v h_i\right).
+\]
+In the expansion of $-\partial_t K_t(z_1)$ the phase of a
+diagram with $a_i$ columns of height $i$ is
+$2\pi\sum_i i a_i/n$ modulo $2\pi$. Hence an adverse cosine
+requires total weight $d=\sum_i h_i a_i$ at least $d_0$.
+Use $nt\ge\pi^2>b_0$, the dimension bound by the product
+of the column dimensions and the Casimir bound from below by
+the sum $a$ of their Casimirs. Then $nd/2\le a\le nd$,
+so for $d\ge d_0$ one has $a\ge n$. For any Casimir
+$C\ge a$ the function $C e^{-tC}$ is decreasing in $C$ there.
+Consequently
+\[
+ C e^{-tC}\le nd\,e^{b_0-nt}e^{-b_0 a/n}.
+\]
+Use $d e^{-vd}\le d_0 e^{-vd_0}$ for $v\ge1$, as in
+\path{BoxThreshold.lean}. Summing a product of geometric series
+bounds the magnitude of the adverse terms by
+\[
+ nd_0 e^{b_0-nt-vd_0}
+ \left(\prod_{i=1}^{n-1}(1-q_i)^{-1}-A\right).
+\]
+For $n=5,6,7$ take $v=1$, $A=1+q_1+q_{n-1}$, removing the
+empty diagram and the two fundamental diagrams of weight one.
+For $8\le n\le13$ take $v=3$, $A=0$. In each case the $q_i$
+are less than one and the bound is smaller than the contribution
+of the defining representation alone. Lower bounds for this
+last contribution are $0.28n^3 e^{-nt}$ for $5\le n\le7$
+and $0.6n^3 e^{-nt}$ for $8\le n\le13$. The comparisons
+reduce to the rational tests in \path{FewChecks.lean}. The assembly of
+all degrees, with the strict time and space signs, is in
+\path{AllCenters.lean}.
+
+\subsection*{Orbits and winding}
+The local calculation uses the kernel itself in place of its
+logarithm. At the transition the spatial derivatives of orders
+one and two vanish, so the cubic and quartic terms change only
+by a positive factor. In diagonal coordinates the first divided
+differences of the gradient extend smoothly across collisions.
+A second divided difference of fixed strict sign precludes
+three distinct coordinates at a nearby critical point.
+On two blocks the reduced equation has a simple branch for
+unequal sizes and a quadratic fold for equal sizes. The equal-block
+sign follows from the heat equation and the fourth derivative
+on the edge. The proof computes the index on the real traceless
+tangent space, identifies the radical with the orbit velocities
+and gives coordinates for the local critical set.
+The Grassmannians in \texttt{Branches.Classification} use the
+model of Hermitian orthogonal projections of prescribed rank.
+The comparison of distances uses the group metric.
+
+For Theorem~\ref{thm:zeros}, the formal proof passes through the
+normalized determinant and the integer law with mass ratios
+\[
+  \frac{p_k}{p_0}=e^{-\pi^2 k^2/(nt)}\frac{K_t(z_k)}{K_t(I)} .
+\]
+It proves the zero count, simplicity, the product, and an
+independent Bernoulli representation with only finitely many
+successes almost surely. Identification with the Brownian
+bridge experiment uses the external probability result cited
+in the text.
+
+\subsection*{The moving edge range}
+One can also use the entries $B_{qr}$ above to prove the
+profile and its correction in a single estimate. Put
+$X=2T=mz$, $g=\sqrt{1-4/z}$, $\rho=1-\sigma$ and
+\[
+ Q_{ab}=\sum_{i=0}^{\min(a,b)}
+ \binom ai\binom bi i!(-1/X)^i,\qquad
+ \ell_m=\frac{X^m}{m!}Q_{mm}.
+\]
+The recurrence $Q_{a+1,b}=Q_{ab}-(b/X)Q_{a,b-1}$ for $b>0$
+and symmetry give, for $0\le a,b\le m$,
+\[
+ Q_{ab}>0,\qquad
+ \rho\le\frac{Q_{a+1,b}}{Q_{ab}}
+ \le \rho+\frac{(2m-a-b)g+1}{mg^2}.
+\]
+See \path{LayerRatio.lean}. In particular the signed entries
+$(-1)^q B_{qr}(1,T)=X^q Q_{qr}/q!$ are positive for
+$q,r\le m$. After multiplication by $2^{r-q}$ they are
+bounded above by $\ell_m$. For row $m+h$ use instead the
+weight $2^{r-m}$ and the bound $14^h\ell_m$ in absolute value.
+
+The generating function of the diagonal entries at fixed $X$
+is $(1+s)^{-1}\exp(Xs/(1+s))$. On the circle of radius
+$(1-a)/(1+a)$ with $a=\sqrt{\eta_m}/2$ the coefficient
+estimate gives $e^{-T}\ell_m\le m^{-4}$ for all sufficiently
+large $m$. To bound the terms of energy $S\ge3$, insert
+$m^{2S}$, use the row and column weights above for unit shifts
+and a circle of radius $1/6$ for larger shifts. Summing products
+of column norms and restoring the factor $m^{-2S}$ gives
+$14^h e^{36}\ell_m/m^2$ for the remainder in the normalized
+coefficient of order $h$ (\path{CoefficientTail.lean}).
+
+More explicitly, let $A_h$ be the coefficient of $D^h$ in
+$e^T J(D)$ with $J(D)=B(D)/D^m$ as in \eqref{eq:one}. The unit lifts contribute $X^m Q_{m+1,m}/m!$
+at $h=0$ and $(-X)^{m+h}(-1)^m Q_{m+h,m}/(m+h)!$ for $h>0$.
+Using the recurrence also in the extra rows yields
+\[
+ \left|\frac{A_h}{\ell_m}-b_h\right|
+ \le \frac{(2+e^{36})24^h}{mg^2},\qquad
+ b_0=\rho,\qquad b_h=(-z\rho)^h\quad(h>0).
+\]
+The comparison series sums to
+$\rho(1-z\sigma D)/(1+z\rho D)$. The series error on
+$|D|\le1/32$ tends uniformly to zero since
+$1/(mg^2)\le36\delta_m$. Taking the logarithm near the
+comparison series and applying Cauchy's estimates proves
+\eqref{eq:profile} and \eqref{eq:amp}, including three
+derivatives. The files \path{SegmentDerivative.lean} and
+\path{OptimalLayer.lean} connect the exact radial derivative
+$(D-1/m)f'(D)$ on a shortest segment to the maximum in
+Corollary~\ref{cor:best}.
+
+\subsection*{The six-dimensional orthogonal group}
+For Corollary~\ref{cor:cover} the representation on the real
+six-space is implemented by the action $B\mapsto ABA^{\mathsf T}$
+on skew matrices. Products of two reflections give surjectivity.
+Pairing the angles gives equality of distances whenever the
+distance upstairs is less than $\pi/2$. For simple connectivity
+one can contract a loop by fixing its columns successively.
+In a residual block of dimension at least two, perturb the
+current unit column to miss the antipode of its target. It
+suffices to approximate the real part of one transverse component
+by a nonzero polynomial with equal endpoint values, then offset
+its imaginary part to avoid zero at the finitely many real
+zeros. Normalize and use short interpolations. A continuous
+unitary correction, with the determinant adjusted in the
+complement, lifts the contractions to the matrix loop. The
+last column is fixed by the determinant condition.
+See \path{SimplySU.lean} and \path{CoverMetric.lean}.
+
+\subsection*{The spin cover}\label{app:spinguide}
+For Corollary~\ref{cor:spincold} the separate library
+\path{lean/SpinCover/} constructs the group and its heat kernel.
+Here $N$ is even and $N\ge6$. Use the Euclidean Clifford convention
+$\gamma(x)^2=\|x\|^2$. In the regular representation the ordered
+monomials are indexed by subsets, and left and right multiplication
+by a basis vector are explicit signed permutations. The group in
+\path{SpinGroup.lean} consists of pairs $(Q,A)$ of real special
+orthogonal operators on the vector and Clifford spaces. The operator
+$A$ commutes with right multiplication and satisfies
+\[
+ A\gamma(x)=\gamma(Qx)A .
+\]
+An operator commuting with both regular actions is scalar, as one
+sees from its value on $1$. Products of pairs of unit vectors lift
+pairs of reflections. The projection to $A$ is faithful with image
+the group generated by these products. Projection to $Q$ is a
+double cover, with deck transformation denoted by $z$. The velocity
+above $X\in\mathfrak{so}(N)$ is
+\[
+ \left(X,\ \tfrac14\sum_i\gamma(Xe_i)\gamma(e_i)\right).
+\]
+The Clifford commutator gives the displayed vector action after
+exponentiation. Use the metric of $\SO(N)$ on the first component.
+
+Here is the existence argument behind \path{SpinKernel.lean}.
+Polynomials in the two matrices of degree at most $d$ are a
+finite-dimensional invariant space for the lifted derivatives
+$D_X$. With an orthonormal frame the sum of squares
+$\Delta=\sum_iD_{X_i}^2$ gives a polynomial evolution $P_t$ by
+matrix exponentiation. It preserves positivity by the minimum
+principle and commutes with the fields by invariance under
+translation. The union of the spaces is dense in the continuous
+functions. The pullback of the orthogonal kernel has initial
+distribution the mean over the two sheets, by Haar pushforward.
+Pairing it against a backward polynomial flow and using positivity
+gives, for Haar probability $\mu$ and covering map $q$,
+\[
+ |P_t f(x)|^2\le P_t(f^2)(x)\le
+  2\int K_t^{\SO(N)}(q(x),q(y)) f(y)^2\,d\mu(y).
+\]
+The energy identity and monotonicity of the energies of the
+derivatives also give
+\[
+ 2s\sum_i\|D_{X_i}P_s f\|_2^2\le\|f\|_2^2 .
+\]
+
+Let $U_d$ evolve from the Riesz representative of evaluation at
+the identity on the degree-$d$ space. Then
+$\langle U_d(t),f\rangle=P_t f(1)$ on that space. Testing with
+$f=U_d(t)$ and using the first bound controls its squared norm
+uniformly in $d$. The spaces are nested, so for $e\ge d$ the
+squared norm of $U_e(t)-U_d(t)$ equals the difference of their
+squared norms. This proves convergence in $L^2$. Applying the
+two bounds on successive time intervals gives uniform convergence
+of the functions and their invariant derivatives away from time
+zero. This justifies passage to the heat equation. Polynomial
+testing and density give the point source and uniqueness.
+
+For the final comparison of the sheets one can also obtain
+stationarity directly from the reflections in the proof of
+Corollary~\ref{cor:spincold}. Write $L_P$ and $L_{zP}$ for
+the two first derivatives in translated coordinates. Summing
+$L_P S_i=L_{zP}$ gives $(N-4)L_P=NL_{zP}$. Interchanging
+the lifts then gives $L_P=L_{zP}=0$. After the corresponding
+Hessian calculation, compactness of the unit sphere and lifted
+exponential coordinates give a strict local minimum in the
+full group topology. See \path{SpinResult.lean}.

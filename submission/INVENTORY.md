@@ -1,5 +1,7 @@
 # Manuscript inventory
 
+> This inventory preserves the development editions and their numbering. The current copies of [01 and 02](../su-pair/) include revised proofs and pagination.
+
 The [submission guide](../SUBMISSION.md) selects **7 papers (233 pages)** from **57 (867 pages)** for the question of geodesic monotonicity.
 
 Numbers identify the PDF order in the local release. “Read with” flags overlap or supplementary work. “Separate” marks other projects that need their own decisions. The two title corrections align PDF metadata with the typeset titles. The [research guide](../PAPERS.md) discusses review priorities. The [companion catalogue](RELATED.md) gives the extended numbering.

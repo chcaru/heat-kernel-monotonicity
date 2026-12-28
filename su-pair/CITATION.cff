@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "For a theorem, cite its individual preprint and version in papers.json. For the verification code, cite this release."
+title: "Heat kernels on classical groups — proof and verification sources for preprints 01 and 02"
+version: "1.0"
+type: software
+authors:
+  - family-names: "Caruso"
+    given-names: "Chris"
+repository-code: "https://github.com/chcaru/heat-kernel-monotonicity"
+url: "https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0"
+keywords:
+  - heat kernel
+  - compact Lie groups
+  - geodesic monotonicity
+  - Lean 4
+  - interval arithmetic

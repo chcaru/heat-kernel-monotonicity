@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "issued": "2026-12",
+  "release": "https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0",
+  "status": "Preprints. Substantial AI involvement. No independent peer review.",
+  "papers": [
+    {
+      "number": 1,
+      "title": "Heat kernel increase along minimizing geodesics on SU(n) for every n ≥ 4 and every positive time",
+      "authors": [
+        "Chris Caruso"
+      ],
+      "abstract": "For every n ≥ 4 and every t > 0, the heat kernel on SU(n) increases on an open subinterval of a minimizing geodesic from its pole. The increase occurs strictly before the cut point. We give one proof for all these degrees and times. On each edge between consecutive nonidentity central vertices we project the identity vertex orthogonally onto the edge. At the projection on edge j, the logarithmic slope and its derivative in inverse time have sign sgn(2j − (n − 1)). After removal of the shortest Gaussian, the strict signs extend to whole edge segments. We determine sharp ranges and the total change in slope. The proof compares conditional winding means and controls a weighted sum over moving zeros. Lean 4 verifies the mean bound, the projected signs, the sharp ranges and the geodesic increase for the heat equation with Haar probability and intrinsic distance. The asymptotics of the moving sign change and a sharper phase estimate are proved separately in the text.",
+      "pdf": "paper/su-projections.pdf",
+      "tex": "paper/su-projections.tex",
+      "download": "https://github.com/chcaru/heat-kernel-monotonicity/releases/download/su-pair-v1.0/01-su-projections.pdf"
+    },
+    {
+      "number": 2,
+      "title": "Geodesic monotonicity of heat kernels on compact classical groups",
+      "authors": [
+        "Chris Caruso"
+      ],
+      "abstract": "At any fixed time t > 0, the heat kernel decreases strictly along every nonconstant minimizing geodesic from its pole on SO(N) for N ≥ 2, Sp(r) for r ≥ 1, SU(2) and SU(3). On SU(n) for n ≥ 4 it increases on an interval before the cut. Thus the double cover SU(4) → SO(6) changes the answer. In the decreasing cases the kernel is Morse–Bott and its levels match those of the real trace up to a diffeomorphism and an increasing change of value. For n ≥ 5 the point exp(2πi/n) I changes from a local minimum through a cubic saddle to a local maximum. We classify the nearby critical orbits. In degree four the point remains a local minimum. Lean 4 verifies the classification, the trace comparison and the central transition and orbit results. For n ≥ 4 the formal proof of increase uses the companion paper. The formal transition proof includes integer certificates and is independent of the interval programs used in the text. We also factor the winding law of nonintersecting Brownian bridges on a circle.",
+      "pdf": "paper/su-n-heat-kernel.pdf",
+      "tex": "paper/su-n-heat-kernel.tex",
+      "download": "https://github.com/chcaru/heat-kernel-monotonicity/releases/download/su-pair-v1.0/02-su-n-heat-kernel.pdf"
+    }
+  ]
+}

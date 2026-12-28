@@ -140,7 +140,7 @@ def main():
     out.mkdir(parents=True)
     env = dict(os.environ, LEAN_ABORT_ON_PANIC="1")
     build = run(out, "build", ["lake", "build", root, "ProofAudit"], env, report=True)
-    require(not re.search(rf"\b(?:warning|error)(?:\([^)]*\))?: (?:ClassicalGroups|SpinCover)", build),
+    require(not re.search(r"\b(?:warning|error)(?:\([^)]*\))?: (?:ClassicalGroups|SpinCover)", build),
             "Inspect library diagnostics in build.log")
     env = environment(out)
     results = audit(root, out, env)
