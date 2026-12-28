@@ -14,7 +14,7 @@ import re
 import subprocess
 from time import monotonic
 
-from check_external_kernels import ALLOWED, EXE, check_tools, environment
+from check_external_kernels import ALLOWED, EXE, check_tools, compile_module, environment
 from check_first_foot import LEAN
 
 AUDITS = {"ClassicalGroups": "ClassicalAudit.lean", "SpinCover": "SpinAudit.lean"}
@@ -79,12 +79,18 @@ def fresh(root, out, env):
 
 def lean4lean(root, out, env, tools):
     exe = tools / "lean4lean" / ".lake" / "build" / "bin" / ("lean4lean" + EXE)
-    log = run(out, "lean4lean", [str(exe), "--fresh", "--verbose", root], env)
+    # This Lean4Lean revision expands a target to all modules with that prefix.
+    # --fresh takes one module, so give it a distinct root with exactly one import.
+    target = "Check" + root + "Imports"
+    wrapper = out / (target + ".lean")
+    wrapper.write_text(f"import {root}\n", encoding="utf-8")
+    compile_module(wrapper, env)
+    log = run(out, "lean4lean", [str(exe), "--fresh", "--verbose", target], env)
     found = set()
     names = required(root)
     final = ""
     with log.open(encoding="utf-8") as src:
-        require(src.readline().strip() == f"replaying {root} with --fresh",
+        require(src.readline().strip() == f"replaying {target} with --fresh",
                 "Missing Lean4Lean replay marker")
         for line in src:
             final = line.strip()
