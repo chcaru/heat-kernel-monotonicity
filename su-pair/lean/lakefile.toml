@@ -38,3 +38,6 @@ name = "ProofAudit"
 
 [[lean_lib]]
 name = "ClassicalGroups"
+
+[[lean_lib]]
+name = "SpinCover"
