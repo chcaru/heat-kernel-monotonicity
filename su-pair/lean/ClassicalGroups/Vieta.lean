@@ -40,12 +40,12 @@ theorem pick_sum (x : Coord r) {k : ℕ} (ha : 0 < k) (hb : k ≤ r) :
     pick r k (sums r x) = pS x k := by
   simp [pick,sums,show k-1 < r by omega,show k-1+1 = k by omega]
 
-theorem smooth_pick (r k : ℕ) : ContDiff ℝ 2 (pick r k) := by
+theorem smooth_pick (r k : ℕ) : ContDiff ℝ ⊤ (pick r k) := by
   unfold pick
   split <;> fun_prop
 
 theorem elementary_smooth (k : ℕ) (hk : k ≤ r) :
-    ∃ F : Coord r → ℝ, ContDiff ℝ 2 F ∧ ∀ x : Coord r, F (sums r x) = elementary x k := by
+    ∃ F : Coord r → ℝ, ContDiff ℝ ⊤ F ∧ ∀ x : Coord r, F (sums r x) = elementary x k := by
   induction k using Nat.strong_induction_on with
   | h k ih =>
     rcases k.eq_zero_or_pos with h|h

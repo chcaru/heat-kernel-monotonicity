@@ -31,10 +31,13 @@ def companion (y : Coord r) : AlgebraOp r :=
   shiftOp r + ∑ j, (-( (-1:ℝ)^(r-j.val) * (elementary_smooth (r-j.val) (Nat.sub_le r j.val)).choose y)) •
     lastOp (r := r) j
 
-theorem companion_smooth : ContDiff ℝ 2 (@companion r) := by
+theorem companion_all : ContDiff ℝ ⊤ (@companion r) := by
   refine contDiff_const.add (ContDiff.sum (fun j _ => ?_))
   have h := (elementary_smooth (r-j.val) (Nat.sub_le r j.val)).choose_spec.1
   exact (contDiff_const.mul h).neg.smul contDiff_const
+
+theorem companion_smooth : ContDiff ℝ 2 (@companion r) :=
+  companion_all.of_le le_top
 
 theorem companion_mono (x : Coord r) (i : Fin r) :
     companion (sums r x) (monomials r (x i)) = x i • monomials r (x i) := by

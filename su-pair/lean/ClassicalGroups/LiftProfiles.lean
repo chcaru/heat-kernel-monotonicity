@@ -50,10 +50,14 @@ def array (t : ℝ) (y : Coord r) (i : Fin r) := live G i.rev t y
 def lifted (t : ℝ) (y : Coord r) := G.factor r t * collect (array G t y)
 
 omit [NeZero r] in
-theorem array_smooth (ht : 0 < t) : ContDiff ℝ 2 (array (r := r) G t) := by
+theorem array_all (ht : 0 < t) : ContDiff ℝ ⊤ (array (r := r) G t) := by
   apply contDiff_pi.mpr
   intro i
-  exact (series_smooth (G.scalar_rapid i.rev ht)).comp companion_smooth
+  exact (series_all (G.scalar_rapid i.rev ht)).comp companion_all
+
+omit [NeZero r] in
+theorem array_smooth (ht : 0 < t) : ContDiff ℝ 2 (array (r := r) G t) :=
+  (array_all G ht).of_le le_top
 
 theorem lifted_eq (ht : 0 < t) (x : Coord r) : lifted G t (sums r x) = G.radial t x :=
   collect_eq (G.radial_continuous r ht) (array G t) (array_smooth G ht).continuous (G.factor r t)

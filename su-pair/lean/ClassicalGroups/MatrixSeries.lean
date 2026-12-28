@@ -38,7 +38,7 @@ theorem series_radius (ha : Rapid a) : (ofScalars (AlgebraOp r) a).radius = ⊤ 
   exact mul_le_mul_of_nonneg_left (ofScalars_norm_le _ _ _ (by omega)) (by positivity)
 
 omit [NeZero r] in
-theorem series_smooth (ha : Rapid a) : ContDiff ℝ 2 (seriesOp (r := r) a) := by
+theorem series_all (ha : Rapid a) : ContDiff ℝ ⊤ (seriesOp (r := r) a) := by
   have he : seriesOp (r := r) a = (ofScalars (AlgebraOp r) a).sum :=
     funext fun A => (ofScalars_sum_eq a A).symm
   rw [he]
@@ -47,6 +47,10 @@ theorem series_smooth (ha : Rapid a) : ContDiff ℝ 2 (seriesOp (r := r) a) := b
     ((ofScalars (AlgebraOp r) a).hasFPowerSeriesOnBall (by rw [hr]; exact ENNReal.zero_lt_top)).analyticAt_of_mem ?_
   rw [hr,Metric.mem_eball]
   exact edist_lt_top ..
+
+omit [NeZero r] in
+theorem series_smooth (ha : Rapid a) : ContDiff ℝ 2 (seriesOp (r := r) a) :=
+  (series_all ha).of_le le_top
 
 theorem series_eval (ha : Rapid a) (x : Coord r) (i : Fin r) :
     seriesOp a (companion (sums r x)) (monomials r (x i)) = powerSeries a (x i) • monomials r (x i) := by

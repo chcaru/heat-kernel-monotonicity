@@ -19,10 +19,13 @@ def topRow (A : AlgebraOp r) (j : Fin r) := A (Pi.single j 1) 0
 
 def collect (A : Fin r → AlgebraOp r) := (Matrix.of fun i j => topRow (A i) j).det
 
-theorem collect_smooth : ContDiff ℝ 2 (@collect r _) := by
+theorem collect_all : ContDiff ℝ ⊤ (@collect r _) := by
   unfold collect
   simp only [Matrix.det_apply,Matrix.of_apply,topRow,Units.smul_def,zsmul_eq_mul]
   fun_prop
+
+theorem collect_smooth : ContDiff ℝ 2 (@collect r _) :=
+  collect_all.of_le le_top
 
 theorem topRow_eval (A : AlgebraOp r) (v : Coord r) :
     ∑ j, topRow A j * v j = A v 0 := by
