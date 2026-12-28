@@ -103,7 +103,8 @@ def export(root, out, env, tools):
     environ = dict(env, LEAN_PATH=env["LEAN_PATH"] + os.pathsep + str(lib))
     data = out / (root + ".ndjson")
     with data.open("xb") as dst:
-        p = subprocess.run(["lean", "--run", str(EXPORT), root], cwd=LEAN, env=environ,
+        p = subprocess.run(["lean", "--run", str(EXPORT), root, *sorted(required(root))],
+                           cwd=LEAN, env=environ,
                            stdout=dst, stderr=subprocess.PIPE, encoding="utf-8")
     (out / "export.log").write_text(p.stderr, encoding="utf-8")
     require(p.returncode == 0, p.stderr)

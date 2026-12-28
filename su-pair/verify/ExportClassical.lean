@@ -8,22 +8,18 @@ open Lean
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let root :: readers := args.map String.toName
+  let root :: required := args.map String.toName
     | throw <| IO.userError "missing root module"
   let env ← importModules #[{module := root}] {}
   let mut aux := #[]
   let mut names := #[]
   let mut moduleCount := 0
-  let mut readerCount := 0
   let mut proofCount := 0
   for m in env.header.moduleNames, data in env.header.moduleData do
     let project := root.isPrefixOf m
-    if project || readers.contains m then
-      if project then
-        moduleCount := moduleCount + 1
-        proofCount := proofCount + data.constants.size
-      else
-        readerCount := readerCount + 1
+    if project then
+      moduleCount := moduleCount + 1
+      proofCount := proofCount + data.constants.size
       for c in data.constants do
         if c.isUnsafe then
           throw <| IO.userError s!"unexpected unsafe project declaration {c.name}"
@@ -38,10 +34,19 @@ def main (args : List String) : IO Unit := do
         if let .axiomInfo _ := c then
           throw <| IO.userError s!"unexpected project axiom {c.name}"
         names := names.push c.name
-  unless readerCount == readers.length && proofCount > 0 do
+  unless proofCount > 0 do
     throw <| IO.userError "incomplete module selection"
   IO.eprintln s!"Selected {moduleCount} project modules, {proofCount} declarations"
-  IO.eprintln s!"Selected {readerCount} reader modules, {names.size + aux.size - proofCount} declarations"
+  -- An audited statement can be a corollary in an imported library,
+  -- e.g. SmallRanks.main. Include it even if no new proof calls it.
+  let mut extra := 0
+  for c in required do
+    unless names.contains c do
+      match env.find? c with
+      | some (.thmInfo _) => names := names.push c
+      | _ => throw <| IO.userError s!"expected imported theorem {c}"
+      extra := extra + 1
+  IO.eprintln s!"Added {extra} imported theorem roots"
   IO.eprintln s!"Exporting {names.size} safe declarations, excluding {aux.size} runtime companions"
   M.run env do
     initState env
