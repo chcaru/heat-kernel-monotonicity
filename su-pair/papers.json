@@ -2,6 +2,8 @@
   "version": "1.0",
   "issued": "2026-12",
   "release": "https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/su-pair-v1.0",
+  "proof_commit": "2beb5eb2ec42cea2e1e3a80d663b9ac8ed7e7f5a",
+  "proof_sources": "https://github.com/chcaru/heat-kernel-monotonicity/tree/2beb5eb2ec42cea2e1e3a80d663b9ac8ed7e7f5a/su-pair",
   "status": "Preprints. Substantial AI involvement. No independent peer review.",
   "papers": [
     {
