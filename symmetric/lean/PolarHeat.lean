@@ -170,3 +170,11 @@ import PolarHeat.SpectralSpace
 import PolarHeat.SpectralConsequences
 import PolarHeat.VolumeScale
 import PolarHeat.QuotientCoupling
+import PolarHeat.PositiveShift
+import PolarHeat.PolarEquation
+import PolarHeat.PropagationLimit
+import PolarHeat.DirectCriterion
+import PolarHeat.Truncation
+import PolarHeat.PanelDerivatives
+import PolarHeat.PoleControl
+import PolarHeat.PanelOrder
