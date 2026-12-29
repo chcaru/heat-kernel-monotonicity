@@ -24,20 +24,6 @@ variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [Compact
 
 variable {ι : Type} [Fintype ι] {W : ι → V} {L H : Submodule ℤ V} {z ξ : V}
 
-def liftedKernel (k : ℝ → X → X → ℝ) (a : X) (f : V → X) (W : ι → V)
-    (t : ℝ) (x : V) : ℝ := ∑ i, k t a (f (x - W i))
-
-omit [BorelSpace X] [CompactSpace X] [IsProbabilityMeasure μ] [FiniteDimensional ℝ V]
-    [DiscreteTopology Q] in
-lemma CoverEstimates.slope (h : CoverEstimates M μ k σ a f)
-    {t : ℝ} (ht : 0 < t) (hk : DifferentiableAt ℝ (liftedKernel k a f W t) x) :
-    2*t * fderiv ℝ (liftedKernel k a f W t) x v =
-      ∑ i, 2*t * velocity k (pathIn f x v (W i)) t a := by
-  rw [← mul_sum]
-  exact congrArg (2*t * ·) ((fixed_line hk v).unique
-    (HasDerivAt.fun_sum (A := fun i s => k t a (pathIn f x v (W i) s))
-    (fun i _ => ((h.semigroup _ _ _).diff t ht a 0).hasDerivAt)))
-
 theorem Cutting.lifts (h : Cutting L H z ξ) (hn : ξ ≠ 0) (hq : Q ≤ H)
     (hξ : (2 : ℝ) • ξ ∈ Q) (hW : ∀ i, W i ∈ L) (i₀ : ι) (h₀ : W i₀ = 0)
     (hc : CoverEstimates M μ k σ a f)
@@ -48,7 +34,7 @@ theorem Cutting.lifts (h : Cutting L H z ξ) (hn : ξ ≠ 0) (hq : Q ≤ H)
     (A := fun i t => k t a (pathIn f (cutPoint z ξ) (z-ξ) (W i) 0))
     (J := fun i t => 2*t * velocity k (pathIn f (cutPoint z ξ) (z-ξ) (W i)) t a)
     (fun i => hc.branch _ _ _) hk (fun t _ => by simp [liftedKernel,pathIn])
-    (fun t ht => hc.slope ht ((hk.smooth _ ht).differentiable one_ne_zero _))
+    (fun t ht => hc.sheets.slope ht ((hk.smooth _ ht).differentiable one_ne_zero _))
 
 variable {Y : Type*} [MetricSpace Y] [Nonempty Y] {P : LocalFlats Y L}
   {K : ℝ → Y → Y → ℝ}

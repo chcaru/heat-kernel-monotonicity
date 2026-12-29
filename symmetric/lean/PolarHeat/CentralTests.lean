@@ -50,7 +50,7 @@ lemma Cutting.failure (h : Cutting L H z ξ) (hn : ξ ≠ 0) (hq : Q ≤ H)
     filter_upwards [he.eventually_ne (neg_ne_zero.mpr h.positive.ne'),self_mem_nhdsWithin] with t ht ht'
     intro e
     apply ht
-    rw [← hc.slope ht' ((hm.regular.smooth _ ht').differentiable one_ne_zero _),
+    rw [← hc.sheets.slope ht' ((hm.regular.smooth _ ht').differentiable one_ne_zero _),
       e,mul_zero,zero_div]
   obtain ⟨h₁,h₂⟩ := h.point.consequence hm.regular hv
   exact Rejection.metric ⟨h₁,h₂⟩ hm.regular hm.profile
