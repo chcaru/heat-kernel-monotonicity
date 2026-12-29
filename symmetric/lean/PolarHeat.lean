@@ -546,3 +546,4 @@ import PolarHeat.PairMultiplicity
 import PolarHeat.OrbitLift
 import PolarHeat.ExceptionalBand
 import PolarHeat.IrreducibleRise
+import PolarHeat.SimplePeriods
