@@ -536,3 +536,13 @@ import PolarHeat.ModeSums
 import PolarHeat.WholeLayer
 import PolarHeat.RankThreeRise
 import PolarHeat.SignedBand
+import PolarHeat.ExceptionalMinimum
+import PolarHeat.FundamentalWeight
+import PolarHeat.RootColumns
+import PolarHeat.DominantMinimum
+import PolarHeat.SimpleMotion
+import PolarHeat.ExtremeDual
+import PolarHeat.PairMultiplicity
+import PolarHeat.OrbitLift
+import PolarHeat.ExceptionalBand
+import PolarHeat.IrreducibleRise
