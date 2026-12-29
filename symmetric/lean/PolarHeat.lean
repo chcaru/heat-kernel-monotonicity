@@ -552,3 +552,7 @@ import PolarHeat.PeriodAttachment
 import PolarHeat.PeriodFork
 import PolarHeat.PeriodBounds
 import PolarHeat.PeriodShape
+import PolarHeat.FlatExpansion
+import PolarHeat.FlatBandLaw
+import PolarHeat.FlatRay
+import PolarHeat.FlatExceptional
