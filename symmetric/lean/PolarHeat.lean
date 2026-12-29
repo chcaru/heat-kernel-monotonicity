@@ -524,3 +524,15 @@ import PolarHeat.PairTangents
 import PolarHeat.TripleTangents
 import PolarHeat.TrigonometricModes
 import PolarHeat.ModeEquations
+import PolarHeat.WeightedFunctional
+import PolarHeat.EvenModes
+import PolarHeat.ModeMeans
+import PolarHeat.TieNorms
+import PolarHeat.TieBalance
+import PolarHeat.AxisOrbit
+import PolarHeat.SpinOrbit
+import PolarHeat.VectorOrbit
+import PolarHeat.ModeSums
+import PolarHeat.WholeLayer
+import PolarHeat.RankThreeRise
+import PolarHeat.SignedBand
