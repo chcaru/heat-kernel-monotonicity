@@ -27,3 +27,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Torus.Atlas.canonical_heat
 #print axioms PolarHeat.Riemann.Torus.classical
 #print axioms PolarHeat.Spectrum.heat_equation
+#print axioms PolarHeat.Geometry.flow_exists
+#print axioms PolarHeat.Geometry.normal_exists
+#print axioms PolarHeat.Geometry.GeodesicFamily.boundary
+#print axioms PolarHeat.Geometry.Normal.cost_deriv
+#print axioms PolarHeat.Geometry.Normal.eikonal_bound

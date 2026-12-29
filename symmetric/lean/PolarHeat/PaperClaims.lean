@@ -54,7 +54,7 @@ def IrreducibleClaim : Prop :=
       Restricted E X R L → ∀ c : Cartan R, Equivalent K (c.Listed L) ∧
         (¬c.Listed L → {t | Good K t}.Finite ∧ FixedRise K))
 
-/-- Theorem 1.3. The quotient must admit a smooth symmetric realization,
+/-- Theorem 1.3. The quotient has a smooth symmetric realization,
 and the conclusion applies to every isometric smooth symmetric realization. -/
 def TorusClaim (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] : Prop :=
   (∃ (_ : ChartedSpace E (Flat L))
