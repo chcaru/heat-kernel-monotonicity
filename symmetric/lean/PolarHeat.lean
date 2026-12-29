@@ -516,3 +516,11 @@ import PolarHeat.EvenCost
 import PolarHeat.EvenDispersion
 import PolarHeat.EvenMinimum
 import PolarHeat.VectorSlope
+import PolarHeat.JetRules
+import PolarHeat.ScaledJet
+import PolarHeat.RankThreeDrift
+import PolarHeat.RegularAngles
+import PolarHeat.PairTangents
+import PolarHeat.TripleTangents
+import PolarHeat.TrigonometricModes
+import PolarHeat.ModeEquations
