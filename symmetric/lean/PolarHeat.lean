@@ -581,3 +581,6 @@ import PolarHeat.AbsoluteTrace
 import PolarHeat.JetDecay
 import PolarHeat.SheetJets
 import PolarHeat.SheetRegular
+import PolarHeat.RegularMidpoints
+import PolarHeat.SymmetricInputs
+import PolarHeat.RegularCover
