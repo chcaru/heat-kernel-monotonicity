@@ -15,7 +15,7 @@ import pymupdf
 PROJECT = Path(__file__).resolve().parents[1]
 PAPER = PROJECT / "paper"
 TITLE = "Geodesic heat kernel monotonicity on compact symmetric spaces"
-PIN = "6a06407e36956850e4ac4c61eac5025c4249815b"
+PIN = "bf5faf2205c9c0b3f59e6b1657202c01f89c7381"
 REPO = "https://github.com/chcaru/heat-kernel-monotonicity"
 
 

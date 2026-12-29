@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "classification-v1.0"
 ZIP = TAG + "-sources.zip"
-PIN = "6a06407e36956850e4ac4c61eac5025c4249815b"
+PIN = "bf5faf2205c9c0b3f59e6b1657202c01f89c7381"
 COPIES = {"03-classification.pdf": "symmetric/paper/classification.pdf",
           "VERIFY.md": "symmetric/VERIFY.md"}
 EXACT = ["verify/check_classification.py", "verify/audit_classification.py", "verify/check_global.py"]
@@ -59,7 +59,7 @@ def sources(commit):
                                       "symmetric/lean/lake-manifest.json",
                                       "symmetric/verify/requirements.txt"]), "Incomplete checkout")
     require(sum(p.startswith("symmetric/lean/PolarHeat/") and p.endswith(".lean")
-                for p in files) == 586, "Module inventory changed")
+                for p in files) == 590, "Module inventory changed")
     return files
 
 

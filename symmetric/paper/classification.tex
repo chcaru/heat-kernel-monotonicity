@@ -1850,7 +1850,9 @@ four conditions as an equivalence given the structural inputs
 below. The proofs include the period inclusions, the radial
 equation from the coordinate heat equation, the reflected order
 argument, the root and frequency tests, the separation of coupled
-periods and the reduction to products.
+periods and the reduction to products. On covering spaces they
+also derive the Gaussian derivative bound for an arbitrary source
+from the scalar bound and the spectral resolution.
 \texttt{BlockInputs.failure} also gives the fixed segment for an
 excluded irreducible block. For the singular test, Lean proves
 the needed nonvanishing from a localized weak equation by estimates
@@ -1871,17 +1873,17 @@ faces. In particular the machine-checked general implication
 does not by itself prove Theorem~\ref{global} for all manifolds.
 
 \subsection*{Sources}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/symmetric/lean/ClassificationStatement.lean}{three reader statements}
-and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/symmetric/verify/check.py}{verification script}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/lean/ClassificationStatement.lean}{three reader statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/verify/check.py}{verification script}
 are at the following source revision.
 \begin{center}
-\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/6a06407e36956850e4ac4c61eac5025c4249815b}{\texttt{6a06407e36956850e4ac4c61eac5025c4249815b}}
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/bf5faf2205c9c0b3f59e6b1657202c01f89c7381}{\texttt{bf5faf2205c9c0b3f59e6b1657202c01f89c7381}}
 \end{center}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/check_classification.py}{root calculations}
-and a \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/audit_classification.py}{second enumeration}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/check_classification.py}{root calculations}
+and a \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/audit_classification.py}{second enumeration}
 check the exceptional frequencies and edge sums. The second also
 recovers the short-time correction in type $B_3$.
-A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/check_global.py}{finite test}
+A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/check_global.py}{finite test}
 checks 30 acute triangles and 24,322 cut configurations in 9,867
 weighted binary spaces. These sample checks are supplementary.
 

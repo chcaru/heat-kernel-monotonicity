@@ -4,11 +4,11 @@
 
 Chris Caruso · December 2026 · v1.0
 
-[Paper](https://github.com/chcaru/heat-kernel-monotonicity/releases/download/classification-v1.0/03-classification.pdf) · [Reader statements](https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/symmetric/lean/ClassificationStatement.lean) · [Hypotheses](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v1.0/symmetric/HYPOTHESES.md)
+[Paper](https://github.com/chcaru/heat-kernel-monotonicity/releases/download/classification-v1.0/03-classification.pdf) · [Reader statements](https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/lean/ClassificationStatement.lean) · [Hypotheses](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v1.0/symmetric/HYPOTHESES.md)
 
 Read the statements before interpreting any counts. **The flat-torus theorem is verified for arbitrary full lattices. The result for general symmetric spaces is conditional.** The geometric structures, analytic data and local face hypotheses in `symmetric/HYPOTHESES.md` are genuine mathematical obligations. The written proof in the PDF uses classical Riemannian geometry and heat analysis. The kernel checks do not establish those inputs for all manifolds or verify every line of the manuscript.
 
-The immutable [proof and test source revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/6a06407e36956850e4ac4c61eac5025c4249815b) is `6a06407e36956850e4ac4c61eac5025c4249815b`. Use the **classification-v1.0** tag or focused source archive for the matching preprint and this guide. The numbered SU preprints and their Lean project are independent of these commands.
+The immutable [proof and test source revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/bf5faf2205c9c0b3f59e6b1657202c01f89c7381) is `bf5faf2205c9c0b3f59e6b1657202c01f89c7381`. Use the **classification-v1.0** tag or focused source archive for the matching preprint and this guide. The numbered SU preprints and their Lean project are independent of these commands.
 
 ## 1. Prepare the environment
 
@@ -33,7 +33,7 @@ The toolchain file selects Lean 4.32.2. The Lake manifest fixes mathlib at `905b
 python -X utf8 symmetric/verify/check.py --fresh
 ```
 
-The script checks the import inventory, scans for proof bypasses, builds the project, runs the axiom walk, checks the three reader statements and 17 transitive dependencies, runs the exact scripts and requests an empty-environment Lean replay. Omit `--fresh` to skip that last replay. To run only the Lean steps, change to `symmetric/lean` and run
+The script checks the import inventory, scans for proof bypasses, builds the project, runs the axiom walk, checks the three reader statements and 20 transitive dependencies, runs the exact scripts and requests an empty-environment Lean replay. Omit `--fresh` to skip that last replay. To run only the Lean steps, change to `symmetric/lean` and run
 
 ```text
 lake build
@@ -43,7 +43,7 @@ lake env lean Dependencies.lean
 lake env leanchecker --fresh --verbose PolarHeat
 ```
 
-The audit starts at **587 project modules** including the umbrella, **6,971 declarations** and **4,823 theorem entries**. Generated and private declarations are included. The walk visits 66,587 constants. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader statements and audit utilities are outside that project count. The counts measure the compiled project, including intermediate results. They do not count distinct mathematical claims.
+The audit starts at **591 project modules** including the umbrella, **6,986 declarations** and **4,837 theorem entries**. Generated and private declarations are included. The walk visits 66,607 constants. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader statements and audit utilities are outside that project count. The counts measure the compiled project, including intermediate results. They do not count distinct mathematical claims.
 
 Run just the arithmetic checks from the archive root with
 
@@ -63,7 +63,7 @@ The first two use different constructions of the exceptional data. The second al
 python -X utf8 symmetric/verify/paper.py
 ```
 
-The driver runs three isolated pdfLaTeX passes with shell escape disabled. It checks log diagnostics, metadata, page bounds, internal destinations, external link targets and the cited proof revision. To insist on the released bytes, add `--identical`. The reference run used pdfTeX 1.40.28 from MiKTeX 25.12, Python 3.12.10, PyMuPDF 1.27.2.3 and SymPy 1.14.0. Different TeX distributions and fonts can change the PDF bytes. The release PDF has 24 pages. Its SHA-256 is `1f5fbd042c83e388cf0ad359e4bf60c838a7ea5fa0bc87a1367b6e3eff681cf8`.
+The driver runs three isolated pdfLaTeX passes with shell escape disabled. It checks log diagnostics, metadata, page bounds, internal destinations, external link targets and the cited proof revision. To insist on the released bytes, add `--identical`. The reference run used pdfTeX 1.40.28 from MiKTeX 25.12, Python 3.12.10, PyMuPDF 1.27.2.3 and SymPy 1.14.0. Different TeX distributions and fonts can change the PDF bytes. The release PDF has 24 pages. Its SHA-256 is `311d11eb0f701627878d9ae3dd8df236fdecced8139abaff2ee7bd3adef5fa68`.
 
 ## 4. Optional independent implementations
 
@@ -91,6 +91,6 @@ Return to the archive root. Choose an output directory that does not yet exist.
 python -X utf8 -u symmetric/verify/check_external_kernels.py --tools ../heat-tools --output ../paper03-replay
 ```
 
-The driver verifies the Git revisions and tracked tool sources. It expects binaries built from those sources. It compiles the reader separately, replays the complete import graph including that reader through Lean and Lean4Lean, and checks an export through Nanoda. The two full replays include unused imported material. The export instead starts with 6,976 logical roots, including seven reader declarations. It excludes two generated runtime companions and checks that no exported declaration depends on them. The recorded export has 67,326 declarations including dependencies. The Rust checker must also reject a separate copy with a deliberately ill-typed proof of `ClassificationStatement.torus`. Use `--jobs 1` for single-threaded Nanoda.
+The driver verifies the Git revisions and tracked tool sources. It expects binaries built from those sources. It compiles the reader separately, replays the complete import graph including that reader through Lean and Lean4Lean, and checks an export through Nanoda. The two full replays include unused imported material. The export instead starts with 6,991 logical roots, including seven reader declarations. It excludes two generated runtime companions and checks that no exported declaration depends on them. The recorded export has 67,346 declarations including dependencies. The Rust checker must also reject a separate copy with a deliberately ill-typed proof of `ClassificationStatement.torus`. Use `--jobs 1` for single-threaded Nanoda.
 
 Different kernels can share implementation assumptions. These runs test the terms and the declared dependencies. Mathematical review of the definitions, their applicability and the written proof is still necessary.
