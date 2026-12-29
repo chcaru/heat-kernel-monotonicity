@@ -41,3 +41,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Volume.probability_exists
 #print axioms PolarHeat.Riemann.Change.laplace
 #print axioms PolarHeat.Riemann.ProbabilityVolume.map
+#print axioms PolarHeat.Riemann.segments
+#print axioms PolarHeat.Riemann.short_unique
+#print axioms PolarHeat.Riemann.Symmetric.smooth_symmetries
+#print axioms PolarHeat.Riemann.Symmetric.transitive
