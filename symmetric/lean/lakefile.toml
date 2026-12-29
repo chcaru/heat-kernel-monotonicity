@@ -1,0 +1,13 @@
+name = "heatkernel"
+defaultTargets = ["PolarHeat", "ProofAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.32.2"
+
+[[lean_lib]]
+name = "PolarHeat"
+
+[[lean_lib]]
+name = "ProofAudit"

@@ -1,0 +1,12 @@
+import PolarHeat.Nearest
+import PolarHeat.Circumcentre
+import PolarHeat.Discrete
+import PolarHeat.Minimum
+import PolarHeat.OrthogonalSplit
+import PolarHeat.FirstSplit
+import PolarHeat.Simplex
+import PolarHeat.Balance
+import PolarHeat.Completion
+import PolarHeat.Blocks
+import PolarHeat.Component
+import PolarHeat.FlatGeometry
