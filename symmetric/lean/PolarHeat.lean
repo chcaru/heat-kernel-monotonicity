@@ -140,3 +140,9 @@ import PolarHeat.ThirdSlope
 import PolarHeat.TripodSlope
 import PolarHeat.TripodSign
 import PolarHeat.PairRule
+import PolarHeat.Sectors
+import PolarHeat.SectorGeometry
+import PolarHeat.SectorPeriods
+import PolarHeat.PairCoordinates
+import PolarHeat.Simultaneous
+import PolarHeat.CouplingTheorem
