@@ -563,3 +563,9 @@ import PolarHeat.PeriodDecision
 import PolarHeat.FlatInclusion
 import PolarHeat.FlatAlternative
 import PolarHeat.FlatFailure
+import PolarHeat.JacobiPeriods
+import PolarHeat.PeriodSandwich
+import PolarHeat.SpectralCurvature
+import PolarHeat.OffPoleSlope
+import PolarHeat.DiagonalGerm
+import PolarHeat.PoleExtension
