@@ -10,3 +10,13 @@ import PolarHeat.Completion
 import PolarHeat.Blocks
 import PolarHeat.Component
 import PolarHeat.FlatGeometry
+import PolarHeat.HeatSeries
+import PolarHeat.Leading
+import PolarHeat.Rigidity
+import PolarHeat.Moments
+import PolarHeat.Theta
+import PolarHeat.Ray
+import PolarHeat.Contact
+import PolarHeat.Factor
+import PolarHeat.GaussianTrace
+import PolarHeat.SmallTimeFlat
