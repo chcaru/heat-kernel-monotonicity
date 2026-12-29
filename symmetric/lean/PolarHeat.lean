@@ -632,3 +632,13 @@ import PolarHeat.ManifoldList
 import PolarHeat.PaperQuantifiers
 import PolarHeat.PaperClaims
 import PolarHeat.FlatGeodesic
+import PolarHeat.TorusAtlas
+import PolarHeat.TorusSmooth
+import PolarHeat.TorusFrame
+import PolarHeat.TorusTensor
+import PolarHeat.TorusProjection
+import PolarHeat.TorusLength
+import PolarHeat.TorusLift
+import PolarHeat.TorusDistance
+import PolarHeat.TorusSymmetry
+import PolarHeat.TorusRealization

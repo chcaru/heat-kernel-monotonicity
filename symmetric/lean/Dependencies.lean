@@ -42,3 +42,4 @@ run_cmd checkPath ``Riemann.HeatKernel.identify [``Riemann.ProbabilityVolume.uni
    ``Riemann.Solution.unique, ``Riemann.laplacian_nonpos, ``Riemann.HeatKernel.vanishes]
 run_cmd checkPath ``Riemann.HeatKernel.law [``Riemann.Solution.shift, ``Riemann.Solution.compare]
 run_cmd checkPath ``Riemann.flat_metric [``flat_complete, ``Riemann.flat_geodesic, ``flat_ray_rise]
+run_cmd checkPath ``Riemann.Torus.realization [``Riemann.Torus.atlas_exists, ``Riemann.Torus.Atlas.smooth_tensor, ``Riemann.Torus.Atlas.symmetries, ``Riemann.Torus.Atlas.lower, ``Riemann.Torus.Atlas.upper, ``Riemann.Torus.Atlas.lift_path, ``Riemann.Torus.Atlas.project_length]

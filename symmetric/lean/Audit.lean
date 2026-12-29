@@ -21,3 +21,5 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.HeatKernel.law
 #print axioms PolarHeat.Riemann.HeatKernel.nonneg
 #print axioms PolarHeat.Riemann.GlobalClaim.finite
+#print axioms PolarHeat.Riemann.Torus.realization
+#print axioms PolarHeat.Riemann.Torus.Atlas.distance
