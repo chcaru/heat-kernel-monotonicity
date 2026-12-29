@@ -569,3 +569,8 @@ import PolarHeat.SpectralCurvature
 import PolarHeat.OffPoleSlope
 import PolarHeat.DiagonalGerm
 import PolarHeat.PoleExtension
+import PolarHeat.SplitDivergence
+import PolarHeat.CoordinateHeat
+import PolarHeat.LogRemainder
+import PolarHeat.GaussianInput
+import PolarHeat.RegularAnalysis
