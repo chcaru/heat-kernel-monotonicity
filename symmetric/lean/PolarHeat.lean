@@ -505,3 +505,10 @@ import PolarHeat.InitialProjection
 import PolarHeat.SpectralMinimum
 import PolarHeat.RootInvariance
 import PolarHeat.MetricBands
+import PolarHeat.CoordinatePairs
+import PolarHeat.OneCoordinate
+import PolarHeat.CenteredSpacing
+import PolarHeat.ADispersion
+import PolarHeat.AMinimum
+import PolarHeat.WaveTerm
+import PolarHeat.ABand
