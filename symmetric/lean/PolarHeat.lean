@@ -364,3 +364,16 @@ import PolarHeat.DoubleCover
 import PolarHeat.IrreducibleTable
 import PolarHeat.CoverData
 import PolarHeat.IrreducibleTheorem
+import PolarHeat.MetricGaussian
+import PolarHeat.WalkTail
+import PolarHeat.InvariantVolume
+import PolarHeat.WalkKernel
+import PolarHeat.ProductVolume
+import PolarHeat.ProductWalk
+import PolarHeat.WalkError
+import PolarHeat.WalkSemigroup
+import PolarHeat.HeatUniformity
+import PolarHeat.WalkLimit
+import PolarHeat.GaussianControl
+import PolarHeat.LocalGaussian
+import PolarHeat.IntrinsicHeat
