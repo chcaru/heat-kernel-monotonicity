@@ -588,3 +588,12 @@ import PolarHeat.SourceBridge
 import PolarHeat.RegularMidpoints
 import PolarHeat.SymmetricInputs
 import PolarHeat.RegularCover
+import PolarHeat.LocalMass
+import PolarHeat.MidpointScale
+import PolarHeat.HeatChord
+import PolarHeat.HeatChordLocal
+import PolarHeat.MidpointGap
+import PolarHeat.StableAxes
+import PolarHeat.TransverseLoss
+import PolarHeat.AxisApproximation
+import PolarHeat.AxisAlternative
