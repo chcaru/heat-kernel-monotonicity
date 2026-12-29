@@ -547,3 +547,8 @@ import PolarHeat.OrbitLift
 import PolarHeat.ExceptionalBand
 import PolarHeat.IrreducibleRise
 import PolarHeat.SimplePeriods
+import PolarHeat.PeriodChain
+import PolarHeat.PeriodAttachment
+import PolarHeat.PeriodFork
+import PolarHeat.PeriodBounds
+import PolarHeat.PeriodShape
