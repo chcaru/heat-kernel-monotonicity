@@ -14,6 +14,8 @@ The immutable [proof and test source revision](https://github.com/chcaru/heat-ke
 
 Use a fresh directory. Verify `SHA256SUMS` beside the assets using `sha256sum -c SHA256SUMS` or compare the output of PowerShell `Get-FileHash`. Unpack the focused ZIP. Start in its root, the directory containing `symmetric/` and `verify/`. The full repository at the release tag has the same paths.
 
+The archive includes a per-file inventory in `SOURCE.json`. Run `python symmetric/verify/bundle.py --check` from its unpacked root to compare each source file. From a complete Git checkout, `python symmetric/verify/bundle.py --revision classification-v1.0 --out ../paper03-assets` regenerates the four assets in a new directory directly from committed blobs.
+
 Install Git, elan, Python 3.12 and pdfLaTeX. The TeX source uses amsart, geometry, amsmath, amsthm, amssymb, mathtools, booktabs, microtype and hyperref. Use a Python virtual environment if desired. Only the document check imports PyMuPDF. The exact arithmetic audit needs SymPy.
 
 ```text
