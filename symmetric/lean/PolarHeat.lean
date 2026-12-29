@@ -110,3 +110,7 @@ import PolarHeat.Coroots
 import PolarHeat.Alcove
 import PolarHeat.CoverInputs
 import PolarHeat.QuotientTest
+import PolarHeat.MetricProduct
+import PolarHeat.OneFactor
+import PolarHeat.ProductRule
+import PolarHeat.TimeQuantifiers
