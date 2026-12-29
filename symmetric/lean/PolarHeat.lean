@@ -389,3 +389,12 @@ import PolarHeat.SeparateAction
 import PolarHeat.SymmetricCover
 import PolarHeat.SliceQuotient
 import PolarHeat.DescendedProduct
+import PolarHeat.FourierProduct
+import PolarHeat.FlatFactor
+import PolarHeat.FlatHomeo
+import PolarHeat.FlatWalkKernel
+import PolarHeat.FlatSuppression
+import PolarHeat.FlatControl
+import PolarHeat.FlatIntrinsic
+import PolarHeat.Canonical
+import PolarHeat.FlatDichotomy
