@@ -2,7 +2,7 @@
 
 See the [manifold verification ledger](MANIFOLD.md) for the classical heat equation and the status of the four public targets.
 
-The development branch includes new proofs beyond the [v1.0 checkpoint](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0). [Read the three statements](lean/ClassificationStatement.lean) alongside [Appendix B](paper/classification.pdf#page=22). Check their arguments as well as the axioms reported by the kernel. An implication proved with only the ordinary Lean axioms can still require significant geometric and analytic hypotheses.
+The development branch includes new proofs beyond the [v1.0 checkpoint](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0). [Read the statements](lean/ClassificationStatement.lean) alongside [Appendix B](paper/classification.pdf#page=22). Check their arguments as well as the axioms reported by the kernel. An implication proved with only the ordinary Lean axioms can still require significant geometric and analytic hypotheses.
 
 ## The objects in the statements
 
@@ -12,7 +12,7 @@ A [segment](lean/PolarHeat/Segment.lean) has distances proportional to parameter
 
 ## Theorem 1.3, arbitrary flat tori
 
-[Torus.quotient](lean/PolarHeat/TorusTheorem.lean) constructs the Riemannian quotient and proves the result for its classical heat kernels. [Torus.classical](lean/PolarHeat/TorusClassical.lean) and the [identification theorem](lean/PolarHeat/HeatIdentify.lean) connect this statement to the metric construction below. The [ledger](MANIFOLD.md) tracks the separate question of transport to other realizations.
+[Torus.quotient](lean/PolarHeat/TorusTheorem.lean) constructs the Riemannian quotient and proves the result for its classical heat kernels. [Torus.classical](lean/PolarHeat/TorusClassical.lean) and the [identification theorem](lean/PolarHeat/HeatIdentify.lean) connect this statement to the metric construction below. [torus_all](lean/PolarHeat/TorusClaim.lean) proves Theorem 1.3 for every isometric smooth symmetric realization with the conventional heat operator. This includes the injective time sequence and a fixed geodesic defined on the real line. The [ledger](MANIFOLD.md) details the transfer.
 
 [flat_complete](lean/PolarHeat/FlatFailure.lean) assumes exactly a finite-dimensional real inner product space, a discrete integer submodule and full lattice rank. The space is the metric quotient by the lattice. [FlatList](lean/PolarHeat/Blocks.lean) uses orthogonal integral splittings, with the empty sum allowed. Its three blocks have the Gram data of a line, A₂ and D₄ with arbitrary scales.
 

@@ -1,7 +1,7 @@
 /-
 Reader statements for paper 03. Inspect the hypotheses before using these
-results. Only the lattice case below is independent of the structural and
-analytic input for curved spaces.
+results. Both lattice results are independent of the structural and analytic
+input for curved spaces.
 -/
 import PolarHeat
 
@@ -36,6 +36,12 @@ theorem torus (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
   exact ⟨e,fun K hk => ⟨(h K hk).1,fun hn =>
     ⟨((h K hk).2 hn).finite,((h K hk).2 hn).rise⟩⟩⟩
 
+/-- Theorem 1.3 with intrinsic Riemannian distance and the classical heat equation.
+See PaperClaims for the quantification over all isometric symmetric realizations,
+including existence, and PaperQuantifiers for the complete geodesic. -/
+theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
+    Riemann.TorusClaim V L := Riemann.torus_all L
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -51,6 +57,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
   ⟨(b.failure s nz a k hn).finite,(b.failure s nz a k hn).rise⟩
 
 #print axioms torus
+#print axioms torus_classical
 #print axioms general
 #print axioms excluded
 
