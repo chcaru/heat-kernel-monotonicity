@@ -32,8 +32,8 @@ structure BlockInputs (g : MetricRoots X R L) (c : Cartan R) : Prop where
   cover : L ≠ corootSpan R → CoverInputs g.T R (corootSpan R)
   face : L = corootSpan R → ¬c.Listed L → ∀ K, Canonical K → c.Edge (onFlat g.T K)
 
-lemma BlockInputs.theory (b : BlockInputs g c) : BlockTheory g c :=
-  ⟨fun h => (b.cover h).upstairs,b.face⟩
+lemma BlockInputs.theory (b : BlockInputs g c) (q : CentralForm R L) : BlockTheory g c :=
+  ⟨fun h => (b.cover h).upstairs q,b.face⟩
 
 /-- Labels for the slices of the de Rham cover. -/
 structure SliceInputs {U : Type} [MetricSpace U] {Y : Piece R L → Type}
@@ -62,7 +62,8 @@ variable [CompactSpace X]
 
 theorem SymmetricInputs.background (h : SymmetricInputs g) : Background g := by
   haveI : Nonempty X := ⟨g.T.pole⟩
-  refine ⟨g.central h.roots h.nonzero,⟨?_,h.round⟩,fun e => (h.cover e).upstairs,?_⟩
+  have q := g.central h.roots h.nonzero
+  refine ⟨q,⟨?_,h.round⟩,fun e => (h.cover e).upstairs q,?_⟩
   · intro τ n Y m P i V₁ b u f α j S H g₁ h₁
     haveI := P.factor_compact i
     exact RegularAnalysis.standard (h.analysis P i) g₁ h₁
@@ -71,7 +72,7 @@ theorem SymmetricInputs.background (h : SymmetricInputs g) : Background g := by
     refine ⟨U,m,Y,f,p,b.flat,b.antipodes,?_⟩
     intro s i hi
     obtain ⟨g,c,a⟩ := b.chart s i hi
-    exact ⟨g,c,a.theory⟩
+    exact ⟨g,c,a.theory (Deck.central_restrict q s.val)⟩
 
 theorem SymmetricInputs.classify (h : SymmetricInputs g) :
     (∃ F, Canonical (X := X) F) ∧ ∀ K, Canonical (X := X) K →
@@ -83,6 +84,6 @@ theorem SymmetricInputs.classify (h : SymmetricInputs g) :
 theorem BlockInputs.failure (b : BlockInputs g c) (s : Simple R)
     (nz : ∀ i, (R i).a ≠ 0) (a : RegularAnalysis X) (k : Canonical K) (hn : ¬c.Listed L) :
     Failure K :=
-  b.theory.failure (g.central s nz) (a.standard g (g.central s nz)) k hn
+  (b.theory (g.central s nz)).failure (g.central s nz) (a.standard g (g.central s nz)) k hn
 end
 end PolarHeat

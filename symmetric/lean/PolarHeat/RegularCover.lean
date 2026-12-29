@@ -2,7 +2,9 @@
 Pass from regular short-time data and the geometry of a finite cover to the cut and sheet tests.
 -/
 import PolarHeat.RegularAnalysis
-import PolarHeat.RegularMidpoints
+import PolarHeat.DiagonalBridge
+import PolarHeat.SheetNormalization
+import PolarHeat.PeriodSandwich
 
 open Finset Real Filter
 open scoped Topology
@@ -26,19 +28,21 @@ attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.fini
 variable [FiniteDimensional ℝ V] {Q : Submodule ℤ V}
 
 /-- Classical cover inputs. RegularSheets is restricted to open cells.
-The laws used at a multiply minimizing point are proved by comparison,
-not included here as hypotheses. -/
+The midpoint and moving-source estimates are consequences of the local
+diagonal expansion, the spectral resolution and metric geometry. -/
 def CoverInputs (T : Transvection M) (R : ι → Factor V) (Q : Submodule ℤ V) :=
   ∃ (A : Type) (_ : MetricSpace A) (_ : MeasurableSpace A) (_ : BorelSpace A) (_ : CompactSpace A)
     (μ : Measure A) (_ : IsProbabilityMeasure μ) (g : MetricRoots A R Q)
     (p : A → X) (k : ℝ → A → A → ℝ) (σ : ℝ → ℝ),
     PolarCover T g.T p ∧ Nonempty (CompactHeat g.T R μ k) ∧
-    RegularSheets Q R σ g.T k ∧ BridgeInput g.T μ k σ
+    RegularSheets Q R σ g.T k
 
-lemma CoverInputs.upstairs (h : CoverInputs T R Q) : Upstairs T R Q := by
-  obtain ⟨A,m,u,b,c,μ,i,g,p,k,σ,hp,⟨hc⟩,hs,hb⟩ := h
+lemma CoverInputs.upstairs (h : CoverInputs T R Q) (q : CentralForm R L) : Upstairs T R Q := by
+  obtain ⟨A,m,u,b,c,μ,i,g,p,k,σ,hp,⟨hc⟩,hs'⟩ := h
   have he := hc.laplace g.D
-  exact ⟨A,m,u,b,c,μ,i,g.M,g.T,p,k,σ,hp,⟨he⟩,g.rot,hb.estimates he g.D hs,
+  have hb := he.bridge g.D (g.central q.toSimple q.nonzero) hc.gaussian
+  have hs := hs'.diagonal (fun t ht => he.kernel.pos t ht _ _)
+  exact ⟨A,m,u,b,c,μ,i,g.M,g.T,p,k,Bridge.diagWeight k g.T.pole,hp,⟨he⟩,g.rot,hb.estimates he g.D hs,
     he.sheets g.D ((hb.bounds g.T.pole).size.mono fun _ h => h.2) hs⟩
 end
 end PolarHeat

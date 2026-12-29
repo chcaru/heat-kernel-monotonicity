@@ -1,6 +1,6 @@
 # What the Lean statements require
 
-[Read the three statements](lean/ClassificationStatement.lean) alongside [Appendix B](paper/classification.pdf#page=22). Check their arguments as well as the axioms reported by the kernel. An implication proved with only the ordinary Lean axioms can still require significant geometric and analytic hypotheses.
+The development branch includes new proofs beyond the [v1.0 checkpoint](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0). [Read the three statements](lean/ClassificationStatement.lean) alongside [Appendix B](paper/classification.pdf#page=22). Check their arguments as well as the axioms reported by the kernel. An implication proved with only the ordinary Lean axioms can still require significant geometric and analytic hypotheses.
 
 ## The objects in the statements
 
@@ -38,7 +38,13 @@ The code proves the [quadratic correction and doubling bounds](lean/PolarHeat/Ga
 
 ### 3. Covers and splitting
 
-[CoverInputs](lean/PolarHeat/RegularCover.lean) applies to the compact product cover when the periods differ and to a nontrivial central quotient of an irreducible block. The required data are a [polar covering](lean/PolarHeat/PolarCover.lean), the regular heat data upstairs, [off-cut jets](lean/PolarHeat/SheetRegular.lean) in open nearest cells and [BridgeInput](lean/PolarHeat/RegularMidpoints.lean). The last requires a positive normalization, local midpoint volume and phase bounds, and half-time kernel and logarithmic derivative information.
+[CoverInputs](lean/PolarHeat/RegularCover.lean) applies to the compact product cover when the periods differ and to a nontrivial central quotient of an irreducible block. The required data are a [polar covering](lean/PolarHeat/PolarCover.lean), the regular heat data upstairs and [off-cut jets](lean/PolarHeat/SheetRegular.lean) in open nearest cells. [The normalization](lean/PolarHeat/SheetNormalization.lean) can always be replaced by the reciprocal diagonal kernel.
+
+[LaplaceData.bridge](lean/PolarHeat/DiagonalBridge.lean) now proves the midpoint estimates, including the derivative limit with a varying source. Its proof uses only the upstairs metric and root data, the compact spectral and heat hypotheses and the expansion at the diagonal. It does not use the off-cut jets.
+
+* The positive spectral expansion gives a four-point bound on heat kernel values. Scaling the configuration down by successive midpoint operations yields [a metric bound on the excess energy](lean/PolarHeat/MidpointGap.lean). Combining it with [small-ball volume](lean/PolarHeat/LocalMass.lean) and bisection gives a [uniform Gaussian lower bound](lean/PolarHeat/GlobalLower.lean) on all pairs.
+* At a regular axis, [reflection](lean/PolarHeat/AxisAlternative.lean) either contracts transverse displacement or brings the observation close to a flat. [Iteration](lean/PolarHeat/InvariantSlope.lean) and [source continuity](lean/PolarHeat/PairVelocity.lean) transfer small radial derivatives to arbitrary directions. Applied to differences of the scaled log kernel at two times, this gives the [joint limit near the diagonal](lean/PolarHeat/NearJoint.lean).
+* [Matching upper and lower supports](lean/PolarHeat/MidpointSupport.lean) allow differentiation of squared distance at a half segment. [Moving-source averaging](lean/PolarHeat/MovingLog.lean) and [induction on length](lean/PolarHeat/ExtendJoint.lean) extend the log derivative limit to all minimizing midpoints, including when there are many.
 
 [Mixed spectral coefficients](lean/PolarHeat/SourceBand.lean) bound the sum of the absolute coefficients for a source anywhere in the space by two diagonal heat values. [SourceDecay](lean/PolarHeat/SourceDecay.lean) uses a time-dependent scalar weight to recover the full exponential rate for each fixed spatial derivative along the flat, uniformly over all sources. [SourceJoint](lean/PolarHeat/SourceJoint.lean) proves joint continuity of the path derivative by uniform convergence of difference quotients. [The resulting path estimates](lean/PolarHeat/SourceBridge.lean) justify differentiating the midpoint integral under the compact heat hypotheses.
 

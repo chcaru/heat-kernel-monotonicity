@@ -13,3 +13,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.MetricRoots.central
 #print axioms PolarHeat.Face.LocalModel.second
 #print axioms PolarHeat.LaplaceData.path_estimates
+#print axioms PolarHeat.LaplaceData.bridge
+#print axioms PolarHeat.Bridge.near_joint
+#print axioms PolarHeat.Bridge.lower_all

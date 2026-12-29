@@ -31,6 +31,9 @@ open PolarHeat
 run_cmd checkPath ``flat_complete [``flat_late, ``flat_ray_rise, ``FlatLaw.classify, ``flat_canonical_failure]
 run_cmd checkPath ``SymmetricInputs.classify [``MetricRoots.central, ``polar_analysis, ``CoordinateHeat.radial, ``off_pole,
    ``Spectrum.jet_decay, ``Spectrum.source_decay, ``Spectrum.source_joint,
-   ``LaplaceData.path_estimates, ``Background.necessary, ``PolarAnalysis.split,
+   ``LaplaceData.path_estimates,
+   ``LaplaceData.bridge, ``RegularSheets.diagonal, ``Bridge.lower_all, ``Bridge.midpoint_upper,
+   ``Bridge.EquivariantPair.velocity, ``Bridge.near_joint, ``Bridge.moving_log, ``Bridge.middle_deriv, ``Background.necessary, ``PolarAnalysis.split,
    ``BlockTheory.result, ``Face.LocalModel.first, ``Face.LocalModel.second]
-run_cmd checkPath ``BlockInputs.failure [``BlockTheory.failure, ``PolarAnalysis.late, ``Cartan.band]
+run_cmd checkPath ``BlockInputs.failure [``BlockTheory.failure, ``PolarAnalysis.late, ``Cartan.band,
+   ``LaplaceData.bridge, ``Bridge.extend_joint]

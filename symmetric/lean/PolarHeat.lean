@@ -609,3 +609,10 @@ import PolarHeat.MovingTail
 import PolarHeat.MovingLog
 import PolarHeat.MidpointSupport
 import PolarHeat.ExtendJoint
+import PolarHeat.JointDeriv
+import PolarHeat.DiagonalGradient
+import PolarHeat.LogLipschitz
+import PolarHeat.LogSpeed
+import PolarHeat.NearJoint
+import PolarHeat.DiagonalBridge
+import PolarHeat.SheetNormalization
