@@ -449,3 +449,11 @@ import PolarHeat.RotatingWalls
 import PolarHeat.CompactTransversal
 import PolarHeat.CoverReduction
 import PolarHeat.MetricRoots
+import PolarHeat.SpaceList
+import PolarHeat.FactorAnalysis
+import PolarHeat.ListedProducts
+import PolarHeat.SingleBlock
+import PolarHeat.ComponentLabels
+import PolarHeat.ProductNecessity
+import PolarHeat.SplitNecessity
+import PolarHeat.SymmetricClassification
