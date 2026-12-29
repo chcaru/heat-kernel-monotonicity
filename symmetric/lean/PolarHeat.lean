@@ -377,3 +377,15 @@ import PolarHeat.WalkLimit
 import PolarHeat.GaussianControl
 import PolarHeat.LocalGaussian
 import PolarHeat.IntrinsicHeat
+import PolarHeat.IndependentPeriods
+import PolarHeat.MetricDescent
+import PolarHeat.QuotientProduct
+import PolarHeat.LocalProjection
+import PolarHeat.UniqueContinuation
+import PolarHeat.Symmetry
+import PolarHeat.SymmetryLift
+import PolarHeat.ProductSymmetry
+import PolarHeat.SeparateAction
+import PolarHeat.SymmetricCover
+import PolarHeat.SliceQuotient
+import PolarHeat.DescendedProduct
