@@ -45,3 +45,13 @@ import PolarHeat.Fold
 import PolarHeat.Projection
 import PolarHeat.Chamber
 import PolarHeat.Order
+import PolarHeat.Frame
+import PolarHeat.Facets
+import PolarHeat.IntegralSpan
+import PolarHeat.Chain
+import PolarHeat.Line
+import PolarHeat.Triangle
+import PolarHeat.Claw
+import PolarHeat.Leaves
+import PolarHeat.Checkerboard
+import PolarHeat.FlatProducts
