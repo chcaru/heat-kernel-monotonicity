@@ -556,3 +556,10 @@ import PolarHeat.FlatExpansion
 import PolarHeat.FlatBandLaw
 import PolarHeat.FlatRay
 import PolarHeat.FlatExceptional
+import PolarHeat.PeriodCoordinates
+import PolarHeat.PeriodSigned
+import PolarHeat.PeriodExceptional
+import PolarHeat.PeriodDecision
+import PolarHeat.FlatInclusion
+import PolarHeat.FlatAlternative
+import PolarHeat.FlatFailure
