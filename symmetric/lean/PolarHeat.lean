@@ -485,3 +485,15 @@ import PolarHeat.MinimalPolynomial
 import PolarHeat.DualBound
 import PolarHeat.OrbitPacket
 import PolarHeat.MinimumTest
+import PolarHeat.PeriodAverage
+import PolarHeat.AverageSupport
+import PolarHeat.SymmetricSlope
+import PolarHeat.CuspProduct
+import PolarHeat.PolarDensity
+import PolarHeat.JacobianControl
+import PolarHeat.CenterControl
+import PolarHeat.CenteredIntegral
+import PolarHeat.PeriodicFlux
+import PolarHeat.FluxTrace
+import PolarHeat.GreenIdentity
+import PolarHeat.OrthogonalTests
