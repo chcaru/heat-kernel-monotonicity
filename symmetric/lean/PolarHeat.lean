@@ -32,3 +32,16 @@ import PolarHeat.Poisson
 import PolarHeat.SpectralTrace
 import PolarHeat.Scale
 import PolarHeat.FlatNecessity
+import PolarHeat.Maximum
+import PolarHeat.Jet
+import PolarHeat.Envelope
+import PolarHeat.Termwise
+import PolarHeat.FlowMaximum
+import PolarHeat.InitialBound
+import PolarHeat.CompactPeak
+import PolarHeat.Mirror
+import PolarHeat.Image
+import PolarHeat.Fold
+import PolarHeat.Projection
+import PolarHeat.Chamber
+import PolarHeat.Order
