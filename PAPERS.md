@@ -956,30 +956,22 @@ and the reach of the combinatorial checks.
 
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
-[Paper](paper/classification.pdf) · [Source](paper/classification.tex) · [Exact checks](verify/check_classification.py) · [Second calculation](verify/audit_classification.py)
+[Paper 03](symmetric/paper/classification.pdf) · [TeX](symmetric/paper/classification.tex) · [Release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) · [Verification](symmetric/VERIFY.md)
 
-Lead geometry candidate for independent review. The paper now treats
-all compact connected globally symmetric spaces. Theorem 1.3 covers
-flat tori without any symmetry assumption on their lattices. Prioritize
-the triangle argument in Section 7, the midpoint Hessian constraint
-in Section 8 and the regular versus conjugate comparison in Proposition
-9.2. The [global checks](verify/check_global.py) test the multiple-lift
-cases on binary quotients. Ask a symmetric-space specialist to check the global lattice
-conventions, the folded order argument with zero multiplicities, the
-rank-three eigenspace tie, the rank-four second level and the E-type
-edge and quotient tests. The two programs reconstruct the exceptional
-sums by different methods. Theorem 12.1 strengthens the time
-quantifier to infinitely many distinct times. Seek a separate
-analytic review of the differentiated remainder in Lemma 11.1
-and the first correction on the oriented Grassmannian in ℝ⁸.
-The spectral tie in ℝ⁹ occurs on a different space.
+Theorem 1.1 classifies compact connected globally symmetric spaces with
+infinitely many good times. Theorem 1.3 covers tori with arbitrary
+lattices. The [Lean statements](symmetric/lean/ClassificationStatement.lean)
+prove the flat theorem and give conditional results for the general
+classification and excluded irreducible forms. The [hypothesis map](symmetric/HYPOTHESES.md)
+records the remaining geometry, heat theory and local face inputs.
 
-Keep the classification together as one paper. Its appendix repeats
-the mixed derivative computation from the exceptional paper with
-attribution. Before submitting both, consolidate that overlap. Reserve
-the companion for the time comparison, critical manifolds and
-single-time results. Keep the stronger individual-time failures on
-special unitary groups in the classical paper.
+The main points for review are the triangle argument in §7, the
+midpoint Hessian in §8, the comparison of regular and conjugate lifts
+in §9, and the differentiated remainder in Lemma 11.1. The short-time
+cancellation for three-planes in ℝ⁸ and the spectral tie in ℝ⁹ occur
+on different spaces. Appendix A adapts the earlier exceptional-alcove
+calculation with attribution. The [earlier catalogue draft](paper/classification.pdf)
+remains available at its original path.
 
 ### Where the heat kernel can increase at short times on compact symmetric spaces
 

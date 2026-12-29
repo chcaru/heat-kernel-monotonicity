@@ -11,9 +11,17 @@
 
 For these editions use **[su-pair/](su-pair/)**. It contains the shared Lean proofs and the additional [classical group](su-pair/lean/ClassicalGroups/Decrease.lean), [central transition](su-pair/lean/ClassicalGroups/AllCenters.lean) and [spin](su-pair/lean/SpinCover/SpinResult.lean) proofs. Paper 02 uses 01 for the formal obstruction in higher SU degrees. Both preprints disclose substantial AI involvement. The checks are internal and do not cover every written argument.
 
+## Paper 03 · Compact symmetric spaces · v1.0
+
+[Preprint](symmetric/paper/classification.pdf) · [Independent release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) · [Lean statements](symmetric/lean/ClassificationStatement.lean) · [Verification guide](symmetric/VERIFY.md)
+
+If the heat kernel is nonincreasing on every shortest path from its pole at infinitely many distinct positive times, it decreases strictly along every nonconstant such path at every positive time. [Paper 03](symmetric/) gives the classification on compact connected globally Riemannian symmetric spaces, including arbitrary flat tori and quotients that couple factors.
+
+Lean proves the flat-torus theorem for all full lattices. The general result in Lean is conditional on [geometric and analytic inputs](symmetric/HYPOTHESES.md). Appendix B distinguishes the verified implications from the written argument. This AI-generated preprint has not undergone independent peer review.
+
 ## Development history and other manuscripts
 
-The original collection below retains its paths and numbering. Its top-level `paper/` copies of 01 and 02, numerical records, proof counts and proposed submission material describe earlier work. Only the two editions above are in the v1.0 preprint release.
+The original collection below retains its paths and numbering. Its top-level `paper/` copies of 01–03, numerical records, proof counts and proposed submission material describe earlier work. Use [su-pair/](su-pair/) for the two-paper release and [symmetric/](symmetric/) for paper 03.
 
 [Main proof](paper/su-projections.pdf) · [Proof map](results/su-projections.md) · [Lean classification](lean/DegreeStatement.lean) · [Submission guide](SUBMISSION.md) · [All papers](PAPERS.md) · [Searchable catalogue](submission/RELATED.md)
 

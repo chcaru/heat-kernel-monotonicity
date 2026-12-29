@@ -1,0 +1,1937 @@
+% Use pdfLaTeX, three passes with shell escape disabled.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\partial}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\La}{\Lambda}
+\newcommand{\half}{\tfrac12}
+\DeclareMathOperator{\Rea}{Re}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Geodesic heat kernel monotonicity on compact symmetric spaces},pdfauthor={Chris Caruso}}
+\author{Chris Caruso}
+\address{Independent researcher, Seattle, WA, USA}
+\email{math@chriscaruso.dev}
+\subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 22E30, 52C07}
+\keywords{Heat kernel, geodesic monotonicity, symmetric space, cut locus, restricted roots, flat torus}
+\date{December 2026, v1.0}
+\thanks{OpenAI models working in Codex developed the arguments,
+wrote and revised the text, and produced the Lean proofs and
+computational checks. Section~\ref{verification} describes their scope.
+This preprint has not undergone independent peer review.}
+\title[Geodesic heat kernel monotonicity]{Geodesic heat kernel monotonicity on\\
+compact symmetric spaces}
+\begin{document}
+\begin{abstract}
+Suppose that at infinitely many distinct positive times the heat
+kernel on a compact connected Riemannian symmetric space
+is nonincreasing along every minimizing geodesic from its pole.
+We prove that it then decreases strictly along every nonconstant
+such geodesic at every positive time. We classify all these spaces,
+including quotients that couple several factors of the universal
+cover. The list consists of products of specified irreducible
+global forms, circles, triangular two-tori, $D_4$ tori and
+simultaneous antipodal quotients of pairs of identical round spheres.
+For arbitrary flat tori, a condition on acute triangles of nearest
+lattice points forces a splitting into root lattices. For coupled quotients we
+compare shortest lifts with different short-time heat asymptotics.
+A differentiated expansion on alcove faces resolves a cancellation
+on the oriented Grassmannian of three-planes in $\mathbb R^8$.
+The accompanying Lean proofs cover the flat theorem and derive the
+general classification under explicit geometric and analytic
+hypotheses.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+
+Release heat at a point and take a snapshot a little later.
+As you trace a shortest path away from the source, must the
+temperature fall? On a circle it does, all the way to the antipode.
+In higher dimensions the contributions from several shortest paths
+can produce a rise. We ask which spaces prevent this rise and how
+many snapshots suffice to tell.
+
+Let $K_t(x)$ be the heat kernel from a pole $o$ with generator
+$\Delta$ and probability volume. We assume \emph{global} symmetry
+throughout. Say that
+\emph{geodesic decrease} holds at a time $t>0$ if
+$s\mapsto K_t(\gamma(s))$ is nonincreasing on every minimizing
+geodesic segment starting at $o$. Call such a time good.
+Homogeneity makes the choice of pole immaterial.
+
+\begin{theorem}\label{global}
+On a compact connected symmetric space the following are equivalent.
+\begin{enumerate}
+\item Geodesic decrease holds along an unbounded sequence of times.
+\item At every positive time the kernel decreases strictly along
+each nonconstant minimizing segment from the pole.
+\item The space is a Riemannian product of independently scaled factors
+from the following list.
+\begin{itemize}
+\item Irreducible spaces of compact type in Table~\ref{list}.
+\item Circles, flat tori of the triangular lattice $A_2$ and
+flat tori of $D_4=\{z\in\Z^4:\sum z_i\in2\Z\}$.
+\item $(S^m(R)\times S^m(R))/((p,q)\sim(-p,-q))$ with $m\ge2$.
+\end{itemize}
+\item Geodesic decrease holds at infinitely many distinct positive times.
+\end{enumerate}
+\end{theorem}
+
+The empty product denotes the one-point space.
+Burchard and Mart\'inez \cite[Theorem~2.1]{BM} found the triangular
+two-torus example and classified flat two-tori with decrease along
+an unbounded sequence of times. They also proved rigidity for
+metrics on the two-sphere under that time hypothesis
+\cite[Theorem~1.3]{BM2}. Here an infinite set of good times
+suffices, even if its only accumulation point is zero.
+
+For the proof we first show that (1)--(3) are equivalent.
+Theorem~\ref{finiteness} below supplies the remaining implication
+from (4). On each excluded space the good times form a finite
+set. At every other time the derivative is positive on some open
+interval of a minimizing segment, by smoothness and the mean value
+theorem. A separate construction \cite{I} gives a singleton set of
+good times on three identical spheres of dimension at least two
+modulo simultaneous antipodes. The global symmetry hypothesis
+enters the description of the covering group in Section~\ref{decomp}.
+
+Write $\Sigma$ for the restricted root system and $\La$ for the
+period lattice in the coordinates of Section~\ref{polar}.
+In particular $Q^\vee$ is the simply connected lattice,
+$P^\vee$ the largest one and $d=[\La:Q^\vee]$ the covering degree.
+For the classical types use the usual coordinate roots
+$e_i\pm e_j$ together with $e_i$ in type $B$, $2e_i$ in type $C$,
+both in $BC$ and neither in $D$.
+
+\begin{table}[ht]
+\caption{Irreducible positive cases. Entries give the allowed lattices
+or covering degrees. A dash excludes every form.}\label{list}
+\centering
+\begin{tabular}{ll}
+\toprule
+Restricted type & Forms with geodesic decrease at all times\\
+\midrule
+$A_1,\ A_2,\ B_2=C_2,\ D_4$ & all\\
+$A_{n-1}$, $n\ge4$ & only $n=4$, $d=2$\\
+$B_r$, $r\ge3$ & $\La=\Z^r$\\
+$C_r$, $r\ge3$ & $\La=\Z^r=Q^\vee$\\
+$D_r$, $r\ge5$ & $\La=\Z^r$\\
+$BC_r,\ G_2,\ F_4$ & all (unique)\\
+$E_6,\ E_7,\ E_8$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus passing to a quotient can create or destroy the property.
+For instance the positive form between $\mathrm{Spin}(2r)$ and
+$\mathrm{PSO}(2r)$ is $\mathrm{SO}(2r)$ for $r\ge5$.
+Every form of $\mathrm{Spin}(8)$ works. Both forms of the compact
+group of type $E_7$ fail. The same criteria work for the nongroup
+spaces without any change for the restricted root multiplicities.
+
+\begin{theorem}\label{main}
+In the irreducible compact-type case, Table~\ref{list} is exact.
+Each excluded form has a single minimizing segment with positive
+outgoing endpoint derivative at every sufficiently large time.
+\end{theorem}
+
+\begin{theorem}\label{flat}
+A flat torus of arbitrary dimension has geodesic decrease at
+infinitely many distinct positive times if and only if its lattice
+is an orthogonal direct sum of scaled copies of $\Z,A_2,D_4$.
+All other tori have a fixed minimizing segment with positive
+outgoing endpoint derivative for all sufficiently large times.
+\end{theorem}
+
+In both statements the segment $\gamma$ is fixed on $[0,1]$.
+The sign means
+$\left.\frac{d}{ds}K_t(\gamma(s))\right|_{s=1}>0$
+with the derivative taken in the direction of increasing $s$.
+The interval on which the rise persists may depend on $t$.
+
+A product has geodesic decrease at a given time exactly when each
+factor does. Indeed the kernel factors, minimizing projects to
+minimizing, and one can vary a single factor. For the converse
+direction of the classification we must account for every quotient
+that couples the factors of the universal cover.
+
+Sections~\ref{polar}--\ref{eproof} prove Theorem~\ref{main}.
+Section~\ref{torus} first derives a geometric constraint on arbitrary
+lattices and then applies the simply laced cases with multiplicity
+zero. Sections~\ref{decomp}--\ref{spheres} treat the coupled
+quotients. The main point there is to find a shortest central
+translation outside a particular subgroup, then build a cut point
+where the two relevant lifts have different heat asymptotics.
+Sections~\ref{short} and~\ref{finite} strengthen the time quantifier.
+We compute a tangential derivative on a singular face through the
+first correction term, needed for the oriented Grassmannian of
+three-planes in $\R^8$.
+
+The all-time increase theorem for $\mathrm{SU}(n)$, $n\ge4$,
+appears in \cite{SUrise}. The companion classification of compact
+classical groups \cite{SU} gives a decision at each individual time
+for the groups it treats. Here we retain the distinction between
+global forms and allow arbitrary compact symmetric factors.
+Our argument does not need the winding estimates of \cite{SUrise}.
+We use the mixed derivative calculation from the earlier draft
+\cite{X} and reproduce it with attribution in the appendix.
+The use of zero multiplicities allows the larger symmetry of a
+different root system to govern the original space. See also
+\cite{H} for angular order on Grassmannians. For the converse,
+the first nonconstant radial eigenspace usually suffices. A near
+cancellation in type $B_3$ and the need to go one eigenvalue
+further in type $C_4$ show why one must check the full leading term.
+
+The spatial question here is also distinct from monotonicity
+in time after dividing by the heat diagonal. The latter holds for
+every binary antipodal quotient of a product of round spheres
+\cite{Q}, whereas the list above allows only specific couplings.
+
+\section{Geometry and the low spectrum}\label{polar}
+
+\subsection*{Coordinates in a maximal flat}
+We recall the polar description \cite{Hel,Y1,Y2}. Identify the
+tangent space of a maximal flat with a Euclidean space $V$ and
+its dual by the metric. Measure $x$ in turns, so the Jacobi factors
+are $\sin(\pi\ip{\alpha}{x})$ for $\alpha\in\Sigma^+$. We suppress
+a common metric scale, which merely rescales heat time. Put
+\[
+ Q^\vee=\sum_{\alpha\in\Sigma}\Z\,\frac{2\alpha}{|\alpha|^2},
+ \quad P^\vee=\{z:\ip{\alpha}{z}\in\Z\ \ (\alpha\in\Sigma)\},
+ \quad Q^\vee\subseteq\La\subseteq P^\vee .
+\]
+On the simply connected space the affine Weyl group is
+$W\ltimes Q^\vee$, with $W$ the finite Weyl group. In the reduced
+case the possible global symmetric forms correspond to subgroups
+of $P^\vee/Q^\vee$, acting by central translations on the flat.
+For $BC_r$ the two lattices coincide. These statements concern
+globally symmetric spaces. See \cite[Sections 3--5]{Y2} for the
+covering and cut description.
+
+Every minimizing segment from the pole can be represented on the
+flat by $[0,x]$ with
+\[
+ x\in\cV_\La=\{x: |x|\le |x-z|\text{ for all }z\in\La\}.
+\]
+Conversely every such segment minimizes. More explicitly, in the
+closed dominant chamber impose the alcove condition
+$\ip{\theta}{x}\le1$ for the highest root $\theta$ and the inequalities
+\begin{equation}\label{bisectors}
+ 2\ip{v_i}{x}\le |v_i|^2,\qquad
+ v_i=\omega_i^\vee,\quad a_i=1,\quad v_i\in\La,
+\end{equation}
+where $\theta=\sum a_i\alpha_i$ in simple roots and
+$\omega_i^\vee$ are fundamental coweights. Indeed the simply connected
+cut is the highest-root wall. The nonzero central representatives in
+that alcove are exactly the indicated vertices, and distances there
+to them are Euclidean \cite[Theorem 4.1]{Y2}. Equivalently the
+affine reflections fold $V$ to the alcove, shortening distance to
+zero across the outer wall. Each extra coset has its nearest
+representative to a point in the alcove at its own alcove vertex,
+by folding toward that point. This last argument gives the same
+description for a flat torus.
+
+The restriction of the pole kernel is $W$-invariant and $\La$-periodic.
+Here the invariant subspace is taken for the connected isotropy
+of the transvection group. Larger groups of isometries can give
+additional symmetries of the pole kernel, used in Section~\ref{yes}.
+With $m_\alpha$ the restricted root multiplicity, its density and
+generator on the flat are, up to normalization of the density,
+\begin{equation}\label{rad}
+ J(x)=\prod_{\alpha>0}|\sin(\pi\ip{\alpha}{x})|^{m_\alpha},
+ \qquad L=\Delta+\nabla\log J\cdot\nabla .
+\end{equation}
+These are the polar integration formula and the associated energy
+operator. Smooth invariant functions on the flat extend by polar
+restriction \cite[Theorem 5.6.25]{PT}, or one can first extend on the
+simply connected space and descend by the finite translations.
+On a flat torus take all $m_\alpha=0$.
+
+\subsection*{Orbit sums}
+Here are the spectral facts we need, with the normalization spelled
+out to compare different global forms. See also \cite{RR} for the
+compact Heckman--Opdam semigroup. Write
+\[
+ e_\mu(x)=e^{2\pi i\ip{\mu}{x}},\quad
+ M_\lambda=\sum_{\mu\in W\lambda}e_\mu,\quad
+ c_\lambda=|\lambda|^2+\ip{\rho_m}{\lambda},\qquad
+ \rho_m=\tfrac12\sum_{\alpha>0}m_\alpha\alpha.
+\]
+The indices $\lambda$ are dominant elements of $\La^*$, the integral
+dual of the period lattice. We use the spectral calculation for
+reduced systems.
+
+\begin{lemma}\label{spectral}
+The invariant spectrum of $-L$, counted with multiplicities, is
+$4\pi^2 c_\lambda$. There are eigenfunctions $P_\lambda$ equal to
+$M_\lambda$ plus nonnegative linear combinations of strictly lower
+orbit sums in dominance order. In particular $P_\lambda(0)>0$.
+If the first nonzero level consists of one orbit or a conjugate
+pair in distinct cosets of the root lattice, the first nonconstant
+heat term, up to a positive scalar and an additive spatial constant,
+is $\Rea M_\lambda$.
+\end{lemma}
+\begin{proof}
+For $j=2\ip{\mu}{\alpha}/|\alpha|^2>0$ the two reflected
+frequencies in $M_\lambda$ give the identity
+\[
+ \cot(\pi\ip{\alpha}{x})(e_\mu-e_{\mu-j\alpha})
+ =i\left(e_\mu+e_{\mu-j\alpha}
+       +2\sum_{h=1}^{j-1}e_{\mu-h\alpha}\right).
+\]
+The internal frequencies have strictly smaller norm, remain in
+$\La^*$ and lie in the convex hull of $W\lambda$. Their dominant
+representatives are below $\lambda$, since the differences are
+in the root lattice and have nonnegative simple-root coordinates
+by the supporting inequalities of that convex hull. The endpoints
+give the diagonal $4\pi^2 c_\lambda$ for $-L$, using
+$\sum_{\alpha>0}m_\alpha|\ip{\mu}{\alpha}|=2\ip{\rho_m}{\lambda}$.
+The lower coefficients for $-L$ are nonnegative. The diagonal
+strictly decreases on passing down in dominance order by strict
+convexity of squared norm and dominance of $\rho_m$.
+Solving down the finite triangular system proves the claim on
+$P_\lambda$. Orbit sums are dense in the invariant $L^2(J)$ space
+by trigonometric approximation and averaging. Thus these finite
+systems exhaust the spectrum. Alternatively, one can identify the
+polynomial eigenfunctions without invoking smooth extension. Test
+$LP_\lambda=-4\pi^2c_\lambda P_\lambda$ against each smooth
+invariant manifold eigenfunction restricted to the flat. Integration
+by parts with weight $J$ makes the pairings zero at distinct
+eigenvalues. There is no wall term since $J$ vanishes on the root
+walls, or on the flat torus by ordinary periodic integration. The
+invariant manifold eigenfunctions are complete by averaging over
+the isotropy action, using the polar integration formula.
+
+Different cosets of the root lattice are orthogonal by translation
+by $P^\vee$, which preserves $J$. In an orthogonal basis the kernel
+from zero has coefficients $\overline{P_\lambda(0)}/\|P_\lambda\|^2$
+times the heat exponential. Conjugate orbits have equal coefficients,
+and the only possible lower term on the first level is constant.
+This proves the assertion.
+\end{proof}
+
+After division by the last retained exponential, the tail tends to
+zero in $C^1$ as $t\to\infty$. This follows by applying a fixed
+positive time of heat smoothing to the $L^2$ remainder on the compact
+space. We can therefore test a strict derivative sign using finitely
+many levels.
+
+\subsection*{Two tests}
+Write $R_f(x)=\ip{x}{\nabla f(x)}$. If $x\in\cV_\La$ and
+$R_{K_t}(x)>0$, continuity gives a rise just before $x$.
+In particular, two minimizing representatives of the same point
+with opposite nonzero radial derivatives suffice.
+
+A second test uses a line $x=q+u v$ in $\cV_\La$ for $|u|$ small,
+with $\ip{q}{v}=0$. If symmetries constrain the gradient to
+$\R v$ all along the line, then
+\begin{equation}\label{edge}
+ R_f(q+uv)=u\,\frac{d}{du}f(q+uv).
+\end{equation}
+This holds in particular on the relative interior of an alcove
+edge, by reflection in its incident walls. A nonzero derivative
+of the first heat term at $q$ gives a strictly positive radial
+derivative at a nearby \emph{fixed} point, by choosing the correct
+side before passing to large heat time.
+
+\begin{lemma}\label{rigidity}
+Let $D$ be a fixed linear combination of spatial derivatives of
+finite order at finitely many fixed points of a compact manifold.
+If $D K_t=0$ along an unbounded sequence of times or along a
+sequence accumulating in $(0,\infty)$, it vanishes identically.
+Otherwise, if it is nontrivial, its sign is fixed and strict
+for all sufficiently large times.
+\end{lemma}
+\begin{proof}
+Group the smooth heat expansion by distinct eigenvalues. If any
+coefficient survives, the first such coefficient determines the sign
+eventually, by the smoothing argument above. For a positive finite
+accumulation point use time analyticity.
+\end{proof}
+
+\section{The positive cases}\label{yes}
+
+We give the order argument, since we will put some multiplicities
+equal to zero on walls where the density would ordinarily vanish.
+Allow extra orthogonal symmetries preserving $J,\La$ and normalizing
+$W$. They preserve the pole solution. Indeed on the invariant
+space they commute with the energy operator and fix evaluation
+at zero. The same holds for evolution from a smooth bump depending
+only on distance to zero. Thus these symmetries need only act on
+the flat.
+
+Suppose this enlarged finite group folds $\cV_\La$ onto a simplex
+in orthonormal coordinates $y$ of the form
+\begin{equation}\label{simplex}
+ 1\ge y_1/l_1\ge\cdots\ge y_r/l_r\ge0,\qquad l_i>0,
+\end{equation}
+with reflection symmetry of the solution across every wall
+(allowing translations). Assume $J>0$ inside and
+$H=\nabla_y^2\log J$ has nonnegative off-diagonal entries there.
+It is negative semidefinite by the log sine formula.
+
+\begin{lemma}\label{order}
+Under these assumptions the pole kernel is nonincreasing in every
+coordinate on the simplex and decreases strictly along each
+nonconstant minimizing segment from the pole.
+\end{lemma}
+\begin{proof}
+Start with a smooth nonnegative decreasing radial bump of mass one
+supported inside the injectivity radius. For its heat evolution $u$,
+the vector $v=\nabla_y u$ solves $\dd_t v=Lv+Hv$ in the interior.
+Write $v^+$ for its componentwise positive part. Integration gives
+\[
+ \tfrac12\frac d{dt}\int |v^+|^2 J
+ =-\int |\nabla v^+|^2 J+\int (v^+)^T H v\,J\le0 .
+\]
+In fact the cross term between $v^+$ and $v-v^+$ is nonpositive,
+and $(v^+)^THv^+\le0$. On each wall $v$ is tangential and
+$\dd_\nu v$ is normal by reflection. The vector $v^+$ is also
+tangential, since a wall normal has a single nonzero entry or two
+entries of opposite signs. Thus the boundary flux vanishes even
+when $J$ stays positive. At every vanishing sine factor of positive
+multiplicity, the derivative in its root direction vanishes to
+first order or higher by reflection. Its contribution to $Hv$ is
+at worst a constant times the reciprocal distance to that wall,
+integrable against $J$ since the multiplicity is at least one.
+These bounds justify integration by parts, for example by truncation
+and the Lipschitz chain rule.
+
+The initial positive part vanishes. Smooth approximation of the
+point source and positive-time smoothing give the signs up to the
+boundary. A single orthogonal folding of the endpoint puts the
+whole minimizing ray in the simplex, with nonnegative coordinates.
+To show strictness even on a wall, let $\phi_j$ be an orthonormal
+eigenbasis on the space, with eigenvalues $\lambda_j$ for $-\Delta$.
+The diagonal is constant by homogeneity. For $x\ne o$,
+\[
+ K_t(o)-K_t(x)
+   =\tfrac12\sum_j e^{-t\lambda_j}
+            |\phi_j(o)-\phi_j(x)|^2>0 .
+\]
+Indeed equality would identify the two heat kernels for all positive
+times, hence also their initial point masses. On a nonconstant
+minimizing ray the kernel is thus nonconstant. Analyticity in the
+ray parameter now rules out any interval of constancy.
+
+Indeed such a geodesic is an orbit of a one-parameter group of
+isometries. Its Killing field $X$ acts on each eigenspace of
+$-\Delta$ of eigenvalue $\lambda$ with operator norm at most
+$\|X\|_\infty\sqrt\lambda$, by the energy identity. For probability
+volume the squared norm of evaluation on this eigenspace equals
+its dimension $d_\lambda$ by homogeneity. Thus the $\lambda$ term
+of the heat kernel along the orbit extends to complex parameter
+$z$ with bound
+$d_\lambda\exp(-t\lambda+|z|\|X\|_\infty\sqrt\lambda)$.
+Local uniform convergence follows from the heat trace at $t/2$.
+\end{proof}
+
+\subsection*{The cube}
+Signed permutations fold $\cV_{\Z^r}$ to
+$\half\ge y_1\ge\cdots\ge y_r\ge0$. For $i<j$ the only contribution
+to $H_{ij}$ is a nonnegative multiple of
+\[
+ \csc^2\!\big(\pi(y_i-y_j)\big)-\csc^2\!\big(\pi(y_i+y_j)\big)
+ \ge0 ,
+\]
+since $y_i-y_j\le\min(y_i+y_j,1-y_i-y_j)$. This proves all the
+$\Z^r$ entries for $B,C,D,BC$, including the extra sign symmetry
+in type $D$. In rank one both reduced forms and the nonreduced form
+use just an interval. In rank two rotation by $\pi/4$ and rescaling
+interchange the $B_2$ and $C_2$ descriptions, so the other lattice
+also reduces to the cube.
+
+In type $A_3$ use the isometry to the trace-zero subspace of $\R^4$
+whose rows are the four vectors $(\pm1,\pm1,\pm1)/2$ with an even
+number of minus signs. The roots become $D_3$, and the degree two
+lattice becomes $\Z^3$. In $D_4$ the three degree two lattices are
+equivalent. Reflection normal to $\one/2$ exchanges the vector
+coset with a half-integral coset, and a single sign change exchanges
+the two half-integral ones. Both maps preserve the roots.
+
+\subsection*{Two enlarged reflection groups}
+In rank two take the positive roots of $G_2$ in coordinates $x=(a,b)$,
+\[
+ \text{long}\quad(2,0),(1,\pm\sqrt3),\qquad
+ \text{short}\quad(0,2/\sqrt3),(1,\pm1/\sqrt3).
+\]
+The lattice is generated by $(1,0),(\half,\sqrt3/2)$ and the
+alcove is $\half\ge a\ge\sqrt3 b\ge0$. Each length alone gives
+$A_2$. The long coroots generate this lattice, the short coroots
+a sublattice of index three. Thus keeping only one length proves
+the two different forms of $A_2$.
+
+In rank four use the positive roots of $F_4$ in $x=(a,b,c,d)$,
+\[
+ \text{long}\quad 2e_i,\ (1,\pm1,\pm1,\pm1),\qquad
+ \text{short}\quad e_i\pm e_j\quad(i<j).
+\]
+The lattice is $\Z^4+\Z\one/2$. The alcove and ordered coordinates are
+\begin{align*}
+ &\half\ge a\ge b+c+d,\qquad b\ge c\ge d\ge0,\\
+ &y=\left(a,\frac{b+c+d}{\sqrt3},\frac{b+c-2d}{\sqrt6},
+                                  \frac{b-c}{\sqrt2}\right).
+\end{align*}
+This is \eqref{simplex} with $l=(1,1/\sqrt3,1/\sqrt6,1/\sqrt2)/2$.
+Each length alone is $D_4$. For the long roots this is the
+coroot lattice, and for the short roots it is the full coweight
+lattice. This accounts for the remaining two forms of $D_4$.
+
+In both displays the full reflection group preserves each length
+subsystem, hence normalizes its Weyl group. The enlarged alcove
+still folds precisely the same nearest-point cell, because the
+period lattice is unchanged. The required mixed signs for each
+length are proved in \cite[Lemma 3.1]{X}, with the variables there
+equal to $2\pi x$. We give the calculation in the appendix for
+independent reading. This finishes the positive direction, including
+the cases with both lengths absent on the corresponding flat tori.
+
+\section{The cyclic quotients of type A}\label{atype}
+
+Let $n\ge4$, $V=\{\sum x_i=0\}\subset\R^n$, and let $m$ denote
+the common multiplicity. We include $m=0$ for $d=1$ to treat
+the root lattice tori. Here $Q^\vee=V\cap\Z^n$,
+and the quotient of order $d\mid n$ is unique. For decreasingly
+sorted entries the minimizing conditions are
+\begin{equation}\label{Acell}
+ x_1-x_n\le1,\qquad
+ \sum_{i\le k}x_i\le k(n-k)/(2n)
+ \quad(0<k<n,\ \ n/d\mid k).
+\end{equation}
+Indeed the $k$th vertex is the projection of the vector of $k$
+ones followed by zeros to $V$. Pairing the frequencies with the
+generator of the extra periods gives
+$\sum j b_j\equiv0\pmod d$ for $\lambda=\sum b_j\omega_j$.
+
+Put $z_i=e^{2\pi i x_i}$ and write $E_j$ for the elementary symmetric
+polynomial of degree $j$ in the $z_i$. We have
+\[
+ c_{\omega_j}=j(n-j)(1/n+m/2),\qquad
+ c_\theta=2+(n-1)m,\qquad \theta=\omega_1+\omega_{n-1}.
+\]
+Among weights with at least two fundamental summands the unique
+minimum is $\theta$. Indeed the squared lengths and the linear
+terms have minima at the ends, and
+$\ip{\omega_i}{\omega_j}=i(n-j)/n\ge1/n$ for $i\le j$, with equality
+only for the two opposite ends. Comparing the allowed single
+summands gives the following first heat terms up to a constant
+and a positive multiplier, omitting the positive case $n=4,d=2$.
+\[
+\begin{array}{ll}
+ d=1 & \Rea E_1\\
+ d=2,\ n\ge6 & \Rea E_2\\
+ d=3,\ n=6 & E_3\\
+ d=3,\ n\ge9\ \text{or}\ d\ge4 & |E_1|^2 .
+\end{array}
+\]
+Indeed the best allowed single index, if any, is $d$ or $n-d$.
+In the last row, when $n\ge2d$, the difference
+$c_{\omega_d}-c_\theta=d(n-d)/n-2+m(d(n-d)/2-n+1)$
+is strictly positive for $m>0$. The orbit of $\omega_j$ gives
+$E_j$, and $M_\theta=|E_1|^2-n$.
+
+\subsection*{An edge common to three families}
+For $d=1$, for $d=2$ with $n\ge6$, and for $d=3$ with $n\ge9$
+take
+\[
+ x(u)=(\underbrace{u,\ldots,u}_{n-2},u-1,1-(n-1)u),
+ \qquad u_0=\frac1{n-1}.
+\]
+The width is one near $u_0$. At $u_0$ the extra top sums equal
+$k/(n-1)$ and the inequalities are strict since $k\le n-3$.
+The first $n-1$ phases coincide, and their permutations followed
+by root translations fix the point. Hence the gradient is parallel
+to $x'(u)$, with $\ip{x(u_0)}{x'(u_0)}=0$.
+At $u_0$ the derivatives of $\Rea E_1$ and $\Rea E_2$ are respectively
+\[
+ -2\pi(n-1)\sin(2\pi u_0),\qquad
+ -2\pi(n-1)(n-2)\big(\sin(4\pi u_0)-\sin(2\pi u_0)\big).
+\]
+The first is nonzero, and the second is nonzero for even $n\ge6$.
+On the same edge $|E_1|^2=(n-1)^2+1+2(n-1)\cos(2\pi n u)$,
+also with nonzero derivative there. Apply \eqref{edge}.
+
+\subsection*{The exceptional order three test}
+For $n=6,d=3$ take $x=(3,1,0,0,-1,-3)/6$, satisfying
+\eqref{Acell} with both extra equalities. Among the twenty triple
+sums of $6x$ there are four zeros and two copies of each of
+$\pm1,\pm2,\pm3,\pm4$. Thus
+\[
+ -R_{E_3}(x)/(2\pi)
+ =4\sum_{j=1}^4 (j/6)\sin(2\pi j/6)=-1/\sqrt3 .
+\]
+
+\subsection*{All higher covering degrees}
+For $d\ge4$ put $p=1/d$, $k=n/d$ and choose
+three successive blocks of sizes $k,k,n-2k$ with values
+\[
+ (1-p)/2,\qquad (1-3p)/2,\qquad -p.
+\]
+The top sums meet the parabola in \eqref{Acell} at $0,k,2k,n$
+and interpolate linearly, so all inequalities hold. The width is
+less than one. Now $E_1=e^{-2\pi i p}B$ where
+$B=n-2k-2k\cos(\pi p)>0$. The components of $\nabla |E_1|^2$
+on the three blocks are $4\pi B\sin(\pi p)$ times $1,-1,0$,
+respectively. The radial derivative is strictly positive.
+
+\section{The other classical types}\label{classical}
+
+Write $D_r=\{z\in\Z^r:\sum z_i\in2\Z\}$ also for the even-sum
+lattice, and $D_r^*=\Z^r+\Z\one/2$. The pairs $(Q^\vee,P^\vee)$
+for $B,C,D$ are respectively
+\[
+ (D_r,\Z^r),\qquad(\Z^r,D_r^*),\qquad(D_r,D_r^*).
+\]
+In $D_r$ the intermediate lattices besides $\Z^r$ occur only in
+even rank. They consist of $D_r$ and one half-integral coset, and
+are exchanged by a sign change. The rank four cases have already
+been treated. Write $m$ for the multiplicity of $e_i\pm e_j$,
+$s$ for that of $e_i$ and $l$ for that of $2e_i$, setting absent
+multiplicities to zero. We need the flat specialization only for
+$D_r$ with coroot periods. Then
+\begin{equation}\label{classC}
+ c_\lambda=\sum_{i=1}^r
+ \left(\lambda_i^2+\big((r-i)m+s/2+l\big)\lambda_i\right).
+\end{equation}
+Use decreasing absolute coordinates in this comparison. The possible
+negative last entry for $D$ has zero linear coefficient.
+
+\subsection*{The even-sum period lattice}
+Take $B_r$ with $r\ge3$ or $D_r$ with $r\ge5$ and $\La=D_r$.
+The frequencies are integral or all half-integral. The lowest
+candidates of these two kinds by \eqref{classC} are the vector
+weight $e_1$ and the spin weights of absolute coordinates $1/2$,
+with values
+\[
+ c_v=1+(r-1)m+s/2,\qquad
+ c_s=r/4+r(r-1)m/4+rs/4.
+\]
+For $r\ge5$ the vector wins, as it does for $B_4$ with $s>0$.
+For
+$B_3$ both candidates must be considered.
+
+Use the edge
+\[
+ x(u)=(1-u,u,u,0,\ldots,0),\qquad 0<u<1/2.
+\]
+Here $x_1+x_2=1$, the highest-root wall. The three active
+coordinates are permutable in the frame $(-e_1,e_2,e_3)$ modulo $D_r$,
+and the other partial derivatives vanish by sign symmetry.
+Thus \eqref{edge} applies at $u_0=1/3$.
+The vector orbit gives a multiple of $V=\sum_i\cos(2\pi x_i)$.
+The $B$ spin orbit gives a multiple of $P=\prod_i\cos(\pi x_i)$.
+On the edge
+\[
+ V=r-3+3\cos(2\pi u),\qquad P=-\cos^3(\pi u).
+\]
+Both derivatives are nonzero at the foot. This settles every strict
+comparison.
+
+\subsection*{The tie in rank three}
+Equality requires $s=1+2m$. By the compact symmetric space tables
+\cite{Hel}, type $B_3$ is either the group with $(m,s)=(2,2)$
+or an oriented real Grassmannian on its simply connected form with
+$(m,s)=(1,N-6)$. Hence the tie occurs on the oriented Grassmannian
+of three-planes in $\R^9$. The two normalized eigenfunctions are
+\[
+ P,\qquad U=(1+V)/4 .
+\]
+Indeed the inner product of the two unit oriented Pl\"ucker vectors
+is $P$. For the projection $\Pi$ onto a three-plane, the normalized
+inner product of $\Pi-I/3$ with its value at the pole is
+$(\sum_i\cos^2(\pi x_i)-1)/2=U$. The rotation angles of the
+three planes in the flat are $\pi x_i$. The functions have mean
+zero by rotational invariance and are the two orbit sums up to
+scale and a constant. They are orthogonal since orientation reversal
+negates just the first one. Their squared norms are $1/84$ and
+$1/44$ by averaging the outer product of a unit vector in the
+irreducible $\mathrm{SO}(9)$ modules $\bigwedge^3\R^9$ and
+$\operatorname{Sym}^2_0\R^9$. The average is scalar with trace one.
+The full first level is therefore $84P+44U$, with edge derivative
+\[
+ (63-66)\pi\sqrt3/2\ne0
+\]
+at the foot. Testing just one summand would miss this cancellation.
+
+\subsection*{The two half-integral extensions of \texorpdfstring{$D_r$}{D}}
+Let $r\ge6$ be even, and take $\La=D_r\cup(\one/2+D_r)$ up to
+a sign change. The same edge is minimizing near $1/3$, since
+$\sum |x_i|=4/3<r/4$ at the foot, giving strict slack for
+the extra half-integral vertex. The zero coordinates have zero
+partials by paired sign changes. The signed interchanges on the
+active triple require only even sign changes.
+
+The integral frequencies have even sum, and precisely one spin
+orbit is allowed by integrality of the pairing with $\one/2$.
+The best integral candidate is $\theta=e_1+e_2$, beating $2e_1$
+by \eqref{classC}. Compare
+\[
+ c_\theta=2+(2r-3)m,\qquad c_s=r/4+r(r-1)m/4 .
+\]
+Spin wins at $r=6$, the root at $r\ge8$ since $m>0$. The spin orbit sum on the edge is a positive multiple
+of $P$, since the parity correction contains $\prod_i\sin(\pi x_i)$.
+The root orbit sum is a positive multiple of
+\[
+ T=\sum_{i<j}\cos(2\pi x_i)\cos(2\pi x_j).
+\]
+With $h=\cos(2\pi u)$ on the edge,
+$T=3h^2+3(r-3)h+\binom{r-3}{2}$, whose derivative at the foot
+is $3(r-4)h'(1/3)\ne0$. This proves failure in both cases.
+
+\subsection*{The full lattice \texorpdfstring{$D_r^*$}{D*}}
+Consider $C_r$ for $r\ge3$ and $D_r$ for $r\ge5$ with $\La=D_r^*$.
+A minimizing point and a second representative are
+\[
+ q=(\half,b,\ldots,b),\qquad b=\frac{r-2}{4(r-1)},\qquad
+ q'=q-\one/2 .
+\]
+Indeed $0\le q_i\le1/2$ and $\sum q_i=r/4$, so both nearest
+integer and nearest half-integer distances are $|q|$.
+By signed permutations and periodicity the first partial vanishes
+at $q$, and all other partials are equal. A nonzero common value
+gives opposite signs for the two radial derivatives.
+
+The first orbit on the even-sum frequency lattice gives $T$.
+Its common partial is $-2\pi\sin(2\pi b)$ times
+\[
+ -1+(r-2)\sin\big(\pi/(2(r-1))\big).
+\]
+This vanishes only for $r=4$, since the second term increases
+strictly with $r$ by monotonicity of $\sin z/z$ on $(0,\pi/2)$.
+In $C_4$ with $l>0$ the next orbit is $2e_1$. Indeed its value
+$4+6m+2l$ beats $4+6m+4l$ for $(1,1,1,1)$ and any other remaining
+weight with largest entry at least two is strictly more expensive.
+The only lower orbit sums are a constant and a multiple of $T$,
+both with vanishing gradient at $q$. The next term therefore has
+common partial proportional to $\sin(4\pi b)=\sin(2\pi/3)\ne0$.
+The flat case $l=m=0$ here is the positive lattice $D_4^*$.
+
+\section{The three E systems}\label{eproof}
+
+Use simple roots of squared length two with diagram edges
+$13,24,34,45,\ldots,(r-1)r$. Write $C$ for their Gram matrix,
+$G=C^{-1}$ for that of the fundamental weights, and $m$ for the
+common multiplicity. The indices that follow are in this numbering.
+For clarity, the data for $\theta$, its coefficients in simple
+roots, and the lowest fundamental weights are
+\[
+\begin{array}{c|c|c|c|c}
+ &\theta&(a_i)&\text{lowest }i& c_{\omega_i}\text{ there}\\ \midrule
+ E_6&\omega_2&(1,2,2,3,2,1)&1,6&4/3+8m\\
+ E_7&\omega_1&(2,2,3,4,3,2,1)&7&3/2+27m/2\\
+ E_8&\omega_8&(2,3,4,6,5,4,3,2)&8&2+29m
+\end{array}
+\]
+These comparisons follow by taking the diagonal of $G$ plus $m$
+times its row sums. For the full coweight lattice in $E_6,E_7$
+the lowest permitted index is that of $\theta$, with value
+$2+11m,2+17m$, respectively. Indeed integral columns of $G$
+are precisely $2,4$ in $E_6$ and $1,3,4,6$ in $E_7$. A weight
+with at least two fundamental summands costs more than twice the
+unrestricted minimum since all entries of $G$ are positive.
+The determinants $3,2,1$ leave no intermediate forms.
+
+\subsection*{Simply connected periods}
+Set $v_i=\omega_i/a_i$. Use the edge from $v_i$ to $v_j$,
+$d_0=v_j-v_i$, with perpendicular foot $q=h v_i+(1-h)v_j$.
+For the displayed first weight $\lambda$ use
+\[
+ S(q,d_0)=\sum_{\mu\in W\lambda}\ip{\mu}{d_0}
+                         \sin(2\pi\ip{\mu}{q}).
+\]
+This is the derivative of $\Rea M_\lambda$ divided by $-2\pi$.
+Writing $s_p=\sin(2\pi p)$, the exact values are
+\[
+\begin{array}{c|c|c|c|l}
+ &\lambda &(i,j)& h&S(q,d_0)\\ \midrule
+ E_6&\omega_1&(1,5)&1/5& (5/3)(s_{1/5}-2s_{2/5})\\
+ E_7&\omega_7&(2,6)&2/3& (15/2)s_{1/3}-6s_{1/6}\\
+ E_8&\omega_8&(1,2)&1/4& 56/3-(56/3)s_{3/8}-8s_{1/8}
+\end{array}
+\]
+All three entries are nonzero. In the first use
+$4\cos(2\pi/5)=\sqrt5-1>1$, in the second the two sines are
+equal, and in the third $56<40\sqrt2$. Equation~\eqref{edge}
+applies in each case.
+
+\subsection*{Full coweight periods}
+Here use the radial test directly on the root orbit. The points
+and the sums over positive roots only are
+\[
+\begin{array}{c|c|c}
+ &q&S(q,q)/2\\ \midrule
+ E_6&(\omega_1+2\omega_2+\omega_6)/6&
+             (4/3)s_{1/6}-(5/3)s_{1/3}\\
+ E_7&(3\omega_1+2\omega_7)/8&5/2-4s_{3/8}
+\end{array}
+\]
+Both points have $\ip{\theta}{q}=1$ and meet the extra bisectors
+with equality. The pairings with the two minuscule vertices in
+$E_6$ are both $2/3$, and the pairing in $E_7$ is $3/4$.
+Both entries are strictly negative. Thus $R_{\Rea M_\theta}(q)>0$.
+
+\subsection*{Reproduction of the finite sums}
+All operations preceding the evaluation of the sines are rational.
+In fundamental coordinates start with the indicated unit vector and
+repeat the following closure operation, storing each vector once,
+\[
+ b\longmapsto b-b_k C_{\cdot k}\qquad(1\le k\le r).
+\]
+These are the simple reflections. The first table of derivatives uses
+$27,56,240$ vectors, respectively, and the second uses $72,126$.
+For each vector add $b^TG d_0$ to the bin indexed by the fractional
+part of $b^TGq$, replacing $d_0$ by $q$ for the radial test.
+Subtract the bin at $1-p$ from that at $0<p<1/2$ and discard
+$0,1/2$. For instance the strictly positive root evaluations on
+the last two points, with counts in parentheses, are
+\begin{align*}
+ E_6:\ &1/6\ (8),\quad 1/3\ (7),\quad 1/2\ (8),\quad
+                        2/3\ (6),\quad 1\ (1),\\
+ E_7:\ &1/4\ (10),\quad 3/8\ (16),\quad 5/8\ (16),\quad 1\ (1).
+\end{align*}
+The accompanying \texttt{verify/check\_classification.py} implements
+these recurrences with fractions and checks the comparisons and
+minimizing conditions. This completes Theorem~\ref{main}.
+
+\section{Flat tori without symmetry assumptions}\label{torus}
+
+Let $V/\La$ be a flat torus. At any point $q\in V$, let $N(q)$
+be the set of nearest lattice points. At a time of geodesic decrease,
+\begin{equation}\label{normal}
+ \ip{q-z}{\nabla K_t(q)}\le0\qquad(z\in N(q)).
+\end{equation}
+If $q$ lies in the relative interior of the convex hull of $N(q)$,
+all these inequalities are equalities by taking a strictly positive
+convex combination.
+
+On a flat torus every fixed directional derivative at a fixed point
+either vanishes identically or has only finitely many positive zeros.
+In addition to Lemma~\ref{rigidity}, use the Gaussian periodization
+\[
+ \nabla K_t(q)=-\frac{\operatorname{vol}(V/\La)}
+ {2t(4\pi t)^{\dim V/2}}\sum_{z\in\La}
+                      (q-z)\exp(-|q-z|^2/(4t)).
+\]
+Group by increasing squared distance. The first nonzero projected
+coefficient determines the sign for all sufficiently small $t$,
+by Gaussian summability and discreteness.
+
+\begin{lemma}\label{triangle}
+Suppose geodesic decrease holds at infinitely many times. If exactly
+three lattice points are nearest to their circumcenter in their
+affine plane, and the triangle is acute, it is equilateral.
+\end{lemma}
+\begin{proof}
+At the circumcenter $q$, the gradient projected onto the plane must
+vanish at every good time by \eqref{normal}. Thus it vanishes
+identically. The first Gaussian shell gives
+$\sum_{z\in N(q)}(q-z)=0$, so the circumcenter is the centroid.
+\end{proof}
+
+\begin{lemma}\label{shortest}
+Under the same hypothesis, the shortest nonzero vectors generate
+an orthogonal summand of $\La$, which up to scale is an orthogonal
+sum of simply laced root lattices.
+\end{lemma}
+\begin{proof}
+Scale the shortest length to one. Take a unit lattice vector $v$
+and a lattice vector $w$ with $L=|w|^2\ge1$ and
+$0<c=\ip{v}{w}\le1/2$. The triangle $0,v,w$ is acute and has
+circumcenter
+\[
+ q=a v+b w,\qquad
+ a=\frac{L(1-c)}{2(L-c^2)},\qquad
+ b=\frac{L-c}{2(L-c^2)} .
+\]
+Here $0<a\le b<1/2$ and $a+b<1$.
+If $L=1$, every other lattice point $z$ satisfies
+$2\ip{v}{z},2\ip{w}{z}\le |z|^2$ by the two minimum-length
+bounds on differences. Hence $2\ip{q}{z}<|z|^2$.
+Lemma~\ref{triangle} forces $c=1/2$. For any two distinct
+nonopposite unit vectors, after possibly changing a sign,
+the inner product is in $[0,1/2]$ by the minimum length.
+Thus all such inner products are $0$ or $\pm1/2$.
+The unit vectors form a root system in their span $U$ since
+reflection in any one preserves the set. Indeed the
+image is again a lattice vector of length one.
+
+Let $H$ be the sum of their integer span and $\La\cap U^\perp$.
+Suppose some lattice point lies outside $H$ and choose a shortest
+such $w$. Then $L>1$. There is a unit $v$ with $c>0$, and
+$|w-v|^2\ge L$ gives $c\le1/2$.
+We show that $0,v,w$ are again the only nearest points to $q$.
+For $z\in H\setminus\{0,v\}$, use $|z-v|^2\ge1$ and
+$|z-w|^2\ge L$ to get $2\ip{q}{z}\le(a+b)|z|^2<|z|^2$.
+For $z\notin H$ with $z\ne w$, use $|z-v|^2\ge L$,
+$|z-w|^2\ge1$ and $|z|^2\ge L$. These give
+\begin{align*}
+ 2\ip{q}{z}-|z|^2
+ &\le (a+b-1)|z|^2+(b-a)(L-1)\\
+ &\le (2b-1)L+a-b=a(1-2c)-b<0 .
+\end{align*}
+Lemma~\ref{triangle} now contradicts $L>1$. Hence $\La=H$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{flat}]
+Iterate Lemma~\ref{shortest} on the orthogonal complement, using
+the product property. The simply laced irreducible root systems
+are $A,D,E$. Their root lattices are their coroot lattices in the
+normalization of squared root length two.
+Sections~\ref{atype}--\ref{eproof} at multiplicity zero exclude
+$A_r$ for $r\ge3$, $D_r$ for $r\ge5$ and all three $E$ lattices
+by a fixed segment at large times. Each of these tests uses
+\eqref{edge}. Thus at a good time the tangential derivative at
+the foot must vanish, by taking both sides of the foot. It is
+nontrivial by the first heat term and hence has only finitely many
+zeros. The remaining root lattices are positive by Section~\ref{yes}.
+
+For completeness, when the splitting argument fails it produces
+an acute nonequilateral triangle with just three nearest points.
+Some derivative in \eqref{normal} is then nontrivial and has fixed
+strict sign eventually. The strictly positive convex relation shows
+that at least one of the three derivatives has fixed positive sign
+eventually, using Lemma~\ref{rigidity} for all three. This proves
+the fixed-segment assertion as well.
+\end{proof}
+
+\section{Products and the midpoint of a translation}\label{decomp}
+
+We turn to the necessity of the product list in Theorem~\ref{global}.
+Until the end of Section~\ref{spheres} assume geodesic decrease
+along an unbounded sequence of times. In the arguments below it is
+useful to distinguish the identities that hold at an individual
+good time from the consequences of having a sequence.
+
+
+\subsection*{The covering group}
+The universal Riemannian cover is
+\[
+ \widetilde M=V_0\times X_1\times\cdots\times X_k ,
+\]
+where $V_0$ is Euclidean and the $X_i$ are simply connected
+irreducible spaces of compact type. We use the standard global
+description of symmetric spaces \cite{B,Hel,Y2}.
+For clarity, the connected transvection group on the cover
+normalizes the deck group since symmetries descend, and hence
+centralizes that discrete group. Transvections act independently
+and transitively in each de Rham factor. Commuting with them forces
+a deck map to act separately on the factors, by a translation on
+$V_0$ and an element of the finite symmetric-space center on each
+$X_i$. Noncompact-type factors cannot occur, since their centers
+are trivial and the quotient is compact. On a compact factor a
+commuting map is determined by the image of the pole, a point fixed
+by the isotropy of the transvection group. These are the central
+points in the alcove used in Section~\ref{polar}.
+
+Use the product of maximal flats, with physical inner products
+including the individual metric scales. Roots as vectors always
+represent the functionals in \eqref{rad} via these inner products.
+Write $Q_i^\vee,P_i^\vee$ for the corresponding lattices.
+The period lattice $\La$ is the inverse image of the deck group
+under the map
+\[
+ V_0\oplus\bigoplus_i P_i^\vee
+    \longrightarrow V_0\times\prod_i(P_i^\vee/Q_i^\vee).
+\]
+In particular it contains $Q=\bigoplus_i Q_i^\vee$. A pole lift
+on the cover corresponds to a coset modulo $Q$. Distances to it on
+the flat are the minima of the Euclidean distances to that coset
+by the product distance formula. Thus the minimizing set remains
+$\cV_\La$. The subgroup $L_0=\La\cap V_0$ is a full lattice in
+$V_0$, since the other center groups are finite. Passing first
+to $V_0/L_0$ gives a compact product cover with finitely many
+pole lifts.
+
+A shortest representative $z$ modulo $Q$ has
+$|\ip{\gamma}{z_i}|\le1$ for each restricted root in factor $i$,
+by the simply connected alcove. These pairings are integral.
+We call such representatives minimal in their coset. In particular
+$z_i/2$ is strictly inside the simply connected minimizing cell.
+Only factors with reduced systems can have nonzero $z_i$.
+
+\subsection*{Differentiating a distant contribution}
+We record why a strict distance gap still gives exponential
+separation after differentiation, including at cut points.
+On any fixed compact Riemannian manifold with heat kernel $k_t$,
+for each fixed order $j$ and each $\eta>0$,
+\begin{equation}\label{distant}
+ |\nabla_y^j k_t(a,y)|
+ \le \exp\!\left(\frac{\eta-d(a,y)^2}{4t}\right)
+ \qquad (0<t<t_\eta)
+\end{equation}
+uniformly in $a,y$, with $t_\eta$ also depending on $j$.
+For order zero this is the upper half of the uniform logarithmic
+estimate \cite[Eq.~(1)]{N}, with the heat time adjusted to our
+generator. Each fixed derivative also has a crude uniform bound
+$O(t^{-m})$ for some $m$. Indeed the eigenfunction expansion and
+elliptic Sobolev estimates bound the differentiated summands by a
+fixed power of $1+\lambda$ times $e^{-t\lambda}$, and the heat
+trace at $t/2$ grows at most polynomially by the diagonal expansion.
+
+For $j>0$ choose $\delta>0$ with $j\delta<\eta/4$. Work in finitely
+many coordinate charts with room to enlarge each patch. Along a
+coordinate line in any fixed direction use mesh
+$h=\exp(-\delta/(4t))$. Taylor expansion at the first of $k$ equally
+spaced points, $k>j$, and inversion of the fixed Vandermonde matrix
+bound the $j$th derivative there by
+\[
+ C_k h^{-j}\max_{0\le i<k}|k_t(a,y_i)|
+       +C_k h^{k-j}\sup |\dd^k k_t| .
+\]
+Choose $k$ with $(k-j)\delta>\operatorname{diam}(M)^2$.
+The second term then has the required slack even with the crude
+bound. For the first, use the order-zero estimate with $\eta/4$
+and $|d(a,y_i)^2-d(a,y)^2|<\eta/4$ for small $t$. The remaining
+slack absorbs the constant. Polarization and the lower derivative
+orders give \eqref{distant} in the metric norm.
+
+For a finite Riemannian covering, with probability volume on both
+spaces, the downstairs kernel lifts to the average of the kernels
+from all lifts of the pole. This follows by integrating against
+lifted functions and using uniqueness of heat flow. In the estimates
+below this common factor cancels.
+
+\begin{lemma}\label{midpoint}
+Suppose $z\in\La$ and $0,z$ are the only lattice points nearest
+to $z/2$. Assume the curved components are minimal in their cosets.
+For every nonzero component of $z$ the numbers $\kappa_i$ below
+are equal, where
+\[
+ \kappa_0=0,\qquad
+ \kappa_i I=\sum_{\gamma\in\Sigma_i^+}
+                      m_\gamma\,\gamma\otimes\gamma\quad(i>0).
+\]
+Here $(\gamma\otimes\gamma)v=\ip{\gamma}{v}\gamma$.
+\end{lemma}
+\begin{proof}
+The displayed operators are scalar by irreducibility and strictly
+positive on the curved factors. We may assume at least two nonzero
+components. Put $p=z/2$. The pole kernel is
+even by geodesic symmetry, hence even about $p$ by periodicity.
+For $h\perp z$ the points $p+s h$ remain in the common minimizing
+facet for small $|s|$. Differentiating the radial inequality there
+at $s=0$, where equality holds by evenness, gives
+\[
+ \nabla^2 K_t(p)[z,h]=0.
+\]
+At first this holds at good times. Lemma~\ref{rigidity} extends it
+to every positive time.
+
+Use the compact product cover above. The two nearest branches are
+off their respective cut loci. This follows from minimality in
+each curved coset. A second shortest flat representative on either
+branch would give a third nearest period, since at least one
+curved component is nonzero. In the flat direction from the first
+pole their local kernels have the differentiated off-cut expansion
+\[
+ k_t(x)=c\,t^{-N/2}e^{-|x|^2/(4t)}
+                 A(x)(1+O(t)),\qquad
+ A(x)=\prod_{i,\gamma>0}
+ \left(\frac{\pi\ip{\gamma}{x_i}}
+ {\sin(\pi\ip{\gamma}{x_i})}\right)^{m_\gamma/2},
+\]
+where $N=\dim M$ and the amplitude expansion holds in $C^2$
+\cite[Theorem~1.1]{L}. Use the limiting value at zero. At $p$,
+$b=\nabla\log A(p)$ has components $b_i=\kappa_i z_i$, since
+the arguments $\ip{\gamma}{p}$ are $0,\pm1/2$.
+The second branch is reflected about $p$, with the same Hessian
+there. A strict distance gap makes every other branch exponentially
+smaller, including its first two derivatives, by the estimate above.
+Now $\nabla\log k_t(p)=-z/(4t)+b+O(t)$ and the Hessian of its
+logarithm is $-I/(2t)+O(1)$. Thus
+\[
+ 0=\frac{\nabla^2 K_t(p)[z,h]}{K_t(p)}
+   =-\frac{|z|^2}{4t}\ip{b}{h}+O(1).
+\]
+This gives $b\parallel z$, proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{flatsep}
+The flat part splits off as a Riemannian product.
+\end{corollary}
+\begin{proof}
+Otherwise choose a shortest $z\in\La$ outside the subgroup $H$
+generated by the pure flat and pure curved periods. Both parts
+are nonzero. For $w\in H\setminus\{0\}$, $|z-w|\ge|z|$ gives
+$2\ip{z}{w}\le|w|^2$. For $w\notin H$, $|w|\ge|z|$ implies
+$\ip{z}{w}\le |w|^2$ with equality only for $w=z$. Thus the only
+nearest points at $z/2$ are $0,z$. Minimality modulo $Q$ holds
+since $Q\subseteq H$. Lemma~\ref{midpoint} contradicts
+$\kappa_0=0<\kappa_i$ for active curved factors.
+\end{proof}
+
+\section{A cut point for a coupled translation}\label{coupled}
+
+Discard the flat factor. The cover is now compact, and the deck
+group is finite. We first record the precise short-time facts used
+below.
+
+\begin{lemma}\label{cutasy}
+On a compact manifold let $k_t(y)$ be the heat kernel from $a$,
+$D=d(a,y)>0$, and $c(s)$ a smooth curve through $y$ with velocity
+$v$. If $d(a,c(s))^2/2$ is differentiable at zero with derivative
+$B$, then
+\begin{equation}\label{derivative}
+ \lim_{t\downarrow0} 2t\,\dd_v\log k_t(y)=-B .
+\end{equation}
+If there are infinitely many minimizing geodesics from $a$ to $y$,
+then $t^{N/2}e^{D^2/(4t)}k_t(y)\to\infty$.
+\end{lemma}
+\begin{proof}
+Use the midpoint integral at time $t/2$, as in
+Neel \cite[Theorem 3 and Section 3.1]{N}, with time adjusted to
+generator $\Delta$. Its normalized mass concentrates on the
+midpoints of minimizing segments. Near them both half segments are
+off the cut locus. The leading expression for $2t\,\dd_v\log k_t$
+is the average of $-2\dd_v(d(b,y)^2/2)$ over the integration
+variable $b$, up to $o(1)$. At every minimizing midpoint the value
+is $-B$. Indeed the smooth upper support
+$d(a,b)^2+d(b,c(s))^2$ for $d(a,c(s))^2/2$ touches at zero.
+This proves \eqref{derivative} even without uniqueness of the
+limiting midpoint distribution.
+
+Distinct minimizing segments have distinct midpoints, by uniqueness
+on each half. Around any finite number of them take disjoint balls
+of radius $\sqrt t$ for small $t$. The phase
+$d(a,b)^2+d(b,y)^2$ exceeds its minimum $D^2/2$ by at most $Ct$
+on these balls. By compactness of the midpoint set the off-cut
+amplitudes have a common positive lower bound and the second
+derivatives of the phase are uniformly bounded. Each ball contributes
+at least $c\,t^{-N/2}e^{-D^2/(4t)}$ with the same $c>0$.
+The number of balls may be taken arbitrarily large.
+\end{proof}
+
+\subsection*{The subgroup to be removed}
+Let $H\subseteq\La$ be generated by all periods supported in a
+single irreducible factor and by those periods that flip just two
+round spheres of equal radius to their antipodes. At this stage the
+two dimensions may differ. In particular $Q\subseteq H$.
+
+\begin{proposition}\label{couple}
+One has $\La=H$.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. Choose a shortest $z\in\La\setminus H$ and put
+$Z=|z|^2$. Each component is minimal modulo $Q_i^\vee$, and at
+least two are nonzero. A factor in the support cannot have its
+entire center available on its own, since then one could subtract
+that component.
+
+In each active factor take a long root with pairing one with $z$.
+Such a root exists since long roots span the factor and the pairings
+are $0,\pm1$. Choose among them $\alpha$ minimizing
+$A=1/|\alpha|^2$ in the actual metric. Set
+\[
+ \xi=\alpha/|\alpha|^2,\qquad u=z-\xi,\qquad
+ \ip{\xi}{u}=0,\qquad |\xi|^2=A .
+\]
+In each active factor $|z_i|^2\ge1/|\alpha_i|^2\ge A$ by
+Cauchy--Schwarz for its chosen root $\alpha_i$. Equality in the
+first inequality requires $z_i=\alpha_i/|\alpha_i|^2$, impossible
+in rank greater than one. Indeed some root nonorthogonal and
+nonparallel to that long root would then have a nonintegral pairing
+of absolute value less than one. Thus $Z>2A$. Equality would
+require exactly two rank-one factors with equal antipodal distances,
+already included in $H$. Here the reduced rank-one factors are round
+spheres.
+
+\smallskip
+\noindent\emph{Location of the cut.}
+Put
+\begin{equation}\label{couplepoint}
+ \beta=\frac{Z-2A}{2(Z-A)}\in(0,1/2),\qquad
+ x=\xi+\beta u=(1-\beta)\xi+\beta z .
+\end{equation}
+Then $|x|=|x-z|$. We have $|\ip{\gamma}{x}|\le1$ for every
+root, with equality precisely for $\pm\alpha$ by the choice of a
+long root. Also $u=(z+s_\alpha z)/2$, where $s_\alpha$ is the
+linear root reflection. Thus $|\ip{\gamma}{u}|\le1$ and
+$x-z=-(1-\beta)u$ is strictly inside the simply connected cell.
+The points $x+s u$ stay in the closed simply connected cell for
+small $|s|$, since $\ip{\alpha}{u}=0$.
+
+For a point of that cell, distance to any central lift can be
+computed by minimizing over the representatives $w$ of that lift
+minimal modulo $Q$. To see this, move the point into a dominant
+alcove by $W$. The lifted center is unchanged modulo $Q$ and has
+a vertex representative in that alcove. Folding towards the point
+shows that this representative realizes the distance, as in
+Section~\ref{polar}. In particular the same finite lists work on
+the whole short line $x+s u$.
+
+For every such $w\notin H$, minimality of $z$ and
+$\ip{\xi}{w}\le A$ give
+\[
+ 2\ip{x}{w}\le 2(1-\beta)A+2\beta\sqrt Z\,|w|\le |w|^2 .
+\]
+The second inequality is equality at $|w|=\sqrt Z$ and strict
+above it. Equality throughout requires $w=z$.
+
+For $w\in H$ minimal modulo $Q$ we claim
+\begin{equation}\label{Hbounds}
+ 2\ip{z}{w}\le|w|^2,\qquad 2\ip{\xi}{w}\le|w|^2.
+\end{equation}
+The first follows from $z-w\notin H$. For the second only
+$\ip{\alpha}{w}=1$ needs consideration, and then we need
+$|w|^2\ge2A$. If $\alpha$ belongs to a spherical factor, any word
+of $H$ active there must flip at least one other sphere of that
+radius. Indeed the edges of equal-radius pair flips generate even
+parity on each connected component, and a single flip anywhere in
+that component would make a single flip available here. Both
+antipodal displacements have squared length $A$.
+
+Otherwise the component of $w$ in this factor belongs to a proper
+subgroup of its center available on that factor alone. The only
+higher-rank possibilities with a nonzero proper subgroup are
+$A_{n-1}$ and $D_r$ ($r\ge4$). Normalize long roots temporarily
+to squared length two, so $2A=1$ in that factor. In type $A$ the
+first and last vertices generate the full center. All other nonzero
+central vertices have squared length $j(n-j)/n\ge1$. In type $D$
+the corresponding lengths squared are $1,r/4,r/4$. This proves
+\eqref{Hbounds} in the original scale as well.
+
+It follows that $2\ip{x}{w}\le|w|^2$ also for these representatives.
+At equality both inequalities in \eqref{Hbounds} are equalities,
+so $\ip{u}{w}=0$. We have proved that $x$ and $x-z$ are minimizing,
+and that for every nearest lift from $H$ the squared distance
+divided by two along $x+s u$ has derivative $\beta|u|^2$ at zero.
+Indeed the minimum of the finitely many branches is differentiable
+there since all active derivatives agree.
+
+\smallskip
+\noindent\emph{The heat weights of the shortest lifts.}
+The lift from $z$ is unique outside $H$ among the nearest lifts
+and is off its cut locus. The lift from zero has infinitely many
+minimizing geodesics. In the factor of $\alpha$, the wall
+$\ip{\alpha}{x}=1$ collapses the corresponding positive-dimensional
+root directions of the isotropy orbit under the exponential map.
+More explicitly, a one-parameter isotropy subgroup with infinitesimal
+action in such a direction moves the initial vector nontrivially.
+Its Killing field along the geodesic has Jacobi factor
+$\sin(\pi\ip{\alpha}{x}s)$ at parameter $s$ and vanishes at $s=1$,
+so the subgroup fixes the endpoint. All the moved segments minimize.
+
+The quotient kernel is a common positive multiple of the sum of
+cover kernels from the central lifts. By Lemma~\ref{cutasy} the
+total nearest weight from $H$ dominates the regular contribution
+from $z$. Farther terms are exponentially smaller, also after a
+derivative by the estimate in Section~\ref{decomp}. For each nearest lift in $H$ we have
+\eqref{derivative} with the very same $B=\beta|u|^2$. Consequently
+\[
+ \lim_{t\downarrow0}2t\,\dd_u\log K_t(x)=-\beta|u|^2<0.
+\]
+
+On the other hand, reflection in $\ip{\alpha}{x}=1$ forces
+$\dd_\xi K_t(x)=0$ at every time. The two minimizing representatives
+$x$ and $x-z$ have radial derivatives $\beta\dd_u K_t(x)$ and
+$-(1-\beta)\dd_u K_t(x)$ by periodicity. At every good time the
+common derivative must vanish. Lemma~\ref{rigidity} contradicts
+the strict short-time limit. This proves the proposition.
+\end{proof}
+
+\section{The remaining sphere quotients}\label{spheres}
+
+Proposition~\ref{couple} makes the remaining structure explicit.
+Single-factor subgroups give individual global forms. On the
+spheres, join two indices by an edge if their equal-radius pair
+flip is available. Adding edges along a path gives the flip of
+its two endpoints. If a single flip is present on a connected
+component then all single flips there are present and it splits.
+Otherwise the subgroup on that component consists of all even
+subsets, since pair flips generate them. Components are independent.
+We have only to treat a block of $n\ge2$ spheres of radius $R$
+modulo all even flips.
+
+In angles divided by $\pi$ the periods of the block are $D_n$,
+with common metric length scale $\pi R$. At the midpoint of a
+pair period $e_i+e_j$ there are exactly two nearest lattice points.
+Lemma~\ref{midpoint} gives
+\[
+ \frac{m_i-1}{\pi^2 R^2}=\frac{m_j-1}{\pi^2 R^2},
+\]
+where $m_i,m_j$ are sphere dimensions. All dimensions therefore
+have a common value $m\ge2$.
+
+\subsection*{Two factors}
+Put $x_1=y_1+y_2$, $x_2=y_1-y_2$. This is an orthogonal change
+up to scale, taking $\Z^2$ in $y$ to $D_2$ in $x$. The density
+in $y$ is proportional to
+\[
+ |\sin\pi(y_1+y_2)\sin\pi(y_1-y_2)|^{m-1}.
+\]
+Signed permutations in $y$ preserve the kernel by the interchange
+and sign symmetries in $x$. The cube argument of
+Section~\ref{yes} and Lemma~\ref{order} prove strict decrease.
+
+\subsection*{Three or more factors}
+Use again $x(u)=(1-u,u,u,0,\ldots,0)$ near $1/3$.
+The two largest absolute entries sum to one, which suffices for
+membership in $\cV_{D_n}$. Indeed vectors with entries $0,\pm1$
+and even support give the bound by pairing their support, and
+larger entries reduce by subtracting $\pm2e_i$ while decreasing
+the distance to $x$ if their magnitude exceeds one.
+Equation~\eqref{edge} applies by signed permutations and periodicity.
+
+The sphere eigenvalues at degree $j$ are $j(j+m-1)/R^2$.
+An invariant product under even flips has all degrees of the same
+parity, since the antipodal action at degree $j$ is $(-1)^j$.
+The first possible levels, suppressing the common scale $R^{-2}$,
+and their pole projections are
+\[
+\begin{array}{c|l}
+ 2(m+1)&
+ \displaystyle\frac{m(m+3)}2\sum_i
+       \frac{(m+1)\cos^2(\pi x_i)-1}{m}\\[4pt]
+ nm&\displaystyle(m+1)^n\prod_i\cos(\pi x_i).
+\end{array}
+\]
+These are the normalized linear and trace-free quadratic zonal
+harmonics times their dimensions, by the sphere addition formula.
+The cosine squares sum to $n-3+3\cos^2(\pi u)$ on the edge,
+and the product is $-\cos^3(\pi u)$. Both derivatives are nonzero
+at $1/3$. The only tie for $n\ge3,m\ge2$ is $n=3,m=2$,
+where the derivative of the sum is
+\[
+ (-90+81)\pi\sqrt3/8\ne0.
+\]
+Thus a fixed nearby point on the edge gives an eventual rise,
+excluding every larger block.
+
+\begin{proof}[Proof of the equivalence of (1)--(3) in Theorem~\ref{global}]
+Corollary~\ref{flatsep} separates the flat factor, classified by
+Theorem~\ref{flat}. Proposition~\ref{couple} and the sphere analysis
+leave only the two-factor quotients above and individual global
+forms, classified by Theorem~\ref{main}. All listed factors have
+strict decrease at every positive time. By the product property
+(3) implies (2), which immediately gives (1).
+\end{proof}
+
+\begin{corollary}\label{maxflat}
+If a compact symmetric space has geodesic decrease at an unbounded
+sequence of times, its maximal flats with their intrinsic heat
+kernels have strict decrease at every time. The converse fails.
+\end{corollary}
+\begin{proof}
+By the product classification and Section~\ref{yes}, the periods of
+the positive blocks are cubic, triangular, $D_4$ or $D_4^*$ up to
+similarity. The last two are similar. Apply
+$(x,y)\mapsto(x+y,x-y)$ on each of two coordinate pairs to $D_4^*$.
+The image lies in $D_4$ and has the same covolume. Theorem~\ref{flat}
+applies. For the converse, $\mathrm{Spin}(8)$ and $\mathrm{Spin}(9)$
+both have period lattice $D_4$ at matching scales. Their restricted
+systems are $D_4$ and $B_4$, respectively. The first group has
+decrease at all times and the second fails at large times.
+\end{proof}
+
+\section{Short times on an alcove face}\label{short}
+
+We now strengthen the time quantifier of the classification.
+The remaining difficulty is to differentiate at a point where a
+family of shortest paths comes together. We give the details,
+since in one case the first amplitude has exactly zero derivative.
+
+Consider a simply connected factor with reduced roots and a short
+line $q_s=q+s d$ in the relative interior of a fixed alcove face.
+Write $\gamma x=\ip{\gamma}{x}$, $k_\gamma=m_\gamma/2$ and partition
+the positive roots according to their evaluation at $q$.
+\[
+ S_0=\{\gamma:\gamma q=0\},\quad
+ S_1=\{\gamma:\gamma q=1\},\quad
+ T=\{\gamma:0<\gamma q<1\}.
+\]
+For the first two sets $\gamma d=0$. Let $M_i$ be the sum of
+multiplicities on $S_i$. Use $N$ for the manifold dimension.
+On the open minimizing cell write the ordinary off-cut expansion as
+\[
+ K_t(x)=c\,t^{-N/2}e^{-|x|^2/(4t)}
+ A(x)\big(1+t a_1(x)+O(t^2)\big),
+ \qquad A(x)=\prod_{\gamma>0}
+       \left(\frac{\pi\gamma x}{\sin(\pi\gamma x)}\right)^{k_\gamma}.
+\]
+We use differentiated expansions on compact subsets off the cut
+\cite[Theorem~1.1]{L} and Varadhan's uniform estimate
+$4t\log K_t(x)\to-d(o,x)^2$ in our time convention
+\cite[Section~2.1]{N}. Compact subsets can include chamber walls
+through zero.
+
+\begin{lemma}\label{stratum}
+On the line above, with a constant $C>0$ independent of $s$,
+\begin{equation}\label{faceexp}
+ K_t(q_s)=C t^{-(N+M_1)/2} e^{-|q_s|^2/(4t)}
+ \prod_{\gamma\in T}
+ \left(\frac{\pi\gamma q_s}{\sin(\pi\gamma q_s)}\right)^{k_\gamma}
+ \big(1+t b(s)+O(t^2)\big),
+\end{equation}
+with a $C^1$ remainder inside the parentheses. Put
+$F(x)=\prod_{\gamma\notin S_0,\ \gamma>0}(\gamma x)^{k_\gamma}$
+near $q$. Then
+\begin{equation}\label{bprime}
+ b'(0)=\lim_{\epsilon\downarrow0}
+   \left.\frac{d}{ds}a_1((1-\epsilon)q_s)\right|_{s=0}
+   -\sum_{\gamma\in S_1}m_\gamma
+                         \dd_\gamma\dd_d\log F(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We work entirely on the flat. In a small ball about $q$ put
+\[
+ J_0(x)=\prod_{\gamma\in S_0\cup S_1}
+             |\gamma(x-q)|^{m_\gamma},\qquad
+ L_0=J_0^{-1}\operatorname{div}(J_0\nabla),\qquad h=(J/J_0)^{1/2}.
+\]
+The function $h$ is smooth, positive and invariant under the
+incident affine reflections, since both densities are invariant.
+Indeed these reflections permute the root hyperplanes through $q$
+with their multiplicities. The operator $L_0$ preserves smooth
+invariant functions, by evenness across each wall. The function
+$U_t=hK_t$ satisfies $\dd_t U_t=(L_0+V)U_t$ with
+$V=-L_0h/h$ smooth. The following Gaussian has mass one against
+$J_0\,dx$ on the whole flat for a suitable $c_0$.
+\[
+ G_\tau(x)=c_0\,\tau^{-(r+M_0+M_1)/2}
+                 e^{-|x-q_s|^2/(4\tau)} .
+\]
+Here $r$ is the rank. Homogeneity about $q_s$ gives
+$\dd_\tau G_\tau=L_0G_\tau$.
+
+\smallskip
+\noindent\emph{A local integral with a differentiated error bound.}
+Choose a nonnegative radial cutoff $\chi$ centered at $q$, supported
+in the ball and equal to one around the short line. For fixed
+sufficiently small $\epsilon>0$, use $\tau=\epsilon t$. With
+$B_0=1$ set for $j=1,2$
+\[
+ B_j(x,s)=\int_0^1 v^{j-1}
+      ((L_0+V)B_{j-1})(q_s+v(x-q_s),s)\,dv .
+\]
+These functions are smooth in both arguments and invariant in $x$.
+For instance $L_0$ acts smoothly across each incident hyperplane
+because its singular quotient divides an odd normal derivative by
+the normal coordinate. This argument applies with the other
+variables as parameters, even at intersections. Differentiating
+the transport integral gives
+$(j+(x-q_s)\cdot\nabla)B_j=(L_0+V)B_{j-1}$.
+The product rule and the derivative of the Gaussian then give
+\[
+ (\dd_\tau-L_0-V)\left(G_\tau\sum_{j=0}^2\tau^jB_j\right)
+ =-\tau^2 G_\tau(L_0+V)B_2 .
+\]
+Thus $U_t(q_s)$ is approximated by
+\begin{equation}\label{glue}
+ \int \chi G_{\epsilon t}
+       \left(\sum_{j=0}^2(\epsilon t)^j B_j\right)
+             U_{(1-\epsilon)t} J_0\,dx .
+\end{equation}
+For precision, after multiplication by
+$P=t^{(N+M_1)/2}e^{|q_s|^2/(4t)}$, the difference and its first
+$s$ derivative are bounded by $O(t^2)P U_t(q_s)+O(e^{-c/t})$.
+
+Here is the error argument. Differentiate the integral with
+$\epsilon t$ replaced by $\tau$ and integrate from $0$ to
+$\epsilon t$. Weighted integration by parts gives the displayed
+residual and cutoff terms only. There is no internal boundary
+contribution. On the cutoff annulus the Gaussian and its derivatives
+are exponentially small in $1/\tau$. The compact heat kernel is
+polynomially bounded in $1/t$ there. Choosing $\epsilon$ small
+makes these errors exponentially small even after multiplication
+by $P$ and one differentiation. At the lower endpoint $\tau=0$
+the undifferentiated integral tends to $U_t(q_s)$ for each fixed
+$t>0$, by translating to $q_s$ and scaling by $\sqrt{\tau}$.
+To bound the residual, apply
+the same calculation with $B_0$ alone. The integral
+$I(\tau)=\int\chi G_\tau U_{t-\tau}J_0\,dx$ satisfies
+$|I'|\le\|V\|_\infty I$ up to the annular error, so is bounded by
+a constant times $U_t(q_s)$ plus that error. Differentiating the
+residual in $s$ costs at most $C/\tau$ on the ball, and
+differentiating $P$ costs $C/t$. Integration of
+$\tau^2(1+1/\tau+1/t)$ proves the claimed bound. In particular
+one differentiates the integrated residual, whose majorant is
+integrable uniformly for $s$ in a closed subinterval. No estimate
+of $\dd_s U_t(q_s)$ is used to control that error.
+
+\smallskip
+\noindent\emph{Evaluation of the integral.}
+By the incident reflections, restrict \eqref{glue} to the original
+alcove near $q$, up to a constant factor. The squared-distance
+terms combine as
+\[
+ \frac{|x-q_s|^2}{\epsilon}+\frac{|x|^2}{1-\epsilon}
+ =|q_s|^2+\frac{|x-x_*|^2}{\epsilon(1-\epsilon)},\qquad
+ x_*=(1-\epsilon)q_s .
+\]
+Only a neighborhood of $x_*$ contributes to algebraic orders by
+the strict gap and the uniform logarithmic heat estimate. This
+remains true after differentiating the Gaussian in $s$. For fixed
+$\epsilon$ this neighborhood avoids the cut. There the leading
+amplitude after inserting the off-cut expansion is, up to a constant,
+\[
+ J_0 h A = \mathrm{const}\,
+ \underbrace{\prod_{\gamma\in S_0}|\gamma x|^{m_\gamma}}_{D(x)}
+ \underbrace{\prod_{\gamma\in S_1}(1-\gamma x)^{k_\gamma}}_{B(x)}
+ F(x).
+\]
+The walls through $x_*$ are those of $S_0$. Their reflections
+preserve the smooth factors. Extend the Gaussian integration
+across them with a constant multiplicity adjustment. Translate
+by $x_*$, noting $D(x_*+y)=D(y)$. With $\delta=\epsilon(1-\epsilon)$
+the resulting centered probability density is proportional to
+$D(y)e^{-|y|^2/(4\delta t)}$. Its covariance is $2\delta t\,M$
+with $M$ independent of $s,t,\epsilon$. The matrix $M$ is the identity on the
+common kernel of $S_0$, since the
+Gaussian factors there.
+
+Odd moments vanish. The Gaussian integral with $D$ contributes
+$t^{(r+M_0)/2}$ up to a fixed constant. Taylor expansion of the smooth factors, also
+after differentiation in $s$, now gives the power
+$t^{-(N+M_1)/2}$ and leading dependence $F(q_s)/h(q_s)$, as in
+\eqref{faceexp}. For fixed $\epsilon$ one may translate the
+neighborhood with $x_*$, using a smooth cutoff equal to one on a
+smaller neighborhood. Moving that cutoff affects only exponentially
+small terms. The translated density is independent of $s$, so a
+Taylor remainder of order four integrates to $O(t^2)$ also after
+one $s$ derivative. The off-cut remainder has the same bound there.
+In particular $P U_t(q_s)$ is bounded, by the error estimate above
+and absorption. The normalized coefficient
+of $t$ is
+\[
+ b(s)=(1-\epsilon)a_1(x_*)+\epsilon B_1(x_*,s)
+       +\delta\frac{\operatorname{tr}(M\nabla^2(BF))}{BF}(x_*).
+\]
+This coefficient is unique for every sufficiently small fixed
+$\epsilon$. Differentiate in $s$ and then let $\epsilon$ decrease
+to zero. The term involving $B_1$ tends to zero. The pure $B$
+Hessian ratio is independent of $s$, and the pure $F$ term has
+bounded derivative before multiplication by $\delta$. Both
+gradients in the cross term lie in the common kernel of $S_0$
+by invariance. Since
+$\nabla\log B(x_*)=-\epsilon^{-1}\sum_{S_1} k_\gamma\gamma$,
+the cross term gives exactly the last term in \eqref{bprime}.
+\end{proof}
+
+\section{Finitely many possible exceptions}\label{finite}
+
+\begin{theorem}\label{finiteness}
+Every compact connected Riemannian symmetric space outside the
+list in Theorem~\ref{global} fails geodesic decrease for every
+positive time except possibly a finite set.
+\end{theorem}
+
+We prove this by finding, in each excluded case, a fixed spatial
+derivative or linear combination which vanishes at every good time
+and is nonzero for all sufficiently small times. Its zero set in
+$(0,\infty)$ is then finite by Lemma~\ref{rigidity}.
+
+\subsection*{Simply connected negative cases}
+At an interior perpendicular foot on an edge, a good time requires
+zero tangential derivative by \eqref{edge}. Thus only finitely many
+good times are possible if this derivative is nonzero at all small
+times, by Lemma~\ref{rigidity}. At the foot the Gaussian in
+\eqref{faceexp} has zero derivative. The leading logarithmic
+derivative along the edge is
+\begin{equation}\label{firstamp}
+ \sum_{\gamma\in T} k_\gamma(\gamma d) f(\gamma q),
+ \qquad f(y)=1/y-\pi\cot(\pi y).
+\end{equation}
+All root evaluations and slopes used below are rational. Thus a
+nonzero rational part $\sum k_\gamma(\gamma d)/(\gamma q)$ suffices
+for nonvanishing, by algebraicity of the cotangents and transcendence
+of $\pi$.
+
+For $A_{n-1}$ use the edge of Section~\ref{atype}. The expression
+is $mn\big((n-2)f(u_0)-f(1-u_0)\big)/2$, with nonzero rational
+part since $u_0=1/(n-1)$ and $n\ge4$. In the three E systems use
+the edges in Section~\ref{eproof}. The sums
+$\sum_{\gamma\in T}(\gamma d_0)/(\gamma q)$, in rank order, are
+\[
+ -125/12,\qquad 351/20,\qquad -1312/105 .
+\]
+These follow from the same root enumeration, retaining the roots
+with $0<\gamma q<1$.
+
+For simply connected $B_r$ and $D_r$ in Section~\ref{classical}
+use $(1-u,u,u,0,\ldots,0)$ and denote the multiplicity of $e_i$
+by $s_0$. The roots $e_1-e_2,e_1-e_3,e_2+e_3$ contribute
+$m(-2f(1/3)+f(2/3))$. The roots meeting one active coordinate
+give the remaining terms, for a total of
+\[
+ \tfrac12\big(2m(r-4)+s_0\big)\big(2f(1/3)-f(2/3)\big).
+\]
+This excludes all the required cases except $B_3$ with $s_0=2m$.
+
+\subsection*{The cancellation in the short-time test}
+The exceptional multiplicities here are $(m,s_0)=(1,2)$ on the
+oriented Grassmannian of three-planes in $\R^8$. This is a different
+space from the spectral tie in $\R^9$. To use \eqref{bprime} we
+compute the off-cut coefficient, up to a spatial constant,
+\begin{equation}\label{transport}
+ a_1(x)=\mathrm{const}
+    +\sum_{\gamma>0}k_\gamma(k_\gamma-1)|\gamma|^2
+             g(\gamma x),\qquad
+ g(y)=\frac{\pi\cot(\pi y)}{y}-\frac1{y^2}.
+\end{equation}
+Use the limiting value at zero. For a derivation, put
+$D_1=\prod_{\gamma>0}(\pi\gamma x)^{k_\gamma}$ and $G=\sqrt J$
+inside the chamber, so $A=D_1/G$. Substituting the off-cut
+expansion in the heat equation gives the transport equation
+$(1+x\cdot\nabla)a_1=LA/A$, and
+\[
+ \frac{LA}{A}=\frac{\Delta D_1}{D_1}-\frac{\Delta G}{G}.
+\]
+In the two logarithmic differentiations the self terms are
+$k_\gamma(k_\gamma-1)|\gamma|^2$ times $(\gamma x)^{-2}$ and
+$\pi^2\csc^2(\pi\gamma x)$, respectively, up to constants.
+The sums of cross terms have zero residues on the root hyperplanes.
+Indeed the other roots pair by reflection in the wall and their
+normal logarithmic derivatives cancel there. In the trigonometric
+case the same holds on all integral translates by crystallographic
+integrality and periodicity of the cotangent. The rational cross
+sum is thus a polynomial homogeneous of degree $-2$ and vanishes.
+For $B_3$ the trigonometric sum is rational in $e^{2\pi i x_j}$
+with no poles on the complex torus, hence a Laurent polynomial.
+It is bounded along every generic purely imaginary ray since each
+cotangent is bounded there at infinity, so it is constant.
+Integrating the resulting transport equation on $[0,x]$ gives
+\eqref{transport}, since $g(y)+y g'(y)=y^{-2}-\pi^2\csc^2(\pi y)$.
+
+At $q=(2,1,1)/3$ with $d=(-1,1,1)$ the only roots in $S_1$ are
+$e_1+e_2,e_1+e_3$, and $S_0$ consists of $e_2-e_3$.
+The correction in \eqref{bprime} is zero. In fact, with
+$\sigma=(2,1,1)$, it equals
+\[
+ \sum_{\gamma\in T} k_\gamma(\gamma d)
+               \frac{\ip{\gamma}{\sigma}}{(\gamma q)^2}
+ = -18+9/2-9/2+18=0,
+\]
+grouping the two differences, the sum, the first short root and
+the two remaining short roots. Only long roots contribute to
+\eqref{transport}. Since the $S_0,S_1$ evaluations do not vary
+along the scaled line, \eqref{bprime} gives
+\[
+ b'(0)=-\tfrac12\big(-4g'(1/3)+2g'(2/3)\big)
+       =\frac{405}{4}-\frac{27\sqrt3}{4}\pi-6\pi^2\ne0 .
+\]
+This settles the last simply connected case.
+
+\subsection*{Individual central quotients}
+The argument of Proposition~\ref{couple} applies also to a single
+factor if $Z>2A$ and \eqref{Hbounds} hold. In the following table
+$H$ is the indicated period sublattice and $z$ a shortest vector
+outside it. The last two columns use the usual coordinate scales.
+\[
+\begin{array}{l|c|c|c}
+ \text{form}&H& Z&2A\\ \midrule
+ A_{n-1},\ 1<d<n,\ k=n/d,\ (n,d)\ne(4,2)
+     &Q^\vee &k(n-k)/n&1\\
+ C_r,\ r\ge3,\ \La=D_r^*&Q^\vee&r/4&1/2\\
+ D_r,\ r\ge5,\ \La=D_r^*&\Z^r&r/4&1\\
+ D_r,\ \text{half-integral},\ r\ge6&Q^\vee&r/4&1\\
+ E_6,\ E_7,\ \text{full}&Q^\vee&4/3,\ 3/2&1
+\end{array}
+\]
+Indeed $Z>2A$ in each row. For representatives minimal modulo
+$Q^\vee$, the second bound in \eqref{Hbounds} is vacuous except
+in the third row, where the only nonzero minimal representatives
+of $H$ are signed unit vectors. The first bound is by minimality
+of $z$. Hence the same derivative vanishes at every good time and
+is nonzero for all small times.
+
+For the remaining full $A_{n-1}$ quotient, $n\ge4$, use the last
+point of Section~\ref{atype} with $p=1/n$, $k=1$. It has exactly
+three nearest periods, $0,v=\omega_1,w=\omega_2$. Indeed only the
+first two extra bisectors are active, with unique top sets,
+and the width is strictly less than one. Equivalently the point is
+inside the simply connected cell, so each central lift has a unique
+shortest representative. The point
+\[
+ q=pv+(1-p)w/2
+\]
+is in the relative interior of the triangle. As in \eqref{normal}
+all three radial derivatives must vanish at a good time.
+The three lifts are off the cut, so the leading Gaussian weights
+are $A(q),A(q-v),A(q-w)$, with $A(\cdot)$ the amplitude in
+Section~\ref{short}. In the plane of the triangle their
+weighted mean of displacements can vanish only if the weights are
+proportional to the barycentric coordinates. But
+\[
+ \frac{A(q-v)}{A(q)}
+ =\left((n-1)\left(\frac{n-1}{n+1}\right)^{n-2}\right)^{m/2}
+ >1>\frac{2}{n-1}.
+\]
+For the ratio, the gap $p$ becomes $1-p$ and the $n-2$ gaps
+$(1+p)/2$ become $(1-p)/2$, with equal sines. The inequality
+inside the power follows by direct integer comparison for $4\le n
+\le8$ and $(1+2/(n-1))^{n-2}<e^2<8$ for $n\ge9$.
+Thus some required derivative is nonzero at all small times.
+
+\begin{proof}[Conclusion of Theorem~\ref{finiteness}]
+The preceding tests give the assertion for irreducible factors.
+For a quotient coupling different factors, the midpoint test with
+unequal $\kappa_i$ and the cut in Proposition~\ref{couple} both
+require fixed derivative identities contradicted at all small
+times. They therefore allow only finitely many good times.
+This leaves the equal sphere blocks of Section~\ref{spheres}.
+For $n\ge3$ the same edge has exactly three shortest lifts near
+$u=1/3$, given by no flip and the two pair flips involving the
+first and either other active coordinate. Indeed these are exactly
+the even flips of least squared distance. Their angular lists agree
+up to permutation, and all three lifts are off the cut. At the foot
+the logarithmic tangential derivative therefore tends to
+\[
+ \tfrac{m-1}{2}\big(2 f(1/3)-f(2/3)\big)\ne0 .
+\]
+The derivative must vanish at each good time by \eqref{edge}.
+The flat assertion follows from Theorem~\ref{flat}, and the product
+rule gives the result for the entire list. In particular (4) implies
+(3) in Theorem~\ref{global}, completing its proof.
+\end{proof}
+
+\appendix
+\section{Mixed derivatives in the two enlarged alcoves}
+
+This appendix gives a self-contained version of the mixed sign
+calculation in \cite[Lemma~3.1]{X}. We group the roots by their
+contributions to the Hessian in the ordered frame. In this
+appendix $a,b,c,d$ and $y$ denote the coordinates of
+Section~\ref{yes} multiplied by $2\pi$.
+
+\begin{lemma}\label{mix}
+Each root length in the enlarged rank-two and rank-four alcoves
+contributes a negative semidefinite Hessian to $\log J$ with
+nonnegative mixed entries in the $y$ frame.
+\end{lemma}
+\begin{proof}
+At unit multiplicity four times the negative Hessian for one
+length is $\sum_\alpha g(\alpha\cdot x)\,\alpha\otimes\alpha$,
+summing over its positive roots, where $g(u)=\csc^2(u/2)$.
+This gives the quadratic-form sign immediately. For the entrywise
+signs we use a comparison of drops of $g$.
+
+On $(0,\pi]$ the function $g$ decreases and is convex. It extends
+by even reflection about $\pi$ to a convex function on $(0,2\pi)$.
+For $|v|<a<\pi$ set
+\[
+ D(v)=g(a-v)-g(a+v),\qquad S(v)=g(a-v)+g(a+v).
+\]
+As $a-v<2\pi-a-v$, we have
+$g'(a-v)\le -g'(a+v)$. Hence $D$ is increasing and odd.
+Convexity makes $S$ even and increasing on the positive half
+of its domain. For $0\le v\le u<a$ this yields
+\begin{equation}\label{bound}
+ 0\le S(u)-S(v)\le 2\big(g(a-u)-g(a-v)\big).
+\end{equation}
+The drop on the right, before doubling, is bounded by the drop
+on any interval in $(0,\pi]$ starting at or to the left of $a-u$
+and having length at least $u-v$. This follows by integrating
+the decreasing function $-g'$.
+In rank two a pair $(1,\pm h)$ contributes $hD(hb)$ to four
+times the mixed entry. The other roots are axial.
+
+In rank four we may suppress the positive normalizing factors of
+the orthogonal frame. Use
+\[
+ d_1=e_1,\quad d_2=(0,1,1,1),\quad
+ d_3=(0,1,1,-2),\quad d_4=(0,1,-1,0)
+\]
+and denote four times the Hessian entry on $d_i,d_j$ by $M_{ij}$.
+Put $s=b+c+d$ and $t_i=s-2i$ for $i=b,c,d$.
+The chamber inequalities give $|t_b|\le t_c\le t_d\le s<a$.
+Pair roots containing the first coordinate according to the two
+arguments $a\pm v$. In $M_{1j}$ they give a difference $D(v)$
+times the component of the remaining sign vector along $d_j$.
+This gives
+\[
+\begin{array}{c|ll}
+ &\text{short}&\text{long}\\ \midrule
+ M_{12}&D(b)+D(c)+D(d)&3D(s)+D(t_b)+D(t_c)+D(t_d)\\
+ M_{13}&D(b)+D(c)-2D(d)&2(2D(t_d)-D(t_c)-D(t_b))\\
+ M_{14}&D(b)-D(c)&2(D(t_c)-D(t_b)).
+\end{array}
+\]
+All six entries are nonnegative by the ordering and oddness of $D$.
+
+For the next two entries let $w=(0,w_b,w_c,w_d)$ with
+$w_b+w_c+w_d=0$. Four times the Hessian on $(d_2,w)$ is
+$\sum_i w_i U_i$ for the short roots and $\sum_i w_i V_i$
+for the long ones, where $\{i,j,k\}=\{b,c,d\}$ and
+\[
+ U_i=-S(i)-2g(i+j)-2g(i+k),\qquad
+ V_i=-4g(2i)+2S(t_i).
+\]
+Indeed differences of the last three coordinates are perpendicular
+to $d_2$. The short sums give the two terms with coefficient
+$-2$. For the long sign vectors the all-equal triple has zero
+pairing with $w$, while changing one sign gives $-2w_i$.
+
+Both coefficient lists decrease from $b$ to $d$. To see this take
+$i>j$. For $U$ use \eqref{bound} with $a-i\ge j+k$ to obtain
+\[
+ S(i)-S(j)\le 2\big(g(j+k)-g(i+k)\big).
+\]
+For $V$ compare $S(t_j)$ to $S(|t_i|)$. Here $a-t_j\ge2j$ and
+\[
+ t_j-|t_i|=2\min(i-j,k)\le 2\min(i-j,\pi-i-j).
+\]
+The last quantity is the length of the interval from $2j$ to
+$\min(2i,2\pi-2i)$. Thus
+$S(t_j)-S(t_i)\le 2\big(g(2j)-g(2i)\big)$.
+Taking $w=d_3,d_4$ proves the signs of $M_{23},M_{24}$.
+
+For $M_{34}$ the two root lists give, in the same order,
+\begin{align*}
+ &3\big(g(c-d)-g(b-d)\big)-\big(g(c+d)-g(b+d)\big)-\big(S(b)-S(c)\big),\\
+ &4\big(g(2c)-g(2b)\big)+4\big(S(t_c)-S(t_b)\big).
+\end{align*}
+In the first expression use the bound just proved for
+$S(b)-S(c)$ and compare the drop on $[c-d,b-d]$ to that on
+its translate by $2d$. In the second, both differences are
+nonnegative since $b+c<\pi$ and $|t_b|\le t_c$.
+\end{proof}
+
+\section{Proof coverage and reproducibility}\label{verification}
+
+The written proof uses the geometry of compact symmetric spaces
+and classical heat theory. The accompanying Lean development
+proves the full flat-torus theorem and a conditional form of the
+general classification. We describe the distinction because
+verifying an implication alone does not check that each manifold
+satisfies its hypotheses.
+
+\subsection*{The metric formulation}
+For a compact homogeneous space with invariant probability measure
+$\mu$, let $P_h$ be the integral operator with kernel
+\[
+ p_h(x,y)=\frac{e^{-d(x,y)^2/(4h)}}{\int e^{-d(x,z)^2/(4h)}\,d\mu(z)}.
+\]
+The metric definition \texttt{Canonical} uses a positive kernel satisfying
+\[
+ K_t(x,y)=\lim_{s\downarrow0}\lim_{n\to\infty}
+              \big(P_{t/n}^{\,n}p_s(y,\cdot)\big)(x).
+\]
+The measure has full support and each denominator is independent of
+the center. The proofs include uniqueness for positive times, the
+product law and the identification of this limit from a heat
+semigroup with local Gaussian control. On a compact homogeneous
+Riemannian manifold the normalization can also be checked directly.
+In normal coordinates Taylor expansion and the centered Gaussian
+second moment give $P_h f=f+h\Delta f+o(h)$ uniformly for smooth
+$f$. The volume term multiplying $f(x)$ cancels in the quotient.
+The error is uniform along the smooth heat evolution of $f$ on
+a compact time interval. Telescoping and sup-norm contraction give
+$P_{t/n}^n f\to e^{t\Delta}f$, first for smooth and then for
+continuous $f$. Sending $s$ to zero recovers the heat kernel.
+A minimizing segment in Lean is a map on $[0,1]$ with
+$d(\gamma(u),\gamma(v))=|u-v|d(\gamma(0),\gamma(1))$.
+
+\subsection*{What is checked}
+For any discrete full lattice in a finite-dimensional real inner
+product space, \texttt{flat\_complete} proves existence, the four
+equivalent conditions with the lattice list, and the fixed-segment
+conclusion outside that list. The proof constructs the periodized
+Gaussian and its spectrum. It includes the reduction of an
+arbitrary lattice to the simply laced cases.
+
+For curved spaces \texttt{SymmetricInputs.classify} derives the
+four conditions as an equivalence given the structural inputs
+below. The proofs include the period inclusions, the radial
+equation from the coordinate heat equation, the reflected order
+argument, the root and frequency tests, the separation of coupled
+periods and the reduction to products.
+\texttt{BlockInputs.failure} also gives the fixed segment for an
+excluded irreducible block. For the singular test, Lean proves
+the needed nonvanishing from a localized weak equation by estimates
+on two successive limits. The full differentiated expansion in
+Lemma~\ref{stratum} is a written result.
+
+\subsection*{What remains external}
+There is no Lean proof here constructing all these inputs from
+the definition of a compact globally symmetric Riemannian manifold.
+They include maximal flats, point symmetries, Jacobi and isotropy
+data, the Cartan root and multiplicity tables, the de Rham
+presentation and labels for its factors and covers. The analytic
+inputs include a compact Laplace resolution with its energy
+identities, the heat equation in orbit coordinates, diagonal and
+off-cut asymptotics, estimates for the two half segments at a
+minimizing midpoint, and the weighted local model at singular
+faces. In particular the machine-checked general implication
+does not by itself prove Theorem~\ref{global} for all manifolds.
+
+\subsection*{Sources}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/symmetric/lean/ClassificationStatement.lean}{three reader statements}
+and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/symmetric/verify/check.py}{verification script}
+are at the following source revision.
+\begin{center}
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/6a06407e36956850e4ac4c61eac5025c4249815b}{\texttt{6a06407e36956850e4ac4c61eac5025c4249815b}}
+\end{center}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/check_classification.py}{root calculations}
+and a \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/audit_classification.py}{second enumeration}
+check the exceptional frequencies and edge sums. The second also
+recovers the short-time correction in type $B_3$.
+A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/6a06407e36956850e4ac4c61eac5025c4249815b/verify/check_global.py}{finite test}
+checks 30 acute triangles and 24,322 cut configurations in 9,867
+weighted binary spaces. These sample checks are supplementary.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{B} W.~Ballmann,
+\href{https://people.mpim-bonn.mpg.de/hwbllmnn/archiv/sym.pdf}{\emph{Symmetric spaces}}, lecture notes.
+\bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
+\emph{On monotonicity of heat kernels: a new example and counterexamples},
+\href{https://doi.org/10.1090/tran/9463}{Trans. Amer. Math. Soc.
+\textbf{378} (2025), 6203--6225}.
+\href{https://arxiv.org/abs/2502.08212}{arXiv:2502.08212}.
+\bibitem{BM2} A.~Burchard and \'A.~D. Mart\'inez,
+\emph{A new characterization of the round sphere},
+\href{https://arxiv.org/abs/2611.08751}{arXiv:2611.08751}.
+\bibitem{SUrise} C.~Caruso,
+\emph{Heat kernel increase along minimizing geodesics on $\mathrm{SU}(n)$
+for every $n\ge4$ and every positive time}, alphaXiv (2026).
+\href{https://doi.org/10.83249/0gr7-jn24}{doi:10.83249/0gr7-jn24}.
+\bibitem{SU} C.~Caruso,
+\emph{Geodesic monotonicity of heat kernels on compact classical groups},
+alphaXiv (2026).
+\href{https://doi.org/10.83249/73f0-a712}{doi:10.83249/73f0-a712}.
+\bibitem{H} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/heat-profiles.pdf}{\emph{Heat profiles, critical manifolds and angular order on classical groups and Grassmannians}},
+revision \texttt{78782b8} (2026).
+\bibitem{X} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf}{\emph{Heat kernel order in the $G_2$ and $F_4$ alcoves and a family of flat tori}},
+revision \texttt{78782b8} (2026).
+\bibitem{Q} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/antipodal.pdf}{\emph{Normalized diffusion on antipodal quotients of products of spheres}},
+revision \texttt{78782b8} (2026).
+\bibitem{I} C.~Caruso,
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/242e0a73627bc29e98c58efbe1873ab956c7f6c8/paper/isolated.pdf}{\emph{A compact symmetric space with exactly one time of geodesic heat kernel decrease}},
+revision \texttt{242e0a7} (2026).
+\bibitem{Hel} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+\bibitem{L} M.~Ludewig, \emph{Strong short time asymptotics and convolution approximation of the heat kernel},
+\href{https://arxiv.org/abs/1607.05152}{arXiv:1607.05152}.
+\bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat kernel at the cut locus},
+\href{https://arxiv.org/abs/math/0605700}{arXiv:math/0605700}.
+\bibitem{PT} R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry},
+Lecture Notes in Mathematics 1353, Springer, 1988.
+\bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in the compact
+Heckman--Opdam setting and the Segal--Bargmann transform},
+\href{https://arxiv.org/abs/1003.2992}{arXiv:1003.2992}.
+\bibitem{Y1} L.~Yang, \emph{Injectivity radius and Cartan polyhedron for simply connected symmetric spaces},
+\href{https://arxiv.org/abs/math/0609627}{arXiv:math/0609627}.
+\bibitem{Y2} L.~Yang, \emph{Injectivity radius for non-simply connected symmetric spaces via Cartan polyhedron},
+\href{https://arxiv.org/abs/math/0703521}{arXiv:math/0703521}.
+\end{thebibliography}
+\end{document}
