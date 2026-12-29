@@ -512,3 +512,7 @@ import PolarHeat.ADispersion
 import PolarHeat.AMinimum
 import PolarHeat.WaveTerm
 import PolarHeat.ABand
+import PolarHeat.EvenCost
+import PolarHeat.EvenDispersion
+import PolarHeat.EvenMinimum
+import PolarHeat.VectorSlope
