@@ -16,3 +16,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.LaplaceData.bridge
 #print axioms PolarHeat.Bridge.near_joint
 #print axioms PolarHeat.Bridge.lower_all
+#print axioms PolarHeat.Riemann.flat_metric
+#print axioms PolarHeat.Riemann.HeatKernel.identify
+#print axioms PolarHeat.Riemann.HeatKernel.law
+#print axioms PolarHeat.Riemann.HeatKernel.nonneg
+#print axioms PolarHeat.Riemann.GlobalClaim.finite

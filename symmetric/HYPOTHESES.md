@@ -1,5 +1,7 @@
 # What the Lean statements require
 
+See the [manifold verification ledger](MANIFOLD.md) for the classical heat equation and the status of the four public targets.
+
 The development branch includes new proofs beyond the [v1.0 checkpoint](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0). [Read the three statements](lean/ClassificationStatement.lean) alongside [Appendix B](paper/classification.pdf#page=22). Check their arguments as well as the axioms reported by the kernel. An implication proved with only the ordinary Lean axioms can still require significant geometric and analytic hypotheses.
 
 ## The objects in the statements

@@ -37,3 +37,8 @@ run_cmd checkPath ``SymmetricInputs.classify [``MetricRoots.central, ``polar_ana
    ``BlockTheory.result, ``Face.LocalModel.first, ``Face.LocalModel.second]
 run_cmd checkPath ``BlockInputs.failure [``BlockTheory.failure, ``PolarAnalysis.late, ``Cartan.band,
    ``LaplaceData.bridge, ``Bridge.extend_joint]
+
+run_cmd checkPath ``Riemann.HeatKernel.identify [``Riemann.ProbabilityVolume.unique,
+   ``Riemann.Solution.unique, ``Riemann.laplacian_nonpos, ``Riemann.HeatKernel.vanishes]
+run_cmd checkPath ``Riemann.HeatKernel.law [``Riemann.Solution.shift, ``Riemann.Solution.compare]
+run_cmd checkPath ``Riemann.flat_metric [``flat_complete, ``Riemann.flat_geodesic, ``flat_ray_rise]
