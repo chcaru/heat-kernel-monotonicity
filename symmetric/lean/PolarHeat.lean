@@ -178,3 +178,16 @@ import PolarHeat.Truncation
 import PolarHeat.PanelDerivatives
 import PolarHeat.PoleControl
 import PolarHeat.PanelOrder
+import PolarHeat.Transverse
+import PolarHeat.PeriodicComparison
+import PolarHeat.FreeHeat
+import PolarHeat.TraceInvariant
+import PolarHeat.RotateHeat
+import PolarHeat.PoleGerm
+import PolarHeat.Enlargement
+import PolarHeat.RootMass
+import PolarHeat.MixedMass
+import PolarHeat.RadialModel
+import PolarHeat.Cosecant
+import PolarHeat.TrigDrops
+import PolarHeat.RowOrder
