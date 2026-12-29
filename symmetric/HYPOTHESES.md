@@ -12,6 +12,8 @@ A [segment](lean/PolarHeat/Segment.lean) has distances proportional to parameter
 
 ## Theorem 1.3, arbitrary flat tori
 
+[Torus.quotient](lean/PolarHeat/TorusTheorem.lean) constructs the Riemannian quotient and proves the result for its classical heat kernels. [Torus.classical](lean/PolarHeat/TorusClassical.lean) and the [identification theorem](lean/PolarHeat/HeatIdentify.lean) connect this statement to the metric construction below. The [ledger](MANIFOLD.md) tracks the separate question of transport to other realizations.
+
 [flat_complete](lean/PolarHeat/FlatFailure.lean) assumes exactly a finite-dimensional real inner product space, a discrete integer submodule and full lattice rank. The space is the metric quotient by the lattice. [FlatList](lean/PolarHeat/Blocks.lean) uses orthogonal integral splittings, with the empty sum allowed. Its three blocks have the Gram data of a line, A₂ and D₄ with arbitrary scales.
 
 * [FlatLaw.exists_intrinsic](lean/PolarHeat/FlatIntrinsic.lean) supplies a positive kernel and the positive rescaling relating it to the Gaussian periodization. [The kernel laws](lean/PolarHeat/FlatWalkKernel.lean) and [physical spectrum](lean/PolarHeat/FlatBandLaw.lean) make this a construction.

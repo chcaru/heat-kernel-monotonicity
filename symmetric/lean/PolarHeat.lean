@@ -642,3 +642,16 @@ import PolarHeat.TorusLift
 import PolarHeat.TorusDistance
 import PolarHeat.TorusSymmetry
 import PolarHeat.TorusRealization
+import PolarHeat.TorusGram
+import PolarHeat.TorusLaw
+import PolarHeat.TorusCell
+import PolarHeat.TorusVolume
+import PolarHeat.WaveAverage
+import PolarHeat.WaveConvolution
+import PolarHeat.WaveEquation
+import PolarHeat.ChartDifferential
+import PolarHeat.TorusTrace
+import PolarHeat.TorusEvolution
+import PolarHeat.ClosedStrip
+import PolarHeat.TorusClassical
+import PolarHeat.TorusTheorem
