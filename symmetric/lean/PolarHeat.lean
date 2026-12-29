@@ -398,3 +398,14 @@ import PolarHeat.FlatControl
 import PolarHeat.FlatIntrinsic
 import PolarHeat.Canonical
 import PolarHeat.FlatDichotomy
+import PolarHeat.SliceMotion
+import PolarHeat.EuclideanMotion
+import PolarHeat.FlatCompact
+import PolarHeat.FlatLabel
+import PolarHeat.FlatSlice
+import PolarHeat.RoundArc
+import PolarHeat.ParityCos
+import PolarHeat.RoundMotion
+import PolarHeat.RoundQuotient
+import PolarHeat.RootRestriction
+import PolarHeat.NarrowLock
