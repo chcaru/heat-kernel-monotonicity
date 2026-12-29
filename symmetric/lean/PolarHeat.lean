@@ -20,3 +20,15 @@ import PolarHeat.Contact
 import PolarHeat.Factor
 import PolarHeat.GaussianTrace
 import PolarHeat.SmallTimeFlat
+import PolarHeat.Segment
+import PolarHeat.Quotient
+import PolarHeat.FlatMetric
+import PolarHeat.Dual
+import PolarHeat.Wrap
+import PolarHeat.Mean
+import PolarHeat.Unfold
+import PolarHeat.Transform
+import PolarHeat.Poisson
+import PolarHeat.SpectralTrace
+import PolarHeat.Scale
+import PolarHeat.FlatNecessity
