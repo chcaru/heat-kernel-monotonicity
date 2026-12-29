@@ -597,3 +597,7 @@ import PolarHeat.StableAxes
 import PolarHeat.TransverseLoss
 import PolarHeat.AxisApproximation
 import PolarHeat.AxisAlternative
+import PolarHeat.PairAlternative
+import PolarHeat.InvariantSlope
+import PolarHeat.HeatLipschitz
+import PolarHeat.PairVelocity
