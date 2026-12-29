@@ -497,3 +497,11 @@ import PolarHeat.PeriodicFlux
 import PolarHeat.FluxTrace
 import PolarHeat.GreenIdentity
 import PolarHeat.OrthogonalTests
+import PolarHeat.LevelBounds
+import PolarHeat.TermwiseProjection
+import PolarHeat.TestIntegral
+import PolarHeat.PoleConcentration
+import PolarHeat.InitialProjection
+import PolarHeat.SpectralMinimum
+import PolarHeat.RootInvariance
+import PolarHeat.MetricBands
