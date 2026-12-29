@@ -55,3 +55,6 @@ import PolarHeat.Claw
 import PolarHeat.Leaves
 import PolarHeat.Checkerboard
 import PolarHeat.FlatProducts
+import PolarHeat.NoPlateau
+import PolarHeat.Peak
+import PolarHeat.FlatTheorem
