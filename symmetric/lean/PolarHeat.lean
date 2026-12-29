@@ -601,3 +601,7 @@ import PolarHeat.PairAlternative
 import PolarHeat.InvariantSlope
 import PolarHeat.HeatLipschitz
 import PolarHeat.PairVelocity
+import PolarHeat.DiagonalWeight
+import PolarHeat.ShortLower
+import PolarHeat.GlobalLower
+import PolarHeat.LocalBounds
