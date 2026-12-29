@@ -605,3 +605,7 @@ import PolarHeat.DiagonalWeight
 import PolarHeat.ShortLower
 import PolarHeat.GlobalLower
 import PolarHeat.LocalBounds
+import PolarHeat.MovingTail
+import PolarHeat.MovingLog
+import PolarHeat.MidpointSupport
+import PolarHeat.ExtendJoint
