@@ -34,7 +34,7 @@ def check_lean():
     modules = {p.relative_to(LEAN).with_suffix("").as_posix().replace("/", ".") for p in sources}
     umbrella = LEAN / "PolarHeat.lean"
     imports = re.findall(r"^import (PolarHeat\.\S+)$", umbrella.read_text(encoding="utf-8"), re.M)
-    require(len(imports) == len(modules) == 734 and set(imports) == modules, "Import inventory changed")
+    require(len(imports) == len(modules) == 751 and set(imports) == modules, "Import inventory changed")
     for src in [*sources, umbrella, LEAN / "ClassificationStatement.lean"]:
         bad = re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b",
                         src.read_text(encoding="utf-8"))
@@ -43,7 +43,7 @@ def check_lean():
     print(version.strip())
     require("version 4.32.2," in version, "Lean toolchain mismatch")
     print(run("lake", "build").strip().splitlines()[-1])
-    for script, n in [("Audit", 43), ("ClassificationStatement", 4)]:
+    for script, n in [("Audit", 47), ("ClassificationStatement", 4)]:
         out = run("lake", "env", "lean", script + ".lean")
         found = re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", out)
         require(len(found) == len({name for name, _ in found}) == n, out)
@@ -51,12 +51,12 @@ def check_lean():
             require(set(re.split(r",\s*", axioms)) == AXIOMS, name)
         if script == "Audit":
             loaded = re.findall(r"^imported (\S+)$", out, re.M)
-            require(set(loaded) == modules | {"PolarHeat"} and len(loaded) == 735, "Missing imports")
-            require("735 modules, 7950 declarations, 5596 theorem entries" in out and
-                    "72975 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
+            require(set(loaded) == modules | {"PolarHeat"} and len(loaded) == 752, "Missing imports")
+            require("752 modules, 8087 declarations, 5697 theorem entries" in out and
+                    "73475 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
         print("\n".join(line for line in out.splitlines() if not line.startswith("imported ")))
     result = run("lake", "env", "lean", "Dependencies.lean")
-    require(len(set(re.findall(r"^verified dependency .*", result, re.M))) == 133, result)
+    require(len(set(re.findall(r"^verified dependency .*", result, re.M))) == 150, result)
     print(result.strip())
 
 

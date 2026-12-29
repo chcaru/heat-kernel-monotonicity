@@ -45,3 +45,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.short_unique
 #print axioms PolarHeat.Riemann.Symmetric.smooth_symmetries
 #print axioms PolarHeat.Riemann.Symmetric.transitive
+#print axioms PolarHeat.Riemann.orthogonal_model
+#print axioms PolarHeat.Representation.finite_model
+#print axioms PolarHeat.Riemann.Signal.immersion
+#print axioms PolarHeat.Riemann.ProbabilityVolume.invariant
