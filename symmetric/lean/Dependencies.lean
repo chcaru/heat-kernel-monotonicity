@@ -47,3 +47,5 @@ run_cmd checkPath ``Riemann.Torus.quotient [``Riemann.Torus.Atlas.symmetric, ``R
 run_cmd checkPath ``Geometry.normal_exists [``Geometry.geodesic_family, ``Geometry.flow_exists, ``Geometry.post_smooth, ``Geometry.inverse_exists, ``Geometry.GeodesicFamily.invert, ``Geometry.spray_deriv, ``Geometry.Flow.tangents, ``Geometry.Flow.initial_derivative]
 run_cmd checkPath ``Geometry.Normal.eikonal_bound [``Geometry.Normal.cost_deriv, ``Geometry.Normal.variation, ``Geometry.Positive.cauchy]
 run_cmd checkPath ``Geometry.GeodesicFamily.boundary [``Geometry.GeodesicFamily.energy_variation, ``Geometry.GeodesicFamily.speed, ``Geometry.euler_lagrange, ``Geometry.conserved]
+run_cmd checkPath ``Riemann.Change.pullback [``Riemann.Change.differential, ``Riemann.mixed_distance, ``Riemann.isometry_smooth, ``Riemann.distance_coordinates, ``Riemann.local_minimal, ``Riemann.normal_lower, ``Riemann.normal_upper, ``Geometry.normal_exists, ``Geometry.Normal.eikonal_bound, ``Geometry.GeodesicFamily.boundary]
+run_cmd checkPath ``Riemann.Change.bijective [``Riemann.Change.left_inverse, ``Riemann.isometry_smooth]

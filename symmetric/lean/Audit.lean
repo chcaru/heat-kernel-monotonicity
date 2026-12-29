@@ -32,3 +32,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.GeodesicFamily.boundary
 #print axioms PolarHeat.Geometry.Normal.cost_deriv
 #print axioms PolarHeat.Geometry.Normal.eikonal_bound
+#print axioms PolarHeat.Riemann.local_minimal
+#print axioms PolarHeat.Riemann.isometry_smooth
+#print axioms PolarHeat.Riemann.Change.differential
+#print axioms PolarHeat.Riemann.Change.pullback
