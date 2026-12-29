@@ -341,3 +341,11 @@ import PolarHeat.OrbitCertificate
 import PolarHeat.E6Orbits
 import PolarHeat.E7Orbits
 import PolarHeat.E8Orbits
+import PolarHeat.CartanBasis
+import PolarHeat.CartanMove
+import PolarHeat.CartanRoots
+import PolarHeat.PositiveRepresentatives
+import PolarHeat.DiagramMass
+import PolarHeat.ExceptionalDecision
+import PolarHeat.ACases
+import PolarHeat.SignedCases
