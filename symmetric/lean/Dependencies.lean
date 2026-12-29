@@ -1,0 +1,35 @@
+import PolarHeat
+import Lean.Elab.Command
+
+open Lean
+
+/-- Require named proof dependencies to remain reachable from their entry
+points. Stop at library boundaries so this only tests the project graph. -/
+def checkPath (start : Name) (targets : List Name) : Elab.Command.CommandElabM Unit := do
+  let env ← getEnv
+  let mut todo := #[start]
+  let mut seen : NameSet := {}
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some idx := env.getModuleIdxFor? n | continue
+    if !(`PolarHeat).isPrefixOf env.header.moduleNames[idx.toNat]! then continue
+    let some info := env.checked.get.find? n | throwError "missing {n}"
+    match info with
+    | .thmInfo t => todo := todo ++ t.value.getUsedConstants
+    | .defnInfo v => todo := todo ++ v.value.getUsedConstants
+    | .opaqueInfo v => todo := todo ++ v.value.getUsedConstants
+    | _ => pure ()
+  for n in targets do
+    if !seen.contains n then throwError "missing path {start} -> {n}"
+    IO.println s!"verified dependency {start} -> {n}"
+
+open PolarHeat
+
+run_cmd checkPath ``flat_complete [``flat_late, ``flat_ray_rise, ``FlatLaw.classify, ``flat_canonical_failure]
+run_cmd checkPath ``SymmetricInputs.classify [``MetricRoots.central, ``polar_analysis, ``CoordinateHeat.radial, ``off_pole,
+   ``Spectrum.jet_decay, ``Background.necessary, ``PolarAnalysis.split,
+   ``BlockTheory.result, ``Face.LocalModel.first, ``Face.LocalModel.second]
+run_cmd checkPath ``BlockInputs.failure [``BlockTheory.failure, ``PolarAnalysis.late, ``Cartan.band]

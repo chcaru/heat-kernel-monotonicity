@@ -1,0 +1,57 @@
+/-
+Reader statements for paper 03. Inspect the hypotheses before using these
+results. Only the lattice case below is independent of the structural and
+analytic input for curved spaces.
+-/
+import PolarHeat
+
+open PolarHeat PolarHeat.PDE Filter
+open scoped Topology
+
+namespace ClassificationStatement
+
+variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] {X : Type} [MetricSpace X]
+
+/-- Positive times at which the kernel is nonincreasing on every shortest segment. -/
+def goodTimes (K : ℝ → X → X → ℝ) := {t | 0 < t ∧
+  ∀ γ : ℝ → X, (∀ a ∈ Set.Icc (0:ℝ) 1, ∀ b ∈ Set.Icc (0:ℝ) 1,
+    dist (γ a) (γ b) = |a-b| * dist (γ 0) (γ 1)) →
+    AntitoneOn (fun u => K t (γ 0) (γ u)) (Set.Icc (0:ℝ) 1)}
+
+def strict (K : ℝ → X → X → ℝ) :=
+  ∀ t : ℝ, 0 < t → ∀ γ : ℝ → X, Segment γ → 0 < dist (γ 0) (γ 1) →
+    StrictAntiOn (fun s => K t (γ 0) (γ s)) (Set.Icc (0:ℝ) 1)
+
+/-- The same segment works for every sufficiently large t. -/
+def rise (K : ℝ → X → X → ℝ) :=
+  ∃ γ : ℝ → X, Segment γ ∧ 0 < dist (γ 0) (γ 1) ∧ ∀ᶠ t in atTop,
+    ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun s => K t (γ 0) (γ s)) d 1
+
+theorem torus (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
+    (∃ K, Canonical (X := Flat L) K) ∧ ∀ K, Canonical (X := Flat L) K →
+      List.TFAE [¬BddAbove (goodTimes K), (goodTimes K).Infinite, FlatList L, strict K] ∧
+      (¬FlatList L → (goodTimes K).Finite ∧ rise K) := by
+  obtain ⟨e,h⟩ := flat_complete L
+  exact ⟨e,fun K hk => ⟨(h K hk).1,fun hn =>
+    ⟨((h K hk).2 hn).finite,((h K hk).2 hn).rise⟩⟩⟩
+
+variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
+    {g : MetricRoots X R L} [CompactSpace X]
+
+theorem general (h : SymmetricInputs g) :
+    (∃ K, Canonical (X := X) K) ∧ ∀ K, Canonical (X := X) K →
+      List.TFAE [¬BddAbove (goodTimes K), (goodTimes K).Infinite, SpaceList X, strict K] :=
+  h.classify
+
+theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
+    (nz : ∀ i, (R i).a ≠ 0) (a : RegularAnalysis X)
+    (K : ℝ → X → X → ℝ) (k : Canonical K) (hn : ¬c.Listed L) :
+    (goodTimes K).Finite ∧ rise K :=
+  ⟨(b.failure s nz a k hn).finite,(b.failure s nz a k hn).rise⟩
+
+#print axioms torus
+#print axioms general
+#print axioms excluded
+
+end ClassificationStatement
