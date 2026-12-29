@@ -574,3 +574,10 @@ import PolarHeat.CoordinateHeat
 import PolarHeat.LogRemainder
 import PolarHeat.GaussianInput
 import PolarHeat.RegularAnalysis
+import PolarHeat.JetInterpolation
+import PolarHeat.JetRates
+import PolarHeat.JetBarrier
+import PolarHeat.AbsoluteTrace
+import PolarHeat.JetDecay
+import PolarHeat.SheetJets
+import PolarHeat.SheetRegular
