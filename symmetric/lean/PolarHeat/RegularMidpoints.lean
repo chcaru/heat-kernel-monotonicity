@@ -2,6 +2,7 @@
 A regular endpoint lifts inside a period cell. Recover the scalar and half-time laws needed for cut comparisons.
 -/
 import PolarHeat.SheetRegular
+import PolarHeat.SourceBridge
 
 open Finset Real Filter
 open scoped Topology
@@ -63,28 +64,14 @@ interior to a minimizing geodesic. No derivative limit at a cut is used. -/
 structure BridgeInput (T : Transvection M) (μ : Measure X) (K : ℝ → X → X → ℝ)
     (σ : ℝ → ℝ) : Prop where
   weight : ∀ t, 0 < t → 0 < σ t
-  diff : ∀ x v w t, 0 < t → ∀ a, Differentiable ℝ
-    (fun s => K t a (pathIn T.chart x v w s))
-  joint : ∀ x v w t, 0 < t → Continuous
-    (fun p : ℝ × X => deriv (fun s => K t p.2 (pathIn T.chart x v w s)) p.1)
-  gradient : ∀ x v w, ∀ e : ℝ, 0 < e → ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ b,
-    |4*t * velocity K (pathIn T.chart x v w) t b| ≤
-      exp ((e - dist b (pathIn T.chart x v w 0) ^ 2) / (4*t))
   bounds : ∀ y, LocalBounds μ K σ T.pole y
   half : ∀ x v w, HalfDerivative K T.pole (pathIn T.chart x v w)
 
-omit [FiniteDimensional ℝ V] in
 lemma BridgeInput.estimates (b : BridgeInput T μ K σ) (p : LaplaceData μ K)
     (d : RadialMetric R T) (h : RegularSheets L R σ T K) :
     SheetEstimates M μ K σ T.pole T.chart := by
-  obtain ⟨a,D,B,r,e⟩ := p.estimates
-  refine ⟨T.mem,b.weight,?_,fun x v w => ⟨e.upper,b.gradient x v w⟩,b.bounds,b.half,
+  exact ⟨T.mem,b.weight,fun x v w => (p.path_estimates d x v w).1,
+    fun x v w => (p.path_estimates d x v w).2,b.bounds,b.half,
     fun _ => h.value d (p.canonical T.S M.joining)⟩
-  intro x v w
-  refine ⟨p.kernel.pos,?_,?_,b.diff x v w,b.joint x v w,?_⟩
-  · exact fun t ht a => (p.kernel.joint t ht).comp (continuous_const.prodMk continuous_id)
-  · exact fun t ht a => (p.kernel.joint t ht).comp (continuous_id.prodMk continuous_const)
-  · intro t ht a y
-    simpa only [add_halves] using p.kernel.law _ (half_pos ht) _ (half_pos ht) a y
 end
 end PolarHeat

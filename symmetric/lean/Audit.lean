@@ -12,3 +12,4 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Spectrum.jet_decay
 #print axioms PolarHeat.MetricRoots.central
 #print axioms PolarHeat.Face.LocalModel.second
+#print axioms PolarHeat.LaplaceData.path_estimates
