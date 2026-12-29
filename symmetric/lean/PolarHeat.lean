@@ -231,3 +231,17 @@ import PolarHeat.WeightMean
 import PolarHeat.WeightLog
 import PolarHeat.WeightGap
 import PolarHeat.FullA
+import PolarHeat.SignedCoordinates
+import PolarHeat.Parity
+import PolarHeat.HalfPeriods
+import PolarHeat.HalfBounds
+import PolarHeat.PeriodCases
+import PolarHeat.TurnFour
+import PolarHeat.FourRows
+import PolarHeat.SpinBasis
+import PolarHeat.SpinCompanion
+import PolarHeat.EvenGrid
+import PolarHeat.BlockRoots
+import PolarHeat.AllD4
+import PolarHeat.RankTwoGrid
+import PolarHeat.RankTwo
