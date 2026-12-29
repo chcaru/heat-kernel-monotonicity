@@ -245,3 +245,14 @@ import PolarHeat.BlockRoots
 import PolarHeat.AllD4
 import PolarHeat.RankTwoGrid
 import PolarHeat.RankTwo
+import PolarHeat.Foot
+import PolarHeat.FootRise
+import PolarHeat.OddPoint
+import PolarHeat.SignedFoot
+import PolarHeat.TypeAFoot
+import PolarHeat.SmallSlope
+import PolarHeat.WallSlope
+import PolarHeat.TypeASlope
+import PolarHeat.TripleCorrection
+import PolarHeat.TripleTotals
+import PolarHeat.SignedSlope
