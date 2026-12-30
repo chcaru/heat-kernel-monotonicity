@@ -64,6 +64,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Stratum.formula](lean/PolarHeat/FullStratum.lean) proves Lemma 11.1. The [product identity](lean/PolarHeat/PrincipalProduct.lean) separates the regular factor. [Invariance](lean/PolarHeat/WallPerpendicular.lean) and [integration by parts](lean/PolarHeat/WallMoment.lean) determine the Gaussian cross term. [The mixed derivative](lean/PolarHeat/ProductDrift.lean), [uniqueness](lean/PolarHeat/UniqueFace.lean) and the [contraction limit](lean/PolarHeat/FaceDerivativeLimit.lean) identify the derivative of the first correction.
 
+* [Slice.coroot_shift](lean/PolarHeat/SliceCoroot.lean) proves the integral displacement of flat logarithms under the connected stabilizer of an endpoint. The [normalizer induction](lean/PolarHeat/NormalizerInduction.lean) uses a [finite covering](lean/PolarHeat/LinkQuotient.lean) of a sphere in the moving space. In [rank at most one](lean/PolarHeat/RankOneSlice.lean), [a Jacobi field](lean/PolarHeat/IntegralNormal.lean) detects the reflecting root and its integer pairing. The same argument at the pole controls the action on all periods.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

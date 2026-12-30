@@ -166,3 +166,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.PolarQuotient.sphere_sections
 #print axioms PolarHeat.SymmetricPair.Slice.linear_adjust
 #print axioms PolarHeat.SymmetricPair.Slice.endpoint_adjust
+#print axioms PolarHeat.SymmetricPair.Slice.coroot_shift
+#print axioms PolarHeat.SymmetricPair.Slice.normalizer_induction
+#print axioms PolarHeat.SymmetricPair.Slice.singular_root
+#print axioms PolarHeat.SymmetricPair.Isotropy.finite_action
