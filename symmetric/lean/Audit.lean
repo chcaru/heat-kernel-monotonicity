@@ -157,3 +157,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Stratum.LocalData.initial_expansion
 #print axioms PolarHeat.Stratum.LocalData.core_expansion
 #print axioms PolarHeat.Stratum.LocalData.exterior_expansion
+#print axioms PolarHeat.Stratum.wall_moment
+#print axioms PolarHeat.Stratum.ProductGerm.drift_deriv
+#print axioms PolarHeat.Stratum.formula
+#print axioms PolarHeat.Riemann.Restricted.stratum
+#print axioms PolarHeat.Riemann.Restricted.coroot

@@ -118,6 +118,40 @@ theorem interior [ChartedSpace V X]
   have a := q.star_flow s k rfl
   exact ⟨a.interior,a.transport,a.interior_correction⟩
 
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite in
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- Lemma 11.1, including the C¹ remainder and the formula for b'(0). -/
+theorem stratum [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W}
+    (q : Riemann.Restricted V X Q (corootSpan Q)) :
+    Riemann.ForHeat V X (fun K =>
+      let G := fun t z => K t (q.expo 0) (q.expo (q.J.axis z))
+      ∀ a d, Stratum.Line Q a d → Stratum.Formula Q G a d) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => q.stratum s k rfl⟩
+
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- All time quantifiers for a Cartan presentation at coroot periods.
+The presentation is a geometric hypothesis, with no analytic inputs. -/
+theorem coroot [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W}
+    (q : Riemann.Restricted V X Q (corootSpan Q)) (c : Cartan Q) :
+    Riemann.ForHeat V X (fun K =>
+      Riemann.Equivalent K (c.Listed (corootSpan Q)) ∧
+        (¬c.Listed (corootSpan Q) → {t | Riemann.Good K t}.Finite ∧ Riemann.FixedRise K)) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => q.coroot s k c rfl⟩
+
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in
 /-- Theorem 1.1, sufficiency of the full product list. -/
@@ -149,6 +183,8 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms heat
 #print axioms walk
 #print axioms interior
+#print axioms stratum
+#print axioms coroot
 #print axioms positive
 #print axioms restricted
 #print axioms general
