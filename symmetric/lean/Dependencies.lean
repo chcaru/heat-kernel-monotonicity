@@ -110,3 +110,6 @@ run_cmd checkPath ``Stratum.cone_green [``Stratum.lip_integral, ``Stratum.W_deri
 run_cmd checkPath ``Stratum.LocalData.I_start [``Stratum.W_sqrt, ``Stratum.zoom, ``Stratum.gauss_moment]
 run_cmd checkPath ``Stratum.LocalData.I_time [``Stratum.cone_green, ``Stratum.LocalData.test_time, ``Stratum.Gauge.kernel_time, ``Stratum.compact_param]
 run_cmd checkPath ``Stratum.LocalData.transfer_expansion [``Stratum.LocalData.away_gain, ``Stratum.LocalData.budget, ``Stratum.LocalData.I_start, ``Stratum.LocalData.I_time, ``Stratum.LocalData.rate_deriv, ``Stratum.Transfer.expansion]
+run_cmd checkPath ``Stratum.symmetric_bound [``Stratum.chain_bound, ``Stratum.four_steps]
+run_cmd checkPath ``Stratum.convolution_expansion [``Stratum.trace2_deriv, ``Stratum.average_deriv, ``Stratum.average_even, ``Stratum.symmetric_bound, ``Stratum.integrated_remainder]
+run_cmd checkPath ``Stratum.Series.integrate [``Stratum.tail_cut_bound, ``Stratum.convolve_tail, ``Stratum.convolution_expansion, ``Stratum.trace2_local]
