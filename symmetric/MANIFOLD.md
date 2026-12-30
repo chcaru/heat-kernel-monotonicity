@@ -68,6 +68,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Orbit.realizes](lean/PolarHeat/PeriodCover.lean) constructs a compact connected finite topological cover for every intermediate lattice of finite index containing the coroots. [Comparisons add modulo coroots](lean/PolarHeat/JumpComposition.lean), the [cosets](lean/PolarHeat/CosetLabels.lean) label every fiber and the [lifted flat](lean/PolarHeat/LiftedFlat.lean) has exactly the chosen periods. [Deck homeomorphisms](lean/PolarHeat/OrbitDeck.lean) act transitively and [pole reflection](lean/PolarHeat/PanelReflection.lean) lifts. The application to the pure flat periods plus coroots is [Orbit.compact_lift](lean/PolarHeat/PeriodCover.lean).
 
+* [Restricted.period_cover](lean/PolarHeat/RestrictedPeriodCover.lean) realizes every finite-index intermediate lattice by a compact symmetric Riemannian covering in the specified coordinates. The construction [pulls back the tensor](lean/PolarHeat/LiftMetricTensor.lean), [compares path lengths](lean/PolarHeat/LengthComparison.lean), obtains a [uniform covering radius](lean/PolarHeat/UniformCover.lean) and [moves a pointed lift](lean/PolarHeat/MoveReflection.lean) to every point by homotopy lifting. The [derivative](lean/PolarHeat/LiftAtPoint.lean) is minus the identity.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

@@ -175,3 +175,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.Orbit.Panel.up_eq
 #print axioms PolarHeat.SymmetricPair.Orbit.Panel.deck
 #print axioms PolarHeat.SymmetricPair.Orbit.Panel.reflect_projects
+#print axioms PolarHeat.Riemann.Restricted.period_cover
+#print axioms PolarHeat.Riemann.Pullback.realize
+#print axioms PolarHeat.Riemann.Pullback.liftedMetric
+#print axioms PolarHeat.Riemann.SmoothCover.global
+#print axioms PolarHeat.Riemann.LocalCover.covering
