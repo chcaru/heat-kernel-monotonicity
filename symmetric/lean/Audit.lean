@@ -49,3 +49,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Representation.finite_model
 #print axioms PolarHeat.Riemann.Signal.immersion
 #print axioms PolarHeat.Riemann.ProbabilityVolume.invariant
+#print axioms PolarHeat.Riemann.Symmetric.exponential
+#print axioms PolarHeat.Representation.Full.bracket
+#print axioms PolarHeat.Riemann.Reflections.stabilizer
+#print axioms PolarHeat.Riemann.Reflections.P_surj
+#print axioms PolarHeat.Riemann.intrinsic_speed
