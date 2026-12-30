@@ -201,6 +201,31 @@ theorem product [ChartedSpace V X]
   exact ⟨W,inferInstance,inferInstance,inferInstance,J,inferInstance,Q,Λ,q,hx,
     s.kernel.1,fun _ _ k hi => h (q.sectors s k hi)⟩
 
+open Bundle Manifold in
+open scoped Manifold in
+/-- Full span suffices for a compact simply connected cover at coroot periods. -/
+theorem universal [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) (hc : Deck.curved Q = ⊤) :
+    ∃ (Y : Type) (_ : MetricSpace Y) (_ : ChartedSpace V Y)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,V) y)) (p : Y → X),
+      Riemann.Symmetric V Y ∧ Riemann.SmoothCover V p ∧ SimplyConnectedSpace Y ∧
+      Nonempty (Riemann.Restricted V Y Q (corootSpan Q)) := q.universal s hc
+
+open Bundle Manifold in
+open scoped Manifold in
+/-- Conditional manifold reduction. The premise concerns geometry alone. -/
+theorem blocks [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (h : ∀ {Y : Type} [MetricSpace Y] {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+      [FiniteDimensional ℝ W] {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W},
+      Riemann.Realizes Y Q Λ → Deck.RootConnected Q → Riemann.Irreducible Y ∧ Nonempty (Cartan Q)) :
+    Riemann.GlobalClaim V X ∧ Riemann.FiniteClaim V X :=
+  ⟨Riemann.global_of_blocks h,(Riemann.global_of_blocks h).finite⟩
+
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in
 /-- The time and fixed-geodesic claims for every Cartan presentation,
@@ -242,6 +267,8 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms coroot
 #print axioms separation
 #print axioms product
+#print axioms universal
+#print axioms blocks
 #print axioms cartan
 #print axioms positive
 #print axioms restricted
