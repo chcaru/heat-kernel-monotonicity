@@ -202,3 +202,8 @@ run_cmd checkPath ``Harmonic.Family.conjugate [``Harmonic.Family.recover, ``Harm
 run_cmd checkPath ``Harmonic.Family.minimum [``Harmonic.Polynomial.expansion]
 run_cmd checkPath ``Harmonic.Average.heat_coefficient [``Harmonic.Average.complex_test, ``Harmonic.ComplexEigen.smooth, ``Harmonic.Average.real_test, ``Harmonic.Average.coefficient, ``Harmonic.Average.projection]
 run_cmd checkPath ``Harmonic.Average.equal_conjugate_coefficients [``Harmonic.Average.complex_test, ``Harmonic.pair_star]
+run_cmd checkPath ``Harmonic.Average.total [``Harmonic.Average.lift_dist, ``Harmonic.Family.uniform, ``Harmonic.Average.finite_combinations]
+run_cmd checkPath ``Harmonic.Average.band_dimension [``Harmonic.Average.subspace_injective, ``Harmonic.Average.definite, ``Harmonic.Family.complete]
+run_cmd checkPath ``Harmonic.Diagonal.spectrum [``Harmonic.Diagonal.regular, ``Harmonic.Diagonal.failure, ``Harmonic.Diagonal.multiplier, ``Harmonic.Diagonal.bessel, ``Harmonic.DiscreteLevels.bound]
+run_cmd checkPath ``Harmonic.Average.operator_eq [``Harmonic.Diagonal.closure_core, ``Harmonic.Diagonal.expansion, ``Harmonic.Average.inclusion, ``Harmonic.Average.green_test, ``Harmonic.Average.test_classical, ``Harmonic.Average.twice_component, ``Harmonic.Average.inner_lift]
+run_cmd checkPath ``Harmonic.Average.operator_theorem [``Harmonic.Average.operator_eq, ``Harmonic.Average.operator_spectrum, ``Harmonic.Average.band_dimension, ``Harmonic.Diagonal.selfadjoint, ``Harmonic.Diagonal.spectrum, ``Harmonic.Diagonal.eigen, ``Harmonic.Average.total]

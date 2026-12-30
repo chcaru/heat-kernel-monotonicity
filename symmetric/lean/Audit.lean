@@ -330,3 +330,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.Family.minimum
 #print axioms PolarHeat.Harmonic.Average.heat_coefficient
 #print axioms PolarHeat.Harmonic.Average.equal_conjugate_coefficients
+#print axioms PolarHeat.Harmonic.Average.inner_lift
+#print axioms PolarHeat.Harmonic.Average.total
+#print axioms PolarHeat.Harmonic.Average.band_dimension
+#print axioms PolarHeat.Harmonic.Diagonal.expansion
+#print axioms PolarHeat.Harmonic.Diagonal.selfadjoint
+#print axioms PolarHeat.Harmonic.Diagonal.spectrum
+#print axioms PolarHeat.Harmonic.Average.green_test
+#print axioms PolarHeat.Harmonic.Average.operator_eq
+#print axioms PolarHeat.Harmonic.Average.operator_theorem
