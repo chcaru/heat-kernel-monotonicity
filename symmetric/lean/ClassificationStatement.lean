@@ -1592,6 +1592,119 @@ theorem whole_face [MeasurableSpace V] [BorelSpace V] (hs : SimplyConnectedSpace
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Stratum Real Geometry Module ClassicalType
+
+/-- Section 12, the logarithmic slope on a perpendicular edge, and the rational-part test. -/
+theorem first_amplitude (hs : SimplyConnectedSpace X) (a d : V)
+    (he : Line Q a d) (ho : ⟪a,d⟫ = 0) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let z := ∑ i ∈ varying Q a, ((Q i).m / 2 * ⟪(Q i).a,d⟫) * fSlope ⟪(Q i).a,a⟫
+    Tendsto (fun t => fderiv ℝ (G t) a d / G t a) (𝓝[>] 0) (𝓝 z) ∧
+      ∀ u v : ι → ℚ, (∀ i ∈ varying Q a, (u i:ℝ) = ⟪(Q i).a,a⟫) →
+        (∀ i ∈ varying Q a, (v i:ℝ) = (Q i).m / 2 * ⟪(Q i).a,d⟫) →
+        ∑ i ∈ varying Q a, v i / u i ≠ 0 → z ≠ 0 := by
+  dsimp only
+  rw [← he.log_value]
+  exact ⟨first_log (q.star_flow s k ((q.simply_iff s).mp hs)) he ho,he.rational_test⟩
+
+/-- The cancellation case, including the coefficient at every off-cut point,
+the shift and the first nonzero term in the tangential logarithmic derivative. -/
+theorem cancellation (hs : SimplyConnectedSpace X) {r : ℝ} {f : Fin 3 → V}
+    (hf : Chart r f) (hr : Rows Q (rescale r ∘ f) 2 0 1) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let x := point f 1 2
+    let d := direction f 1 2
+    (∀ y, ClassicalType.Star Q y → Riemann.correction Q G y =
+      14*π^2/r + transportSum Q y) ∧
+    Line Q x d ∧ ampSlope Q x d = 0 ∧ Stratum.shift Q x d = 0 ∧
+    (∃ (c : ℝ) (b : ℝ → ℝ), 0 < c ∧
+      Expansion (fun t s => scaledFace Q G x d t s / (c * amp Q (x+s • d))) (fun _ => 1) b ∧
+      deriv b 0 = (405/4 - 27*√3/4*π - 6*π^2) / r ∧ 0 < deriv b 0) ∧
+    Tendsto (fun t => (fderiv ℝ (G t) x d / G t x) / t)
+      (𝓝[>] (0:ℝ)) (𝓝 ((405/4 - 27*√3/4*π - 6*π^2) / r)) :=
+  q.cancellation s k hs hf hr
+
+end FlatCoordinates
+
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Stratum Real
+
+variable {n : ℕ} {r m : ℝ}
+
+/-- The type A edge of Section 4. -/
+theorem cyclic_short (hs : SimplyConnectedSpace X) {e : Fin n → V}
+    (a : TypeA.Family r m e Q) {i j : Fin n} (hij : i ≠ j) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let u := 1/((n:ℝ)-1)
+    let q := TypeA.point e i j
+    let d := TypeA.direction e j
+    let z := m * n * (((n:ℝ)-2)*fSlope u - fSlope (1-u)) / 2
+    (0 < ∑ k ∈ varying Q q, (Q k).m / 2 * ⟪(Q k).a,d⟫ / ⟪(Q k).a,q⟫) ∧ z < 0 ∧
+      Tendsto (fun t => fderiv ℝ (G t) q d / G t q) (𝓝[>] 0) (𝓝 z) :=
+  a.first_slope (q.star_flow s k ((q.simply_iff s).mp hs)) hij
+
+/-- The signed edge of Section 5, including the zero criterion. -/
+theorem signed_short (hs : SimplyConnectedSpace X) {f : Fin (n+1) → V} {l : ℝ}
+    (a : ClassicalType.Family r l 0 m f Q) (hn : 2 ≤ n) (hd : n = 3 → 0 < l) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let q := ClassicalType.point f 1 2
+    let d := ClassicalType.direction f 1 2
+    let z := (2*m*((n:ℝ)-3)+l)/2 * (2*fSlope (1/3) - fSlope (2/3))
+    Tendsto (fun t => fderiv ℝ (G t) q d / G t q) (𝓝[>] 0) (𝓝 z) ∧
+      (z = 0 ↔ n = 2 ∧ l = 2*m) :=
+  a.first_slope (q.star_flow s k ((q.simply_iff s).mp hs)) hn hd
+
+open Exceptional
+
+/-- The actual chord directions in Section 6. -/
+theorem exceptional_short (hs : SimplyConnectedSpace X) {a : Fin n → V}
+    (t : ESeries n) (d : Diagram r a) (h : Exceptional.Restricted r m a Q) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let T := t.table
+    let w := weights T a
+    let q := T.e.point w
+    let v := chord T w
+    let z := ((T.e.c:ℝ)*T.e.b)⁻¹ * (m * earlySum T.e T.roots / 2)
+    (∑ i ∈ varying Q q, ⟪(Q i).a,v⟫ / ⟪(Q i).a,q⟫) = rationalRoots T ∧
+      z ≠ 0 ∧ Tendsto (fun t => fderiv ℝ (G t) q v / G t q) (𝓝[>] 0) (𝓝 z) :=
+  ⟨t.certified.rational_value d h,t.certified.first_slope d h
+    (q.star_flow s k ((q.simply_iff s).mp hs))⟩
+
+omit q s k in
+theorem exceptional_rational : rationalRoots E6 = -125/12 ∧ rationalRoots E7 = 351/20 ∧
+    rationalRoots E8 = -1312/105 := rational_values
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1676,6 +1789,12 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms first_amplitude
+#print axioms cancellation
+#print axioms cyclic_short
+#print axioms signed_short
+#print axioms exceptional_short
+#print axioms exceptional_rational
 #print axioms whole_face
 #print axioms off_coefficient
 #print axioms varadhan
