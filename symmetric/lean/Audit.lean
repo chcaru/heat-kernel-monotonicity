@@ -260,3 +260,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Dynkin.Simplex.family
 #print axioms PolarHeat.Dynkin.Steps.data
 #print axioms PolarHeat.Dynkin.Equiaxial.once
+#print axioms PolarHeat.SymmetricPair.StringStep.comparison
+#print axioms PolarHeat.SymmetricPair.tie
+#print axioms PolarHeat.Riemann.Realizes.entry
+#print axioms PolarHeat.Riemann.manifold_classification
+#print axioms PolarHeat.Riemann.Symmetric.excluded
+#print axioms PolarHeat.Riemann.Symmetric.classification
+#print axioms PolarHeat.Riemann.cartan_problem

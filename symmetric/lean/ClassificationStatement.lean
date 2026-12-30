@@ -1,7 +1,7 @@
 /-
-Reader statements for paper 03. Inspect the hypotheses before using these
-results. Both lattice results are independent of the structural and analytic
-input for curved spaces.
+Reader statements for paper 03. Start with manifold, classical, general,
+excluded and torus_classical. The conditional reductions are kept separately
+for readers following the stages of the proof.
 -/
 import PolarHeat
 
@@ -41,6 +41,58 @@ See PaperClaims for the quantification over all isometric symmetric realizations
 including existence, and PaperQuantifiers for the complete geodesic. -/
 theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
     Riemann.TorusClaim V L := Riemann.torus_all L
+
+section ManifoldDomain
+open Bundle Manifold MeasureTheory
+open scoped Manifold
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorems 1.1, 1.2, 12.1. Existence and universal quantification over
+classical kernels on the Borel space are part of these claims. -/
+theorem manifold :
+    Riemann.GlobalClaim V X ∧ Riemann.IrreducibleClaim V X ∧ Riemann.FiniteClaim V X :=
+  Riemann.manifold_classification
+
+/-- Theorem 1.1 with both time quantifiers written out, and Theorem 12.1. -/
+theorem classical [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric V X)
+    {μ : Measure X} {K : ℝ → X → X → ℝ} (k : Riemann.HeatKernel V μ K) :
+    List.TFAE [∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ ∀ n, t n ∈ goodTimes K,
+      strict K, Riemann.Listed X,
+      ∃ t : ℕ → ℝ, Function.Injective t ∧ ∀ n, t n ∈ goodTimes K] ∧
+    (¬Riemann.Listed X → (goodTimes K).Finite) :=
+  ⟨s.classification k,(s.classification k).finite⟩
+
+/-- The classification for the canonical metric kernel, including existence. -/
+theorem general (s : Riemann.Symmetric V X) :
+    (∃ K, Canonical (X := X) K) ∧ ∀ K, Canonical (X := X) K →
+      List.TFAE [¬BddAbove (goodTimes K), (goodTimes K).Infinite, Riemann.Listed X, strict K] := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  obtain ⟨μ,K,k⟩ := s.kernel.1
+  refine ⟨⟨K,s.canonical k⟩,?_⟩
+  intro L h
+  obtain ⟨ν,l⟩ := (s.canonical_iff L).mp h
+  have a := s.classification l
+  tfae_have 1 ↔ 2 := Riemann.late_iff.symm.trans ((List.TFAE.out a 0 3).trans Riemann.infinitely_iff)
+  tfae_have 2 ↔ 3 := Riemann.infinitely_iff.symm.trans (List.TFAE.out a 3 2)
+  tfae_have 3 ↔ 4 := List.TFAE.out a 2 1
+  tfae_finish
+
+/-- Theorem 1.2 in the given geometry. The same complete geodesic works
+at every time past a single threshold. No choice of root coordinates is needed. -/
+theorem excluded (s : Riemann.Symmetric V X) (i : Riemann.Irreducible X)
+    (K : ℝ → X → X → ℝ) (k : Canonical K) (hn : ¬Riemann.Listed X) :
+    (goodTimes K).Finite ∧ ∃ γ : ℝ → X, Riemann.Geodesic (dist (γ 0) (γ 1)) γ ∧
+      Segment γ ∧ 0 < dist (γ 0) (γ 1) ∧
+      ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, T ≤ t → ∃ d : ℝ, 0 < d ∧
+        HasDerivAt (fun u => K t (γ 0) (γ u)) d 1 := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  obtain ⟨μ,h⟩ := (s.canonical_iff K).mp k
+  exact s.excluded h i hn
+
+end ManifoldDomain
 
 open Bundle Manifold in
 open scoped Manifold in
@@ -268,12 +320,12 @@ theorem cartan [ChartedSpace V X]
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
-theorem general (h : SymmetricInputs g) :
+theorem general_conditional (h : SymmetricInputs g) :
     (∃ K, Canonical (X := X) K) ∧ ∀ K, Canonical (X := X) K →
       List.TFAE [¬BddAbove (goodTimes K), (goodTimes K).Infinite, SpaceList X, strict K] :=
   h.classify
 
-theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
+theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
     (nz : ∀ i, (R i).a ≠ 0) (a : RegularAnalysis X)
     (K : ℝ → X → X → ℝ) (k : Canonical K) (hn : ¬c.Listed L) :
     (goodTimes K).Finite ∧ rise K :=
@@ -296,6 +348,10 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms cartan
 #print axioms positive
 #print axioms restricted
+#print axioms general_conditional
+#print axioms excluded_conditional
+#print axioms manifold
+#print axioms classical
 #print axioms general
 #print axioms excluded
 
