@@ -46,6 +46,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Reflections.bridge](lean/PolarHeat/IntrinsicBridge.lean) proves the midpoint and moving-source estimates on every constructed maximal flat. [LogControl.speed](lean/PolarHeat/LogSpeedComparison.lean) compares radial logarithmic derivatives at two times. Together with the diagonal normalization, this suffices for [the extension to minimizing midpoints](lean/PolarHeat/DiagonalBridge.lean).
 
+* [Reflections.off_expansion](lean/PolarHeat/GeometricExpansion.lean) proves off-cut expansions of arbitrary time order, with value, first and mixed spatial errors relative to the Gaussian near every open-cell point. A [single normal chart](lean/PolarHeat/CellWindow.lean) covers the whole minimizing ray segment. The [extra length](lean/PolarHeat/DetourGap.lean) away from this arc gives a [uniform Gaussian penalty](lean/PolarHeat/CutoffPenalty.lean) in the heat equation comparison. The expansion records the transport coefficients and fixes the normalization by the diagonal limit.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
