@@ -1008,6 +1008,55 @@ theorem midpoint_hessian (hi : ArbitrarilyLate K)
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+open Module Real
+
+/-- §8. Near every point of the open cell, the relative remainder is
+uniformly O(t) in value, first derivative and second derivative. -/
+theorem off_cut :
+    ∃ c : ℝ, 0 < c ∧
+    Tendsto (fun t => t^((finrank ℝ E : ℝ)/2) * K t (q.expo 0) (q.expo 0))
+      (𝓝[>] (0:ℝ)) (𝓝 c) ∧
+    ∀ x : V, InCell Λ x → Single Λ x →
+      ∃ C : ℝ, 0 < C ∧ ∃ U ∈ 𝓝 x, IsOpen U ∧ ∃ H : ℝ → V → ℝ,
+        ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ y ∈ U,
+          K t (q.expo 0) (q.expo (q.J.axis y)) =
+            c * t ^ (-(finrank ℝ E : ℝ)/2) * exp (-‖y‖^2 / (4*t)) * amp Q y * (1 + H t y) ∧
+          ContDiffAt ℝ 2 (H t) y ∧ |H t y| + ‖fderiv ℝ (H t) y‖ +
+            ‖fderiv ℝ (fderiv ℝ (H t)) y‖ ≤ C * t :=
+  q.relative_off_cut s k
+
+/-- §8, regular branch at the midpoint. These are limits after
+subtracting the singular terms in the logarithmic derivatives and
+in the normalized mixed derivative. -/
+theorem branch_rate (hi : InCell Λ (mid z)) (hu : Single Λ (mid z))
+    (hz : CentralValues Q z) :
+    let G := fun t (w : V) => K t (q.expo 0) (q.expo (q.J.axis w))
+    (∀ v, Tendsto (fun t => (fderiv ℝ (log ∘ G t) (mid z) v + ⟪v,z⟫/(4*t) -
+      ⟪curvature Q z,v⟫)/t) (𝓝[>] (0:ℝ)) (𝓝 (D v (correction Q G) (mid z)))) ∧
+    (∀ u v, Tendsto (fun t => second (log ∘ G t) (mid z) u v + ⟪u,v⟫/(2*t))
+      (𝓝[>] (0:ℝ)) (𝓝 (second (logAmp Q) (mid z) u v))) ∧
+    ∀ v, ⟪v,z⟫ = 0 → Tendsto (fun t => second (G t) (mid z) v z / G t (mid z) +
+      ‖z‖^2/(4*t) * ⟪curvature Q z,v⟫) (𝓝[>] (0:ℝ))
+      (𝓝 (second (logAmp Q) (mid z) v z + ⟪curvature Q z,v⟫ * ⟪curvature Q z,z⟫ -
+        ‖z‖^2/4 * D v (correction Q G) (mid z))) :=
+  q.branch_rate s k hi hu hz
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1092,6 +1141,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms off_cut
+#print axioms branch_rate
 #print axioms midpoint_scalars
 #print axioms midpoint_hessian
 #print axioms finite_cover

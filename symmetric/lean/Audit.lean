@@ -615,3 +615,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.midpoint_normal
 #print axioms PolarHeat.Riemann.Restricted.midpoint
 #print axioms PolarHeat.Riemann.Restricted.midpoint_hessian
+#print axioms PolarHeat.Riemann.InteriorAt.tail_hessian
+#print axioms PolarHeat.Riemann.InteriorAt.relative_limit
+#print axioms PolarHeat.Riemann.Spatial.Limit.bound
+#print axioms PolarHeat.Riemann.InteriorAt.uniform
+#print axioms PolarHeat.Riemann.Restricted.half_dimension
+#print axioms PolarHeat.Riemann.Restricted.relative_off_cut
+#print axioms PolarHeat.Riemann.InteriorAt.log_spatial
+#print axioms PolarHeat.Riemann.InteriorAt.log_one
+#print axioms PolarHeat.Riemann.InteriorAt.log_two
+#print axioms PolarHeat.Riemann.InteriorAt.mixed_rate
+#print axioms PolarHeat.Riemann.Restricted.flat_facts
+#print axioms PolarHeat.Riemann.Restricted.branch_rate

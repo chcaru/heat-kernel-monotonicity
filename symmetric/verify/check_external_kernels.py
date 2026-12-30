@@ -119,7 +119,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
             require({x.strip() for x in deps.split(",")} <= ALLOWED, f"Unexpected axiom in {n}")
         names.update(expected)
         print(f"{file.name}: {len(expected)} statements")
-    require(modules == ["ClassificationStatement"] and len(names) == 66, "Unexpected reader statement counts")
+    require(modules == ["ClassificationStatement"] and len(names) == 68, "Unexpected reader statement counts")
     imports = ["PolarHeat", *modules]
     root = folder / (ROOT + ".lean")
     root.write_text("".join(f"import {m}\n" for m in imports), encoding="utf-8")
@@ -127,7 +127,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     audit = (LEAN / "Audit.lean").read_text(encoding="utf-8")
     names.update(re.findall(r"^#print axioms (\S+)$", audit, re.M))
-    require(len(names) == 679 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 693 and TARGET in names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -145,11 +145,11 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     lines = log.splitlines()
     require(p.returncode == 0 and len(lines) == 4 and lines[0] ==
-            "Selected 2348 project modules, 18320 declarations", "Export failed or module census changed")
+            "Selected 2367 project modules, 18375 declarations", "Export failed or module census changed")
     readers = re.fullmatch(r"Selected 1 reader modules, (\d+) declarations", lines[1])
     counts = re.fullmatch(r"Exporting (\d+) safe declarations, excluding (\d+) runtime companions", lines[2])
     require(readers and counts and int(readers[1]) >= 4 and
-            sum(map(int, counts.groups())) == 18320 + int(readers[1]), "Export count mismatch")
+            sum(map(int, counts.groups())) == 18375 + int(readers[1]), "Export count mismatch")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
     require(final is not None and int(final[1]) >= int(counts[1]), "Missing export total")
     with data.open("rb") as src:

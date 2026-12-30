@@ -158,6 +158,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8, midpoint lemma. Reader `midpoint_hessian` extends the mixed Hessian identity to all positive times from an unbounded sequence of good times. Reader `midpoint_scalars` only assumes infinitely many distinct good times. [BisectorExpansion](lean/PolarHeat/BisectorExpansion.lean) needs exactly the two nearest periods, with no shortest-outside-subgroup condition. [ManifoldBisector](lean/PolarHeat/ManifoldBisector.lean) uses the compact cover and treats the purely Euclidean case. [BlockCurvature](lean/PolarHeat/BlockCurvature.lean) proves scalarity from reflection invariance and [MidpointScalars](lean/PolarHeat/MidpointScalars.lean) includes the positive component formula and the flat scalar zero.
 
+* §8. Reader `off_cut` gives the relative O(t) estimate on one open neighborhood in value, gradient norm and Hessian operator norm, using the actual manifold dimension and diagonal normalization. [InteriorHessian](lean/PolarHeat/InteriorHessian.lean) through [RelativeC2](lean/PolarHeat/RelativeC2.lean) control the error jointly in position and time. Reader `branch_rate` gives the first correction in the logarithmic gradient, the finite term of the logarithmic Hessian and the normalized mixed limit. See [ManifoldOffCut](lean/PolarHeat/ManifoldOffCut.lean) and [ManifoldBranchRate](lean/PolarHeat/ManifoldBranchRate.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
