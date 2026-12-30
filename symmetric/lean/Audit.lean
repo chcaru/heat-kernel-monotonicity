@@ -241,3 +241,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Dynkin.Prong.exceptional
 #print axioms PolarHeat.Dynkin.Prong.in_orbit
 #print axioms PolarHeat.Dynkin.Prong.orbit_mem
+#print axioms PolarHeat.Dynkin.Grid.rank_two
+#print axioms PolarHeat.Dynkin.Grid.Hex.cartan
+#print axioms PolarHeat.Dynkin.Grid.F4.middle
+#print axioms PolarHeat.Dynkin.Grid.F4.construct
+#print axioms PolarHeat.Dynkin.Grid.Model.sum
+#print axioms PolarHeat.Dynkin.Grid.Model.uniform
+#print axioms PolarHeat.Dynkin.Grid.A2.verified
+#print axioms PolarHeat.Dynkin.Grid.G2.verified
+#print axioms PolarHeat.Dynkin.Grid.F4.verified
