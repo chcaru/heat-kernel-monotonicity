@@ -399,6 +399,21 @@ theorem alcove [ChartedSpace V X]
           Riemann.BisectorLaws Λ (q.expo ∘ q.J.axis) f h) :=
   ⟨q.chambers s,q.bisectors s⟩
 
+open Bundle Manifold in
+open scoped Manifold in
+/-- Global forms in §2. The covering projection is part of the marking. -/
+theorem quotients [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) :
+    ∃ (R : Riemann.Reflections V X)
+      (d : Riemann.CentralAction Q Λ (q.expo ∘ q.J.axis) R.s), q.Forms R d := by
+  obtain ⟨R⟩ := s.reflections
+  obtain ⟨d⟩ := q.central_action s R
+  exact ⟨R,d,q.forms s R d⟩
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -483,6 +498,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms quotients
 #print axioms alcove
 #print axioms restriction
 #print axioms spectrum

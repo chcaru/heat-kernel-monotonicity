@@ -1931,3 +1931,13 @@ import PolarHeat.CentralRealization
 import PolarHeat.IntrinsicCorootIff
 import PolarHeat.FullCentralLattice
 import PolarHeat.IntermediateQuotient
+import PolarHeat.CentralSubgroups
+import PolarHeat.FiniteCenter
+import PolarHeat.OrbitDetection
+import PolarHeat.NonreducedCenter
+import PolarHeat.CentralDegree
+import PolarHeat.LocalSmoothness
+import PolarHeat.CoverSmoothness
+import PolarHeat.MarkedForm
+import PolarHeat.MarkedClassification
+import PolarHeat.GlobalForms

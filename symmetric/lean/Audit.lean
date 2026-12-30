@@ -371,3 +371,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.intermediate
 #print axioms PolarHeat.Riemann.Restricted.simply_iff
 #print axioms PolarHeat.Harmonic.Alcove.discrete_full
+#print axioms PolarHeat.Riemann.Restricted.forms
+#print axioms PolarHeat.Riemann.Restricted.marked
+#print axioms PolarHeat.Harmonic.Alcove.nonreduced
+#print axioms PolarHeat.Riemann.LocalCover.local_data
