@@ -118,3 +118,4 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.radial_laplacian
 #print axioms PolarHeat.Riemann.Symmetric.polar_order
 #print axioms PolarHeat.Riemann.Symmetric.rising_interval
+#print axioms PolarHeat.Riemann.Reflections.bridge

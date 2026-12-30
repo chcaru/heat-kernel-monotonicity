@@ -78,7 +78,7 @@ lemma weight_half (p : LaplaceData μ K) (S : Symmetries X) (j : Joined X)
 /-- A uniform Gaussian lower bound with the sharp exponential constant,
 also for pairs on the cut locus. -/
 theorem lower_all (p : LaplaceData μ K) (D : RadialMetric R T)
-    (g : GaussianInput T K) (hk : Bridge.Semigroup μ K c) :
+    (g : DiagonalValue T K) (hk : Bridge.Semigroup μ K c) :
     Lower K (diagWeight K T.pole) := by
   obtain ⟨ρ,hρ,h⟩ := near_lower p T.S M.joining T.pole
   have aux (n : ℕ) : LowerRange K (diagWeight K T.pole) ((3/2)^n*ρ) := by

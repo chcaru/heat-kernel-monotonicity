@@ -40,7 +40,7 @@ lemma Lower.half (h : Lower K σ)
     (exp_pos _).le) (hp _ (half_pos ht) _ _).le)
 
 theorem local_bounds (p : LaplaceData μ K) (D : RadialMetric R T)
-    (g : GaussianInput T K) (hl : Lower K (diagWeight K T.pole)) (a x : X) :
+    (g : DiagonalValue T K) (hl : Lower K (diagWeight K T.pole)) (a x : X) :
     LocalBounds μ K (diagWeight K T.pole) a x := by
   obtain ⟨U,hU,hu⟩ := ball_lower p g
   obtain ⟨A,hA,ha⟩ := hl.half (fun t ht => weight_half p T.S M.joining t ht _) p.kernel.pos

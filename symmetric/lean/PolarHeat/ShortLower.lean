@@ -5,6 +5,7 @@ import PolarHeat.LocalMass
 import PolarHeat.DiagonalWeight
 import PolarHeat.GaussianInput
 import PolarHeat.BridgeTail
+import PolarHeat.BridgeControls
 
 open Finset Real Filter
 open scoped Topology
@@ -37,10 +38,11 @@ def BallLower (μ : Measure X) (σ : ℝ → ℝ) : Prop :=
   ∃ U > (0:ℝ), ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ x : X,
     U * σ t ≤ μ.real (ball x (sqrt t))
 
-lemma ball_lower (p : LaplaceData μ K) (g : GaussianInput T K) :
+omit [InnerProductSpace ℝ V] in
+lemma ball_lower (p : LaplaceData μ K) (g : DiagonalValue T K) :
     BallLower μ (diagWeight K T.pole) := by
   obtain ⟨a,D,B,r,e⟩ := p.estimates
-  obtain ⟨d,A,hA,hg⟩ := g.diagonal
+  obtain ⟨d,A,hA,hg⟩ := g
   have he (t) (ht : 0 < t) : K t a a = K t T.pole T.pole :=
     le_antisymm (diag_bound p T.S M.joining ht _ _ _) (diag_bound p T.S M.joining ht _ _ _)
   have hg' : Tendsto (fun t : ℝ => t^d * K t a a) (𝓝[>] 0) (𝓝 A) := by

@@ -976,3 +976,6 @@ import PolarHeat.IntrinsicPolarAnalysis
 import PolarHeat.ClassicalGeodesic
 import PolarHeat.BadInterval
 import PolarHeat.IntrinsicOrder
+import PolarHeat.BridgeControls
+import PolarHeat.LogSpeedComparison
+import PolarHeat.IntrinsicBridge

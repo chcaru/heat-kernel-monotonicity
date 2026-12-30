@@ -44,6 +44,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 * [Symmetric.polar](lean/PolarHeat/IntrinsicPolarAnalysis.lean) constructs coordinates with `PolarAnalysis` and `PolarData` for every classical kernel. [The intrinsic Laplacian formula](lean/PolarHeat/PolarLaplacian.lean) is proved for twice differentiable invariant functions using the [angular velocity](lean/PolarHeat/AngularVelocity.lean) and [root Hessian](lean/PolarHeat/RootHessian.lean). Its application gives the [radial heat equation](lean/PolarHeat/ClassicalPolar.lean) without assuming a divergence formula in orbit coordinates.
 * [Symmetric.fixed](lean/PolarHeat/ClassicalGeodesic.lean) replaces any late segment witness by a complete geodesic preserving the endpoint derivative. [Symmetric.rising_interval](lean/PolarHeat/BadInterval.lean) gives an open interval of positive derivatives at each bad time.
 
+* [Reflections.bridge](lean/PolarHeat/IntrinsicBridge.lean) proves the midpoint and moving-source estimates on every constructed maximal flat. [LogControl.speed](lean/PolarHeat/LogSpeedComparison.lean) compares radial logarithmic derivatives at two times. Together with the diagonal normalization, this suffices for [the extension to minimizing midpoints](lean/PolarHeat/DiagonalBridge.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

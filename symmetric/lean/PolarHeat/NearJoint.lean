@@ -5,6 +5,7 @@ import PolarHeat.LogSpeed
 import PolarHeat.DiagonalGradient
 import PolarHeat.JointDeriv
 import PolarHeat.MovingLog
+import PolarHeat.BridgeControls
 
 open Finset Real Filter
 open scoped Topology
@@ -50,13 +51,13 @@ lemma short_value {o : X} {D B : ℝ} (h : Walk.Estimates K o D B r)
   exact mul_le_mul_of_nonneg_left (h₂ _ _ ha) h₃.le
 
 lemma speed_limit (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm R L)
-    (d : DiagonalExtension (onFlat T K))
+    (d : SpeedComparison (onFlat T K))
     (k : Bridge.Semigroup μ K c) (hc : Continuous c) {B : ℝ} (hB : 0 ≤ B)
     (hb : ∀ s r, dist (c (s+r)) (c s) ≤ B * |r|) :
     ∃ ρ > (0:ℝ), ∀ a : X, dist a (c 0) < ρ → ∃ e : ℝ,
       Tendsto (fun z : ℝ × ℝ × X => logSpeed K c z.1 z.2.1 z.2.2)
         (𝓝[>] (0:ℝ) ×ˢ 𝓝 ((0:ℝ),a)) (𝓝 e) := by
-  obtain ⟨ρ,hρ,hh⟩ := d.difference
+  obtain ⟨ρ,hρ,hh⟩ := d
   refine ⟨ρ,hρ,?_⟩
   intro a ha
   refine joint_cauchy (y := ((0:ℝ),a)) (g := fun t (z : ℝ × X) => logSpeed K c t z.1 z.2)
@@ -75,7 +76,7 @@ lemma speed_limit (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm
   exact (logSpeed_step (a := z.2) (s := z.1) (r := ρ) (m := m) p D q k hc hb ht.1 hu.1 (hd _ ht _ hu) hz).trans_lt hm'
 
 theorem near_joint (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm R L)
-    (d : DiagonalExtension (onFlat T K))
+    (d : SpeedComparison (onFlat T K))
     (k : Bridge.Semigroup μ K c) (hc : Continuous c) {B : ℝ} (hB : 0 ≤ B)
     (hb : ∀ s r, dist (c (s+r)) (c s) ≤ B * |r|) :
     ∃ ρ > (0:ℝ), ∀ a, dist a (c 0) < ρ → JointLaw K c a := by

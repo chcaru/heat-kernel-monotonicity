@@ -25,8 +25,8 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 variable {K : ℝ → X → X → ℝ} [MeasurableSpace X] [BorelSpace X]
     {μ : Measure X} [IsProbabilityMeasure μ] [CompactSpace X] [FiniteDimensional ℝ V]
 
-theorem LaplaceData.bridge (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm R L)
-    (g : GaussianInput T K) : BridgeInput T μ K (diagWeight K T.pole) := by
+theorem LaplaceData.spatial_bridge (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm R L)
+    (g : DiagonalValue T K) (d : SpeedComparison (onFlat T K)) : BridgeInput T μ K (diagWeight K T.pole) := by
   have h := lower_all p D g (p.path_estimates D 0 0 0).1
   refine ⟨fun t ht => (weight_size p T.S M.joining ht _).1,local_bounds p D g h _,?_⟩
   intro x v w
@@ -37,10 +37,14 @@ theorem LaplaceData.bridge (p : LaplaceData μ K) (D : RadialMetric R T) (q : Ce
     refine (M.short T.mem _ _).trans_eq ?_
     rw [show x + (s+t) • v - w - (x + s • v - w) = t • v by module,norm_smul,
       Real.norm_eq_abs,mul_comm]
-  obtain ⟨ρ,hρ,hn⟩ := near_joint p D q g.localLog k hc (norm_nonneg v) hb
+  obtain ⟨ρ,hρ,hn⟩ := near_joint p D q d k hc (norm_nonneg v) hb
   refine extend_joint T.S M.joining k u ?_ h hρ hn _
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact weight_size p T.S M.joining ht _
+
+theorem LaplaceData.bridge (p : LaplaceData μ K) (D : RadialMetric R T) (q : CentralForm R L)
+    (g : GaussianInput T K) : BridgeInput T μ K (diagWeight K T.pole) :=
+  p.spatial_bridge D q g.diagonal g.localLog.difference
 
 end
 end PolarHeat
