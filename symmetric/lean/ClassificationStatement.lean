@@ -659,6 +659,82 @@ theorem signed_gradient {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ
 
 end SignedGradient
 
+section SignedTests
+open Bundle Manifold MeasureTheory Riemann ClassicalType
+open scoped ContDiff Manifold
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+open ClassicalType.Band
+
+/-- §5 classification including the independent edge and second-layer tests. -/
+theorem signed_tests {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V}
+    {n : ℕ} {f : Fin (n+1) → V} {r u l m : ℝ} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (h : ClassicalType.Family r u l m f Q) :
+    Riemann.Equivalent K (ClassicalType.Listed f u l Λ) ∧
+      (¬ClassicalType.Listed f u l Λ → {t | Riemann.Good K t}.Finite ∧ Riemann.FixedRise K) :=
+  q.signed_classification s k h
+
+theorem signed_tie {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V}
+    {f : Fin (2+1) → V} {r u m : ℝ}
+    (q : Restricted E X Q (even f)) (h : ClassicalType.Family r u 0 m f Q)
+    (he : vectorPrice 2 m u = halfPrice 2 m u) :
+    m = 1 ∧ u = 3 ∧
+    ∃ (τ : Type) (D : Spectrum V τ),
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      D.First (Harmonic.rate (ClassicalType.minimum 2 r 1 3)) ∧
+      D.layer (Harmonic.rate (ClassicalType.minimum 2 r 1 3)) =
+        (84:ℝ) • Band.product (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) +
+        (44:ℝ) • unitVector (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) ∧
+      HasDerivAt (fun v => D.layer (Harmonic.rate (ClassicalType.minimum 2 r 1 3))
+        (track f 1 2 v)) ((63-66)*Real.pi*√3/2) (1/3) := by
+  obtain ⟨rfl,rfl⟩ := q.B_tie s h he
+  haveI := s.compact
+  obtain ⟨g,_⟩ := q.presentation s
+  haveI := g.discrete
+  haveI := g.full
+  obtain ⟨τ,D,law,h₀,hp⟩ := q.bands s k
+  exact ⟨rfl,rfl,τ,D,hp,law.first (weights h).attained.lower,
+    grassmannian_level h law h₀,tied_derivative h law h₀⟩
+
+theorem signed_four {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V}
+    {f : Fin (3+1) → V} {r l m : ℝ}
+    (q : Restricted E X Q (half f)) (h : ClassicalType.Family r 0 l m f Q) (hl : 0 < l) :
+    let a := Harmonic.rate (mixedCost 3 r 0 l m)
+    let b := Harmonic.rate (doubled 3 r 0 l m)
+    ∃ (τ : Type) (D : Spectrum V τ),
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      TypeA.Leading D (mixedCost 3 r 0 l m) (mixedSum r f) ∧
+      (∀ d, d < b → (∀ x, D.layer d x = D.layer d 0) ∨ d = a) ∧
+      Full.VanishBefore D (Full.center f) b ∧
+      (∃ u v w : ℝ, 0 < u ∧ 0 ≤ v ∧ ∀ x, D.layer b x =
+        (w + u * axesSum r f 2 x) + v*mixedSum r f x) ∧
+      ∃ c, c < 0 ∧ Full.Gradient f (fderiv ℝ (D.layer b) (Full.center f)) c := by
+  haveI := s.compact
+  obtain ⟨g,_⟩ := q.presentation s
+  haveI := g.discrete
+  haveI := g.full
+  obtain ⟨τ,D,law,_,hp⟩ := q.bands s k
+  exact ⟨τ,D,hp,h.full_term (by decide) law,Full.only_mixed h hl law,
+    Full.lower_gradients h hl law,Full.second_band h hl law,Full.second_gradient h hl law⟩
+
+end SignedTests
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -743,6 +819,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms signed_tests
+#print axioms signed_tie
+#print axioms signed_four
 #print axioms signed_gradient
 #print axioms signed_terms
 #print axioms even_flat

@@ -136,6 +136,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. [ExtendedFoot](lean/PolarHeat/ExtendedFoot.lean), [SignedEdgeDerivative](lean/PolarHeat/SignedEdgeDerivative.lean) and [ExtensionRise](lean/PolarHeat/ExtensionRise.lean) give the half-spin edge, the three exact derivatives and the resulting rises. Reader `signed_gradient` invokes [FullKernel](lean/PolarHeat/FullKernel.lean) on the classical heat kernel for every positive time. [FullMixedRise](lean/PolarHeat/FullMixedRise.lean) proves a late rise from the first term in every applicable rank except four and the zero gradient there. [SineThreshold](lean/PolarHeat/SineThreshold.lean) establishes strict monotonicity by concavity.
 
+* §5. [RankFourBands](lean/PolarHeat/RankFourBands.lean), [DoubleExpansion](lean/PolarHeat/DoubleExpansion.lean) and [RankFourRise](lean/PolarHeat/RankFourRise.lean) give the next active level, including the sign of its possible lower-frequency term. The proof keeps the first layer’s vanishing gradient at the chosen point. [GeometricBTie](lean/PolarHeat/GeometricBTie.lean) forces the equality multiplicities intrinsically. [TieTests](lean/PolarHeat/TieTests.lean) and [TieDerivative](lean/PolarHeat/TieDerivative.lean) compute both norms, both first-level coefficients and the residual derivative. [IntrinsicSignedTests](lean/PolarHeat/IntrinsicSignedTests.lean) transfers the tests. The readers `signed_tests`, `signed_tie` and `signed_four` describe the classification and the two exceptional calculations for the intrinsic heat kernel.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
