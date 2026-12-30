@@ -250,3 +250,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Dynkin.Grid.A2.verified
 #print axioms PolarHeat.Dynkin.Grid.G2.verified
 #print axioms PolarHeat.Dynkin.Grid.F4.verified
+#print axioms PolarHeat.Dynkin.System.cartan
+#print axioms PolarHeat.Dynkin.Plain.cartan
+#print axioms PolarHeat.Dynkin.Equiaxial.generated
+#print axioms PolarHeat.Dynkin.Equiaxial.contains
+#print axioms PolarHeat.Dynkin.Terminal.cartan
+#print axioms PolarHeat.Dynkin.Prong.d_series
+#print axioms PolarHeat.Dynkin.Signed.Data.family
+#print axioms PolarHeat.Dynkin.Simplex.family
+#print axioms PolarHeat.Dynkin.Steps.data
+#print axioms PolarHeat.Dynkin.Equiaxial.once
