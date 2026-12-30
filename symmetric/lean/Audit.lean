@@ -838,3 +838,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.ShortBasis.spans
 #print axioms PolarHeat.SymmetricPair.ShortBasis.entry_dot
 #print axioms PolarHeat.SymmetricPair.ShortBasis.basis_apply
+#print axioms PolarHeat.SymmetricPair.ShortBasis.triple
+#print axioms PolarHeat.SymmetricPair.ShortBasis.column_turn
+#print axioms PolarHeat.SymmetricPair.ShortBasis.row_turn
+#print axioms PolarHeat.SymmetricPair.ShortBasis.bracket_rule
+#print axioms PolarHeat.CartanMatrix.System.SameTriples.moves
+#print axioms PolarHeat.CartanMatrix.System.SameTriples.compare
+#print axioms PolarHeat.CartanMatrix.System.SameTriples.conjugation
+#print axioms PolarHeat.CartanMatrix.System.paired_equal
+#print axioms PolarHeat.SymmetricPair.same_mirror
+#print axioms PolarHeat.SymmetricPair.central_mirror
+#print axioms PolarHeat.SymmetricPair.central_rotate
