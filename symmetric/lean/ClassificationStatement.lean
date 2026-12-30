@@ -338,6 +338,35 @@ theorem cartan [ChartedSpace V X]
   haveI : BorelSpace X := ⟨rfl⟩
   exact ⟨s.kernel.1,fun _ _ k => q.cartan s k c⟩
 
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite in
+open Bundle Manifold MeasureTheory in
+/-- Section 2. The closed invariant radial operator, dominant weights and heat expansion.
+The pole is arbitrary. Both the flat presentation and the heat kernel exist. -/
+theorem spectrum [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X) (x : X) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (Q : J → Factor W) (Λ : Submodule ℤ W) (q : Riemann.Restricted V X Q Λ),
+      q.expo 0 = x ∧ Riemann.ForHeat V X (fun K =>
+        Harmonic.InvariantSpectrum Q Λ (fun t z => K t x (q.expo (q.J.axis z)))) :=
+  s.spectrum_at x
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite in
+open Bundle Manifold MeasureTheory in
+/-- The same conclusions for every prescribed restricted presentation and all periods. -/
+theorem spectral_formula [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) :
+    Riemann.ForHeat V X (fun K =>
+      Harmonic.InvariantSpectrum Q Λ (fun t z => K t (q.expo 0) (q.expo (q.J.axis z)))) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => q.spectrum s k⟩
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -422,5 +451,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms spectrum
+#print axioms spectral_formula
 
 end ClassificationStatement

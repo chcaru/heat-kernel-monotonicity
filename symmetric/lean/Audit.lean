@@ -339,3 +339,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.Average.green_test
 #print axioms PolarHeat.Harmonic.Average.operator_eq
 #print axioms PolarHeat.Harmonic.Average.operator_theorem
+#print axioms PolarHeat.Harmonic.Law.active
+#print axioms PolarHeat.Harmonic.Family.basis
+#print axioms PolarHeat.Harmonic.Law.chamber
+#print axioms PolarHeat.Harmonic.Law.spectral
+#print axioms PolarHeat.Spectrum.uniform_tail
+#print axioms PolarHeat.Spectrum.normalized
+#print axioms PolarHeat.Riemann.Restricted.spectrum
+#print axioms PolarHeat.Riemann.Symmetric.spectrum_at

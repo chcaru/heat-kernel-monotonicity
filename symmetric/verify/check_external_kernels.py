@@ -36,6 +36,34 @@ EXE = ".exe" if os.name == "nt" else ""
 EXPORTER = Path(__file__).resolve().with_name("ExportProject.lean")
 
 
+# Audit.lean inspects the axiom closures of construction data as well as proofs.
+# These names must be definitions. Every other requested name must be a theorem.
+DEFINITIONS = {
+    "PolarHeat.Riemann.Coordinates.restricted",
+    "PolarHeat.Riemann.Pullback.liftedMetric",
+    "PolarHeat.Riemann.Reflections.metricRoots",
+    "PolarHeat.Riemann.Reflections.pair",
+    "PolarHeat.Riemann.Reflections.radialMetric",
+    "PolarHeat.Riemann.Reflections.restricted",
+    "PolarHeat.Round.Frames.restricted",
+    "PolarHeat.SymmetricPair.Orbit.Leaf.restricted",
+    "PolarHeat.SymmetricPair.Orbit.Panel.deck",
+    "PolarHeat.SymmetricPair.Orbit.flats",
+    "PolarHeat.SymmetricPair.frame",
+    "PolarHeat.SymmetricPair.metric_product",
+}
+
+
+def check_names(tool: str, names: set[str], theorems: set[str], definitions: set[str]) -> None:
+    require(DEFINITIONS <= names, "Construction absent from the audit")
+    require(definitions == DEFINITIONS,
+            f"{tool} definition mismatch: {sorted(definitions ^ DEFINITIONS)[:12]}")
+    expected = names - DEFINITIONS
+    require(theorems == expected,
+            f"{tool} theorem mismatch: {sorted(theorems ^ expected)[:12]}")
+    print(f"{tool} identified all {len(theorems)} theorems and {len(definitions)} definitions.")
+
+
 def require(ok: bool, message: str) -> None:
     if not ok:
         raise SystemExit(message)
@@ -91,7 +119,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
             require({x.strip() for x in deps.split(",")} <= ALLOWED, f"Unexpected axiom in {n}")
         names.update(expected)
         print(f"{file.name}: {len(expected)} statements")
-    require(modules == ["ClassificationStatement"] and len(names) == 28, "Unexpected reader statement counts")
+    require(modules == ["ClassificationStatement"] and len(names) == 30, "Unexpected reader statement counts")
     imports = ["PolarHeat", *modules]
     root = folder / (ROOT + ".lean")
     root.write_text("".join(f"import {m}\n" for m in imports), encoding="utf-8")
@@ -99,7 +127,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     audit = (LEAN / "Audit.lean").read_text(encoding="utf-8")
     names.update(re.findall(r"^#print axioms (\S+)$", audit, re.M))
-    require(len(names) == 365 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 375 and TARGET in names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -117,11 +145,11 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     lines = log.splitlines()
     require(p.returncode == 0 and len(lines) == 4 and lines[0] ==
-            "Selected 1817 project modules, 15528 declarations", "Export failed or module census changed")
+            "Selected 1832 project modules, 15596 declarations", "Export failed or module census changed")
     readers = re.fullmatch(r"Selected 1 reader modules, (\d+) declarations", lines[1])
     counts = re.fullmatch(r"Exporting (\d+) safe declarations, excluding (\d+) runtime companions", lines[2])
     require(readers and counts and int(readers[1]) >= 4 and
-            sum(map(int, counts.groups())) == 15528 + int(readers[1]), "Export count mismatch")
+            sum(map(int, counts.groups())) == 15596 + int(readers[1]), "Export count mismatch")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
     require(final is not None and int(final[1]) >= int(counts[1]), "Missing export total")
     with data.open("rb") as src:
@@ -183,10 +211,11 @@ def nanoda(tools: Path, out: Path, data: Path, total: int, names: set[str], jobs
     print("Nanoda:", message)
     txt = readback.read_text(encoding="utf-8")
     found = set(re.findall(r"^theorem ([\w.]+?)(?:\.\{|\s)", txt, re.M))
-    require(found == names, f"Nanoda statement mismatch: {sorted(found ^ names)[:10]}")
+    definitions = set(re.findall(r"^def ([\w.]+?)(?:\.\{|\s)", txt, re.M))
+    check_names("Nanoda", names, found, definitions)
     axioms = set(re.findall(r"^axiom ([\w.]+?)(?:\.\{|\s)", txt, re.M))
     require(axioms == ALLOWED, f"Nanoda axiom list: {sorted(axioms)}")
-    print(f"Nanoda printed all {len(names)} requested theorems and only [{AXIOMS}].")
+    print(f"Nanoda printed only [{AXIOMS}] as axioms.")
 
     bad = out / "invalid.ndjson"
     invalid_copy(data, bad)
@@ -215,22 +244,25 @@ def replay(tools: Path, out: Path, env: dict[str, str], names: set[str]) -> None
         p = subprocess.run([str(binary), *args], cwd=LEAN, env=env, stdout=dst,
                            stderr=subprocess.STDOUT)
     require(p.returncode == 0, f"Lean4Lean exited {p.returncode}. See {log}.")
-    found = set()
-    prefix = "adding thmDecl "
+    check_lean4lean_log(log, marker, names)
+
+
+def check_lean4lean_log(log: Path, marker: str, names: set[str]) -> None:
+    kinds = {"thmDecl": set(), "defnDecl": set()}
     final = ""
     with log.open(encoding="utf-8") as src:
         require(src.readline().strip() == marker, "Missing Lean4Lean replay marker")
         for line in src:
             final = line.strip()
-            if line.startswith(prefix):
-                n = line[len(prefix):].strip()
+            fields = final.split(maxsplit=2)
+            if len(fields) == 3 and fields[0] == "adding" and fields[1] in kinds:
+                n = fields[2]
                 if n in names:
-                    found.add(n)
+                    kinds[fields[1]].add(n)
     require(re.fullmatch(r"checked [1-9]\d* declarations", final) is not None,
             "Missing Lean4Lean success report")
-    require(names == found, f"Missing Lean4Lean theorems: {sorted(names - found)[:10]}")
+    check_names("Lean4Lean", names, kinds["thmDecl"], kinds["defnDecl"])
     print("Lean4Lean", final)
-    print(f"Lean4Lean logged all {len(found)} requested theorems.")
 
 
 def main() -> None:
