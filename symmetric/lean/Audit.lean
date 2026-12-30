@@ -267,3 +267,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.excluded
 #print axioms PolarHeat.Riemann.Symmetric.classification
 #print axioms PolarHeat.Riemann.cartan_problem
+#print axioms PolarHeat.Riemann.HeatKernel.jet_rigidity
+#print axioms PolarHeat.Diffusion.scalar_series
+#print axioms PolarHeat.Riemann.HeatKernel.diffusion
