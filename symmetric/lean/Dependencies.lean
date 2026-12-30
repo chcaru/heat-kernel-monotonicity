@@ -394,3 +394,7 @@ run_cmd checkPath ``Riemann.CompactModel.coset [``Deck.Decomposition.nearest, ``
 run_cmd checkPath ``Riemann.Symmetric.universal_at [``Riemann.Restricted.compact_product, ``Riemann.CompactModel.quotient, ``Riemann.CompactModel.coset, ``Riemann.CompactModel.curved_leaf, ``Riemann.CompactModel.pure_lattice, ``Covering.localCover, ``MetricProduct.simply_connected]
 run_cmd checkPath ``Riemann.CompactModel.minimal [``Deck.half_interior, ``Harmonic.Alcove.nonreduced]
 run_cmd checkPath ``Riemann.Symmetric.flat_product [``Riemann.Restricted.sectors, ``Riemann.MarkedProduct.euclidean]
+run_cmd checkPath ``Riemann.Restricted.cut_rate [``MixedCover.cut_rate, ``Cutting.sheet_rate, ``Cutting.domination, ``Cutting.principal]
+run_cmd checkPath ``Riemann.Restricted.cut_slopes [``Coupled.normal, ``Cutting.forced]
+run_cmd checkPath ``Deck.Coupling.selection [``Deck.Coupling.strict, ``Deck.shell_spans]
+run_cmd checkPath ``centralList.minimum [``nearest_descent, ``both.crystal]

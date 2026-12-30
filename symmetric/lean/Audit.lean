@@ -678,3 +678,16 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.universal_at
 #print axioms PolarHeat.Riemann.CompactModel.minimal
 #print axioms PolarHeat.Riemann.Symmetric.flat_product
+#print axioms PolarHeat.Riemann.Restricted.cut_rate
+#print axioms PolarHeat.Riemann.Restricted.cut_slopes
+#print axioms PolarHeat.Deck.Coupling.selection
+#print axioms PolarHeat.Deck.active_shell
+#print axioms PolarHeat.Deck.projected_long
+#print axioms PolarHeat.Deck.Longest.wall
+#print axioms PolarHeat.Deck.average
+#print axioms PolarHeat.Cutting.strict_ratio
+#print axioms PolarHeat.Cutting.transverse_cell
+#print axioms PolarHeat.Cutting.opposite
+#print axioms PolarHeat.Cutting.local_line
+#print axioms PolarHeat.centralList.finite
+#print axioms PolarHeat.centralList.minimum

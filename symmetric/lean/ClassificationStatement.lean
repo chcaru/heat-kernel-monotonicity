@@ -1183,6 +1183,48 @@ theorem flat_product (x : X) (hi : InfinitelyOften K) :
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Real
+variable {i j : ι} {H : Submodule ℤ V}
+
+/-- Exact signed coefficient of the divergent logarithmic derivative at a coupled cut (§9). -/
+theorem cut_rate (hz : Outside Λ H z) (hq : compactPeriods Q Λ ≤ H)
+    (hi : touched Q z i) (hl : 2 * ‖Deck.part Q z i‖^2 < ‖z‖^2) :
+    let G := fun t (w : V) => K t (q.expo 0) (q.expo (q.J.axis w))
+    let ξ := Deck.part Q z i
+    Tendsto (fun t => 2*t * fderiv ℝ (log ∘ G t) (cutPoint z ξ) (z-ξ))
+      (𝓝[>] (0:ℝ)) (𝓝 (-(ratio z ξ * ‖z-ξ‖^2))) :=
+  q.cut_rate s k hz hq hi hl
+
+/-- Two minimizing radii with the same endpoint, including the good-time vanishing rule. -/
+theorem cut_slopes (hz : Outside Λ H z) (hq : compactPeriods Q Λ ≤ H)
+    (hi : touched Q z i) (hl : 2 * ‖Deck.part Q z i‖^2 < ‖z‖^2) {t : ℝ} (ht : 0 < t) :
+    let G := fun t (w : V) => K t (q.expo 0) (q.expo (q.J.axis w))
+    let ξ := Deck.part Q z i
+    let x := cutPoint z ξ
+    let A := fderiv ℝ (G t) x (z-ξ)
+    fderiv ℝ (G t) x ξ = 0 ∧
+      HasDerivAt (fun u : ℝ => G t (u • x)) (ratio z ξ * A) 1 ∧
+      HasDerivAt (fun u : ℝ => G t (u • (x-z))) (-(1-ratio z ξ) * A) 1 ∧
+      (Good K t → A = 0) :=
+  q.cut_slopes s k hz hq hi hl ht
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1267,6 +1309,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms cut_rate
+#print axioms cut_slopes
 #print axioms flat_product
 #print axioms universal_product
 #print axioms compact_product
