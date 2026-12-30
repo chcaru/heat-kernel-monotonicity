@@ -1085,6 +1085,31 @@ theorem mixed_rate (hz : z ≠ 0)
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+include q s
+
+/-- Compact product cover, preserving the exponential flat, roots and period lattice.
+No heat-kernel or time assumption enters here. -/
+theorem compact_product :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (P : J → Factor W) (L : Submodule ℤ W) (a : V ≃ₗᵢ[ℝ] W) (m : CompactModel X P L),
+      Nonempty (JacobiFrame.RootMatch Q P a) ∧ (∀ x, x ∈ Λ ↔ a x ∈ L) ∧
+      (∀ x, q.expo (q.J.axis x) = m.p (m.axis (a x))) :=
+  q.compact_product s
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1169,6 +1194,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms compact_product
 #print axioms mixed_rate
 #print axioms off_cut
 #print axioms branch_rate

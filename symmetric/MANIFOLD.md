@@ -162,6 +162,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8. Reader `mixed_rate` proves convergence of the bounded remainder in the normalized transverse Hessian on the manifold without any good-time condition. [BisectorFiniteTerm](lean/PolarHeat/BisectorFiniteTerm.lean) pairs the two nearest sheets by reflection and controls every other sheet. [SeparateMidpoint](lean/PolarHeat/SeparateMidpoint.lean), [MidpointTransversal](lean/PolarHeat/MidpointTransversal.lean) and [ManifoldMixedRate](lean/PolarHeat/ManifoldMixedRate.lean) handle the purely flat case too by doubling the pure flat periods in a compact cover.
 
+* §8. Reader `compact_product` gives a compact product cover over any marked flat. [CompactProductCover](lean/PolarHeat/CompactProductCover.lean) retains the coordinate change and both exponentials. [FactorAlternatives](lean/PolarHeat/FactorAlternatives.lean) and [LiftedComponents](lean/PolarHeat/LiftedComponents.lean) separate the Euclidean factor from the simply connected irreducible compact factors. [UniversalProduct](lean/PolarHeat/UniversalProduct.lean), [UniversalFibre](lean/PolarHeat/UniversalFibre.lean) and [EvenCoverTopology](lean/PolarHeat/EvenCoverTopology.lean) construct a simply connected metric covering space and locate all lifts of the pole. [IndependentTransvections](lean/PolarHeat/IndependentTransvections.lean) and [ProjectedTransvections](lean/PolarHeat/ProjectedTransvections.lean) check the actions of the factor groups.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
