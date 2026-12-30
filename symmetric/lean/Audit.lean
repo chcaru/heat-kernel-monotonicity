@@ -280,3 +280,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.Vary.smooth
 #print axioms PolarHeat.Riemann.HeatKernel.compact_rigidity
 #print axioms PolarHeat.Riemann.HeatKernel.smooth_endpoints
+#print axioms PolarHeat.Riemann.HeatKernel.many_midpoints
+#print axioms PolarHeat.Riemann.HeatKernel.global_upper
+#print axioms PolarHeat.Riemann.HeatKernel.global_lower
+#print axioms PolarHeat.Riemann.HeatKernel.positive
+#print axioms PolarHeat.Riemann.quadratic_gap
