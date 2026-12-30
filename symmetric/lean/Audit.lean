@@ -275,3 +275,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.Flux.in_divergence_form
 #print axioms PolarHeat.Riemann.moving
 #print axioms PolarHeat.Geometry.GeodesicFamily.radial_metric
+#print axioms PolarHeat.Riemann.Moving.Patch.slab_regular
+#print axioms PolarHeat.Geometry.Family.regular_forcing
+#print axioms PolarHeat.Geometry.Vary.smooth
