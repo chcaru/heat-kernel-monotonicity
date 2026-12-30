@@ -762,6 +762,62 @@ theorem grassmann_flat {f : Fin (2+1) → V} {r : ℝ} (h : Chart r f) (v w : V)
 
 end OrientedPlanes
 
+section ExceptionalTests
+open Bundle Manifold MeasureTheory Riemann Exceptional
+open scoped ContDiff Manifold RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V}
+    {n : ℕ} {a : Fin n → V} {r m : ℝ} {Λ : Submodule ℤ V}
+    (t : ESeries n) (g : Exceptional.Diagram r a) (h : Exceptional.Restricted r m a Q)
+include s k t g h
+
+/-- §6, including the quotient forms. -/
+theorem exceptional_tests (q : Riemann.Restricted E X Q Λ) :
+    {t | Riemann.Good K t}.Finite ∧ Riemann.FixedRise K :=
+  q.exceptional_classification s k t g h
+
+theorem exceptional_orbits (q : Riemann.Restricted E X Q Λ) :
+    ∃ (τ : Type) (D : Spectrum V τ) (_ : Finite (Harmonic.group Q)),
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      (Λ = lattice a ∨ Λ = maximal t.table a) ∧
+      (Λ = lattice a → TypeA.Leading D (least t.table r a Q)
+        (realSum Q (fundamental t.table r a t.table.first))) ∧
+      (Λ = maximal t.table a → TypeA.Leading D (Harmonic.energy Q (axisVec r a t.table.θ))
+        (realSum Q (axisVec r a t.table.θ))) := by
+  haveI := s.compact
+  obtain ⟨u,_,_,_,_,_⟩ := q.presentation s
+  haveI := u.discrete
+  haveI := u.full
+  obtain ⟨τ,D,law,_,hp⟩ := q.bands s k
+  haveI := Harmonic.group.finite law.form
+  refine ⟨τ,D,inferInstance,hp,g.forms t.certified (Table.residues t) (g.central h law.form),?_,?_⟩
+  · rintro rfl; exact g.base_term h t law
+  rintro rfl; exact g.full_term h t law
+
+theorem exceptional_point (q : Riemann.Restricted E X Q (maximal t.table a))
+    {e : Ray n} (he : e.Valid t.table) (hn : e.total t.table < 0) :
+    let v := e.point (weights t.table a)
+    InCell (maximal t.table a) v ∧ ⟪axisVec r a t.table.θ,v⟫ = 1 ∧
+    ∀ᶠ u in atTop, 0 < fderiv ℝ (fun y => K u (q.expo 0) (q.expo (q.J.axis y))) v v := by
+  haveI := s.compact
+  obtain ⟨b,_,_,_,_,_⟩ := q.presentation s
+  haveI := b.discrete
+  haveI := b.full
+  obtain ⟨τ,D,law,_,hp⟩ := q.bands s k
+  haveI := Harmonic.group.finite law.form
+  obtain ⟨hc,hh,_,hs⟩ := g.radial h t law he hn
+  refine ⟨hc,hh,?_⟩
+  filter_upwards [hs,eventually_gt_atTop 0] with u hu hpos
+  simp_rw [hp u hpos]
+  exact hu
+end ExceptionalTests
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -846,6 +902,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms exceptional_tests
+#print axioms exceptional_orbits
+#print axioms exceptional_point
 #print axioms grassmann_moments
 #print axioms grassmann_flat
 #print axioms signed_tests
