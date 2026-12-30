@@ -811,3 +811,12 @@ import PolarHeat.NormSquareError
 import PolarHeat.DistanceLinearization
 import PolarHeat.IntrinsicRadialMetric
 import PolarHeat.IntrinsicRestricted
+import PolarHeat.RootTurn
+import PolarHeat.RootReflection
+import PolarHeat.RootWall
+import PolarHeat.RootRotation
+import PolarHeat.RootTransport
+import PolarHeat.RootPermutation
+import PolarHeat.IntrinsicWeyl
+import PolarHeat.RealizedMetricRoots
+import PolarHeat.PolarCoordinates

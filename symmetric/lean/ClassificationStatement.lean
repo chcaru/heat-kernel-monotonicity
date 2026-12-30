@@ -42,6 +42,17 @@ including existence, and PaperQuantifiers for the complete geodesic. -/
 theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
     Riemann.TorusClaim V L := Riemann.torus_all L
 
+open Bundle Manifold in
+open scoped Manifold in
+/-- Construction of the polar data from the intrinsic manifold hypotheses. -/
+theorem polar [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X) (x : X) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (Q : J → Factor W) (Λ : Submodule ℤ W) (g : MetricRoots X Q Λ),
+      g.T.pole = x ∧ Riemann.Coordinates V g := s.metric_roots x
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -58,6 +69,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 
 #print axioms torus
 #print axioms torus_classical
+#print axioms polar
 #print axioms general
 #print axioms excluded
 

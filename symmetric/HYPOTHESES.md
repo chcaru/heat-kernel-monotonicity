@@ -28,7 +28,7 @@ The excluded irreducible statement [BlockInputs.failure](lean/PolarHeat/Symmetri
 
 ### 1. Providing the geometry
 
-The following are inputs to construct on an actual space.
+[ClassificationStatement.polar](lean/ClassificationStatement.lean) now constructs these geometric data on every [compact connected globally symmetric Riemannian manifold](lean/PolarHeat/SymmetricManifold.lean) at an arbitrary pole. The [construction](lean/PolarHeat/PolarCoordinates.lean) includes an identification with the intrinsic exponential and its differential. The separate quantifiers about analysis and product factors below are still open.
 
 * [LocalFlats](lean/PolarHeat/LocalFlats.lean) supplies local metric flat charts, short uniqueness, joining segments, periods and the overlap condition. The distinguished flat has a [complete family of translates](lean/PolarHeat/ManyPaths.lean), [point symmetries](lean/PolarHeat/Symmetry.lean) and root rotations. [RadialMetric](lean/PolarHeat/RadialMetric.lean) supplies a tangent model, radial endpoint map, local openness at regular vectors, the Jacobi quadratic estimate and conjugacy of flats. Root multiplicity mass is invariant under the linear Weyl reflections. The positive list has no repeats up to sign or zero axes.
 * Lean derives discreteness, [the two period inclusions and affine wall derivatives](lean/PolarHeat/PeriodSandwich.lean), and the correspondence between the [nearest cell and minimizing segments](lean/PolarHeat/MetricTransfer.lean). In particular, the top-level theorem no longer assumes the period inclusions separately.
