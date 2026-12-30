@@ -860,3 +860,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ThreePlane.system_rigid
 #print axioms PolarHeat.SymmetricPair.ShortBasis.grassmann_triples
 #print axioms PolarHeat.SymmetricPair.ShortBasis.coordinate_norm
+#print axioms PolarHeat.Riemann.Restricted.oriented_grassmann
+#print axioms PolarHeat.Riemann.Reflections.real_grassmann
+#print axioms PolarHeat.SymmetricPair.ShortBasis.matched
+#print axioms PolarHeat.SymmetricPair.ShortBasis.angles
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.grassmann
+#print axioms PolarHeat.ThreePlane.frame_word
+#print axioms PolarHeat.ThreePlane.reduce_frame
+#print axioms PolarHeat.ThreePlane.word_turn
+#print axioms PolarHeat.ThreePlane.periods
+#print axioms PolarHeat.ThreePlane.axes_point

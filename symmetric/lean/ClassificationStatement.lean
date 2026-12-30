@@ -1871,6 +1871,35 @@ theorem central_minimum (hz : z ∈ Λ) :
 
 end FlatCoordinates
 
+section RealThreePlanes
+open Real Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+
+omit k [MeasurableSpace X] [BorelSpace X]
+
+
+theorem oriented_grassmann {ρ : ℝ} {n : ℕ} {c : Fin (2+1) → V}
+    (a : ClassicalType.Family ρ n 0 1 c Q) (hn : 0 < n)
+    (hl : Λ = ClassicalType.even c) :
+    ∃ L : q.J.E ≃ₗ[ℝ] ThreePlane.Tangent n,
+      ThreePlane.Describes (π^2 * ρ⁻¹) q.expo L ∧
+      ∀ x, L (q.J.axis x) = ThreePlane.axes n (fun i => π * ClassicalType.entry ρ c x i) :=
+  q.oriented_grassmann s a hn hl
+
+end RealThreePlanes
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1955,6 +1984,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms oriented_grassmann
 #print axioms B_choices
 #print axioms central_minimum
 #print axioms contact_logs
