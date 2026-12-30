@@ -134,6 +134,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. Readers `signed_terms` and `even_flat` use [VectorTerm](lean/PolarHeat/VectorTerm.lean), [FlatVectorTerm](lean/PolarHeat/FlatVectorTerm.lean), [MixedTerm](lean/PolarHeat/MixedTerm.lean) and [SelectedLayer](lean/PolarHeat/SelectedLayer.lean) to recover the actual first layers. [PairSymmetries](lean/PolarHeat/PairSymmetries.lean) and [SpinEquality](lean/PolarHeat/SpinEquality.lean) use pairs of sign changes. [SpinCorrection](lean/PolarHeat/SpinCorrection.lean) computes the sine correction with its exact coefficient on the selected parity class.
 
+* §5. [ExtendedFoot](lean/PolarHeat/ExtendedFoot.lean), [SignedEdgeDerivative](lean/PolarHeat/SignedEdgeDerivative.lean) and [ExtensionRise](lean/PolarHeat/ExtensionRise.lean) give the half-spin edge, the three exact derivatives and the resulting rises. Reader `signed_gradient` invokes [FullKernel](lean/PolarHeat/FullKernel.lean) on the classical heat kernel for every positive time. [FullMixedRise](lean/PolarHeat/FullMixedRise.lean) proves a late rise from the first term in every applicable rank except four and the zero gradient there. [SineThreshold](lean/PolarHeat/SineThreshold.lean) establishes strict monotonicity by concavity.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

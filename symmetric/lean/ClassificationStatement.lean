@@ -635,6 +635,30 @@ theorem even_flat (c : Chart r f) (hn : 4 ≤ n) [DiscreteTopology (even f)]
 
 end Signed
 
+section SignedGradient
+open Bundle Manifold MeasureTheory Riemann ClassicalType
+open scoped ContDiff Manifold
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+/-- Every positive time on the full signed lattice, at both minimizing representatives. -/
+theorem signed_gradient {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V}
+    {n : ℕ} {f : Fin (n+1) → V} {r u l m : ℝ}
+    (q : Restricted E X Q (half f)) (h : ClassicalType.Family r u l m f Q)
+    (hn : 2 ≤ n) {t : ℝ} (ht : 0 < t) :
+    let B := fderiv ℝ (fun v => K t (q.expo 0) (q.expo (q.J.axis v))) (Full.center f)
+    InCell (half f) (Full.center f) ∧ InCell (half f) (Full.center f-halfSum f) ∧
+    ∃ b, Full.Gradient f B b ∧ (b ≠ 0 → B (Full.center f) * B (Full.center f-halfSum f) < 0) := by
+  obtain ⟨b,hb⟩ := q.full_gradient s k h ht
+  exact ⟨(Full.full_cell h.toChart hn).1,Full.other_cell h.toChart hn,b,hb,hb.opposite hn⟩
+
+end SignedGradient
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -719,6 +743,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms signed_gradient
 #print axioms signed_terms
 #print axioms even_flat
 #print axioms signed_forms

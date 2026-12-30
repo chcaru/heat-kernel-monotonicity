@@ -440,3 +440,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ClassicalType.Chart.spin_equal
 #print axioms PolarHeat.ClassicalType.spin_sum_eq
 #print axioms PolarHeat.ClassicalType.spin_cosine
+#print axioms PolarHeat.ClassicalType.Family.even_vector
+#print axioms PolarHeat.ClassicalType.Family.extension_rise
+#print axioms PolarHeat.ClassicalType.Chart.strict_edge
+#print axioms PolarHeat.ClassicalType.Chart.vector_derivative
+#print axioms PolarHeat.ClassicalType.Chart.mixed_derivative
+#print axioms PolarHeat.ClassicalType.Chart.selected_derivative
+#print axioms PolarHeat.ClassicalType.Full.full_rise
+#print axioms PolarHeat.ClassicalType.Full.common_zero
+#print axioms PolarHeat.ClassicalType.Full.full_four
+#print axioms PolarHeat.ClassicalType.Full.point_limit
+#print axioms PolarHeat.ClassicalType.Full.Gradient.opposite
+#print axioms PolarHeat.Riemann.Restricted.full_gradient
