@@ -627,3 +627,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.InteriorAt.mixed_rate
 #print axioms PolarHeat.Riemann.Restricted.flat_facts
 #print axioms PolarHeat.Riemann.Restricted.branch_rate
+#print axioms PolarHeat.Bisector.suppress
+#print axioms PolarHeat.Bisector.ratio
+#print axioms PolarHeat.Bisector.opposite
+#print axioms PolarHeat.Bisector.tail
+#print axioms PolarHeat.Bisector.paired_sum
+#print axioms PolarHeat.Bisector.retain
+#print axioms PolarHeat.Bisector.separates
+#print axioms PolarHeat.Bisector.transversal
+#print axioms PolarHeat.Riemann.Restricted.cover_rate
+#print axioms PolarHeat.Riemann.Restricted.mixed_rate

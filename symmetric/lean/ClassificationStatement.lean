@@ -1057,6 +1057,34 @@ theorem branch_rate (hi : InCell Λ (mid z)) (hu : Single Λ (mid z))
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Geometry
+
+/-- The normalized mixed Hessian has a finite part at every two-period midpoint. -/
+theorem mixed_rate (hz : z ≠ 0)
+    (h : ∀ y, Nearest Λ (mid z) y ↔ y = 0 ∨ y = z)
+    (hm : InCell (corootSpan Q) z) (hv : ⟪v,z⟫ = 0) :
+    let G := fun t (w : V) => K t (q.expo 0) (q.expo (q.J.axis w))
+    ∃ r : ℝ, Tendsto (fun t => second (G t) (mid z) v z / G t (mid z) +
+      ‖z‖^2/(4*t) * ⟪curvature Q z,v⟫) (𝓝[>] (0:ℝ)) (𝓝 r) :=
+  q.mixed_rate s k hz h hm hv
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1141,6 +1169,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms mixed_rate
 #print axioms off_cut
 #print axioms branch_rate
 #print axioms midpoint_scalars

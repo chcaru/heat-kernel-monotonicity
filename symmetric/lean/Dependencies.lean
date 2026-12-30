@@ -366,3 +366,6 @@ run_cmd checkPath ``Riemann.Restricted.branch_rate [``Riemann.Restricted.interio
 run_cmd checkPath ``Riemann.InteriorAt.mixed_rate [``Riemann.InteriorAt.log_one, ``Riemann.InteriorAt.log_two, ``Riemann.Spatial.log_hessian]
 run_cmd checkPath ``Riemann.InteriorAt.log_one [``Riemann.InteriorAt.drift_correction]
 run_cmd checkPath ``Riemann.InteriorAt.log_two [``Riemann.InteriorAt.log_spatial, ``Riemann.Spatial.Limit.logarithm]
+run_cmd checkPath ``Riemann.Restricted.mixed_rate [``Bisector.separates, ``Bisector.transversal, ``Riemann.Restricted.cover_rate]
+run_cmd checkPath ``Riemann.Restricted.cover_rate [``Bisector.retain, ``Riemann.Restricted.branch_rate, ``Bisector.distant, ``PolarCover.formula]
+run_cmd checkPath ``Bisector.retain [``Bisector.opposite, ``Bisector.tail, ``Bisector.suppress, ``Bisector.ratio]

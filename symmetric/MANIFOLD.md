@@ -160,6 +160,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8. Reader `off_cut` gives the relative O(t) estimate on one open neighborhood in value, gradient norm and Hessian operator norm, using the actual manifold dimension and diagonal normalization. [InteriorHessian](lean/PolarHeat/InteriorHessian.lean) through [RelativeC2](lean/PolarHeat/RelativeC2.lean) control the error jointly in position and time. Reader `branch_rate` gives the first correction in the logarithmic gradient, the finite term of the logarithmic Hessian and the normalized mixed limit. See [ManifoldOffCut](lean/PolarHeat/ManifoldOffCut.lean) and [ManifoldBranchRate](lean/PolarHeat/ManifoldBranchRate.lean).
 
+* §8. Reader `mixed_rate` proves convergence of the bounded remainder in the normalized transverse Hessian on the manifold without any good-time condition. [BisectorFiniteTerm](lean/PolarHeat/BisectorFiniteTerm.lean) pairs the two nearest sheets by reflection and controls every other sheet. [SeparateMidpoint](lean/PolarHeat/SeparateMidpoint.lean), [MidpointTransversal](lean/PolarHeat/MidpointTransversal.lean) and [ManifoldMixedRate](lean/PolarHeat/ManifoldMixedRate.lean) handle the purely flat case too by doubling the pure flat periods in a compact cover.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
