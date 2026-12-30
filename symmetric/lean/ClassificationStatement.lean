@@ -1705,6 +1705,76 @@ theorem exceptional_rational : rationalRoots E6 = -125/12 ∧ rationalRoots E7 =
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Real Geometry Module
+
+theorem central_cut {H : Submodule ℤ V} {Z B : ℝ} (hr : CutRow Q Λ H Z B) :
+    let G := fun t (w : V) => K t (q.expo 0) (q.expo (q.J.axis w))
+    B < Z ∧ {t | Good K t}.Finite ∧ ∃ (z : V) (i : ι),
+      let ξ := Deck.part Q z i
+      let x := cutPoint z ξ
+      let γ := fun u : ℝ => q.expo (q.J.axis (u • (x-z)))
+      Outside Λ H z ∧ ‖z‖^2 = Z ∧ 2*‖ξ‖^2 = B ∧ touched Q z i ∧
+      (∀ w ∈ H, 2*⟪z,w⟫ ≤ ‖w‖^2 ∧ 2*⟪ξ,w⟫ ≤ ‖w‖^2) ∧
+      (∀ t, Good K t → fderiv ℝ (G t) x (z-ξ) = 0) ∧
+      (∀ᶠ t in 𝓝[>] (0:ℝ), fderiv ℝ (G t) x (z-ξ) < 0) ∧
+      Tendsto (fun t => 2*t * fderiv ℝ (log ∘ G t) x (z-ξ))
+        (𝓝[>] (0:ℝ)) (𝓝 (-(ratio z ξ * ‖z-ξ‖^2))) ∧
+      Geodesic ‖x-z‖ γ ∧ Segment γ ∧ 0 < dist (γ 0) (γ 1) ∧
+      ∀ᶠ t in 𝓝[>] (0:ℝ), ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun u => K t (γ 0) (γ u)) d 1 :=
+  q.central_cut s k hr
+
+omit k [MeasurableSpace X] [BorelSpace X]
+
+open TypeA in
+theorem cyclic_row {n : ℕ} {e : Fin n → V} {r m : ℝ}
+    (h : TypeA.Family r m e Q) (hp : 1 < index e Λ) (hl : index e Λ < n)
+    (he : n = 4 → index e Λ ≠ 2) :
+    let k := n/index e Λ
+    CutRow Q Λ (coroots e) (r*((k:ℝ)*((n:ℝ)-k)/n)) r := by
+  obtain ⟨g,_,_,hc,_⟩ := q.presentation s
+  letI := g.discrete
+  exact h.cut_row hc.central hp hl he
+
+open ClassicalType in
+theorem signed_rows {n : ℕ} {f : Fin (n+1) → V} {r u l m : ℝ}
+    (h : ClassicalType.Family r u l m f Q) :
+    let Z := r*((n:ℝ)+1)/4
+    (2 ≤ n → 0 < l → Λ = half f → CutRow Q Λ (cube f) Z (r/2)) ∧
+    (4 ≤ n → l = 0 → Λ = half f → CutRow Q Λ (cube f) Z r) ∧
+    (4 ≤ n → l = 0 → ¬Λ ≤ cube f → ¬cube f ≤ Λ → CutRow Q Λ (even f) Z r) ∧
+    ∀ z ∈ cube f, InCell (even f) z → z ≠ 0 → ∃ i, z = f i ∨ z = -f i := by
+  obtain ⟨g,_,_,hc,_⟩ := q.presentation s
+  letI := g.discrete
+  exact ⟨h.double_cut hc.central,h.full_cut hc.central,h.intermediate_cut hc.central,
+    fun _ => h.signed_unit⟩
+
+open Exceptional in
+theorem exceptional_rows {r m : ℝ} :
+    (∀ a : Fin 6 → V, Diagram r a → Exceptional.Restricted r m a Q →
+      Λ = maximal E6 a → CutRow Q Λ (lattice a) (r*4/3) r) ∧
+    (∀ a : Fin 7 → V, Diagram r a → Exceptional.Restricted r m a Q →
+      Λ = maximal E7 a → CutRow Q Λ (lattice a) (r*3/2) r) := by
+  obtain ⟨g,_,_,_,_⟩ := q.presentation s
+  letI := g.discrete
+  exact ⟨fun _ d => d.cut_six,fun _ d => d.cut_seven⟩
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1789,6 +1859,10 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms central_cut
+#print axioms cyclic_row
+#print axioms signed_rows
+#print axioms exceptional_rows
 #print axioms first_amplitude
 #print axioms cancellation
 #print axioms cyclic_short

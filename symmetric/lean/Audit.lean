@@ -804,3 +804,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Exceptional.Certified.first_slope
 #print axioms PolarHeat.TypeA.Family.first_slope
 #print axioms PolarHeat.ClassicalType.Family.first_slope
+#print axioms PolarHeat.Riemann.Restricted.central_cut
+#print axioms PolarHeat.TypeA.Family.cut_row
+#print axioms PolarHeat.ClassicalType.Family.double_cut
+#print axioms PolarHeat.ClassicalType.Family.full_cut
+#print axioms PolarHeat.ClassicalType.Family.intermediate_cut
+#print axioms PolarHeat.ClassicalType.Chart.signed_unit
+#print axioms PolarHeat.Exceptional.Diagram.cut_six
+#print axioms PolarHeat.Exceptional.Diagram.cut_seven
