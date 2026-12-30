@@ -130,3 +130,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.order
 #print axioms PolarHeat.Riemann.TableFactor.order
 #print axioms PolarHeat.Riemann.Listed.space
+#print axioms PolarHeat.Round.Frames.realized
+#print axioms PolarHeat.Riemann.SpeedAtlas.lower
+#print axioms PolarHeat.Riemann.SpeedAtlas.upper

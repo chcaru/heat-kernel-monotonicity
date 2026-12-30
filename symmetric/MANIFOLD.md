@@ -52,6 +52,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Restricted.presentation](lean/PolarHeat/RestrictedPresentation.lean) gives the same full analysis in any specified restricted root coordinates. In particular [rotations](lean/PolarHeat/PullMetricRoots.lean), [the polar operator](lean/PolarHeat/MatchedOperator.lean) and [sheet estimates](lean/PolarHeat/PullSheetAnalysis.lean) are transported with both possible signs for each root. [TableFactor.order](lean/PolarHeat/IntrinsicTable.lean) proves strict monotonicity on every listed table factor.
 
+* [Round.Frames.realized](lean/PolarHeat/RoundRealization.lean) constructs a compact smooth symmetric realization from the distance formula for simultaneous antipodes on two equal spheres. [Hemisphere charts](lean/PolarHeat/RoundManifold.lean) have smooth transitions even across a sign change. The [spherical speed](lean/PolarHeat/RoundLocalSpeed.lean) supplies the [tensor](lean/PolarHeat/SpeedTensor.lean), [distance comparison](lean/PolarHeat/AtlasDistance.lean) and [great circles](lean/PolarHeat/RoundDistance.lean) prove equality with the length metric, and [point reflections](lean/PolarHeat/RoundInvolutions.lean) descend with the required differential.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
