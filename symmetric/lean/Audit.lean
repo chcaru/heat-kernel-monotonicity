@@ -389,3 +389,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.Extra.commute
 #print axioms PolarHeat.Band.wave_bound
 #print axioms PolarHeat.entire_series
+#print axioms PolarHeat.TypeA.Frame.realize
+#print axioms PolarHeat.TypeA.Frame.sorted_cell
+#print axioms PolarHeat.TypeA.Frame.selection
+#print axioms PolarHeat.TypeA.Weights.cost
+#print axioms PolarHeat.TypeA.Frame.cardinal_bound
+#print axioms PolarHeat.TypeA.Weights.two_layers
+#print axioms PolarHeat.TypeA.Weights.low_attained
+#print axioms PolarHeat.TypeA.Weights.high_attained
+#print axioms PolarHeat.TypeA.Weights.root_info

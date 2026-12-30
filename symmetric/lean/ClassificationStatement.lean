@@ -488,6 +488,46 @@ theorem extra {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ
 
 end OrbitAnalysis
 
+section Cyclic
+open TypeA Finset
+omit [FiniteDimensional ℝ V]
+variable {n : ℕ} {e : Fin n → V} {r m : ℝ} {L : Submodule ℤ V}
+
+/-- §4. Every degree is realized uniquely. Indices for partial sums start at zero. -/
+theorem cyclic (h : TypeA.Frame r e) (lo : coroots e ≤ L) (hi : L ≤ weights e) :
+    let d := TypeA.index e L
+    d ∣ n ∧
+    (∀ a : ℕ, a ∣ n → ∃! M : Submodule ℤ V,
+      coroots e ≤ M ∧ M ≤ weights e ∧ TypeA.index e M = a) ∧
+    (∀ [NeZero n] (x : V), Antitone (atIndex r e x) →
+      (InCell L x ↔ atIndex r e x ⊥ - atIndex r e x ⊤ ≤ 1 ∧
+        ∀ b : Fin n, 0 < b.val → n / d ∣ b.val →
+          (∑ i ∈ Iio b, atIndex r e x i) ≤ (b.val:ℝ)*(n-b.val)/(2*n))) ∧
+    ∀ b : Fin n → ℤ, integerOn L (∑ j, b j • TypeA.omega r e (Iio j)) ↔
+      (d:ℤ) ∣ ∑ j, b j * j.val :=
+  ⟨h.index_dvd lo hi,fun _ => h.realize,fun _ hx => h.sorted_cell lo hi hx,h.selection lo hi⟩
+
+/-- §4. All minimizers, including ties, before passage to the Weyl chamber. -/
+theorem cyclic_modes {ι : Type} [Fintype ι] {R : ι → Factor V}
+    (h : TypeA.Weights r m e R) (lo : coroots e ≤ L) (hi : L ≤ weights e)
+    (hm : 0 < m ∨ TypeA.index e L = 1) :
+    let d := TypeA.index e L
+    (SmallDegree n d ∧ Harmonic.Attained L R (single n r m d) ∧
+      ∀ x, (integerOn L x ∧ x ≠ 0 ∧ Harmonic.energy R x = single n r m d) ↔
+        Singles r e d x) ∨
+    (LargeDegree n d ∧ Harmonic.Attained L R (highest n r m) ∧
+      ∀ x, (integerOn L x ∧ x ≠ 0 ∧ Harmonic.energy R x = highest n r m) ↔
+        TypeA.Pair r e x) := by
+  rcases degree_cases h.rank (h.index_dvd lo hi) with hs|hs
+  · exact .inl ⟨hs,h.low_attained lo hi hs,fun _ =>
+      ⟨fun hx => (h.low lo hi hs hx.1 hx.2.1).2 hx.2.2,h.one_info lo hi hs⟩⟩
+  have hp : 0 < m := hm.resolve_right (by unfold LargeDegree at hs;omega)
+  exact .inr ⟨hs,h.high_attained lo hi hs hp,fun _ =>
+    ⟨fun hx => (h.high lo hi hs hp hx.1 hx.2.1).2 hx.2.2,by
+      rintro ⟨i,j,hne,rfl⟩;exact h.root_info hi hne⟩⟩
+
+end Cyclic
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -572,6 +612,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms cyclic
+#print axioms cyclic_modes
 #print axioms orbits
 #print axioms extra
 #print axioms simplex

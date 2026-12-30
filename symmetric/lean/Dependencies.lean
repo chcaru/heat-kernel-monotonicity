@@ -237,3 +237,8 @@ run_cmd checkPath ``Riemann.Symmetric.entire [``Riemann.Modes.Decomposition.full
 run_cmd checkPath ``Riemann.Modes.Decomposition.flow_entire [``Band.wave_bound, ``entire_series, ``wave_majorant, ``Riemann.Modes.Decomposition.dimension, ``Riemann.Modes.Decomposition.eval_norm, ``Riemann.Modes.Decomposition.rotate, ``Riemann.Modes.Decomposition.trace]
 run_cmd checkPath ``Riemann.Modes.Decomposition.killing [``Riemann.flow_bound, ``Riemann.Modes.Decomposition.action_bound, ``Riemann.Modes.Decomposition.flow_entire]
 run_cmd checkPath ``Riemann.Restricted.extra [``Harmonic.Extra.commute, ``Riemann.PolarRestriction.extra_kernel, ``Riemann.HeatKernel.distance_test, ``Riemann.PolarRestriction.intertwine, ``Riemann.PolarRestriction.finite_intertwine, ``Harmonic.Extra.eigen, ``Riemann.Solution.contract]
+run_cmd checkPath ``TypeA.Frame.realize [``TypeA.Frame.unique_index, ``TypeA.Frame.degree, ``TypeA.Frame.modulus, ``TypeA.generates]
+run_cmd checkPath ``TypeA.Frame.sorted_cell [``TypeA.Frame.cell_iff_subsets, ``TypeA.Frame.bisectors, ``TypeA.top_sum, ``TypeA.Frame.extra]
+run_cmd checkPath ``TypeA.Frame.selection [``TypeA.Frame.congruence, ``TypeA.charge_total]
+run_cmd checkPath ``TypeA.Weights.low_attained [``TypeA.Weights.alternatives, ``TypeA.Weights.two_layers, ``TypeA.Weights.one_info, ``TypeA.best_single, ``TypeA.SmallDegree.less, ``TypeA.Frame.opposite]
+run_cmd checkPath ``TypeA.Weights.high_attained [``TypeA.Weights.alternatives, ``TypeA.Weights.root_info, ``TypeA.LargeDegree.less, ``TypeA.Above.cross, ``TypeA.Weights.bound]

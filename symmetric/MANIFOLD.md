@@ -124,6 +124,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §3. [IntrinsicExtra](lean/PolarHeat/IntrinsicExtra.lean) proves commutation on smooth radial functions, intertwining for continuous data and kernel invariance from the lattice, reflection group and density. The [diagonal gap](lean/PolarHeat/DiagonalDifference.lean) uses all [classical modes](lean/PolarHeat/AllClassicalModes.lean). [KillingSpectrum](lean/PolarHeat/KillingSpectrum.lean) bounds the operator on each eigenspace and derives a normally convergent entire series. [GeodesicSpectrum](lean/PolarHeat/GeodesicSpectrum.lean) applies this to any complete metric geodesic, using the [isometry group through the geodesic](lean/PolarHeat/GeodesicIsometries.lean) and its displacement estimate. See `ClassificationStatement.orbits` and `extra`.
 
+* §4. [CyclicDegree](lean/PolarHeat/CyclicDegree.lean) and [CyclicExistence](lean/PolarHeat/CyclicExistence.lean) give the quotient by degree, including its cyclic generator. The [sorted inequalities](lean/PolarHeat/CyclicSorted.lean) follow from [bisector descent](lean/PolarHeat/CyclicBisectors.lean). The [character test](lean/PolarHeat/CyclicSelection.lean) and the [two-layer bound with equality](lean/PolarHeat/CyclicAlternatives.lean) give the [complete set of minimizing frequencies](lean/PolarHeat/CyclicMinimum.lean). The reader statements `cyclic` and `cyclic_modes` use the actual quotient cardinality and keep both signs of each orbit.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
