@@ -820,3 +820,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.weight_triangle
 #print axioms PolarHeat.Deck.Fork.regular_lifts
 #print axioms PolarHeat.Riemann.Restricted.sphere_edge_limit
+#print axioms PolarHeat.Riemann.Restricted.class_minimum
+#print axioms PolarHeat.CentralForm.closed_rep
+#print axioms PolarHeat.SymmetricPair.axis_equal_bound
+#print axioms PolarHeat.SymmetricPair.B_choices
+#print axioms PolarHeat.Riemann.Restricted.B_choices

@@ -1840,6 +1840,37 @@ theorem sphere_edge_limit {i j l : ι} (h : curved Q = ⊤) (ha : isolated Q i)
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+
+omit k [MeasurableSpace X] [BorelSpace X]
+
+theorem B_choices {r m u : ℝ} {f : Fin (2+1) → V}
+    (a : ClassicalType.Family r u 0 m f Q) (hu : 0 < u) :
+    (m = 1 ∧ ∃ n : ℕ, 0 < n ∧ (n:ℝ) = u) ∨ (m = 2 ∧ u = 2) :=
+  q.B_choices s a hu
+
+theorem central_minimum (hz : z ∈ Λ) :
+    let S := {y | y-z ∈ corootSpan Q ∧ InCell (corootSpan Q) y}
+    S.Finite ∧ ∀ x, InCell (corootSpan Q) x →
+      IsLeast ((fun y => ‖x-y‖^2/2) '' S) (cost (corootSpan Q) z x) :=
+  q.class_minimum s hz
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1924,6 +1955,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms B_choices
+#print axioms central_minimum
 #print axioms contact_logs
 #print axioms weight_triangle
 #print axioms sphere_edge_limit
