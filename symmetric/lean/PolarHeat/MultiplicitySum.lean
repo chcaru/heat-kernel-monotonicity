@@ -51,7 +51,7 @@ theorem rows (T : (V → ℝ) →ₗ[ℝ] ℝ) (ht : ∀ x ∈ roots R, T (atom 
 theorem System.nonneg (h : System R) (x : V) : 0 ≤ mult R x := by
   by_cases e : x ∈ roots R
   · exact (h.active.mpr e).le
-  exact (System.zero e).ge
+  exact (Arrangement.zero e).ge
 
 end
 end PolarHeat.Dynkin

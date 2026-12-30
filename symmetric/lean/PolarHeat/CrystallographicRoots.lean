@@ -20,13 +20,13 @@ def roots (R : ι → Factor V) : Set V := {x | ∃ i, x = (R i).a ∨ x = -(R i
 
 def mult (R : ι → Factor V) (x : V) := mass R (atom x)
 
-structure System (R : ι → Factor V) : Prop extends Simple R, Deck.RootConnected R where
+structure Arrangement (R : ι → Factor V) : Prop extends Simple R where
   nz : ∀ i, (R i).a ≠ 0
   inv : Weyl R
   integral : ∀ x ∈ roots R, ∀ y ∈ roots R, ∃ n : ℤ, height x y = n
 
-theorem system (p : CentralForm R L) (w : Weyl R) (h : Deck.RootConnected R) : System R := by
-  refine ⟨p.toSimple,h,p.nonzero,w,?_⟩
+theorem arrangement (p : CentralForm R L) (w : Weyl R) : Arrangement R := by
+  refine ⟨p.toSimple,p.nonzero,w,?_⟩
   rintro _ ⟨i,hi⟩ _ ⟨j,hj⟩
   obtain ⟨n,hn⟩ := p.upper j _ (coroot_le.mp p.lower i)
   rcases hi with rfl|rfl <;> rcases hj with rfl|rfl
@@ -34,6 +34,11 @@ theorem system (p : CentralForm R L) (w : Weyl R) (h : Deck.RootConnected R) : S
   · exact ⟨-n,by rw [height,inner_neg_left,hn,Int.cast_neg]⟩
   · exact ⟨-n,by simp [height,corootOf,inner_neg_right,← hn]⟩
   · exact ⟨n,by simp [height,corootOf,← hn]⟩
+
+structure System (R : ι → Factor V) : Prop extends Arrangement R, Deck.RootConnected R
+
+theorem system (p : CentralForm R L) (w : Weyl R) (h : Deck.RootConnected R) : System R :=
+  ⟨arrangement p w,h⟩
 
 omit [InnerProductSpace ℝ V] in
 theorem finite : (roots R).Finite :=
@@ -57,8 +62,8 @@ theorem mult_neg (R : ι → Factor V) (x : V) : mult R (-x) = mult R x := by
   rw [neg_eq_iff_eq_neg,neg_inj]
   split_ifs <;> tauto
 
-namespace System
-variable (h : System R)
+namespace Arrangement
+variable (h : Arrangement R)
 include h
 
 theorem ne (hx : x ∈ roots R) : x ≠ 0 := by
@@ -98,7 +103,7 @@ theorem invariant (ha : a ∈ roots R) (x : V) : mult R (reflect a x) = mult R x
 theorem closed (ha : a ∈ roots R) (hx : x ∈ roots R) : reflect a x ∈ roots R := by
   rwa [← h.active,h.invariant ha,h.active]
 
-end System
+end Arrangement
 
 end
 end PolarHeat.Dynkin

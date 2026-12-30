@@ -14,8 +14,8 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {x y z a b c q : V} {S : Set V}
 
-namespace System
-variable (h : System R)
+namespace Arrangement
+variable (h : Arrangement R)
 include h
 
 theorem first (ha : a ∈ roots R) (hb : b ∈ roots R) (hp : 0 < ⟪b,a⟫) :
@@ -54,7 +54,7 @@ theorem multiple (ha : a ∈ roots R) (hn : n ≠ (0 : ℕ)) (hx : (n:ℝ) • a
   have h2 : n ≤ 2 := by exact_mod_cast hle
   omega
 
-end System
+end Arrangement
 
 end
 end PolarHeat.Dynkin

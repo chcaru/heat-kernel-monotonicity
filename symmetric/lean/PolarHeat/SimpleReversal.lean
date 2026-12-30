@@ -14,8 +14,8 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {x y z a b c q : V} {S : Set V}
 
-namespace Frame
-variable (f : Frame R q)
+namespace Oriented
+variable (f : Oriented R q)
 include f
 
 theorem strip (ha : a ∈ base R q) (hx : x ∈ pos R q) :
@@ -59,7 +59,7 @@ theorem reversal (ha : a ∈ base R q) (hx : x ∈ pos R q) (hr : -reflect a x �
   have hn : n ≠ 0 := fun e => f.ne hx.1 (by simpa [e] using hy)
   rcases f.multiple ha.1.1 hn (hy ▸ hx.1) with rfl|rfl <;> simp [hy]
 
-end Frame
+end Oriented
 
 end
 end PolarHeat.Dynkin

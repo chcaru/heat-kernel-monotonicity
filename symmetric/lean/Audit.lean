@@ -229,7 +229,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.CartanProblem.claims
 #print axioms PolarHeat.Riemann.Realizes.diagram
 #print axioms PolarHeat.Dynkin.System.classify
-#print axioms PolarHeat.Dynkin.Frame.orbit
+#print axioms PolarHeat.Dynkin.Oriented.orbit
 #print axioms PolarHeat.Dynkin.Frame.connected
 #print axioms PolarHeat.Dynkin.Frame.diagram
 #print axioms PolarHeat.Dynkin.Graph.layout
@@ -300,3 +300,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Round.JointMetric.projection
 #print axioms PolarHeat.Round.RoundRoot.triangular
 #print axioms PolarHeat.Round.RoundRoot.unequal
+#print axioms PolarHeat.Harmonic.polynomial_exists
+#print axioms PolarHeat.Harmonic.Polynomial.positive
+#print axioms PolarHeat.Harmonic.group.finite
+#print axioms PolarHeat.Harmonic.Dominant.unique
+#print axioms PolarHeat.Harmonic.dominant_rep
+#print axioms PolarHeat.Harmonic.orbit_triangular
+#print axioms PolarHeat.Harmonic.string_strict

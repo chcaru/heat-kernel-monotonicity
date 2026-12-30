@@ -14,8 +14,8 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {x y z a b c q : V} {S : Set V}
 
-namespace Frame
-variable (f : Frame R q)
+namespace Oriented
+variable (f : Oriented R q)
 include f
 
 theorem descent (hx : x ∈ pos R q) : ∃ a ∈ base R q, 0 < ⟪x,a⟫ := by
@@ -56,7 +56,7 @@ theorem orbit {P : V → Prop} (simple : ∀ a ∈ base R q, P a)
   rw [hv']
   exact twice _ ha (hv' ▸ hv.1.1)
 
-end Frame
+end Oriented
 
 end
 end PolarHeat.Dynkin

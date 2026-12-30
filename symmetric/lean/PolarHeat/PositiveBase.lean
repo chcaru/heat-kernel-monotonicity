@@ -15,8 +15,14 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {x y z a b c q : V} {S : Set V}
 
-structure Frame (R : ι → Factor V) (q : V) : Prop extends System R where
+structure Oriented (R : ι → Factor V) (q : V) : Prop extends Arrangement R where
   regular : ∀ x ∈ roots R, ⟪x,q⟫ ≠ 0
+
+structure Frame (R : ι → Factor V) (q : V) : Prop extends System R, Oriented R q
+
+theorem Arrangement.orient (h : Arrangement R) : ∃ q, Oriented R q := by
+  obtain ⟨q,hq⟩ := ADE.separating finite (fun _ => h.ne)
+  exact ⟨q,h,hq⟩
 
 theorem System.frame (h : System R) : ∃ q, Frame R q := by
   obtain ⟨q,hq⟩ := ADE.separating finite (fun _ => h.ne)
@@ -48,8 +54,8 @@ theorem generate {P : V → Prop} (hp : ∀ a ∈ base R q, P a)
   have h : ⟪a+b,q⟫ ≤ ⟪b,q⟫ := hm (show b ∈ U from ⟨hb,hn⟩)
   rw [inner_add_left] at h; linarith [ha.2]
 
-namespace Frame
-variable (f : Frame R q)
+namespace Oriented
+variable (f : Oriented R q)
 include f
 
 theorem sign (hx : x ∈ roots R) : x ∈ pos R q ∨ -x ∈ pos R q := by
@@ -71,6 +77,12 @@ theorem all {P : V → Prop} (hp : ∀ a ∈ base R q, P a)
   rcases f.sign hx with h|h
   · exact generate hp add h
   simpa using hn _ (generate hp add h)
+
+end Oriented
+
+namespace Frame
+variable (f : Frame R q)
+include f
 
 theorem span : Submodule.span ℝ (base R q) = ⊤ := by
   refine top_unique ?_
