@@ -176,6 +176,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §10. The `sphere_component` reader starts with the connected flip graph on a purely curved presentation without single flips. It deduces the [parity lattice](lean/PolarHeat/ComponentLattice.lean), [root weights](lean/PolarHeat/ComponentWeights.lean) when dimensions match, and [both directions of the rule](lean/PolarHeat/ManifoldSphereRule.lean). `four_similarity` gives the [linear similarity](lean/PolarHeat/FourSimilarity.lean) between the metric dual and the original even lattice, using [equality of the image](lean/PolarHeat/DoubleRotationImage.lean) at arbitrary scale.
 
+* §11. The readers `varadhan` and `off_coefficient` give the [uniform logarithmic limit](lean/PolarHeat/VaradhanUniform.lean) and [two off-cut terms](lean/PolarHeat/ManifoldOffCoefficient.lean) with one C² error bound on any compact interior set. `face_expansion` starts with [simple connectivity and explicit inequalities](lean/PolarHeat/ManifoldFaceDisplay.lean), specifies the time cutoff, open line, smooth coefficient and separate value and derivative error bounds, and recovers the [mixed derivative of log F](lean/PolarHeat/FaceMixedDerivative.lean). `face_covariance` supplies [all common tangent directions](lean/PolarHeat/ConeCovariance.lean), the [rescaled moments](lean/PolarHeat/RescaledMoments.lean) and [ordinary trace](lean/PolarHeat/CovarianceContraction.lean). `face_trace` is the [fixed-contraction formula](lean/PolarHeat/ExplicitFirstTrace.lean) for the [unique germ](lean/PolarHeat/FaceCoefficientUnique.lean) of that coefficient.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

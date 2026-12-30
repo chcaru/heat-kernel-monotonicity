@@ -1450,6 +1450,104 @@ theorem four_similarity {b : Fin 4 → V} {r : ℝ} (h : ClassicalType.Chart r b
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Stratum Real Geometry Module
+
+/-- The two-term off-cut formula with one C² bound on each compact set. -/
+theorem off_coefficient :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    ∃ c : ℝ, 0 < c ∧
+    Tendsto (fun t => t^((finrank ℝ E : ℝ)/2) * K t (q.expo 0) (q.expo 0))
+      (𝓝[>] (0:ℝ)) (𝓝 c) ∧
+    ∀ S : Set V, IsCompact S → (∀ y ∈ S, InCell Λ y ∧ Single Λ y) →
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ y ∈ S,
+      G t y = c * t ^ (-(finrank ℝ E : ℝ)/2) * exp (-‖y‖^2 / (4*t)) * amp Q y *
+        (1 + t * correction Q G y + offError Q G t y) ∧
+      ContDiffAt ℝ ∞ (correction Q G) y ∧ ContDiffAt ℝ 2 (offError Q G t) y ∧
+      |offError Q G t y| + ‖fderiv ℝ (offError Q G t) y‖ +
+        ‖fderiv ℝ (fderiv ℝ (offError Q G t)) y‖ ≤ C * t^2 :=
+  q.off_coefficient s k
+
+omit q in
+/-- The uniform logarithmic heat asymptotic, also at the cut locus. -/
+theorem varadhan :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ x y,
+      |4*t * Real.log (K t x y) + dist x y ^ 2| < ε := s.varadhan k
+
+/-- Lemma 11.1 in the unscaled variables. The sign at each unit wall allows either root orientation. -/
+theorem face_expansion (hs : SimplyConnectedSpace X) (a d : V)
+    (h : ∀ i, |⟪(Q i).a,a⟫| ≤ 1)
+    (ht : ∀ i, ⟪(Q i).a,a⟫ = 0 ∨ |⟪(Q i).a,a⟫| = 1 → ⟪(Q i).a,d⟫ = 0) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let M₁ := ∑ i ∈ walls Q a, (Q i).m
+    ∃ (c C δ τ : ℝ) (b : ℝ → ℝ) (H : ℝ → ℝ → ℝ), 0 < c ∧ 0 < C ∧ 0 < δ ∧ 0 < τ ∧
+      (∀ s : ℝ, |s| < δ → ContDiffAt ℝ ∞ b s ∧ ∀ t ∈ Set.Ioo (0:ℝ) τ,
+        G t (a+s • d) = c * t^(-((finrank ℝ E : ℝ) + M₁)/2) * exp (-‖a+s • d‖^2/(4*t)) *
+          faceAmp Q a (a+s • d) * (1 + t*b s + H t s) ∧
+        ContDiffAt ℝ 1 (H t) s ∧ |H t s| ≤ C*t^2 ∧ |deriv (H t) s| ≤ C*t^2) ∧
+      (∀ᶠ ε in 𝓝[>] (0:ℝ), DifferentiableAt ℝ (fun s : ℝ => correction Q G
+        ((1-ε) • (a+s • d))) 0) ∧
+      Tendsto (fun ε : ℝ => deriv (fun s : ℝ => correction Q G ((1-ε) • (a+s • d))) 0)
+        (𝓝[>] 0) (𝓝 (deriv b 0 + ∑ i ∈ walls Q a, (Q i).m * ⟪(Q i).a,a⟫ * mixedLog Q a d (Q i).a)) :=
+  q.face_expansion s k hs a d h ht
+
+/-- The same coefficient as in the expansion, expressed with the trace of the contracted Hessian. -/
+theorem face_trace [MeasurableSpace V] [BorelSpace V] (hs : SimplyConnectedSpace X)
+    (a d : V) (he : Line Q a d) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    ∃ m : LocalData Q G a d, ∃ (c : ℝ) (b : ℝ → ℝ), 0 < c ∧
+      Expansion (fun t s => scaledFace Q G a d t s / (c * amp Q (a+s • d))) (fun _ => 1) b ∧
+      ∀ᶠ ε in 𝓝[>] (0:ℝ), ∀ᶠ s in 𝓝 (0:ℝ),
+        let x := (1-ε) • (a+s • d)
+        0 < BF Q a x ∧ b s =
+        (1-ε) * Riemann.correction Q G x +
+        ε * (∫ r : ℝ in (0:ℝ)..1, m.a.potential (s • d + r • (x-a - s • d))) +
+        ε*(1-ε)*traceBF Q a x / BF Q a x := by
+  intro G
+  have h := q.star_flow s k ((q.simply_iff s).mp hs)
+  obtain ⟨m⟩ := localize h he
+  obtain ⟨c,b,hc,hb,-⟩ := Stratum.formula h he
+  exact ⟨m,c,b,hc,hb,m.trace_formula hc hb⟩
+
+end FlatCoordinates
+
+section FaceMoments
+open Riemann Stratum Geometry MeasureTheory Real
+open scoped ContDiff RealInnerProductSpace
+variable [MeasurableSpace V] [BorelSpace V] {ι : Type} [Fintype ι]
+    {Q : ι → Factor V} {G : ℝ → V → ℝ}
+
+/-- The centered weighted Gaussian in the proof of Lemma 11.1. -/
+theorem face_covariance (h : StarFlow Q G) (a : V) :
+    (∀ v, (∀ i ∈ thru Q a, ⟪(Q i).a,v⟫ = 0) → covariance Q a v = v) ∧
+    (∀ t, 0 < t → (∫ x, tilted Q a t x) = t^(depth Q a) * μ0 Q a ∧
+      0 < (∫ x, tilted Q a t x) ∧
+      (∀ f : V → ℝ, Function.Odd f → (∫ x, tilted Q a t x * f x) = 0) ∧
+      ∀ v w : V, (∫ x, tilted Q a t x * (⟪v,x⟫ * ⟪w,x⟫)) / (∫ x, tilted Q a t x) =
+        2*t * ⟪covariance Q a v,w⟫) ∧
+    ∀ B : Form V, moment2 Q a B =
+      2 * μ0 Q a * LinearMap.trace ℝ V ((covariance Q a).comp (raised B)) := by
+  refine ⟨fun _ hv => covariance_fixed h hv,fun t ht => ⟨tilted_mass Q a ht,?_,
+    fun _ hf => tilted_odd Q a ht hf,tilted_covariance h a ht⟩,covariance_trace h a⟩
+  rw [tilted_mass Q a ht]
+  exact mul_pos (rpow_pos_of_pos ht _) (μ0_pos h a)
+
+end FaceMoments
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1534,6 +1632,11 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms off_coefficient
+#print axioms varadhan
+#print axioms face_expansion
+#print axioms face_trace
+#print axioms face_covariance
 #print axioms sphere_component
 #print axioms four_similarity
 #print axioms sphere_pair
