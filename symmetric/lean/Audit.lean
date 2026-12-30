@@ -54,3 +54,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.stabilizer
 #print axioms PolarHeat.Riemann.Reflections.P_surj
 #print axioms PolarHeat.Riemann.intrinsic_speed
+#print axioms PolarHeat.Riemann.Reflections.pair
+#print axioms PolarHeat.SymmetricPair.frame
+#print axioms PolarHeat.SymmetricPair.roots_ne
+#print axioms PolarHeat.SymmetricPair.simple
+#print axioms PolarHeat.SymmetricPair.flat_through
+#print axioms PolarHeat.SymmetricPair.root_finite
