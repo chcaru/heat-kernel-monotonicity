@@ -414,6 +414,40 @@ theorem quotients [ChartedSpace V X]
   obtain ⟨d⟩ := q.central_action s R
   exact ⟨R,d,q.forms s R d⟩
 
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite in
+open Bundle Manifold MeasureTheory Harmonic in
+open scoped Manifold in
+/-- The simultaneous weak coordinate and strict geodesic conclusions of §3. -/
+theorem simplex [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric V X) (h : Riemann.HeatKernel V μ K)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) {m : ℕ} (c : Ordered.Coordinates m W)
+    (hc : Ordered.Conditions c Λ (jac Q (fun i => Module.finrank ℝ (q.J.root i)))
+      (fun t x => K t (q.expo 0) (q.expo (q.J.axis x)))) :
+    Ordered.Nonincreasing c (fun t x => K t (q.expo 0) (q.expo (q.J.axis x))) ∧
+      Riemann.Strict K :=
+  q.simplex s h c hc
+
+open Harmonic in
+/-- The two separate rank-two contributions in both angular units and turns. -/
+theorem mix_two {r : ℝ} {u v : V} (hf : HexFrame r u v) (hs : space ![u,v] = ⊤) :
+    AngularSigns ![u,v] (hexShort (rescale r u) (rescale (3*r) v)) ∧
+    AngularSigns ![u,v] (hexLong (rescale r u) (rescale (3*r) v)) :=
+  ⟨(hex_signs hf hs).1.angular_signs,(hex_signs hf hs).2.angular_signs⟩
+
+open Harmonic PDE.Four in
+/-- Appendix A for each of the two rank-four lists, including the factor of four. -/
+theorem mix_four {r : ℝ} {u v w z : V} (hf : Quad r u v w z)
+    (hs : space (axes u v w z) = ⊤) :
+    AngularSigns (axes u v w z)
+      (fourShort (rescale r u) (rescale r v) (rescale r w) (rescale r z)) ∧
+    AngularSigns (axes u v w z)
+      (fourLong (rescale r u) (rescale r v) (rescale r w) (rescale r z)) :=
+  ⟨(four_signs hf hs).1.angular_signs,(four_signs hf hs).2.angular_signs⟩
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -498,6 +532,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms simplex
+#print axioms mix_two
+#print axioms mix_four
 #print axioms quotients
 #print axioms alcove
 #print axioms restriction
