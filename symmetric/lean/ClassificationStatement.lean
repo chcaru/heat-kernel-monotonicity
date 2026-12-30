@@ -1110,6 +1110,79 @@ theorem compact_product :
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+include s
+
+attribute [local instance] CompactModel.metric MarkedProduct.metric UniversalLeaf.metric
+open CompactModel
+
+/-- The universal product at each pole, the deck isomorphism and distances to every lift. -/
+theorem universal_product (x : X) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (P : J → Factor W) (L : Submodule ℤ W) (m : CompactModel X P L),
+      m.map (m.chart 0) = x ∧ LocalCover m.map ∧ SimplyConnectedSpace m.Space ∧
+      PolarHeat.Joined m.Space ∧
+      (∃ (_ : DiscreteTopology (periodsIn L (curved P)ᗮ)),
+        IsZLattice ℝ (periodsIn L (curved P)ᗮ)) ∧
+      (let u := m.leaf (flatIndex P L)
+       Isometry u.axis ∧ Function.Surjective u.axis) ∧
+      (∀ i : Index P L, i ≠ flatIndex P L →
+        let u := m.leaf i
+        CompactSpace u.N ∧ SimplyConnectedSpace u.N ∧ Irreducible u.N ∧
+          Marked u.N (rootsIn P i.val) (corootSpan (rootsIn P i.val)) u.axis ∧
+          Finite (CentralAction.centerGroup u.symmetry)) ∧
+      (∀ a b : m.Space, dist a b ^ 2 = ∑ i, dist (a i) (b i) ^ 2) ∧
+      (∀ a b : m.Space, m.map b = m.map a ↔ ∃ z ∈ L, m.move z a = b) ∧
+      (∃ e : (L ⧸ (corootSpan P).comap L.subtype) ≃+ Additive m.deckGroup,
+       ∀ z : L, ∀ a, (e (((corootSpan P).comap L.subtype).mkQ z)).toMul.val a = m.move z a) ∧
+      (∀ v, ∀ z ∈ L, IsLeast ((fun w => ‖v-w‖) '' {w | w-z ∈ corootSpan P})
+        (dist (m.chart v) (m.move z (m.chart 0)))) :=
+  s.universal_at x
+
+end FlatCoordinates
+
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include s k
+
+attribute [local instance] MarkedProduct.metric
+
+/-- The flat factor, with its actual pure period lattice. -/
+theorem flat_product (x : X) (hi : InfinitelyOften K) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (P : J → Factor W) (L : Submodule ℤ W) (r : Restricted E X P L)
+      (b : MarkedProduct X P L (r.expo ∘ r.J.axis)),
+      r.expo 0 = x ∧
+        (let N := periodsIn L (curved P)ᗮ
+         ∃ (_ : DiscreteTopology N) (_ : IsZLattice ℝ N),
+           Nonempty (b.factor (MarkedProduct.flatPiece P L) ≃ᵢ Flat N)) :=
+  s.flat_product k x hi
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1194,6 +1267,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms flat_product
+#print axioms universal_product
 #print axioms compact_product
 #print axioms mixed_rate
 #print axioms off_cut
