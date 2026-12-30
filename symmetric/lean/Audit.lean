@@ -307,3 +307,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.dominant_rep
 #print axioms PolarHeat.Harmonic.orbit_triangular
 #print axioms PolarHeat.Harmonic.string_strict
+#print axioms PolarHeat.Harmonic.Polynomial.monic_eigen
+#print axioms PolarHeat.Harmonic.Polynomial.monic_positive
+#print axioms PolarHeat.Harmonic.Polynomial.expansion
+#print axioms PolarHeat.Harmonic.Family.independent
+#print axioms PolarHeat.Harmonic.Family.uniform
+#print axioms PolarHeat.Harmonic.Family.level_span

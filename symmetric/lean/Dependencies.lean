@@ -189,3 +189,8 @@ run_cmd checkPath ``Harmonic.polynomial_exists [``Harmonic.resolvent, ``Harmonic
 run_cmd checkPath ``Harmonic.group.finite [``Harmonic.group.period, ``Harmonic.reflect_period, ``finite_period_ball]
 run_cmd checkPath ``Harmonic.Dominant.unique [``Harmonic.Dominant.lower, ``Harmonic.Dominant.equal, ``Harmonic.Dominant.nonneg]
 run_cmd checkPath ``Harmonic.dominant_rep [``Harmonic.group.root_mem, ``Harmonic.orbit_step]
+run_cmd checkPath ``Harmonic.Polynomial.monic_eigen [``Harmonic.Polynomial.spectrum, ``Harmonic.Polynomial.phase, ``Harmonic.IntegralSum.radial, ``Harmonic.IntegralSum.row_rule, ``Harmonic.shift_pair, ``Harmonic.shift_positive, ``Harmonic.PositiveSum.trace, ``Harmonic.PositiveSum.slope, ``Harmonic.IntegralSum.fixed, ``Harmonic.IntegralSum.periodic]
+run_cmd checkPath ``Harmonic.Polynomial.expansion [``Harmonic.PositiveSum.lower_expansion, ``Harmonic.orbit_series, ``Harmonic.distinct_average, ``Harmonic.dominant_rep]
+run_cmd checkPath ``Harmonic.Family.independent [``Harmonic.level_independent, ``Harmonic.Polynomial.extract_monic, ``Harmonic.extract, ``Harmonic.character_probe, ``Harmonic.test_characters]
+run_cmd checkPath ``Harmonic.Family.uniform [``Harmonic.fourier_approx, ``Harmonic.pullback_span, ``Harmonic.monomial, ``Harmonic.coordinates, ``Harmonic.project_bound, ``Harmonic.project_exp, ``Harmonic.Family.average_mem, ``Harmonic.Family.orbit_mem, ``Harmonic.Polynomial.expansion, ``Harmonic.count_lt]
+run_cmd checkPath ``Harmonic.Family.level_span [``Harmonic.Polynomial.monic_eigen]
