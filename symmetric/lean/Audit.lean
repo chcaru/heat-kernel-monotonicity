@@ -489,3 +489,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Grassmann.oriented
 #print axioms PolarHeat.Grassmann.separates
 #print axioms PolarHeat.Grassmann.reversal
+#print axioms PolarHeat.Grassmann.axes_stiefel
+#print axioms PolarHeat.Grassmann.Stiefel.reached
+#print axioms PolarHeat.Grassmann.periods
+#print axioms PolarHeat.Grassmann.terms

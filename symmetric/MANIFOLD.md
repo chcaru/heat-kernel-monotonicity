@@ -142,6 +142,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. [GrassmannHaar](lean/PolarHeat/GrassmannHaar.lean) constructs probability on the actual matrix group SO(9). [GrassmannAverage](lean/PolarHeat/GrassmannAverage.lean) and [GrassmannMean](lean/PolarHeat/GrassmannMean.lean) prove the scalar identity, trace and centering. [RotationMoments](lean/PolarHeat/RotationMoments.lean) computes 1/84 and 1/44 for every pair of orthonormal three-frames, using the unit Plücker vector and the centered projector of squared norm two. [RotationOrthogonal](lean/PolarHeat/RotationOrthogonal.lean) proves the mixed integral vanishes by the dimension obstruction and checks orientation reversal. [GrassmannOrientation](lean/PolarHeat/GrassmannOrientation.lean) identifies equality modulo SO(3).
 
+* §5. [GrassmannTransitive](lean/PolarHeat/GrassmannTransitive.lean) reaches every oriented frame by a rotation. [GrassmannLattice](lean/PolarHeat/GrassmannLattice.lean) derives the even-sum condition from equality modulo SO(3). [GrassmannTerms](lean/PolarHeat/GrassmannTerms.lean) matches both matrix coefficients to the functions in `signed_tie` on the three simultaneous coordinate rotations. The statements `grassmann_moments` and `grassmann_flat` expose these equalities. These calculations identify the functions and periods. They do not by themselves classify all symmetric pairs with these multiplicities.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

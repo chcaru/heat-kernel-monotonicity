@@ -285,3 +285,6 @@ run_cmd checkPath ``Grassmann.U_moments [``Grassmann.trace_dimension, ``Grassman
 run_cmd checkPath ``Grassmann.P_U [``Grassmann.Orbit.orthogonal, ``Grassmann.Orbit.intertwine, ``Grassmann.Orbit.lower, ``Grassmann.wedge_dimension, ``Grassmann.trace_dimension]
 run_cmd checkPath ``Grassmann.separates [``Grassmann.oriented, ``Grassmann.reversal]
 run_cmd checkPath ``Grassmann.oriented [``Grassmann.gram, ``Grassmann.wedge_mul]
+run_cmd checkPath ``Grassmann.Stiefel.reached [``Grassmann.frame_extension, ``Grassmann.spare, ``Grassmann.Stiefel.columns]
+run_cmd checkPath ``Grassmann.periods [``Grassmann.aligned_iff, ``Grassmann.align_recover, ``Grassmann.align_iff, ``Grassmann.aligned.parity, ``ClassicalType.Chart.even_iff]
+run_cmd checkPath ``Grassmann.terms [``Grassmann.P_product, ``Grassmann.U_sum, ``Grassmann.overlap, ``Grassmann.recombine]

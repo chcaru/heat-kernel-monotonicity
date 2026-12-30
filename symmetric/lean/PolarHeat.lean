@@ -2178,3 +2178,11 @@ import PolarHeat.RotationMixed
 import PolarHeat.RotationSchur
 import PolarHeat.RotationOrthogonal
 import PolarHeat.GrassmannOrientation
+import PolarHeat.GrassmannAngles
+import PolarHeat.GrassmannOverlap
+import PolarHeat.GrassmannPeriods
+import PolarHeat.GrassmannLattice
+import PolarHeat.GrassmannTerms
+import PolarHeat.FrameExtension
+import PolarHeat.GrassmannColumns
+import PolarHeat.GrassmannTransitive

@@ -735,6 +735,33 @@ theorem signed_four {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 end SignedTests
 
+section OrientedPlanes
+open Grassmann MeasureTheory ClassicalType
+open scoped Matrix.Norms.Frobenius
+
+/-- §5. The two normalized matrix coefficients on oriented three-planes in nine dimensions. -/
+theorem grassmann_moments {A B : Frame} (h : Stiefel A) (k : Stiefel B) :
+    (∃ g : SO, g.val * axes 0 = A) ∧
+    (Same A B ↔ project A = project B ∧ plucker A = plucker B) ∧
+    (P (-A) B = -P A B ∧ U (-A) B = U A B) ∧
+    ((∫ g : SO, P (g.val * A) B ∂probability) = 0 ∧
+      (∫ g : SO, P (g.val * A) B ^ 2 ∂probability) = 1/84) ∧
+    ((∫ g : SO, U (g.val * A) B ∂probability) = 0 ∧
+      (∫ g : SO, U (g.val * A) B ^ 2 ∂probability) = 1/44) ∧
+    (∫ g : SO, P (g.val * A) B * U (g.val * A) B ∂probability) = 0 :=
+  ⟨h.reached,oriented h k,reversal A B,P_moments h k,U_moments h k,P_U _ k h⟩
+
+omit [FiniteDimensional ℝ V] in
+theorem grassmann_flat {f : Fin (2+1) → V} {r : ℝ} (h : Chart r f) (v w : V) :
+    (Same (axes (entry r f v)) (axes (entry r f w)) ↔ v - w ∈ even f) ∧
+    P (axes (entry r f v)) (axes 0) =
+      Band.product (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) v ∧
+    U (axes (entry r f v)) (axes 0) =
+      Band.unitVector (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) v :=
+  ⟨periods h, terms v⟩
+
+end OrientedPlanes
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -819,6 +846,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms grassmann_moments
+#print axioms grassmann_flat
 #print axioms signed_tests
 #print axioms signed_tie
 #print axioms signed_four
