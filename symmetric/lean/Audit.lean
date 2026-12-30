@@ -110,3 +110,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.gaussian
 #print axioms PolarHeat.Riemann.Window.differentiate
 #print axioms PolarHeat.Riemann.Window.relative
+#print axioms PolarHeat.Riemann.Symmetric.canonical_iff
+#print axioms PolarHeat.Riemann.Symmetric.resolved
+#print axioms PolarHeat.Riemann.Reflections.expansion
+#print axioms PolarHeat.Riemann.LogControl.near

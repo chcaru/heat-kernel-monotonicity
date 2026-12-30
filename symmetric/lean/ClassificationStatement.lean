@@ -66,6 +66,15 @@ theorem heat [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace �
       ∀ x y, AnalyticOnNhd ℝ (fun t => K t x y) (Set.Ioi (0:ℝ)) :=
   ⟨s.kernel.1,s.kernel.2,fun _ _ k => s.fundamental k⟩
 
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The metric walk and the classical heat kernel have exactly the same
+positive-time values on the entire symmetric manifold domain. -/
+theorem walk [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric V X) (K : ℝ → X → X → ℝ) :
+    Canonical K ↔ ∃ ν : Measure X, Riemann.HeatKernel V ν K :=
+  s.canonical_iff K
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -84,6 +93,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms torus_classical
 #print axioms polar
 #print axioms heat
+#print axioms walk
 #print axioms general
 #print axioms excluded
 
