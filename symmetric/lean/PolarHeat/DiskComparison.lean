@@ -1,5 +1,5 @@
 /-
-Compact connected rotation parameters admit normalizing comparisons at every endpoint.
+Compact connected rotation parameters allow normalizing comparisons at every endpoint.
 -/
 import PolarHeat.OrbitParameters
 
