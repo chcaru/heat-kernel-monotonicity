@@ -471,3 +471,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.B_larger
 #print axioms PolarHeat.Riemann.Restricted.B_tie
 #print axioms PolarHeat.Riemann.Restricted.signed_classification
+#print axioms PolarHeat.Grassmann.gram
+#print axioms PolarHeat.Grassmann.exterior_wedge
+#print axioms PolarHeat.Grassmann.exterior_orthogonal
+#print axioms PolarHeat.Grassmann.wedge_dimension
+#print axioms PolarHeat.Grassmann.wedge_irreducible
+#print axioms PolarHeat.Grassmann.trace_dimension
+#print axioms PolarHeat.Grassmann.turn_mem
+#print axioms PolarHeat.Grassmann.trace_irreducible

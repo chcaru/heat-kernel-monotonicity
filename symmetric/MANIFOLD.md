@@ -138,6 +138,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. [RankFourBands](lean/PolarHeat/RankFourBands.lean), [DoubleExpansion](lean/PolarHeat/DoubleExpansion.lean) and [RankFourRise](lean/PolarHeat/RankFourRise.lean) give the next active level, including the sign of its possible lower-frequency term. The proof keeps the first layer’s vanishing gradient at the chosen point. [GeometricBTie](lean/PolarHeat/GeometricBTie.lean) forces the equality multiplicities intrinsically. [TieTests](lean/PolarHeat/TieTests.lean) and [TieDerivative](lean/PolarHeat/TieDerivative.lean) compute both norms, both first-level coefficients and the residual derivative. [IntrinsicSignedTests](lean/PolarHeat/IntrinsicSignedTests.lean) transfers the tests. The readers `signed_tests`, `signed_tie` and `signed_four` describe the classification and the two exceptional calculations for the intrinsic heat kernel.
 
+* §5. [ExteriorGram](lean/PolarHeat/ExteriorGram.lean) proves Cauchy–Binet via the increasing row sets. [ExteriorIrreducible](lean/PolarHeat/ExteriorIrreducible.lean) proves that the real third exterior power has dimension 84 and no proper nonzero SO(9)-stable subspace. [TraceDimension](lean/PolarHeat/TraceDimension.lean) and [TraceIrreducible](lean/PolarHeat/TraceIrreducible.lean) give the same conclusions in dimension 44 for conjugation on traceless symmetric matrices, using coordinate reflections, permutations and the explicit two-plane rotation.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
