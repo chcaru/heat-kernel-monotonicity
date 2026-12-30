@@ -147,3 +147,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Stratum.Gauge.exists_gauge
 #print axioms PolarHeat.Stratum.Gauge.equation
 #print axioms PolarHeat.Stratum.Gauge.kernel_time
+#print axioms PolarHeat.Stratum.cone_green
+#print axioms PolarHeat.Stratum.LocalData.I_start
+#print axioms PolarHeat.Stratum.LocalData.I_time
+#print axioms PolarHeat.Stratum.LocalData.transfer_expansion

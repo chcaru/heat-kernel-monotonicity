@@ -106,3 +106,7 @@ run_cmd checkPath ``Stratum.Transfer.expansion [``Stratum.Transfer.uniform, ``St
 run_cmd checkPath ``Stratum.Gauge.exists_gauge [``Stratum.logWall_move, ``Stratum.bounce_period]
 run_cmd checkPath ``Stratum.Gauge.equation [``Stratum.Gauge.conjugate, ``Stratum.logWall_deriv, ``Stratum.radial_translate]
 run_cmd checkPath ``Stratum.Gauge.kernel_time [``Stratum.Gauge.transports, ``Stratum.Y_time, ``Stratum.chord_law]
+run_cmd checkPath ``Stratum.cone_green [``Stratum.lip_integral, ``Stratum.W_deriv, ``Stratum.ae_free]
+run_cmd checkPath ``Stratum.LocalData.I_start [``Stratum.W_sqrt, ``Stratum.zoom, ``Stratum.gauss_moment]
+run_cmd checkPath ``Stratum.LocalData.I_time [``Stratum.cone_green, ``Stratum.LocalData.test_time, ``Stratum.Gauge.kernel_time, ``Stratum.compact_param]
+run_cmd checkPath ``Stratum.LocalData.transfer_expansion [``Stratum.LocalData.away_gain, ``Stratum.LocalData.budget, ``Stratum.LocalData.I_start, ``Stratum.LocalData.I_time, ``Stratum.LocalData.rate_deriv, ``Stratum.Transfer.expansion]
