@@ -48,6 +48,8 @@ The code proves the [quadratic correction and doubling bounds](lean/PolarHeat/Ga
 
 ### 3. Covers and splitting
 
+[Symmetric.sheets](lean/PolarHeat/IntrinsicSheets.lean) proves both the midpoint and off-cut estimates for the constructed presentation of every compact connected symmetric manifold. For a compatible projection the [direct transfer](lean/PolarHeat/SheetAnalysis.lean) supplies `Upstairs` without a `CompactHeat` or `RegularSheets` hypothesis. The construction of the projection is separate. The older conditional interface below is retained.
+
 [CoverInputs](lean/PolarHeat/RegularCover.lean) applies to the compact product cover when the periods differ and to a nontrivial central quotient of an irreducible block. The required data are a [polar covering](lean/PolarHeat/PolarCover.lean), the regular heat data upstairs and [off-cut jets](lean/PolarHeat/SheetRegular.lean) in open nearest cells. [The normalization](lean/PolarHeat/SheetNormalization.lean) can always be replaced by the reciprocal diagonal kernel.
 
 [LaplaceData.bridge](lean/PolarHeat/DiagonalBridge.lean) now proves the midpoint estimates, including the derivative limit with a varying source. Its proof uses only the upstairs metric and root data, the compact spectral and heat hypotheses and the expansion at the diagonal. The proof needs no off-cut jets. [Reflections.bridge](lean/PolarHeat/IntrinsicBridge.lean) supplies those midpoint estimates for an arbitrary classical kernel on the actual symmetric manifold, using the [two diagonal controls](lean/PolarHeat/BridgeControls.lean) separately.

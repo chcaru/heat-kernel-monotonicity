@@ -53,8 +53,8 @@ theorem polar [ChartedSpace V X]
       (Q : J → Factor W) (Λ : Submodule ℤ W) (g : MetricRoots X Q Λ),
       g.T.pole = x ∧ Riemann.Coordinates V g ∧ PolarAnalysis g ∧
       ∀ [MeasurableSpace X] [BorelSpace X] {μ : MeasureTheory.Measure X}
-        {K : ℝ → X → X → ℝ}, Riemann.HeatKernel V μ K → PolarData Λ Q (onFlat g.T K) :=
-  s.polar x
+        {K : ℝ → X → X → ℝ}, Riemann.HeatKernel V μ K → Riemann.SheetAnalysis g μ K :=
+  s.sheets x
 
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in

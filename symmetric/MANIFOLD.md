@@ -48,6 +48,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Reflections.off_expansion](lean/PolarHeat/GeometricExpansion.lean) proves off-cut expansions of arbitrary time order, with value, first and mixed spatial errors relative to the Gaussian near every open-cell point. A [single normal chart](lean/PolarHeat/CellWindow.lean) covers the whole minimizing ray segment. The [extra length](lean/PolarHeat/DetourGap.lean) away from this arc gives a [uniform Gaussian penalty](lean/PolarHeat/CutoffPenalty.lean) in the heat equation comparison. The expansion records the transport coefficients and fixes the normalization by the diagonal limit.
 
+* [Symmetric.sheets](lean/PolarHeat/IntrinsicSheets.lean) supplies [SheetAnalysis](lean/PolarHeat/SheetAnalysis.lean) for every classical heat kernel, including the moving-source derivative and the complete translated-sheet estimates. [JacobiExcess](lean/PolarHeat/JacobiExcess.lean) computes the trace in the flat and root directions, [PrincipalAmplitude](lean/PolarHeat/PrincipalAmplitude.lean) integrates the transport equation and [SheetLimits](lean/PolarHeat/SheetLimits.lean) identifies the limits after normalization by the diagonal. [SheetAnalysis.upstairs](lean/PolarHeat/SheetAnalysis.lean) then requires just a compatible polar cover. Constructing such covers remains a geometric obligation.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

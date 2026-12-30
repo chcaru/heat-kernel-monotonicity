@@ -121,3 +121,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.bridge
 #print axioms PolarHeat.Riemann.Reflections.off_expansion
 #print axioms PolarHeat.Riemann.Reflections.cell_window
+#print axioms PolarHeat.Riemann.Symmetric.sheets
+#print axioms PolarHeat.Riemann.Reflections.principal_germ
+#print axioms PolarHeat.Riemann.SheetAnalysis.upstairs
