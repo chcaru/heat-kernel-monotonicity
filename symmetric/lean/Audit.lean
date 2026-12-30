@@ -192,3 +192,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.metric_product
 #print axioms PolarHeat.SymmetricPair.Orbit.Leaf.realized
 #print axioms PolarHeat.SymmetricPair.Orbit.Leaf.restricted
+#print axioms PolarHeat.Riemann.Restricted.shortest
+#print axioms PolarHeat.Riemann.Restricted.empty_roots
+#print axioms PolarHeat.Riemann.Realizes.flat
+#print axioms PolarHeat.Riemann.Realizes.euclidean
+#print axioms PolarHeat.SymmetricPair.Meridian.developed
+#print axioms PolarHeat.SymmetricPair.Spherical.cosine
+#print axioms PolarHeat.SymmetricPair.spherical_block
+#print axioms PolarHeat.Deck.Lock.cost
+#print axioms PolarHeat.SymmetricPair.Orbit.locked_norm
+#print axioms PolarHeat.SymmetricPair.Orbit.paired_onto
+#print axioms PolarHeat.SymmetricPair.Orbit.paired_difference
+#print axioms PolarHeat.SymmetricPair.Orbit.paired_joint
