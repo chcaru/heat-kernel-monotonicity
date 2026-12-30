@@ -869,3 +869,8 @@ import PolarHeat.DampedModes
 import PolarHeat.SymmetricKernel
 import PolarHeat.ClassicalPositivity
 import PolarHeat.PositiveKernel
+import PolarHeat.ComplexModes
+import PolarHeat.ComplexSlope
+import PolarHeat.IntrinsicDirichlet
+import PolarHeat.IntrinsicResolution
+import PolarHeat.ManifoldLaplace
