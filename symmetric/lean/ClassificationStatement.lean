@@ -448,6 +448,46 @@ theorem mix_four {r : ℝ} {u v w z : V} (hf : Quad r u v w z)
       (fourLong (rescale r u) (rescale r v) (rescale r w) (rescale r z)) :=
   ⟨(four_signs hf hs).1.angular_signs,(four_signs hf hs).2.angular_signs⟩
 
+section OrbitAnalysis
+open Bundle Manifold MeasureTheory Riemann
+open scoped Manifold ContDiff
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Symmetric E X) (k : HeatKernel E μ K)
+include s k
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+/-- §3. The strict diagonal peak and the entire spectral series on every complete geodesic. -/
+theorem orbits {d : ℝ} {γ : ℝ → X} (hg : Geodesic d γ) {t : ℝ} (ht : 0 < t) :
+    letI := s.manifold
+    (∀ x y, x ≠ y → K t x y < K t x x) ∧
+    ∃ F : Modes.Rate E X → ℂ → ℂ,
+      (∀ i, Differentiable ℂ (F i)) ∧
+      (∀ i z, ‖F i z‖ ≤ (Module.finrank ℝ (Modes.space E X i.1) : ℝ) *
+        Real.exp (-i.1*t + ‖z‖ * d * Real.sqrt i.1)) ∧
+      (∀ R : ℝ, TendstoUniformlyOn (fun a : Finset (Modes.Rate E X) => fun z => ∑ i ∈ a, F i z)
+        (fun z => ∑' i, F i z) atTop (Metric.closedBall 0 R)) ∧
+      AnalyticOnNhd ℂ (fun z => ∑' i, F i z) Set.univ ∧
+      ∀ u : ℝ, HasSum (fun i => F i u) (K t (γ 0) (γ u) : ℂ) := by
+  letI := s.manifold
+  obtain ⟨D,_,hp,h⟩ := s.entire k
+  obtain ⟨U,_,_,_,he,_,hf⟩ := h d γ hg
+  obtain ⟨F,ha,_,hb,hu,hn,hr⟩ := hf t ht
+  exact ⟨fun x y hxy => (hp x y hxy t ht).2,F,ha,hb,hu,hn,fun u => by rw [← he u]; exact hr u⟩
+
+/-- §3. A symmetry of the period lattice, Weyl group and radial density need not be
+given as an isometry of the manifold. -/
+theorem extra {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (T : V ≃ₗᵢ[ℝ] V)
+    (d : Harmonic.Extra Q Λ (fun i => Module.finrank ℝ (q.J.root i)) T) :
+    ∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis (T v))) =
+      K t (q.expo 0) (q.expo (q.J.axis v)) :=
+  (q.extra s k T d).2.1
+
+end OrbitAnalysis
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -532,6 +572,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms orbits
+#print axioms extra
 #print axioms simplex
 #print axioms mix_two
 #print axioms mix_four

@@ -233,3 +233,7 @@ run_cmd checkPath ``Riemann.Restricted.panels [``Harmonic.Ordered.tested, ``PDE.
 run_cmd checkPath ``Harmonic.JacobianSigns.angular_signs [``Harmonic.angular_formula, ``Harmonic.second_scale]
 run_cmd checkPath ``Harmonic.four_signs [``PDE.Four.Quad.tests, ``PDE.Four.Inside.upper, ``PDE.Four.Inside.lower, ``Harmonic.log_mixed, ``Harmonic.log_concave]
 run_cmd checkPath ``Harmonic.hex_signs [``PDE.HexFrame.tests, ``PDE.HexList.mixed, ``Harmonic.log_mixed]
+run_cmd checkPath ``Riemann.Symmetric.entire [``Riemann.Modes.Decomposition.full_space, ``Riemann.Modes.Decomposition.diagonal_gap, ``Riemann.Reflections.homogeneous_ray, ``Riemann.Modes.Decomposition.action_bound, ``Riemann.Modes.Decomposition.flow_entire]
+run_cmd checkPath ``Riemann.Modes.Decomposition.flow_entire [``Band.wave_bound, ``entire_series, ``wave_majorant, ``Riemann.Modes.Decomposition.dimension, ``Riemann.Modes.Decomposition.eval_norm, ``Riemann.Modes.Decomposition.rotate, ``Riemann.Modes.Decomposition.trace]
+run_cmd checkPath ``Riemann.Modes.Decomposition.killing [``Riemann.flow_bound, ``Riemann.Modes.Decomposition.action_bound, ``Riemann.Modes.Decomposition.flow_entire]
+run_cmd checkPath ``Riemann.Restricted.extra [``Harmonic.Extra.commute, ``Riemann.PolarRestriction.extra_kernel, ``Riemann.HeatKernel.distance_test, ``Riemann.PolarRestriction.intertwine, ``Riemann.PolarRestriction.finite_intertwine, ``Harmonic.Extra.eigen, ``Riemann.Solution.contract]

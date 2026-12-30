@@ -380,3 +380,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.JacobianSigns.angular_signs
 #print axioms PolarHeat.Harmonic.four_signs
 #print axioms PolarHeat.Harmonic.hex_signs
+#print axioms PolarHeat.Riemann.Symmetric.entire
+#print axioms PolarHeat.Riemann.Modes.Decomposition.diagonal_gap
+#print axioms PolarHeat.Riemann.Modes.Decomposition.full_space
+#print axioms PolarHeat.Riemann.Modes.Decomposition.killing
+#print axioms PolarHeat.Riemann.Restricted.extra
+#print axioms PolarHeat.Riemann.PolarRestriction.intertwine
+#print axioms PolarHeat.Harmonic.Extra.commute
+#print axioms PolarHeat.Band.wave_bound
+#print axioms PolarHeat.entire_series
