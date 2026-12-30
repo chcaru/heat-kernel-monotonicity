@@ -2541,3 +2541,14 @@ import PolarHeat.AllSignedAxes
 import PolarHeat.CubeNormalizer
 import PolarHeat.ManifoldCubeLaw
 import PolarHeat.ManifoldTurnedPair
+import PolarHeat.ComponentChart
+import PolarHeat.ComponentLattice
+import PolarHeat.ComponentWeights
+import PolarHeat.ManifoldSphereBlock
+import PolarHeat.ManifoldLargeComponent
+import PolarHeat.ManifoldSphereRule
+import PolarHeat.DoubleRotation
+import PolarHeat.DoubleRotationScale
+import PolarHeat.DoubleRotationImage
+import PolarHeat.ExactDualGrid
+import PolarHeat.FourSimilarity

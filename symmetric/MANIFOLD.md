@@ -174,6 +174,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §10. `sphere_terms` reconstructs [every tensor projection](lean/PolarHeat/SphereAllLayers.lean) by [finite cosine expansion](lean/PolarHeat/SphereSpan.lean) and [coefficient extraction](lean/PolarHeat/ZonalLayer.lean). It includes the [first layer](lean/PolarHeat/SphereFirstProjection.lean), the [resonant derivative](lean/PolarHeat/ResonantDerivative.lean) and [explicit edge representatives](lean/PolarHeat/ManifoldSphereTerms.lean). `sphere_failure` gives finite exceptions and one complete rising geodesic. `sphere_pair` proves the [sum and difference formula](lean/PolarHeat/TurnedAxes.lean), [absolute density](lean/PolarHeat/TurnedDensity.lean), [full signed symmetry](lean/PolarHeat/CubeNormalizer.lean) and [strict order](lean/PolarHeat/ManifoldTurnedPair.lean) at two factors.
 
+* §10. The `sphere_component` reader starts with the connected flip graph on a purely curved presentation without single flips. It deduces the [parity lattice](lean/PolarHeat/ComponentLattice.lean), [root weights](lean/PolarHeat/ComponentWeights.lean) when dimensions match, and [both directions of the rule](lean/PolarHeat/ManifoldSphereRule.lean). `four_similarity` gives the [linear similarity](lean/PolarHeat/FourSimilarity.lean) between the metric dual and the original even lattice, using [equality of the image](lean/PolarHeat/DoubleRotationImage.lean) at arbitrary scale.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

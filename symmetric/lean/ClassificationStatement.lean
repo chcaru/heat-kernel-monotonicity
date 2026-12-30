@@ -1415,6 +1415,41 @@ theorem sphere_pair {a : Fin 2 → V} {m : ℕ} (h : ClassicalType.Weights r 0 (
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Harmonic ClassicalType Deck.Flips
+variable {i : ι}
+
+/-- Criterion on an entire connected block directly from the pair-flip graph. -/
+theorem sphere_component (h : curved Q = ⊤) (ha : isolated Q i)
+    (hc : ∀ j, Together Q Λ i j) (hs : axis Q i ∉ Λ) (hn : 2 ≤ Fintype.card ι) :
+    Equivalent K (Fintype.card ι = 2 ∧ ∀ j, (Q j).m = (Q i).m) ∧
+    ((3 ≤ Fintype.card ι ∧ ∀ j, (Q j).m = (Q i).m) →
+      {t | Good K t}.Finite ∧ FixedRise K) :=
+  ⟨q.component_rule s k h ha hc hs hn,fun h' => q.large_component s k h ha hc hs h'.1 h'.2⟩
+
+omit q s k [FiniteDimensional ℝ V] in
+/-- The map from the dual of a D₄ lattice onto the original lattice. -/
+theorem four_similarity {b : Fin 4 → V} {r : ℝ} (h : ClassicalType.Chart r b) :
+    ∃ T : V ≃ₗ[ℝ] V, (∀ i, T (b i) = r • ClassicalType.blocks b i) ∧
+      (∀ x, ‖T x‖ ^ 2 = 2 * r^2 * ‖x‖ ^ 2) ∧ (∀ x, integerOn (even b) x ↔ T x ∈ even b) :=
+  h.dual_similarity
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1499,6 +1534,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms sphere_component
+#print axioms four_similarity
 #print axioms sphere_pair
 #print axioms sphere_terms
 #print axioms sphere_failure

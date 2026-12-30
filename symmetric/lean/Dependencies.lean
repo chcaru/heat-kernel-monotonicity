@@ -423,3 +423,8 @@ run_cmd checkPath ``Riemann.Restricted.sphere_pair [``ClassicalType.Spheres.turn
 run_cmd checkPath ``Riemann.Restricted.cube_symmetry [``ClassicalType.Spheres.cube_extra, ``Riemann.Restricted.extra]
 run_cmd checkPath ``ClassicalType.Spheres.turned_density [``ClassicalType.Spheres.density, ``ClassicalType.Spheres.roots_equiv]
 run_cmd checkPath ``ClassicalType.Spheres.cube_extra [``ClassicalType.Spheres.conjugates, ``ClassicalType.Spheres.signed_inverse, ``ClassicalType.Spheres.signed_cube]
+run_cmd checkPath ``Riemann.Restricted.component_rule [``Riemann.Restricted.sphere_pair, ``Riemann.Restricted.sphere_dimension, ``Riemann.Restricted.large_component]
+run_cmd checkPath ``Riemann.Restricted.large_component [``Riemann.Restricted.parity_block, ``Riemann.Restricted.sphere_failure]
+run_cmd checkPath ``Riemann.Restricted.parity_block [``Deck.Flips.lattice, ``Deck.Flips.weights]
+run_cmd checkPath ``ClassicalType.Chart.dual_similarity [``ClassicalType.Chart.double_rotation, ``ClassicalType.Chart.exact_dual]
+run_cmd checkPath ``ClassicalType.Chart.double_rotation [``ClassicalType.Chart.double_scale, ``ClassicalType.Chart.double_image, ``ClassicalType.Chart.double_square]

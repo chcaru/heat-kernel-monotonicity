@@ -741,3 +741,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ClassicalType.Spheres.turned_positive
 #print axioms PolarHeat.Riemann.Restricted.sphere_pair
 #print axioms PolarHeat.Riemann.Restricted.cube_symmetry
+#print axioms PolarHeat.Riemann.Restricted.component_rule
+#print axioms PolarHeat.Riemann.Restricted.parity_block
+#print axioms PolarHeat.Riemann.Restricted.large_component
+#print axioms PolarHeat.Deck.Flips.lattice
+#print axioms PolarHeat.Deck.Flips.weights
+#print axioms PolarHeat.ClassicalType.Chart.exact_dual
+#print axioms PolarHeat.ClassicalType.Chart.dual_similarity
