@@ -96,6 +96,28 @@ theorem restricted [ChartedSpace V X]
   haveI : BorelSpace X := ⟨rfl⟩
   exact ⟨s.kernel.1,fun _ _ k => q.order s k c⟩
 
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite in
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The ordinary off-cut input to Sections 11 and 12, with the first
+coefficient recovered from the intrinsic heat kernel. -/
+theorem interior [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W}
+    (q : Riemann.Restricted V X Q (corootSpan Q)) :
+    Riemann.ForHeat V X (fun K =>
+      let G := fun t z => K t (q.expo 0) (q.expo (q.J.axis z))
+      (∀ x, ClassicalType.Star Q x → Nonempty (Riemann.InteriorAt Q x G)) ∧
+      ClassicalType.TransportInput Q (Riemann.correction Q G) ∧
+      ClassicalType.InteriorCorrection Q G) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  refine ⟨s.kernel.1,fun _ _ k => ?_⟩
+  have a := q.star_flow s k rfl
+  exact ⟨a.interior,a.transport,a.interior_correction⟩
+
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in
 /-- Theorem 1.1, sufficiency of the full product list. -/
@@ -126,6 +148,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms polar
 #print axioms heat
 #print axioms walk
+#print axioms interior
 #print axioms positive
 #print axioms restricted
 #print axioms general

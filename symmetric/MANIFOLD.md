@@ -56,6 +56,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Round.Frames.restricted](lean/PolarHeat/RoundRestricted.lean) computes the [Jacobi form](lean/PolarHeat/RoundJacobiIdentity.lean) from the differential of the two great circles and identifies [all periods](lean/PolarHeat/RoundPeriods.lean). [Round.Joint.order](lean/PolarHeat/RoundOrder.lean) then uses the locked pair comparison. [ClassificationStatement.positive](lean/ClassificationStatement.lean) combines this with the flat and table factors, including the empty product.
 
+* [ClassificationStatement.interior](lean/ClassificationStatement.lean) now provides the differentiated ordinary expansion on the full open star of every restricted presentation with coroot periods. [JacobiDimension](lean/PolarHeat/JacobiDimension.lean) computes the exponent, [StarCell](lean/PolarHeat/StarCell.lean) proves avoidance of the cut, and [InteriorTail](lean/PolarHeat/InteriorTail.lean) bounds the remainder after scaling. The first coefficient [agrees on overlaps](lean/PolarHeat/UniqueCoefficient.lean), satisfies the [radial transport equation](lean/PolarHeat/FirstTransportLaw.lean) and gives the [joint derivative limit](lean/PolarHeat/DriftCorrection.lean) used in the cancellation calculation.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
@@ -66,5 +68,5 @@ The following items need separate attention even where a weaker conclusion alrea
 | §§3–6 and Appendix A | Connect the comparison domains, root coordinates, lattice alternatives, spectral ties and mixed derivatives to actual symmetric spaces. Exact enumerations supplement the Lean argument. |
 | §7 | Theorem 1.3 is proved for every realization in the statement. The metric theorem includes the triangle argument and orthogonal lattice splitting. |
 | §§8–10 | Derive the de Rham presentation, deck action, midpoint tests, flat splitting, sphere labels and maximal-flat corollary. The two cut asymptotics in §9 also have a compact-manifold statement beyond their symmetric-space use. |
-| §11 | Prove the whole differentiated expansion, including the uniform first spatial derivative of the second-order remainder, the transport formula for the derivative of the coefficient and the cancelling three-plane case in dimension eight. The current two-limit calculation alone does not prove that expansion. |
+| §11 | Prove the [differentiated singular expansion](lean/PolarHeat/StratumFormula.lean), including the uniform first spatial derivative of the second-order remainder, the formula for the derivative of the face coefficient and the cancelling three-plane case in dimension eight. The off-cut transport equation is proved. The current two-limit calculation alone does not prove that expansion. |
 | §12 | Complete both limits of the exclusion argument. The open interval at each bad time is proved. |

@@ -136,3 +136,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Round.Frames.restricted
 #print axioms PolarHeat.Round.Joint.order
 #print axioms PolarHeat.Riemann.Symmetric.sufficient
+#print axioms PolarHeat.Riemann.Restricted.star_flow
+#print axioms PolarHeat.Riemann.Restricted.interior_correction
+#print axioms PolarHeat.Stratum.shift_mixed
+#print axioms PolarHeat.Stratum.Line.amplitude
