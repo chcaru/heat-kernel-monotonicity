@@ -580,3 +580,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.Stencil.Decay.iterate
 #print axioms PolarHeat.Riemann.HeatKernel.chart_growth
 #print axioms PolarHeat.Riemann.HeatKernel.chart_decay
+#print axioms PolarHeat.Geometry.Tensor.change
+#print axioms PolarHeat.Geometry.Tensor.push_derivative
+#print axioms PolarHeat.Geometry.Tensor.horizontal_push
+#print axioms PolarHeat.Geometry.Tensor.covariant_push
+#print axioms PolarHeat.Riemann.frame_transfer
+#print axioms PolarHeat.Geometry.Stencil.Fast.comp
+#print axioms PolarHeat.Geometry.Stencil.Fast.apply
+#print axioms PolarHeat.Geometry.Tensor.fast_covariant
+#print axioms PolarHeat.Geometry.Tensor.unit_bound
+#print axioms PolarHeat.Geometry.Tensor.unit_decay
+#print axioms PolarHeat.Riemann.HeatKernel.tensor_near
+#print axioms PolarHeat.Riemann.HeatKernel.distant

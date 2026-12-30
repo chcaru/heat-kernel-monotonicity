@@ -905,6 +905,28 @@ theorem distant_chart (p : X) :
   exact ⟨U,hp,ho,hs,hd⟩
 end CompactEstimates
 
+section CompactEstimates
+open Bundle Manifold MeasureTheory Riemann Real
+open scoped ContDiff Manifold RealInnerProductSpace
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X] [CompactSpace X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [IsManifold 𝓘(ℝ,E) ∞ X] [IsRiemannianManifold 𝓘(ℝ,E) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,E) ∞ E (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K)
+include k
+
+/-- Equation (distant) in §8, with the Hilbert norm of the full covariant
+tensor in the second variable and the stated uniform time threshold. -/
+theorem distant (j : ℕ) (η : ℝ) (hη : 0 < η) :
+    ∃ T : ℝ, 0 < T ∧ ∀ t : ℝ, 0 < t → t < T → ∀ a y : X,
+      covariantNorm E (K t a) j y ≤ exp ((η - dist a y^2)/(4*t)) := by
+  obtain ⟨T,hT,h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp (k.distant j η hη)
+  exact ⟨T,hT,fun _ ht hl => h ⟨ht,hl⟩⟩
+end CompactEstimates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -989,6 +1011,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms distant
 #print axioms distant_chart
 #print axioms torus_pull
 #print axioms torus_gradient

@@ -152,6 +152,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8. Reader `distant_chart` covers any compact smooth Riemannian manifold with the classical heat kernel. [PolynomialJetBound](lean/PolarHeat/PolynomialJetBound.lean) derives uniform polynomial bounds at every finite order from the moving local expansion and [GraphJets](lean/PolarHeat/GraphJets.lean). [DerivativeStencil](lean/PolarHeat/DerivativeStencil.lean) and [StencilInequality](lean/PolarHeat/StencilInequality.lean) invert the Vandermonde matrix and estimate the Taylor remainder. [DifferentiateDecay](lean/PolarHeat/DifferentiateDecay.lean) and [CompactChartDecay](lean/PolarHeat/CompactChartDecay.lean) give the exponential estimate in operator norm, including at cut points.
 
+* §8, equation (distant). Reader `distant` quantifies over both endpoints and all derivative orders with one positive time threshold for each order and margin. [ChristoffelMap](lean/PolarHeat/ChristoffelMap.lean) polarizes the connection and [CovariantPull](lean/PolarHeat/CovariantPull.lean) proves invariance on ordered tangent tuples. [HorizontalDecay](lean/PolarHeat/HorizontalDecay.lean) preserves all Gaussian estimates under horizontal differentiation. [FrameTransfer](lean/PolarHeat/FrameTransfer.lean) and [ChartTensorDecay](lean/PolarHeat/ChartTensorDecay.lean) control the metric Hilbert norm in an orthonormal frame. [DistantDerivatives](lean/PolarHeat/DistantDerivatives.lean) globalizes the time threshold by compactness.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
