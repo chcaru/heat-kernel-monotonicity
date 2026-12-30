@@ -1760,3 +1760,17 @@ import PolarHeat.PeriodicApproximation
 import PolarHeat.WeylProjection
 import PolarHeat.TriangularSpan
 import PolarHeat.OrbitalDensity
+import PolarHeat.TwiceDifferentiableFlux
+import PolarHeat.RadialOrthogonality
+import PolarHeat.PolarPairing
+import PolarHeat.ComplexOrthogonality
+import PolarHeat.PolynomialTests
+import PolarHeat.EigenfunctionDetection
+import PolarHeat.PolarDefiniteness
+import PolarHeat.PolarCoordinatesMap
+import PolarHeat.SpectralMultiplicity
+import PolarHeat.PositiveHalfSum
+import PolarHeat.DominanceStrict
+import PolarHeat.OrbitCosines
+import PolarHeat.SingleOrbitTerm
+import PolarHeat.FirstOrbitLayer

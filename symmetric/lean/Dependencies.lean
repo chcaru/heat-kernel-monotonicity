@@ -194,3 +194,6 @@ run_cmd checkPath ``Harmonic.Polynomial.expansion [``Harmonic.PositiveSum.lower_
 run_cmd checkPath ``Harmonic.Family.independent [``Harmonic.level_independent, ``Harmonic.Polynomial.extract_monic, ``Harmonic.extract, ``Harmonic.character_probe, ``Harmonic.test_characters]
 run_cmd checkPath ``Harmonic.Family.uniform [``Harmonic.fourier_approx, ``Harmonic.pullback_span, ``Harmonic.monomial, ``Harmonic.coordinates, ``Harmonic.project_bound, ``Harmonic.project_exp, ``Harmonic.Family.average_mem, ``Harmonic.Family.orbit_mem, ``Harmonic.Polynomial.expansion, ``Harmonic.count_lt]
 run_cmd checkPath ``Harmonic.Family.level_span [``Harmonic.Polynomial.monic_eigen]
+run_cmd checkPath ``Harmonic.Dominant.strict_energy [``Harmonic.Dominant.energy_eq, ``Harmonic.rho_dominant, ``Harmonic.Dominant.equal]
+run_cmd checkPath ``Harmonic.Family.complete [``Harmonic.Average.injective_tests, ``Harmonic.Average.definite, ``Harmonic.Average.norm_zero, ``Harmonic.Family.uniform, ``Harmonic.Average.orthogonal_eigen, ``Harmonic.Average.eigen_integral, ``Harmonic.Family.independent]
+run_cmd checkPath ``Harmonic.Law.first_orbit [``Harmonic.Law.first_packet, ``Harmonic.MinimumWeight.attained, ``Harmonic.Packet.first_sum, ``Harmonic.Packet.averaged, ``Harmonic.orbit_real]
