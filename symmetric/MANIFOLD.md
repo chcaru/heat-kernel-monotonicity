@@ -156,6 +156,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8. Reader `finite_cover` derives the average over **all** pole lifts for compact `LocalCover` maps between smooth Riemannian manifolds. [InverseLaplacian](lean/PolarHeat/InverseLaplacian.lean) works on individual inverse germs and [FibreAction](lean/PolarHeat/FibreAction.lean) intertwines heat actions. [FibreDisintegration](lean/PolarHeat/FibreDisintegration.lean) proves the volume identity by strict contraction on centred data. [RiemannianCoverAverage](lean/PolarHeat/RiemannianCoverAverage.lean) identifies continuous kernels, without requiring a normal covering.
 
+* §8, midpoint lemma. Reader `midpoint_hessian` extends the mixed Hessian identity to all positive times from an unbounded sequence of good times. Reader `midpoint_scalars` only assumes infinitely many distinct good times. [BisectorExpansion](lean/PolarHeat/BisectorExpansion.lean) needs exactly the two nearest periods, with no shortest-outside-subgroup condition. [ManifoldBisector](lean/PolarHeat/ManifoldBisector.lean) uses the compact cover and treats the purely Euclidean case. [BlockCurvature](lean/PolarHeat/BlockCurvature.lean) proves scalarity from reflection invariance and [MidpointScalars](lean/PolarHeat/MidpointScalars.lean) includes the positive component formula and the flat scalar zero.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

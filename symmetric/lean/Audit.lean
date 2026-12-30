@@ -604,3 +604,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Fibre.disintegrate
 #print axioms PolarHeat.Riemann.Fibre.average
 #print axioms PolarHeat.Riemann.HeatKernel.contract
+#print axioms PolarHeat.Bisector.two
+#print axioms PolarHeat.Bisector.gap
+#print axioms PolarHeat.Bisector.obstruction
+#print axioms PolarHeat.Bisector.normal
+#print axioms PolarHeat.Bisector.cover
+#print axioms PolarHeat.Deck.Curved.root
+#print axioms PolarHeat.Deck.Curved.scalar
+#print axioms PolarHeat.Deck.Curved.common
+#print axioms PolarHeat.Riemann.Restricted.midpoint_normal
+#print axioms PolarHeat.Riemann.Restricted.midpoint
+#print axioms PolarHeat.Riemann.Restricted.midpoint_hessian

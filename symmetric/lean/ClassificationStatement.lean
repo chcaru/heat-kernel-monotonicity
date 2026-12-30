@@ -969,6 +969,45 @@ theorem finite_cover (ht : 0 < t) (y : Y) (x : X) :
 
 end CoverKernel
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Classical in
+/-- §8. The two-period condition suffices. The final implication records
+the zero scalar of an active flat component. -/
+theorem midpoint_scalars (hi : InfinitelyOften K)
+    (h : ∀ y, Nearest Λ (mid z) y ↔ y = 0 ∨ y = z)
+    (hm : InCell (corootSpan Q) z) :
+    (∀ i, 0 < Curved.kappa Q i ∧ ∀ v ∈ block Q i,
+      ∑ j ∈ Finset.univ.filter (linked Q i), ((Q j).m * ⟪(Q j).a,v⟫) • (Q j).a =
+        Curved.kappa Q i • v) ∧
+    (∀ v ∈ (curved Q)ᗮ, curvature Q v = 0) ∧
+    ∃ r : ℝ, 0 ≤ r ∧ curvature Q z = r • z ∧
+      (∀ i, z ∉ (block Q i)ᗮ → Curved.kappa Q i = r) ∧
+      (z ∉ ((curved Q)ᗮ)ᗮ → 0 = r) :=
+  q.midpoint s k hi h hm
+
+/-- No minimality modulo the coroot lattice is needed for the Hessian identity. -/
+theorem midpoint_hessian (hi : ArbitrarilyLate K)
+    (h : ∀ y, Nearest Λ (mid z) y ↔ y = 0 ∨ y = z)
+    (hv : ⟪v,z⟫ = 0) (t : ℝ) (ht : 0 < t) :
+    second (fun w => K t (q.expo 0) (q.expo (q.J.axis w))) (mid z) v z = 0 :=
+  q.midpoint_hessian s k hi h hv t ht
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1053,6 +1092,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms midpoint_scalars
+#print axioms midpoint_hessian
 #print axioms finite_cover
 #print axioms distant
 #print axioms distant_chart
