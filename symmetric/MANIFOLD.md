@@ -172,6 +172,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §10. For a sphere block the reader `sphere_spectrum` gives the exact [support](lean/PolarHeat/SphereSupport.lean) by common parity, includes the individual antipodal signs, and supplies a [common projection functional](lean/PolarHeat/SphereProjection.lean) at every level. [ZonalEquation](lean/PolarHeat/ZonalEquation.lean) and [ZonalEigen](lean/PolarHeat/ZonalEigen.lean) prove the differential equation in every degree and its product version. [TensorOrthogonal](lean/PolarHeat/TensorOrthogonal.lean) derives all squared norms from the recurrence. [ZonalNorm](lean/PolarHeat/ZonalNorm.lean) and [ZonalCross](lean/PolarHeat/ZonalCross.lean) identify the coefficients for the normalized radial measure, including ties.
 
+* §10. `sphere_terms` reconstructs [every tensor projection](lean/PolarHeat/SphereAllLayers.lean) by [finite cosine expansion](lean/PolarHeat/SphereSpan.lean) and [coefficient extraction](lean/PolarHeat/ZonalLayer.lean). It includes the [first layer](lean/PolarHeat/SphereFirstProjection.lean), the [resonant derivative](lean/PolarHeat/ResonantDerivative.lean) and [explicit edge representatives](lean/PolarHeat/ManifoldSphereTerms.lean). `sphere_failure` gives finite exceptions and one complete rising geodesic. `sphere_pair` proves the [sum and difference formula](lean/PolarHeat/TurnedAxes.lean), [absolute density](lean/PolarHeat/TurnedDensity.lean), [full signed symmetry](lean/PolarHeat/CubeNormalizer.lean) and [strict order](lean/PolarHeat/ManifoldTurnedPair.lean) at two factors.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

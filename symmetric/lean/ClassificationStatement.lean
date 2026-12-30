@@ -1340,6 +1340,81 @@ theorem sphere_spectrum (h : ClassicalType.Weights r 0 u f Q) (hu : 0 < u)
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Harmonic ClassicalType ClassicalType.Spheres
+variable {n : ℕ} {r u : ℝ} {f : Fin (n+1) → V} {i j : Fin (n+1)}
+
+/-- All even-flip tensor layers and an explicit rising ray on the three-coordinate edge. -/
+theorem sphere_terms (h : ClassicalType.Weights r 0 u f Q)
+    (hu : 1 ≤ u) (hl : Λ = even f) (hn : 2 ≤ n)
+    (hi : i ≠ 0) (hj : j ≠ 0) (he : i ≠ j) :
+    ∃ (τ : Type) (D : Spectrum V τ),
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      Spheres.Formula r u f D ∧
+      D.First (rate (ClassicalType.minimum n r 0 u)) ∧
+      D.layer (rate (ClassicalType.minimum n r 0 u)) =
+        quadraticTerm r u f + (if n = 2 ∧ u = 1 then linearTerm r u f else 0) ∧
+      HasDerivAt (fun b : ℝ => D.layer (rate (ClassicalType.minimum n r 0 u))
+        (f 0 + b • direction f i j)) (edgeSlope n u) (1/3:ℝ) ∧
+      edgeSlope n u < 0 ∧
+    ∀ᶠ b in 𝓝[<] (1/3:ℝ),
+      let x := f 0 + b • direction f i j
+      ∃ z ∈ ({0,f 0+f i,f 0+f j} : Set V), Nearest Λ x z ∧
+        let γ := fun u : ℝ => q.expo (q.J.axis (u • (x-z)))
+        Geodesic ‖x-z‖ γ ∧ Segment γ ∧ 0 < dist (γ 0) (γ 1) ∧
+          ∀ᶠ t in atTop, ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun u => K t (γ 0) (γ u)) d 1 :=
+  q.sphere_terms s k h hu hl hn hi hj he
+
+/-- The even-flip block of at least three equal spheres has only finitely many good times. -/
+theorem sphere_failure (h : ClassicalType.Weights r 0 u f Q) (hu : 1 ≤ u) (hl : Λ = even f) (hn : 2 ≤ n) :
+    {t | Good K t}.Finite ∧ FixedRise K := q.sphere_failure s k h hu hl hn
+
+end FlatCoordinates
+
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Harmonic ClassicalType ClassicalType.Spheres
+
+/-- The rotated two-sphere presentation and strict decrease for every positive time. -/
+theorem sphere_pair {a : Fin 2 → V} {m : ℕ} (h : ClassicalType.Weights r 0 (m:ℝ) a Q)
+    (hm : 0 < m) (hl : Λ = even a) :
+    ClassicalType.Chart (2*r) (Spheres.turn a) ∧ Λ = cube (Spheres.turn a) ∧
+    (∀ u v, entry r a (Spheres.point a u v) 0 = u+v ∧ entry r a (Spheres.point a u v) 1 = u-v ∧
+      jac Q (fun i => Module.finrank ℝ (q.J.root i)) (Spheres.point a u v) =
+        |Real.sin (Real.pi*(u+v)) * Real.sin (Real.pi*(u-v))| ^ m) ∧
+    (∀ T, SignedAxes (Spheres.turn a) T →
+      ∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis (T v))) =
+        K t (q.expo 0) (q.expo (q.J.axis v))) ∧ Strict K := q.sphere_pair s k h hm hl
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1424,6 +1499,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms sphere_pair
+#print axioms sphere_terms
+#print axioms sphere_failure
 #print axioms sphere_spectrum
 #print axioms sphere_graph
 #print axioms coupled_cut
