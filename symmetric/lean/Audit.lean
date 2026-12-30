@@ -291,3 +291,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Moving.Patch.derivative_response
 #print axioms PolarHeat.Riemann.HeatKernel.logarithmic_limit
 #print axioms PolarHeat.Riemann.HeatKernel.split_concentration
+#print axioms PolarHeat.Riemann.Symmetric.flat_corollary
+#print axioms PolarHeat.Riemann.Symmetric.maximal_flats
+#print axioms PolarHeat.Riemann.Restricted.flat_order
+#print axioms PolarHeat.Riemann.Restricted.flat_periods
+#print axioms PolarHeat.SymmetricPair.Orbit.all_tori

@@ -92,6 +92,14 @@ theorem excluded (s : Riemann.Symmetric V X) (i : Riemann.Irreducible X)
   obtain ⟨μ,h⟩ := (s.canonical_iff K).mp k
   exact s.excluded h i hn
 
+/-- Intrinsic order on every maximal flat. Existence is included. -/
+theorem maximal_flats [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric V X)
+    {μ : Measure X} {K : ℝ → X → X → ℝ} (k : Riemann.HeatKernel V μ K)
+    (h : ∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ ∀ n, t n ∈ goodTimes K) :
+    (∃ S : Set X, Riemann.MaximalFlat S) ∧
+      ∀ S : Set X, Riemann.MaximalFlat S → Riemann.IntrinsicFlatOrder S :=
+  s.flat_corollary k h
+
 end ManifoldDomain
 
 open Bundle Manifold in
@@ -399,5 +407,6 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms rigidity
 #print axioms cut_derivative
 #print axioms cut_many
+#print axioms maximal_flats
 
 end ClassificationStatement
