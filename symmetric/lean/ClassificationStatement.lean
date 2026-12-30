@@ -581,6 +581,26 @@ theorem cyclic_tests {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 end CyclicHeat
 
+section Signed
+open ClassicalType Harmonic.Alcove
+variable {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    {n : ℕ} {f : Fin (n+1) → V} {r s l m : ℝ}
+
+omit [FiniteDimensional ℝ V] in
+/-- §5. Rank is n+1. The squared length of each coordinate vector is r. -/
+theorem signed_forms (h : ClassicalType.Family r s l m f Q) (c : CentralForm Q Λ) (w : Weyl Q) :
+    (corootSpan Q = base f l ∧ coweights Q = if 0 < s then cube f else half f) ∧
+    (Λ = cube f ∨ l = 0 ∧ Λ = even f ∨ s = 0 ∧ Λ = half f ∨
+      s = 0 ∧ l = 0 ∧ Even (n+1) ∧
+      (Λ = extension f ∨ Λ = even f ⊔ Submodule.span ℤ {halfSum f - f 0}) ∧
+      ∃ b : Fin (n+1) → V, ClassicalType.Family r 0 0 m b Q ∧ Λ = extension b) ∧
+    ∀ x, ∃ p : Equiv.Perm (Fin (n+1)), let a := magnitude f x ∘ p
+      Antitone a ∧ r*Harmonic.energy Q x =
+        ∑ i, (a i ^ 2 + (((n-i.val:ℕ):ℝ)*m+s/2+l)*a i) :=
+  ⟨h.lattices (Dynkin.arrangement c w),h.forms c,h.dispersion.ordered⟩
+
+end Signed
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -665,6 +685,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms signed_forms
 #print axioms cyclic_tests
 #print axioms cyclic_terms
 #print axioms cyclic_flat

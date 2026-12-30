@@ -130,6 +130,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §4. [SixRise](lean/PolarHeat/SixRise.lean) uses the individual triple counts in degree three on six coordinates. [BlockCell](lean/PolarHeat/BlockCell.lean), [BlockGradient](lean/PolarHeat/BlockGradient.lean) and [HighDegreeRise](lean/PolarHeat/HighDegreeRise.lean) prove the vertex inequalities, the signed radial derivative and the strict rise for higher degrees. Reader `cyclic_tests` follows [IntrinsicCyclicTests](lean/PolarHeat/IntrinsicCyclicTests.lean) from the classical kernel through all three tests. The only positive degree is two on four coordinates.
 
+* §5. Reader `signed_forms` computes both lattices in [SignedLattices](lean/PolarHeat/SignedLattices.lean), proves exhaustiveness with the even-rank restriction and sign change in [SignedForms](lean/PolarHeat/SignedForms.lean), and orders the absolute coordinates in [OrderedEnergy](lean/PolarHeat/OrderedEnergy.lean). [EvenFrequencyMinimum](lean/PolarHeat/EvenFrequencyMinimum.lean) gives strict optimality of the mixed root among integral frequencies of even sum. [SpinSelection](lean/PolarHeat/SpinSelection.lean) and [ExtensionMinimum](lean/PolarHeat/ExtensionMinimum.lean) prove the exact parity rule and the separate strict comparisons at rank six and from rank eight.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

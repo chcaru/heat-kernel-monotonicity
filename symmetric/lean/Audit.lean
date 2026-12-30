@@ -418,3 +418,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.TypeA.Blocks.Sizes.gradient
 #print axioms PolarHeat.TypeA.Blocks.Sizes.phase_eq
 #print axioms PolarHeat.TypeA.Blocks.rise
+#print axioms PolarHeat.ClassicalType.Family.lattices
+#print axioms PolarHeat.ClassicalType.Family.forms
+#print axioms PolarHeat.ClassicalType.Chart.two_cosets
+#print axioms PolarHeat.ClassicalType.Chart.proper_extension
+#print axioms PolarHeat.ClassicalType.Chart.even_iff
+#print axioms PolarHeat.ClassicalType.Dispersion.ordered
+#print axioms PolarHeat.ClassicalType.Dispersion.mid_attained
+#print axioms PolarHeat.ClassicalType.Chart.spin_select
+#print axioms PolarHeat.ClassicalType.six_cost
+#print axioms PolarHeat.ClassicalType.eight_cost
+#print axioms PolarHeat.ClassicalType.Dispersion.ext_mixed
+#print axioms PolarHeat.ClassicalType.Dispersion.ext_half
