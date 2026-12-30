@@ -360,3 +360,5 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.SmoothFlat.op
 #print axioms PolarHeat.Riemann.Modes.Decomposition.rapid_smooth
 #print axioms PolarHeat.Riemann.Reflections.smooth_extension
+#print axioms PolarHeat.Riemann.Restricted.restriction
+#print axioms PolarHeat.Riemann.PolarRestriction.pull

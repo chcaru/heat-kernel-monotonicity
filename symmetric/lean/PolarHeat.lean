@@ -1873,3 +1873,9 @@ import PolarHeat.StablePolarOperator
 import PolarHeat.ShiftedPolarTest
 import PolarHeat.ShiftedProjection
 import PolarHeat.SmoothPolarExtension
+import PolarHeat.PolarRestriction
+import PolarHeat.PoleRestriction
+import PolarHeat.MatchedInvariantFunctions
+import PolarHeat.MatchedJacobian
+import PolarHeat.PullPolarRestriction
+import PolarHeat.IntrinsicRestriction
