@@ -226,6 +226,28 @@ theorem blocks [ChartedSpace V X]
     Riemann.GlobalClaim V X ∧ Riemann.FiniteClaim V X :=
   ⟨Riemann.global_of_blocks h,(Riemann.global_of_blocks h).finite⟩
 
+open Bundle Manifold in
+open scoped Manifold in
+/-- Intrinsic irreducibility is exactly the nonempty spanning connected root condition. -/
+theorem irreducible [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) :
+    Riemann.Irreducible X ↔ Deck.RootConnected Q := q.irreducible_iff s
+
+open Bundle Manifold in
+open scoped Manifold in
+/-- Joint reduction to existence of the coordinate families. -/
+theorem reduction [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (h : ∀ {Y : Type} [MetricSpace Y] {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+      [FiniteDimensional ℝ W] {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W},
+      Riemann.Realizes Y Q Λ → Deck.RootConnected Q → Nonempty (Cartan Q)) :
+    Riemann.GlobalClaim V X ∧ Riemann.IrreducibleClaim V X ∧ Riemann.FiniteClaim V X :=
+  Riemann.CartanProblem.claims h
+
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in
 /-- The time and fixed-geodesic claims for every Cartan presentation,
@@ -269,6 +291,8 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms product
 #print axioms universal
 #print axioms blocks
+#print axioms irreducible
+#print axioms reduction
 #print axioms cartan
 #print axioms positive
 #print axioms restricted

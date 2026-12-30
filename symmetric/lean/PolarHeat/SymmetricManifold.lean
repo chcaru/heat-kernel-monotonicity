@@ -2,6 +2,7 @@
 Compact symmetric manifolds, their intrinsic distance, covering spaces and geodesics.
 -/
 import PolarHeat.IntrinsicVolume
+import PolarHeat.LocalProjection
 import Mathlib.Topology.Covering.Basic
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
@@ -49,10 +50,11 @@ def LocalCover {Y : Type} [MetricSpace Y] (p : Y → X) : Prop :=
     dist (p a) (p b) = dist a b
 
 /-- Irreducibility and compact type refer to the universal Riemannian
-cover. This excludes the point, the circle and all nontrivial products. -/
+cover. Require the global distance upstairs to be intrinsic as well as
+locally correct. This excludes the point, circle and nontrivial products. -/
 def Irreducible (X : Type) [MetricSpace X] : Prop :=
   ∃ (Y : Type) (_ : MetricSpace Y) (_ : CompactSpace Y) (_ : SimplyConnectedSpace Y)
-    (_ : Nontrivial Y) (p : Y → X), LocalCover p ∧ ¬ Splits Y
+    (_ : Nontrivial Y) (p : Y → X), LocalCover p ∧ PolarHeat.Joined Y ∧ ¬ Splits Y
 
 /-- An affinely parametrized geodesic on the real line, with the indicated speed. -/
 def Geodesic (u : ℝ) (γ : ℝ → X) : Prop :=

@@ -219,3 +219,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.simply_connected
 #print axioms PolarHeat.Riemann.Restricted.universal
 #print axioms PolarHeat.JacobiFrame.RootMatch.connected
+#print axioms PolarHeat.Riemann.Restricted.irreducible_iff
+#print axioms PolarHeat.Riemann.Restricted.nonsplit
+#print axioms PolarHeat.Rectangle.tangent_split
+#print axioms PolarHeat.SymmetricPair.Orbit.Normal.commute_short
+#print axioms PolarHeat.Riemann.Restricted.same_universal
+#print axioms PolarHeat.Riemann.Restricted.full_of_source
+#print axioms PolarHeat.SymmetricPair.Orbit.connected_of_nonsplit
+#print axioms PolarHeat.Riemann.CartanProblem.claims
