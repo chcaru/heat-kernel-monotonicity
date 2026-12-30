@@ -849,3 +849,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.same_mirror
 #print axioms PolarHeat.SymmetricPair.central_mirror
 #print axioms PolarHeat.SymmetricPair.central_rotate
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.endpoints
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.motion
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.descend
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.pole
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.onto
+#print axioms PolarHeat.SymmetricPair.MatchedPeriods.distance
+#print axioms PolarHeat.ThreePlane.same_iff
+#print axioms PolarHeat.ThreePlane.same_frame
+#print axioms PolarHeat.ThreePlane.system_rigid
+#print axioms PolarHeat.SymmetricPair.ShortBasis.grassmann_triples
+#print axioms PolarHeat.SymmetricPair.ShortBasis.coordinate_norm

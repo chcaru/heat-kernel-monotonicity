@@ -192,6 +192,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5, real B₃. [ShortBasis.triple](lean/PolarHeat/RealMatrixTriple.lean) derives the row and column actions from the infinitesimal isotropy using the Jacobi identity. For any two odd matrix systems with the same triple products the [comparison space](lean/PolarHeat/CartanComparisonSpace.lean) projects [injectively](lean/PolarHeat/CartanGraphInjective.lean) onto both infinitesimal representations. It is invariant under [finite translations](lean/PolarHeat/CartanExponentials.lean). A scalar centralizer and nonzero symmetry trace give an [exact reflection test](lean/PolarHeat/RigidCartanSymmetry.lean), including the [centrality criterion](lean/PolarHeat/CartanCentrality.lean).
 
+* §5. The [oriented orbit comparison](lean/PolarHeat/OrientedOrbitInjection.lean) handles arbitrary exponential representatives via [connected singular slices](lean/PolarHeat/EndpointOrientation.lean) and [compact sign descent](lean/PolarHeat/CompactSignDescent.lean). Matching a single flat's periods then gives the [intrinsic distance](lean/PolarHeat/OrientedOrbitDistance.lean) as the minimum translation norm. The standard skew block representation has [the same triple products](lean/PolarHeat/RealGrassmannTriples.lean), [the correct scale](lean/PolarHeat/RealGrassmannNorm.lean), and a [scalar centralizer](lean/PolarHeat/GrassmannCentralizer.lean). Its [orientation test](lean/PolarHeat/GrassmannOrientationSystem.lean) detects the usual [special-orthogonal frame changes](lean/PolarHeat/OrientedFrameChange.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
