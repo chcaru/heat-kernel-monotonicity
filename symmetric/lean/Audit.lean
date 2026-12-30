@@ -691,3 +691,16 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Cutting.local_line
 #print axioms PolarHeat.centralList.finite
 #print axioms PolarHeat.centralList.minimum
+#print axioms PolarHeat.Riemann.Restricted.coupled_cut
+#print axioms PolarHeat.Riemann.Restricted.singles
+#print axioms PolarHeat.Riemann.Restricted.cut_negative
+#print axioms PolarHeat.Deck.Longest.location
+#print axioms PolarHeat.Riemann.Restricted.cut_finite
+#print axioms PolarHeat.Riemann.Restricted.cut_rise
+#print axioms PolarHeat.Deck.Flips.Together.adjacent
+#print axioms PolarHeat.Deck.Flips.component_parity
+#print axioms PolarHeat.Deck.Flips.independent
+#print axioms PolarHeat.Deck.Flips.Edge.midpoint
+#print axioms PolarHeat.Deck.Flips.Edge.in_cell
+#print axioms PolarHeat.Riemann.Restricted.sphere_dimension
+#print axioms PolarHeat.Riemann.Restricted.sphere_graph
