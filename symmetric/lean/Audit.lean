@@ -566,3 +566,17 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Minimum.preserves
 #print axioms PolarHeat.Canonical.shortest
 #print axioms PolarHeat.Canonical.obstruction
+#print axioms PolarHeat.Geometry.BoundedGraph.jets
+#print axioms PolarHeat.Geometry.Family.weighted_trial
+#print axioms PolarHeat.Riemann.Moving.Patch.input_relation
+#print axioms PolarHeat.Riemann.Moving.Patch.slab_estimate
+#print axioms PolarHeat.Riemann.Moving.Patch.polynomial
+#print axioms PolarHeat.Geometry.Stencil.dual
+#print axioms PolarHeat.Geometry.Stencil.recover
+#print axioms PolarHeat.Geometry.Stencil.bound
+#print axioms PolarHeat.Geometry.Stencil.slope_bound
+#print axioms PolarHeat.Geometry.Stencil.slack
+#print axioms PolarHeat.Geometry.Stencil.Decay.differentiate
+#print axioms PolarHeat.Geometry.Stencil.Decay.iterate
+#print axioms PolarHeat.Riemann.HeatKernel.chart_growth
+#print axioms PolarHeat.Riemann.HeatKernel.chart_decay

@@ -880,6 +880,31 @@ theorem shortest_summand (hi : {t | Riemann.Good K t}.Infinite) {r : ℝ} (m : M
 
 end TorusLemmas
 
+section CompactEstimates
+open Bundle Manifold MeasureTheory Riemann Real
+open scoped ContDiff Manifold RealInnerProductSpace
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X] [CompactSpace X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [IsManifold 𝓘(ℝ,E) ∞ X] [IsRiemannianManifold 𝓘(ℝ,E) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,E) ∞ E (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K)
+include k
+
+/-- §8. The local estimate of arbitrary order is uniform in both endpoints.
+There is no homogeneity or symmetry hypothesis here. -/
+theorem distant_chart (p : X) :
+    ∃ U ∈ 𝓝 (chartAt E p p), IsOpen U ∧ U ⊆ (chartAt E p).target ∧
+    ∀ (j : ℕ) (P : Set E), IsCompact P → P ⊆ U → ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ a : X, ∀ z ∈ P,
+        ‖iteratedFDeriv ℝ j (K t a ∘ (chartAt E p).symm) z‖ ≤
+          exp ((ε - dist a ((chartAt E p).symm z)^2)/(4*t)) := by
+  obtain ⟨U,hp,ho,hs,_,hd⟩ := k.chart_decay p
+  exact ⟨U,hp,ho,hs,hd⟩
+end CompactEstimates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -964,6 +989,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms distant_chart
 #print axioms torus_pull
 #print axioms torus_gradient
 #print axioms torus_slope
