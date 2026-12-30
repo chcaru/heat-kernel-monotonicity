@@ -181,6 +181,26 @@ theorem separation [ChartedSpace V X]
   exact ⟨W,inferInstance,inferInstance,inferInstance,J,inferInstance,Q,Λ,g,hx,hc,
     s.kernel.1,fun _ _ k => hc.restricted.sectors s k⟩
 
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The metric product and the induced symmetric geometry of every factor.
+The same coordinates work simultaneously for all classical kernels. -/
+theorem product [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X) (x : X) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (Q : J → Factor W) (Λ : Submodule ℤ W) (q : Riemann.Restricted V X Q Λ),
+      q.expo 0 = x ∧ Riemann.ForHeat V X (fun K =>
+        Riemann.InfinitelyOften K → q.Decomposes) := by
+  obtain ⟨W,_,_,_,J,_,Q,Λ,q,hx,h⟩ := s.factors_at x
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨W,inferInstance,inferInstance,inferInstance,J,inferInstance,Q,Λ,q,hx,
+    s.kernel.1,fun _ _ k hi => h (q.sectors s k hi)⟩
+
 open Bundle Manifold MeasureTheory in
 open scoped Manifold in
 /-- The time and fixed-geodesic claims for every Cartan presentation,
@@ -221,6 +241,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms stratum
 #print axioms coroot
 #print axioms separation
+#print axioms product
 #print axioms cartan
 #print axioms positive
 #print axioms restricted

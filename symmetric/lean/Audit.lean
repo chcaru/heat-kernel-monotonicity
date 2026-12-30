@@ -188,3 +188,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.Summand.closed_product
 #print axioms PolarHeat.SymmetricPair.side_summand
 #print axioms PolarHeat.SymmetricPair.Orbit.splits
+#print axioms PolarHeat.Riemann.Symmetric.decompose
+#print axioms PolarHeat.SymmetricPair.metric_product
+#print axioms PolarHeat.SymmetricPair.Orbit.Leaf.realized
+#print axioms PolarHeat.SymmetricPair.Orbit.Leaf.restricted
