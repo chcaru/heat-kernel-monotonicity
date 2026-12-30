@@ -278,3 +278,5 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Moving.Patch.slab_regular
 #print axioms PolarHeat.Geometry.Family.regular_forcing
 #print axioms PolarHeat.Geometry.Vary.smooth
+#print axioms PolarHeat.Riemann.HeatKernel.compact_rigidity
+#print axioms PolarHeat.Riemann.HeatKernel.smooth_endpoints

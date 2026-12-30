@@ -317,6 +317,32 @@ theorem cartan [ChartedSpace V X]
   haveI : BorelSpace X := ⟨rfl⟩
   exact ⟨s.kernel.1,fun _ _ k => q.cartan s k c⟩
 
+section CompactManifold
+open Bundle Manifold MeasureTheory
+open scoped Manifold ContDiff
+
+variable [ChartedSpace V X] [IsManifold 𝓘(ℝ,V) ∞ X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [IsRiemannianManifold 𝓘(ℝ,V) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} {K : ℝ → X → X → ℝ} (k : Riemann.HeatKernel V μ K)
+
+include k
+
+/-- Section 2. The test jets may have different points, directions and orders at
+both endpoints. The two zero-set hypotheses are accumulation at infinity and
+accumulation at a positive time. The manifold need not be symmetric. -/
+theorem rigidity {J : Type} [Fintype J] (c : J → ℝ) (p q : J → Riemann.TestJet V X) :
+    let f := fun t => ∑ i, c i * (p i).mixed (q i) (K t)
+    AnalyticOnNhd ℝ f (Set.Ioi 0) ∧
+    (((∃ᶠ t in atTop, f t = 0) ∨ ∃ b : ℝ, 0 < b ∧ ∃ᶠ t in 𝓝[≠] b, f t = 0) →
+      ∀ t, 0 < t → f t = 0) ∧
+    ((¬ ∀ t, 0 < t → f t = 0) → (∀ᶠ t in atTop, f t < 0) ∨ ∀ᶠ t in atTop, 0 < f t) :=
+  k.compact_rigidity c p q
+
+end CompactManifold
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -354,5 +380,6 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms classical
 #print axioms general
 #print axioms excluded
+#print axioms rigidity
 
 end ClassificationStatement

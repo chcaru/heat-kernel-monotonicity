@@ -1612,3 +1612,14 @@ import PolarHeat.MovingPatch
 import PolarHeat.PatchSupport
 import PolarHeat.ParametricTrial
 import PolarHeat.ParametricDefect
+import PolarHeat.BoundedGraph
+import PolarHeat.GraphOperators
+import PolarHeat.GraphDerivative
+import PolarHeat.GraphSmooth
+import PolarHeat.ResidualNorm
+import PolarHeat.HeatResponse
+import PolarHeat.ParametrixResponse
+import PolarHeat.MassRegularity
+import PolarHeat.SectionSmoothing
+import PolarHeat.CompactHeatSmooth
+import PolarHeat.IntrinsicJetRigidity
