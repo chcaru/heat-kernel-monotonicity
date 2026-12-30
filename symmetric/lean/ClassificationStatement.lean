@@ -1295,6 +1295,51 @@ theorem sphere_graph (hi : InfinitelyOften K) (ha : isolated Q i) :
 
 end FlatCoordinates
 
+section FlatCoordinates
+open Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+open Real
+variable {i j : ι} {H : Submodule ℤ V}
+
+open ClassicalType ClassicalType.Spheres
+variable {n : ℕ} {r u : ℝ} {f : Fin (n+1) → V}
+
+/-- Spectrum and exact projection weights of an equal sphere block with all even flips.
+The squared length r is (πR)², and u is the sphere dimension minus one. -/
+theorem sphere_spectrum (h : ClassicalType.Weights r 0 u f Q) (hu : 0 < u)
+    (hl : Λ = even f) :
+    ∃ (τ : Type) (D : Spectrum V τ),
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      (∀ t, D.layer t ≠ 0 ↔ ∃ J, Aligned J ∧ level (n := n) r u J = t) ∧
+      (∃ T, Pole r u f D T) ∧
+      (∀ J : Fin (n+1) → ℕ, (Periodic (even f) (tensor r u f J) ↔ Aligned J) ∧
+        tensor r u f J 0 = 1 ∧
+        (∀ x i, tensor r u f J (x+f i) = (-1:ℝ)^(J i) * tensor r u f J x) ∧
+        ∀ x, Free Q x → radialOp Q (tensor r u f J) x = -level r u J * tensor r u f J x) := by
+  subst Λ
+  haveI := s.compact
+  obtain ⟨g,_⟩ := q.presentation s
+  haveI := g.discrete
+  haveI := g.full
+  obtain ⟨τ,D,d,h₀,hk⟩ := q.bands s k
+  exact ⟨τ,D,hk,Spheres.active h d,Spheres.projection h hu d h₀,
+    fun J => ⟨aligned_periodic h.toChart hu,tensor_zero hu,
+      tensor_shift h.toChart u J,fun _ hx => tensor_equation h hu d.form.toSimple J hx⟩⟩
+
+end FlatCoordinates
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1379,6 +1424,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms sphere_spectrum
 #print axioms sphere_graph
 #print axioms coupled_cut
 #print axioms singles

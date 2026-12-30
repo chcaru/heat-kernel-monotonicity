@@ -170,6 +170,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§9–10. Readers `coupled_cut`, `singles` and `sphere_graph` connect the [complete location assertions](lean/PolarHeat/CoupledPosition.lean), [spectral finiteness](lean/PolarHeat/CutFinite.lean), [fixed small-time rise](lean/PolarHeat/CutRise.lean) and [subgroup equality](lean/PolarHeat/ManifoldSingles.lean) to the manifold. The [edge graph](lean/PolarHeat/SphereEdges.lean) gives [parity](lean/PolarHeat/ComponentParity.lean) and [independent projection](lean/PolarHeat/IndependentComponents.lean) before the graph is known to be a matching. [SphereDimension](lean/PolarHeat/SphereDimension.lean) deduces equal dimensions by applying midpoint scalarity to the [two nearest lifts](lean/PolarHeat/EdgeBisector.lean).
 
+* §10. For a sphere block the reader `sphere_spectrum` gives the exact [support](lean/PolarHeat/SphereSupport.lean) by common parity, includes the individual antipodal signs, and supplies a [common projection functional](lean/PolarHeat/SphereProjection.lean) at every level. [ZonalEquation](lean/PolarHeat/ZonalEquation.lean) and [ZonalEigen](lean/PolarHeat/ZonalEigen.lean) prove the differential equation in every degree and its product version. [TensorOrthogonal](lean/PolarHeat/TensorOrthogonal.lean) derives all squared norms from the recurrence. [ZonalNorm](lean/PolarHeat/ZonalNorm.lean) and [ZonalCross](lean/PolarHeat/ZonalCross.lean) identify the coefficients for the normalized radial measure, including ties.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
