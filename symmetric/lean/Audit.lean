@@ -285,3 +285,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.HeatKernel.global_lower
 #print axioms PolarHeat.Riemann.HeatKernel.positive
 #print axioms PolarHeat.Riemann.quadratic_gap
+#print axioms PolarHeat.Riemann.HeatKernel.many_geodesics
+#print axioms PolarHeat.Riemann.HeatKernel.gradient_phase
+#print axioms PolarHeat.Riemann.Moving.Patch.pole_error
+#print axioms PolarHeat.Riemann.Moving.Patch.derivative_response
