@@ -528,6 +528,38 @@ theorem cyclic_modes {ι : Type} [Fintype ι] {R : ι → Factor V}
 
 end Cyclic
 
+section CyclicHeat
+open Bundle Manifold MeasureTheory Riemann TypeA
+open scoped ContDiff Manifold
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+/-- §4. First nonconstant heat terms up to an additive constant and a positive factor. -/
+theorem cyclic_terms {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) {n : ℕ} {e : Fin n → V} {r m : ℝ}
+    (h : TypeA.Family r m e Q) :
+    let d := TypeA.index e Λ
+    ∃ (τ : Type) (D : Spectrum V τ), Harmonic.Law Λ Q D ∧ (∀ x, D.layer 0 x = 1) ∧
+      (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis v)) = D.profile t v) ∧
+      ((SmallDegree n d ∧ TypeA.Leading D (single n r m d) (fun x => (elementary r e d x).re)) ∨
+       (LargeDegree n d ∧ TypeA.Leading D (highest n r m) (fun x => ‖elementary r e 1 x‖^2))) :=
+  q.cyclic s k h
+
+theorem cyclic_flat {n : ℕ} {e : Fin n → V} {r : ℝ} (h : TypeA.Frame r e)
+    [DiscreteTopology (coroots e)] {K : ℝ → Flat (coroots e) → Flat (coroots e) → ℝ}
+    (k : Canonical K) :
+    ∃ (τ : Type) (D : Spectrum V τ), (∀ t, 0 < t → ∀ x y,
+      K t (proj (coroots e) x) (proj (coroots e) y) = D.profile t (y-x)) ∧
+      TypeA.Leading D (single n r 0 1) (fun x => (elementary r e 1 x).re) :=
+  h.flat_term k
+
+end CyclicHeat
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -612,6 +644,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms cyclic_terms
+#print axioms cyclic_flat
 #print axioms cyclic
 #print axioms cyclic_modes
 #print axioms orbits

@@ -398,3 +398,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.TypeA.Weights.low_attained
 #print axioms PolarHeat.TypeA.Weights.high_attained
 #print axioms PolarHeat.TypeA.Weights.root_info
+#print axioms PolarHeat.Riemann.Restricted.cyclic
+#print axioms PolarHeat.TypeA.Frame.flat_term
+#print axioms PolarHeat.TypeA.Family.edge_rise
+#print axioms PolarHeat.TypeA.Frame.gradient
+#print axioms PolarHeat.TypeA.Frame.slack
+#print axioms PolarHeat.TypeA.Frame.middle
+#print axioms PolarHeat.TypeA.Frame.derivative_one
+#print axioms PolarHeat.TypeA.Frame.derivative_two
+#print axioms PolarHeat.TypeA.Frame.derivative_pair
+#print axioms PolarHeat.TypeA.highest_wave

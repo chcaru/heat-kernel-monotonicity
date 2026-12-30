@@ -242,3 +242,7 @@ run_cmd checkPath ``TypeA.Frame.sorted_cell [``TypeA.Frame.cell_iff_subsets, ``T
 run_cmd checkPath ``TypeA.Frame.selection [``TypeA.Frame.congruence, ``TypeA.charge_total]
 run_cmd checkPath ``TypeA.Weights.low_attained [``TypeA.Weights.alternatives, ``TypeA.Weights.two_layers, ``TypeA.Weights.one_info, ``TypeA.best_single, ``TypeA.SmallDegree.less, ``TypeA.Frame.opposite]
 run_cmd checkPath ``TypeA.Weights.high_attained [``TypeA.Weights.alternatives, ``TypeA.Weights.root_info, ``TypeA.LargeDegree.less, ``TypeA.Above.cross, ``TypeA.Weights.bound]
+run_cmd checkPath ``Riemann.Restricted.cyclic [``Riemann.Restricted.bands, ``TypeA.Family.terms, ``TypeA.Weights.single_term, ``TypeA.Weights.pair_term, ``Harmonic.Law.first_packet, ``TypeA.highest_wave, ``TypeA.elementary_real, ``Harmonic.Packet.signed_sum]
+run_cmd checkPath ``TypeA.Frame.flat_term [``TypeA.flat_bands, ``TypeA.Frame.across, ``TypeA.Frame.origin, ``TypeA.Weights.single_term]
+run_cmd checkPath ``TypeA.Family.edge_rise [``TypeA.Frame.derivative_one, ``TypeA.Frame.derivative_two, ``TypeA.Frame.derivative_pair, ``TypeA.Frame.wider_foot, ``TypeA.Frame.slack, ``TypeA.angle_diff, ``TypeA.Leading.edge, ``Foot.rise]
+run_cmd checkPath ``TypeA.Frame.gradient [``TypeA.Frame.tied_deriv, ``TypeA.fixed_track]

@@ -126,6 +126,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §4. [CyclicDegree](lean/PolarHeat/CyclicDegree.lean) and [CyclicExistence](lean/PolarHeat/CyclicExistence.lean) give the quotient by degree, including its cyclic generator. The [sorted inequalities](lean/PolarHeat/CyclicSorted.lean) follow from [bisector descent](lean/PolarHeat/CyclicBisectors.lean). The [character test](lean/PolarHeat/CyclicSelection.lean) and the [two-layer bound with equality](lean/PolarHeat/CyclicAlternatives.lean) give the [complete set of minimizing frequencies](lean/PolarHeat/CyclicMinimum.lean). The reader statements `cyclic` and `cyclic_modes` use the actual quotient cardinality and keep both signs of each orbit.
 
+* [CyclicTable](lean/PolarHeat/CyclicTable.lean) applies the spectral identification to the first nonconstant heat layer. [ElementaryWaves](lean/PolarHeat/ElementaryWaves.lean), [HighestWaves](lean/PolarHeat/HighestWaves.lean) and [MiddleWaves](lean/PolarHeat/MiddleWaves.lean) give the actual polynomials in the phases. The reader statements `cyclic_terms` and `cyclic_flat` concern the normalized manifold and torus kernels. The [common edge](lean/PolarHeat/CyclicEdge.lean), [gradient direction](lean/PolarHeat/CyclicGradient.lean) and [exact derivatives](lean/PolarHeat/CyclicDerivatives.lean) give a [late rise](lean/PolarHeat/CyclicEdgeRise.lean) whenever the additional period step is at least three.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
