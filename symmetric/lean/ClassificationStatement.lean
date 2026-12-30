@@ -927,6 +927,48 @@ theorem distant (j : ℕ) (η : ℝ) (hη : 0 < η) :
   exact ⟨T,hT,fun _ ht hl => h ⟨ht,hl⟩⟩
 end CompactEstimates
 
+section CoverKernel
+open Bundle Manifold MeasureTheory Riemann
+open scoped ContDiff Manifold RealInnerProductSpace
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [ChartedSpace E X]
+
+variable [IsManifold 𝓘(ℝ,E) ∞ X]
+
+variable [FiniteDimensional ℝ E]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [IsRiemannianManifold 𝓘(ℝ,E) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,E) ∞ E (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+
+variable {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] {Y : Type} [MetricSpace Y] [ChartedSpace F Y]
+    [IsManifold 𝓘(ℝ,F) ∞ Y]
+    [RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,F) y)]
+    [IsRiemannianManifold 𝓘(ℝ,F) Y]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,F) ∞ F (fun y : Y => TangentSpace 𝓘(ℝ,F) y)]
+
+variable {p : X → Y}
+
+variable [CompactSpace X] (c : LocalCover p)
+
+variable [CompactSpace Y] [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y] {μ : Measure X} {ν : Measure Y}
+    {K : ℝ → X → X → ℝ} {L : ℝ → Y → Y → ℝ}
+    (k : HeatKernel E μ K) (l : HeatKernel F ν L)
+    {t : ℝ}
+include k l
+
+/-- §8. Each pole lift has weight one over the number of lifts, even for
+a nonnormal Riemannian covering. -/
+theorem finite_cover (ht : 0 < t) (y : Y) (x : X) :
+    letI := Fibre.count c y
+    L t y (p x) = (Fintype.card (p ⁻¹' {y}) : ℝ)⁻¹ *
+      ∑ u : p ⁻¹' {y}, K t u.val x :=
+  (Fibre.average c k l ht y x).symm
+
+end CoverKernel
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1011,6 +1053,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms finite_cover
 #print axioms distant
 #print axioms distant_chart
 #print axioms torus_pull

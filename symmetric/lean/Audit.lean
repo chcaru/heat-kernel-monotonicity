@@ -592,3 +592,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.Tensor.unit_decay
 #print axioms PolarHeat.Riemann.HeatKernel.tensor_near
 #print axioms PolarHeat.Riemann.HeatKernel.distant
+#print axioms PolarHeat.Riemann.Fibre.finite
+#print axioms PolarHeat.Riemann.Fibre.local_sheets
+#print axioms PolarHeat.Riemann.Fibre.smooth
+#print axioms PolarHeat.Riemann.Fibre.sheet_metric
+#print axioms PolarHeat.Riemann.Fibre.laplace
+#print axioms PolarHeat.Riemann.Fibre.mean_laplace
+#print axioms PolarHeat.Riemann.Fibre.solution
+#print axioms PolarHeat.Riemann.Fibre.intertwine
+#print axioms PolarHeat.Riemann.Fibre.geometric
+#print axioms PolarHeat.Riemann.Fibre.disintegrate
+#print axioms PolarHeat.Riemann.Fibre.average
+#print axioms PolarHeat.Riemann.HeatKernel.contract

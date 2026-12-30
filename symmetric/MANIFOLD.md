@@ -154,6 +154,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8, equation (distant). Reader `distant` quantifies over both endpoints and all derivative orders with one positive time threshold for each order and margin. [ChristoffelMap](lean/PolarHeat/ChristoffelMap.lean) polarizes the connection and [CovariantPull](lean/PolarHeat/CovariantPull.lean) proves invariance on ordered tangent tuples. [HorizontalDecay](lean/PolarHeat/HorizontalDecay.lean) preserves all Gaussian estimates under horizontal differentiation. [FrameTransfer](lean/PolarHeat/FrameTransfer.lean) and [ChartTensorDecay](lean/PolarHeat/ChartTensorDecay.lean) control the metric Hilbert norm in an orthonormal frame. [DistantDerivatives](lean/PolarHeat/DistantDerivatives.lean) globalizes the time threshold by compactness.
 
+* §8. Reader `finite_cover` derives the average over **all** pole lifts for compact `LocalCover` maps between smooth Riemannian manifolds. [InverseLaplacian](lean/PolarHeat/InverseLaplacian.lean) works on individual inverse germs and [FibreAction](lean/PolarHeat/FibreAction.lean) intertwines heat actions. [FibreDisintegration](lean/PolarHeat/FibreDisintegration.lean) proves the volume identity by strict contraction on centred data. [RiemannianCoverAverage](lean/PolarHeat/RiemannianCoverAverage.lean) identifies continuous kernels, without requiring a normal covering.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
