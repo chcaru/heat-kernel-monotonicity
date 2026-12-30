@@ -188,6 +188,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. Reader `B_choices` [derives the two B₃ multiplicity patterns](lean/PolarHeat/IntrinsicBChoices.lean) from the manifold, without a classification table. The [mixed-root injection](lean/PolarHeat/RootStringInjection.lean) gives m ≤ s. If m = s, a [short-root half turn](lean/PolarHeat/ShortRotationSquare.lean) reverses the transverse short space and exchanges two strongly orthogonal long roots. Commuting rotations there [force m ≤ 2](lean/PolarHeat/AxisEqualBound.lean). The strict case uses [axis_larger](lean/PolarHeat/AxisLarger.lean). §9. Reader `central_minimum` gives the [uniform finite distance list](lean/PolarHeat/ManifoldCentralMinimum.lean) even at closed-cell points where some sheets have ties.
 
+* §5, real B₃. [Reflections.real_basis](lean/PolarHeat/IntrinsicShortBasis.lean) constructs compatible bases of the short-root spaces from the initial differential. The [triangle calculation](lean/PolarHeat/ThreeAxisTransfer.lean) settles the sign on the third pair of axes. The [matrix entries](lean/PolarHeat/RealMatrixEntries.lean) form an [orthogonal basis](lean/PolarHeat/RealMatrixBasis.lean) of the full tangent space with squared norm ρ/π². The short generators act on every column by the [same row rotations](lean/PolarHeat/CoreToShort.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

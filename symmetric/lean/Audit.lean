@@ -825,3 +825,16 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.axis_equal_bound
 #print axioms PolarHeat.SymmetricPair.B_choices
 #print axioms PolarHeat.Riemann.Restricted.B_choices
+#print axioms PolarHeat.Riemann.Reflections.real_basis
+#print axioms PolarHeat.ClassicalType.Family.three_dimension
+#print axioms PolarHeat.SymmetricPair.B_axes
+#print axioms PolarHeat.SymmetricPair.ThreeAxes.short_basis
+#print axioms PolarHeat.SymmetricPair.ThreeAxes.transfer
+#print axioms PolarHeat.SymmetricPair.ThreeAxes.agree_plus
+#print axioms PolarHeat.SymmetricPair.ThreeAxes.agree_minus
+#print axioms PolarHeat.SymmetricPair.ShortBasis.align
+#print axioms PolarHeat.SymmetricPair.ShortBasis.spin_core
+#print axioms PolarHeat.SymmetricPair.ShortBasis.spin_short
+#print axioms PolarHeat.SymmetricPair.ShortBasis.spans
+#print axioms PolarHeat.SymmetricPair.ShortBasis.entry_dot
+#print axioms PolarHeat.SymmetricPair.ShortBasis.basis_apply
