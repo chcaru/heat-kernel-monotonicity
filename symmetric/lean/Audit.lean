@@ -96,3 +96,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Modes.Decomposition.resolution_of
 #print axioms PolarHeat.Riemann.Symmetric.laplaceData
 #print axioms PolarHeat.Riemann.Symmetric.compactHeat
+#print axioms PolarHeat.Riemann.HeatKernel.trial
+#print axioms PolarHeat.Riemann.Forced.duhamel
+#print axioms PolarHeat.Riemann.Trial.power
+#print axioms PolarHeat.Riemann.LocalTrial.uniform

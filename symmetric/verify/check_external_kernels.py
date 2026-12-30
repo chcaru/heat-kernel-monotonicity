@@ -99,7 +99,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     audit = (LEAN / "Audit.lean").read_text(encoding="utf-8")
     names.update(re.findall(r"^#print axioms (\S+)$", audit, re.M))
-    require(len(names) == 100 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 104 and TARGET in names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -117,11 +117,11 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     lines = log.splitlines()
     require(p.returncode == 0 and len(lines) == 4 and lines[0] ==
-            "Selected 877 project modules, 9165 declarations", "Export failed or module census changed")
+            "Selected 897 project modules, 9282 declarations", "Export failed or module census changed")
     readers = re.fullmatch(r"Selected 1 reader modules, (\d+) declarations", lines[1])
     counts = re.fullmatch(r"Exporting (\d+) safe declarations, excluding (\d+) runtime companions", lines[2])
     require(readers and counts and int(readers[1]) >= 4 and
-            sum(map(int, counts.groups())) == 9165 + int(readers[1]), "Export count mismatch")
+            sum(map(int, counts.groups())) == 9282 + int(readers[1]), "Export count mismatch")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
     require(final is not None and int(final[1]) >= int(counts[1]), "Missing export total")
     with data.open("rb") as src:
