@@ -114,6 +114,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * [FlatChambers](lean/PolarHeat/FlatChambers.lean) gives the affine Weyl group, intrinsic distances and segments. The proof [resolves ties](lean/PolarHeat/TiedCoroots.lean) even at corners. For each irreducible system [IntrinsicBisectors](lean/PolarHeat/IntrinsicBisectors.lean) derives the [highest root](lean/PolarHeat/HighestRoot.lean), the integral marks, the exact list of [central vertices](lean/PolarHeat/AlcoveVertices.lean) and a simultaneous nearest representative of every extra coset.
 
+* [IntrinsicCentralAction](lean/PolarHeat/IntrinsicCentralAction.lean) realizes translations by all coweights modulo periods. [CoweightDetection](lean/PolarHeat/CoweightDetection.lean) and [CentralAction](lean/PolarHeat/CentralAction.lean) identify the exact fixed set for the connected transvection stabilizer. [IntrinsicQuotientLattice](lean/PolarHeat/IntrinsicQuotientLattice.lean) recovers the intermediate lattice, fibers and minimum distance of every symmetric quotient, with [uniqueness over the projection](lean/PolarHeat/CentralQuotientUniqueness.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

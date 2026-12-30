@@ -364,3 +364,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.PolarRestriction.pull
 #print axioms PolarHeat.Riemann.Restricted.chambers
 #print axioms PolarHeat.Riemann.Restricted.bisectors
+#print axioms PolarHeat.Riemann.Restricted.central_action
+#print axioms PolarHeat.Riemann.Restricted.quotient_lattice
+#print axioms PolarHeat.Riemann.CentralAction.unique_quotient
+#print axioms PolarHeat.Riemann.CentralAction.fixed_iff
