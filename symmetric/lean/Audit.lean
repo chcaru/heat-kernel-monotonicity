@@ -126,3 +126,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.SheetAnalysis.upstairs
 #print axioms PolarHeat.Riemann.Reflections.roots_agree
 #print axioms PolarHeat.Riemann.Reflections.periods_agree
+#print axioms PolarHeat.Riemann.Restricted.presentation
+#print axioms PolarHeat.Riemann.Restricted.order
+#print axioms PolarHeat.Riemann.TableFactor.order
+#print axioms PolarHeat.Riemann.Listed.space

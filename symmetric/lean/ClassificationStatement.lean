@@ -78,6 +78,24 @@ theorem walk [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace �
     Canonical K ↔ ∃ ν : Measure X, Riemann.HeatKernel V ν K :=
   s.canonical_iff K
 
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The positive implication holds on every listed presentation. At the coroot
+lattice the late-time converse and the fixed-geodesic assertion are proved too. -/
+theorem restricted [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) (c : Cartan Q) :
+    Riemann.ForHeat V X (fun K =>
+      (PositiveForm Q Λ → Riemann.Strict K) ∧ (c.Listed Λ → Riemann.Strict K) ∧
+      (Λ = corootSpan Q → (Riemann.ArbitrarilyLate K ↔ c.Listed Λ) ∧
+        (¬c.Listed Λ → Riemann.FixedRise K))) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => q.order s k c⟩
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -97,6 +115,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms polar
 #print axioms heat
 #print axioms walk
+#print axioms restricted
 #print axioms general
 #print axioms excluded
 

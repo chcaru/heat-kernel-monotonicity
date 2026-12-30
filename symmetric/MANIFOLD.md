@@ -1,6 +1,6 @@
 # Paper 03 verification ledger
 
-The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) has a conditional general theorem. This ledger tracks development beyond that edition. The [reader](lean/ClassificationStatement.lean) includes the two lattice results, the intrinsic polar construction, the classical heat theorem, the equivalence with the metric walk and the two conditional statements.
+The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) has a conditional general theorem. This ledger tracks development beyond that edition. The [reader](lean/ClassificationStatement.lean) includes the two lattice results, the intrinsic polar construction, the classical heat theorem, the equivalence with the metric walk, the restricted-coordinate theorem and the two conditional statements.
 
 ## What remains to prove
 
@@ -9,7 +9,7 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 | Target | Status at the manifold level |
 | --- | --- |
 | 1.1 `GlobalClaim` | Open. [SymmetricInputs.classify](lean/PolarHeat/SymmetricInputs.lean) proves the four-way equivalence for the metric model under the [remaining hypotheses](HYPOTHESES.md). |
-| 1.2 `IrreducibleClaim` | Open. Intrinsic restricted root coordinates now exist at every pole. For the constructed coordinates, [polar_order](lean/PolarHeat/IntrinsicOrder.lean) proves sufficiency of the positive forms. Given a Cartan entry and equality of the period and coroot lattices, it proves the late-time criterion and a fixed geodesic for each excluded entry. Matching arbitrary presentations, the existence of the table entry, proper quotients and the small-time exclusion still need work. |
+| 1.2 `IrreducibleClaim` | Open. [Restricted.order](lean/PolarHeat/RestrictedOrder.lean) proves sufficiency for **every** restricted presentation. At the coroot lattice it also proves the late-time criterion and a fixed geodesic for each excluded entry. The existence of the Cartan entry, proper quotients and the small-time exclusion remain open. |
 | 1.3 `TorusClaim` | Proved by [torus_all](lean/PolarHeat/TorusClaim.lean) for all smooth symmetric realizations isometric to the quotient, including existence and uniqueness of the classical heat kernel, the zero-dimensional case, time quantifiers and a fixed complete geodesic for each excluded torus. |
 | 12.1 `FiniteClaim` | [GlobalClaim.finite](lean/PolarHeat/PaperClaims.lean) is proved. It still needs the general theorem. |
 
@@ -49,6 +49,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 * [Reflections.off_expansion](lean/PolarHeat/GeometricExpansion.lean) proves off-cut expansions of arbitrary time order, with value, first and mixed spatial errors relative to the Gaussian near every open-cell point. A [single normal chart](lean/PolarHeat/CellWindow.lean) covers the whole minimizing ray segment. The [extra length](lean/PolarHeat/DetourGap.lean) away from this arc gives a [uniform Gaussian penalty](lean/PolarHeat/CutoffPenalty.lean) in the heat equation comparison. The expansion records the transport coefficients and fixes the normalization by the diagonal limit.
 
 * [Symmetric.sheets](lean/PolarHeat/IntrinsicSheets.lean) supplies [SheetAnalysis](lean/PolarHeat/SheetAnalysis.lean) for every classical heat kernel, including the moving-source derivative and the complete translated-sheet estimates. [JacobiExcess](lean/PolarHeat/JacobiExcess.lean) computes the trace in the flat and root directions, [PrincipalAmplitude](lean/PolarHeat/PrincipalAmplitude.lean) integrates the transport equation and [SheetLimits](lean/PolarHeat/SheetLimits.lean) identifies the limits after normalization by the diagonal. [SheetAnalysis.upstairs](lean/PolarHeat/SheetAnalysis.lean) then requires just a compatible polar cover. Constructing such covers remains a geometric obligation.
+
+* [Restricted.presentation](lean/PolarHeat/RestrictedPresentation.lean) gives the same full analysis in any specified restricted root coordinates. In particular [rotations](lean/PolarHeat/PullMetricRoots.lean), [the polar operator](lean/PolarHeat/MatchedOperator.lean) and [sheet estimates](lean/PolarHeat/PullSheetAnalysis.lean) are transported with both possible signs for each root. [TableFactor.order](lean/PolarHeat/IntrinsicTable.lean) proves strict monotonicity on every listed table factor.
 
 ## Additional claims in the manuscript
 
