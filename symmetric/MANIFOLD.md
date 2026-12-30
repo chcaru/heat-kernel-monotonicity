@@ -8,7 +8,7 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 | Target | Status at the manifold level |
 | --- | --- |
-| 1.1 `GlobalClaim` | Open. [SymmetricInputs.classify](lean/PolarHeat/SymmetricInputs.lean) proves the four-way equivalence for the metric model under the [remaining hypotheses](HYPOTHESES.md). |
+| 1.1 `GlobalClaim` | [Sufficiency](lean/PolarHeat/IntrinsicSufficiency.lean) is proved on the full product list for every classical kernel. Necessity is open. [SymmetricInputs.classify](lean/PolarHeat/SymmetricInputs.lean) proves the four-way equivalence for the metric model under the [remaining hypotheses](HYPOTHESES.md). |
 | 1.2 `IrreducibleClaim` | Open. [Restricted.order](lean/PolarHeat/RestrictedOrder.lean) proves sufficiency for **every** restricted presentation. At the coroot lattice it also proves the late-time criterion and a fixed geodesic for each excluded entry. The existence of the Cartan entry, proper quotients and the small-time exclusion remain open. |
 | 1.3 `TorusClaim` | Proved by [torus_all](lean/PolarHeat/TorusClaim.lean) for all smooth symmetric realizations isometric to the quotient, including existence and uniqueness of the classical heat kernel, the zero-dimensional case, time quantifiers and a fixed complete geodesic for each excluded torus. |
 | 12.1 `FiniteClaim` | [GlobalClaim.finite](lean/PolarHeat/PaperClaims.lean) is proved. It still needs the general theorem. |
@@ -53,6 +53,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 * [Restricted.presentation](lean/PolarHeat/RestrictedPresentation.lean) gives the same full analysis in any specified restricted root coordinates. In particular [rotations](lean/PolarHeat/PullMetricRoots.lean), [the polar operator](lean/PolarHeat/MatchedOperator.lean) and [sheet estimates](lean/PolarHeat/PullSheetAnalysis.lean) are transported with both possible signs for each root. [TableFactor.order](lean/PolarHeat/IntrinsicTable.lean) proves strict monotonicity on every listed table factor.
 
 * [Round.Frames.realized](lean/PolarHeat/RoundRealization.lean) constructs a compact smooth symmetric realization from the distance formula for simultaneous antipodes on two equal spheres. [Hemisphere charts](lean/PolarHeat/RoundManifold.lean) have smooth transitions even across a sign change. The [spherical speed](lean/PolarHeat/RoundLocalSpeed.lean) supplies the [tensor](lean/PolarHeat/SpeedTensor.lean), [distance comparison](lean/PolarHeat/AtlasDistance.lean) and [great circles](lean/PolarHeat/RoundDistance.lean) prove equality with the length metric, and [point reflections](lean/PolarHeat/RoundInvolutions.lean) descend with the required differential.
+
+* [Round.Frames.restricted](lean/PolarHeat/RoundRestricted.lean) computes the [Jacobi form](lean/PolarHeat/RoundJacobiIdentity.lean) from the differential of the two great circles and identifies [all periods](lean/PolarHeat/RoundPeriods.lean). [Round.Joint.order](lean/PolarHeat/RoundOrder.lean) then uses the locked pair comparison. [ClassificationStatement.positive](lean/ClassificationStatement.lean) combines this with the flat and table factors, including the empty product.
 
 ## Additional claims in the manuscript
 

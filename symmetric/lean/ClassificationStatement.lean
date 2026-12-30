@@ -96,6 +96,17 @@ theorem restricted [ChartedSpace V X]
   haveI : BorelSpace X := ⟨rfl⟩
   exact ⟨s.kernel.1,fun _ _ k => q.order s k c⟩
 
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- Theorem 1.1, sufficiency of the full product list. -/
+theorem positive [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X) :
+    Riemann.ForHeat V X (fun K => Riemann.Listed X →
+      Riemann.Strict K ∧ Riemann.ArbitrarilyLate K ∧ Riemann.InfinitelyOften K) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => s.sufficient k⟩
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -115,6 +126,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms polar
 #print axioms heat
 #print axioms walk
+#print axioms positive
 #print axioms restricted
 #print axioms general
 #print axioms excluded
