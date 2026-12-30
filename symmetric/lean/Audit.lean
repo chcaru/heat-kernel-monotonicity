@@ -185,3 +185,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.sectors
 #print axioms PolarHeat.Riemann.Restricted.cartan
 #print axioms PolarHeat.Cartan.excluded_span
+#print axioms PolarHeat.SymmetricPair.Summand.closed_product
+#print axioms PolarHeat.SymmetricPair.side_summand
+#print axioms PolarHeat.SymmetricPair.Orbit.splits
