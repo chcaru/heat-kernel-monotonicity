@@ -227,3 +227,17 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.full_of_source
 #print axioms PolarHeat.SymmetricPair.Orbit.connected_of_nonsplit
 #print axioms PolarHeat.Riemann.CartanProblem.claims
+#print axioms PolarHeat.Riemann.Realizes.diagram
+#print axioms PolarHeat.Dynkin.System.classify
+#print axioms PolarHeat.Dynkin.Frame.orbit
+#print axioms PolarHeat.Dynkin.Frame.connected
+#print axioms PolarHeat.Dynkin.Frame.diagram
+#print axioms PolarHeat.Dynkin.Graph.layout
+#print axioms PolarHeat.Dynkin.Graph.shape
+#print axioms PolarHeat.Dynkin.Graph.Arm.linear
+#print axioms PolarHeat.Dynkin.System.bond
+#print axioms PolarHeat.Dynkin.System.odd
+#print axioms PolarHeat.Dynkin.Frame.line
+#print axioms PolarHeat.Dynkin.Prong.exceptional
+#print axioms PolarHeat.Dynkin.Prong.in_orbit
+#print axioms PolarHeat.Dynkin.Prong.orbit_mem
