@@ -479,3 +479,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Grassmann.trace_dimension
 #print axioms PolarHeat.Grassmann.turn_mem
 #print axioms PolarHeat.Grassmann.trace_irreducible
+#print axioms PolarHeat.Grassmann.rotation_compact
+#print axioms PolarHeat.Grassmann.left
+#print axioms PolarHeat.Grassmann.Orbit.value
+#print axioms PolarHeat.Grassmann.Orbit.centered
+#print axioms PolarHeat.Grassmann.P_moments
+#print axioms PolarHeat.Grassmann.U_moments
+#print axioms PolarHeat.Grassmann.P_U
+#print axioms PolarHeat.Grassmann.oriented
+#print axioms PolarHeat.Grassmann.separates
+#print axioms PolarHeat.Grassmann.reversal

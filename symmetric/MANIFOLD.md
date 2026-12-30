@@ -140,6 +140,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. [ExteriorGram](lean/PolarHeat/ExteriorGram.lean) proves Cauchy–Binet via the increasing row sets. [ExteriorIrreducible](lean/PolarHeat/ExteriorIrreducible.lean) proves that the real third exterior power has dimension 84 and no proper nonzero SO(9)-stable subspace. [TraceDimension](lean/PolarHeat/TraceDimension.lean) and [TraceIrreducible](lean/PolarHeat/TraceIrreducible.lean) give the same conclusions in dimension 44 for conjugation on traceless symmetric matrices, using coordinate reflections, permutations and the explicit two-plane rotation.
 
+* §5. [GrassmannHaar](lean/PolarHeat/GrassmannHaar.lean) constructs probability on the actual matrix group SO(9). [GrassmannAverage](lean/PolarHeat/GrassmannAverage.lean) and [GrassmannMean](lean/PolarHeat/GrassmannMean.lean) prove the scalar identity, trace and centering. [RotationMoments](lean/PolarHeat/RotationMoments.lean) computes 1/84 and 1/44 for every pair of orthonormal three-frames, using the unit Plücker vector and the centered projector of squared norm two. [RotationOrthogonal](lean/PolarHeat/RotationOrthogonal.lean) proves the mixed integral vanishes by the dimension obstruction and checks orientation reversal. [GrassmannOrientation](lean/PolarHeat/GrassmannOrientation.lean) identifies equality modulo SO(3).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
