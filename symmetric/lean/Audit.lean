@@ -347,3 +347,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Spectrum.normalized
 #print axioms PolarHeat.Riemann.Restricted.spectrum
 #print axioms PolarHeat.Riemann.Symmetric.spectrum_at
+#print axioms PolarHeat.SymmetricPair.normalizer_eq
+#print axioms PolarHeat.SymmetricPair.Orbit.descend
+#print axioms PolarHeat.Riemann.Modes.Decomposition.closed_parts
+#print axioms PolarHeat.Riemann.Reflections.restrict_eigen
+#print axioms PolarHeat.Riemann.Reflections.polar_integral
+#print axioms PolarHeat.Riemann.Reflections.ambient_eigen
+#print axioms PolarHeat.Riemann.Reflections.extend_eigen

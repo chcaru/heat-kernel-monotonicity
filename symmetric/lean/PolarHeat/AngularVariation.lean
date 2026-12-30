@@ -26,11 +26,11 @@ variable [CompactSpace X] {f : X → ℝ} {A : H →L[ℝ] H} {v w : T}
 
 def centered (f : X → ℝ) (v w : T) := f (q.move (M.travel v) (q.exp w))
 
-/-- Constant on stabilizer orbits, locally differentiable in ambient coordinates. -/
+/-- Constant along infinitesimal stabilizer flows, locally differentiable in ambient coordinates. -/
 structure Invariant (f : X → ℝ) : Prop where
   extend : ∀ x, ∃ J : H → ℝ, DifferentiableAt ℝ J (q.b x) ∧
     ∀ᶠ y in 𝓝 x, f y = J (q.b y)
-  fixed : ∀ U ∈ M.K, ∀ y, f (q.move U y) = f y
+  fixed : ∀ A ∈ M.k, ∀ t y, f (q.move (flow A t) y) = f y
 
 variable {q}
 
@@ -60,7 +60,7 @@ theorem Invariant.angular (h : q.Invariant f) (ha : A ∈ M.k) (v w : T) :
         simpa using! (init A).clm_apply (hasDerivAt_const (0:ℝ) (q.b x)))
     rw [← he]
     exact hd.unique ((hasDerivAt_const (0:ℝ) (f x)).congr_of_eventuallyEq
-      (Eventually.of_forall fun t => h.fixed _ (M.K_path ha _) _))
+      (Eventually.of_forall fun t => h.fixed _ ha t _))
   intro z
   refine hl (fun t => q.move (M.travel v) (q.exp (w + t • z))) _ (by simp [x]) ?_
   simp only [Function.comp_def,q.action (M.travel_mem v),q.image]

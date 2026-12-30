@@ -39,17 +39,15 @@ variable {F : Submodule ℝ (TangentSpace 𝓘(ℝ,E) x)}
 
 open Geometry PDE SymmetricPair
 
-theorem radial_laplacian {f : X → ℝ} (hd : Twice E f)
-    (hi : ∀ e : X ≃ᵢ X, e x = x → ∀ y, f (e y) = f y)
+theorem angular_laplacian {f : X → ℝ} (hd : Twice E f)
+    (hi : ∀ A ∈ (R.pair h x).k, ∀ t y, f ((R.orbit h x).move (flow A t) y) = f y)
     (u : F) (hu : Free ((R.pair h x).roots hf) u) :
     laplacian E f (R.Exp h x u) =
       radialOp ((R.pair h x).roots hf) (f ∘ (R.orbit h x).chart F) u := by
   let M := R.pair h x
   let q := R.orbit h x
   have hinv : q.Invariant f := by
-    refine ⟨hd.extend h,fun U hU => hi (q.move U) ?_⟩
-    change q.move U q.o = q.o
-    exact q.inj (by rw [q.action hU.1,q.center,hU.2])
+    exact ⟨hd.extend h,hi⟩
   let e := q.move (M.travel u)
   have ht := Change.twice E E e hd
   have h₁ : ContDiff ℝ 2 (q.centered f u) := ht.comp (R.Exp_smooth h x)
@@ -61,6 +59,17 @@ theorem radial_laplacian {f : X → ℝ} (hd : Twice E f)
   obtain ⟨g,U,w⟩ := R.window h x
   rw [← he,← Change.laplace E E e _ hd,w.center_trace (M.trace_family hf) ht]
   exact hinv.radial_trace hf u hu h₁ h₂
+
+theorem radial_laplacian {f : X → ℝ} (hd : Twice E f)
+    (hi : ∀ e : X ≃ᵢ X, e x = x → ∀ y, f (e y) = f y)
+    (u : F) (hu : Free ((R.pair h x).roots hf) u) :
+    laplacian E f (R.Exp h x u) =
+      radialOp ((R.pair h x).roots hf) (f ∘ (R.orbit h x).chart F) u := by
+  refine R.angular_laplacian h x hf hd (fun A ha t => hi _ ?_) u hu
+  let q := R.orbit h x
+  have hU := (R.pair h x).K_path ha t
+  change q.move (flow A t) q.o = q.o
+  exact q.inj (by rw [q.action hU.1,q.center,hU.2])
 end Reflections
 
 end

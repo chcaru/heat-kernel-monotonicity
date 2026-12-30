@@ -106,6 +106,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * [The spectral statement](lean/PolarHeat/InvariantSpectrum.lean) joins the [polynomial basis](lean/PolarHeat/PolarPolynomialBasis.lean) and [operator conclusions](lean/PolarHeat/OperatorFormula.lean) to the actual heat profile. [ActiveLevels](lean/PolarHeat/ActiveLevels.lean) identifies every nonzero layer. [UniformHeatTail](lean/PolarHeat/UniformHeatTail.lean) bounds the rescaled remainder including its first derivative everywhere on the flat. [ProbabilityLayer](lean/PolarHeat/ProbabilityLayer.lean) fixes the zero term by unit mass. [IntrinsicPolarSpectrum](lean/PolarHeat/IntrinsicPolarSpectrum.lean) works for every presentation and [SpectrumAtPole](lean/PolarHeat/SpectrumAtPole.lean) constructs one at every pole.
 
+* [ConnectedNormalizer](lean/PolarHeat/ConnectedNormalizer.lean) identifies the full Weyl group induced on a flat by the identity component of the pole stabilizer. [PolarDescent](lean/PolarHeat/PolarDescent.lean) descends continuous functions across all orbits. [PolarVolume](lean/PolarHeat/PolarVolume.lean) proves the integration formula with probability normalization by matching every spectral projection. [RestrictEigen](lean/PolarHeat/RestrictEigen.lean) and [ExtendPolarEigen](lean/PolarHeat/ExtendPolarEigen.lean) give both directions for classical eigenfunctions, with a smooth manifold extension even at singular points. The angular trace argument needs only invariance along the stabilizer flows.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
