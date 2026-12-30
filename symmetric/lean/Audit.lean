@@ -322,3 +322,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Harmonic.Average.injective_tests
 #print axioms PolarHeat.Harmonic.Family.complete
 #print axioms PolarHeat.Harmonic.Law.first_orbit
+#print axioms PolarHeat.Harmonic.separate_integral
+#print axioms PolarHeat.Harmonic.Average.distinct_cosets
+#print axioms PolarHeat.Harmonic.ComplexEigen.smooth
+#print axioms PolarHeat.Harmonic.Family.recover
+#print axioms PolarHeat.Harmonic.Family.conjugate
+#print axioms PolarHeat.Harmonic.Family.minimum
+#print axioms PolarHeat.Harmonic.Average.heat_coefficient
+#print axioms PolarHeat.Harmonic.Average.equal_conjugate_coefficients

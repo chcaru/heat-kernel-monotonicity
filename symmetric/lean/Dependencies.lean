@@ -197,3 +197,8 @@ run_cmd checkPath ``Harmonic.Family.level_span [``Harmonic.Polynomial.monic_eige
 run_cmd checkPath ``Harmonic.Dominant.strict_energy [``Harmonic.Dominant.energy_eq, ``Harmonic.rho_dominant, ``Harmonic.Dominant.equal]
 run_cmd checkPath ``Harmonic.Family.complete [``Harmonic.Average.injective_tests, ``Harmonic.Average.definite, ``Harmonic.Average.norm_zero, ``Harmonic.Family.uniform, ``Harmonic.Average.orthogonal_eigen, ``Harmonic.Average.eigen_integral, ``Harmonic.Family.independent]
 run_cmd checkPath ``Harmonic.Law.first_orbit [``Harmonic.Law.first_packet, ``Harmonic.MinimumWeight.attained, ``Harmonic.Packet.first_sum, ``Harmonic.Packet.averaged, ``Harmonic.orbit_real]
+run_cmd checkPath ``Harmonic.Average.distinct_cosets [``Harmonic.separate_integral, ``Harmonic.bidual, ``Harmonic.bidual_span, ``Harmonic.bidual_full, ``Harmonic.root_discrete, ``Harmonic.Polynomial.character, ``Harmonic.orbit_character, ``Harmonic.Average.orthogonal_character, ``Harmonic.Average.translate, ``Harmonic.coweight_preserves]
+run_cmd checkPath ``Harmonic.Family.conjugate [``Harmonic.Family.recover, ``Harmonic.Family.complete, ``Harmonic.Polynomial.extract_conj]
+run_cmd checkPath ``Harmonic.Family.minimum [``Harmonic.Polynomial.expansion]
+run_cmd checkPath ``Harmonic.Average.heat_coefficient [``Harmonic.Average.complex_test, ``Harmonic.ComplexEigen.smooth, ``Harmonic.Average.real_test, ``Harmonic.Average.coefficient, ``Harmonic.Average.projection]
+run_cmd checkPath ``Harmonic.Average.equal_conjugate_coefficients [``Harmonic.Average.complex_test, ``Harmonic.pair_star]
