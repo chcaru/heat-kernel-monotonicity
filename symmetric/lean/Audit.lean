@@ -270,3 +270,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.HeatKernel.jet_rigidity
 #print axioms PolarHeat.Diffusion.scalar_series
 #print axioms PolarHeat.Riemann.HeatKernel.diffusion
+#print axioms PolarHeat.Riemann.HeatKernel.balance
+#print axioms PolarHeat.Riemann.ProbabilityVolume.green
+#print axioms PolarHeat.Geometry.Flux.in_divergence_form
