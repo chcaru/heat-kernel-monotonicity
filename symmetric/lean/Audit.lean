@@ -104,3 +104,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Geometry.Normalized.recurrence
 #print axioms PolarHeat.Geometry.Normalized.cutoff_equation
 #print axioms PolarHeat.Geometry.Normalized.defect_smooth
+#print axioms PolarHeat.Riemann.Reflections.gauss
+#print axioms PolarHeat.Riemann.Window.equation
+#print axioms PolarHeat.Riemann.Reflections.trials
+#print axioms PolarHeat.Riemann.Symmetric.gaussian
