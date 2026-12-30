@@ -601,6 +601,40 @@ theorem signed_forms (h : ClassicalType.Family r s l m f Q) (c : CentralForm Q �
 
 end Signed
 
+section Signed
+open ClassicalType Harmonic.Alcove
+variable {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    {n : ℕ} {f : Fin (n+1) → V} {r s l m : ℝ}
+
+
+variable {τ : Type} {D : Spectrum V τ}
+
+/-- The vector, mixed-root and rank-six spin layers on their respective lattices. -/
+theorem signed_terms [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+    (h : ClassicalType.Family r s l m f Q) (law : Harmonic.Law Λ Q D) (hn : 2 ≤ n) :
+    (Λ = even f → l = 0 → vectorPrice n m s < halfPrice n m s →
+      TypeA.Leading D (ClassicalType.minimum n r m s) (axesSum r f 1)) ∧
+    (Λ = half f → TypeA.Leading D (mixedCost n r s l m) (mixedSum r f)) ∧
+    (Λ = extension f → s = 0 → l = 0 →
+      (7 ≤ n → TypeA.Leading D (mixedCost n r 0 0 m) (mixedSum r f)) ∧
+      (n = 5 → TypeA.Leading D (halfCost 5 r 0 0 m) (spinSum r f))) ∧
+    (Even (n+1) → ∀ x, spinSum r f x = 2^n*(spinCos r f x + spinSin r f x)) := by
+  refine ⟨?_,?_,?_,spin_sum_eq⟩
+  · rintro rfl rfl he
+    exact h.vector_term law he
+  · rintro rfl
+    exact h.full_term hn law
+  rintro rfl rfl rfl
+  exact ⟨fun he => h.ext_term he law,by rintro rfl;exact h.six_term law⟩
+
+theorem even_flat (c : Chart r f) (hn : 4 ≤ n) [DiscreteTopology (even f)]
+    {K : ℝ → Flat (even f) → Flat (even f) → ℝ} (k : Canonical K) :
+    ∃ (τ : Type) (D : Spectrum V τ), (∀ t, 0 < t → ∀ x y,
+      K t (proj (even f) x) (proj (even f) y) = D.profile t (y-x)) ∧
+      TypeA.Leading D (ClassicalType.minimum n r 0 0) (axesSum r f 1) := c.flat_term hn k
+
+end Signed
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -685,6 +719,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms signed_terms
+#print axioms even_flat
 #print axioms signed_forms
 #print axioms cyclic_tests
 #print axioms cyclic_terms

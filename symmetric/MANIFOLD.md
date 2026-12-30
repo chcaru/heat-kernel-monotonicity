@@ -132,6 +132,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. Reader `signed_forms` computes both lattices in [SignedLattices](lean/PolarHeat/SignedLattices.lean), proves exhaustiveness with the even-rank restriction and sign change in [SignedForms](lean/PolarHeat/SignedForms.lean), and orders the absolute coordinates in [OrderedEnergy](lean/PolarHeat/OrderedEnergy.lean). [EvenFrequencyMinimum](lean/PolarHeat/EvenFrequencyMinimum.lean) gives strict optimality of the mixed root among integral frequencies of even sum. [SpinSelection](lean/PolarHeat/SpinSelection.lean) and [ExtensionMinimum](lean/PolarHeat/ExtensionMinimum.lean) prove the exact parity rule and the separate strict comparisons at rank six and from rank eight.
 
+* §5. Readers `signed_terms` and `even_flat` use [VectorTerm](lean/PolarHeat/VectorTerm.lean), [FlatVectorTerm](lean/PolarHeat/FlatVectorTerm.lean), [MixedTerm](lean/PolarHeat/MixedTerm.lean) and [SelectedLayer](lean/PolarHeat/SelectedLayer.lean) to recover the actual first layers. [PairSymmetries](lean/PolarHeat/PairSymmetries.lean) and [SpinEquality](lean/PolarHeat/SpinEquality.lean) use pairs of sign changes. [SpinCorrection](lean/PolarHeat/SpinCorrection.lean) computes the sine correction with its exact coefficient on the selected parity class.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

@@ -430,3 +430,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ClassicalType.eight_cost
 #print axioms PolarHeat.ClassicalType.Dispersion.ext_mixed
 #print axioms PolarHeat.ClassicalType.Dispersion.ext_half
+#print axioms PolarHeat.ClassicalType.Family.vector_term
+#print axioms PolarHeat.ClassicalType.Chart.flat_term
+#print axioms PolarHeat.ClassicalType.Family.full_term
+#print axioms PolarHeat.ClassicalType.Family.ext_term
+#print axioms PolarHeat.ClassicalType.Family.six_term
+#print axioms PolarHeat.ClassicalType.Paired.frequency_equal
+#print axioms PolarHeat.ClassicalType.Chart.labels_inj
+#print axioms PolarHeat.ClassicalType.Chart.spin_equal
+#print axioms PolarHeat.ClassicalType.spin_sum_eq
+#print axioms PolarHeat.ClassicalType.spin_cosine
