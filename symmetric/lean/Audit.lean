@@ -60,3 +60,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.simple
 #print axioms PolarHeat.SymmetricPair.flat_through
 #print axioms PolarHeat.SymmetricPair.root_finite
+#print axioms PolarHeat.Riemann.Reflections.radialMetric
+#print axioms PolarHeat.Riemann.Reflections.restricted
+#print axioms PolarHeat.Riemann.distance_error
+#print axioms PolarHeat.SymmetricPair.common_flat
+#print axioms PolarHeat.SymmetricPair.Orbit.flats
+#print axioms PolarHeat.SymmetricPair.d_point
