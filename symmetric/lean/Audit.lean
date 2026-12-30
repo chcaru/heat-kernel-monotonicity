@@ -85,3 +85,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Modes.Decomposition.time_derivative
 #print axioms PolarHeat.Riemann.Modes.Decomposition.strip
 #print axioms PolarHeat.Riemann.ProbabilityVolume.lower
+#print axioms PolarHeat.Riemann.Symmetric.kernel
+#print axioms PolarHeat.Riemann.Symmetric.fundamental
+#print axioms PolarHeat.Riemann.HeatKernel.strict_positive
+#print axioms PolarHeat.Riemann.Reflections.Patch.second_bound
+#print axioms PolarHeat.Riemann.jet_sum
+#print axioms PolarHeat.Riemann.Modes.Decomposition.solves
+#print axioms PolarHeat.Riemann.Modes.Decomposition.markov

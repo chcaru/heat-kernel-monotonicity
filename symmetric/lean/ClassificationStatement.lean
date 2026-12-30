@@ -53,6 +53,19 @@ theorem polar [ChartedSpace V X]
       (Q : J → Factor W) (Λ : Submodule ℤ W) (g : MetricRoots X Q Λ),
       g.T.pole = x ∧ Riemann.Coordinates V g := s.metric_roots x
 
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- Classical heat on the full manifold domain, relative to probability volume. -/
+theorem heat [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric V X) :
+    (∃ (ν : Measure X) (K : ℝ → X → X → ℝ), Riemann.HeatKernel V ν K) ∧
+    (∀ (ν η : Measure X) (K L : ℝ → X → X → ℝ), Riemann.HeatKernel V ν K → Riemann.HeatKernel V η L →
+      ν = η ∧ ∀ t, 0 < t → K t = L t) ∧
+    ∀ (ν : Measure X) (K : ℝ → X → X → ℝ), Riemann.HeatKernel V ν K →
+      Walk.Kernel ν K ∧ (∀ t, 0 < t → ∀ x y, K t x y = K t y x) ∧
+      ∀ x y, AnalyticOnNhd ℝ (fun t => K t x y) (Set.Ioi (0:ℝ)) :=
+  ⟨s.kernel.1,s.kernel.2,fun _ _ k => s.fundamental k⟩
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -70,6 +83,7 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms torus
 #print axioms torus_classical
 #print axioms polar
+#print axioms heat
 #print axioms general
 #print axioms excluded
 
