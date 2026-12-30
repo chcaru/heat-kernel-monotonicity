@@ -113,3 +113,4 @@ run_cmd checkPath ``Stratum.LocalData.transfer_expansion [``Stratum.LocalData.aw
 run_cmd checkPath ``Stratum.symmetric_bound [``Stratum.chain_bound, ``Stratum.four_steps]
 run_cmd checkPath ``Stratum.convolution_expansion [``Stratum.trace2_deriv, ``Stratum.average_deriv, ``Stratum.average_even, ``Stratum.symmetric_bound, ``Stratum.integrated_remainder]
 run_cmd checkPath ``Stratum.Series.integrate [``Stratum.tail_cut_bound, ``Stratum.convolve_tail, ``Stratum.convolution_expansion, ``Stratum.trace2_local]
+run_cmd checkPath ``Stratum.LocalData.initial_expansion [``Stratum.LocalData.transfer_expansion, ``Stratum.LocalData.terminal_expansion, ``Stratum.LocalData.exterior_rate, ``Stratum.LocalData.core_eq, ``Stratum.LocalData.local_series, ``Stratum.Series.integrate, ``Stratum.interior_tail, ``Stratum.pulse_pair]

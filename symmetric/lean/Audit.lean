@@ -154,3 +154,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Stratum.symmetric_bound
 #print axioms PolarHeat.Stratum.convolution_expansion
 #print axioms PolarHeat.Stratum.Series.integrate
+#print axioms PolarHeat.Stratum.LocalData.initial_expansion
+#print axioms PolarHeat.Stratum.LocalData.core_expansion
+#print axioms PolarHeat.Stratum.LocalData.exterior_expansion

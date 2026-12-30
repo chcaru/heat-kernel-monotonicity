@@ -1196,3 +1196,17 @@ import PolarHeat.AverageBounds
 import PolarHeat.LocalTailBounds
 import PolarHeat.ConvolvedTail
 import PolarHeat.LocalAverage
+import PolarHeat.ContractedCenter
+import PolarHeat.ContractedProfile
+import PolarHeat.WallPolynomial
+import PolarHeat.TerminalSeries
+import PolarHeat.ContractedPulse
+import PolarHeat.ContractedIntegrand
+import PolarHeat.TerminalRescaling
+import PolarHeat.TerminalCore
+import PolarHeat.ExteriorRate
+import PolarHeat.ExteriorAmplitude
+import PolarHeat.ExteriorField
+import PolarHeat.ExteriorBounds
+import PolarHeat.ExteriorIntegral
+import PolarHeat.InitialExpansion
