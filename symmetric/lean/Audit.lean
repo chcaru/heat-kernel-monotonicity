@@ -362,3 +362,5 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.smooth_extension
 #print axioms PolarHeat.Riemann.Restricted.restriction
 #print axioms PolarHeat.Riemann.PolarRestriction.pull
+#print axioms PolarHeat.Riemann.Restricted.chambers
+#print axioms PolarHeat.Riemann.Restricted.bisectors

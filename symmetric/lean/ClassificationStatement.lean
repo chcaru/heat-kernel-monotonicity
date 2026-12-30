@@ -383,6 +383,22 @@ theorem restriction [ChartedSpace V X]
   obtain ⟨R⟩ := s.reflections
   exact ⟨⟨R.s,R.point⟩,q.restriction s⟩
 
+open Bundle Manifold in
+open scoped Manifold in
+/-- Closed affine chambers, minimizing segments, and the explicit central bisectors of §2. -/
+theorem alcove [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) :
+    Riemann.FlatChambers Q Λ (q.expo ∘ q.J.axis) ∧
+    (Riemann.Irreducible X → (∃ u, Dynkin.Frame Q u) ∧
+      ∀ u, ∀ f : Dynkin.Frame Q u, (∃! θ, Harmonic.Alcove.Highest Q u θ) ∧
+        ∀ θ, ∀ h : Harmonic.Alcove.Highest Q u θ,
+          Riemann.BisectorLaws Λ (q.expo ∘ q.J.axis) f h) :=
+  ⟨q.chambers s,q.bisectors s⟩
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -467,6 +483,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms alcove
 #print axioms restriction
 #print axioms spectrum
 #print axioms spectral_formula
