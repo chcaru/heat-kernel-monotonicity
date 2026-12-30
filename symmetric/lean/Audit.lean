@@ -289,3 +289,5 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.HeatKernel.gradient_phase
 #print axioms PolarHeat.Riemann.Moving.Patch.pole_error
 #print axioms PolarHeat.Riemann.Moving.Patch.derivative_response
+#print axioms PolarHeat.Riemann.HeatKernel.logarithmic_limit
+#print axioms PolarHeat.Riemann.HeatKernel.split_concentration

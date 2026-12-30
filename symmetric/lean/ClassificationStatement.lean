@@ -341,6 +341,22 @@ theorem rigidity {J : Type} [Fintype J] (c : J → ℝ) (p q : J → Riemann.Tes
     ((¬ ∀ t, 0 < t → f t = 0) → (∀ᶠ t in atTop, f t < 0) ∨ ∀ᶠ t in atTop, 0 < f t) :=
   k.compact_rigidity c p q
 
+/-- Section 9. Only a derivative along the specified curve is required. -/
+theorem cut_derivative (a : X) (c : ℝ → X) (B : ℝ)
+    (hc : MDifferentiableAt 𝓘(ℝ,ℝ) 𝓘(ℝ,V) c 0)
+    (hb : HasDerivAt (fun u => dist a (c u)^2/2) B 0) :
+    Tendsto (fun t : ℝ => 2*t*deriv (fun u => Real.log (K t a (c u))) 0)
+      (𝓝[>] 0) (𝓝 (-B)) :=
+  k.logarithmic_limit hc hb
+
+/-- Distinct paths are counted by their restrictions to the closed unit interval. -/
+theorem cut_many (a y : X)
+    (hm : {f : Set.Icc (0:ℝ) 1 → X | ∃ γ : ℝ → X,
+      Segment γ ∧ γ 0 = a ∧ γ 1 = y ∧ f = fun t : Set.Icc (0:ℝ) 1 => γ t}.Infinite) :
+    Tendsto (fun t : ℝ => t^((Module.finrank ℝ V:ℝ)/2) *
+      Real.exp (dist a y^2/(4*t)) * K t a y) (𝓝[>] 0) atTop :=
+  k.many_geodesics a y hm
+
 end CompactManifold
 
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
@@ -381,5 +397,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms general
 #print axioms excluded
 #print axioms rigidity
+#print axioms cut_derivative
+#print axioms cut_many
 
 end ClassificationStatement

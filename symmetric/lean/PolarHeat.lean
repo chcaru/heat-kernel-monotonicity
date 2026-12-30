@@ -1675,3 +1675,13 @@ import PolarHeat.PoleEstimate
 import PolarHeat.PhaseDerivative
 import PolarHeat.KernelVelocity
 import PolarHeat.CompactGradientPhase
+import PolarHeat.SplitEnergy
+import PolarHeat.SplitContact
+import PolarHeat.SplitNeighborhood
+import PolarHeat.GaussianSlack
+import PolarHeat.SplitTails
+import PolarHeat.SplitSlope
+import PolarHeat.SplitConcentration
+import PolarHeat.EndpointConvolution
+import PolarHeat.IntegratedGradient
+import PolarHeat.CompactLogGradient
