@@ -170,3 +170,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.Slice.normalizer_induction
 #print axioms PolarHeat.SymmetricPair.Slice.singular_root
 #print axioms PolarHeat.SymmetricPair.Isotropy.finite_action
+#print axioms PolarHeat.SymmetricPair.Orbit.compact_lift
+#print axioms PolarHeat.SymmetricPair.Orbit.Panel.covering
+#print axioms PolarHeat.SymmetricPair.Orbit.Panel.up_eq
+#print axioms PolarHeat.SymmetricPair.Orbit.Panel.deck
+#print axioms PolarHeat.SymmetricPair.Orbit.Panel.reflect_projects

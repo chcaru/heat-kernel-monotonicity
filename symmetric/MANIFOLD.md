@@ -66,6 +66,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Slice.coroot_shift](lean/PolarHeat/SliceCoroot.lean) proves the integral displacement of flat logarithms under the connected stabilizer of an endpoint. The [normalizer induction](lean/PolarHeat/NormalizerInduction.lean) uses a [finite covering](lean/PolarHeat/LinkQuotient.lean) of a sphere in the moving space. In [rank at most one](lean/PolarHeat/RankOneSlice.lean), [a Jacobi field](lean/PolarHeat/IntegralNormal.lean) detects the reflecting root and its integer pairing. The same argument at the pole controls the action on all periods.
 
+* [Orbit.realizes](lean/PolarHeat/PeriodCover.lean) constructs a compact connected finite topological cover for every intermediate lattice of finite index containing the coroots. [Comparisons add modulo coroots](lean/PolarHeat/JumpComposition.lean), the [cosets](lean/PolarHeat/CosetLabels.lean) label every fiber and the [lifted flat](lean/PolarHeat/LiftedFlat.lean) has exactly the chosen periods. [Deck homeomorphisms](lean/PolarHeat/OrbitDeck.lean) act transitively and [pole reflection](lean/PolarHeat/PanelReflection.lean) lifts. The application to the pure flat periods plus coroots is [Orbit.compact_lift](lean/PolarHeat/PeriodCover.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
