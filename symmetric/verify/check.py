@@ -12,6 +12,19 @@ HERE = Path(__file__).resolve().parents[1]
 LEAN = HERE / "lean"
 ROOT = HERE.parent
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+# Kernel reduction proves these finite identities using only propositional
+# extensionality. Pin the smaller closure as strictly as the ordinary one.
+PROPEXT_ONLY = {
+    "PolarHeat.Exceptional.Table.residues",
+    "PolarHeat.Exceptional.Table.columns_six",
+    "PolarHeat.Exceptional.Table.columns_seven",
+    "PolarHeat.Exceptional.Table.columns_eight",
+    "PolarHeat.Exceptional.Table.balanced",
+    "PolarHeat.Exceptional.Table.prices",
+    "PolarHeat.Exceptional.Diagram.counts",
+    "PolarHeat.Exceptional.Ray.bins6",
+    "PolarHeat.Exceptional.Ray.bins7",
+}
 
 
 def require(ok, message):
@@ -47,8 +60,11 @@ def check_lean():
         out = run("lake", "env", "lean", script + ".lean")
         found = re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", out)
         require(len(found) == len({name for name, _ in found}) == n, out)
+        if script == "Audit":
+            require(PROPEXT_ONLY <= {name for name, _ in found}, "Missing computation")
         for name, axioms in found:
-            require(set(re.split(r",\s*", axioms)) == AXIOMS, name)
+            expected = {"propext"} if name in PROPEXT_ONLY else AXIOMS
+            require(set(re.split(r",\s*", axioms)) == expected, name)
         if script == "Audit":
             loaded = re.findall(r"^imported (\S+)$", out, re.M)
             require(set(loaded) == modules | {"PolarHeat"} and len(loaded) == 2264, "Missing imports")
