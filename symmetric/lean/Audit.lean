@@ -162,3 +162,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Stratum.formula
 #print axioms PolarHeat.Riemann.Restricted.stratum
 #print axioms PolarHeat.Riemann.Restricted.coroot
+#print axioms PolarHeat.PolarQuotient.Model.identify
+#print axioms PolarHeat.PolarQuotient.sphere_sections
+#print axioms PolarHeat.SymmetricPair.Slice.linear_adjust
+#print axioms PolarHeat.SymmetricPair.Slice.endpoint_adjust

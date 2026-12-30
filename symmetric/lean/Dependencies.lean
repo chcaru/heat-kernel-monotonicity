@@ -117,3 +117,8 @@ run_cmd checkPath ``Stratum.LocalData.initial_expansion [``Stratum.LocalData.tra
 run_cmd checkPath ``Stratum.wall_moment [``Stratum.vector_invariant, ``Stratum.cutoff_identity, ``Stratum.integral_dilate, ``Stratum.lip_integral]
 run_cmd checkPath ``Stratum.formula [``Stratum.localize, ``Stratum.LocalData.initial_expansion, ``Stratum.LocalData.principal_trace, ``Stratum.LocalData.HasCoefficient.remove, ``Stratum.LocalData.HasCoefficient.unique, ``Stratum.LocalData.first_eq, ``Stratum.LocalData.coefficient_deriv, ``Stratum.wall_moment, ``Stratum.log_mixed, ``Stratum.product_scale, ``Stratum.poly_exp, ``Stratum.contracted_alive, ``Stratum.LocalData.contraction_limit]
 run_cmd checkPath ``Riemann.Restricted.coroot [``Riemann.Restricted.of_formula, ``Riemann.Restricted.stratum, ``Riemann.Restricted.star_flow, ``Stratum.formula, ``ClassicalType.Data.cancelled, ``ClassicalType.Data.corrected_limit]
+run_cmd checkPath ``PolarQuotient.Model.identify [``PolarQuotient.projection_open, ``PolarQuotient.separate, ``PolarQuotient.hausdorff, ``PolarQuotient.Sections.trivial]
+run_cmd checkPath ``PolarQuotient.sphere_sections [``PolarQuotient.punctured_chart, ``PolarQuotient.glue_section, ``PolarQuotient.chart_section]
+run_cmd checkPath ``SymmetricPair.Isotropy.vector_graph [``PolarQuotient.compact_identity, ``PolarQuotient.disjoin]
+run_cmd checkPath ``SymmetricPair.Slice.linear_adjust [``SymmetricPair.Isotropy.adjust, ``SymmetricPair.Isotropy.align, ``SymmetricPair.Isotropy.vector_flow, ``SymmetricPair.Slice.restrict]
+run_cmd checkPath ``SymmetricPair.Slice.endpoint_adjust [``SymmetricPair.Slice.endpoint, ``SymmetricPair.odd_transport, ``SymmetricPair.Isotropy.adjust, ``SymmetricPair.Isotropy.path]
