@@ -471,3 +471,8 @@ run_cmd checkPath ``ClassicalType.Family.double_cut [``ClassicalType.Data.shorte
 run_cmd checkPath ``ClassicalType.Family.intermediate_cut [``ClassicalType.Data.shortest, ``ClassicalType.Family.pair_touched, ``ClassicalType.integral_options]
 run_cmd checkPath ``Exceptional.Diagram.cut_six [``Exceptional.Frame.min_weight, ``Exceptional.Diagram.weight_touched, ``Exceptional.certified6]
 run_cmd checkPath ``Exceptional.Diagram.cut_seven [``Exceptional.Frame.min_weight, ``Exceptional.Table.Data.first_size, ``Exceptional.certified7]
+run_cmd checkPath ``Riemann.Restricted.contact_logs [``MixedCover.contact_logs, ``Location.normal, ``Location.tangent, ``Location.total_value, ``contact_rescale]
+run_cmd checkPath ``Riemann.Restricted.weight_triangle [``TypeA.Data.triangle_obstruction, ``TypeA.Frame.active_single, ``TypeA.Frame.inactive_tie, ``TypeA.Data.weight_ratio, ``Triple.barycentric, ``Riemann.Restricted.contact_logs, ``Riemann.Restricted.contact_endpoint, ``Riemann.Restricted.contact_gradient, ``Riemann.Restricted.contact_finite]
+run_cmd checkPath ``TypeA.Frame.inactive_tie [``TypeA.Frame.third_tie, ``TypeA.Frame.third_cell, ``TypeA.Frame.active_single]
+run_cmd checkPath ``TypeA.Data.weight_ratio [``TypeA.Frame.gap_value, ``TypeA.rank_gain, ``TypeA.triangle_log]
+run_cmd checkPath ``Riemann.Restricted.sphere_edge_limit [``Riemann.Restricted.fork_slope, ``Riemann.Restricted.fork_limit, ``Deck.Fork.near_three, ``Deck.Fork.regular_lifts, ``Deck.Fork.interchange, ``Deck.Flips.generated, ``Deck.Flips.lattice, ``Deck.Fork.average_slope, ``Deck.Fork.flip_slope, ``Riemann.Restricted.contact_logs, ``Riemann.Restricted.contact_gradient, ``third_sign]

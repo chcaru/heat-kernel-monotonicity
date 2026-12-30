@@ -812,3 +812,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ClassicalType.Chart.signed_unit
 #print axioms PolarHeat.Exceptional.Diagram.cut_six
 #print axioms PolarHeat.Exceptional.Diagram.cut_seven
+#print axioms PolarHeat.Riemann.Restricted.contact_logs
+#print axioms PolarHeat.Triple.barycentric
+#print axioms PolarHeat.Triple.projection
+#print axioms PolarHeat.TypeA.Frame.inactive_tie
+#print axioms PolarHeat.TypeA.Data.weight_ratio
+#print axioms PolarHeat.Riemann.Restricted.weight_triangle
+#print axioms PolarHeat.Deck.Fork.regular_lifts
+#print axioms PolarHeat.Riemann.Restricted.sphere_edge_limit
