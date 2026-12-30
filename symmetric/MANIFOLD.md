@@ -144,6 +144,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. [GrassmannTransitive](lean/PolarHeat/GrassmannTransitive.lean) reaches every oriented frame by a rotation. [GrassmannLattice](lean/PolarHeat/GrassmannLattice.lean) derives the even-sum condition from equality modulo SO(3). [GrassmannTerms](lean/PolarHeat/GrassmannTerms.lean) matches both matrix coefficients to the functions in `signed_tie` on the three simultaneous coordinate rotations. The statements `grassmann_moments` and `grassmann_flat` expose these equalities. These calculations identify the functions and periods. They do not by themselves classify all symmetric pairs with these multiplicities.
 
+* §6. [ExceptionalDegree](lean/PolarHeat/ExceptionalDegree.lean) and [ExceptionalForms](lean/PolarHeat/ExceptionalForms.lean) construct the classes and rule out intermediate forms. [ExceptionalDual](lean/PolarHeat/ExceptionalDual.lean) detects the integral columns. [ExceptionalInverse](lean/PolarHeat/ExceptionalInverse.lean) gives the Cartan determinants and inverse. [ExceptionalTablePrices](lean/PolarHeat/ExceptionalTablePrices.lean) checks all numerical energies. [ExceptionalDouble](lean/PolarHeat/ExceptionalDouble.lean) proves the strict two-summand bound, and [ExceptionalAdjoint](lean/PolarHeat/ExceptionalAdjoint.lean) finds the unique dominant minimizer for full periods.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
