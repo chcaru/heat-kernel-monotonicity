@@ -1124,3 +1124,14 @@ import PolarHeat.RestrictedCorrection
 import PolarHeat.StratumFormula
 import PolarHeat.WallShift
 import PolarHeat.StratumLine
+import PolarHeat.StratumJet
+import PolarHeat.StratumDerivative
+import PolarHeat.StratumEarly
+import PolarHeat.EdgeStratum
+import PolarHeat.SignedStratum
+import PolarHeat.GrassmannianLimit
+import PolarHeat.SignedFaceTest
+import PolarHeat.CyclicStratum
+import PolarHeat.ExceptionalStratum
+import PolarHeat.CorootEdgeTest
+import PolarHeat.CorootImplication

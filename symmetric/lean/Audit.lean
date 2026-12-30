@@ -140,3 +140,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.interior_correction
 #print axioms PolarHeat.Stratum.shift_mixed
 #print axioms PolarHeat.Stratum.Line.amplitude
+#print axioms PolarHeat.ClassicalType.Data.corrected_limit
+#print axioms PolarHeat.Stratum.Formula.early
+#print axioms PolarHeat.Riemann.Restricted.of_formula
