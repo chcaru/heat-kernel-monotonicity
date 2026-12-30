@@ -560,6 +560,27 @@ theorem cyclic_flat {n : ℕ} {e : Fin n → V} {r : ℝ} (h : TypeA.Frame r e)
 
 end CyclicHeat
 
+section CyclicHeat
+open Bundle Manifold MeasureTheory Riemann TypeA
+open scoped ContDiff Manifold
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+/-- Exact classification and explicit late tests for every central degree in type A. -/
+theorem cyclic_tests {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) {n : ℕ} {e : Fin n → V} {r m : ℝ}
+    (h : TypeA.Family r m e Q) :
+    Riemann.Equivalent K (n = 4 ∧ TypeA.index e Λ = 2) ∧
+      (¬ (n = 4 ∧ TypeA.index e Λ = 2) → {t | Riemann.Good K t}.Finite ∧ Riemann.FixedRise K) :=
+  q.cyclic_classification s k h
+
+end CyclicHeat
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -644,6 +665,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms cyclic_tests
 #print axioms cyclic_terms
 #print axioms cyclic_flat
 #print axioms cyclic

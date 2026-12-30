@@ -128,6 +128,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * [CyclicTable](lean/PolarHeat/CyclicTable.lean) applies the spectral identification to the first nonconstant heat layer. [ElementaryWaves](lean/PolarHeat/ElementaryWaves.lean), [HighestWaves](lean/PolarHeat/HighestWaves.lean) and [MiddleWaves](lean/PolarHeat/MiddleWaves.lean) give the actual polynomials in the phases. The reader statements `cyclic_terms` and `cyclic_flat` concern the normalized manifold and torus kernels. The [common edge](lean/PolarHeat/CyclicEdge.lean), [gradient direction](lean/PolarHeat/CyclicGradient.lean) and [exact derivatives](lean/PolarHeat/CyclicDerivatives.lean) give a [late rise](lean/PolarHeat/CyclicEdgeRise.lean) whenever the additional period step is at least three.
 
+* §4. [SixRise](lean/PolarHeat/SixRise.lean) uses the individual triple counts in degree three on six coordinates. [BlockCell](lean/PolarHeat/BlockCell.lean), [BlockGradient](lean/PolarHeat/BlockGradient.lean) and [HighDegreeRise](lean/PolarHeat/HighDegreeRise.lean) prove the vertex inequalities, the signed radial derivative and the strict rise for higher degrees. Reader `cyclic_tests` follows [IntrinsicCyclicTests](lean/PolarHeat/IntrinsicCyclicTests.lean) from the classical kernel through all three tests. The only positive degree is two on four coordinates.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

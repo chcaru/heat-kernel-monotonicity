@@ -246,3 +246,7 @@ run_cmd checkPath ``Riemann.Restricted.cyclic [``Riemann.Restricted.bands, ``Typ
 run_cmd checkPath ``TypeA.Frame.flat_term [``TypeA.flat_bands, ``TypeA.Frame.across, ``TypeA.Frame.origin, ``TypeA.Weights.single_term]
 run_cmd checkPath ``TypeA.Family.edge_rise [``TypeA.Frame.derivative_one, ``TypeA.Frame.derivative_two, ``TypeA.Frame.derivative_pair, ``TypeA.Frame.wider_foot, ``TypeA.Frame.slack, ``TypeA.angle_diff, ``TypeA.Leading.edge, ``Foot.rise]
 run_cmd checkPath ``TypeA.Frame.gradient [``TypeA.Frame.tied_deriv, ``TypeA.fixed_track]
+run_cmd checkPath ``Riemann.Restricted.cyclic_classification [``TypeA.Family.listed, ``TypeA.double_index, ``TypeA.Family.test_all, ``TypeA.Family.edge_rise, ``Riemann.Symmetric.fixed, ``PolarAnalysis.rise]
+run_cmd checkPath ``TypeA.Family.test_all [``TypeA.Six.rise, ``TypeA.Blocks.rise, ``TypeA.Family.edge_rise]
+run_cmd checkPath ``TypeA.Six.rise [``TypeA.Six.counts, ``TypeA.Six.derivative, ``TypeA.Six.radial_value, ``TypeA.Six.sums, ``TypeA.Leading.radial]
+run_cmd checkPath ``TypeA.Blocks.rise [``TypeA.Blocks.Sizes.cell, ``TypeA.Blocks.Sizes.below, ``TypeA.Blocks.Sizes.gradient, ``TypeA.Blocks.Sizes.positive_amp, ``TypeA.Blocks.Sizes.radial, ``TypeA.Leading.radial]
