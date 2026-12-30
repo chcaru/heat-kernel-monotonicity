@@ -143,3 +143,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ClassicalType.Data.corrected_limit
 #print axioms PolarHeat.Stratum.Formula.early
 #print axioms PolarHeat.Riemann.Restricted.of_formula
+#print axioms PolarHeat.Stratum.Transfer.expansion
+#print axioms PolarHeat.Stratum.Gauge.exists_gauge
+#print axioms PolarHeat.Stratum.Gauge.equation
+#print axioms PolarHeat.Stratum.Gauge.kernel_time

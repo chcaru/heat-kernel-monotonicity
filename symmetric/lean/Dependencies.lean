@@ -102,3 +102,7 @@ run_cmd checkPath ``Riemann.Restricted.interior_correction [``Riemann.Restricted
 run_cmd checkPath ``Stratum.shift_mixed [``Stratum.log_mixed, ``Stratum.log_first]
 run_cmd checkPath ``ClassicalType.Data.corrected_limit [``ClassicalType.Data.coefficient, ``Riemann.StarFlow.transport, ``ClassicalType.Data.along_on_ray]
 run_cmd checkPath ``Riemann.Restricted.of_formula [``Riemann.Restricted.order, ``Riemann.Restricted.star_flow, ``Cartan.finite_of_formula, ``TypeA.Family.line, ``Exceptional.Certified.line, ``ClassicalType.Family.line, ``ClassicalType.Data.cancelled, ``ClassicalType.Data.corrected_limit, ``ClassicalType.Triple.sign, ``Stratum.Formula.early, ``Stratum.Line.zero_shift, ``Stratum.Expansion.nonzero, ``Stratum.normal_derivative, ``ClassicalType.Data.parallel, ``Stratum.contraction]
+run_cmd checkPath ``Stratum.Transfer.expansion [``Stratum.Transfer.uniform, ``Stratum.move_parameter]
+run_cmd checkPath ``Stratum.Gauge.exists_gauge [``Stratum.logWall_move, ``Stratum.bounce_period]
+run_cmd checkPath ``Stratum.Gauge.equation [``Stratum.Gauge.conjugate, ``Stratum.logWall_deriv, ``Stratum.radial_translate]
+run_cmd checkPath ``Stratum.Gauge.kernel_time [``Stratum.Gauge.transports, ``Stratum.Y_time, ``Stratum.chord_law]

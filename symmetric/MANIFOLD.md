@@ -60,6 +60,8 @@ The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/rel
 
 * [Restricted.of_formula](lean/PolarHeat/CorootImplication.lean) reduces all four time quantifiers, the finite-exception result and the fixed rising geodesic on a Cartan presentation at coroot periods to **one remaining face estimate**, [Stratum.Formula](lean/PolarHeat/StratumFormula.lean). The [type A](lean/PolarHeat/CyclicStratum.lean), [signed](lean/PolarHeat/SignedStratum.lean) and [exceptional](lean/PolarHeat/ExceptionalStratum.lean) tests now check the incident walls. In the cancelling B₃ case the [contracted derivative](lean/PolarHeat/GrassmannianLimit.lean) has a nonzero limit, and the wall shift vanishes.
 
+* For the singular expansion, [Gauge.equation](lean/PolarHeat/ConjugateHeat.lean) transforms the intrinsic radial equation into a rational operator plus a smooth potential. [Normal division](lean/PolarHeat/NormalDivision.lean) uses a chord integral across a reflection wall. [Gauge.kernel_time](lean/PolarHeat/FaceDefect.lean) proves the exact second-order residual of a moving Gaussian with two transport corrections. [Transfer.expansion](lean/PolarHeat/DifferentiatedTransfer.lean) gives a uniform first-derivative estimate from bounds on that residual after integration. The weighted integral estimates and terminal coefficients are outstanding.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
