@@ -12,7 +12,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -35,12 +35,12 @@ lemma split_length (v : F) : ‖v‖^2 = ⟪u.val,v⟫^2 + ‖transverse u v‖^
     Real.norm_eq_abs,mul_one,sq_abs,real_inner_comm u.val v]
   ring
 
-def roots (r : ℝ) (i : Bool) : Factor (Two ℝ) where
-  a := if i then WithLp.toLp 2 ((r*π)⁻¹,0) else WithLp.toLp 2 (0,(r*π)⁻¹)
+def roots (r ρ : ℝ) (i : Bool) : Factor (Two ℝ) where
+  a := if i then WithLp.toLp 2 ((r*π)⁻¹,0) else WithLp.toLp 2 (0,(ρ*π)⁻¹)
   m := (finrank ℝ (ℝ ∙ u.val)ᗮ : ℝ)
   nonneg := Nat.cast_nonneg _
 
-def jacobi (r : ℝ) : JacobiFrame (roots u r) where
+def jacobi (r ρ : ℝ) : JacobiFrame (roots u r ρ) where
   E := Two F
   axis := plane u
   root i := if i then (left u).range else (right u).range

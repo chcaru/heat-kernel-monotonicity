@@ -14,7 +14,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -28,7 +28,7 @@ theorem Joint.coordinates (b : Joint X) :
       PolarAnalysis g ∧ PDE.PositiveForm Q L ∧ Deck.Lock Q L true false ∧
       L = Deck.diagonal Q true false := by
   obtain ⟨D,d₁,d₂,d₃,hd,z,hz,q,hq,hc⟩ := b
-  let h : Projection z q := ⟨hz,hq,hc⟩
+  let h : Projection z z q := ⟨hz,hz,hq,hc⟩
   let G := EuclideanSpace ℝ (Fin (finrank ℝ D - 1))
   have hg : 2 ≤ finrank ℝ G := by simp [G]; omega
   haveI : Nontrivial G := finrank_pos_iff.mp (by omega : 0 < finrank ℝ G)
@@ -42,9 +42,9 @@ theorem Joint.coordinates (b : Joint X) :
   letI := s.manifold h
   letI := (s.speeds h).tensor
   obtain ⟨g,-,-,hc,ha,-⟩ := (s.restricted h u a hg).presentation (s.realized h)
-  refine ⟨Two ℝ,_,_,_,roots u z,RoundRoot.periods u z,g,ha,?_,locked u hz,rfl⟩
+  refine ⟨Two ℝ,_,_,_,roots u z z,RoundRoot.periods u z z,g,ha,?_,locked u hz,rfl⟩
   exact PDE.positive_lock (locked u hz) hc.central.periods
-    (fun i => by cases i <;> simp) (independent u hz)
+    (fun i => by cases i <;> simp) (independent u hz hz)
 
 theorem Joint.order [CompactSpace X] (b : Joint X) : Dichotomy X True := by
   obtain ⟨V,h₁,h₂,h₃,Q,L,g,a,h,-⟩ := b.coordinates

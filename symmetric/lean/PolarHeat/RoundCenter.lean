@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -36,12 +36,12 @@ lemma central (hr : 0 < r) (x : UnitVec E) (L : Two F →L[ℝ] F) (v w : Two F)
     (s.up x).inner_map_map]
   field_simp
 
-lemma metric_center (hr : 0 < r) (a : Pair E) : s.metric r a 0 = innerSL ℝ := by
+lemma metric_center (hr : 0 < r) (hρ : 0 < ρ) (a : Pair E) : s.metric r ρ a 0 = innerSL ℝ := by
   let L := (ContinuousLinearMap.fst ℝ F F).comp (split F).toContinuousLinearMap
   let M := (ContinuousLinearMap.snd ℝ F F).comp (split F).toContinuousLinearMap
   ext v w
   rw [metric,add_apply,add_apply,innerSL_apply_apply,WithLp.prod_inner_apply]
-  exact congrArg₂ (·+·) (s.central hr a.1 L v w) (s.central hr a.2 M v w)
+  exact congrArg₂ (·+·) (s.central hr a.1 L v w) (s.central hρ a.2 M v w)
 end Frames
 end
 end PolarHeat.Round

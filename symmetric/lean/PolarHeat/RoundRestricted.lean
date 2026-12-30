@@ -14,7 +14,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -25,7 +25,7 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
@@ -36,15 +36,15 @@ def restricted (u : UnitVec F) (a : Pair E) (hd : 2 ≤ finrank ℝ F) :
     letI := s.atlasFor h
     letI := s.manifold h
     letI := (s.speeds h).tensor
-    Restricted (Two F) X (roots u r) (RoundRoot.periods u r) := by
+    Restricted (Two F) X (roots u r ρ) (RoundRoot.periods u r ρ) := by
   letI := s.atlasFor h
   letI := s.manifold h
   letI := (s.speeds h).tensor
   exact {
-    simple := simple u h.pos hd
-    nonzero := nonzero u h.pos
-    J := jacobi u r
-    expo := p ∘ s.great r a
+    simple := simple u h.pos h.right hd
+    nonzero := nonzero u h.pos h.right
+    J := jacobi u r ρ
+    expo := p ∘ s.great r ρ a
     smooth := s.great_smooth h a
     initial := s.initial h a
     rays := s.rays h a

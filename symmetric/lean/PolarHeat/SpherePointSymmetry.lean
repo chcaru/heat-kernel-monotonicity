@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 def turn (x y : UnitVec E) : UnitVec E :=
   ⟨(ℝ ∙ x.val).reflection y.val,by rw [LinearIsometryEquiv.norm_map,y.property]⟩
@@ -36,8 +36,8 @@ lemma flip_flip (a b : Pair E) : flip a (flip a b) = b :=
 lemma flip_anti (a b : Pair E) : flip a (anti b) = anti (flip a b) :=
   Prod.ext (turn_anti _ _) (turn_anti _ _)
 
-lemma flip_cost (a b c : Pair E) : cost r (flip a b) (flip a c) = cost r b c := by
-  simp only [cost,arc,flip,turn,LinearIsometryEquiv.inner_map_map]
+lemma flip_cost (a b c : Pair E) : pairCost r ρ (flip a b) (flip a c) = pairCost r ρ b c := by
+  simp only [pairCost,arc,flip,turn,LinearIsometryEquiv.inner_map_map]
 
 namespace Frames
 variable (s : Frames E F)
@@ -50,7 +50,7 @@ lemma turn_graph (x : UnitVec E) (v : F) : turn x (s.graph x v) = s.graph x (-v)
   apply Subtype.ext
   simp only [turn,graph,map_smul,← hh,LinearIsometryEquiv.norm_map]
 
-lemma flip_pair (r : ℝ) (a : Pair E) (z : Two F) : flip a (s.pair r a z) = s.pair r a (-z) := by
+lemma flip_pair (r ρ : ℝ) (a : Pair E) (z : Two F) : flip a (s.pair r ρ a z) = s.pair r ρ a (-z) := by
   simp [flip,pair,parametrization,s.turn_graph]
 end Frames
 end

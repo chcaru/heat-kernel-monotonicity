@@ -100,6 +100,19 @@ theorem maximal_flats [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric 
       ∀ S : Set X, Riemann.MaximalFlat S → Riemann.IntrinsicFlatOrder S :=
   s.flat_corollary k h
 
+/-- The converse fails on a four-dimensional compact symmetric space. -/
+theorem flat_converse :
+    ∃ (Y : Type) (_ : MetricSpace Y)
+      (p : Round.Pair (EuclideanSpace ℝ (Fin 3)) → Y),
+      Round.Projection 1 (Real.sqrt 3) p ∧
+      ∃ (B : Type) (_ : NormedAddCommGroup B) (_ : InnerProductSpace ℝ B)
+        (_ : FiniteDimensional ℝ B) (_ : ChartedSpace B Y)
+        (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,B) y)),
+          Riemann.Symmetric B Y ∧ Riemann.AllFlats Y ∧
+          Riemann.ForHeat B Y (fun K => (goodTimes K).Finite) ∧
+          (∃ K, Canonical (X := Y) K) ∧ ∀ K, Canonical (X := Y) K → (goodTimes K).Finite :=
+  Round.counterexample
+
 end ManifoldDomain
 
 open Bundle Manifold in
@@ -408,5 +421,6 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_derivative
 #print axioms cut_many
 #print axioms maximal_flats
+#print axioms flat_converse
 
 end ClassificationStatement

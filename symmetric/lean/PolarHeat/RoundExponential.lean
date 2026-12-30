@@ -12,7 +12,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -23,19 +23,19 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
-def great (r : ℝ) (a : Pair E) (w : Two F) : Pair E :=
-  (s.sphereExp a.1 (r⁻¹ • w.fst),s.sphereExp a.2 (r⁻¹ • w.snd))
+def great (r ρ : ℝ) (a : Pair E) (w : Two F) : Pair E :=
+  (s.sphereExp a.1 (r⁻¹ • w.fst),s.sphereExp a.2 (ρ⁻¹ • w.snd))
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-lemma great_zero (r : ℝ) (a : Pair E) : s.great r a 0 = a := by simp [great,s.sphere_zero]
+lemma great_zero (r ρ : ℝ) (a : Pair E) : s.great r ρ a 0 = a := by simp [great,s.sphere_zero]
 
 omit [FiniteDimensional ℝ F] in
 theorem great_smooth (a : Pair E) : letI := s.atlasFor h
-    ContMDiff 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) ∞ (p ∘ s.great r a) := by
+    ContMDiff 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) ∞ (p ∘ s.great r ρ a) := by
   letI := s.atlasFor h
   intro z
   exact s.lifted h

@@ -12,12 +12,12 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
 namespace Projection
-variable (h : Projection r p)
+variable (h : Projection r ρ p)
 include h
 
 def reflect (a : Pair E) (y : X) := p (flip a (Frames.rep h y))

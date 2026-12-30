@@ -11,14 +11,17 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
-structure Projection (r : ℝ) (p : Pair E → X) : Prop where
+def pairCost (r ρ : ℝ) (a b : Pair E) := arc r a.1 b.1 ^ 2 + arc ρ a.2 b.2 ^ 2
+
+structure Projection (r ρ : ℝ) (p : Pair E → X) : Prop where
   pos : 0 < r
+  right : 0 < ρ
   onto : Function.Surjective p
-  formula : ∀ a b, dist (p a) (p b) ^ 2 = min (cost r a b) (cost r a (anti b))
+  formula : ∀ a b, dist (p a) (p b) ^ 2 = min (pairCost r ρ a b) (pairCost r ρ a (anti b))
 
 omit [InnerProductSpace ℝ E] in
 @[simp] lemma anti_anti (a : Pair E) : anti (anti a) = a := by
@@ -35,26 +38,26 @@ lemma arc_zero (hr : 0 < r) (h : arc r x y = 0) : y = x := by
   have hi := arccos_eq_zero.mp he
   nlinarith [sq_nonneg ‖x.val-y.val‖,norm_sub_sq_real x.val y.val,x.property,y.property]
 
-lemma cost_eq (hr : 0 < r) : cost r a b = 0 ↔ b = a := by
+lemma cost_eq (hr : 0 < r) (hρ : 0 < ρ) : pairCost r ρ a b = 0 ↔ b = a := by
   constructor
-  · unfold cost
+  · unfold pairCost
     intro hh
-    exact Prod.ext (arc_zero hr (by nlinarith [sq_nonneg (arc r a.2 b.2)]))
-      (arc_zero hr (by nlinarith [sq_nonneg (arc r a.1 b.1)]))
+    exact Prod.ext (arc_zero hr (by nlinarith [sq_nonneg (arc ρ a.2 b.2)]))
+      (arc_zero hρ (by nlinarith [sq_nonneg (arc r a.1 b.1)]))
   rintro rfl
-  simp [cost,arc_self]
+  simp [pairCost,arc_self]
 
 namespace Projection
-variable (h : Projection r p)
+variable (h : Projection r ρ p)
 include h
 
 lemma fiber (a b : Pair E) : p b = p a ↔ b = a ∨ b = anti a := by
   rw [eq_comm,← dist_eq_zero,← sq_eq_zero_iff,h.formula]
-  have hn (c : Pair E) : 0 ≤ cost r a c := by unfold cost; positivity
+  have hn (c : Pair E) : 0 ≤ pairCost r ρ a c := by unfold pairCost; positivity
   have he : anti b = a ↔ b = anti a := ⟨fun e => by rw [← e,anti_anti],
     fun e => by rw [e,anti_anti]⟩
-  rw [← he,← cost_eq h.pos,← cost_eq h.pos]
-  rcases le_total (cost r a b) (cost r a (anti b)) with ht|ht
+  rw [← he,← cost_eq h.pos h.right,← cost_eq h.pos h.right]
+  rcases le_total (pairCost r ρ a b) (pairCost r ρ a (anti b)) with ht|ht
   · rw [min_eq_left ht]
     exact ⟨Or.inl,fun o => o.elim id (fun hv => le_antisymm (ht.trans hv.le) (hn _))⟩
   rw [min_eq_right ht]

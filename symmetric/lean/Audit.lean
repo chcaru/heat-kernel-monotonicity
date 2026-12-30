@@ -296,3 +296,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.flat_order
 #print axioms PolarHeat.Riemann.Restricted.flat_periods
 #print axioms PolarHeat.SymmetricPair.Orbit.all_tori
+#print axioms PolarHeat.Round.counterexample
+#print axioms PolarHeat.Round.JointMetric.projection
+#print axioms PolarHeat.Round.RoundRoot.triangular
+#print axioms PolarHeat.Round.RoundRoot.unequal

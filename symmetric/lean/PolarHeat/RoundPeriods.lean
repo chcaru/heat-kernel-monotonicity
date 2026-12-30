@@ -13,7 +13,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -24,7 +24,7 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
@@ -40,13 +40,13 @@ lemma circle_inner (x : UnitVec E) (u : UnitVec F) (z : ℝ) :
 omit [FiniteDimensional ℝ E] in
 include h in
 lemma period_iff (u : UnitVec F) (a : Pair E) (v : Two ℝ) :
-    (p ∘ s.great r a) ((jacobi u r).axis v) = (p ∘ s.great r a) 0 ↔
-      v ∈ RoundRoot.periods u r := by
-  rw [Function.comp_apply,Function.comp_apply,s.great_zero,h.fiber,test u h.pos,full_turns]
-  change s.great r a (RoundRoot.plane u v) = a ∨
-    s.great r a (RoundRoot.plane u v) = anti a ↔ _
-  have he : s.great r a (RoundRoot.plane u v) =
-      (s.circle a.1 u (r⁻¹ * v.fst),s.circle a.2 u (r⁻¹ * v.snd)) := by
+    (p ∘ s.great r ρ a) ((jacobi u r ρ).axis v) = (p ∘ s.great r ρ a) 0 ↔
+      v ∈ RoundRoot.periods u r ρ := by
+  rw [Function.comp_apply,Function.comp_apply,s.great_zero,h.fiber,test u h.pos h.right,full_turns]
+  change s.great r ρ a (RoundRoot.plane u v) = a ∨
+    s.great r ρ a (RoundRoot.plane u v) = anti a ↔ _
+  have he : s.great r ρ a (RoundRoot.plane u v) =
+      (s.circle a.1 u (r⁻¹ * v.fst),s.circle a.2 u (ρ⁻¹ * v.snd)) := by
     rw [← s.sphere_line,← s.sphere_line,mul_smul,mul_smul]
     rfl
   rw [he,Prod.ext_iff,Prod.ext_iff]

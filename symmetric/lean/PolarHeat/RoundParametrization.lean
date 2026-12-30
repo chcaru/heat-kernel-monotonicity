@@ -13,7 +13,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -25,39 +25,39 @@ def split (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] : Two F �
 namespace Frames
 variable (s : Frames E F)
 
-def pair (r : ℝ) (a : Pair E) (z : Two F) : Pair E :=
-  (s.parametrization r a.1 z.fst,s.parametrization r a.2 z.snd)
+def pair (r ρ : ℝ) (a : Pair E) (z : Two F) : Pair E :=
+  (s.parametrization r a.1 z.fst,s.parametrization ρ a.2 z.snd)
 
-def recover (r : ℝ) (a b : Pair E) : Two F :=
-  WithLp.toLp 2 (s.inverse r a.1 b.1.val,s.inverse r a.2 b.2.val)
+def recover (r ρ : ℝ) (a b : Pair E) : Two F :=
+  WithLp.toLp 2 (s.inverse r a.1 b.1.val,s.inverse ρ a.2 b.2.val)
 
-lemma recover_pair (hr : 0 < r) (a : Pair E) (z : Two F) :
-    s.recover r a (s.pair r a z) = z := by
-  simp only [recover,pair,s.inverse_param hr]
+lemma recover_pair (hr : 0 < r) (hρ : 0 < ρ) (a : Pair E) (z : Two F) :
+    s.recover r ρ a (s.pair r ρ a z) = z := by
+  simp only [recover,pair,s.inverse_param hr,s.inverse_param hρ]
   rfl
 
-lemma recover_anti (r : ℝ) (a b : Pair E) : s.recover r a (anti b) = s.recover r a b := by
+lemma recover_anti (r ρ : ℝ) (a b : Pair E) : s.recover r ρ a (anti b) = s.recover r ρ a b := by
   simp [recover,anti,opposite,s.inverse_neg]
 
-lemma pair_zero (r : ℝ) (a : Pair E) : s.pair r a 0 = a := by
+lemma pair_zero (r ρ : ℝ) (a : Pair E) : s.pair r ρ a 0 = a := by
   simp [pair,parametrization,s.graph_zero]
 
-lemma pair_cont (r : ℝ) (a : Pair E) : Continuous (s.pair r a) :=
-  ((s.param_cont r a.1).prodMap (s.param_cont r a.2)).comp (split F).continuous
+lemma pair_cont (r ρ : ℝ) (a : Pair E) : Continuous (s.pair r ρ a) :=
+  ((s.param_cont r a.1).prodMap (s.param_cont ρ a.2)).comp (split F).continuous
 
-lemma pair_open (hr : 0 < r) (a : Pair E) : IsOpenMap (s.pair r a) :=
-  ((s.param_open hr a.1).prodMap (s.param_open hr a.2)).comp (split F).isOpenMap
+lemma pair_open (hr : 0 < r) (hρ : 0 < ρ) (a : Pair E) : IsOpenMap (s.pair r ρ a) :=
+  ((s.param_open hr a.1).prodMap (s.param_open hρ a.2)).comp (split F).isOpenMap
 
-lemma pair_embedding [FiniteDimensional ℝ E] (h : Projection r p) (a : Pair E) :
-    Topology.IsOpenEmbedding (p ∘ s.pair r a) := by
-  refine .of_continuous_injective_isOpenMap (h.continuous.comp (s.pair_cont r a)) ?_
-    (h.open_map.comp (s.pair_open h.pos a))
+lemma pair_embedding [FiniteDimensional ℝ E] (h : Projection r ρ p) (a : Pair E) :
+    Topology.IsOpenEmbedding (p ∘ s.pair r ρ a) := by
+  refine .of_continuous_injective_isOpenMap (h.continuous.comp (s.pair_cont r ρ a)) ?_
+    (h.open_map.comp (s.pair_open h.pos h.right a))
   intro u v he
-  have hu := s.recover_pair h.pos a u
+  have hu := s.recover_pair h.pos h.right a u
   rcases (h.fiber _ _).mp he with hh|hh
-  · rw [hh,s.recover_pair h.pos] at hu
+  · rw [hh,s.recover_pair h.pos h.right] at hu
     exact hu.symm
-  rw [hh,s.recover_anti,s.recover_pair h.pos] at hu
+  rw [hh,s.recover_anti,s.recover_pair h.pos h.right] at hu
   exact hu.symm
 end Frames
 end

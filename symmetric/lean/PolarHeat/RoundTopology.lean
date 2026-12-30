@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -20,16 +20,16 @@ theorem anti_cont : Continuous (anti : Pair E → Pair E) := by
   unfold anti opposite
   fun_prop
 
-theorem cost_cont (r : ℝ) (a : Pair E) : Continuous (fun b => cost r b a) := by
-  unfold cost arc
+theorem cost_cont (r ρ : ℝ) (a : Pair E) : Continuous (fun b => pairCost r ρ b a) := by
+  unfold pairCost arc
   fun_prop
 
-theorem cost_right (r : ℝ) (a : Pair E) : Continuous (cost r a) := by
-  unfold cost arc
+theorem cost_right (r ρ : ℝ) (a : Pair E) : Continuous (pairCost r ρ a) := by
+  unfold pairCost arc
   fun_prop
 
 namespace Projection
-variable (h : Projection r p)
+variable (h : Projection r ρ p)
 include h
 
 theorem continuous : Continuous p := by
@@ -37,11 +37,11 @@ theorem continuous : Continuous p := by
   intro a
   have hm : Continuous (fun b => dist (p b) (p a)) := by
     have he : (fun b => dist (p b) (p a)) =
-        fun b => √(min (cost r b a) (cost r b (anti a))) := by
+        fun b => √(min (pairCost r ρ b a) (pairCost r ρ b (anti a))) := by
       ext
       rw [← h.formula,Real.sqrt_sq dist_nonneg]
     rw [he]
-    exact ((cost_cont r a).min (cost_cont r _)).sqrt
+    exact ((cost_cont r ρ a).min (cost_cont r ρ _)).sqrt
   rw [ContinuousAt,tendsto_iff_dist_tendsto_zero]
   simpa using hm.tendsto a
 

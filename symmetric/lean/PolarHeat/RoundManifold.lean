@@ -12,7 +12,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -21,12 +21,12 @@ open scoped Manifold
 namespace Frames
 variable (s : Frames E F)
 
-variable [FiniteDimensional ℝ E] (h : Projection r p)
+variable [FiniteDimensional ℝ E] (h : Projection r ρ p)
 
-def rep (h : Projection r p) : X → Pair E := Function.surjInv h.onto
+def rep (h : Projection r ρ p) : X → Pair E := Function.surjInv h.onto
 
 omit [FiniteDimensional ℝ E] in
-lemma represents (h : Projection r p) (z : X) : p (rep h z) = z :=
+lemma represents (h : Projection r ρ p) (z : X) : p (rep h z) = z :=
   Function.surjInv_eq h.onto z
 
 abbrev atlasFor : ChartedSpace (Two F) X where
@@ -40,8 +40,8 @@ theorem manifold : letI := s.atlasFor h
   letI := s.atlasFor h
   refine isManifold_of_contDiffOn _ _ _ ?_
   rintro _ _ ⟨a,rfl⟩ ⟨b,rfl⟩ v hv
-  exact (s.patch_smooth h (a := b) (z := v) (c := s.pair r a) hv.1.2
-    (s.pair_smooth r a).1.contDiffAt (s.pair_smooth r a).2.contDiffAt).contDiffWithinAt
+  exact (s.patch_smooth h (a := b) (z := v) (c := s.pair r ρ a) hv.1.2
+    (s.pair_smooth r ρ a).1.contDiffAt (s.pair_smooth r ρ a).2.contDiffAt).contDiffWithinAt
 
 lemma centered (z : X) : letI := s.atlasFor h
     chartAt (Two F) z z = 0 := by

@@ -12,7 +12,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -23,17 +23,17 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
 include h in
 omit [FiniteDimensional ℝ E] in
 theorem representative (a : Pair E) (y : X) :
-    ∃ b, p b = y ∧ dist (p a) y ^ 2 = cost r a b := by
+    ∃ b, p b = y ∧ dist (p a) y ^ 2 = pairCost r ρ a b := by
   obtain ⟨b,rfl⟩ := h.onto y
   rw [h.formula]
-  rcases le_total (cost r a b) (cost r a (anti b)) with he|he
+  rcases le_total (pairCost r ρ a b) (pairCost r ρ a (anti b)) with he|he
   · exact ⟨b,rfl,min_eq_left he⟩
   exact ⟨anti b,h.identify _,min_eq_right he⟩
 
@@ -62,7 +62,7 @@ theorem distance :
   obtain ⟨w,hw,h₂⟩ := hd₁ t
   have hh := h.speed (c := γ) hv hw
   rw [h₁,h₂] at hh
-  rw [he,cost,arc,arc,mul_pow,mul_pow]
+  rw [he,pairCost,arc,arc,mul_pow,mul_pow]
   exact hh
 end Frames
 end

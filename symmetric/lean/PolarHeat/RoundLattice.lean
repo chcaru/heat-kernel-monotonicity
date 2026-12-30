@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -20,12 +20,12 @@ namespace RoundRoot
 
 variable (u : UnitVec F)
 
-def periods (r : ℝ) := Deck.diagonal (roots u r) true false
+def periods (r ρ : ℝ) := Deck.diagonal (roots u r ρ) true false
 
-lemma test (hr : 0 < r) (z : Two ℝ) :
-    z ∈ periods u r ↔ cos (r⁻¹ * z.fst + r⁻¹ * z.snd) = 1 ∧
-      cos (r⁻¹ * z.fst - r⁻¹ * z.snd) = 1 := by
-  rw [periods,Deck.diagonal,mem_span_pair,(axes u hr).1,(axes u hr).2,
+lemma test (hr : 0 < r) (hρ : 0 < ρ) (z : Two ℝ) :
+    z ∈ periods u r ρ ↔ cos (r⁻¹ * z.fst + ρ⁻¹ * z.snd) = 1 ∧
+      cos (r⁻¹ * z.fst - ρ⁻¹ * z.snd) = 1 := by
+  rw [periods,Deck.diagonal,mem_span_pair,(axes u hr hρ).1,(axes u hr hρ).2,
     cos_eq_one_iff,cos_eq_one_iff]
   constructor
   · rintro ⟨j,k,rfl⟩
@@ -35,13 +35,15 @@ lemma test (hr : 0 < r) (z : Two ℝ) :
   apply (split ℝ).injective
   ext <;> simp [split,zsmul_eq_mul]
   · field_simp at hj hk
+    apply mul_right_cancel₀ hρ.ne'
     linarith
   field_simp at hj hk
+  apply mul_right_cancel₀ hr.ne'
   linarith
 
-lemma locked (hr : 0 < r) : Lock (roots u r) (periods u r) true false := by
+lemma locked (hr : 0 < r) : Lock (roots u r r) (periods u r r) true false := by
   refine ⟨matched u r,Submodule.subset_span (by simp),?_⟩
-  rw [test u hr,(axes u hr).1]
+  rw [test u hr hr,(axes u hr hr).1]
   intro h
   have hh := h.1
   change cos (r⁻¹ * (r * π) + r⁻¹ * 0) = 1 at hh

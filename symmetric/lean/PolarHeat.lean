@@ -1707,3 +1707,11 @@ import PolarHeat.ConjugateFlats
 import PolarHeat.IntrinsicFlatOrder
 import PolarHeat.AllMaximalFlats
 import PolarHeat.IntrinsicFlatCorollary
+import PolarHeat.ArcPairLengths
+import PolarHeat.ArcJointDistance
+import PolarHeat.JointMetricQuotient
+import PolarHeat.RoundExistence
+import PolarHeat.UnequalPair
+import PolarHeat.TriangularPair
+import PolarHeat.FailedConverse
+import PolarHeat.FlatConverseExample

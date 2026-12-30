@@ -12,7 +12,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -23,7 +23,7 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
@@ -34,14 +34,14 @@ theorem jacobi_formula (u : UnitVec F) (a : Pair E) (z : Two ℝ) (w : Two F) :
     letI := s.atlasFor h
     letI := s.manifold h
     letI := (s.speeds h).tensor
-    ‖mfderiv 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) (p ∘ s.great r a) ((jacobi u r).axis z) w‖^2 =
-      (jacobi u r).form z w := by
+    ‖mfderiv 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) (p ∘ s.great r ρ a) ((jacobi u r ρ).axis z) w‖^2 =
+      (jacobi u r ρ).form z w := by
   letI := s.atlasFor h
   letI := s.manifold h
   letI := (s.speeds h).tensor
-  change ‖mfderiv 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) (p ∘ s.great r a) (RoundRoot.plane u z) w‖^2 = _
-  rw [s.differential h,RoundRoot.model u w h.pos]
-  change s.distortion r a.1 (z.fst • u.val) w.fst + s.distortion r a.2 (z.snd • u.val) w.snd = _
+  change ‖mfderiv 𝓘(ℝ,Two F) 𝓘(ℝ,Two F) (p ∘ s.great r ρ a) (RoundRoot.plane u z) w‖^2 = _
+  rw [s.differential h,RoundRoot.model u w h.pos h.right]
+  change s.distortion r a.1 (z.fst • u.val) w.fst + s.distortion ρ a.2 (z.snd • u.val) w.snd = _
   rw [distortion,distortion,smul_smul,smul_smul,s.jacobi_length,s.jacobi_length]
 end Frames
 end

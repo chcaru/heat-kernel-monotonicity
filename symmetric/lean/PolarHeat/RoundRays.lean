@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -49,19 +49,19 @@ lemma arc_germ (hr : 0 < r) (x : UnitVec E) (v : F) (t : ℝ) :
   rw [h₁,s.arc_circle _ _ (hz.le.trans (half_le_self pi_pos.le))]
   exact pow_le_pow_left₀ (by positivity) (by nlinarith) _
 
-lemma rays (h : Projection r p) (a : Pair E) (v : Two F) :
-    Geodesic ‖v‖ (fun t : ℝ => p (s.great r a (t • v))) := by
+lemma rays (h : Projection r ρ p) (a : Pair E) (v : Two F) :
+    Geodesic ‖v‖ (fun t : ℝ => p (s.great r ρ a (t • v))) := by
   intro t
   obtain ⟨δ,hδ,hd⟩ := Metric.mem_nhds_iff.mp ((s.arc_germ h.pos a.1 v.fst t).and
-    (s.arc_germ h.pos a.2 v.snd t))
+    (s.arc_germ h.right a.2 v.snd t))
   refine ⟨δ,hδ,?_⟩
   intro x hx y hy
   obtain ⟨⟨h₁,k₁⟩,⟨h₂,k₂⟩⟩ := hd
     (show (x,y) ∈ Metric.ball (t,t) δ by rw [Metric.mem_ball,Prod.dist_eq];exact max_lt hx hy)
-  have hh : cost r (s.great r a (x • v)) (s.great r a (y • v)) ≤
-      cost r (s.great r a (x • v)) (anti (s.great r a (y • v))) := add_le_add k₁ k₂
+  have hh : pairCost r ρ (s.great r ρ a (x • v)) (s.great r ρ a (y • v)) ≤
+      pairCost r ρ (s.great r ρ a (x • v)) (anti (s.great r ρ a (y • v))) := add_le_add k₁ k₂
   apply (sq_eq_sq₀ dist_nonneg (by positivity)).mp
-  rw [h.formula,min_eq_left hh,cost,mul_pow,WithLp.prod_norm_sq_eq_of_L2,mul_add]
+  rw [h.formula,min_eq_left hh,pairCost,mul_pow,WithLp.prod_norm_sq_eq_of_L2,mul_add]
   exact congrArg₂ (·+·) ((congrArg (· ^ 2) h₁).trans (mul_pow _ _ _))
     ((congrArg (· ^ 2) h₂).trans (mul_pow _ _ _))
 end Frames

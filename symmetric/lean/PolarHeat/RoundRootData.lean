@@ -1,5 +1,5 @@
 /-
-The two axes give distinct, isolated roots of equal length and positive matching multiplicities.
+The two axes give distinct, isolated roots with independent radii and positive matching multiplicities.
 -/
 import PolarHeat.RoundAxes
 
@@ -11,7 +11,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -20,21 +20,23 @@ namespace RoundRoot
 
 variable (u : UnitVec F)
 
-lemma nonzero (hr : 0 < r) (i : Bool) : (roots u r i).a ≠ 0 := by
-  have hh : (r*π)⁻¹ ^ 2 ≠ 0 := by positivity
+lemma nonzero (hr : 0 < r) (hρ : 0 < ρ) (i : Bool) : (roots u r ρ i).a ≠ 0 := by
   intro he
-  have ha : ‖(roots u r i).a‖^2 = (r*π)⁻¹ ^ 2 := by
-    cases i
-    · exact (size u).2
-    exact (size u).1
-  exact hh (by rw [← ha,he,norm_zero]; norm_num)
+  have hh := size (r := r) (ρ := ρ) u
+  cases i
+  · have ha := hh.2
+    rw [he,norm_zero,zero_pow (by decide : 2 ≠ 0)] at ha
+    exact (show 0 < (ρ*π)⁻¹ ^ 2 by positivity).ne ha
+  have ha := hh.1
+  rw [he,norm_zero,zero_pow (by decide : 2 ≠ 0)] at ha
+  exact (show 0 < (r*π)⁻¹ ^ 2 by positivity).ne ha
 
 lemma orthogonal (i j : Bool) (h : i ≠ j) :
-    ⟪(roots u r i).a,(roots u r j).a⟫ = 0 := by
+    ⟪(roots u r ρ i).a,(roots u r ρ j).a⟫ = 0 := by
   cases i <;> cases j <;> simp_all [roots,WithLp.prod_inner_apply]
 
-lemma simple [FiniteDimensional ℝ F] (hr : 0 < r) (hd : 2 ≤ finrank ℝ F) :
-    Simple (roots u r) := by
+lemma simple [FiniteDimensional ℝ F] (hr : 0 < r) (hρ : 0 < ρ) (hd : 2 ≤ finrank ℝ F) :
+    Simple (roots u r ρ) := by
   constructor
   · intro i
     have hn : u.val ≠ 0 := norm_ne_zero_iff.mp (by rw [u.property];norm_num)
@@ -44,16 +46,16 @@ lemma simple [FiniteDimensional ℝ F] (hr : 0 < r) (hd : 2 ≤ finrank ℝ F) :
     exact_mod_cast (show 0 < finrank ℝ (ℝ ∙ u.val)ᗮ by omega)
   intro i j he
   by_contra hn
-  have h₀ := orthogonal (r := r) u i j hn
+  have h₀ := orthogonal (r := r) (ρ := ρ) u i j hn
   rcases he with h|h
   · rw [h,inner_self_eq_zero] at h₀
-    exact nonzero u hr _ h₀
+    exact nonzero u hr hρ _ h₀
   rw [h,inner_neg_left,neg_eq_zero,inner_self_eq_zero] at h₀
-  exact nonzero u hr _ h₀
+  exact nonzero u hr hρ _ h₀
 
-lemma matched (r : ℝ) : Deck.Match (roots u r) true false :=
+lemma matched (r : ℝ) : Deck.Match (roots u r r) true false :=
   ⟨by decide,fun j h => orthogonal u _ _ h.symm,fun j h => orthogonal u _ _ h.symm,
-    (size u).1.trans (size u).2.symm,rfl⟩
+    (size (r := r) (ρ := r) u).1.trans (size (r := r) (ρ := r) u).2.symm,rfl⟩
 end RoundRoot
 end
 end PolarHeat.Round

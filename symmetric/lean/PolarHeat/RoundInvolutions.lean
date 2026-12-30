@@ -13,7 +13,7 @@ noncomputable section
 
 variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {x y : UnitVec E} {a b : Pair E} {r : ℝ}
+    {x y : UnitVec E} {a b : Pair E} {r ρ : ℝ}
 
 variable {X : Type} [MetricSpace X] {p : Pair E → X}
 
@@ -24,7 +24,7 @@ variable (s : Frames E F)
 
 open Geometry Riemann
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r p)
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (h : Projection r ρ p)
 
 variable [Nonempty (UnitVec F)]
 
@@ -35,7 +35,7 @@ lemma chart_motion (x : X) : letI := s.atlasFor h
   letI := s.atlasFor h
   rw [h.motion_center]
   funext v
-  change s.patch h (rep h x) (h.motion (rep h x) (p (s.pair r (rep h x) v))) = -v
+  change s.patch h (rep h x) (h.motion (rep h x) (p (s.pair r ρ (rep h x) v))) = -v
   rw [h.motion_p,s.flip_pair,s.patch_left]
 
 theorem symmetries : letI := s.atlasFor h
