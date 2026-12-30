@@ -1,5 +1,5 @@
 /-
-The shortest rays to a product slice stay in that slice. Both projections admit short logarithms.
+The shortest rays to a product slice stay in that slice. Both projections have short logarithms.
 -/
 import PolarHeat.MetricRectangle
 import PolarHeat.OrbitRays
