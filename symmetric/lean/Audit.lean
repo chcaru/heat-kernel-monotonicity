@@ -71,3 +71,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.metricRoots
 #print axioms PolarHeat.SymmetricPair.weyl
 #print axioms PolarHeat.SymmetricPair.Orbit.rotation
+#print axioms PolarHeat.Riemann.Symmetric.spectral
+#print axioms PolarHeat.Riemann.Symmetric.spatial
+#print axioms PolarHeat.Riemann.energy_norm
+#print axioms PolarHeat.Riemann.Modes.Law.dirichlet
+#print axioms PolarHeat.Riemann.Modes.Law.orthogonal
+#print axioms PolarHeat.Riemann.Modes.eigenvalue_nonneg
+#print axioms PolarHeat.Riemann.Modes.Law.pointwise
