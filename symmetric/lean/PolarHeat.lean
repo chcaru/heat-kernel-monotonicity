@@ -1309,3 +1309,13 @@ import PolarHeat.MatrixPeriodCover
 import PolarHeat.PeriodImage
 import PolarHeat.PullFlatLift
 import PolarHeat.RestrictedPeriodCover
+import PolarHeat.LiftRays
+import PolarHeat.LiftExponential
+import PolarHeat.LiftInitialFrame
+import PolarHeat.UpstairsCoordinates
+import PolarHeat.GeometricPolarCover
+import PolarHeat.IntrinsicUpstairs
+import PolarHeat.IntrinsicSeparation
+import PolarHeat.ExcludedSpan
+import PolarHeat.FullCorootIndex
+import PolarHeat.IntrinsicCartanOrder

@@ -180,3 +180,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Pullback.liftedMetric
 #print axioms PolarHeat.Riemann.SmoothCover.global
 #print axioms PolarHeat.Riemann.LocalCover.covering
+#print axioms PolarHeat.Riemann.Restricted.upstairs
+#print axioms PolarHeat.Riemann.Restricted.lift_presentation
+#print axioms PolarHeat.Riemann.Restricted.sectors
+#print axioms PolarHeat.Riemann.Restricted.cartan
+#print axioms PolarHeat.Cartan.excluded_span

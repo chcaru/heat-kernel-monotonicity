@@ -163,6 +163,41 @@ theorem positive [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace
   haveI : BorelSpace X := ⟨rfl⟩
   exact ⟨s.kernel.1,fun _ _ k => s.sufficient k⟩
 
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The mixed-period obstruction for an arbitrary compact symmetric manifold.
+Infinitely many distinct good times force the period decomposition at every pole. -/
+theorem separation [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X) (x : X) :
+    ∃ (W : Type) (_ : NormedAddCommGroup W) (_ : InnerProductSpace ℝ W)
+      (_ : FiniteDimensional ℝ W) (J : Type) (_ : Fintype J)
+      (Q : J → Factor W) (Λ : Submodule ℤ W) (g : MetricRoots X Q Λ),
+      g.T.pole = x ∧ Riemann.Coordinates V g ∧
+        Riemann.ForHeat V X (fun K => Riemann.InfinitelyOften K → Deck.Decomposition Q Λ) := by
+  obtain ⟨W,_,_,_,J,_,Q,Λ,g,hx,hc⟩ := s.metric_roots x
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨W,inferInstance,inferInstance,inferInstance,J,inferInstance,Q,Λ,g,hx,hc,
+    s.kernel.1,fun _ _ k => hc.restricted.sectors s k⟩
+
+open Bundle Manifold MeasureTheory in
+open scoped Manifold in
+/-- The time and fixed-geodesic claims for every Cartan presentation,
+with arbitrary periods. This assertion takes the presentation as input. -/
+theorem cartan [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) (c : Cartan Q) :
+    Riemann.ForHeat V X (fun K =>
+      Riemann.Equivalent K (c.Listed Λ) ∧
+        (¬c.Listed Λ → {t | Riemann.Good K t}.Finite ∧ Riemann.FixedRise K)) := by
+  letI := borel X
+  haveI : BorelSpace X := ⟨rfl⟩
+  exact ⟨s.kernel.1,fun _ _ k => q.cartan s k c⟩
+
 variable {ι : Type} [Fintype ι] {R : ι → Factor V} {L : Submodule ℤ V}
     {g : MetricRoots X R L} [CompactSpace X]
 
@@ -185,6 +220,8 @@ theorem excluded {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simple R)
 #print axioms interior
 #print axioms stratum
 #print axioms coroot
+#print axioms separation
+#print axioms cartan
 #print axioms positive
 #print axioms restricted
 #print axioms general
