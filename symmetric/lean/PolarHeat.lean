@@ -838,3 +838,17 @@ import PolarHeat.ModeCutoff
 import PolarHeat.SpectralRayleigh
 import PolarHeat.ModeDimension
 import PolarHeat.SpectralSlope
+import PolarHeat.ChartStretch
+import PolarHeat.BallVolume
+import PolarHeat.SpectralBall
+import PolarHeat.PolynomialRank
+import PolarHeat.CountLevels
+import PolarHeat.DampedPowers
+import PolarHeat.IntrinsicDecomposition
+import PolarHeat.Eigenprojector
+import PolarHeat.ModeProjection
+import PolarHeat.SpectralFlow
+import PolarHeat.ModeEvolution
+import PolarHeat.FiniteSolution
+import PolarHeat.SpectralInitial
+import PolarHeat.SpectralTime

@@ -78,3 +78,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Modes.Law.orthogonal
 #print axioms PolarHeat.Riemann.Modes.eigenvalue_nonneg
 #print axioms PolarHeat.Riemann.Modes.Law.pointwise
+#print axioms PolarHeat.Riemann.Modes.decompose
+#print axioms PolarHeat.Riemann.Modes.Counting.finite
+#print axioms PolarHeat.Riemann.Modes.Decomposition.trace
+#print axioms PolarHeat.Riemann.Modes.Decomposition.heat_sum
+#print axioms PolarHeat.Riemann.Modes.Decomposition.time_derivative
+#print axioms PolarHeat.Riemann.Modes.Decomposition.strip
+#print axioms PolarHeat.Riemann.ProbabilityVolume.lower
