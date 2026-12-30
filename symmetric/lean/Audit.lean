@@ -354,3 +354,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Reflections.polar_integral
 #print axioms PolarHeat.Riemann.Reflections.ambient_eigen
 #print axioms PolarHeat.Riemann.Reflections.extend_eigen
+#print axioms PolarHeat.Riemann.Reflections.isotropy_iff
+#print axioms PolarHeat.Riemann.Reflections.infinitesimal_pole
+#print axioms PolarHeat.Harmonic.filled_smooth
+#print axioms PolarHeat.Harmonic.SmoothFlat.op
+#print axioms PolarHeat.Riemann.Modes.Decomposition.rapid_smooth
+#print axioms PolarHeat.Riemann.Reflections.smooth_extension

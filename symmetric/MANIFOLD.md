@@ -108,6 +108,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * [ConnectedNormalizer](lean/PolarHeat/ConnectedNormalizer.lean) identifies the full Weyl group induced on a flat by the identity component of the pole stabilizer. [PolarDescent](lean/PolarHeat/PolarDescent.lean) descends continuous functions across all orbits. [PolarVolume](lean/PolarHeat/PolarVolume.lean) proves the integration formula with probability normalization by matching every spectral projection. [RestrictEigen](lean/PolarHeat/RestrictEigen.lean) and [ExtendPolarEigen](lean/PolarHeat/ExtendPolarEigen.lean) give both directions for classical eigenfunctions, with a smooth manifold extension even at singular points. The angular trace argument needs only invariance along the stabilizer flows.
 
+* [ConnectedTransvections](lean/PolarHeat/ConnectedTransvections.lean) uses products of actual point symmetries. [IsotropyEquivalence](lean/PolarHeat/IsotropyEquivalence.lean) proves equality of the continuous invariant functions for the two identity components. The proof corrects smooth arcs by translations and differentiates conjugated translations. [SmoothWallDivision](lean/PolarHeat/SmoothWallDivision.lean) removes singularities using chord integrals. [StablePolarOperator](lean/PolarHeat/StablePolarOperator.lean), [ShiftedProjection](lean/PolarHeat/ShiftedProjection.lean) and [IntrinsicRegularity](lean/PolarHeat/IntrinsicRegularity.lean) prove [smooth extension](lean/PolarHeat/SmoothPolarExtension.lean) on the entire manifold via bounds for every power of the shifted Laplacian.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
