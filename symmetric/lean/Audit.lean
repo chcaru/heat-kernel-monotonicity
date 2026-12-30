@@ -368,3 +368,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.quotient_lattice
 #print axioms PolarHeat.Riemann.CentralAction.unique_quotient
 #print axioms PolarHeat.Riemann.CentralAction.fixed_iff
+#print axioms PolarHeat.Riemann.Restricted.intermediate
+#print axioms PolarHeat.Riemann.Restricted.simply_iff
+#print axioms PolarHeat.Harmonic.Alcove.discrete_full
