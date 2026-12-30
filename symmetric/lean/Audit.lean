@@ -100,3 +100,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Forced.duhamel
 #print axioms PolarHeat.Riemann.Trial.power
 #print axioms PolarHeat.Riemann.LocalTrial.uniform
+#print axioms PolarHeat.Geometry.Resolves.delta
+#print axioms PolarHeat.Geometry.Normalized.recurrence
+#print axioms PolarHeat.Geometry.Normalized.cutoff_equation
+#print axioms PolarHeat.Geometry.Normalized.defect_smooth
