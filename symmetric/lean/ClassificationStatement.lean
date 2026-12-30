@@ -818,6 +818,68 @@ theorem exceptional_point (q : Riemann.Restricted E X Q (maximal t.table a))
   exact hu
 end ExceptionalTests
 
+section TorusLemmas
+open Bundle Manifold MeasureTheory Riemann Real Module
+open scoped ContDiff Manifold RealInnerProductSpace
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric E X) (k : HeatKernel E μ K)
+    {L : Submodule ℤ V} [DiscreteTopology L] [IsZLattice ℝ L]
+    (e : Flat L ≃ᵢ X) {x y z q : V}
+include s k
+
+/-- Every symmetric Riemannian realization has the same lifted probability kernel. -/
+theorem torus_pull : Canonical (carry e.symm K) := by
+  haveI := s.compact
+  haveI := FlatLaw.compact L
+  exact Canonical.pull e (s.canonical k)
+
+theorem torus_gradient [MeasurableSpace V] [BorelSpace V] {t : ℝ} (ht : 0 < t) (p : V) :
+    HasGradientAt (fun y => K t (e 0) (e (proj L y)))
+      ((-ZLattice.covolume L volume / (2*t*(4*π*t)^((finrank ℝ V:ℝ)/2))) •
+        ∑' z : L, exp (-‖p-(z:V)‖^2/(4*t)) • (p-(z:V))) p :=
+  (torus_pull s k e).gradient ht p
+
+theorem torus_slope (p v : V) :
+    let d := fun t => fderiv ℝ (fun y => K t (e 0) (e (proj L y))) p v
+    (∀ t,0 < t → d t = 0) ∨ {t | 0 < t ∧ d t = 0}.Finite ∧
+    ((∀ᶠ t in 𝓝[>] 0,d t < 0) ∨ ∀ᶠ t in 𝓝[>] 0,0 < d t) ∧
+    ((∀ᶠ t in atTop,d t < 0) ∨ ∀ᶠ t in atTop,0 < d t) := by
+  letI := borel V
+  haveI : BorelSpace V := ⟨rfl⟩
+  exact (torus_pull s k e).slope_zeros p v
+
+include e in
+theorem acute_triangle (hi : {t | Riemann.Good K t}.Infinite)
+    (hp : ∀ p, Nearest L q p ↔ p = x ∨ p = y ∨ p = z)
+    (hq : q ∈ affineSpan ℝ ({x,y,z} : Set V))
+    (hx : 0 < ⟪y-x,z-x⟫) (hy : 0 < ⟪x-y,z-y⟫) (hz : 0 < ⟪x-z,y-z⟫) :
+    dist x y = dist x z ∧ dist x y = dist y z :=
+  (torus_pull s k e).acute (hi.mono fun _ ht => Riemann.Good.carry e.symm ht) hp hq hx hy hz
+
+theorem acute_rise
+    (hp : ∀ p, Nearest L q p ↔ p = x ∨ p = y ∨ p = z)
+    (hq : q ∈ affineSpan ℝ ({x,y,z} : Set V))
+    (hx : 0 < ⟪y-x,z-x⟫) (hy : 0 < ⟪x-y,z-y⟫) (hz : 0 < ⟪x-z,y-z⟫)
+    (h : ¬(dist x y = dist x z ∧ dist x y = dist y z)) :
+    ∃ u,Nearest L q u ∧ ∀ᶠ t in atTop,
+      0 < fderiv ℝ (fun w => K t (e 0) (e (proj L w))) q (q-u) :=
+  (torus_pull s k e).acute_rise hp hq hx hy hz h
+
+include e in
+theorem shortest_summand (hi : {t | Riemann.Good K t}.Infinite) {r : ℝ} (m : Minimum L r) :
+    let S := Roots L r
+    Split L (Submodule.span ℤ S) (L ⊓ (Submodule.span ℝ S)ᗮ.restrictScalars ℤ) ∧
+    ADE.SumAt r (Submodule.span ℤ S) ∧
+    ∀ x ∈ S,(∀ y ∈ S,Harmonic.reflect x y ∈ S) ∧
+      (∀ y ∈ S,∃ n : ℤ,2*⟪x,y⟫ / ‖x‖^2 = n) ∧ (∀ z ∈ L,Harmonic.reflect x z ∈ L) :=
+  (torus_pull s k e).shortest (hi.mono fun _ ht => Riemann.Good.carry e.symm ht) m
+
+end TorusLemmas
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -902,6 +964,12 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms torus_pull
+#print axioms torus_gradient
+#print axioms torus_slope
+#print axioms acute_triangle
+#print axioms acute_rise
+#print axioms shortest_summand
 #print axioms exceptional_tests
 #print axioms exceptional_orbits
 #print axioms exceptional_point
