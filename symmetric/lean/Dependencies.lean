@@ -529,3 +529,6 @@ run_cmd checkPath ``Seven.jump_bracket [``Seven.string_options, ``Seven.eps_swap
 run_cmd checkPath ``Seven.closed_bracket [``Seven.jump_opposite, ``Seven.jump_bracket, ``Seven.H_P, ``Seven.H_Q]
 run_cmd checkPath ``Seven.centralizer [``Seven.constant_diag, ``Seven.scalar_twist, ``Seven.twist_ne]
 run_cmd checkPath ``Seven.exact_normalizer [``Seven.closed_bracket, ``Seven.centralizer, ``Seven.constraints, ``RotationGroup.Constrained.recognize, ``Seven.twist_jump]
+run_cmd checkPath ``RotationGroup.Constrained.group [``RotationGroup.Constrained.recovers, ``RotationGroup.Constrained.exp_mem, ``RotationGroup.Constrained.recognize, ``RotationGroup.compact_stabilizer]
+run_cmd checkPath ``RotationGroup.Subrotation.Model.geodesic [``RotationGroup.Subrotation.Model.symmetric, ``RotationGroup.Subrotation.Model.left_dist]
+run_cmd checkPath ``RotationGroup.Subrotation.exists_model [``RotationGroup.Subrotation.patch_exists, ``RotationGroup.Subrotation.PatchData.induced]

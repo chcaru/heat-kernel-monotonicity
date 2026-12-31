@@ -907,3 +907,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Seven.closed_bracket
 #print axioms PolarHeat.Seven.centralizer
 #print axioms PolarHeat.Seven.exact_normalizer
+#print axioms PolarHeat.RotationGroup.compact_stabilizer
+#print axioms PolarHeat.RotationGroup.Constrained.group
+#print axioms PolarHeat.RotationGroup.Subrotation.exists_model
+#print axioms PolarHeat.RotationGroup.Subrotation.Model.symmetric
+#print axioms PolarHeat.RotationGroup.Subrotation.Model.lie
+#print axioms PolarHeat.RotationGroup.Subrotation.Model.geodesic
+#print axioms PolarHeat.RotationGroup.Subrotation.Model.differential
