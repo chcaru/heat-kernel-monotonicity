@@ -112,6 +112,35 @@ theorem from_lattice (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ 
 
 end Tensor
 
+section LeviCivita
+open Bundle Manifold Riemann Riemann.Levi MeasureTheory
+open scoped Manifold ContDiff
+
+variable [ChartedSpace V X] [IsManifold 𝓘(ℝ,V) ∞ X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Existence of a metric-compatible, torsion-free covariant derivative, and
+the trace formula in every orthonormal basis for any such connection. -/
+theorem levi_civita :
+    (∃ C : Connection V X, IsLevi C) ∧
+    ∀ C : Connection V X, IsLevi C → ∀ (f : X → ℝ), ContMDiff 𝓘(ℝ,V) 𝓘(ℝ,ℝ) 2 f →
+      ∀ (x : X) {ι : Type} [Fintype ι] (a : OrthonormalBasis ι ℝ (TangentSpace 𝓘(ℝ,V) x)),
+        laplacian V f x = ∑ i, hessian C f x (a i) (a i) :=
+  ⟨⟨Levi.cov V X,exists_levi⟩,fun _ h _ hf x _ _ a => h.trace_eq (twice_of_smooth hf) x a⟩
+
+/-- This applies to every occurrence of ForSource above. -/
+theorem heat_equation (o : X) (P : (ℝ → X → ℝ) → Prop) :
+    ForSource V o P ↔
+    letI : MeasurableSpace X := borel X
+    (∃ (C : Connection V X) (μ : Measure X) (u : ℝ → X → ℝ),
+      IsLevi C ∧ ProbabilityVolume V μ ∧ PointHeat C μ o u) ∧
+    (∀ (C : Connection V X) (μ : Measure X) (u : ℝ → X → ℝ),
+      IsLevi C → ProbabilityVolume V μ → PointHeat C μ o u → P u) :=
+  Levi.sources o P
+
+end LeviCivita
+
 section PointMass
 open Bundle Manifold Riemann MeasureTheory
 open Riemann.IsolatedSymmetry Riemann.ProductMetric
@@ -3055,6 +3084,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms from_curvature
 #print axioms from_tensor
 #print axioms from_lattice
+#print axioms levi_civita
+#print axioms heat_equation
 #print axioms geodesic_equation
 #print axioms minimizing
 #print axioms least_classification
