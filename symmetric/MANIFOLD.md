@@ -232,6 +232,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1, 10–12. `given_source`, `given_rise`, `given_torus` and `given_table` give [the four time quantifiers](lean/PolarHeat/PoleTimes.lean), [rising intervals](lean/PolarHeat/PoleFailures.lean) and [the fixed-pole alternatives](lean/PolarHeat/PoleAlternatives.lean). `positive_face` is [Lemma 11.1 in the positive chamber](lean/PolarHeat/PositiveFaceExpansion.lean), including the [Hessian of the logarithm of the product](lean/PolarHeat/OrientedLogHessian.lean). The two index calculations give [the D₄ covolume identity](lean/PolarHeat/FourCovolumes.lean).
 
+* §§5, 12. [Twist.realization](lean/PolarHeat/TwistedRealization.lean) constructs a compact globally symmetric space from an involution of the rotation group and a commuting matrix spectrum. The proof builds the [logarithm charts](lean/PolarHeat/TwistedPatchData.lean), [induced metric](lean/PolarHeat/TwistedModel.lean), [symmetries](lean/PolarHeat/TwistedSymmetric.lean), [geodesics](lean/PolarHeat/TwistedGeodesic.lean) and [Jacobi formula](lean/PolarHeat/TwistedJacobiFrame.lean) with arbitrary root multiplicities. [Conjugation](lean/PolarHeat/ConjugationTwist.lean) supplies such involutions.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
