@@ -532,3 +532,6 @@ run_cmd checkPath ``Seven.exact_normalizer [``Seven.closed_bracket, ``Seven.cent
 run_cmd checkPath ``RotationGroup.Constrained.group [``RotationGroup.Constrained.recovers, ``RotationGroup.Constrained.exp_mem, ``RotationGroup.Constrained.recognize, ``RotationGroup.compact_stabilizer]
 run_cmd checkPath ``RotationGroup.Subrotation.Model.geodesic [``RotationGroup.Subrotation.Model.symmetric, ``RotationGroup.Subrotation.Model.left_dist]
 run_cmd checkPath ``RotationGroup.Subrotation.exists_model [``RotationGroup.Subrotation.patch_exists, ``RotationGroup.Subrotation.PatchData.induced]
+run_cmd checkPath ``Seven.group [``Seven.constrained, ``RotationGroup.Constrained.group, ``RotationGroup.Subrotation.exists_model, ``Seven.simply, ``Seven.chart, ``Seven.kernel_eq, ``Seven.planes, ``RotationGroup.Subrotation.Model.restricted]
+run_cmd checkPath ``Seven.kernel_eq [``Seven.base_out, ``Seven.intrinsic, ``Exceptional.Diagram.generator]
+run_cmd checkPath ``Seven.planes [``Seven.pair_modes, ``Seven.full, ``Seven.restricted]

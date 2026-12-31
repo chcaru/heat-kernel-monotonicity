@@ -210,6 +210,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1 and 6. [InfinitesimalSubgroup](lean/PolarHeat/InfinitesimalSubgroup.lean) takes the identity component of a closed stabilizer. The logarithm recovers precisely the skew generators near the identity. [SubrotationExists](lean/PolarHeat/SubrotationExists.lean) constructs the Riemannian path metric on this group, [SubrotationLieGroup](lean/PolarHeat/SubrotationLieGroup.lean) proves smoothness and bi-invariance, and [SubrotationGeodesic](lean/PolarHeat/SubrotationGeodesic.lean) proves the exponential ray assertion for all real parameters.
 
+* §§1 and 6. [SevenSpanning](lean/PolarHeat/SevenSpanning.lean) exhausts the compact algebra by the Cartan subspace and multiplicity-two planes. [SubrotationRestricted](lean/PolarHeat/SubrotationRestricted.lean) turns their frequencies into the full exponential metric. The distinguished coweight [exponentiates to minus the identity](lean/PolarHeat/SevenCentralSign.lean), excluding extra periods. [SevenGroup](lean/PolarHeat/SevenGroup.lean) realizes the simply connected form.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

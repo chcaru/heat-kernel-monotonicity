@@ -914,3 +914,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.RotationGroup.Subrotation.Model.lie
 #print axioms PolarHeat.RotationGroup.Subrotation.Model.geodesic
 #print axioms PolarHeat.RotationGroup.Subrotation.Model.differential
+#print axioms PolarHeat.RotationGroup.Subrotation.Model.restricted
+#print axioms PolarHeat.Seven.planes
+#print axioms PolarHeat.Seven.central_sign
+#print axioms PolarHeat.Seven.kernel_eq
+#print axioms PolarHeat.Seven.simply
+#print axioms PolarHeat.Seven.group
