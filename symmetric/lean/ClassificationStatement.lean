@@ -1,6 +1,6 @@
 /-
-Reader statements for paper 03. Start with standard_classification,
-standard_irreducible and standard_torus. The conditional reductions are kept separately
+Reader statements for paper 03. Start with point_classification, point_irreducible
+and point_torus. The conditional reductions are kept separately
 for readers following the stages of the proof.
 -/
 import PolarHeat
@@ -41,6 +41,72 @@ See PaperClaims for the quantification over all isometric symmetric realizations
 including existence, and PaperQuantifiers for the complete geodesic. -/
 theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
     Riemann.TorusClaim V L := Riemann.torus_all L
+
+section PointMass
+open Bundle Manifold Riemann MeasureTheory
+open Riemann.IsolatedSymmetry Riemann.ProductMetric
+open scoped Manifold ContDiff
+
+variable [ChartedSpace V X] [IsManifold 𝓘(ℝ,V) ∞ X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [IsRiemannianManifold 𝓘(ℝ,V) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorem 1.3. The solution from one point alone suffices. -/
+theorem point_torus {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] {L : Submodule ℤ F} [DiscreteTopology L] [IsZLattice ℝ L]
+    (e : X ≃ᵢ Flat L) (o : X) :
+    ForSource V o (fun u => alternative o u (FlatBlocks.StandardSum L) ∧
+      (¬FlatBlocks.StandardSum L → eventualRise o u)) :=
+  source_torus e o
+
+variable [CompactSpace X] [ConnectedSpace X]
+variable (r : ∀ x : X, ∃ f : X ≃ᵢ X, f x = x ∧ Function.Involutive f ∧
+    ∀ᶠ y in 𝓝 x, f y = y → y = x)
+
+include r
+
+theorem point_equivalence [MeasurableSpace X] [BorelSpace X] (μ : Measure X)
+    (K : ℝ → X → X → ℝ) :
+    FundamentalSolution V μ K ↔ HeatKernel V μ K :=
+  ((IsolatedSymmetry.criterion (E:=V)).mpr r).delta_iff
+
+/-- At one pole existence and uniqueness hold for a solution with delta initial data
+tested against smooth functions. Only its positive-time values are determined. -/
+theorem point_uniqueness [MeasurableSpace X] [BorelSpace X] (μ : Measure X)
+    (v : ProbabilityVolume V μ) (o : X) :
+    (∃ f, DeltaSolution V μ o f) ∧
+      ∀ f g, DeltaSolution V μ o f → DeltaSolution V μ o g →
+        ∀ t, 0 < t → f t = g t :=
+  ((IsolatedSymmetry.criterion (E:=V)).mpr r).source_at o v
+
+/-- Theorems 1.1 and 12.1. ForSource requires existence and tests every solution of
+the heat equation with a unit mass at o. ProductList permits arbitrary smooth factors. -/
+theorem point_classification (o : X) :
+    ForSource V o (fun u =>
+      (List.TFAE [∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ ∀ n, snapshot o u (t n),
+        ∀ t : ℝ, 0 < t → ∀ γ : ℝ → X, γ 0 = o → Segment γ → 0 < dist o (γ 1) →
+          StrictAntiOn (u t ∘ γ) (Set.Icc (0:ℝ) 1),
+        ProductList V X, ∃ t : ℕ → ℝ, Function.Injective t ∧ ∀ n, snapshot o u (t n)] ∧
+        (¬ProductList V X → {t | snapshot o u t}.Finite)) ∧
+      (CoverCriterion.CompactIrreducible V X → ¬ProductList V X → eventualRise o u) ∧
+      (∀ t, 0 < t → ¬snapshot o u t →
+        ∃ γ : ℝ → X, γ 0 = o ∧ Geodesic (dist o (γ 1)) γ ∧ Segment γ ∧ 0 < dist o (γ 1) ∧
+          ∃ a b : ℝ, 0 < a ∧ a < b ∧ b < 1 ∧ ∀ v ∈ Set.Ioo a b, ∃ d : ℝ, 0 < d ∧
+            HasDerivAt (u t ∘ γ) d v)) :=
+  source_product r o
+
+/-- Theorem 1.2 for every admissible root system and period lattice. -/
+theorem point_irreducible (i : CoverCriterion.CompactIrreducible V X) (o : X) :
+    HasCoordinates V X ∧
+    ForSource V o (fun u =>
+      ∀ {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+        {ι : Type} [Fintype ι] {Q : ι → Factor F} {L : Submodule ℤ F},
+        Restricted V X Q L → ∀ c : Cartan Q, alternative o u (c.Listed L) ∧
+          (¬c.Listed L → eventualRise o u)) :=
+  source_table r i o
+
+end PointMass
 
 section StandardManifold
 open Bundle Manifold Riemann
@@ -2826,6 +2892,11 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms point_classification
+#print axioms point_irreducible
+#print axioms point_torus
+#print axioms point_equivalence
+#print axioms point_uniqueness
 #print axioms standard_torus
 #print axioms symmetry_test
 #print axioms tensor_splitting

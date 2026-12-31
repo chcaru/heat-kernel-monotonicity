@@ -1109,3 +1109,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.classification
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.irreducible
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.torus
+#print axioms PolarHeat.Riemann.DeltaSolution.identify
+#print axioms PolarHeat.Riemann.HeatKernel.delta
+#print axioms PolarHeat.Riemann.Symmetric.delta_iff
+#print axioms PolarHeat.Riemann.Symmetric.source_at
+#print axioms PolarHeat.Riemann.Symmetric.single
+#print axioms PolarHeat.Riemann.ProductMetric.products
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.source_product
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.source_table
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.source_torus
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.source_classification

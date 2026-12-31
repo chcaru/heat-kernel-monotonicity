@@ -3550,3 +3550,17 @@ import PolarHeat.IsometricClassification
 import PolarHeat.IsometricIrreducible
 import PolarHeat.MetricSymmetryTransport
 import PolarHeat.IsometricTorus
+import PolarHeat.FundamentalSolution
+import PolarHeat.DeltaShift
+import PolarHeat.DeltaUniqueness
+import PolarHeat.DeltaExistence
+import PolarHeat.DeltaEquivalence
+import PolarHeat.ExtendDelta
+import PolarHeat.SingleSourceClaim
+import PolarHeat.SingleSourceGlobal
+import PolarHeat.SingleSourceTable
+import PolarHeat.SingleSourceFlat
+import PolarHeat.SymmetricProductSlices
+import PolarHeat.ClassicalProductList
+import PolarHeat.UnrestrictedFactors
+import PolarHeat.SingleSourceProduct
