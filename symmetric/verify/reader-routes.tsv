@@ -1,0 +1,509 @@
+reader	goal	path
+B_choices	Riemann.Restricted.B_choices	ClassificationStatement.B_choices -> PolarHeat.Riemann.Restricted.B_choices
+Gaussian_normalization	Riemann.HeatKernel.walk_generator	ClassificationStatement.Gaussian_normalization -> PolarHeat.Riemann.HeatKernel.walk_generator
+Gaussian_normalization	Riemann.HeatKernel.walk_recovery	ClassificationStatement.Gaussian_normalization -> PolarHeat.Riemann.HeatKernel.walk_recovery
+Gaussian_normalization	Riemann.HeatKernel.walk_uniform	ClassificationStatement.Gaussian_normalization -> PolarHeat.Riemann.HeatKernel.walk_uniform
+acute_rise	Canonical.acute_rise	ClassificationStatement.acute_rise -> PolarHeat.Canonical.acute_rise
+acute_triangle	Canonical.acute	ClassificationStatement.acute_triangle -> PolarHeat.Canonical.acute
+acute_triangle	Riemann.Good.carry	ClassificationStatement.acute_triangle -> PolarHeat.Riemann.Good.carry
+addition_formula	Round.Harmonics.addition	ClassificationStatement.addition_formula -> PolarHeat.Round.Harmonics.addition
+alcove	Riemann.Restricted.bisectors	ClassificationStatement.alcove -> PolarHeat.Riemann.Restricted.bisectors
+alcove	Riemann.Restricted.chambers	ClassificationStatement.alcove -> PolarHeat.Riemann.Restricted.chambers
+all_scales	Riemann.Homothety.exists_space	ClassificationStatement.all_scales -> PolarHeat.Riemann.Homothety.exists_space
+blocks	Riemann.GlobalClaim.finite	ClassificationStatement.blocks -> PolarHeat.Riemann.GlobalClaim.finite
+blocks	Riemann.global_of_blocks	ClassificationStatement.blocks -> PolarHeat.Riemann.global_of_blocks
+branch_rate	Riemann.Restricted.branch_rate	ClassificationStatement.branch_rate -> PolarHeat.Riemann.Restricted.branch_rate
+by_energy	Riemann.Restricted.positive_energy	ClassificationStatement.by_energy -> PolarHeat.Riemann.Restricted.positive_energy
+cancellation	Riemann.Restricted.cancellation	ClassificationStatement.cancellation -> PolarHeat.Riemann.Restricted.cancellation
+cancellation_example	ThreePlane.Flat.cancellation_example	ClassificationStatement.cancellation_example -> PolarHeat.ThreePlane.Flat.cancellation_example
+cartan	Riemann.Restricted.cartan	ClassificationStatement.cartan -> PolarHeat.Riemann.Restricted.cartan
+cartan	Riemann.Symmetric.kernel	ClassificationStatement.cartan -> PolarHeat.Riemann.Symmetric.kernel
+central_cut	Riemann.Restricted.central_cut	ClassificationStatement.central_cut -> PolarHeat.Riemann.Restricted.central_cut
+central_minimum	Riemann.Restricted.class_minimum	ClassificationStatement.central_minimum -> PolarHeat.Riemann.Restricted.class_minimum
+classical	Riemann.Equivalent.finite	ClassificationStatement.classical -> PolarHeat.Riemann.Equivalent.finite
+classical	Riemann.Symmetric.classification	ClassificationStatement.classical -> PolarHeat.Riemann.Symmetric.classification
+clifford	Riemann.Hadamard.Shift.splitting	ClassificationStatement.clifford -> PolarHeat.Riemann.Hadamard.Shift.splitting
+compact_kernel	Riemann.Diffusion.PointFlow.exists_classical	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source -> PolarHeat.Riemann.compact_heat -> PolarHeat.Riemann.Diffusion.PointFlow.exists_classical
+compact_kernel	Riemann.HeatKernel.identify	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source -> PolarHeat.Riemann.compact_heat -> PolarHeat.Riemann.HeatKernel.identify
+compact_kernel	Riemann.Levi.IsLevi.point_heat	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source -> PolarHeat.Riemann.Levi.IsLevi.point_heat
+compact_kernel	Riemann.TensorIsometry.compact_source	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source
+compact_kernel	Riemann.Volume.probability_exists	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source -> PolarHeat.Riemann.compact_heat -> PolarHeat.Riemann.Volume.probability_exists
+compact_kernel	Riemann.compact_heat	ClassificationStatement.compact_kernel -> PolarHeat.Riemann.TensorIsometry.compact_source -> PolarHeat.Riemann.compact_heat
+compact_product	Riemann.Restricted.compact_product	ClassificationStatement.compact_product -> PolarHeat.Riemann.Restricted.compact_product
+compact_tests	Riemann.HeatKernel.compact_rigidity	ClassificationStatement.compact_tests -> PolarHeat.Riemann.TensorIsometry.compact_tests -> PolarHeat.Riemann.HeatKernel.compact_rigidity
+compact_tests	Riemann.HeatKernel.gradient_phase	ClassificationStatement.compact_tests -> PolarHeat.Riemann.TensorIsometry.compact_tests -> PolarHeat.Riemann.HeatKernel.logarithmic_limit -> PolarHeat.Riemann.HeatKernel.split_concentration -> PolarHeat.Riemann.HeatKernel.gradient_phase
+compact_tests	Riemann.TensorIsometry.compact_tests	ClassificationStatement.compact_tests -> PolarHeat.Riemann.TensorIsometry.compact_tests
+compact_tests	Riemann.compact_delta_iff	ClassificationStatement.compact_tests -> PolarHeat.Riemann.TensorIsometry.compact_tests -> PolarHeat.Riemann.TensorIsometry.compact_point -> PolarHeat.Riemann.compact_delta_iff
+component_kernel	Riemann.Components.classical	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.classical
+component_kernel	Riemann.Components.kernel	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel
+component_kernel	Riemann.Components.separate	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.separate
+component_kernel	Riemann.Components.source_unique	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.source_unique
+component_kernel	Riemann.Components.sources	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.sources
+component_kernel	Riemann.Components.volume_exists	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.volume_exists
+component_kernel	Riemann.Diffusion.PointFlow.exists_classical	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Components.part_at -> PolarHeat.Riemann.Diffusion.PointFlow.exists_classical
+component_kernel	Riemann.HeatKernel.positive	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.HeatKernel.positive
+component_kernel	Riemann.Levi.IsLevi.point_heat	ClassificationStatement.component_kernel -> PolarHeat.Riemann.Components.kernel -> PolarHeat.Riemann.Levi.IsLevi.point_heat
+component_tests	Riemann.Components.all_rigidity	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests -> PolarHeat.Riemann.Components.all_rigidity
+component_tests	Riemann.Components.cuts	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests -> PolarHeat.Riemann.Components.cuts
+component_tests	Riemann.Components.tests	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests
+component_tests	Riemann.HeatKernel.compact_rigidity	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests -> PolarHeat.Riemann.Components.cuts -> PolarHeat.Riemann.Components.Part.log_limit -> PolarHeat.Riemann.HeatKernel.positive -> PolarHeat.Riemann.HeatKernel.time_analytic -> PolarHeat.Riemann.HeatKernel.compact_rigidity
+component_tests	Riemann.HeatKernel.gradient_phase	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests -> PolarHeat.Riemann.Components.cuts -> PolarHeat.Riemann.Components.Part.log_limit -> PolarHeat.Riemann.HeatKernel.logarithmic_limit -> PolarHeat.Riemann.HeatKernel.split_concentration -> PolarHeat.Riemann.HeatKernel.gradient_phase
+component_tests	Riemann.Levi.IsLevi.point_heat	ClassificationStatement.component_tests -> PolarHeat.Riemann.Components.tests -> PolarHeat.Riemann.Levi.IsLevi.point_heat
+contact_logs	Riemann.Restricted.contact_logs	ClassificationStatement.contact_logs -> PolarHeat.Riemann.Restricted.contact_logs
+coordinate_torus	Riemann.ProductMetric.torus	ClassificationStatement.coordinate_torus -> PolarHeat.Riemann.ProductMetric.torus
+coroot	Riemann.Restricted.coroot	ClassificationStatement.coroot -> PolarHeat.Riemann.Restricted.coroot
+coroot	Riemann.Symmetric.kernel	ClassificationStatement.coroot -> PolarHeat.Riemann.Symmetric.kernel
+coupled_cut	Riemann.Restricted.coupled_cut	ClassificationStatement.coupled_cut -> PolarHeat.Riemann.Restricted.coupled_cut
+curvature_operator	Riemann.Levi.Connection._proof_1	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.Connection._proof_1
+curvature_operator	Riemann.Levi.Connection._proof_2	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.Connection._proof_2
+curvature_operator	Riemann.Levi.Connection._proof_3	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.Connection._proof_3
+curvature_operator	Riemann.Levi.IsLevi.curvature	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.IsLevi.curvature
+curvature_operator	Riemann.Levi.IsLevi.evaluation	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.IsLevi.evaluation
+curvature_operator	Riemann.Levi.IsLevi.smooth	ClassificationStatement.curvature_operator -> PolarHeat.Riemann.Levi.IsLevi.smooth
+cut_derivative	Riemann.HeatKernel.logarithmic_limit	ClassificationStatement.cut_derivative -> PolarHeat.Riemann.HeatKernel.logarithmic_limit
+cut_many	Riemann.HeatKernel.many_geodesics	ClassificationStatement.cut_many -> PolarHeat.Riemann.HeatKernel.many_geodesics
+cut_rate	Riemann.Restricted.cut_rate	ClassificationStatement.cut_rate -> PolarHeat.Riemann.Restricted.cut_rate
+cut_slopes	Riemann.Restricted.cut_slopes	ClassificationStatement.cut_slopes -> PolarHeat.Riemann.Restricted.cut_slopes
+cyclic	TypeA.Frame.index_dvd	ClassificationStatement.cyclic -> PolarHeat.TypeA.Frame.index_dvd
+cyclic	TypeA.Frame.realize	ClassificationStatement.cyclic -> PolarHeat.TypeA.Frame.realize
+cyclic	TypeA.Frame.selection	ClassificationStatement.cyclic -> PolarHeat.TypeA.Frame.selection
+cyclic	TypeA.Frame.sorted_cell	ClassificationStatement.cyclic -> PolarHeat.TypeA.Frame.sorted_cell
+cyclic_flat	TypeA.Frame.flat_term	ClassificationStatement.cyclic_flat -> PolarHeat.TypeA.Frame.flat_term
+cyclic_modes	TypeA.Frame.index_dvd	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Frame.index_dvd
+cyclic_modes	TypeA.Frame.rank	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Frame.rank
+cyclic_modes	TypeA.Weights.high	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.high
+cyclic_modes	TypeA.Weights.high_attained	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.high_attained
+cyclic_modes	TypeA.Weights.low	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.low
+cyclic_modes	TypeA.Weights.low_attained	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.low_attained
+cyclic_modes	TypeA.Weights.one_info	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.one_info
+cyclic_modes	TypeA.Weights.root_info	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.root_info
+cyclic_modes	TypeA.Weights.toFrame	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.Weights.toFrame
+cyclic_modes	TypeA.degree_cases	ClassificationStatement.cyclic_modes -> PolarHeat.TypeA.degree_cases
+cyclic_row	MetricRoots.discrete	ClassificationStatement.cyclic_row -> PolarHeat.MetricRoots.discrete
+cyclic_row	Riemann.Coordinates.central	ClassificationStatement.cyclic_row -> PolarHeat.Riemann.Coordinates.central
+cyclic_row	Riemann.Restricted.presentation	ClassificationStatement.cyclic_row -> PolarHeat.Riemann.Restricted.presentation
+cyclic_row	TypeA.Family.cut_row	ClassificationStatement.cyclic_row -> PolarHeat.TypeA.Family.cut_row
+cyclic_short	Riemann.Restricted.simply_iff	ClassificationStatement.cyclic_short -> PolarHeat.Riemann.Restricted.simply_iff
+cyclic_short	Riemann.Restricted.star_flow	ClassificationStatement.cyclic_short -> PolarHeat.Riemann.Restricted.star_flow
+cyclic_short	TypeA.Family.first_slope	ClassificationStatement.cyclic_short -> PolarHeat.TypeA.Family.first_slope
+cyclic_terms	Riemann.Restricted.cyclic	ClassificationStatement.cyclic_terms -> PolarHeat.Riemann.Restricted.cyclic
+cyclic_tests	Riemann.Restricted.cyclic_classification	ClassificationStatement.cyclic_tests -> PolarHeat.Riemann.Restricted.cyclic_classification
+de_rham	Riemann.Symmetric.decomposition	ClassificationStatement.de_rham -> PolarHeat.Riemann.Symmetric.decomposition
+deck_actions	Riemann.Symmetric.deck_actions	ClassificationStatement.deck_actions -> PolarHeat.Riemann.Symmetric.deck_actions
+decreasing_data	Riemann.Restricted.bump_order	ClassificationStatement.decreasing_data -> PolarHeat.Riemann.Restricted.bump_order
+distant	Riemann.HeatKernel.distant	ClassificationStatement.distant -> PolarHeat.Riemann.HeatKernel.distant
+distant_chart	Riemann.HeatKernel.chart_decay	ClassificationStatement.distant_chart -> PolarHeat.Riemann.HeatKernel.chart_decay
+distant_frame	Riemann.HeatKernel.tensor_bound	ClassificationStatement.distant_frame -> PolarHeat.Riemann.HeatKernel.tensor_bound
+double_group	Riemann.Restricted.double_group	ClassificationStatement.double_group -> PolarHeat.Riemann.Restricted.double_group
+eighth_turn	Enlarged.diagonal_scales	ClassificationStatement.eighth_turn -> PolarHeat.Enlarged.diagonal_scales
+eighth_turn	Enlarged.oriented_roots	ClassificationStatement.eighth_turn -> PolarHeat.Enlarged.oriented_roots
+eighth_turn	Enlarged.two_charts	ClassificationStatement.eighth_turn -> PolarHeat.Enlarged.two_charts
+eighth_turn	Enlarged.two_cubes	ClassificationStatement.eighth_turn -> PolarHeat.Enlarged.two_cubes
+embedded_order	Riemann.Symmetric.embedded_order	ClassificationStatement.embedded_order -> PolarHeat.Riemann.Symmetric.embedded_order
+energy_identity	Riemann.Restricted.radial_energy	ClassificationStatement.energy_identity -> PolarHeat.Riemann.Restricted.radial_energy
+enlarged	Riemann.Restricted.enlargement	ClassificationStatement.enlarged -> PolarHeat.Riemann.Restricted.enlargement
+even_flat	ClassicalType.Chart.flat_term	ClassificationStatement.even_flat -> PolarHeat.ClassicalType.Chart.flat_term
+even_forms	RotationGroup.Model.forms	ClassificationStatement.even_forms -> PolarHeat.RotationGroup.Model.forms
+exceptional_examples	Seven.both	ClassificationStatement.exceptional_examples -> PolarHeat.Seven.both
+exceptional_examples	Seven.diagram	ClassificationStatement.exceptional_examples -> PolarHeat.Seven.diagram
+exceptional_orbits	ESeries.certified	ClassificationStatement.exceptional_orbits -> PolarHeat.ESeries.certified
+exceptional_orbits	Exceptional.Diagram.base_term	ClassificationStatement.exceptional_orbits -> PolarHeat.Exceptional.Diagram.base_term
+exceptional_orbits	Exceptional.Diagram.central	ClassificationStatement.exceptional_orbits -> PolarHeat.Exceptional.Diagram.central
+exceptional_orbits	Exceptional.Diagram.forms	ClassificationStatement.exceptional_orbits -> PolarHeat.Exceptional.Diagram.forms
+exceptional_orbits	Exceptional.Diagram.full_term	ClassificationStatement.exceptional_orbits -> PolarHeat.Exceptional.Diagram.full_term
+exceptional_orbits	Exceptional.Table.residues	ClassificationStatement.exceptional_orbits -> PolarHeat.Exceptional.Table.residues
+exceptional_orbits	Harmonic.Law.toRadialLaw	ClassificationStatement.exceptional_orbits -> PolarHeat.Harmonic.Law.toRadialLaw
+exceptional_orbits	Harmonic.RadialLaw.form	ClassificationStatement.exceptional_orbits -> PolarHeat.Harmonic.RadialLaw.form
+exceptional_orbits	Harmonic.group.finite	ClassificationStatement.exceptional_orbits -> PolarHeat.Harmonic.group.finite
+exceptional_orbits	MetricRoots.discrete	ClassificationStatement.exceptional_orbits -> PolarHeat.MetricRoots.discrete
+exceptional_orbits	MetricRoots.full	ClassificationStatement.exceptional_orbits -> PolarHeat.MetricRoots.full
+exceptional_orbits	Riemann.Restricted.bands	ClassificationStatement.exceptional_orbits -> PolarHeat.Riemann.Restricted.bands
+exceptional_orbits	Riemann.Restricted.presentation	ClassificationStatement.exceptional_orbits -> PolarHeat.Riemann.Restricted.presentation
+exceptional_orbits	Riemann.Symmetric.compact	ClassificationStatement.exceptional_orbits -> PolarHeat.Riemann.Symmetric.compact
+exceptional_point	Exceptional.Diagram.radial	ClassificationStatement.exceptional_point -> PolarHeat.Exceptional.Diagram.radial
+exceptional_point	Harmonic.Law.toRadialLaw	ClassificationStatement.exceptional_point -> PolarHeat.Harmonic.Law.toRadialLaw
+exceptional_point	Harmonic.RadialLaw.form	ClassificationStatement.exceptional_point -> PolarHeat.Harmonic.RadialLaw.form
+exceptional_point	Harmonic.group.finite	ClassificationStatement.exceptional_point -> PolarHeat.Harmonic.group.finite
+exceptional_point	MetricRoots.discrete	ClassificationStatement.exceptional_point -> PolarHeat.MetricRoots.discrete
+exceptional_point	MetricRoots.full	ClassificationStatement.exceptional_point -> PolarHeat.MetricRoots.full
+exceptional_point	Riemann.Restricted.bands	ClassificationStatement.exceptional_point -> PolarHeat.Riemann.Restricted.bands
+exceptional_point	Riemann.Restricted.presentation	ClassificationStatement.exceptional_point -> PolarHeat.Riemann.Restricted.presentation
+exceptional_point	Riemann.Symmetric.compact	ClassificationStatement.exceptional_point -> PolarHeat.Riemann.Symmetric.compact
+exceptional_rational	Exceptional.rational_values	ClassificationStatement.exceptional_rational -> PolarHeat.Exceptional.rational_values
+exceptional_rows	Exceptional.Diagram.cut_seven	ClassificationStatement.exceptional_rows -> PolarHeat.Exceptional.Diagram.cut_seven
+exceptional_rows	Exceptional.Diagram.cut_six	ClassificationStatement.exceptional_rows -> PolarHeat.Exceptional.Diagram.cut_six
+exceptional_rows	MetricRoots.discrete	ClassificationStatement.exceptional_rows -> PolarHeat.MetricRoots.discrete
+exceptional_rows	Riemann.Restricted.presentation	ClassificationStatement.exceptional_rows -> PolarHeat.Riemann.Restricted.presentation
+exceptional_short	ESeries.certified	ClassificationStatement.exceptional_short -> PolarHeat.ESeries.certified
+exceptional_short	Exceptional.Certified.first_slope	ClassificationStatement.exceptional_short -> PolarHeat.Exceptional.Certified.first_slope
+exceptional_short	Exceptional.Certified.rational_value	ClassificationStatement.exceptional_short -> PolarHeat.Exceptional.Certified.rational_value
+exceptional_short	Riemann.Restricted.simply_iff	ClassificationStatement.exceptional_short -> PolarHeat.Riemann.Restricted.simply_iff
+exceptional_short	Riemann.Restricted.star_flow	ClassificationStatement.exceptional_short -> PolarHeat.Riemann.Restricted.star_flow
+exceptional_tests	Riemann.Restricted.exceptional_classification	ClassificationStatement.exceptional_tests -> PolarHeat.Riemann.Restricted.exceptional_classification
+excluded	Riemann.Realizes.entry	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.cartan_problem -> PolarHeat.Riemann.Realizes.entry
+excluded	Riemann.Restricted.cartan	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.cartan
+excluded	Riemann.Restricted.exclusion	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion
+excluded	Riemann.Restricted.stratum	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.stratum
+excluded	Riemann.Symmetric.canonical_iff	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.canonical_iff
+excluded	Riemann.Symmetric.excluded	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded
+excluded	Stratum.formula	ClassificationStatement.excluded -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.stratum -> PolarHeat.Stratum.formula
+excluded_conditional	BlockInputs.failure	ClassificationStatement.excluded_conditional -> PolarHeat.BlockInputs.failure
+excluded_conditional	Failure.finite	ClassificationStatement.excluded_conditional -> PolarHeat.Failure.finite
+excluded_conditional	Failure.rise	ClassificationStatement.excluded_conditional -> PolarHeat.Failure.rise
+extra	Riemann.Restricted.extra	ClassificationStatement.extra -> PolarHeat.Riemann.Restricted.extra
+face_covariance	Geometry.Form._proof_1	ClassificationStatement.face_covariance -> PolarHeat.Geometry.Form._proof_1
+face_covariance	Geometry.Form._proof_2	ClassificationStatement.face_covariance -> PolarHeat.Geometry.Form._proof_2
+face_covariance	Geometry.Form._proof_3	ClassificationStatement.face_covariance -> PolarHeat.Geometry.Form._proof_3
+face_covariance	Stratum.covariance_fixed	ClassificationStatement.face_covariance -> PolarHeat.Stratum.covariance_fixed
+face_covariance	Stratum.covariance_trace	ClassificationStatement.face_covariance -> PolarHeat.Stratum.covariance_trace
+face_covariance	Stratum.tilted_covariance	ClassificationStatement.face_covariance -> PolarHeat.Stratum.tilted_covariance
+face_covariance	Stratum.tilted_mass	ClassificationStatement.face_covariance -> PolarHeat.Stratum.tilted_mass
+face_covariance	Stratum.tilted_odd	ClassificationStatement.face_covariance -> PolarHeat.Stratum.tilted_odd
+face_covariance	Stratum.μ0_pos	ClassificationStatement.face_covariance -> PolarHeat.Stratum.μ0_pos
+face_expansion	Riemann.Restricted.face_expansion	ClassificationStatement.face_expansion -> PolarHeat.Riemann.Restricted.face_expansion
+face_trace	Riemann.Restricted.simply_iff	ClassificationStatement.face_trace -> PolarHeat.Riemann.Restricted.simply_iff
+face_trace	Riemann.Restricted.star_flow	ClassificationStatement.face_trace -> PolarHeat.Riemann.Restricted.star_flow
+face_trace	Stratum.LocalData.trace_formula	ClassificationStatement.face_trace -> PolarHeat.Stratum.LocalData.trace_formula
+face_trace	Stratum.formula	ClassificationStatement.face_trace -> PolarHeat.Stratum.formula
+face_trace	Stratum.localize	ClassificationStatement.face_trace -> PolarHeat.Stratum.localize
+finite_cover	Riemann.Fibre.average	ClassificationStatement.finite_cover -> PolarHeat.Riemann.Fibre.average
+first_amplitude	Riemann.Restricted.simply_iff	ClassificationStatement.first_amplitude -> PolarHeat.Riemann.Restricted.simply_iff
+first_amplitude	Riemann.Restricted.star_flow	ClassificationStatement.first_amplitude -> PolarHeat.Riemann.Restricted.star_flow
+first_amplitude	Stratum.Line.log_value	ClassificationStatement.first_amplitude -> PolarHeat.Stratum.Line.log_value
+first_amplitude	Stratum.Line.rational_test	ClassificationStatement.first_amplitude -> PolarHeat.Stratum.Line.rational_test
+first_amplitude	Stratum.first_log	ClassificationStatement.first_amplitude -> PolarHeat.Stratum.first_log
+fixed_derivatives	Riemann.Symmetric.fixed_test_at	ClassificationStatement.fixed_derivatives -> PolarHeat.Riemann.Symmetric.fixed_test_at
+flat_converse	Round.counterexample	ClassificationStatement.flat_converse -> PolarHeat.Round.counterexample
+flat_immersion	Riemann.Symmetric.immersion	ClassificationStatement.flat_immersion -> PolarHeat.Riemann.Symmetric.immersion
+flat_product	Riemann.Symmetric.flat_product	ClassificationStatement.flat_product -> PolarHeat.Riemann.Symmetric.flat_product
+four_forms	Enlarged.four_long	ClassificationStatement.four_forms -> PolarHeat.Enlarged.four_long
+four_forms	Enlarged.four_short_lower	ClassificationStatement.four_forms -> PolarHeat.Enlarged.four_short_lower
+four_forms	Enlarged.four_short_upper	ClassificationStatement.four_forms -> PolarHeat.Enlarged.four_short_upper
+four_ordered	Enlarged.four_coordinates	ClassificationStatement.four_ordered -> PolarHeat.Enlarged.four_coordinates
+four_similarity	ClassicalType.Chart.dual_similarity	ClassificationStatement.four_similarity -> PolarHeat.ClassicalType.Chart.dual_similarity
+from_cancellation	ClassicalType.Data.cancelled_slope	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order -> PolarHeat.Riemann.Symmetric.axes_cancellation -> PolarHeat.Riemann.Restricted.cancellation -> PolarHeat.ClassicalType.Data.cancelled_slope
+from_cancellation	ClassicalType.Data.transport_all	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order -> PolarHeat.Riemann.Symmetric.axes_cancellation -> PolarHeat.Riemann.Restricted.cancellation -> PolarHeat.ClassicalType.Data.transport_all
+from_cancellation	Riemann.Restricted.cancellation	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order -> PolarHeat.Riemann.Symmetric.axes_cancellation -> PolarHeat.Riemann.Restricted.cancellation
+from_cancellation	Riemann.Symmetric.axes_cancellation	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order -> PolarHeat.Riemann.Symmetric.axes_cancellation
+from_cancellation	Riemann.TensorIsometry.cancellation_order	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order
+from_cancellation	Stratum.formula	ClassificationStatement.from_cancellation -> PolarHeat.Riemann.TensorIsometry.cancellation_order -> PolarHeat.Riemann.Symmetric.axes_cancellation -> PolarHeat.Riemann.Restricted.cancellation -> PolarHeat.Stratum.formula
+from_curvature	Riemann.TensorIsometry.curvature_order	ClassificationStatement.from_curvature -> PolarHeat.Riemann.TensorIsometry.curvature_order
+from_face	Riemann.Restricted.face_expansion	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face -> PolarHeat.Riemann.Restricted.positive_expansion -> PolarHeat.Riemann.Restricted.face_expansion
+from_face	Riemann.Restricted.off_coefficient	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_off -> PolarHeat.Riemann.Restricted.off_coefficient
+from_face	Riemann.Restricted.positive_expansion	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face -> PolarHeat.Riemann.Restricted.positive_expansion
+from_face	Riemann.Symmetric.axes_face	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face
+from_face	Riemann.Symmetric.axes_off	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_off
+from_face	Riemann.Symmetric.axes_source	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face -> PolarHeat.Riemann.Symmetric.axes_source
+from_face	Riemann.Symmetric.axis_endpoint	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axis_endpoint
+from_face	Riemann.Symmetric.on_axes	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.on_axes
+from_face	Riemann.Symmetric.through_axes	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.through_axes
+from_face	Riemann.TensorIsometry.face_order	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order
+from_face	Stratum.Chamber.AtFace.amplitude	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face -> PolarHeat.Riemann.Restricted.positive_expansion -> PolarHeat.Stratum.Chamber.AtFace.amplitude
+from_face	Stratum.Chamber.AtFace.hessian_sum	ClassificationStatement.from_face -> PolarHeat.Riemann.TensorIsometry.face_order -> PolarHeat.Riemann.Symmetric.axes_face -> PolarHeat.Riemann.Restricted.positive_expansion -> PolarHeat.Stratum.Chamber.AtFace.hessian_sum
+from_lattice	FlatLaw.classify	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.flat_complete -> PolarHeat.FlatLaw.classify
+from_lattice	Riemann.Affine.torus_order	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.Affine.torus_order
+from_lattice	Riemann.HeatKernel.map	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.ForHeat.transport -> PolarHeat.Riemann.HeatKernel.map
+from_lattice	Riemann.Solution.map	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.ForHeat.transport -> PolarHeat.Riemann.HeatKernel.map -> PolarHeat.Riemann.Solution.map
+from_lattice	Riemann.TensorIsometry.lattice_order	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order
+from_lattice	Riemann.Torus.quotient	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient
+from_lattice	Riemann.torus_all	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all
+from_lattice	flat_canonical_failure	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.flat_complete -> PolarHeat.flat_canonical_failure
+from_lattice	flat_complete	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.flat_complete
+from_lattice	flat_late	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.flat_complete -> PolarHeat.flat_canonical_failure -> PolarHeat.flat_late
+from_lattice	flat_ray_rise	ClassificationStatement.from_lattice -> PolarHeat.Riemann.TensorIsometry.lattice_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.Riemann.fixed_flat -> PolarHeat.flat_ray_rise
+from_roots	ClassicalType.Data.cancellation	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.of_formula -> PolarHeat.Cartan.finite_of_formula -> PolarHeat.ClassicalType.Family.finite_of_formula -> PolarHeat.ClassicalType.Family.early -> PolarHeat.ClassicalType.Data.cancellation
+from_roots	ClassicalType.Data.cancelled	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.of_formula -> PolarHeat.Cartan.finite_of_formula -> PolarHeat.ClassicalType.Family.finite_of_formula -> PolarHeat.ClassicalType.Family.early -> PolarHeat.ClassicalType.Data.cancelled
+from_roots	Deck.Lock.separate	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.sheet_count -> PolarHeat.Riemann.Symmetric.degree_on_axes -> PolarHeat.Riemann.Restricted.sheets_on_cover -> PolarHeat.Riemann.Restricted.fundamental_group -> PolarHeat.Riemann.Restricted.coroot_lift -> PolarHeat.Riemann.CompactModel.leaf -> PolarHeat.Riemann.CompactModel.component -> PolarHeat.Deck.Uncoupled.piece -> PolarHeat.Deck.Uncoupled.no_pair -> PolarHeat.Deck.Lock.separate
+from_roots	Riemann.Affine.global_order	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order
+from_roots	Riemann.Affine.intervals	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.intervals
+from_roots	Riemann.Affine.torus_order	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.torus_order
+from_roots	Riemann.DeltaSolution.extend	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source -> PolarHeat.Riemann.DeltaSolution.extend
+from_roots	Riemann.GlobalClaim.finite	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification -> PolarHeat.Riemann.CartanProblem.claims -> PolarHeat.Riemann.GlobalClaim.finite
+from_roots	Riemann.HeatKernel.compact_rigidity	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source -> PolarHeat.Riemann.HeatKernel.positive -> PolarHeat.Riemann.HeatKernel.time_analytic -> PolarHeat.Riemann.HeatKernel.compact_rigidity
+from_roots	Riemann.HeatKernel.positive	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source -> PolarHeat.Riemann.HeatKernel.positive
+from_roots	Riemann.Levi.IsLevi.point_heat	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source -> PolarHeat.Riemann.Levi.IsLevi.point_heat
+from_roots	Riemann.ProductMetric.root_products	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.ProductMetric.root_products
+from_roots	Riemann.Realizes.entry	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.Realizes.entry
+from_roots	Riemann.Restricted.cartan	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification -> PolarHeat.Riemann.CartanProblem.claims -> PolarHeat.Riemann.CartanProblem.irreducible -> PolarHeat.Riemann.Restricted.cartan
+from_roots	Riemann.Restricted.classify_cover	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.sheet_count -> PolarHeat.Riemann.Symmetric.degree_on_axes -> PolarHeat.Riemann.Restricted.sheets_on_cover -> PolarHeat.Riemann.Restricted.fundamental_group -> PolarHeat.Riemann.Restricted.coroot_lift -> PolarHeat.Riemann.Restricted.compact_product -> PolarHeat.Riemann.Restricted.classify_cover
+from_roots	Riemann.Restricted.compact_product	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.sheet_count -> PolarHeat.Riemann.Symmetric.degree_on_axes -> PolarHeat.Riemann.Restricted.sheets_on_cover -> PolarHeat.Riemann.Restricted.fundamental_group -> PolarHeat.Riemann.Restricted.coroot_lift -> PolarHeat.Riemann.Restricted.compact_product
+from_roots	Riemann.Restricted.coroot	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot
+from_roots	Riemann.Restricted.exclusion	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion
+from_roots	Riemann.Restricted.irreducible_iff	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.Restricted.irreducible_iff
+from_roots	Riemann.Restricted.period_cover	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.sheet_count -> PolarHeat.Riemann.Symmetric.degree_on_axes -> PolarHeat.Riemann.Restricted.full_of_source -> PolarHeat.Riemann.Restricted.period_cover
+from_roots	Riemann.Restricted.sectors	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification -> PolarHeat.Riemann.CartanProblem.claims -> PolarHeat.Riemann.global_of_blocks -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.necessary_of_blocks -> PolarHeat.Riemann.Restricted.sectors
+from_roots	Riemann.Restricted.star_flow	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.of_formula -> PolarHeat.Riemann.Restricted.star_flow
+from_roots	Riemann.Restricted.stratum	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.stratum
+from_roots	Riemann.Restricted.tie	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.root_data -> PolarHeat.Riemann.Restricted.tie
+from_roots	Riemann.Restricted.universal	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.Restricted.universal
+from_roots	Riemann.Symmetric.all_orders	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders
+from_roots	Riemann.Symmetric.canonical	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.root_data -> PolarHeat.Riemann.Restricted.presentation -> PolarHeat.Riemann.Reflections.sheet_analysis -> PolarHeat.Riemann.Reflections.bridge -> PolarHeat.Riemann.Symmetric.canonical
+from_roots	Riemann.Symmetric.kernel	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source -> PolarHeat.Riemann.Symmetric.kernel
+from_roots	Riemann.Symmetric.necessary_of_blocks	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification -> PolarHeat.Riemann.CartanProblem.claims -> PolarHeat.Riemann.global_of_blocks -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.necessary_of_blocks
+from_roots	Riemann.Symmetric.shape_on_axes	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes
+from_roots	Riemann.Symmetric.shape_order	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Symmetric.shape_order
+from_roots	Riemann.Symmetric.sheet_count	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.sheet_count
+from_roots	Riemann.Symmetric.sufficient	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification -> PolarHeat.Riemann.CartanProblem.claims -> PolarHeat.Riemann.global_of_blocks -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.sufficient
+from_roots	Riemann.TensorIsometry.root_order	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order
+from_roots	Riemann.TensorIsometry.unique_source	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.unique_source
+from_roots	Riemann.manifold_classification	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.shape_on_axes -> PolarHeat.Riemann.Symmetric.entry_on_axes -> PolarHeat.Riemann.CoverCriterion.irreducible -> PolarHeat.Riemann.manifold_classification
+from_roots	Stratum.formula	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.global_order -> PolarHeat.Riemann.IsolatedSymmetry.source_product -> PolarHeat.Riemann.IsolatedSymmetry.classification -> PolarHeat.Riemann.ProductMetric.classification -> PolarHeat.Riemann.Symmetric.irreducible_at -> PolarHeat.Riemann.Symmetric.excluded -> PolarHeat.Riemann.Restricted.exclusion -> PolarHeat.Riemann.Restricted.coroot -> PolarHeat.Riemann.Restricted.stratum -> PolarHeat.Stratum.formula
+from_roots	flat_complete	ClassificationStatement.from_roots -> PolarHeat.Riemann.TensorIsometry.root_order -> PolarHeat.Riemann.Symmetric.all_orders -> PolarHeat.Riemann.Affine.torus_order -> PolarHeat.Riemann.torus_all -> PolarHeat.Riemann.Torus.quotient -> PolarHeat.Riemann.Torus.Atlas.classification -> PolarHeat.Riemann.flat_metric -> PolarHeat.flat_complete
+from_tensor	Riemann.TensorIsometry.manifold_order	ClassificationStatement.from_tensor -> PolarHeat.Riemann.TensorIsometry.manifold_order
+general	Riemann.Realizes.entry	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.classification -> PolarHeat.Riemann.cartan_problem -> PolarHeat.Riemann.Realizes.entry
+general	Riemann.Restricted.cartan	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.classification -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.necessary_of_blocks -> PolarHeat.SymmetricPair.Orbit.sectors_listed -> PolarHeat.SymmetricPair.Orbit.sector_allowed -> PolarHeat.Riemann.Realizes.connected -> PolarHeat.Riemann.Realizes.allowed -> PolarHeat.Riemann.Restricted.cartan
+general	Riemann.Symmetric.canonical	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.canonical
+general	Riemann.Symmetric.canonical_iff	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.canonical_iff
+general	Riemann.Symmetric.classification	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.classification
+general	Riemann.Symmetric.kernel	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.kernel
+general	Riemann.Symmetric.necessary_of_blocks	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.classification -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.necessary_of_blocks
+general	Riemann.Symmetric.sufficient	ClassificationStatement.general -> PolarHeat.Riemann.Symmetric.classification -> PolarHeat.Riemann.Symmetric.equivalent_of_blocks -> PolarHeat.Riemann.Symmetric.sufficient
+general	Riemann.infinitely_iff	ClassificationStatement.general -> PolarHeat.Riemann.infinitely_iff
+general	Riemann.late_iff	ClassificationStatement.general -> PolarHeat.Riemann.late_iff
+general_conditional	SymmetricInputs.classify	ClassificationStatement.general_conditional -> PolarHeat.SymmetricInputs.classify
+geodesic_equation	Riemann.Affine.geodesic_iff	ClassificationStatement.geodesic_equation -> PolarHeat.Riemann.Affine.geodesic_iff
+given_rise	Riemann.Symmetric.irreducible_at	ClassificationStatement.given_rise -> PolarHeat.Riemann.Symmetric.irreducible_at
+given_source	Riemann.Symmetric.bad_at	ClassificationStatement.given_source -> PolarHeat.Riemann.Symmetric.bad_at
+given_source	Riemann.Symmetric.global_at	ClassificationStatement.given_source -> PolarHeat.Riemann.Symmetric.global_at
+given_table	Riemann.Restricted.pole	ClassificationStatement.given_table -> PolarHeat.Riemann.Restricted.pole
+given_torus	Riemann.Symmetric.torus_at	ClassificationStatement.given_torus -> PolarHeat.Riemann.Symmetric.torus_at
+given_universal	Riemann.Symmetric.all_universal	ClassificationStatement.given_universal -> PolarHeat.Riemann.Symmetric.all_universal
+given_universal	Riemann.Symmetric.irreducible_cover	ClassificationStatement.given_universal -> PolarHeat.Riemann.Symmetric.irreducible_cover
+given_universal	Riemann.Symmetric.proper_universal	ClassificationStatement.given_universal -> PolarHeat.Riemann.Symmetric.proper_universal
+grassmann_flat	Grassmann.periods	ClassificationStatement.grassmann_flat -> PolarHeat.Grassmann.periods
+grassmann_flat	Grassmann.terms	ClassificationStatement.grassmann_flat -> PolarHeat.Grassmann.terms
+grassmann_moments	Grassmann.P_U	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.P_U
+grassmann_moments	Grassmann.P_moments	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.P_moments
+grassmann_moments	Grassmann.Stiefel.reached	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.Stiefel.reached
+grassmann_moments	Grassmann.U_moments	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.U_moments
+grassmann_moments	Grassmann.oriented	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.oriented
+grassmann_moments	Grassmann.reversal	ClassificationStatement.grassmann_moments -> PolarHeat.Grassmann.reversal
+half_signs	Enlarged.degree_two	ClassificationStatement.half_signs -> PolarHeat.Enlarged.degree_two
+half_signs	Enlarged.range_tetra	ClassificationStatement.half_signs -> PolarHeat.Enlarged.range_tetra
+half_signs	Enlarged.tetra_coordinates	ClassificationStatement.half_signs -> PolarHeat.Enlarged.tetra_coordinates
+half_signs	Enlarged.tetra_lattice	ClassificationStatement.half_signs -> PolarHeat.Enlarged.tetra_lattice
+half_signs	TypeA.axis_mass	ClassificationStatement.half_signs -> PolarHeat.TypeA.axis_mass
+heat	Riemann.Symmetric.fundamental	ClassificationStatement.heat -> PolarHeat.Riemann.Symmetric.fundamental
+heat	Riemann.Symmetric.kernel	ClassificationStatement.heat -> PolarHeat.Riemann.Symmetric.kernel
+heat_equation	Riemann.Levi.sources	ClassificationStatement.heat_equation -> PolarHeat.Riemann.Levi.sources
+hex_forms	Enlarged.hex_long	ClassificationStatement.hex_forms -> PolarHeat.Enlarged.hex_long
+hex_forms	Enlarged.hex_short	ClassificationStatement.hex_forms -> PolarHeat.Enlarged.hex_short
+higher_derivatives	Riemann.Levi.Connection._proof_1	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.Connection._proof_1
+higher_derivatives	Riemann.Levi.Connection._proof_2	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.Connection._proof_2
+higher_derivatives	Riemann.Levi.Connection._proof_3	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.Connection._proof_3
+higher_derivatives	Riemann.Levi.IsLevi.tensor_rule	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.IsLevi.tensor_rule
+higher_derivatives	Riemann.Levi.IsLevi.tensor_two	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.IsLevi.tensor_two
+higher_derivatives	Riemann.Levi.tensor_linear	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.tensor_linear
+higher_derivatives	Riemann.Levi.tensor_zero	ClassificationStatement.higher_derivatives -> PolarHeat.Riemann.Levi.tensor_zero
+interior	Riemann.Restricted.star_flow	ClassificationStatement.interior -> PolarHeat.Riemann.Restricted.star_flow
+interior	Riemann.StarFlow.interior	ClassificationStatement.interior -> PolarHeat.Riemann.StarFlow.interior
+interior	Riemann.StarFlow.interior_correction	ClassificationStatement.interior -> PolarHeat.Riemann.StarFlow.interior_correction
+interior	Riemann.StarFlow.transport	ClassificationStatement.interior -> PolarHeat.Riemann.StarFlow.transport
+interior	Riemann.Symmetric.kernel	ClassificationStatement.interior -> PolarHeat.Riemann.Symmetric.kernel
+irreducible	Riemann.Restricted.irreducible_iff	ClassificationStatement.irreducible -> PolarHeat.Riemann.Restricted.irreducible_iff
+least_classification	Riemann.Affine.global_order	ClassificationStatement.least_classification -> PolarHeat.Riemann.Affine.global_order
+least_irreducible	Riemann.Affine.table_order	ClassificationStatement.least_irreducible -> PolarHeat.Riemann.Affine.table_order
+least_torus	Riemann.Affine.torus_order	ClassificationStatement.least_torus -> PolarHeat.Riemann.Affine.torus_order
+levi_civita	Riemann.Levi.IsLevi.trace_eq	ClassificationStatement.levi_civita -> PolarHeat.Riemann.Levi.IsLevi.trace_eq
+levi_civita	Riemann.Levi.exists_levi	ClassificationStatement.levi_civita -> PolarHeat.Riemann.Levi.exists_levi
+levi_civita	Riemann.twice_of_smooth	ClassificationStatement.levi_civita -> PolarHeat.Riemann.twice_of_smooth
+manifold	Riemann.manifold_classification	ClassificationStatement.manifold -> PolarHeat.Riemann.manifold_classification
+maximal_flats	Riemann.Symmetric.flat_corollary	ClassificationStatement.maximal_flats -> PolarHeat.Riemann.Symmetric.flat_corollary
+maximal_images	Riemann.Symmetric.flat_at	ClassificationStatement.maximal_images -> PolarHeat.Riemann.Symmetric.flat_at
+maximal_images	Riemann.Symmetric.max_immersed	ClassificationStatement.maximal_images -> PolarHeat.Riemann.Symmetric.max_immersed
+midpoint_hessian	Riemann.Restricted.midpoint_hessian	ClassificationStatement.midpoint_hessian -> PolarHeat.Riemann.Restricted.midpoint_hessian
+midpoint_scalars	Riemann.Restricted.midpoint	ClassificationStatement.midpoint_scalars -> PolarHeat.Riemann.Restricted.midpoint
+minimizing	Riemann.Affine.least_length	ClassificationStatement.minimizing -> PolarHeat.Riemann.Affine.least_length
+minimizing	Riemann.Affine.shortest	ClassificationStatement.minimizing -> PolarHeat.Riemann.Affine.shortest
+mix_four	Harmonic.JacobianSigns.angular_signs	ClassificationStatement.mix_four -> PolarHeat.Harmonic.JacobianSigns.angular_signs
+mix_four	Harmonic.four_signs	ClassificationStatement.mix_four -> PolarHeat.Harmonic.four_signs
+mix_two	Harmonic.JacobianSigns.angular_signs	ClassificationStatement.mix_two -> PolarHeat.Harmonic.JacobianSigns.angular_signs
+mix_two	Harmonic.hex_signs	ClassificationStatement.mix_two -> PolarHeat.Harmonic.hex_signs
+mixed_rate	Riemann.Restricted.mixed_rate	ClassificationStatement.mixed_rate -> PolarHeat.Riemann.Restricted.mixed_rate
+normalized_slope	ThreePlane.Flat.normalized_slope	ClassificationStatement.normalized_slope -> PolarHeat.ThreePlane.Flat.normalized_slope
+off_coefficient	Riemann.Restricted.off_coefficient	ClassificationStatement.off_coefficient -> PolarHeat.Riemann.Restricted.off_coefficient
+off_cut	Riemann.Restricted.relative_off_cut	ClassificationStatement.off_cut -> PolarHeat.Riemann.Restricted.relative_off_cut
+orbits	Riemann.Modes.Decomposition.Entire._proof_1	ClassificationStatement.orbits -> PolarHeat.Riemann.Modes.Decomposition.Entire._proof_1
+orbits	Riemann.Modes.Decomposition.Entire._proof_2	ClassificationStatement.orbits -> PolarHeat.Riemann.Modes.Decomposition.Entire._proof_2
+orbits	Riemann.Modes.Rate._proof_1	ClassificationStatement.orbits -> PolarHeat.Riemann.Modes.Rate._proof_1
+orbits	Riemann.Modes.Rate._proof_2	ClassificationStatement.orbits -> PolarHeat.Riemann.Modes.Rate._proof_2
+orbits	Riemann.Symmetric.entire	ClassificationStatement.orbits -> PolarHeat.Riemann.Symmetric.entire
+orbits	Riemann.Symmetric.manifold	ClassificationStatement.orbits -> PolarHeat.Riemann.Symmetric.manifold
+oriented_grassmann	Riemann.Restricted.oriented_grassmann	ClassificationStatement.oriented_grassmann -> PolarHeat.Riemann.Restricted.oriented_grassmann
+oriented_limit	ClassicalType.Data.cancelled_slope	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.ThreePlane.Flat.normalized_slope -> PolarHeat.ThreePlane.Flat.cancellation_example -> PolarHeat.Riemann.Restricted.cancellation -> PolarHeat.ClassicalType.Data.cancelled_slope
+oriented_limit	Riemann.Levi.IsLevi.point_heat	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.Riemann.Levi.IsLevi.point_heat
+oriented_limit	Riemann.Symmetric.canonical	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.Riemann.Symmetric.canonical
+oriented_limit	Riemann.TensorIsometry.grassmannian_slope	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope
+oriented_limit	Riemann.cancelling_line	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.cancelling_line
+oriented_limit	Riemann.framed_symmetric	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.Riemann.framed_symmetric
+oriented_limit	Stratum.formula	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.ThreePlane.Flat.normalized_slope -> PolarHeat.ThreePlane.Flat.cancellation_example -> PolarHeat.Riemann.Restricted.cancellation -> PolarHeat.Stratum.formula
+oriented_limit	ThreePlane.Flat.normalized_slope	ClassificationStatement.oriented_limit -> PolarHeat.Riemann.TensorIsometry.grassmannian_slope -> PolarHeat.Riemann.explicit_slope -> PolarHeat.Riemann.framed_slope -> PolarHeat.ThreePlane.Flat.normalized_slope
+oriented_profile	ThreePlane.Flat.Occurs.profile	ClassificationStatement.oriented_profile -> PolarHeat.ThreePlane.Flat.Occurs.profile
+oriented_scale	ThreePlane.Flat.any_scale	ClassificationStatement.oriented_scale -> PolarHeat.ThreePlane.Flat.any_scale
+oriented_spaces	ThreePlane.Flat.occurs	ClassificationStatement.oriented_spaces -> PolarHeat.ThreePlane.Flat.occurs
+oriented_unit	Riemann.TensorIsometry.reconstruct	ClassificationStatement.oriented_unit -> PolarHeat.Riemann.unit_turn_model -> PolarHeat.Riemann.TensorIsometry.reconstruct
+oriented_unit	Riemann.unit_turn_model	ClassificationStatement.oriented_unit -> PolarHeat.Riemann.unit_turn_model
+oriented_unit	ThreePlane.Flat.any_scale	ClassificationStatement.oriented_unit -> PolarHeat.Riemann.unit_turn_model -> PolarHeat.ThreePlane.Flat.any_scale
+orthogonal_sum	FlatBlocks.sum	ClassificationStatement.orthogonal_sum -> PolarHeat.FlatBlocks.sum
+period_sheets	Riemann.Symmetric.degree_on_axes	ClassificationStatement.period_sheets -> PolarHeat.Riemann.Symmetric.degree_on_axes
+period_sheets	Riemann.Symmetric.period_classes	ClassificationStatement.period_sheets -> PolarHeat.Riemann.Symmetric.period_classes
+point_classification	Riemann.IsolatedSymmetry.source_product	ClassificationStatement.point_classification -> PolarHeat.Riemann.IsolatedSymmetry.source_product
+point_equivalence	Riemann.IsolatedSymmetry.criterion	ClassificationStatement.point_equivalence -> PolarHeat.Riemann.IsolatedSymmetry.criterion
+point_equivalence	Riemann.Symmetric.delta_iff	ClassificationStatement.point_equivalence -> PolarHeat.Riemann.Symmetric.delta_iff
+point_irreducible	Riemann.IsolatedSymmetry.source_table	ClassificationStatement.point_irreducible -> PolarHeat.Riemann.IsolatedSymmetry.source_table
+point_limit	Riemann.Symmetric.seed_limit	ClassificationStatement.point_limit -> PolarHeat.Riemann.Symmetric.seed_limit
+point_torus	Riemann.IsolatedSymmetry.source_torus	ClassificationStatement.point_torus -> PolarHeat.Riemann.IsolatedSymmetry.source_torus
+point_uniqueness	Riemann.IsolatedSymmetry.criterion	ClassificationStatement.point_uniqueness -> PolarHeat.Riemann.IsolatedSymmetry.criterion
+point_uniqueness	Riemann.Symmetric.source_at	ClassificationStatement.point_uniqueness -> PolarHeat.Riemann.Symmetric.source_at
+polar	Riemann.Symmetric.sheets	ClassificationStatement.polar -> PolarHeat.Riemann.Symmetric.sheets
+pole_energy	Riemann.Restricted.energy	ClassificationStatement.pole_energy -> PolarHeat.Riemann.Restricted.energy
+positive	Riemann.Symmetric.kernel	ClassificationStatement.positive -> PolarHeat.Riemann.Symmetric.kernel
+positive	Riemann.Symmetric.sufficient	ClassificationStatement.positive -> PolarHeat.Riemann.Symmetric.sufficient
+positive_face	Riemann.Restricted.positive_expansion	ClassificationStatement.positive_face -> PolarHeat.Riemann.Restricted.positive_expansion
+prescribed_pole	Riemann.Symmetric.good_at	ClassificationStatement.prescribed_pole -> PolarHeat.Riemann.Symmetric.good_at
+prescribed_pole	Riemann.Symmetric.interval_at	ClassificationStatement.prescribed_pole -> PolarHeat.Riemann.Symmetric.interval_at
+prescribed_pole	Riemann.Symmetric.rise_at	ClassificationStatement.prescribed_pole -> PolarHeat.Riemann.Symmetric.rise_at
+prescribed_pole	Riemann.Symmetric.strict_at	ClassificationStatement.prescribed_pole -> PolarHeat.Riemann.Symmetric.strict_at
+product	Riemann.Restricted.sectors	ClassificationStatement.product -> PolarHeat.Riemann.Restricted.sectors
+product	Riemann.Symmetric.factors_at	ClassificationStatement.product -> PolarHeat.Riemann.Symmetric.factors_at
+product	Riemann.Symmetric.kernel	ClassificationStatement.product -> PolarHeat.Riemann.Symmetric.kernel
+product_criterion	Riemann.ProductMetric.Splits.backward	ClassificationStatement.product_criterion -> PolarHeat.Riemann.ProductMetric.Splits.backward
+product_criterion	Riemann.ProductMetric.Splits.forward	ClassificationStatement.product_criterion -> PolarHeat.Riemann.ProductMetric.Splits.forward
+product_criterion	Riemann.ProductMetric.Splits.tensor	ClassificationStatement.product_criterion -> PolarHeat.Riemann.ProductMetric.Splits.tensor
+product_criterion	Riemann.ProductMetric.criterion	ClassificationStatement.product_criterion -> PolarHeat.Riemann.ProductMetric.criterion
+projective	RotationGroup.Model.projective_heat	ClassificationStatement.projective -> PolarHeat.RotationGroup.Model.projective_heat
+quotients	Riemann.Restricted.central_action	ClassificationStatement.quotients -> PolarHeat.Riemann.Restricted.central_action
+quotients	Riemann.Restricted.forms	ClassificationStatement.quotients -> PolarHeat.Riemann.Restricted.forms
+quotients	Riemann.Symmetric.reflections	ClassificationStatement.quotients -> PolarHeat.Riemann.Symmetric.reflections
+reduction	Riemann.CartanProblem.claims	ClassificationStatement.reduction -> PolarHeat.Riemann.CartanProblem.claims
+restricted	Riemann.Restricted.order	ClassificationStatement.restricted -> PolarHeat.Riemann.Restricted.order
+restricted	Riemann.Symmetric.kernel	ClassificationStatement.restricted -> PolarHeat.Riemann.Symmetric.kernel
+restriction	Riemann.Reflections.point	ClassificationStatement.restriction -> PolarHeat.Riemann.Reflections.point
+restriction	Riemann.Restricted.restriction	ClassificationStatement.restriction -> PolarHeat.Riemann.Restricted.restriction
+restriction	Riemann.Symmetric.reflections	ClassificationStatement.restriction -> PolarHeat.Riemann.Symmetric.reflections
+rigidity	Riemann.HeatKernel.compact_rigidity	ClassificationStatement.rigidity -> PolarHeat.Riemann.HeatKernel.compact_rigidity
+root_rotations	Riemann.Restricted.RootFlow.midpoints	ClassificationStatement.root_rotations -> PolarHeat.Riemann.Restricted.RootFlow.midpoints
+root_rotations	Riemann.Restricted.RootFlow.minimizers	ClassificationStatement.root_rotations -> PolarHeat.Riemann.Restricted.RootFlow.minimizers
+root_rotations	Riemann.Restricted.RootFlow.speed	ClassificationStatement.root_rotations -> PolarHeat.Riemann.Restricted.RootFlow.speed
+root_rotations	Riemann.Restricted.RootFlow.wall	ClassificationStatement.root_rotations -> PolarHeat.Riemann.Restricted.RootFlow.wall
+root_rotations	Riemann.Restricted.flows	ClassificationStatement.root_rotations -> PolarHeat.Riemann.Restricted.flows
+scaling	Walk.Rescales.compare	ClassificationStatement.scaling -> PolarHeat.Walk.Rescales.compare
+separation	Riemann.Restricted.sectors	ClassificationStatement.separation -> PolarHeat.Riemann.Restricted.sectors
+separation	Riemann.Symmetric.kernel	ClassificationStatement.separation -> PolarHeat.Riemann.Symmetric.kernel
+separation	Riemann.Symmetric.metric_roots	ClassificationStatement.separation -> PolarHeat.Riemann.Symmetric.metric_roots
+shortest_summand	Canonical.shortest	ClassificationStatement.shortest_summand -> PolarHeat.Canonical.shortest
+shortest_summand	Riemann.Good.carry	ClassificationStatement.shortest_summand -> PolarHeat.Riemann.Good.carry
+signed_forms	ClassicalType.Dispersion.ordered	ClassificationStatement.signed_forms -> PolarHeat.ClassicalType.Dispersion.ordered
+signed_forms	ClassicalType.Family.dispersion	ClassificationStatement.signed_forms -> PolarHeat.ClassicalType.Family.dispersion
+signed_forms	ClassicalType.Family.forms	ClassificationStatement.signed_forms -> PolarHeat.ClassicalType.Family.forms
+signed_forms	ClassicalType.Family.lattices	ClassificationStatement.signed_forms -> PolarHeat.ClassicalType.Family.lattices
+signed_forms	Dynkin.arrangement	ClassificationStatement.signed_forms -> PolarHeat.Dynkin.arrangement
+signed_four	ClassicalType.Family.full_term	ClassificationStatement.signed_four -> PolarHeat.ClassicalType.Family.full_term
+signed_four	ClassicalType.Full.lower_gradients	ClassificationStatement.signed_four -> PolarHeat.ClassicalType.Full.lower_gradients
+signed_four	ClassicalType.Full.only_mixed	ClassificationStatement.signed_four -> PolarHeat.ClassicalType.Full.only_mixed
+signed_four	ClassicalType.Full.second_band	ClassificationStatement.signed_four -> PolarHeat.ClassicalType.Full.second_band
+signed_four	ClassicalType.Full.second_gradient	ClassificationStatement.signed_four -> PolarHeat.ClassicalType.Full.second_gradient
+signed_four	MetricRoots.discrete	ClassificationStatement.signed_four -> PolarHeat.MetricRoots.discrete
+signed_four	MetricRoots.full	ClassificationStatement.signed_four -> PolarHeat.MetricRoots.full
+signed_four	Riemann.Restricted.bands	ClassificationStatement.signed_four -> PolarHeat.Riemann.Restricted.bands
+signed_four	Riemann.Restricted.presentation	ClassificationStatement.signed_four -> PolarHeat.Riemann.Restricted.presentation
+signed_four	Riemann.Symmetric.compact	ClassificationStatement.signed_four -> PolarHeat.Riemann.Symmetric.compact
+signed_gradient	ClassicalType.Family.toChart	ClassificationStatement.signed_gradient -> PolarHeat.ClassicalType.Family.toChart
+signed_gradient	ClassicalType.Full.Gradient.opposite	ClassificationStatement.signed_gradient -> PolarHeat.ClassicalType.Full.Gradient.opposite
+signed_gradient	ClassicalType.Full.full_cell	ClassificationStatement.signed_gradient -> PolarHeat.ClassicalType.Full.full_cell
+signed_gradient	ClassicalType.Full.other_cell	ClassificationStatement.signed_gradient -> PolarHeat.ClassicalType.Full.other_cell
+signed_gradient	Riemann.Restricted.full_gradient	ClassificationStatement.signed_gradient -> PolarHeat.Riemann.Restricted.full_gradient
+signed_rows	ClassicalType.Chart.signed_unit	ClassificationStatement.signed_rows -> PolarHeat.ClassicalType.Chart.signed_unit
+signed_rows	ClassicalType.Family.double_cut	ClassificationStatement.signed_rows -> PolarHeat.ClassicalType.Family.double_cut
+signed_rows	ClassicalType.Family.full_cut	ClassificationStatement.signed_rows -> PolarHeat.ClassicalType.Family.full_cut
+signed_rows	ClassicalType.Family.intermediate_cut	ClassificationStatement.signed_rows -> PolarHeat.ClassicalType.Family.intermediate_cut
+signed_rows	ClassicalType.Family.toChart	ClassificationStatement.signed_rows -> PolarHeat.ClassicalType.Family.toChart
+signed_rows	MetricRoots.discrete	ClassificationStatement.signed_rows -> PolarHeat.MetricRoots.discrete
+signed_rows	Riemann.Coordinates.central	ClassificationStatement.signed_rows -> PolarHeat.Riemann.Coordinates.central
+signed_rows	Riemann.Restricted.presentation	ClassificationStatement.signed_rows -> PolarHeat.Riemann.Restricted.presentation
+signed_short	ClassicalType.Family.first_slope	ClassificationStatement.signed_short -> PolarHeat.ClassicalType.Family.first_slope
+signed_short	Riemann.Restricted.simply_iff	ClassificationStatement.signed_short -> PolarHeat.Riemann.Restricted.simply_iff
+signed_short	Riemann.Restricted.star_flow	ClassificationStatement.signed_short -> PolarHeat.Riemann.Restricted.star_flow
+signed_terms	ClassicalType.Family.ext_term	ClassificationStatement.signed_terms -> PolarHeat.ClassicalType.Family.ext_term
+signed_terms	ClassicalType.Family.full_term	ClassificationStatement.signed_terms -> PolarHeat.ClassicalType.Family.full_term
+signed_terms	ClassicalType.Family.six_term	ClassificationStatement.signed_terms -> PolarHeat.ClassicalType.Family.six_term
+signed_terms	ClassicalType.Family.vector_term	ClassificationStatement.signed_terms -> PolarHeat.ClassicalType.Family.vector_term
+signed_terms	ClassicalType.spin_sum_eq	ClassificationStatement.signed_terms -> PolarHeat.ClassicalType.spin_sum_eq
+signed_tests	Riemann.Restricted.signed_classification	ClassificationStatement.signed_tests -> PolarHeat.Riemann.Restricted.signed_classification
+signed_tie	ClassicalType.Band.grassmannian_level	ClassificationStatement.signed_tie -> PolarHeat.ClassicalType.Band.grassmannian_level
+signed_tie	ClassicalType.Band.tied_derivative	ClassificationStatement.signed_tie -> PolarHeat.ClassicalType.Band.tied_derivative
+signed_tie	ClassicalType.Band.weights	ClassificationStatement.signed_tie -> PolarHeat.ClassicalType.Band.weights
+signed_tie	ClassicalType.Weights.attained	ClassificationStatement.signed_tie -> PolarHeat.ClassicalType.Weights.attained
+signed_tie	Harmonic.Attained.lower	ClassificationStatement.signed_tie -> PolarHeat.Harmonic.Attained.lower
+signed_tie	Harmonic.Law.toRadialLaw	ClassificationStatement.signed_tie -> PolarHeat.Harmonic.Law.toRadialLaw
+signed_tie	Harmonic.RadialLaw.first	ClassificationStatement.signed_tie -> PolarHeat.Harmonic.RadialLaw.first
+signed_tie	MetricRoots.discrete	ClassificationStatement.signed_tie -> PolarHeat.MetricRoots.discrete
+signed_tie	MetricRoots.full	ClassificationStatement.signed_tie -> PolarHeat.MetricRoots.full
+signed_tie	Riemann.Restricted.B_tie	ClassificationStatement.signed_tie -> PolarHeat.Riemann.Restricted.B_tie
+signed_tie	Riemann.Restricted.bands	ClassificationStatement.signed_tie -> PolarHeat.Riemann.Restricted.bands
+signed_tie	Riemann.Restricted.presentation	ClassificationStatement.signed_tie -> PolarHeat.Riemann.Restricted.presentation
+signed_tie	Riemann.Symmetric.compact	ClassificationStatement.signed_tie -> PolarHeat.Riemann.Symmetric.compact
+simplex	Riemann.Restricted.simplex	ClassificationStatement.simplex -> PolarHeat.Riemann.Restricted.simplex
+singles	Riemann.Restricted.singles	ClassificationStatement.singles -> PolarHeat.Riemann.Restricted.singles
+smooth_irreducible	Riemann.CoverCriterion.irreducible	ClassificationStatement.smooth_irreducible -> PolarHeat.Riemann.CoverCriterion.irreducible
+smooth_products	Riemann.ProductMetric.classification	ClassificationStatement.smooth_products -> PolarHeat.Riemann.ProductMetric.classification
+spectral_formula	Riemann.Restricted.spectrum	ClassificationStatement.spectral_formula -> PolarHeat.Riemann.Restricted.spectrum
+spectral_formula	Riemann.Symmetric.kernel	ClassificationStatement.spectral_formula -> PolarHeat.Riemann.Symmetric.kernel
+spectrum	Riemann.Symmetric.spectrum_at	ClassificationStatement.spectrum -> PolarHeat.Riemann.Symmetric.spectrum_at
+sphere_component	Riemann.Restricted.component_rule	ClassificationStatement.sphere_component -> PolarHeat.Riemann.Restricted.component_rule
+sphere_component	Riemann.Restricted.large_component	ClassificationStatement.sphere_component -> PolarHeat.Riemann.Restricted.large_component
+sphere_edge_limit	Riemann.Restricted.sphere_edge_limit	ClassificationStatement.sphere_edge_limit -> PolarHeat.Riemann.Restricted.sphere_edge_limit
+sphere_failure	Riemann.Restricted.sphere_failure	ClassificationStatement.sphere_failure -> PolarHeat.Riemann.Restricted.sphere_failure
+sphere_graph	Riemann.Restricted.sphere_graph	ClassificationStatement.sphere_graph -> PolarHeat.Riemann.Restricted.sphere_graph
+sphere_pair	Riemann.Restricted.sphere_pair	ClassificationStatement.sphere_pair -> PolarHeat.Riemann.Restricted.sphere_pair
+sphere_spectrum	CentralForm.toSimple	ClassificationStatement.sphere_spectrum -> PolarHeat.CentralForm.toSimple
+sphere_spectrum	ClassicalType.Spheres.active	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.active
+sphere_spectrum	ClassicalType.Spheres.aligned_periodic	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.aligned_periodic
+sphere_spectrum	ClassicalType.Spheres.projection	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.projection
+sphere_spectrum	ClassicalType.Spheres.tensor_equation	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.tensor_equation
+sphere_spectrum	ClassicalType.Spheres.tensor_shift	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.tensor_shift
+sphere_spectrum	ClassicalType.Spheres.tensor_zero	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Spheres.tensor_zero
+sphere_spectrum	ClassicalType.Weights.toChart	ClassificationStatement.sphere_spectrum -> PolarHeat.ClassicalType.Weights.toChart
+sphere_spectrum	Harmonic.Law.toRadialLaw	ClassificationStatement.sphere_spectrum -> PolarHeat.Harmonic.Law.toRadialLaw
+sphere_spectrum	Harmonic.RadialLaw.form	ClassificationStatement.sphere_spectrum -> PolarHeat.Harmonic.RadialLaw.form
+sphere_spectrum	MetricRoots.discrete	ClassificationStatement.sphere_spectrum -> PolarHeat.MetricRoots.discrete
+sphere_spectrum	MetricRoots.full	ClassificationStatement.sphere_spectrum -> PolarHeat.MetricRoots.full
+sphere_spectrum	Riemann.Restricted.bands	ClassificationStatement.sphere_spectrum -> PolarHeat.Riemann.Restricted.bands
+sphere_spectrum	Riemann.Restricted.presentation	ClassificationStatement.sphere_spectrum -> PolarHeat.Riemann.Restricted.presentation
+sphere_spectrum	Riemann.Symmetric.compact	ClassificationStatement.sphere_spectrum -> PolarHeat.Riemann.Symmetric.compact
+sphere_terms	Riemann.Restricted.sphere_terms	ClassificationStatement.sphere_terms -> PolarHeat.Riemann.Restricted.sphere_terms
+spherical_harmonics	Round.Harmonics.linear_iff	ClassificationStatement.spherical_harmonics -> PolarHeat.Round.Harmonics.linear_iff
+spherical_harmonics	Round.Harmonics.quadratic_iff	ClassificationStatement.spherical_harmonics -> PolarHeat.Round.Harmonics.quadratic_iff
+spherical_harmonics	Round.Harmonics.trace_iff	ClassificationStatement.spherical_harmonics -> PolarHeat.Round.Harmonics.trace_iff
+spin_examples	RotationGroup.spin_pair	ClassificationStatement.spin_examples -> PolarHeat.RotationGroup.spin_pair
+standard_classification	Riemann.IsolatedSymmetry.classification	ClassificationStatement.standard_classification -> PolarHeat.Riemann.IsolatedSymmetry.classification
+standard_irreducible	Riemann.IsolatedSymmetry.irreducible	ClassificationStatement.standard_irreducible -> PolarHeat.Riemann.IsolatedSymmetry.irreducible
+standard_torus	Riemann.IsolatedSymmetry.torus	ClassificationStatement.standard_torus -> PolarHeat.Riemann.IsolatedSymmetry.torus
+stratum	Riemann.Restricted.stratum	ClassificationStatement.stratum -> PolarHeat.Riemann.Restricted.stratum
+stratum	Riemann.Symmetric.kernel	ClassificationStatement.stratum -> PolarHeat.Riemann.Symmetric.kernel
+symmetry_test	Riemann.IsolatedSymmetry.criterion	ClassificationStatement.symmetry_test -> PolarHeat.Riemann.IsolatedSymmetry.criterion
+tensor_splitting	Riemann.ProductMetric.split_iff	ClassificationStatement.tensor_splitting -> PolarHeat.Riemann.ProductMetric.split_iff
+tie_example	ThreePlane.Flat.tie_example	ClassificationStatement.tie_example -> PolarHeat.ThreePlane.Flat.tie_example
+torus	Failure.finite	ClassificationStatement.torus -> PolarHeat.Failure.finite
+torus	Failure.rise	ClassificationStatement.torus -> PolarHeat.Failure.rise
+torus	flat_complete	ClassificationStatement.torus -> PolarHeat.flat_complete
+torus_classical	Riemann.torus_all	ClassificationStatement.torus_classical -> PolarHeat.Riemann.torus_all
+torus_gradient	Canonical.gradient	ClassificationStatement.torus_gradient -> PolarHeat.Canonical.gradient
+torus_pull	Canonical.pull	ClassificationStatement.torus_pull -> PolarHeat.Canonical.pull
+torus_pull	FlatLaw.compact	ClassificationStatement.torus_pull -> PolarHeat.FlatLaw.compact
+torus_pull	Riemann.Symmetric.canonical	ClassificationStatement.torus_pull -> PolarHeat.Riemann.Symmetric.canonical
+torus_pull	Riemann.Symmetric.compact	ClassificationStatement.torus_pull -> PolarHeat.Riemann.Symmetric.compact
+torus_slope	Canonical.slope_zeros	ClassificationStatement.torus_slope -> PolarHeat.Canonical.slope_zeros
+transport_ratios	Riemann.Restricted.transport_ratios	ClassificationStatement.transport_ratios -> PolarHeat.Riemann.Restricted.transport_ratios
+triality	Enlarged.triality	ClassificationStatement.triality -> PolarHeat.Enlarged.triality
+universal	Riemann.Restricted.universal	ClassificationStatement.universal -> PolarHeat.Riemann.Restricted.universal
+universal_product	Riemann.Symmetric.universal_at	ClassificationStatement.universal_product -> PolarHeat.Riemann.Symmetric.universal_at
+varadhan	Riemann.Symmetric.varadhan	ClassificationStatement.varadhan -> PolarHeat.Riemann.Symmetric.varadhan
+walk	Riemann.Symmetric.canonical_iff	ClassificationStatement.walk -> PolarHeat.Riemann.Symmetric.canonical_iff
+wall_multiplicity	Riemann.Restricted.routes_on_wall	ClassificationStatement.wall_multiplicity -> PolarHeat.Riemann.Restricted.routes_on_wall
+wall_multiplicity	Riemann.Restricted.wall_diverges	ClassificationStatement.wall_multiplicity -> PolarHeat.Riemann.Restricted.wall_diverges
+wall_terms	Chamber.individual	ClassificationStatement.wall_terms -> PolarHeat.Chamber.individual
+wall_terms	Chamber.root_integrable	ClassificationStatement.wall_terms -> PolarHeat.Chamber.root_integrable
+wall_terms	Chamber.root_sum	ClassificationStatement.wall_terms -> PolarHeat.Chamber.root_sum
+weight_triangle	Riemann.Restricted.weight_triangle	ClassificationStatement.weight_triangle -> PolarHeat.Riemann.Restricted.weight_triangle
+whole_face	Riemann.Restricted.whole_face	ClassificationStatement.whole_face -> PolarHeat.Riemann.Restricted.whole_face

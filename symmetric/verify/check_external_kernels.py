@@ -37,6 +37,10 @@ CONTROLS = (
     "ClassificationStatement.from_roots",
     "ClassificationStatement.face_expansion",
     "ClassificationStatement.cancellation",
+    "ClassificationStatement.from_face",
+    "ClassificationStatement.from_cancellation",
+    "ClassificationStatement.oriented_limit",
+    "ClassificationStatement.component_tests",
 )
 ALLOWED = set(AXIOMS.split(", "))
 EXE = ".exe" if os.name == "nt" else ""
@@ -105,7 +109,7 @@ def compile_module(source: Path, env: dict[str, str]) -> str:
          str(source)], cwd=LEAN, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         encoding="utf-8")
     report = result.stdout
-    if result.returncode or re.search(r"\b(?:warning|error):", report):
+    if result.returncode or re.search(r"\b(?:warning|error)(?:\([^)]*\))?:", report):
         raise SystemExit(f"Cannot build {source.name}\n{report}")
     return report
 
@@ -282,6 +286,8 @@ def main() -> None:
     parser.add_argument("--tools", type=Path, required=True, help="parent of the three tool trees")
     parser.add_argument("--output", type=Path, required=True, help="new working directory")
     parser.add_argument("--jobs", type=int, default=4, help="Nanoda threads")
+    parser.add_argument("--sequential", action="store_true",
+                        help="run fresh replays before export and Nanoda to limit peak memory")
     args = parser.parse_args()
     require(args.jobs > 0, "Expected a positive thread count")
     tools, out = args.tools.resolve(), args.output.resolve()
@@ -292,11 +298,19 @@ def main() -> None:
     (out / "readers").mkdir()
     env = environment(out / "readers")
     modules, names = build_readers(out, env)
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        other = pool.submit(replay, tools, out, env, names)
+
+    def independent() -> None:
         data, total = export(tools, out, env, modules)
         nanoda(tools, out, data, total, names, args.jobs)
-        other.result()
+
+    if args.sequential:
+        replay(tools, out, env, names)
+        independent()
+    else:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            other = pool.submit(replay, tools, out, env, names)
+            independent()
+            other.result()
     print("All three kernel checks passed.")
 
 

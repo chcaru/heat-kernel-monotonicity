@@ -52,7 +52,8 @@ end StatementAudit
 
 /- Check old conditional statements as positive controls. The intermediate
 unconditional readers quantify over the geometric table in their conclusion.
-The outer readers do not even refer to that presentation. -/
+The outer readers avoid it. The general heat tests and the Grassmannian
+calculation also avoid any assumptions on point symmetries. -/
 run_cmd do
   let env ← getEnv
   let common := [``PolarHeat.MetricRoots, ``PolarHeat.BlockInputs, ``PolarHeat.CoverInputs,
@@ -60,9 +61,26 @@ run_cmd do
   let full := [``PolarHeat.SymmetricInputs, ``PolarHeat.SliceInputs] ++ common
   let old := ``PolarHeat.Background :: full
   let table := [``PolarHeat.Cartan, ``PolarHeat.Riemann.Restricted]
+  let excluded := [``PolarHeat.Riemann.Symmetric] ++ table ++ old
+  let bare := ``PolarHeat.Riemann.TensorIsometry.Symmetries :: excluded
+  let point := [``PolarHeat.Riemann.Levi.PointHeat, ``PolarHeat.Riemann.ProbabilityVolume]
+  let jets := ``PolarHeat.Riemann.TestJet :: point
+  let kernel := ``PolarHeat.Riemann.HeatKernel :: point
+  let roots := [``PolarHeat.Riemann.TensorIsometry.Symmetries,
+    ``PolarHeat.Riemann.CurvatureData, ``PolarHeat.Riemann.correction] ++ point
+  let frames := [``PolarHeat.ThreePlane.Framed]
   for (n, required, forbidden) in [
-      (``ClassificationStatement.from_roots, [], table ++ old),
-      (``ClassificationStatement.from_lattice, [], table ++ old),
+      (``ClassificationStatement.from_roots,
+        ``PolarHeat.Riemann.ProductMetric.RootList :: point, excluded),
+      (``ClassificationStatement.from_lattice, [``PolarHeat.FlatBlocks.StandardSum], excluded),
+      (``ClassificationStatement.from_face, ``PolarHeat.Riemann.offError :: roots, excluded),
+      (``ClassificationStatement.from_cancellation, roots, excluded),
+      (``ClassificationStatement.oriented_unit, frames, bare),
+      (``ClassificationStatement.oriented_limit, frames ++ point, bare),
+      (``ClassificationStatement.compact_kernel, kernel, bare),
+      (``ClassificationStatement.compact_tests, jets, bare),
+      (``ClassificationStatement.component_kernel, kernel, bare),
+      (``ClassificationStatement.component_tests, jets, bare),
       (``ClassificationStatement.general, table, old),
       (``ClassificationStatement.excluded, table, old),
       (``ClassificationStatement.general_conditional, full, []),
@@ -72,3 +90,37 @@ run_cmd do
       unless seen.contains k do throwError "{n} no longer detects control {k}"
     for k in forbidden do
       if seen.contains k then throwError "{n} mentions {k} in its statement closure"
+
+/- Record references in the actual proof and definition bodies once per
+declaration. The verifier can then follow any of the 189 reader proofs,
+including paths that cross helper definitions or private declarations.
+Do not add edges for the declaration's type. -/
+run_cmd do
+  let env ← getEnv
+  let mut localNames : NameSet := {}
+  let mut repeated := 0
+  let mut thms := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`PolarHeat).isPrefixOf mod || mod == `ClassificationStatement then
+      for c in data.constants do
+        if let .thmInfo a := c then
+          thms := thms + 1
+          let some (.thmInfo b) := env.checked.get.find? c.name
+            | throwError "theorem missing from environment {c.name}"
+          unless a.type == b.type && a.value == b.value do
+            throwError "conflicting theorem entry {c.name} in {mod}"
+        if localNames.contains c.name then
+          unless c matches .thmInfo _ do throwError "duplicate non-theorem {c.name}"
+          repeated := repeated + 1
+        localNames := localNames.insert c.name
+  IO.println s!"theorem entries\t{thms}\trepeated\t{repeated}"
+  for n in localNames.toList do
+    let some c := env.checked.get.find? n | throwError "unknown kernel constant {n}"
+    let some body := (match c with
+      | .thmInfo d => some d.value
+      | .defnInfo d => some d.value
+      | .opaqueInfo d => some d.value
+      | _ => none) | continue
+    let refs := body.getUsedConstants.filter (fun k => localNames.contains k)
+    let tag := if c matches .thmInfo _ then "proof" else "value"
+    IO.println (String.intercalate "\t" (["uses", tag, n.toString] ++ refs.toList.map toString))
