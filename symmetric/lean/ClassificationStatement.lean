@@ -2003,6 +2003,65 @@ theorem exceptional_examples :
 
 end ExceptionalExamples
 
+section MetricConventions
+
+open Riemann Bundle Manifold MeasureTheory
+open scoped Manifold ContDiff
+
+/-- Multiplying every distance by c scales heat time by c squared.
+Both kernels are relative to probability volume. -/
+theorem scaling {Y : Type} [MetricSpace Y] [CompactSpace Y]
+    {K : ℝ → X → X → ℝ} {L : ℝ → Y → Y → ℝ}
+    (e : X ≃ₜ Y) {c : ℝ} (hc : 0 < c) (hd : ∀ x y, dist (e x) (e y) = c * dist x y)
+    (k : Canonical K) (l : Canonical L) :
+    (∀ t, 0 < t → ∀ x y, K t x y = L (c^2*t) (e x) (e y)) ∧
+    (∀ t, 0 < t → (Good K t ↔ Good L (c^2*t))) ∧
+    (Strict K ↔ Strict L) ∧ (FixedRise K ↔ FixedRise L) :=
+  Walk.Rescales.compare ⟨hc,hd⟩ k l
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} {K : ℝ → X → X → ℝ} (k : HeatKernel V μ K)
+include k
+
+/-- All tests can be based at one arbitrary pole. A bad time admits a
+strictly rising open subinterval. A fixed late rise gives one geodesic
+and endpoint, with a neighborhood that may depend on the time. -/
+theorem prescribed_pole (s : Symmetric V X) (o : X) :
+    (∀ t, Good K t ↔ 0 < t ∧ ∀ γ : ℝ → X, γ 0 = o → Segment γ →
+      AntitoneOn (fun u => K t o (γ u)) (Set.Icc (0:ℝ) 1)) ∧
+    (Strict K ↔ ∀ t : ℝ, 0 < t → ∀ γ : ℝ → X, γ 0 = o → Segment γ → 0 < dist o (γ 1) →
+      StrictAntiOn (fun u => K t o (γ u)) (Set.Icc (0:ℝ) 1)) ∧
+    (∀ t, 0 < t → ¬Good K t →
+      ∃ γ : ℝ → X, γ 0 = o ∧ Geodesic (dist o (γ 1)) γ ∧ Segment γ ∧ 0 < dist o (γ 1) ∧
+        ∃ l r : ℝ, 0 < l ∧ l < r ∧ r < 1 ∧ ∀ u ∈ Set.Ioo l r,
+          ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun a => K t o (γ a)) d u) ∧
+    (FixedRise K →
+      ∃ γ : ℝ → X, γ 0 = o ∧ Geodesic (dist o (γ 1)) γ ∧ Segment γ ∧ 0 < dist o (γ 1) ∧
+        ∃ T > (0:ℝ), ∀ t ≥ T, ∀ᶠ u in 𝓝 (1:ℝ),
+          ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun a => K t o (γ a)) d u) :=
+  ⟨s.good_at k o,s.strict_at k o,fun _ => s.interval_at k o,s.rise_at k o⟩
+
+variable [IsManifold 𝓘(ℝ,V) ∞ X] [IsRiemannianManifold 𝓘(ℝ,V) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [CompactSpace X]
+
+/-- Appendix B. The first-order formula, uniform convergence for continuous
+data, and both limits recovering the heat kernel on a compact homogeneous
+manifold. The action is classical evolution with the given initial data. -/
+theorem Gaussian_normalization (h : ∀ x y : X, ∃ e : X ≃ᵢ X, e x = y) :
+    (∀ f : X → ℝ, Twice V f → ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ s : ℝ, 0 ≤ s → ∀ p,
+        |Walk.step μ t (action μ K f s) p - action μ K f s p -
+          t * laplacian V (action μ K f s) p| ≤ t*ε) ∧
+    (∀ f : X → ℝ, Continuous f → ∀ t : ℝ, 0 < t → ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ n in atTop, ∀ p, |Walk.walk μ t n f p - action μ K f t p| < ε) ∧
+    Walk.Limit μ K ∧ Canonical K :=
+  ⟨fun _ hf _ => k.walk_generator h hf,fun _ hf _ ht _ => k.walk_uniform h hf ht,
+    k.walk_recovery h⟩
+
+end MetricConventions
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2087,6 +2146,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms scaling
+#print axioms prescribed_pole
+#print axioms Gaussian_normalization
 #print axioms exceptional_examples
 #print axioms spin_examples
 #print axioms even_forms

@@ -925,3 +925,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Seven.forms
 #print axioms PolarHeat.Seven.adjoint_size
 #print axioms PolarHeat.Seven.both
+#print axioms PolarHeat.Walk.Rescales.compare
+#print axioms PolarHeat.Riemann.Symmetric.good_at
+#print axioms PolarHeat.Riemann.Symmetric.strict_at
+#print axioms PolarHeat.Riemann.Symmetric.interval_at
+#print axioms PolarHeat.Riemann.Symmetric.rise_at
+#print axioms PolarHeat.Geometry.Normalized.approx_quadratic
+#print axioms PolarHeat.Riemann.HeatKernel.homogeneous_estimate
+#print axioms PolarHeat.Riemann.HeatKernel.walk_uniform
+#print axioms PolarHeat.Riemann.HeatKernel.walk_recovery
+#print axioms PolarHeat.Riemann.HeatKernel.walk_generator
+#print axioms PolarHeat.Riemann.HeatKernel.action_derivative
