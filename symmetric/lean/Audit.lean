@@ -1139,3 +1139,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Affine.global_order
 #print axioms PolarHeat.Riemann.Affine.table_order
 #print axioms PolarHeat.Riemann.Affine.torus_order
+#print axioms PolarHeat.Riemann.TensorIsometry.manifold_order
+#print axioms PolarHeat.Riemann.TensorIsometry.lattice_order
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.involutive
+#print axioms PolarHeat.Riemann.TensorIsometry.iff_symmetric
+#print axioms PolarHeat.Riemann.TensorIsometry.metric

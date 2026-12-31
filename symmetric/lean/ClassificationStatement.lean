@@ -1,6 +1,6 @@
 /-
-Reader statements for paper 03. Start with point_classification, point_irreducible
-and point_torus. The conditional reductions are kept separately
+Reader statements for paper 03. Start with from_tensor and from_lattice.
+The conditional reductions are kept separately
 for readers following the stages of the proof.
 -/
 import PolarHeat
@@ -41,6 +41,47 @@ See PaperClaims for the quantification over all isometric symmetric realizations
 including existence, and PaperQuantifiers for the complete geodesic. -/
 theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
     Riemann.TorusClaim V L := Riemann.torus_all L
+
+section Tensor
+open Bundle Manifold Riemann Riemann.TensorIsometry Riemann.ProductMetric FlatBlocks
+open scoped Manifold ContDiff RealInnerProductSpace
+
+variable {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [ConnectedSpace Y]
+    [ChartedSpace V Y] [IsManifold 𝓘(ℝ,V) ∞ Y]
+    [RiemannianBundle (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorems 1.1, 1.2 and 12.1. Only a smooth metric tensor and the point
+symmetries are supplied. The distance and heat evolution are constructed. -/
+theorem from_tensor (r : ∀ x : Y, ∃ f : Diffeomorph 𝓘(ℝ,V) 𝓘(ℝ,V) Y Y ∞, f x = x ∧
+    (∀ y, ∀ v w : TangentSpace 𝓘(ℝ,V) y,
+      ⟪mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y v,mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y w⟫ = ⟪v,w⟫) ∧
+    ∀ v : TangentSpace 𝓘(ℝ,V) x, mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f x v = -v)
+    (o : Y) :
+    letI := intrinsic V Y
+    (∀ x y : Y, edist x y = riemannianEDist 𝓘(ℝ,V) x y) ∧
+    ForSource V o (fun u => Affine.Classification V o u (ProductList V Y) ∧
+      (CoverCriterion.CompactIrreducible V Y → ¬ProductList V Y → Affine.Fixed V o u)) ∧
+    (CoverCriterion.CompactIrreducible V Y → HasCoordinates V Y ∧
+      ForSource V o (fun u =>
+        ∀ {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+          {ι : Type} [Fintype ι] {Q : ι → PDE.Factor F} {L : Submodule ℤ F},
+          Restricted V Y Q L → ∀ c : Cartan Q, Affine.Classification V o u (c.Listed L) ∧
+            (¬c.Listed L → Affine.Fixed V o u))) :=
+  TensorIsometry.manifold_order r o
+
+/-- Theorem 1.3 on the metric quotient by a full lattice, including construction
+of a smooth Riemannian realization with exactly the quotient distance. -/
+theorem from_lattice (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
+    ∃ (_ : ChartedSpace V (Flat L)) (_ : IsManifold 𝓘(ℝ,V) ∞ (Flat L))
+      (_ : RiemannianBundle (fun x : Flat L => TangentSpace 𝓘(ℝ,V) x))
+      (_ : IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : Flat L => TangentSpace 𝓘(ℝ,V) x)),
+      IsRiemannianManifold 𝓘(ℝ,V) (Flat L) ∧ Symmetries V (Flat L) ∧
+        ∀ o : Flat L, ForSource V o (fun u => Affine.Classification V o u (StandardSum L) ∧
+          (¬StandardSum L → Affine.Fixed V o u)) :=
+  TensorIsometry.lattice_order L
+
+end Tensor
 
 section PointMass
 open Bundle Manifold Riemann MeasureTheory
@@ -2982,6 +3023,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms from_tensor
+#print axioms from_lattice
 #print axioms geodesic_equation
 #print axioms minimizing
 #print axioms least_classification

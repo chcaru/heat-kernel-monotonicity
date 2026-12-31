@@ -3618,3 +3618,10 @@ import PolarHeat.LeastLengthAlternative
 import PolarHeat.LeastLengthGlobal
 import PolarHeat.LeastLengthTable
 import PolarHeat.LeastLengthTorus
+import PolarHeat.NegativeDifferential
+import PolarHeat.InvolutiveIsometry
+import PolarHeat.TensorDiffeomorphism
+import PolarHeat.TensorSymmetries
+import PolarHeat.MetricFromTensor
+import PolarHeat.TensorManifoldOrder
+import PolarHeat.TensorTorusOrder

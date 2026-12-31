@@ -631,3 +631,8 @@ run_cmd checkPath ``Riemann.Affine.classification [``Riemann.Affine.good, ``Riem
 run_cmd checkPath ``Riemann.Affine.global_order [``Riemann.Affine.classification, ``Riemann.Affine.fixed, ``Riemann.IsolatedSymmetry.source_product]
 run_cmd checkPath ``Riemann.Affine.table_order [``Riemann.Affine.classification, ``Riemann.Affine.fixed, ``Riemann.IsolatedSymmetry.source_table]
 run_cmd checkPath ``Riemann.Affine.torus_order [``Riemann.Affine.classification, ``Riemann.Affine.fixed, ``Riemann.IsolatedSymmetry.source_torus]
+run_cmd checkPath ``Riemann.TensorIsometry.manifold_order [``Riemann.TensorIsometry.symmetric, ``Riemann.Affine.global_order, ``Riemann.Affine.table_order]
+run_cmd checkPath ``Riemann.TensorIsometry.iff_symmetric [``Riemann.IsolatedSymmetry.involutive, ``Riemann.TensorIsometry.metric, ``Riemann.Change.differential]
+run_cmd checkPath ``Riemann.IsolatedSymmetry.involutive [``Riemann.IsolatedSymmetry.local_square, ``Riemann.IsolatedSymmetry.reversed_gradient, ``LocalMetric.unique]
+run_cmd checkPath ``Riemann.TensorIsometry.lattice_order [``Riemann.Affine.torus_order, ``Riemann.torus_all]
+run_cmd checkPath ``Riemann.TensorIsometry.metric [``Riemann.TensorIsometry.backwards, ``Riemann.ProductMetric.immersion_short]
