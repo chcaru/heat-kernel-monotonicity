@@ -2,21 +2,29 @@
 
 **Geodesic heat kernel monotonicity on compact symmetric spaces**
 
-Chris Caruso · December 2026 · v1.0
+Chris Caruso · December 2026 · v2.0
 
-[Paper](https://github.com/chcaru/heat-kernel-monotonicity/releases/download/classification-v1.0/03-classification.pdf) · [Reader statements](https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/lean/ClassificationStatement.lean) · [Hypotheses](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v1.0/symmetric/HYPOTHESES.md)
+[Paper](https://github.com/chcaru/heat-kernel-monotonicity/releases/download/classification-v2.0/03-classification.pdf) · [Lean statements](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/lean/ClassificationStatement.lean) · [Reading guide](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/STATEMENTS.md) · [Claim index](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/CLAIMS.md) · [Proof map](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/MANIFOLD.md) · [Release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v2.0)
 
-Read the statements before interpreting any counts. **The flat-torus theorem is verified for arbitrary full lattices. The result for general symmetric spaces is conditional.** The geometric structures, analytic data and local face hypotheses in `symmetric/HYPOTHESES.md` are genuine mathematical obligations. The written proof in the PDF uses classical Riemannian geometry and heat analysis. The kernel checks do not establish those inputs for all manifolds or verify every line of the manuscript.
+## What to inspect first
 
-The immutable [proof and test source revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/bf5faf2205c9c0b3f59e6b1657202c01f89c7381) is `bf5faf2205c9c0b3f59e6b1657202c01f89c7381`. Use the **classification-v1.0** tag or focused source archive for the matching preprint and this guide. The numbered SU preprints and their Lean project are independent of these commands.
+Theorems 1.1–1.3 and 12.1 concern compact connected globally Riemannian symmetric spaces. Start with `from_roots` for probability volume, `from_volume` for ordinary Riemannian volume and `from_lattice` for the direct construction from an arbitrary lattice. The first two take a smooth Riemannian metric and global point symmetries. They construct the distance and the point-source heat kernel. They quantify over every solution to the stated heat equation. The [hypothesis map](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/HYPOTHESES.md) explains how the inputs of the [earlier conditional result](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) are obtained or avoided.
 
-## 1. Prepare the environment
+For Lemma 11.1 read `from_face`. The estimate controls the remainder and its first tangential derivative on a fixed interval. The three-plane calculation is in `from_cancellation`, `oriented_unit` and `oriented_limit`. The [separate Lean checks](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/ReviewClaims.lean) spell out the time conditions, metric, geometry and heat equation for the main classification.
 
-Use a fresh directory. Verify `SHA256SUMS` beside the assets using `sha256sum -c SHA256SUMS` or compare the output of PowerShell `Get-FileHash`. Unpack the focused ZIP. Start in its root, the directory containing `symmetric/` and `verify/`. The full repository at the release tag has the same paths.
+The [proof and primary test revision](https://github.com/chcaru/heat-kernel-monotonicity/tree/d88f91ad8838a7aa5eb24b8310699d0a93ff367c) is `d88f91ad8838a7aa5eb24b8310699d0a93ff367c`. Use the **classification-v2.0** tag or its focused ZIP for the matching preprint, this guide and the packaging scripts. Papers 01 and 02 have a separate build and release.
 
-The archive includes a per-file inventory in `SOURCE.json`. Run `python symmetric/verify/bundle.py --check` from its unpacked root to compare each source file. From a complete Git checkout, `python symmetric/verify/bundle.py --revision classification-v1.0 --out ../paper03-assets` regenerates the four assets in a new directory directly from committed blobs.
+## 1. Prepare a clean directory
 
-Install Git, elan, Python 3.12 and pdfLaTeX. The TeX source uses amsart, geometry, amsmath, amsthm, amssymb, mathtools, booktabs, microtype and hyperref. Use a Python virtual environment if desired. Only the document check imports PyMuPDF. The exact arithmetic audit needs SymPy.
+Download the four assets of the release together. In their directory run `sha256sum -c SHA256SUMS` or compare the three hashes with PowerShell `Get-FileHash`. Unpack `classification-v2.0-sources.zip` into a new directory. Work from the extracted folder that contains `SOURCE.json`, `symmetric/` and `verify/`. A short path helps on Windows.
+
+```text
+python symmetric/verify/bundle.py --check
+```
+
+This checks 4,033 source files, including the PDF and this guide. A second digest covers the mathematical files, tests and dependency specifications from the cited revision. For a complete Git checkout at the release tag, skip the inventory command and use the same paths below. To regenerate the four assets from committed blobs, run `python symmetric/verify/bundle.py --revision classification-v2.0 --out ../paper03-assets` in that checkout. The destination must be new. The supplementary geometry checks and the export audit in §5 belong to the release tag.
+
+Install Git, elan and Python 3.12. Use a virtual environment if desired. For the PDF check also install pdfLaTeX with amsart, geometry, amsmath, amsthm, amssymb, mathtools, booktabs, microtype, color and hyperref. The Python requirements include SymPy for the arithmetic and PyMuPDF for inspecting the document.
 
 ```text
 python -m pip install -r symmetric/verify/requirements.txt
@@ -25,37 +33,63 @@ lake exe cache get
 cd ../..
 ```
 
-The toolchain file selects Lean 4.32.2. The Lake manifest fixes mathlib at `905b95818eb32af7874a58b427f50c1711a5e96c` and records the transitive Git dependencies. Use those revisions. The ZIP includes the project sources, dependency specifications and tests. Elan, Lake and pip fetch external dependencies. No local build cache is distributed. The initial build requires several GB of disk and RAM. To limit concurrent builds set `LEAN_NUM_THREADS` in the environment, for example to 5.
+The toolchain file selects Lean 4.32.2. The [Lake manifest](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/lean/lake-manifest.json) fixes mathlib at `905b95818eb32af7874a58b427f50c1711a5e96c` and records the transitive dependencies. Keep the locked versions. Elan, Lake and pip fetch external dependencies. The ZIP includes the full project sources and dependency specifications without local build caches.
 
-## 2. Build and audit
+Allow several hours for the first build. The independent replays need additional time and several GB of free disk space. To limit concurrent work, set `LEAN_NUM_THREADS=1` in the environment before running Lake or the Python drivers. In PowerShell use `$env:LEAN_NUM_THREADS = "1"`. Run the checks in order on a machine with adequate memory.
+
+## 2. Build, audit and replay
 
 ```text
-python -X utf8 symmetric/verify/check.py --fresh
+python -X utf8 -u symmetric/verify/check.py --fresh
 ```
 
-The script checks the import inventory, scans for proof bypasses, builds the project, runs the axiom walk, checks the three reader statements and 20 transitive dependencies, runs the exact scripts and requests an empty-environment Lean replay. Omit `--fresh` to skip that last replay. To run only the Lean steps, change to `symmetric/lean` and run
+Expect the last line `Paper 03 checks passed.` The driver checks the source and import inventory, builds the project, audits the declarations and their dependencies, runs the tests below and replays the imports of `PolarHeat` with Lean's kernel in a fresh environment. Omit `--fresh` to skip that last replay. Section 4 replays the reader module too.
+
+| Check | Expected result |
+| --- | --- |
+| Project inventory, including the umbrella | 3,998 modules, 24,865 declarations, 18,968 theorem entries |
+| Axiom walk from the project | 101,700 reachable constants, only `propext`, `Classical.choice` and `Quot.sound` |
+| Individual axiom checks | 1,320 project declarations and 196 reader theorems |
+| [Statement inventory](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/statement-scope.tsv) | 1,679 rows for 17 public statements, 98 [source hashes](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/statement-sources.sha256) |
+| [Compiled proof routes](https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/reader-routes.tsv) | 415 direct references and 150 selected longer paths from the reader theorems |
+| Additional dependency checks | 3,470 distinct verified dependencies in `Dependencies.lean` |
+
+The project count includes generated and private declarations. Adding the reader gives 19,166 theorem entries with 19,035 distinct names. The traversal checks that the repeated entries agree in both type and proof. These figures describe the compiled project. They do not count mathematical results.
+
+The 19 examples in `ReviewClaims.lean` include three complete proposed types, each checked by supplying the compiled theorem with all arguments exposed. In a temporary copy, changing an allowed covering degree and replacing injectivity by surjectivity must cause four specific type errors. Four further controls check detection of a changed statement reference, an omitted proof reference, a wrong repetition count and a definition allowing time zero. The older conditional statements serve as controls for the detection of extra hypotheses.
+
+After the main driver finishes, run the [30 geometry checks](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/verify/ReviewModels.lean) from `symmetric/lean`.
+
+```text
+lake env lean ../verify/ReviewModels.lean
+```
+
+They compare the curvature and Hessian formulas in charts, the product splitting criterion, the root and multiplicity data behind Table 1, the quotient fibers, the off-cut coefficient and the oriented three-plane model. In that model, changing the frame by an element of SO(3) preserves orientation. For the unit convention in the paper a rotation through angle π has length one in a single coordinate plane. The geometry checks and the checks of proposed types use the same Lean environment as the proof.
+
+To inspect the Lean stages of the main driver separately, change to `symmetric/lean` and run
 
 ```text
 lake build
 lake env lean Audit.lean
-lake env lean ClassificationStatement.lean
+lake env lean -o .lake/build/lib/lean/ClassificationStatement.olean ClassificationStatement.lean
+lake env lean ../verify/ReviewClaims.lean
+lake env lean StatementAudit.lean
 lake env lean Dependencies.lean
 lake env leanchecker --fresh --verbose PolarHeat
 ```
 
-The audit starts at **591 project modules** including the umbrella, **6,986 declarations** and **4,837 theorem entries**. Generated and private declarations are included. The walk visits 66,607 constants. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader statements and audit utilities are outside that project count. The counts measure the compiled project, including intermediate results. They do not count distinct mathematical claims.
-
-Run just the arithmetic checks from the archive root with
+The Python driver also compares the reports with the committed inventories and exercises the controls. For the arithmetic alone, run these commands from the archive root.
 
 ```text
-python verify/check_classification.py
-python verify/audit_classification.py
-python verify/check_global.py
-python symmetric/exceptional.py
-python symmetric/exceptional.py --orbits
+python -X utf8 verify/check_classification.py
+python -X utf8 verify/audit_classification.py
+python -X utf8 verify/check_global.py
+python -X utf8 symmetric/exceptional.py
+python -X utf8 symmetric/exceptional.py --orbits
+python -X utf8 symmetric/verify/cross_terms.py
 ```
 
-The first two use different constructions of the exceptional data. The second also evaluates the B₃ correction. The global program samples 30 acute triangles and 24,322 cut configurations in 9,867 weighted binary spaces, including 6,082 cases with additional nearest lifts. The last two commands compare regenerated E₆, E₇ and E₈ data with the Lean files. Finite samples cannot establish the quantified classification.
+The first two use different constructions of the exceptional data. The second also evaluates the B₃ correction. The global program tests 30 acute triangles and 24,322 cut configurations in 9,867 weighted binary spaces, including 6,082 cases with additional nearest lifts. The next two compare regenerated E₆, E₇ and E₈ data with the Lean files. The last checks the cross terms in the B₃ transport calculation. Finite tests supplement the general proofs.
 
 ## 3. Rebuild the preprint
 
@@ -63,9 +97,11 @@ The first two use different constructions of the exceptional data. The second al
 python -X utf8 symmetric/verify/paper.py
 ```
 
-The driver runs three isolated pdfLaTeX passes with shell escape disabled. It checks log diagnostics, metadata, page bounds, internal destinations, external link targets and the cited proof revision. To insist on the released bytes, add `--identical`. The reference run used pdfTeX 1.40.28 from MiKTeX 25.12, Python 3.12.10, PyMuPDF 1.27.2.3 and SymPy 1.14.0. Different TeX distributions and fonts can change the PDF bytes. The release PDF has 24 pages. Its SHA-256 is `311d11eb0f701627878d9ae3dd8df236fdecced8139abaff2ee7bd3adef5fa68`.
+The driver runs three isolated pdfLaTeX passes with shell escape disabled. It checks log diagnostics, metadata, page bounds, internal destinations, the set of external URLs and the cited proof revision. It compares the [claim index](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/CLAIMS.md) with the 16 numbered results in the release PDF and the locations of all 196 reader theorems. It does not contact the linked sites. Use `--identical` to require identical bytes. The release run used pdfTeX 1.40.28 from MiKTeX 25.12, Python 3.12.10, PyMuPDF 1.27.2.3 and SymPy 1.14.0. Other TeX installations and fonts can change the bytes.
 
-## 4. Optional independent implementations
+The release PDF has 25 pages, 134 internal links and 27 distinct external destinations. Its SHA-256 is `27ed2170b81dad40f5804b511f197e242cd4ed85eabdab3590060c8cdf1c4dfa`.
+
+## 4. Additional kernel implementations
 
 For the additional kernel implementations use Cargo, a Rust toolchain, Git and elan. Build the pinned tools in an empty sibling directory. Run these commands from the archive root, one line at a time.
 
@@ -88,9 +124,31 @@ cargo build --release --locked
 Return to the archive root. Choose an output directory that does not yet exist.
 
 ```text
-python -X utf8 -u symmetric/verify/check_external_kernels.py --tools ../heat-tools --output ../paper03-replay
+python -X utf8 -u symmetric/verify/check_external_kernels.py --tools ../heat-tools --output ../paper03-replay --jobs 2 --sequential
 ```
 
-The driver verifies the Git revisions and tracked tool sources. It expects binaries built from those sources. It compiles the reader separately, replays the complete import graph including that reader through Lean and Lean4Lean, and checks an export through Nanoda. The two full replays include unused imported material. The export instead starts with 6,991 logical roots, including seven reader declarations. It excludes two generated runtime companions and checks that no exported declaration depends on them. The recorded export has 67,346 declarations including dependencies. The Rust checker must also reject a separate copy with a deliberately ill-typed proof of `ClassificationStatement.torus`. Use `--jobs 1` for single-threaded Nanoda.
+The driver checks Git revisions and tracked tool sources. It expects binaries built from those sources. Use a new output directory on every run. With `--sequential`, the full replays finish before the export. Use `--jobs 1` to limit Nanoda to a single worker.
 
-Different kernels can share implementation assumptions. These runs test the terms and the declared dependencies. Mathematical review of the definitions, their applicability and the written proof is still necessary.
+The driver recompiles the reader separately. Lean's `leanchecker` and Lean4Lean replay the full import graph of the project and that reader, including unused imports. The recorded Lean4Lean run checked 468,370 declarations.
+
+The export through lean4export follows logical dependencies. The project and 201 reader declarations supply 25,055 entries for export after excluding 11 generated runtime companions. The exported dependency closure contains 102,740 distinct constants. The exporter checks that each excluded runtime companion has a corresponding logical definition and that none is referenced in the export. Nanoda, written in Rust, checks the exported terms. Both Lean4Lean and Nanoda must identify all 1,502 selected theorems and 14 selected definitions. Nanoda must report only the same three axioms. It must also reject each of 14 separate copies in which one specified reader proof has been replaced by its proposition.
+
+## 5. Check the exported dependencies
+
+From the archive root, after §4, run the [export audit](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/verify/audit_export.py) with ordinary Python. It reads the exported expressions directly and requires no further packages.
+
+```text
+python -X utf8 symmetric/verify/audit_export.py ../paper03-replay/HeatStatements.ndjson
+```
+
+The audit reconstructs each selected axiom closure, the statement inventories and the dependency paths. It compares a SHA-256 digest of 141,966 local references from 23,625 proof and definition bodies. For a row-by-row comparison, also capture the output of `lake env lean StatementAudit.lean` from `symmetric/lean` as UTF-8 text and pass that file to the command above with `--lean-report`.
+
+### Comparing declaration counts
+
+* Removing 131 repeated theorem entries and 11 runtime companions from the 24,865 project declarations leaves 24,723 distinct logical declarations. The 201 reader declarations bring this to 24,924.
+* From the project alone the exported expressions reach 101,689 constants, matching the project walk after removing the 11 helpers. The reader adds 201 declarations and one library theorem, `Matrix.finiteDimensional`.
+* The exporter also includes 849 further recursors for inductive types, bringing the total to 102,740. The full import replays cover additional library material.
+
+The script follows references to constants. Nanoda checks types. The script does not attempt to implement a kernel.
+
+These checks test the formal declarations. The implementations share some inputs and conventions. Assessing how the definitions correspond to the mathematics and reviewing the written arguments remain separate tasks. This AI-generated preprint has not undergone independent peer review.

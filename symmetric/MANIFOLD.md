@@ -1,6 +1,17 @@
 # Paper 03 verification ledger
 
-The public [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) has a conditional general theorem. The [current reader](lean/ClassificationStatement.lean) starts from smooth Riemannian manifolds. The two older metric reductions carry the suffix `_conditional`.
+The [v1.0 edition](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) has a conditional general theorem. The [v2.0 statements](lean/ClassificationStatement.lean) derive the general result from the smooth Riemannian tensor and point symmetries. The two earlier metric reductions carry the suffix `_conditional`.
+
+Start with [the statement guide](STATEMENTS.md) or read the [proposed types](verify/ReviewClaims.lean) from the definitions of geodesic and good time through to the final three checks. The [hypothesis map](HYPOTHESES.md) distinguishes the old inputs from the constructions discharging or avoiding them.
+
+| Public conclusion | Proof to inspect |
+| --- | --- |
+| Theorems 1.1, 1.2, 1.3 and 12.1 for each pole | [`from_roots`](lean/ClassificationStatement.lean#L60) and [`from_volume`](lean/ClassificationStatement.lean#L105) state existence and uniqueness and both directions for all solutions in the two volume conventions. The list uses [smooth products and unweighted roots](lean/PolarHeat/GeometricRootList.lean). |
+| Theorem 1.3 from a bare lattice | [`from_lattice`](lean/ClassificationStatement.lean#L197) constructs a smooth quotient, including the point in dimension zero. |
+| Lemma 11.1 and the cancellation in §12 | [`from_face`](lean/ClassificationStatement.lean#L258), [`from_cancellation`](lean/ClassificationStatement.lean#L310) and [`oriented_limit`](lean/ClassificationStatement.lean#L353). |
+| Analytic statements independent of point symmetry | [`component_tests`](lean/ClassificationStatement.lean#L398), [`ordinary_kernel`](lean/ClassificationStatement.lean#L425), [`bad_time`](lean/ClassificationStatement.lean#L445), [`component_distant`](lean/ClassificationStatement.lean#L483) and [`component_cover`](lean/ClassificationStatement.lean#L506). |
+
+The remainder of this ledger lists intermediate theorems and alternate formulations. In particular, several earlier criteria start with a metric space or a restricted presentation. Their input types differ from those of the public tensor theorems.
 
 ## Main theorems
 
@@ -83,7 +94,7 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 * [ClassificationStatement.universal](lean/ClassificationStatement.lean) constructs a compact simply connected Riemannian cover with exactly the coroot periods whenever the restricted roots span. To prove [simple connectivity](lean/PolarHeat/CorootSimplyConnected.lean), [normal interpolation](lean/PolarHeat/ShortInterpolation.lean) makes relative path classes [locally constant](lean/PolarHeat/HomotopyLocally.lean). A continuous [wall rotation](lean/PolarHeat/WallHomotopy.lean) contracts each coroot translation. The connected endpoint stabilizer [reduces arbitrary pairs of rays](lean/PolarHeat/SameRayClass.lean) to a period comparison in one flat. [CompactContraction](lean/PolarHeat/CompactContraction.lean) passes to arbitrary loops by comparing their prefixes with bounded radial lifts.
 
 * [ClassificationStatement.irreducible](lean/ClassificationStatement.lean) proves both directions of the irreducibility criterion for every restricted presentation. A metric product induces [commuting tangent summands](lean/PolarHeat/TangentSplit.lean) by first variation of squared distance and [equality in the exponential chord bound](lean/PolarHeat/ChordEquality.lean). [Connected roots](lean/PolarHeat/ConnectedSummand.lean) rule them out. Conversely, a compact simply connected cover [rules out flat directions](lean/PolarHeat/NoFlatDirections.lean) by lifting a putative open projection onto a torus. [Uniqueness up to isometry](lean/PolarHeat/UniversalIsometry.lean) identifies the cover with the coroot realization, where disconnected roots [force a nontrivial metric product](lean/PolarHeat/NonsplitConnected.lean).
-* [ManifoldReduction](lean/PolarHeat/ManifoldReduction.lean) combines the three manifold statements under the single quantified Cartan existence problem. It uses irreducibility in both directions and needs no separate covering, slice or heat assumptions.
+* [ManifoldReduction](lean/PolarHeat/ManifoldReduction.lean) combines the three manifold statements under a quantified Cartan existence premise. It uses irreducibility in both directions. [ManifoldCartanEntry](lean/PolarHeat/ManifoldCartanEntry.lean) discharges the premise.
 
 * [Realizes.diagram](lean/PolarHeat/ManifoldDiagram.lean) gives a regular positive system and an exhaustive [numbered simple-root diagram](lean/PolarHeat/BaseTypes.lean). The proof uses [integral pairings](lean/PolarHeat/CrystallographicRoots.lean), [generation including active doubles](lean/PolarHeat/SimpleGeneration.lean), [positive coordinates](lean/PolarHeat/PositiveHeights.lean) and the [length inequality](lean/PolarHeat/BranchCost.lean) for every branch of the diagram. It does not import a classification theorem.
 * The [rank-one](lean/PolarHeat/LineCoordinates.lean) and [E-series](lean/PolarHeat/IntrinsicESeries.lean) diagrams now give actual Cartan entries. In the E cases both inclusions between the signed geometric roots and the orbits of the integer transitions are proved.

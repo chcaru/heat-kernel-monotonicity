@@ -6,7 +6,9 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage{color}
+\definecolor{refblue}{rgb}{0.04,0.25,0.40}
+\usepackage[colorlinks,linkcolor=refblue,citecolor=refblue,urlcolor=refblue]{hyperref}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\dd}{\partial}
@@ -27,7 +29,7 @@
 \email{math@chriscaruso.dev}
 \subjclass[2020]{Primary 58J35, 53C35. Secondary 35K08, 22E30, 52C07}
 \keywords{Heat kernel, geodesic monotonicity, symmetric space, cut locus, restricted roots, flat torus}
-\date{December 2026, v1.0}
+\date{December 2026, v2.0}
 \thanks{OpenAI models working in Codex developed the arguments,
 wrote and revised the text, and produced the Lean proofs and
 computational checks. Section~\ref{verification} describes their scope.
@@ -50,33 +52,54 @@ lattice points forces a splitting into root lattices. For coupled quotients we
 compare shortest lifts with different short-time heat asymptotics.
 A differentiated expansion on alcove faces resolves a cancellation
 on the oriented Grassmannian of three-planes in $\mathbb R^8$.
-The accompanying Lean proofs cover the flat theorem and derive the
-general classification under explicit geometric and analytic
-hypotheses.
+We formalize the classification in Lean, starting from a smooth
+Riemannian metric and global point symmetries. The proofs construct
+the heat kernel and also verify the differentiated expansion.
 \end{abstract}
 \maketitle
 
 \section{The classification}
 
-Release heat at a point and take a snapshot a little later.
-As you trace a shortest path away from the source, must the
-temperature fall? On a circle it does, all the way to the antipode.
-In higher dimensions the contributions from several shortest paths
-can produce a rise. We ask which spaces prevent this rise and how
-many snapshots suffice to tell.
+Imagine a pulse of heat released at a point on a circle. Freeze
+the picture a little later. As you walk away from the source
+along a shortest arc, the temperature falls all the way to the
+antipode. Can it ever rise on a higher-dimensional space?
 
-Let $K_t(x)$ be the heat kernel from a pole $o$ with generator
-$\Delta$ and probability volume. We assume \emph{global} symmetry
-throughout. Say that
-\emph{geodesic decrease} holds at a time $t>0$ if
-$s\mapsto K_t(\gamma(s))$ is nonincreasing on every minimizing
-geodesic segment starting at $o$. Call such a time good.
+A flat two-torus illustrates the issue. Unroll it onto a plane and
+the single source becomes a lattice of sources. Walking away
+from the nearest source can bring you closer to several others.
+Their combined effect can reverse the temperature gradient even
+before your path stops being shortest. We ask which geometries
+prevent this reversal and how many snapshots it takes to tell.
+
+Throughout the classification, symmetry means \emph{global}
+symmetry. At each point there is an isometry fixing that point
+and inducing minus the identity on the tangent space.
+We work on smooth Riemannian manifolds without boundary.
+Write $K_t(x)$ for the heat kernel with pole $o$, generator
+$\Delta$ and probability volume. Using ordinary Riemannian
+volume divides $K_t$ by the total volume and preserves every
+comparison. Call $t>0$ \emph{good} if $s\mapsto K_t(\gamma(s))$
+is nonincreasing on every minimizing geodesic segment starting
+at $o$. We call this property \emph{geodesic decrease}.
 Homogeneity makes the choice of pole immaterial.
 
+Alonso-Or\'an, Chamizo, Mart\'inez and Mas proved monotonicity
+on spheres and at poles of compact connected hypersurfaces of
+revolution \cite{ACMM}. Nowak, Sj\"ogren and Szarek proved strict radial
+decrease on compact rank-one symmetric spaces \cite{NSS}.
+Burchard and Mart\'inez \cite[Theorem~2.1]{BM} found the triangular
+two-torus example and classified flat two-tori with decrease along
+an unbounded sequence of times. They also proved rigidity for
+metrics on the two-sphere under the same hypothesis
+\cite[Theorem~1.3]{BM2}. For our symmetric spaces, good times
+tending to zero already suffice.
+
+\newpage
 \begin{theorem}\label{global}
 On a compact connected symmetric space the following are equivalent.
 \begin{enumerate}
-\item Geodesic decrease holds along an unbounded sequence of times.
+\item Geodesic decrease holds along a sequence of times tending to infinity.
 \item At every positive time the kernel decreases strictly along
 each nonconstant minimizing segment from the pole.
 \item The space is a Riemannian product of independently scaled factors
@@ -92,17 +115,10 @@ flat tori of $D_4=\{z\in\Z^4:\sum z_i\in2\Z\}$.
 \end{theorem}
 
 The empty product denotes the one-point space.
-Burchard and Mart\'inez \cite[Theorem~2.1]{BM} found the triangular
-two-torus example and classified flat two-tori with decrease along
-an unbounded sequence of times. They also proved rigidity for
-metrics on the two-sphere under that time hypothesis
-\cite[Theorem~1.3]{BM2}. Here an infinite set of good times
-suffices, even if its only accumulation point is zero.
-
-For the proof we first show that (1)--(3) are equivalent.
+We first prove the equivalence of (1)--(3).
 Theorem~\ref{finiteness} below supplies the remaining implication
 from (4). On each excluded space the good times form a finite
-set. At every other time the derivative is positive on some open
+set. At every other positive time the derivative is positive on some open
 interval of a minimizing segment, by smoothness and the mean value
 theorem. A separate construction \cite{I} gives a singleton set of
 good times on three identical spheres of dimension at least two
@@ -145,7 +161,7 @@ spaces without any change for the restricted root multiplicities.
 
 \begin{theorem}\label{main}
 In the irreducible compact-type case, Table~\ref{list} is exact.
-Each excluded form has a single minimizing segment with positive
+Each excluded form has a fixed minimizing segment with positive
 outgoing endpoint derivative at every sufficiently large time.
 \end{theorem}
 
@@ -216,7 +232,8 @@ a common metric scale, which merely rescales heat time. Put
 \]
 On the simply connected space the affine Weyl group is
 $W\ltimes Q^\vee$, with $W$ the finite Weyl group. In the reduced
-case the possible global symmetric forms correspond to subgroups
+case, with the flat coordinates fixed, the possible period lattices
+of global symmetric forms correspond to subgroups
 of $P^\vee/Q^\vee$, acting by central translations on the flat.
 For $BC_r$ the two lattices coincide. These statements concern
 globally symmetric spaces. See \cite[Sections 3--5]{Y2} for the
@@ -240,10 +257,11 @@ cut is the highest-root wall. The nonzero central representatives in
 that alcove are exactly the indicated vertices, and distances there
 to them are Euclidean \cite[Theorem 4.1]{Y2}. Equivalently the
 affine reflections fold $V$ to the alcove, shortening distance to
-zero across the outer wall. Each extra coset has its nearest
-representative to a point in the alcove at its own alcove vertex,
-by folding toward that point. This last argument gives the same
-description for a flat torus.
+zero across the outer wall. For each extra coset, folding toward the chosen point shows that
+the coset's alcove vertex is a nearest representative. Others can
+tie with it on the walls. The folding argument applies also to a
+flat torus with $Q^\vee\subseteq\La\subseteq P^\vee$ for the
+given root system. Section~\ref{torus} treats arbitrary lattices.
 
 The restriction of the pole kernel is $W$-invariant and $\La$-periodic.
 Here the invariant subspace is taken for the connected isotropy
@@ -352,7 +370,7 @@ side before passing to large heat time.
 Let $D$ be a fixed linear combination of spatial derivatives of
 finite order at finitely many fixed points of a compact manifold.
 If $D K_t=0$ along an unbounded sequence of times or along a
-sequence accumulating in $(0,\infty)$, it vanishes identically.
+sequence of distinct times accumulating in $(0,\infty)$, it vanishes identically.
 Otherwise, if it is nontrivial, its sign is fixed and strict
 for all sufficiently large times.
 \end{lemma}
@@ -831,9 +849,10 @@ coefficient determines the sign for all sufficiently small $t$,
 by Gaussian summability and discreteness.
 
 \begin{lemma}\label{triangle}
-Suppose geodesic decrease holds at infinitely many times. If exactly
-three lattice points are nearest to their circumcenter in their
-affine plane, and the triangle is acute, it is equilateral.
+Suppose geodesic decrease holds at infinitely many distinct times.
+Let $q$ be the circumcenter of an acute triangle of lattice points
+in their affine plane. If $N(q)$ consists of exactly its three
+vertices, the triangle is equilateral.
 \end{lemma}
 \begin{proof}
 At the circumcenter $q$, the gradient projected onto the plane must
@@ -848,7 +867,8 @@ an orthogonal summand of $\La$, which up to scale is an orthogonal
 sum of simply laced root lattices.
 \end{lemma}
 \begin{proof}
-Scale the shortest length to one. Take a unit lattice vector $v$
+In dimension zero use the empty sum. Otherwise scale the shortest
+length to one. Take a unit lattice vector $v$
 and a lattice vector $w$ with $L=|w|^2\ge1$ and
 $0<c=\ip{v}{w}\le1/2$. The triangle $0,v,w$ is acute and has
 circumcenter
@@ -926,17 +946,24 @@ The universal Riemannian cover is
 where $V_0$ is Euclidean and the $X_i$ are simply connected
 irreducible spaces of compact type. We use the standard global
 description of symmetric spaces \cite{B,Hel,Y2}.
-For clarity, the connected transvection group on the cover
-normalizes the deck group since symmetries descend, and hence
-centralizes that discrete group. Transvections act independently
-and transitively in each de Rham factor. Commuting with them forces
-a deck map to act separately on the factors, by a translation on
-$V_0$ and an element of the finite symmetric-space center on each
-$X_i$. Noncompact-type factors cannot occur, since their centers
-are trivial and the quotient is compact. On a compact factor a
-commuting map is determined by the image of the pole, a point fixed
-by the isotropy of the transvection group. These are the central
-points in the alcove used in Section~\ref{polar}.
+Here is why the covering group has the form we need. A point
+symmetry downstairs lifts to the symmetry about any chosen lift
+of its center, by the lifting criterion and the derivative at that
+lift. Thus the transvection group upstairs normalizes the deck
+group. Since it is connected, conjugation fixes each element of
+this discrete group. Transvections act independently and transitively
+in the de Rham factors. A map commuting with them acts separately
+on the factors, since changing one input by a transvection leaves
+all other output coordinates fixed. On $V_0$ it is a translation.
+On each other factor it is determined by the image of the pole,
+which is fixed by the isotropy of the transvection group.
+An irreducible factor of noncompact type would have just one such
+point. Indeed the exponential at the pole is a diffeomorphism and
+the isotropy representation has no fixed vector other than zero.
+The quotient would then project onto this noncompact factor,
+contradicting compactness. On a compact factor the fixed points
+make up the finite symmetric-space center, with representatives
+in the alcove as in Section~\ref{polar}.
 
 Use the product of maximal flats, with physical inner products
 including the individual metric scales. Roots as vectors always
@@ -975,6 +1002,12 @@ for each fixed order $j$ and each $\eta>0$,
  \qquad (0<t<t_\eta)
 \end{equation}
 uniformly in $a,y$, with $t_\eta$ also depending on $j$.
+For points in different components read the bound as zero. The
+kernel vanishes there. There are finitely many components since
+they are open and the manifold is compact. Thus we may work in
+one component at a time and take the smallest resulting threshold.
+The constant change in normalization is absorbed by decreasing
+the slack in $\eta$.
 For order zero this is the upper half of the uniform logarithmic
 estimate \cite[Eq.~(1)]{N}, with the heat time adjusted to our
 generator. Each fixed derivative also has a crude uniform bound
@@ -1000,11 +1033,28 @@ and $|d(a,y_i)^2-d(a,y)^2|<\eta/4$ for small $t$. The remaining
 slack absorbs the constant. Polarization and the lower derivative
 orders give \eqref{distant} in the metric norm.
 
-For a finite Riemannian covering, with probability volume on both
-spaces, the downstairs kernel lifts to the average of the kernels
-from all lifts of the pole. This follows by integrating against
-lifted functions and using uniqueness of heat flow. In the estimates
-below this common factor cancels.
+\subsection*{The factor in a covering sum}
+Let $p:\widehat M\to M$ be a finite Riemannian covering of compact
+manifolds. Use probability volume on each space, and write $V_M$
+and $V_{\widehat M}$ for their ordinary Riemannian volumes. Then
+\begin{equation}\label{covering}
+ K_t(a,p x)=\frac{V_M}{V_{\widehat M}}
+             \sum_{b\in p^{-1}(a)}\widehat K_t(b,x).
+\end{equation}
+Both sides solve the heat equation upstairs because $p$ is a local
+isometry. Test the left side against a smooth function $f$ upstairs.
+Integration on the sheets gives the integral downstairs against
+$y\mapsto\sum_{p x=y}f(x)$, times $V_M/V_{\widehat M}$. As $t$
+tends to zero this gives the same initial measure as the right
+side. Uniqueness proves \eqref{covering}.
+
+The factor equals the reciprocal of the sheet number if that
+number is constant, as it is for the connected bases used below.
+Conversely, if the simple average works for every pole at one
+positive time, integrating both expressions upstairs gives
+$|p^{-1}(a)|V_M/V_{\widehat M}=1$ for every $a$. This explains
+the qualification for disconnected bases. In our comparisons
+the common positive factor cancels.
 
 \begin{lemma}\label{midpoint}
 Suppose $z\in\La$ and $0,z$ are the only lattice points nearest
@@ -1083,7 +1133,7 @@ below.
 
 \begin{lemma}\label{cutasy}
 On a compact manifold let $k_t(y)$ be the heat kernel from $a$,
-$D=d(a,y)>0$, and $c(s)$ a smooth curve through $y$ with velocity
+$0<D=d(a,y)<\infty$, and $c(s)$ a smooth curve through $y$ with velocity
 $v$. If $d(a,c(s))^2/2$ is differentiable at zero with derivative
 $B$, then
 \begin{equation}\label{derivative}
@@ -1186,24 +1236,13 @@ For $w\in H$ minimal modulo $Q$ we claim
 \begin{equation}\label{Hbounds}
  2\ip{z}{w}\le|w|^2,\qquad 2\ip{\xi}{w}\le|w|^2.
 \end{equation}
-The first follows from $z-w\notin H$. For the second only
-$\ip{\alpha}{w}=1$ needs consideration, and then we need
-$|w|^2\ge2A$. If $\alpha$ belongs to a spherical factor, any word
-of $H$ active there must flip at least one other sphere of that
-radius. Indeed the edges of equal-radius pair flips generate even
-parity on each connected component, and a single flip anywhere in
-that component would make a single flip available here. Both
-antipodal displacements have squared length $A$.
-
-Otherwise the component of $w$ in this factor belongs to a proper
-subgroup of its center available on that factor alone. The only
-higher-rank possibilities with a nonzero proper subgroup are
-$A_{n-1}$ and $D_r$ ($r\ge4$). Normalize long roots temporarily
-to squared length two, so $2A=1$ in that factor. In type $A$ the
-first and last vertices generate the full center. All other nonzero
-central vertices have squared length $j(n-j)/n\ge1$. In type $D$
-the corresponding lengths squared are $1,r/4,r/4$. This proves
-\eqref{Hbounds} in the original scale as well.
+Indeed $z'=2\xi-z$ lies in $\La\setminus H$, since
+$2\xi=\alpha^\vee\in Q\subseteq H$. It has length $|z|$ by
+$\ip{\xi}{z}=|\xi|^2$. Consequently both $z$ and $z'$ are shortest
+outside $H$. Subtracting $w$ from either leaves a vector outside
+$H$. Expanding $|z-w|^2\ge|z|^2$ gives the first bound.
+Averaging it with the corresponding bound for $z'$ gives the
+second, since $(z+z')/2=\xi$.
 
 It follows that $2\ip{x}{w}\le|w|^2$ also for these representatives.
 At equality both inequalities in \eqref{Hbounds} are equalities,
@@ -1322,7 +1361,7 @@ strict decrease at every positive time. By the product property
 \end{proof}
 
 \begin{corollary}\label{maxflat}
-If a compact symmetric space has geodesic decrease at an unbounded
+If a compact connected symmetric space has geodesic decrease at an unbounded
 sequence of times, its maximal flats with their intrinsic heat
 kernels have strict decrease at every time. The converse fails.
 \end{corollary}
@@ -1377,7 +1416,10 @@ On the line above, with a constant $C>0$ independent of $s$,
  \left(\frac{\pi\gamma q_s}{\sin(\pi\gamma q_s)}\right)^{k_\gamma}
  \big(1+t b(s)+O(t^2)\big),
 \end{equation}
-with a $C^1$ remainder inside the parentheses. Put
+where $b$ is smooth. On a sufficiently short closed interval
+about zero, the remainder inside the parentheses and its first
+$s$ derivative are both bounded by a common constant times $t^2$
+for all sufficiently small $t>0$. Put
 $F(x)=\prod_{\gamma\notin S_0,\ \gamma>0}(\gamma x)^{k_\gamma}$
 near $q$. Then
 \begin{equation}\label{bprime}
@@ -1444,8 +1486,10 @@ $s$ derivative are bounded by $O(t^2)P U_t(q_s)+O(e^{-c/t})$.
 Here is the error argument. Differentiate the integral with
 $\epsilon t$ replaced by $\tau$ and integrate from $0$ to
 $\epsilon t$. Weighted integration by parts gives the displayed
-residual and cutoff terms only. There is no internal boundary
-contribution. On the cutoff annulus the Gaussian and its derivatives
+residual and cutoff terms only. To justify this at a wall, integrate on the chambers separately.
+All the differentiated smooth factors are bounded on the compact
+support for fixed $0<\tau<t$. The normal boundary terms vanish
+because $J_0$ is zero on each internal wall. On the cutoff annulus the Gaussian and its derivatives
 are exponentially small in $1/\tau$. The compact heat kernel is
 polynomially bounded in $1/t$ there. Choosing $\epsilon$ small
 makes these errors exponentially small even after multiplication
@@ -1498,8 +1542,17 @@ Gaussian factors there.
 Odd moments vanish. The Gaussian integral with $D$ contributes
 $t^{(r+M_0)/2}$ up to a fixed constant. Taylor expansion of the smooth factors, also
 after differentiation in $s$, now gives the power
-$t^{-(N+M_1)/2}$ and leading dependence $F(q_s)/h(q_s)$, as in
-\eqref{faceexp}. For fixed $\epsilon$ one may translate the
+$t^{-(N+M_1)/2}$ and leading dependence $F(q_s)/h(q_s)$. Indeed
+$B(x_*)=\epsilon^{M_1/2}$ and $F(x_*)/F(q_s)$ depends only
+on $\epsilon$. Taking the continuous value of $h$ on the line
+gives
+\[
+ \frac{F(q_s)}{h(q_s)}
+ =\pi^{-\sum_{\gamma>0}k_\gamma}
+    \prod_{\gamma\in T}
+    \left(\frac{\pi\gamma q_s}{\sin(\pi\gamma q_s)}\right)^{k_\gamma}.
+\]
+For fixed $\epsilon$ one may translate the
 neighborhood with $x_*$, using a smooth cutoff equal to one on a
 smaller neighborhood. Moving that cutoff affects only exponentially
 small terms. The translated density is independent of $s$, so a
@@ -1577,36 +1630,48 @@ This excludes all the required cases except $B_3$ with $s_0=2m$.
 The exceptional multiplicities here are $(m,s_0)=(1,2)$ on the
 oriented Grassmannian of three-planes in $\R^8$. This is a different
 space from the spectral tie in $\R^9$. To use \eqref{bprime} we
-compute the off-cut coefficient, up to a spatial constant,
+compute the off-cut coefficient in the usual coordinate metric.
+Write $\mathcal L=\{e_i\pm e_j:i<j\}$ for the six positive long
+roots. We claim that
 \begin{equation}\label{transport}
- a_1(x)=\mathrm{const}
-    +\sum_{\gamma>0}k_\gamma(k_\gamma-1)|\gamma|^2
-             g(\gamma x),\qquad
- g(y)=\frac{\pi\cot(\pi y)}{y}-\frac1{y^2}.
+ a_1(x)=14\pi^2-\tfrac12\sum_{\gamma\in\mathcal L}g(\gamma x),
+ \qquad g(y)=\frac{\pi\cot(\pi y)}{y}-\frac1{y^2}.
 \end{equation}
-Use the limiting value at zero. For a derivation, put
-$D_1=\prod_{\gamma>0}(\pi\gamma x)^{k_\gamma}$ and $G=\sqrt J$
-inside the chamber, so $A=D_1/G$. Substituting the off-cut
-expansion in the heat equation gives the transport equation
-$(1+x\cdot\nabla)a_1=LA/A$, and
+Use the limiting value $g(0)=-\pi^2/3$. In the open alcove put
+$D_1=\prod_{\gamma>0}(\pi\gamma x)^{k_\gamma}$ and $G=\sqrt J$,
+so $A=D_1/G$. Substituting the off-cut expansion into the heat
+equation gives
 \[
- \frac{LA}{A}=\frac{\Delta D_1}{D_1}-\frac{\Delta G}{G}.
+ (1+x\cdot\nabla)a_1=\frac{LA}{A}
+     =\frac{\Delta D_1}{D_1}-\frac{\Delta G}{G}.
 \]
-In the two logarithmic differentiations the self terms are
-$k_\gamma(k_\gamma-1)|\gamma|^2$ times $(\gamma x)^{-2}$ and
-$\pi^2\csc^2(\pi\gamma x)$, respectively, up to constants.
-The sums of cross terms have zero residues on the root hyperplanes.
-Indeed the other roots pair by reflection in the wall and their
-normal logarithmic derivatives cancel there. In the trigonometric
-case the same holds on all integral translates by crystallographic
-integrality and periodicity of the cotangent. The rational cross
-sum is thus a polynomial homogeneous of degree $-2$ and vanishes.
-For $B_3$ the trigonometric sum is rational in $e^{2\pi i x_j}$
-with no poles on the complex torus, hence a Laurent polynomial.
-It is bounded along every generic purely imaginary ray since each
-cotangent is bounded there at infinity, so it is constant.
-Integrating the resulting transport equation on $[0,x]$ gives
-\eqref{transport}, since $g(y)+y g'(y)=y^{-2}-\pi^2\csc^2(\pi y)$.
+Here is a direct calculation of the cross terms. For $D_1$ take
+$p(y)=1/y$, $C=0$, and for $G$ take $p(y)=\pi\cot(\pi y)$,
+$C=\pi^2$. In both cases $p$ is odd, $p'=-p^2-C$ and
+\[
+ \Phi(a,b)=(p(a)+p(b))p(a+b)-p(a)p(b)=-C .
+\]
+For either product $U=D_1,G$, its logarithmic gradient has
+$i$th entry
+\[
+ p(x_i)+\tfrac12\sum_{j\ne i}\big(p(x_i-x_j)+p(x_i+x_j)\big).
+\]
+In $\Delta U/U=\Delta\log U+|\nabla\log U|^2$ the terms from
+individual roots give $-9C-\tfrac12\sum_{\gamma\in\mathcal L}
+p(\gamma x)^2$. Expanding the square and pairing the remaining
+terms gives
+\[
+ \sum_{i<j}\sum_{\pm}\Phi(x_i,\pm x_j)
+   +\tfrac12\sum_{\epsilon,\delta=\pm1}
+       \Phi(x_1+\epsilon x_2,-\epsilon x_2+\delta x_3)
+   =-8C .
+\]
+Thus the constant term is $-17C$. Subtract the two ratios and
+use $g(y)+y g'(y)=y^{-2}-\pi^2\csc^2(\pi y)$ on the six long
+roots. The result is $(1+x\cdot\nabla)$ applied to the right
+side of \eqref{transport}. Integrating along $[0,x]$ determines
+the bounded solution uniquely. Continuity extends the formula
+to the chamber walls off the cut.
 
 At $q=(2,1,1)/3$ with $d=(-1,1,1)$ the only roots in $S_1$ are
 $e_1+e_2,e_1+e_3$, and $S_0$ consists of $e_2-e_3$.
@@ -1623,8 +1688,12 @@ the two remaining short roots. Only long roots contribute to
 along the scaled line, \eqref{bprime} gives
 \[
  b'(0)=-\tfrac12\big(-4g'(1/3)+2g'(2/3)\big)
-       =\frac{405}{4}-\frac{27\sqrt3}{4}\pi-6\pi^2\ne0 .
+       =\frac{405}{4}-\frac{27\sqrt3}{4}\pi-6\pi^2>0 .
 \]
+For the sign it suffices to use $\pi<22/7$ and $\sqrt3<7/4$.
+Since $\ip{q}{d}=0$ and the leading amplitude has zero
+tangential derivative, \eqref{faceexp} gives
+$\lim_{t\downarrow0}t^{-1}\dd_d\log K_t(q)=b'(0)$.
 This settles the last simply connected case.
 
 \subsection*{Individual central quotients}
@@ -1643,12 +1712,10 @@ outside it. The last two columns use the usual coordinate scales.
  E_6,\ E_7,\ \text{full}&Q^\vee&4/3,\ 3/2&1
 \end{array}
 \]
-Indeed $Z>2A$ in each row. For representatives minimal modulo
-$Q^\vee$, the second bound in \eqref{Hbounds} is vacuous except
-in the third row, where the only nonzero minimal representatives
-of $H$ are signed unit vectors. The first bound is by minimality
-of $z$. Hence the same derivative vanishes at every good time and
-is nonzero for all small times.
+Indeed $Z>2A$ in each row. Both bounds in \eqref{Hbounds} follow
+by the same reflection argument since $Q^\vee\subseteq H$.
+Hence the same derivative vanishes at every good time and is
+nonzero for all sufficiently small times.
 
 For the remaining full $A_{n-1}$ quotient, $n\ge4$, use the last
 point of Section~\ref{atype} with $p=1/n$, $k=1$. It has exactly
@@ -1809,92 +1876,126 @@ nonnegative since $b+c<\pi$ and $|t_b|\le t_c$.
 
 \section{Proof coverage and reproducibility}\label{verification}
 
-The written proof uses the geometry of compact symmetric spaces
-and classical heat theory. The accompanying Lean development
-proves the full flat-torus theorem and a conditional form of the
-general classification. We describe the distinction because
-verifying an implication alone does not check that each manifold
-satisfies its hypotheses.
+The Lean development proves Theorems~\ref{global}, \ref{main},
+\ref{flat} and~\ref{finiteness}. To check their scope see the
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/lean/ClassificationStatement.lean}{file of theorem statements}.
+Its \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/STATEMENTS.md}{reading guide}
+links to the definitions used in the conclusions.
 
-\subsection*{The metric formulation}
-For a compact homogeneous space with invariant probability measure
-$\mu$, let $P_h$ be the integral operator with kernel
+\subsection*{Starting data}
+In \texttt{from\_roots}, take a compact connected Hausdorff smooth
+manifold modeled on a finite-dimensional real inner product space,
+with a smooth Riemannian metric. Supply, at every point, a global
+diffeomorphism preserving the metric tensor, fixing the point and
+acting by $-I$ on its tangent space. The proof constructs the flats, roots, periods
+and covering data from these assumptions.
+
+The distance is the infimum of Riemannian lengths. A minimizing
+segment is the restriction to $[0,1]$ of a complete geodesic
+satisfying the geodesic equation, with least length among $C^1$
+competitors between its endpoints. The proof also identifies the
+metric description by proportional distances on subintervals.
+
+The probability measure $\mu$ has density proportional to the
+square root of the metric determinant in charts. The proof gives a
+torsion-free metric connection and a positive kernel. For every pole
+$o$, the row $u(t,x)=K_t(o,x)$ solves
 \[
- p_h(x,y)=\frac{e^{-d(x,y)^2/(4h)}}{\int e^{-d(x,z)^2/(4h)}\,d\mu(z)}.
+ \partial_t u=\operatorname{tr}\nabla^2u,\qquad
+ \lim_{t\downarrow0}\int u(t,x)f(x)\,d\mu(x)=f(o)
+ \quad(f\in C^\infty).
 \]
-The metric definition \texttt{Canonical} uses a positive kernel satisfying
+We require joint continuity at positive times, $C^2$ spatial
+slices and the displayed time derivative.
+Uniqueness holds at positive times. The conclusions apply to
+every such solution. The parallel theorem \texttt{from\_volume}
+uses ordinary Riemannian volume. The result \texttt{ordinary\_kernel}
+gives the factor relating the two conventions.
+
+\subsection*{Reading the list}
+The predicate \texttt{RootList} asks for a smooth product isometry
+with the sum metric. Irreducibility of compact type is tested on
+a nontrivial compact simply connected Riemannian cover, by absence
+of a nontrivial smooth Riemannian product splitting. The proof
+constructs a universal cover and a decomposition and identifies the
+criterion on any such cover.
+
+At a pole, a maximal flat tangent space is its own common nullspace
+for the Jacobi operators in its directions. In the normalization of
+Section~\ref{polar}, the restricted roots are the nonzero linear
+forms $\alpha$ for which there is a common nonzero vector $z$ with
 \[
- K_t(x,y)=\lim_{s\downarrow0}\lim_{n\to\infty}
-              \big(P_{t/n}^{\,n}p_s(y,\cdot)\big)(x).
+ R(z,v)u=\pi^2\alpha(u)\alpha(v)z
+ \quad\text{for every pair of flat vectors }u,v.
 \]
-The measure has full support and each denominator is independent of
-the center. The proofs include uniqueness for positive times, the
-product law and the identification of this limit from a heat
-semigroup with local Gaussian control. On a compact homogeneous
-Riemannian manifold the normalization can also be checked directly.
-In normal coordinates Taylor expansion and the centered Gaussian
-second moment give $P_h f=f+h\Delta f+o(h)$ uniformly for smooth
-$f$. The volume term multiplying $f(x)$ cancels in the quotient.
-The error is uniform along the smooth heat evolution of $f$ on
-a compact time interval. Telescoping and sup-norm contraction give
-$P_{t/n}^n f\to e^{t\Delta}f$, first for smooth and then for
-continuous $f$. Sending $s$ to zero recovers the heat kernel.
-A minimizing segment in Lean is a map on $[0,1]$ with
-$d(\gamma(u),\gamma(v))=|u-v|d(\gamma(0),\gamma(1))$.
+The periods are the initial velocities returning to the pole at
+time one. The proof constructs a row of the classification from
+the unweighted set of roots and evaluates it using the periods and
+the order of the fundamental group. It works for every admissible
+choice of flat and row. For Theorem~\ref{flat},
+\texttt{from\_lattice} starts with an arbitrary discrete full
+lattice, constructs the Riemannian quotient and uses the concrete
+orthogonal sum of lattice models in that theorem.
 
-\subsection*{What is checked}
-For any discrete full lattice in a finite-dimensional real inner
-product space, \texttt{flat\_complete} proves existence, the four
-equivalent conditions with the lattice list, and the fixed-segment
-conclusion outside that list. The proof constructs the periodized
-Gaussian and its spectrum. It includes the reduction of an
-arbitrary lattice to the simply laced cases.
+The four clauses of \texttt{Affine.Classification} use a sequence
+tending to infinity, strict comparisons at every positive time,
+membership in the list, and an \emph{injective} sequence of good
+times, respectively. The statement includes finiteness off the
+list. On excluded irreducibles and excluded flat tori,
+\texttt{Affine.Fixed} chooses one geodesic before quantifying over
+all sufficiently late times. On general excluded spaces the rising
+segment at a bad time can depend on that time.
 
-For curved spaces \texttt{SymmetricInputs.classify} derives the
-four conditions as an equivalence given the structural inputs
-below. The proofs include the period inclusions, the radial
-equation from the coordinate heat equation, the reflected order
-argument, the root and frequency tests, the separation of coupled
-periods and the reduction to products. On covering spaces they
-also derive the Gaussian derivative bound for an arbitrary source
-from the scalar bound and the spectral resolution.
-\texttt{BlockInputs.failure} also gives the fixed segment for an
-excluded irreducible block. For the singular test, Lean proves
-the needed nonvanishing from a localized weak equation by estimates
-on two successive limits. The full differentiated expansion in
-Lemma~\ref{stratum} is a written result.
+\subsection*{Other statements}
+The proofs include the estimates on arbitrary compact manifolds
+in Sections~\ref{polar}, \ref{decomp} and~\ref{coupled}, with
+the component and volume conventions above.
+The theorem \texttt{from\_face} proves Lemma~\ref{stratum}, including
+the differentiated error and the limit in \eqref{bprime}.
+The calculation in \texttt{from\_cancellation} and the model and
+limit in \texttt{oriented\_unit} and \texttt{oriented\_limit}
+give the positive coefficient for the oriented three-plane example.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/MANIFOLD.md}{proof map}
+also describes alternative derivations. The two reductions ending
+in \texttt{\_conditional} record earlier stages of the work.
+Their geometric and analytic inputs are absent from the starting
+data of \texttt{from\_roots}.
 
-\subsection*{What remains external}
-There is no Lean proof here constructing all these inputs from
-the definition of a compact globally symmetric Riemannian manifold.
-They include maximal flats, point symmetries, Jacobi and isotropy
-data, the Cartan root and multiplicity tables, the de Rham
-presentation and labels for its factors and covers. The analytic
-inputs include a compact Laplace resolution with its energy
-identities, the heat equation in orbit coordinates, diagonal and
-off-cut asymptotics, estimates for the two half segments at a
-minimizing midpoint, and the weighted local model at singular
-faces. In particular the machine-checked general implication
-does not by itself prove Theorem~\ref{global} for all manifolds.
-
-\subsection*{Sources}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/lean/ClassificationStatement.lean}{three reader statements}
-and \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/symmetric/verify/check.py}{verification script}
-are at the following source revision.
+\subsection*{Reproduction}
+The immutable proof and calculation revision is
 \begin{center}
-\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/bf5faf2205c9c0b3f59e6b1657202c01f89c7381}{\texttt{bf5faf2205c9c0b3f59e6b1657202c01f89c7381}}
+\href{https://github.com/chcaru/heat-kernel-monotonicity/tree/d88f91ad8838a7aa5eb24b8310699d0a93ff367c}{\texttt{d88f91ad8838a7aa5eb24b8310699d0a93ff367c}}
 \end{center}
-The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/check_classification.py}{root calculations}
-and a \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/audit_classification.py}{second enumeration}
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/check.py}{audit}
+checks the build, axioms, statement inventories and proof references.
+It covers 3,998 project modules and separately checks 196 reader
+statements. The only axioms in the project closure are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v2.0}{release}
+includes the reproduction guide for the Lean, Lean4Lean and Nanoda
+checks. These test formal proof terms. The
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/symmetric/verify/ReviewClaims.lean}{separate type checks}
+compare the compiled results against explicit statements of the
+time quantifiers, geodesic equation, volume laws and product list.
+Independent mathematical review must still assess how the
+definitions match the claims and whether the written arguments
+are correct.
+
+The \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/verify/check_classification.py}{root calculations}
+and a \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/verify/audit_classification.py}{second enumeration}
 check the exceptional frequencies and edge sums. The second also
-recovers the short-time correction in type $B_3$.
-A \href{https://github.com/chcaru/heat-kernel-monotonicity/blob/bf5faf2205c9c0b3f59e6b1657202c01f89c7381/verify/check_global.py}{finite test}
+recovers the correction in type $B_3$. A
+\href{https://github.com/chcaru/heat-kernel-monotonicity/blob/d88f91ad8838a7aa5eb24b8310699d0a93ff367c/verify/check_global.py}{finite test}
 checks 30 acute triangles and 24,322 cut configurations in 9,867
-weighted binary spaces. These sample checks are supplementary.
+weighted binary spaces. These tests supplement the proofs.
 
 \clearpage
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{ACMM} D.~Alonso-Or\'an, F.~Chamizo, \'A.~D. Mart\'inez and A.~Mas,
+\emph{Pointwise monotonicity of heat kernels},
+\href{https://doi.org/10.1007/s13163-021-00417-8}{Rev. Mat. Complut.
+\textbf{36} (2023), 207--220}.
 \bibitem{B} W.~Ballmann,
 \href{https://people.mpim-bonn.mpg.de/hwbllmnn/archiv/sym.pdf}{\emph{Symmetric spaces}}, lecture notes.
 \bibitem{BM} A.~Burchard and \'A.~D. Mart\'inez,
@@ -1931,6 +2032,11 @@ Academic Press, 1978.
 \href{https://arxiv.org/abs/1607.05152}{arXiv:1607.05152}.
 \bibitem{N} R.~Neel, \emph{The small time asymptotics of the heat kernel at the cut locus},
 \href{https://arxiv.org/abs/math/0605700}{arXiv:math/0605700}.
+\bibitem{NSS} A.~Nowak, P.~Sj\"ogren and T.~Z. Szarek,
+\emph{Genuinely sharp heat kernel estimates on compact rank-one symmetric
+spaces, for Jacobi expansions, on a ball and on a simplex},
+\href{https://doi.org/10.1007/s00208-021-02185-8}{Math. Ann.
+\textbf{381} (2021), 1455--1476}.
 \bibitem{PT} R.~S. Palais and C.-L. Terng, \emph{Critical Point Theory and Submanifold Geometry},
 Lecture Notes in Mathematics 1353, Springer, 1988.
 \bibitem{RR} H.~Remling and M.~R\"osler, \emph{The heat semigroup in the compact

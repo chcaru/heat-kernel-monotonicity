@@ -956,14 +956,17 @@ and the reach of the combinatorial checks.
 
 ### Geodesic heat kernel monotonicity on compact symmetric spaces
 
-[Paper 03](symmetric/paper/classification.pdf) · [TeX](symmetric/paper/classification.tex) · [Release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) · [Verification](symmetric/VERIFY.md)
+[Paper 03](symmetric/paper/classification.pdf) · [TeX](symmetric/paper/classification.tex) · [Release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v2.0) · [Verification](symmetric/VERIFY.md)
 
 Theorem 1.1 classifies compact connected globally symmetric spaces with
-infinitely many good times. Theorem 1.3 covers tori with arbitrary
-lattices. The [Lean statements](symmetric/lean/ClassificationStatement.lean)
-prove the flat theorem and give conditional results for the general
-classification and excluded irreducible forms. The [hypothesis map](symmetric/HYPOTHESES.md)
-records the remaining geometry, heat theory and local face inputs.
+infinitely many distinct good times. In v2.0 the [Lean statements](symmetric/lean/ClassificationStatement.lean)
+prove Theorems 1.1–1.3 and 12.1 from the Riemannian definitions,
+including the two fixed-segment claims and finite exceptions. The
+proof of Lemma 11.1 covers the full differentiated remainder.
+See the [statement guide](symmetric/STATEMENTS.md), [proof ledger](symmetric/MANIFOLD.md)
+and [separate checks of the proposed types](symmetric/verify/ReviewClaims.lean).
+The [v1.0 release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0)
+archives the earlier conditional result.
 
 The main points for review are the triangle argument in §7, the
 midpoint Hessian in §8, the comparison of regular and conjugate lifts

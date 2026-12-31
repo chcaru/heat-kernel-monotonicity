@@ -9,12 +9,19 @@ import subprocess
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-TAG = "classification-v1.0"
+TAG = "classification-v2.0"
 ZIP = TAG + "-sources.zip"
-PIN = "bf5faf2205c9c0b3f59e6b1657202c01f89c7381"
+PIN = "d88f91ad8838a7aa5eb24b8310699d0a93ff367c"
 COPIES = {"03-classification.pdf": "symmetric/paper/classification.pdf",
           "VERIFY.md": "symmetric/VERIFY.md"}
 EXACT = ["verify/check_classification.py", "verify/audit_classification.py", "verify/check_global.py"]
+PROOFS = ["symmetric/lean", "symmetric/exceptional.py", *EXACT] + [
+    "symmetric/verify/" + name for name in [
+        "check.py", "check_external_kernels.py", "ExportProject.lean", "ReviewClaims.lean",
+        "cross_terms.py", "requirements.txt", "reader-routes.tsv", "statement-scope.tsv",
+        "statement-sources.sha256"]]
+# SHA-256 of sorted SHA256SUMS lines for the pinned proofs, tests and toolchain files.
+PROOF_DIGEST = "69c96dcb01f3785dce4819aa3e125afc326c9b86666ae6342677882a5808ce5a"
 
 
 def require(ok, reason):
@@ -55,34 +62,45 @@ def sources(commit):
         require(batch[pos:pos+1] == b"\n", "Invalid git batch response")
         pos += 1
     require(pos == len(batch), "Unexpected extra git data")
-    require(all(p in files for p in ["LICENSE", *EXACT, *COPIES.values(),
-                                      "symmetric/lean/lake-manifest.json",
-                                      "symmetric/verify/requirements.txt"]), "Incomplete checkout")
-    require(sum(p.startswith("symmetric/lean/PolarHeat/") and p.endswith(".lean")
-                for p in files) == 590, "Module inventory changed")
     return files
 
 
+def validate(sums):
+    """Check the focused edition and its immutable mathematical subset, even without Git."""
+    need = ["LICENSE", *PROOFS[1:], *COPIES.values(), "symmetric/paper/classification.tex",
+            "symmetric/verify/paper.py", "symmetric/verify/bundle.py", "symmetric/STATEMENTS.md",
+            "symmetric/CLAIMS.md", "symmetric/MANIFOLD.md", "symmetric/README.md",
+            "symmetric/HYPOTHESES.md", "symmetric/verify/audit_export.py",
+            "symmetric/verify/ReviewModels.lean"]
+    require(len(sums) == 4033 and all(p in sums for p in need), "Incomplete source inventory")
+    require(sum(p.startswith("symmetric/lean/PolarHeat/") and p.endswith(".lean")
+                for p in sums) == 3997, "Module inventory changed")
+    lines = "".join(f"{sums[p]}  {p}\n" for p in sorted(sums)
+                    if p.startswith("symmetric/lean/") or p in PROOFS[1:])
+    require(digest(lines.encode()) == PROOF_DIGEST, "Mismatch with cited proof revision")
+
+
 def manifest(files, commit):
+    sums = {p: digest(files[p]) for p in sorted(files)}
+    validate(sums)
     return {"repository": "https://github.com/chcaru/heat-kernel-monotonicity",
             "tag": TAG, "commit": commit, "proof_revision": PIN,
             "guide": "symmetric/VERIFY.md",
-            "sha256": {p: digest(files[p]) for p in sorted(files)}}
+            "sha256": sums}
 
 
 def make(dest, revision):
     commit = git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     git("merge-base", "--is-ancestor", PIN, commit)
-    require(not git("diff", "--name-only", PIN, commit, "--",
-                    "symmetric/lean", "symmetric/exceptional.py", *EXACT),
-            "Cited proofs or tables changed")
+    require(not git("diff", "--name-only", PIN, commit, "--", *PROOFS),
+            "Cited proofs or tests changed")
     files = sources(commit)
     files["SOURCE.json"] = (json.dumps(manifest(files, commit), indent=2) + "\n").encode()
     dest.mkdir(parents=True, exist_ok=False)
     # Stored entries avoid dependence on the host compression library.
     with ZipFile(dest / ZIP, "x") as archive:
         for name, data in sorted(files.items()):
-            entry = ZipInfo(TAG + "/" + name, date_time=(2026, 12, 29, 0, 0, 0))
+            entry = ZipInfo(TAG + "/" + name, date_time=(2026, 12, 31, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data)
@@ -97,6 +115,7 @@ def make(dest, revision):
 def check():
     data = json.loads((ROOT / "SOURCE.json").read_text(encoding="utf-8"))
     require(data["proof_revision"] == PIN and data["tag"] == TAG, "Different source edition")
+    validate(data["sha256"])
     for name, expected in data["sha256"].items():
         file = (ROOT / name).resolve()
         require(file.is_relative_to(ROOT) and file.is_file() and digest(file.read_bytes()) == expected,

@@ -1,33 +1,39 @@
 # Paper 03 · Geodesic heat kernel monotonicity on compact symmetric spaces
 
-**Chris Caruso · December 2026 · v1.0**
+**Chris Caruso · December 2026 · v2.0**
 
-[Read the preprint](paper/classification.pdf) · [TeX](paper/classification.tex) · [Lean statements](lean/ClassificationStatement.lean) · [Verification guide](VERIFY.md)
+[Preprint](paper/classification.pdf) · [TeX](paper/classification.tex) · [Release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v2.0) · [Verification guide](VERIFY.md)
 
-Release heat at a point, wait for a fixed time, then follow a shortest path away from the source. Can the temperature rise along that path? A time is *good* when the answer is no for every minimizing segment.
+Release heat at a point, wait, then walk away from the source along a shortest path. Can the temperature rise? On a flat two-torus a single source lifts to a whole lattice of sources. Walking away from the nearest one can bring several others closer.
 
-On compact connected globally Riemannian symmetric spaces, the paper proves that infinitely many distinct good times force strict decrease at every positive time along every nonconstant minimizing segment. It classifies the spaces with this property, including quotients that couple different factors. Theorem 1.1 and Table 1 give the list. An excluded space has at most finitely many good times.
+Call a positive time *good* if the heat kernel never rises along any such path. **Infinitely many distinct good times imply strict decrease at every positive time** on a compact connected globally Riemannian symmetric space. This works even when the observed times tend to zero. Theorem 1.1 and Table 1 give the complete list of spaces. The list distinguishes global forms and includes specific quotients coupling pairs of factors.
 
-### How much does Lean prove?
+Outside the list there are only finitely many good times. At each bad time, the derivative is positive on an open subinterval of some minimizing geodesic. For an excluded irreducible compact-type space or an excluded flat torus, a single geodesic works for all sufficiently large times.
 
-* **Flat tori.** For every full discrete lattice in a finite-dimensional real inner product space, Lean verifies the classification including existence of the canonical kernel. The permitted lattices are orthogonal sums of scaled copies of the line lattice, the triangular lattice and the four-dimensional even-sum lattice. In every other case one fixed minimizing segment has a positive endpoint derivative at all sufficiently large times.
-* **Curved spaces.** The general equivalence and the result for excluded irreducible blocks are conditional theorems. The checked arguments include the derivative and root calculations, order estimates, comparisons between shortest lifts and restrictions on couplings. The construction of the geometric and analytic inputs on all symmetric manifolds remains external. The differentiated face expansion in Lemma 11.1 is a written argument. Lean uses a different local estimate for the sign test.
+## What is verified
 
-See [the hypothesis map](HYPOTHESES.md) and Appendix B before interpreting checker output. All proofs, text and computational checks were developed with substantial AI generation in Codex. This is a preprint without independent peer review.
+The Lean proofs establish Theorems 1.1–1.3 and 12.1 from their geometric definitions. They also cover the differentiated face expansion of Lemma 11.1 and the first nonzero correction for oriented three-planes in ℝ⁸. The [v1.0 release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0) preserves the earlier conditional result.
 
-### Reading routes
+* [`from_roots`](lean/ClassificationStatement.lean#L60) starts with the smooth metric and global point symmetries. It gives the intrinsic distance, the point-source heat kernel with probability volume, the root criterion, the product classification, the time quantifiers and the rise conclusions. [`from_volume`](lean/ClassificationStatement.lean#L105) uses ordinary Riemannian volume.
+* [`from_lattice`](lean/ClassificationStatement.lean#L197) constructs the symmetric manifold for any full discrete lattice in a finite-dimensional real inner product space. The allowed lattices are orthogonal sums of scaled copies of ℤ, A₂ and D₄. The empty sum gives the point.
+* [`from_face`](lean/ClassificationStatement.lean#L258) gives a uniform bound on the error and its first tangential derivative. [`from_cancellation`](lean/ClassificationStatement.lean#L310) evaluates the first correction. [`oriented_limit`](lean/ClassificationStatement.lean#L353) gives its positive sign on the oriented Grassmannian.
 
-| Question | Start in the paper | Lean entry point |
+The [claim index](CLAIMS.md) links all 16 numbered results to their PDF pages and indexes all 196 reader theorems. To inspect the claims, read the [statement guide](STATEMENTS.md) and the [separate checks of the proposed types](verify/ReviewClaims.lean) and [geometric conventions](verify/ReviewModels.lean). To trace an argument, use the [hypothesis map](HYPOTHESES.md), [proof ledger](MANIFOLD.md) and [proof references](verify/reader-routes.tsv). The paper cites this [fixed revision of the proof and tests](https://github.com/chcaru/heat-kernel-monotonicity/tree/d88f91ad8838a7aa5eb24b8310699d0a93ff367c).
+
+## Reading routes
+
+| Question | Paper | Lean |
 | --- | --- | --- |
-| What does geodesic decrease mean? | §1 and Appendix B | [Distances and order](lean/PolarHeat/Segment.lean), [metric kernel](lean/PolarHeat/WalkKernel.lean) |
-| Why can a covering change the answer? | §§2, 4–6 and 9 | [Cartan table](lean/PolarHeat/IrreducibleTable.lean), [eventual rise](lean/PolarHeat/IrreducibleRise.lean) |
-| Why must an arbitrary lattice split? | §7 | [Shortest vectors](lean/PolarHeat/SimplePeriods.lean), [induction](lean/PolarHeat/FlatAlternative.lean), [flat theorem](lean/PolarHeat/FlatFailure.lean) |
-| Which translations can couple factors? | §§8–10 | [Cover comparison](lean/PolarHeat/CoverReduction.lean), [period decomposition](lean/PolarHeat/SplitNecessity.lean) |
-| How are sequences tending to zero handled? | §§11–12 | [First and second tests](lean/PolarHeat/SingularTest.lean), [Grassmannian](lean/PolarHeat/GrassmannianTest.lean) |
-| What hypotheses remain? | Appendix B | [Global inputs](lean/PolarHeat/SymmetricInputs.lean) |
+| How are the heat kernel and minimizing curves defined? | §§1 and B | [Point source](lean/PolarHeat/LeviHeatEquation.lean), [length](lean/PolarHeat/LeastLengthEquation.lean), [four conditions](lean/PolarHeat/LeastLengthAlternative.lean) |
+| Why can a covering change the answer? | §§2, 4–6 and 9 | [Curvature roots](lean/PolarHeat/RestrictedRootSet.lean), [table](lean/PolarHeat/RootShape.lean), [global forms](lean/PolarHeat/IntrinsicCartanOrder.lean) |
+| Why must an arbitrary lattice split? | §7 | [Shortest vectors](lean/PolarHeat/SimplePeriods.lean), [induction](lean/PolarHeat/FlatAlternative.lean), [classification](lean/PolarHeat/TorusClaim.lean) |
+| Which translations can couple factors? | §§8–10 | [Period separation](lean/PolarHeat/IntrinsicSeparation.lean), [intrinsic product](lean/PolarHeat/IntrinsicProduct.lean), [list](lean/PolarHeat/GeometricRootList.lean) |
+| What detects failure near time zero? | §§11–12 | [Face expansion](lean/PolarHeat/FullStratum.lean), [cross terms](lean/PolarHeat/TripleCross.lean), [cancellation](lean/PolarHeat/GrassmannianLimit.lean) |
 
-### Related papers
+The arguments, manuscript, Lean development and computational checks were substantially AI-generated in Codex. Kernel verification checks the formal declarations. The interpretation of those declarations and the written proof still merit independent mathematical review. This preprint has not undergone peer review.
 
-[Paper 01](https://doi.org/10.83249/0gr7-jn24) proves a rise on SU(n) for every n ≥ 4 at each positive time. [Paper 02](https://doi.org/10.83249/73f0-a712) studies individual times on compact classical groups and further properties of their level sets. Paper 03 addresses a different quantifier across all global symmetric forms. The individual-time obstruction in 01 is stronger on those groups. The mixed-derivative argument in Appendix A is adapted from the author's [earlier draft, Lemma 3.1](https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf).
+## Related papers
 
-This edition has its [own release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v1.0). Its Lean project stands alone. Reproduction also uses the three Python checks in the top-level `verify/` directory, included in the focused source archive.
+[Paper 01](https://doi.org/10.83249/0gr7-jn24) proves a rise on SU(n) for every n ≥ 4 at each positive time. [Paper 02](https://doi.org/10.83249/73f0-a712) studies individual times on compact classical groups and further properties of their level sets. Paper 03 classifies global symmetric forms by the set of good times. The individual-time obstruction in 01 is stronger on those groups. The mixed-derivative argument in Appendix A is adapted from the author's [earlier draft, Lemma 3.1](https://github.com/chcaru/heat-kernel-monotonicity/blob/78782b816f7dffdc1d1b956597e764970d433aba/paper/exceptional.pdf).
+
+The focused archive on the [paper 03 release](https://github.com/chcaru/heat-kernel-monotonicity/releases/tag/classification-v2.0) contains the complete standalone Lean project, the preprint, the tests and the dependency locks. Papers 01 and 02 have a separate build and release.
