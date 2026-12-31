@@ -213,6 +213,40 @@ def check_controls(report, reader_names):
                "A reader or defining source changed")
 
 
+def check_public_types():
+    """Typecheck complete proposed signatures against the three compiled constants."""
+    path = HERE / "verify" / "ReviewClaims.lean"
+    src = path.read_text(encoding="utf-8")
+    names = ["from_roots", "from_volume", "from_lattice"]
+    require(len(re.findall(r"^example ", src, re.M)) == 19 and
+            re.findall(r"^  @ClassificationStatement\.(\w+)$", src, re.M) == names,
+            "Public signature tests changed")
+    require(not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b", src),
+            "Inspect the public signature checks")
+    run("lake", "env", "lean", str(path))
+    print("Checked 19 Lean examples, including three complete public types.")
+
+    # Ask Lean itself to reject a changed table row and a changed quantifier.
+    # The first edit must fail at the simplex test. The second must make
+    # all three complete types fail. Do not count syntax or import failures.
+    edits = [("m = 4 ∧ d = 2", "m = 4 ∧ d = 3"),
+             ("Function.Injective t", "Function.Surjective t")]
+    for old, new in edits:
+        require(src.count(old) == 1, "Expected one occurrence of " + old)
+        src = src.replace(old, new)
+    with TemporaryDirectory(prefix="paper03-types-") as tmp:
+        bad = Path(tmp) / path.name
+        bad.write_text(src, encoding="utf-8")
+        p = subprocess.run(["lake", "env", "lean", str(bad)], cwd=LEAN,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8",
+                           env=dict(os.environ, LEAN_ABORT_ON_PANIC="1"))
+        errors = re.findall(r"error: Type mismatch\s+([^\r\n]+)", p.stdout)
+        expected = ["Iff.rfl", *["@ClassificationStatement." + n for n in names]]
+        require(p.returncode == 1 and errors == expected and "d = 3" in p.stdout,
+                "Expected four specific type errors in the changed copy\n" + p.stdout)
+    print("Lean rejected the changed covering degree and all three changed time conditions.")
+
+
 def check_lean():
     sources = sorted((LEAN / "PolarHeat").rglob("*.lean"))
     modules = {p.relative_to(LEAN).with_suffix("").as_posix().replace("/", ".") for p in sources}
@@ -247,6 +281,7 @@ def check_lean():
             require("3998 modules, 24865 declarations, 18968 theorem entries" in out and
                     "101700 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
         print("\n".join(line for line in out.splitlines() if not line.startswith("imported ")))
+    check_public_types()
     report = run("lake", "env", "lean", "StatementAudit.lean")
     check_scope(report)
     check_routes(report, reader_names)
@@ -259,7 +294,8 @@ def check_lean():
 def check_tables():
     for args in [["verify/check_classification.py"], ["verify/audit_classification.py"],
                  ["verify/check_global.py"], ["symmetric/exceptional.py"],
-                 ["symmetric/exceptional.py", "--orbits"]]:
+                 ["symmetric/exceptional.py", "--orbits"],
+                 ["symmetric/verify/cross_terms.py"]]:
         print(run(sys.executable, "-X", "utf8", *args, wd=ROOT).strip())
 
 

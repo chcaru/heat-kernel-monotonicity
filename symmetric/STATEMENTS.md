@@ -1,10 +1,10 @@
 # Reading the outer statements
 
-Start at [`from_roots` and `from_lattice`](lean/ClassificationStatement.lean). Their signatures and the definitions below specify Theorems 1.1–1.3 and 12.1 independently of the proof strategy.
+Start with [`from_roots`](lean/ClassificationStatement.lean#L60), [`from_volume`](lean/ClassificationStatement.lean#L105) and [`from_lattice`](lean/ClassificationStatement.lean#L197). Their signatures and the definitions below specify Theorems 1.1–1.3 and 12.1 independently of the proof strategy.
 
 ## What the caller supplies
 
-* For `from_roots`, take a compact connected Hausdorff smooth manifold without boundary, with a smooth Riemannian metric. Its model space is any finite-dimensional real inner-product space. At each point supply a global diffeomorphism preserving the metric tensor, fixing the point and acting by minus the identity on its tangent space. There is no given distance, volume measure, connection, heat flow, flat, root datum, decomposition or classification of the manifold.
+* For `from_roots` and `from_volume`, take a compact connected Hausdorff smooth manifold without boundary, with a smooth Riemannian metric. Its model space is any finite-dimensional real inner-product space. At each point supply a global diffeomorphism preserving the metric tensor, fixing the point and acting by minus the identity on its tangent space. There is no given distance, volume measure, connection, heat flow, flat, root datum, decomposition or classification of the manifold.
 * For `from_lattice`, supply a discrete full integer lattice in a finite-dimensional real inner-product space. [Flat](lean/PolarHeat/Quotient.lean) is the quotient by the additive subgroup with its quotient metric. The result constructs a smooth symmetric Riemannian realization on this quotient. The flat clause of `from_roots` also applies whenever the manifold is isometric to such a quotient.
 
 ## Which geometric and analytic objects appear
@@ -36,6 +36,10 @@ Start at [`from_roots` and `from_lattice`](lean/ClassificationStatement.lean). T
 * `component_cover` applies to [Riemannian coverings](lean/PolarHeat/RiemannianCover.lean) between compact manifolds. For probability volume, multiply the sum over the lifts of the pole by the ordinary volume of the base divided by that of the covering space. [The arithmetic mean](lean/PolarHeat/CoverAverageCriterion.lean) works for every pole at a single fixed positive time exactly when the number of sheets is constant. In particular it works on a connected base.
 
 ## Rechecking the statement boundary
+
+[ReviewClaims.lean](verify/ReviewClaims.lean) writes the proposed types a second time, with no proof arguments for the geometry or heat flow. The final three checks use the full compiled constants, beginning with `@` to expose all their implicit arguments. Lean must accept each one at the proposed type by definitional equality. The preceding checks spell out the volume densities, heat equation, minimizing and time tests, lattice models, product condition and criteria on the different root shapes. These are regression tests within the same Lean environment. They share primitive geometric definitions with the proofs, including the Christoffel map, curvature and root shapes.
+
+The driver also makes a temporary copy that changes the degree of the positive simplex entry from two to three and replaces the injective time sequence by a surjective one. It requires a type mismatch for the table and for each of the three compiled constants. An unrelated import or syntax failure will not pass the test.
 
 [StatementAudit.lean](lean/StatementAudit.lean) begins with the **type** of each of the seventeen statements above, including implicit arguments. It follows local terms through their types, bodies of definitions and constructors of inductive types. It stops at library declarations and skips bodies of proofs. The [inventory](verify/statement-scope.tsv) records every local name visited, including generated declarations. [check.py](verify/check.py) compares this inventory with a fresh run. It also checks [SHA-256 digests](verify/statement-sources.sha256) of the 96 defining modules, the reader and the traversal itself, after normalizing line endings to LF. This detects changes to a definition even when the names it uses stay the same. Four negative controls test a term substitution, a missing proof reference, a changed repetition count and a copy of the good-time definition modified to allow time zero.
 
