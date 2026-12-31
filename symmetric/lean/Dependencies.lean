@@ -569,3 +569,6 @@ run_cmd checkPath ``Riemann.Restricted.flows [``Riemann.Reflections.realize_root
 run_cmd checkPath ``Riemann.Reflections.root_isotropy [``Riemann.Reflections.root_transvection, ``SymmetricPair.three_translations, ``SymmetricPair.transported_generator, ``Riemann.Reflections.travel_transvection]
 run_cmd checkPath ``Riemann.Reflections.tangent_field [``Representation.Full.orbit_velocity, ``SymmetricPair.generator_endpoint, ``Representation.Full.D_equivariant]
 run_cmd checkPath ``Riemann.Restricted.RootFlow.midpoints [``Riemann.Restricted.RootFlow.speed, ``Riemann.Restricted.RootFlow.wall, ``Riemann.IsometricFlow.fixed, ``Riemann.Change.differential]
+run_cmd checkPath ``Round.Harmonics.addition [``Round.Harmonics.first_rank, ``Round.Harmonics.second_rank, ``Round.Harmonics.Reproduces.trace, ``Round.Harmonics.mean_quadratic, ``Round.Harmonics.trace_fourth, ``Round.Harmonics.same_norm, ``Round.Harmonics.orthogonal]
+run_cmd checkPath ``Round.Harmonics.quadratic_iff [``Round.Harmonics.trace_iff, ``Round.Harmonics.represents, ``Round.Harmonics.expand_restriction, ``Round.Harmonics.harmonic_iff, ``Round.Harmonics.laplace_quad, ``Round.Harmonics.quadratic_radial]
+run_cmd checkPath ``Round.Harmonics.linear_iff [``Round.Harmonics.harmonic_linear, ``Round.Harmonics.ray]

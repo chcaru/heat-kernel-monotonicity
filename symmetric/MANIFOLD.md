@@ -228,6 +228,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §9. Reader `root_rotations` realizes the one-parameter group for every root direction of a prescribed presentation. [ConjugateRootTravel](lean/PolarHeat/ConjugateRootTravel.lean) expresses it by three transvections. [IsotropyKillingField](lean/PolarHeat/IsotropyKillingField.lean), [RootFlowAlignment](lean/PolarHeat/RootFlowAlignment.lean) and [RootOrbitSpeed](lean/PolarHeat/RootOrbitSpeed.lean) give the manifold derivatives with the exact signed sine, including unit speed at the midpoint for a unit direction. Reader `wall_multiplicity` uses [WallMultiplicity](lean/PolarHeat/WallMultiplicity.lean) to prove infinitude of distinct unit-interval restrictions and sharp heat divergence.
 
+* §10. Readers `spherical_harmonics` and `addition_formula` use the ordinary Euclidean Laplacian and [normalized surface measure](lean/PolarHeat/RoundHaarLaw.lean). [Homogeneity](lean/PolarHeat/RoundQuadraticCharacter.lean), [trace subtraction](lean/PolarHeat/RoundTraceEquivalence.lean), and [fourth moments](lean/PolarHeat/RoundFourthMoment.lean) give the full spaces and [their kernels and dimensions](lean/PolarHeat/RoundAddition.lean). [Projection](lean/PolarHeat/RoundIntegralProjection.lean) is orthogonal for all continuous data, with [the sum formula](lean/PolarHeat/RoundOrthonormalSum.lean) for every orthonormal basis.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

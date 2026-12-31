@@ -2377,6 +2377,31 @@ theorem wall_multiplicity [MeasurableSpace X] [BorelSpace X] {μ : Measure X}
 
 end RootRotations
 
+section RoundAddition
+
+open Round.Harmonics Module
+open scoped RealInnerProductSpace
+
+variable [Nontrivial V]
+
+/-- Full spaces of homogeneous harmonic restrictions, with the ordinary Euclidean Laplacian. -/
+theorem spherical_harmonics (f : C(S V,ℝ)) :
+    (f ∈ oneSpace V ↔ Restriction 1 f) ∧ (f ∈ twoSpace V ↔ Restriction 2 f) ∧
+    (f ∈ twoSpace V ↔ Represents f) := ⟨linear_iff,quadratic_iff,trace_iff⟩
+
+variable [MeasurableSpace V] [BorelSpace V]
+
+/-- Section 10 on a sphere of dimension m, with normalized spherical measure. -/
+theorem addition_formula {m : ℕ} (hd : finrank ℝ V = m+1) (hm : 2 ≤ m) :
+    Reproduces (oneSpace V) first ∧ Reproduces (twoSpace V) second ∧
+    (finrank ℝ (oneSpace V) : ℝ) = (m : ℝ)+1 ∧
+    (finrank ℝ (twoSpace V) : ℝ) = (m : ℝ)*(m+3)/2 ∧
+    ∀ x y : S V, first x y = ((m : ℝ)+1)*⟪x.val,y.val⟫ ∧
+      second x y = ((m : ℝ)*(m+3)/2) * ((((m : ℝ)+1)*⟪x.val,y.val⟫^2-1)/m) :=
+  addition hd hm
+
+end RoundAddition
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2461,6 +2486,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms spherical_harmonics
+#print axioms addition_formula
 #print axioms root_rotations
 #print axioms wall_multiplicity
 #print axioms clifford
