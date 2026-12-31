@@ -1927,6 +1927,52 @@ theorem double_group {ρ : ℝ} {c : Fin (2+1) → V}
 
 end BiInvariant
 
+section RotationExamples
+open Riemann RotationGroup MeasureTheory Manifold Bundle
+open scoped Matrix.Norms.Frobenius Manifold ContDiff
+attribute [local instance] RotationGroup.euclidean
+
+/-- The §10 counterexample at a common scale. Spin k Y includes the actual
+two-sheeted Lie group projection to SO(8+k) with its induced Frobenius metric. -/
+theorem spin_examples :
+    ∃ (Y Z : Type) (_ : MetricSpace Y) (_ : MetricSpace Z)
+      (_ : ChartedSpace (SpinTangent 0) Y) (_ : ChartedSpace (SpinTangent 1) Z)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,SpinTangent 0) y))
+      (_ : RiemannianBundle (fun z : Z => TangentSpace 𝓘(ℝ,SpinTangent 1) z))
+      (_ : MeasurableSpace Y) (_ : BorelSpace Y) (_ : MeasurableSpace Z) (_ : BorelSpace Z)
+      (μ : Measure Y) (ν : Measure Z) (K : ℝ → Y → Y → ℝ) (H : ℝ → Z → Z → ℝ),
+      Spin 0 Y ∧ Spin 1 Z ∧ HeatKernel (SpinTangent 0) μ K ∧ HeatKernel (SpinTangent 1) ν H ∧
+      Strict K ∧ {t | Good H t}.Finite ∧ FixedRise H ∧ AllFlats Y ∧ AllFlats Z ∧
+      ∀ (S : Set Y) (T : Set Z), MaximalFlat S → MaximalFlat T → Nonempty (S ≃ᵢ T) :=
+  RotationGroup.spin_pair
+
+variable {n : ℕ} [ChartedSpace (Alg (Row n 0)) X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,Alg (Row n 0)) x)]
+    {a : X ≃ SO (Row n 0)}
+    {T : Type} [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
+    {Y : Type} [MetricSpace Y] [ChartedSpace T Y]
+    [RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,T) y)]
+    {p : Y → X} {B : Type} [NormedAddCommGroup B] [InnerProductSpace ℝ B] [FiniteDimensional ℝ B]
+    {Z : Type} [MetricSpace Z] [ChartedSpace B Z]
+    [RiemannianBundle (fun z : Z => TangentSpace 𝓘(ℝ,B) z)]
+    [MeasurableSpace Z] [BorelSpace Z] {μ : Measure Z} {K : ℝ → Z → Z → ℝ}
+
+/-- Match any symmetric quotient of Spin(2r) to the actual matrix group.
+Here n is r-1. -/
+theorem even_forms (m : Model a) (hn : 3 ≤ n)
+    (u : Riemann.Symmetric T Y) [SimplyConnectedSpace Y] (c : LocalCover p)
+    (v : Riemann.Symmetric B Z) {r : Y → Z} (g : LocalCover r) (h : HeatKernel B μ K) :
+    Equivalent K (n = 3 ∨ Nonempty (X ≃ᵢ Z)) ∧
+    (¬(n = 3 ∨ Nonempty (X ≃ᵢ Z)) → {t | Good K t}.Finite ∧ FixedRise K) ∧
+    (n ≠ 3 → Strict K → ∃! e : X ≃ᵢ Z, ∀ y, e (p y) = r y) := by
+  simpa only [eq_self,and_true,ne_eq] using m.forms hn u c v g h
+
+theorem projective (m : Model a) (hn : 3 ≤ n) (v : Riemann.Symmetric B Z)
+    {r : X → Z} (c : Projective a r) (h : HeatKernel B μ K) :
+    Equivalent K (n = 3) ∧ (n ≠ 3 → {t | Good K t}.Finite ∧ FixedRise K) :=
+  m.projective_heat hn v c h
+end RotationExamples
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2011,6 +2057,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms spin_examples
+#print axioms even_forms
+#print axioms projective
 #print axioms double_group
 #print axioms oriented_grassmann
 #print axioms B_choices

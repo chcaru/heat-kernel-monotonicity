@@ -204,6 +204,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1 and 10, SO in rank at least four. [RotationJacobiFrame](lean/PolarHeat/RotationJacobiFrame.lean) evaluates the differential on the commuting and rotating planes, including zero frequency. [RotationCompleteness](lean/PolarHeat/RotationCompleteness.lean) spans the skew matrices by explicit two-vectors. [RotationFamily](lean/PolarHeat/RotationFamily.lean) counts the roots and [RotationPeriods](lean/PolarHeat/RotationPeriods.lean) determines the cubic period lattice from the full exponential. [RotationClassification](lean/PolarHeat/RotationClassification.lean) proves strict heat decrease for both even and odd matrix groups.
 
+* §§1 and 10. Readers `spin_examples`, `even_forms`, `projective`. [SpinGroup](lean/PolarHeat/SpinGroup.lean) constructs the simply connected two-sheeted Lie group over SO, with a bi-invariant Riemannian distance. [SpinForms](lean/PolarHeat/SpinForms.lean) proves positivity on every form of Spin(8) and uniqueness of the positive marked form in higher even ranks. [ProjectiveRotations](lean/PolarHeat/ProjectiveRotations.lean) constructs the actual quotient identifying opposite matrices, and [ProjectiveHeat](lean/PolarHeat/ProjectiveHeat.lean) tests its heat. [SpinPair](lean/PolarHeat/SpinPair.lean) constructs Spin(8) and Spin(9) at matching scales. Their maximal flats are all isometric to the same checkerboard torus with strictly decreasing intrinsic heat. Spin(8) has strict decrease, whereas Spin(9) has finitely many good times and a fixed rising segment.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

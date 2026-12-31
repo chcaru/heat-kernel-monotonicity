@@ -888,3 +888,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.RotationGroup.periods
 #print axioms PolarHeat.RotationGroup.family
 #print axioms PolarHeat.RotationGroup.Model.positive
+#print axioms PolarHeat.Riemann.Restricted.universal_chart
+#print axioms PolarHeat.Riemann.Restricted.sheets
+#print axioms PolarHeat.Riemann.Restricted.tori
+#print axioms PolarHeat.Riemann.SmoothCover.group
+#print axioms PolarHeat.RotationGroup.Model.spin_group
+#print axioms PolarHeat.RotationGroup.Model.spin_double
+#print axioms PolarHeat.RotationGroup.Model.spin_heat
+#print axioms PolarHeat.RotationGroup.Model.forms
+#print axioms PolarHeat.RotationGroup.Model.projective_exists
+#print axioms PolarHeat.RotationGroup.Model.projective_heat
+#print axioms PolarHeat.RotationGroup.Spin.flats
+#print axioms PolarHeat.RotationGroup.spin_pair
