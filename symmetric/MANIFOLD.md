@@ -262,6 +262,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1–2. Reader `curvature_operator` identifies `curvatureAt` with the usual commutator for each metric torsion-free connection, with first two fields differentiable and the third of class C². [LeviCurvature](lean/PolarHeat/LeviCurvature.lean) uses the coordinate [chain rule](lean/PolarHeat/FieldChainRule.lean) and [commutator](lean/PolarHeat/EuclideanCommutator.lean). [LeviEvaluation](lean/PolarHeat/LeviEvaluation.lean) realizes every triple of tangent vectors. [SmoothLeviConnection](lean/PolarHeat/SmoothLeviConnection.lean) proves Mathlib smoothness for every order through C∞. [PolarizedTrace](lean/PolarHeat/PolarizedTrace.lean) shows that the symmetric part of the auxiliary form `Geometry.cov` gives the mixed Hessian. Its diagonal already suffices for contraction.
 
+* §8. Reader `higher_derivatives` identifies the horizontal construction with the unsymmetrized iterated covariant derivative. [CovariantSlots](lean/PolarHeat/CovariantSlots.lean) proves multilinearity and [ConnectionTensorRule](lean/PolarHeat/ConnectionTensorRule.lean) gives the tensor differentiation rule on arbitrary differentiable fields. [SecondTensor](lean/PolarHeat/SecondTensor.lean) recovers the Hessian. By [TensorFrameIndependence](lean/PolarHeat/TensorFrameIndependence.lean) the Hilbert norm is independent of the orthonormal frame. Reader `distant_frame` gives the [uniform estimate](lean/PolarHeat/HeatTensorBound.lean) with the same time threshold in every frame.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

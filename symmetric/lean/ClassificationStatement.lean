@@ -154,6 +154,21 @@ theorem curvature_operator (C : Connection V X) (hc : IsLevi C) :
   ⟨hc.smooth le_rfl,by funext p u v w; exact hc.evaluation u v w,
     fun _ _ _ _ hu hy hz => hc.curvature hu hy hz⟩
 
+/-- The higher derivatives in the distant heat estimate are full multilinear
+tensors. Covariant differentiation subtracts one term for each argument. -/
+theorem higher_derivatives (C : Connection V X) (hc : IsLevi C) {f : X → ℝ}
+    (hf : ContMDiff 𝓘(ℝ,V) 𝓘(ℝ,ℝ) ∞ f) (p : X) (n : ℕ) :
+    (∀ v : Fin 0 → TangentSpace 𝓘(ℝ,V) p, Levi.tensor f p v = f p) ∧
+    (∃ T : MultilinearMap ℝ (fun _ : Fin n => TangentSpace 𝓘(ℝ,V) p) ℝ,
+      ∀ v, T v = Levi.tensor f p v) ∧
+    (∀ a b : TangentSpace 𝓘(ℝ,V) p,
+      Levi.tensor f p (Fin.cons a (fun _ : Fin 1 => b)) = hessian C f p a b) ∧
+    ∀ (W : Fin n → (x : X) → TangentSpace 𝓘(ℝ,V) x), (∀ i, FieldAt (W i) p) →
+      ∀ a : TangentSpace 𝓘(ℝ,V) p, Levi.tensor f p (Fin.cons a (fun i => W i p)) =
+        mvfderiv 𝓘(ℝ,V) (fun y => Levi.tensor f y (fun i => W i y)) p a -
+          ∑ i, Levi.tensor f p (Function.update (fun j => W j p) i (C (W i) p a)) :=
+  ⟨tensor_zero f p,tensor_linear hf p n,hc.tensor_two hf,fun _ h => hc.tensor_rule hf h⟩
+
 end LeviCivita
 
 section PointMass
@@ -1168,6 +1183,14 @@ theorem distant (j : ℕ) (η : ℝ) (hη : 0 < η) :
       covariantNorm E (K t a) j y ≤ exp ((η - dist a y^2)/(4*t)) := by
   obtain ⟨T,hT,h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp (k.distant j η hη)
   exact ⟨T,hT,fun _ ht hl => h ⟨ht,hl⟩⟩
+
+/-- The same estimate for components in any orthonormal basis. -/
+theorem distant_frame (n : ℕ) (δ : ℝ) (hd : 0 < δ) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ y x : X, ∀ {ι : Type} [Fintype ι]
+      (a : OrthonormalBasis ι ℝ (TangentSpace 𝓘(ℝ,E) x)),
+      Real.sqrt (∑ v : Fin n → ι, Levi.tensor (K t y) x (a ∘ v)^2) ≤
+        exp ((δ - dist y x^2)/(4*t)) :=
+  k.tensor_bound n δ hd
 end CompactEstimates
 
 section CoverKernel
@@ -3102,6 +3125,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms levi_civita
 #print axioms heat_equation
 #print axioms curvature_operator
+#print axioms higher_derivatives
+#print axioms distant_frame
 #print axioms geodesic_equation
 #print axioms minimizing
 #print axioms least_classification
