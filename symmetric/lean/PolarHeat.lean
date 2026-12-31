@@ -3430,3 +3430,12 @@ import PolarHeat.GrassmannFrameIsometry
 import PolarHeat.GrassmannFrameHeat
 import PolarHeat.GrassmannFrameProfile
 import PolarHeat.GrassmannOrdinaryHeat
+import PolarHeat.DerivativeSamples
+import PolarHeat.DerivativeElimination
+import PolarHeat.DerivativeInterpolation
+import PolarHeat.HeatSeparation
+import PolarHeat.SegmentEnergySample
+import PolarHeat.SegmentHeatSample
+import PolarHeat.SegmentSampleSeparation
+import PolarHeat.SmoothMetricRay
+import PolarHeat.FiniteDerivativeTest

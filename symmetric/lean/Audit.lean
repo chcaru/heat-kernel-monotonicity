@@ -1065,3 +1065,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ThreePlane.Flat.Occurs.profile
 #print axioms PolarHeat.ThreePlane.Flat.cancellation_example
 #print axioms PolarHeat.ThreePlane.Flat.tie_example
+#print axioms PolarHeat.Riemann.Samples.Separate.test
+#print axioms PolarHeat.Riemann.Symmetric.heat_ratio
+#print axioms PolarHeat.Riemann.Symmetric.sample_limit
+#print axioms PolarHeat.Riemann.Symmetric.separate
+#print axioms PolarHeat.Riemann.Symmetric.smooth_ray
+#print axioms PolarHeat.Riemann.Symmetric.fixed_test
+#print axioms PolarHeat.Riemann.Symmetric.fixed_test_at

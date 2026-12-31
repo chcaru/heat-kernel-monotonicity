@@ -2534,6 +2534,33 @@ theorem tie_example : ∃ G, Occurs 3 G ∧
 
 end GrassmannExistence
 
+section DerivativeTest
+
+open Riemann Manifold Bundle MeasureTheory
+open scoped ContDiff Manifold
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)] [MeasurableSpace X]
+    [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Symmetric E X) (k : HeatKernel E μ K)
+include s k
+
+/-- A single fixed linear combination on the manifold. This also follows
+from finiteness by interpolation along any nonconstant segment. -/
+theorem fixed_derivatives (hn : ¬Listed X) (o : X) :
+    ∃ c : ℝ → X, c 0 = o ∧ Geodesic (dist o (c 1)) c ∧ Segment c ∧
+      0 < dist o (c 1) ∧
+    ∃ (I : Type) (_ : Fintype I) (w u : I → ℝ),
+      (∀ i, u i ∈ Set.Ioo (0:ℝ) 1) ∧
+      (∀ t, Good K t → ∑ i, w i * deriv (fun v => K t o (c v)) (u i) = 0) ∧
+      ∀ᶠ t in 𝓝[>] (0:ℝ), ∑ i, w i * deriv (fun v => K t o (c v)) (u i) < 0 := by
+  obtain ⟨c,e,g,h,p,d⟩ := s.fixed_test_at k hn o
+  subst o
+  exact ⟨c,rfl,g,h,p,d⟩
+
+end DerivativeTest
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2618,6 +2645,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms fixed_derivatives
 #print axioms oriented_spaces
 #print axioms oriented_profile
 #print axioms cancellation_example
