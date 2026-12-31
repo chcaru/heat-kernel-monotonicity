@@ -1228,3 +1228,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Moving.Patch.observation
 #print axioms PolarHeat.Riemann.Moving.Patch.observation_limit
 #print axioms PolarHeat.Riemann.Diffusion.stationary
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.probe_limit
+#print axioms PolarHeat.Riemann.Diffusion.mass_pos
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.density
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.density_family
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.equation
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.dual
+#print axioms PolarHeat.Riemann.Diffusion.PointFlow.cauchy
+#print axioms PolarHeat.Riemann.Diffusion.PointFlow.symmetric
+#print axioms PolarHeat.Riemann.Diffusion.PointFlow.joint
+#print axioms PolarHeat.Riemann.Diffusion.PointFlow.classical
+#print axioms PolarHeat.Riemann.Diffusion.PointFlow.exists_classical
