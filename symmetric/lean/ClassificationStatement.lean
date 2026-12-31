@@ -1,5 +1,5 @@
 /-
-Reader statements for paper 03. Start with from_curvature and from_lattice.
+Reader statements for paper 03. Start with from_roots and from_lattice.
 The conditional reductions are kept separately
 for readers following the stages of the proof.
 -/
@@ -50,6 +50,54 @@ variable {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [Connected
     [ChartedSpace V Y] [IsManifold 𝓘(ℝ,V) ∞ Y]
     [RiemannianBundle (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorems 1.1–1.3 and 12.1. Only a smooth tensor and global point
+symmetries are supplied. We obtain the intrinsic distance, existence and
+uniqueness at every positive time for the ordinary point-source heat
+equation, and all four conclusions. The table reads the set of curvature
+roots without any multiplicities. See also from_lattice for the construction
+from an arbitrary Euclidean lattice without a given manifold. -/
+theorem from_roots (r : ∀ x : Y, ∃ f : Diffeomorph 𝓘(ℝ,V) 𝓘(ℝ,V) Y Y ∞, f x = x ∧
+    (∀ y, ∀ v w : TangentSpace 𝓘(ℝ,V) y,
+      ⟪mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y v,mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y w⟫ = ⟪v,w⟫) ∧
+    ∀ v : TangentSpace 𝓘(ℝ,V) x, mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f x v = -v) :
+    letI := intrinsic V Y
+    letI := borel Y
+    ((∃ C : Levi.Connection V Y, Levi.IsLevi C) ∧
+     ∃ (μ : MeasureTheory.Measure Y) (K : ℝ → Y → Y → ℝ), ProbabilityVolume V μ ∧
+       (∀ t, 0 < t → ∀ x y, 0 < K t x y) ∧
+       (∀ C : Levi.Connection V Y, Levi.IsLevi C → ∀ o, Levi.PointHeat C μ o (fun t => K t o)) ∧
+       (∀ (C : Levi.Connection V Y) (ν : MeasureTheory.Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+         Levi.IsLevi C → ProbabilityVolume V ν → Levi.PointHeat C ν o u →
+           ν = μ ∧ ∀ t, 0 < t → u t = K t o)) ∧
+    (∀ x y : Y, edist x y = riemannianEDist 𝓘(ℝ,V) x y) ∧
+    (∀ (x : Y) (z : TangentSpace 𝓘(ℝ,V) x),
+      ∃ F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x), z ∈ F ∧ FlatAxes V x F.subtypeₗᵢ) ∧
+    (CoverCriterion.CompactIrreducible V Y →
+      (∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+          (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x), FlatAxes V x A →
+        Nonempty (Dynkin.Shape (restrictedRoots V x A)) ∧
+          ∃! L : Submodule ℤ W, ∀ v, v ∈ L ↔ Endpoint V x (A v) x) ∧
+      (∀ (x : Y) {Z : Type} [TopologicalSpace Z] [SimplyConnectedSpace Z] {p : Z → Y},
+        Function.Surjective p → IsCoveringMap p → ∀ z : Y, Finite {y // p y = z} ∧
+          Nat.card {y // p y = z} = Nat.card (FundamentalGroup Y x))) ∧
+    (∀ (C : Levi.Connection V Y) (μ : MeasureTheory.Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+       Levi.IsLevi C → ProbabilityVolume V μ → Levi.PointHeat C μ o u →
+       Affine.Classification V o u (RootList V Y) ∧
+       (∀ t, 0 < t → ¬Affine.Good V o u t → Affine.BadArc V o u t) ∧
+       (CoverCriterion.CompactIrreducible V Y → ¬RootList V Y → Affine.Fixed V o u) ∧
+       (CoverCriterion.CompactIrreducible V Y →
+         ∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+           (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x), FlatAxes V x A →
+         ∀ L : Submodule ℤ W, (∀ v, v ∈ L ↔ Endpoint V x (A v) x) →
+         ∀ k : Dynkin.Shape (restrictedRoots V x A),
+           let P := k.Listed L (Nat.card (FundamentalGroup Y x))
+           Affine.Classification V o u P ∧ (¬P → Affine.Fixed V o u)) ∧
+       (∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+         {L : Submodule ℤ W} [DiscreteTopology L] [IsZLattice ℝ L],
+         Y ≃ᵢ Flat L → Affine.Classification V o u (StandardSum L) ∧
+           (¬StandardSum L → Affine.Fixed V o u))) :=
+  ⟨unique_source r,root_order r⟩
 
 /-- Theorems 1.1, 1.2 and 12.1. Use the Levi-Civita curvature to read off
 restricted roots, and returning geodesics to read off periods. In the irreducible
@@ -111,6 +159,35 @@ theorem from_lattice (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ 
   TensorIsometry.lattice_order L
 
 end Tensor
+
+section Periods
+open Bundle Manifold Riemann
+open scoped Manifold
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {ι : Type} [Fintype ι] {Q : ι → PDE.Factor F} {L : Submodule ℤ F}
+    {x : X} {A : F →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x}
+
+/-- §2. Period geodesics identify the fundamental group, including coupled
+quotients. The index counts the actual sheets over every point, for any
+simply connected covering. -/
+theorem period_sheets (s : Symmetric V X) (q : CurvatureData V x A Q L) :
+    (∃ e : (L ⧸ (corootSpan Q).comap L.subtype) ≃+ Additive (FundamentalGroup X x),
+      ∀ v : L, ∃ γ : Path x x,
+        (∀ t : unitInterval, Endpoint V x ((t : ℝ) • A ↑v) (γ t)) ∧
+        (e (((corootSpan Q).comap L.subtype).mkQ v)).toMul =
+          FundamentalGroup.fromPath (.mk γ)) ∧
+    ∀ {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y] {p : Y → X},
+      Function.Surjective p → IsCoveringMap p → ∀ z : X,
+      Nonempty ((L ⧸ (corootSpan Q).comap L.subtype) ≃ {y // p y = z}) ∧
+      (Finite {y // p y = z} ↔ Deck.curved Q = ⊤) ∧
+      (CoverCriterion.CompactIrreducible V X →
+        Finite {y // p y = z} ∧ Nat.card {y // p y = z} =
+          Nat.card (L ⧸ (corootSpan Q).comap L.subtype)) :=
+  ⟨s.period_classes q,fun hp c z => s.degree_on_axes q hp c z⟩
+
+end Periods
 
 section LeviCivita
 open Bundle Manifold Riemann Riemann.Levi MeasureTheory
@@ -3133,7 +3210,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
     (goodTimes K).Finite ∧ rise K :=
   ⟨(b.failure s nz a k hn).finite,(b.failure s nz a k hn).rise⟩
 
+#print axioms from_roots
 #print axioms torus
+#print axioms period_sheets
 #print axioms torus_classical
 #print axioms polar
 #print axioms heat
