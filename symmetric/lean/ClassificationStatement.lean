@@ -1,6 +1,6 @@
 /-
-Reader statements for paper 03. Start with manifold, classical, general,
-excluded and torus_classical. The conditional reductions are kept separately
+Reader statements for paper 03. Start with standard_classification,
+standard_irreducible and standard_torus. The conditional reductions are kept separately
 for readers following the stages of the proof.
 -/
 import PolarHeat
@@ -41,6 +41,69 @@ See PaperClaims for the quantification over all isometric symmetric realizations
 including existence, and PaperQuantifiers for the complete geodesic. -/
 theorem torus_classical (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] :
     Riemann.TorusClaim V L := Riemann.torus_all L
+
+section StandardManifold
+open Bundle Manifold Riemann
+open scoped Manifold ContDiff
+
+variable [ChartedSpace V X] [IsManifold 𝓘(ℝ,V) ∞ X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [IsRiemannianManifold 𝓘(ℝ,V) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorem 1.3 on any Riemannian realization of any lattice quotient. -/
+theorem standard_torus {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] {L : Submodule ℤ F} [DiscreteTopology L] [IsZLattice ℝ L]
+    (e : X ≃ᵢ Flat L) :
+    ForHeat V X (fun K => Equivalent K (FlatBlocks.StandardSum L) ∧
+      (¬FlatBlocks.StandardSum L → {t | Good K t}.Finite ∧ FixedRise K) ∧
+      ∀ o : X, PoleClaim K o (FlatBlocks.StandardSum L) ∧
+        (¬FlatBlocks.StandardSum L → LateRiseAt K o)) :=
+  IsolatedSymmetry.torus e
+
+variable [CompactSpace X] [ConnectedSpace X]
+
+theorem symmetry_test : Riemann.Symmetric V X ↔
+    ∀ x : X, ∃ f : X ≃ᵢ X, f x = x ∧ Function.Involutive f ∧
+      ∀ᶠ y in 𝓝 x, f y = y → y = x :=
+  IsolatedSymmetry.criterion
+
+variable (r : ∀ x : X, ∃ f : X ≃ᵢ X, f x = x ∧ Function.Involutive f ∧
+    ∀ᶠ y in 𝓝 x, f y = y → y = x)
+
+include r
+
+theorem tensor_splitting : Riemann.Splits X ↔ ProductMetric.SmoothSplit V X :=
+  ProductMetric.split_iff ((symmetry_test (V:=V)).mpr r)
+
+theorem smooth_irreducible : Irreducible X ↔ CoverCriterion.CompactIrreducible V X :=
+  CoverCriterion.irreducible ((symmetry_test (V:=V)).mpr r)
+
+/-- Theorems 1.1 and 12.1. ForHeat supplies existence and quantifies over every
+classical solution kernel. The equivalence also holds from any fixed point o. -/
+theorem standard_classification :
+    ForHeat V X (fun K =>
+      List.TFAE [∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ ∀ n, Good K (t n),
+        Strict K, SmoothListed V X,
+        ∃ t : ℕ → ℝ, Function.Injective t ∧ ∀ n, Good K (t n)] ∧
+      (¬SmoothListed V X → {t | Good K t}.Finite) ∧
+      ∀ o : X, PoleClaim K o (SmoothListed V X) ∧
+        (CoverCriterion.CompactIrreducible V X → ¬SmoothListed V X → LateRiseAt K o)) :=
+  IsolatedSymmetry.classification r
+
+/-- Theorem 1.2. Irreducibility uses a simply connected Riemannian cover
+and excludes diffeomorphisms carrying the tensor to a nontrivial product. -/
+theorem standard_irreducible (i : CoverCriterion.CompactIrreducible V X) :
+    HasCoordinates V X ∧
+    ForHeat V X (fun K =>
+      ∀ {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+        {ι : Type} [Fintype ι] {Q : ι → Factor F} {L : Submodule ℤ F},
+        Restricted V X Q L → ∀ c : Cartan Q, Equivalent K (c.Listed L) ∧
+          (¬c.Listed L → {t | Good K t}.Finite ∧ FixedRise K) ∧
+          ∀ o : X, PoleClaim K o (c.Listed L) ∧ (¬c.Listed L → LateRiseAt K o)) :=
+  IsolatedSymmetry.irreducible r i
+
+end StandardManifold
 
 section ManifoldDomain
 open Bundle Manifold MeasureTheory
@@ -2763,6 +2826,12 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms standard_torus
+#print axioms symmetry_test
+#print axioms tensor_splitting
+#print axioms smooth_irreducible
+#print axioms standard_classification
+#print axioms standard_irreducible
 #print axioms orthogonal_sum
 #print axioms smooth_products
 #print axioms coordinate_torus

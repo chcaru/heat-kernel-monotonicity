@@ -1099,3 +1099,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.ProductMetric.list
 #print axioms PolarHeat.Riemann.ProductMetric.classification
 #print axioms PolarHeat.Riemann.ProductMetric.torus
+#print axioms PolarHeat.Riemann.ProductMetric.arbitrary
+#print axioms PolarHeat.Riemann.ProductMetric.factor
+#print axioms PolarHeat.Riemann.ProductMetric.split_iff
+#print axioms PolarHeat.Riemann.CoverCriterion.covering
+#print axioms PolarHeat.Riemann.CoverCriterion.symmetric
+#print axioms PolarHeat.Riemann.CoverCriterion.irreducible
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.criterion
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.classification
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.irreducible
+#print axioms PolarHeat.Riemann.IsolatedSymmetry.torus
