@@ -212,6 +212,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1 and 6. [SevenSpanning](lean/PolarHeat/SevenSpanning.lean) exhausts the compact algebra by the Cartan subspace and multiplicity-two planes. [SubrotationRestricted](lean/PolarHeat/SubrotationRestricted.lean) turns their frequencies into the full exponential metric. The distinguished coweight [exponentiates to minus the identity](lean/PolarHeat/SevenCentralSign.lean), excluding extra periods. [SevenGroup](lean/PolarHeat/SevenGroup.lean) realizes the simply connected form.
 
+* §§1 and 6. Reader `exceptional_examples` constructs two nonisometric compact Lie groups of dimension 133 from the concrete diagram. [SevenKernelCenter](lean/PolarHeat/SevenKernelCenter.lean) identifies the kernel of the two-sheeted [quotient](lean/PolarHeat/SevenDoubleCover.lean) with the full center. [BiInvariantQuotient](lean/PolarHeat/BiInvariantQuotient.lean) descends the Lie operations, [SevenForms](lean/PolarHeat/SevenForms.lean) classifies every symmetric quotient and [SevenHeat](lean/PolarHeat/SevenHeat.lean) proves irreducibility, heat kernel existence, finite exceptions and the fixed rise for either form.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

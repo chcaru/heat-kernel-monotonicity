@@ -1973,6 +1973,36 @@ theorem projective (m : Model a) (hn : 3 ≤ n) (v : Riemann.Symmetric B Z)
   m.projective_heat hn v c h
 end RotationExamples
 
+section ExceptionalExamples
+open Riemann RotationGroup Seven Manifold Bundle
+open scoped Matrix.Norms.Frobenius Manifold ContDiff Classical
+attribute [local instance] RotationGroup.euclidean
+
+set_option maxHeartbeats 600000 in
+/-- The two compact E₇ groups. The domain and codomain have the same
+restricted roots of multiplicity two. The covering kernel is the full
+center, and each intrinsic heat kernel has a fixed rise at late times. -/
+theorem exceptional_examples :
+    ∃ (X : Type) (_ : MetricSpace X) (_ : ChartedSpace (alg Seven.axis) X)
+      (_ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,alg Seven.axis) x))
+      (Y : Type) (_ : MetricSpace Y) (T : Type) (_ : NormedAddCommGroup T)
+      (_ : InnerProductSpace ℝ T) (_ : FiniteDimensional ℝ T) (_ : ChartedSpace T Y)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,T) y))
+      (_ : Group X) (_ : Group Y) (p : X →* Y),
+      Symmetric (alg Seven.axis) X ∧ Symmetric T Y ∧
+      LieGroup 𝓘(ℝ,alg Seven.axis) ∞ X ∧ LieGroup 𝓘(ℝ,T) ∞ Y ∧
+      (∀ x : X, Isometry (fun y => x * y)) ∧ (∀ x : X, Isometry (fun y => y * x)) ∧
+      (∀ x : Y, Isometry (fun y => x * y)) ∧ (∀ x : Y, Isometry (fun y => y * x)) ∧
+      SimplyConnectedSpace X ∧ ¬ SimplyConnectedSpace Y ∧ ¬ Nonempty (X ≃ᵢ Y) ∧
+      LocalCover p ∧ p.ker = Subgroup.center X ∧ (∀ y, Nat.card {x // p x = y} = 2) ∧
+      Nonempty (Riemann.Restricted (alg Seven.axis) X (frequencies Seven.axis) (Exceptional.lattice (axes Seven.axis))) ∧
+      Nonempty (Riemann.Restricted T Y (frequencies Seven.axis) (Exceptional.maximal Exceptional.E7 (axes Seven.axis))) ∧
+      (Module.finrank ℝ (alg Seven.axis) = 133 ∧ Irreducible X ∧ Fails (alg Seven.axis) X) ∧
+      (Module.finrank ℝ T = 133 ∧ Irreducible Y ∧ Fails T Y) :=
+  Seven.both Seven.diagram
+
+end ExceptionalExamples
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2057,6 +2087,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms exceptional_examples
 #print axioms spin_examples
 #print axioms even_forms
 #print axioms projective

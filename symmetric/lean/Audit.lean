@@ -920,3 +920,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Seven.kernel_eq
 #print axioms PolarHeat.Seven.simply
 #print axioms PolarHeat.Seven.group
+#print axioms PolarHeat.Riemann.LocalCover.quotient_group
+#print axioms PolarHeat.Seven.center
+#print axioms PolarHeat.Seven.forms
+#print axioms PolarHeat.Seven.adjoint_size
+#print axioms PolarHeat.Seven.both
