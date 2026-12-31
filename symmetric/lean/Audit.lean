@@ -1173,3 +1173,7 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Levi.sources
 #print axioms PolarHeat.Riemann.Levi.symmetric
 #print axioms PolarHeat.Riemann.Levi.independent
+#print axioms PolarHeat.Riemann.Levi.IsLevi.curvature
+#print axioms PolarHeat.Riemann.Levi.IsLevi.evaluation
+#print axioms PolarHeat.Riemann.Levi.IsLevi.smooth
+#print axioms PolarHeat.Riemann.Levi.IsLevi.mixed

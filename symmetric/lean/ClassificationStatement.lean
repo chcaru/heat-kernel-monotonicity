@@ -139,6 +139,21 @@ theorem heat_equation (o : X) (P : (ℝ → X → ℝ) → Prop) :
       IsLevi C → ProbabilityVolume V μ → PointHeat C μ o u → P u) :=
   Levi.sources o P
 
+variable [IsRiemannianManifold 𝓘(ℝ,V) X]
+
+/-- Smoothness as a Mathlib connection. The curvature operator in the
+classification is its curvature on arbitrary vector fields. -/
+theorem curvature_operator (C : Connection V X) (hc : IsLevi C) :
+    CovariantDerivative.ContMDiffCovariantDerivative C ∞ ∧
+    fieldCurvature C = curvatureAt V (X:=X) ∧
+    ∀ (p : X) (U Y Z : (x : X) → TangentSpace 𝓘(ℝ,V) x),
+      FieldAt U p → FieldAt Y p → TwiceAt Z p →
+        C (fun t => C Z t (Y t)) p (U p) - C (fun t => C Z t (U t)) p (Y p) -
+          C Z p (VectorField.mlieBracket 𝓘(ℝ,V) U Y p) =
+          curvatureAt V p (U p) (Y p) (Z p) :=
+  ⟨hc.smooth le_rfl,by funext p u v w; exact hc.evaluation u v w,
+    fun _ _ _ _ hu hy hz => hc.curvature hu hy hz⟩
+
 end LeviCivita
 
 section PointMass
@@ -3086,6 +3101,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms from_lattice
 #print axioms levi_civita
 #print axioms heat_equation
+#print axioms curvature_operator
 #print axioms geodesic_equation
 #print axioms minimizing
 #print axioms least_classification
