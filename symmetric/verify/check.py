@@ -42,13 +42,33 @@ def run(*args, wd=LEAN):
     return proc.stdout
 
 
+def check_scope(text):
+    """Compare the outer statements with the reviewed inventory, including implicit terms."""
+    counts = {"from_roots": 211, "from_lattice": 75, "general": 139, "excluded": 138,
+              "general_conditional": 413, "excluded_conditional": 334}
+    roots = {"from_roots", "from_lattice"}
+    lines = []
+    for name, size in counts.items():
+        prefix = "ClassificationStatement." + name
+        entries = [s.split("\t")[2:] for s in text.splitlines() if s.startswith("term\t" + prefix + "\t")]
+        require(len(entries) == len({e[2] for e in entries}) == size, f"Unexpected terms in {name}")
+        require(text.splitlines().count(f"checked\t{prefix}\t{size}") == 1, f"No census for {name}")
+        if name in roots:
+            lines.extend("\t".join([name, *e]) for e in entries)
+        print(f"Statement audit of {name} reached {size} local declarations.")
+    expected = (HERE / "verify" / "statement-scope.tsv").read_text(encoding="utf-8").splitlines()
+    require(["reader\tkind\tmodule\tname", *sorted(lines)] == expected,
+            "Reader dependencies changed. Review the two statements and statement-scope.tsv.")
+
+
 def check_lean():
     sources = sorted((LEAN / "PolarHeat").rglob("*.lean"))
     modules = {p.relative_to(LEAN).with_suffix("").as_posix().replace("/", ".") for p in sources}
     umbrella = LEAN / "PolarHeat.lean"
     imports = re.findall(r"^import (PolarHeat\.\S+)$", umbrella.read_text(encoding="utf-8"), re.M)
     require(len(imports) == len(modules) == 3815 and set(imports) == modules, "Import inventory changed")
-    for src in [*sources, umbrella, LEAN / "ClassificationStatement.lean"]:
+    for src in [*sources, umbrella, LEAN / "ClassificationStatement.lean",
+                LEAN / "StatementAudit.lean"]:
         bad = re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b",
                         src.read_text(encoding="utf-8"))
         require(not bad, f"Inspect {src}: {bad}")
@@ -57,7 +77,8 @@ def check_lean():
     require("version 4.32.2," in version, "Lean toolchain mismatch")
     print(run("lake", "build").strip().splitlines()[-1])
     for script, n in [("Audit", 1217), ("ClassificationStatement", 181)]:
-        out = run("lake", "env", "lean", script + ".lean")
+        args = [] if script == "Audit" else ["-o", ".lake/build/lib/lean/ClassificationStatement.olean"]
+        out = run("lake", "env", "lean", *args, script + ".lean")
         found = re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", out)
         require(len(found) == len({name for name, _ in found}) == n, out)
         if script == "Audit":
@@ -71,6 +92,7 @@ def check_lean():
             require("3816 modules, 24293 declarations, 18504 theorem entries" in out and
                     "100954 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
         print("\n".join(line for line in out.splitlines() if not line.startswith("imported ")))
+    check_scope(run("lake", "env", "lean", "StatementAudit.lean"))
     result = run("lake", "env", "lean", "Dependencies.lean")
     require(len(set(re.findall(r"^verified dependency .*", result, re.M))) == 3248, result)
     print(result.strip())
