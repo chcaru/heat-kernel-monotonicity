@@ -1219,3 +1219,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.all_orders
 #print axioms PolarHeat.Riemann.TensorIsometry.unique_source
 #print axioms PolarHeat.Riemann.TensorIsometry.root_order
+#print axioms PolarHeat.Riemann.Diffusion.dual_step
+#print axioms PolarHeat.Riemann.Diffusion.Scheme.increment
+#print axioms PolarHeat.Riemann.Diffusion.Limit.derivative
+#print axioms PolarHeat.Riemann.Diffusion.evolve
+#print axioms PolarHeat.Riemann.Diffusion.Evolution.duhamel
+#print axioms PolarHeat.Riemann.Moving.Patch.test_profile
+#print axioms PolarHeat.Riemann.Moving.Patch.observation
+#print axioms PolarHeat.Riemann.Moving.Patch.observation_limit
+#print axioms PolarHeat.Riemann.Diffusion.stationary
