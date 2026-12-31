@@ -883,3 +883,8 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.RotationGroup.Model.initial
 #print axioms PolarHeat.RotationGroup.Model.differential
 #print axioms PolarHeat.RotationGroup.Model.symmetric
+#print axioms PolarHeat.RotationGroup.Planes.formula
+#print axioms PolarHeat.RotationGroup.all_planes
+#print axioms PolarHeat.RotationGroup.periods
+#print axioms PolarHeat.RotationGroup.family
+#print axioms PolarHeat.RotationGroup.Model.positive

@@ -202,6 +202,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1 and 10, rotation groups. [ConnectedRotations](lean/PolarHeat/ConnectedRotations.lean) constructs an induced metric model of the real determinant-one orthogonal matrices. [RotationAtlas](lean/PolarHeat/RotationAtlas.lean) uses a smooth local logarithm. [ChordPathMetric](lean/PolarHeat/ChordPathMetric.lean) constructs intrinsic path distance from the Frobenius tensor. [RotationSymmetric](lean/PolarHeat/RotationSymmetric.lean) and [RotationLieGroup](lean/PolarHeat/RotationLieGroup.lean) prove global symmetry, smoothness and bi-invariance. [RotationGeodesic](lean/PolarHeat/RotationGeodesic.lean) gives the complete matrix exponential trajectories at their exact speed.
 
+* §§1 and 10, SO in rank at least four. [RotationJacobiFrame](lean/PolarHeat/RotationJacobiFrame.lean) evaluates the differential on the commuting and rotating planes, including zero frequency. [RotationCompleteness](lean/PolarHeat/RotationCompleteness.lean) spans the skew matrices by explicit two-vectors. [RotationFamily](lean/PolarHeat/RotationFamily.lean) counts the roots and [RotationPeriods](lean/PolarHeat/RotationPeriods.lean) determines the cubic period lattice from the full exponential. [RotationClassification](lean/PolarHeat/RotationClassification.lean) proves strict heat decrease for both even and odd matrix groups.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

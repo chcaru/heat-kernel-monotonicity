@@ -511,3 +511,7 @@ run_cmd checkPath ``RotationGroup.exists_model [``RotationGroup.patch_exists, ``
 run_cmd checkPath ``RotationGroup.Model.geodesic [``Riemann.ChordAtlas.homogeneous, ``Riemann.ChordAtlas.linear_distance, ``Riemann.ChordAtlas.ray_limit, ``RotationGroup.Model.symmetric, ``RotationGroup.Model.along]
 run_cmd checkPath ``RotationGroup.Model.symmetric [``Riemann.ChordAtlas.Induced.involution, ``RotationGroup.Model.at_point, ``RotationGroup.Model.tangent_neg]
 run_cmd checkPath ``RotationGroup.Model.lie [``RotationGroup.Model.mul_smooth, ``RotationGroup.Model.inv_smooth, ``RotationGroup.Model.left_dist, ``RotationGroup.Model.right_dist]
+run_cmd checkPath ``RotationGroup.Planes.formula [``RotationGroup.Mode.perp, ``RotationGroup.Mode.value, ``RotationGroup.Planes.decompose, ``MatrixFlow.exp_bracket]
+run_cmd checkPath ``RotationGroup.all_planes [``RotationGroup.blade_span, ``RotationGroup.recover, ``RotationGroup.simple, ``RotationGroup.link_mode, ``RotationGroup.outer_mode, ``RotationGroup.toral_commute]
+run_cmd checkPath ``RotationGroup.periods [``RotationGroup.block_unit, ``MatrixFlow.left_plane, ``RotationGroup.steps_chart]
+run_cmd checkPath ``RotationGroup.Model.positive [``RotationGroup.family, ``RotationGroup.periods, ``RotationGroup.all_planes, ``RotationGroup.Model.geodesic, ``RotationGroup.Model.differential, ``Riemann.Restricted.signed_classification]
