@@ -990,3 +990,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.LocalCover.base_cover
 #print axioms PolarHeat.Riemann.PointReflections.action
 #print axioms PolarHeat.Riemann.Symmetric.deck_actions
+#print axioms PolarHeat.Riemann.Reflections.tangent_turn
+#print axioms PolarHeat.Riemann.Reflections.tangent_field
+#print axioms PolarHeat.SymmetricPair.three_translations
+#print axioms PolarHeat.Riemann.Reflections.root_isotropy
+#print axioms PolarHeat.Riemann.Reflections.root_fields
+#print axioms PolarHeat.Riemann.Restricted.RootFlow.wall
+#print axioms PolarHeat.Riemann.Restricted.RootFlow.speed
+#print axioms PolarHeat.Riemann.Restricted.RootFlow.minimizers
+#print axioms PolarHeat.Riemann.Restricted.flows
+#print axioms PolarHeat.Riemann.Restricted.routes_on_wall
+#print axioms PolarHeat.Riemann.Restricted.wall_diverges

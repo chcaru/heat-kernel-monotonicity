@@ -2331,6 +2331,52 @@ theorem deck_actions (s : Symmetric V X)
 
 end DeckAction
 
+section RootRotations
+
+open Bundle Manifold Riemann Real MeasureTheory
+open scoped Manifold RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {ι : Type} [Fintype ι] {Q : ι → Factor W} {L : Submodule ℤ W}
+    (q : Restricted V X Q L) (s : Symmetric V X) {i : ι} {v : W}
+include s
+
+/-- A joint smooth one-parameter group in the connected isotropy for each
+root direction. RotationField gives both manifold derivatives and their
+signs. The same group acts along every ray in the marked flat. -/
+theorem root_rotations :
+    ∃ σ : X → X ≃ᵢ X, (∀ x, AtPoint V x (σ x)) ∧
+      ∃ e : q.J.E ≃ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) (q.expo 0),
+        (∀ u, mfderiv 𝓘(ℝ,q.J.E) 𝓘(ℝ,V) q.expo 0 u = e u) ∧
+        ∀ i, ∀ z ∈ q.J.root i, ∃ g, q.RootFlow e σ i z g ∧
+          (∀ x, sin (π*⟪(Q i).a,x⟫) = 0 → ∀ t, g t (q.expo (q.J.axis x)) = q.expo (q.J.axis x)) ∧
+          (∀ x r, ‖mfderiv 𝓘(ℝ,ℝ) 𝓘(ℝ,V) (fun t => g t (q.expo (r • q.J.axis x))) 0 1‖ =
+            |sin (r*(π*⟪(Q i).a,x⟫))| * ‖z‖) ∧
+          (‖z‖ = 1 → ∀ x, |⟪(Q i).a,x⟫| = 1 → InCell L x →
+            (Set.range (fun t => g t (q.expo ((1/2:ℝ) • q.J.axis x)))).Infinite ∧
+            ∀ t, let c := fun r : ℝ => g t (q.expo (r • q.J.axis x))
+                 c 0 = q.expo 0 ∧ c 1 = q.expo (q.J.axis x) ∧
+                 Geodesic ‖x‖ c ∧ Segment c) := by
+  obtain ⟨σ,hσ,e,he,h⟩ := q.flows s
+  refine ⟨σ,hσ,e,he,fun j z hz => ?_⟩
+  obtain ⟨g,hg⟩ := h j z hz
+  exact ⟨g,hg,hg.wall q s e,hg.speed q s e,fun hu x hx hm =>
+    ⟨(hg.midpoints q s e hu x hx).2.2,hg.minimizers q s e hu x hx hm⟩⟩
+
+/-- On a minimizing remote root wall the distinct arcs force divergence
+after removal of the ordinary Gaussian scale. -/
+theorem wall_multiplicity [MeasurableSpace X] [BorelSpace X] {μ : Measure X}
+    {K : ℝ → X → X → ℝ} (k : HeatKernel V μ K) (hv : |⟪(Q i).a,v⟫| = 1)
+    (hm : InCell L v) :
+    (routes (q.expo 0) (q.expo (q.J.axis v))).Infinite ∧
+    Tendsto (fun t : ℝ => t^((Module.finrank ℝ V:ℝ)/2) *
+      exp (‖v‖^2/(4*t)) * K t (q.expo 0) (q.expo (q.J.axis v))) (𝓝[>] 0) atTop :=
+  ⟨q.routes_on_wall s hv hm,q.wall_diverges s k hv hm⟩
+
+end RootRotations
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2415,6 +2461,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms root_rotations
+#print axioms wall_multiplicity
 #print axioms clifford
 #print axioms deck_actions
 #print axioms eighth_turn
