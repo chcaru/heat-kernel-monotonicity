@@ -22,7 +22,7 @@ Download the four assets of the release together. In their directory run `sha256
 python symmetric/verify/bundle.py --check
 ```
 
-This checks 4,033 source files, including the PDF and this guide. A second digest covers the mathematical files, tests and dependency specifications from the cited revision. For a complete Git checkout at the release tag, skip the inventory command and use the same paths below. To regenerate the four assets from committed blobs, run `python symmetric/verify/bundle.py --revision classification-v2.0 --out ../paper03-assets` in that checkout. The destination must be new. The supplementary geometry checks and the export audit in §5 belong to the release tag.
+This checks 4,034 source files, including the PDF and this guide. A second digest covers the mathematical files, tests and dependency specifications from the cited revision. For a complete Git checkout at the release tag, skip the inventory command and use the same paths below. To regenerate the four assets from committed blobs, run `python symmetric/verify/bundle.py --revision classification-v2.0 --out ../paper03-assets` in that checkout. The destination must be new. The supplementary geometry checks, worked examples and export audit in §5 belong to the release tag.
 
 Install Git, elan and Python 3.12. Use a virtual environment if desired. For the PDF check also install pdfLaTeX with amsart, geometry, amsmath, amsthm, amssymb, mathtools, booktabs, microtype, color and hyperref. The Python requirements include SymPy for the arithmetic and PyMuPDF for inspecting the document.
 
@@ -65,6 +65,17 @@ lake env lean ../verify/ReviewModels.lean
 ```
 
 They compare the curvature and Hessian formulas in charts, the product splitting criterion, the root and multiplicity data behind Table 1, the quotient fibers, the off-cut coefficient and the oriented three-plane model. In that model, changing the frame by an element of SO(3) preserves orientation. For the unit convention in the paper a rotation through angle π has length one in a single coordinate plane. The geometry checks and the checks of proposed types use the same Lean environment as the proof.
+
+The [two worked examples](https://github.com/chcaru/heat-kernel-monotonicity/blob/classification-v2.0/symmetric/verify/ReviewApplications.lean) use these results with ordinary Riemannian volume. Run them in the same directory.
+
+```text
+lake env lean ../verify/ReviewApplications.lean
+```
+
+* `Paper03Use.ordinary` proves that a time which works at one pole works at every pole. The choice of pole can therefore depend on the time. If the resulting set of times is infinite, strict decrease holds at every pole and positive time.
+* `Paper03Use.quotient` constructs the kernel on the metric quotient by an arbitrary full lattice. It proves the orthogonal sum criterion and extracts the positive endpoint derivative along one fixed segment in the excluded cases.
+
+Both examples print the same three axioms listed above. They apply the compiled results and are separate from the 196 reader theorems.
 
 To inspect the Lean stages of the main driver separately, change to `symmetric/lean` and run
 

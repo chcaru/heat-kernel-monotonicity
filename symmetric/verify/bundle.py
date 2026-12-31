@@ -71,8 +71,8 @@ def validate(sums):
             "symmetric/verify/paper.py", "symmetric/verify/bundle.py", "symmetric/STATEMENTS.md",
             "symmetric/CLAIMS.md", "symmetric/MANIFOLD.md", "symmetric/README.md",
             "symmetric/HYPOTHESES.md", "symmetric/verify/audit_export.py",
-            "symmetric/verify/ReviewModels.lean"]
-    require(len(sums) == 4033 and all(p in sums for p in need), "Incomplete source inventory")
+            "symmetric/verify/ReviewModels.lean", "symmetric/verify/ReviewApplications.lean"]
+    require(len(sums) == 4034 and all(p in sums for p in need), "Incomplete source inventory")
     require(sum(p.startswith("symmetric/lean/PolarHeat/") and p.endswith(".lean")
                 for p in sums) == 3997, "Module inventory changed")
     lines = "".join(f"{sums[p]}  {p}\n" for p in sorted(sums)

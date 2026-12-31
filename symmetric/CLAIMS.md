@@ -4,6 +4,8 @@ The first table follows the [v2.0 preprint](paper/classification.pdf). The links
 
 For the assumptions, read [the statement guide](STATEMENTS.md). For the derivations, use the [proof map](MANIFOLD.md) and search the first column of [reader-routes.tsv](verify/reader-routes.tsv) for a theorem name. The [separate type checks](verify/ReviewClaims.lean) spell out the complete types of the three main entry points. The [geometry checks](verify/ReviewModels.lean) expand the root data in Table 1, the product and quotient definitions, the off-cut coefficient and the three-plane normalization.
 
+For applications of Theorems 1.1–1.3 and 12.1, see [two worked examples](verify/ReviewApplications.lean). These use the ordinary Riemannian volume convention. They are separate from the reader inventory.
+
 ## Numbered results
 
 The conclusions for Theorems 1.2 and 12.1 are included in both formulations of Theorem 1.1. The links in their own rows give additional forms and consequences. In §§8–10 the paper assumes an unbounded sequence of good times for the necessity arguments. Several formal results there use only infinitely many distinct good times.

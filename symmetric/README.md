@@ -20,6 +20,8 @@ The Lean proofs establish Theorems 1.1–1.3 and 12.1 from their geometric defin
 
 The [claim index](CLAIMS.md) links all 16 numbered results to their PDF pages and indexes all 196 reader theorems. To inspect the claims, read the [statement guide](STATEMENTS.md) and the [separate checks of the proposed types](verify/ReviewClaims.lean) and [geometric conventions](verify/ReviewModels.lean). To trace an argument, use the [hypothesis map](HYPOTHESES.md), [proof ledger](MANIFOLD.md) and [proof references](verify/reader-routes.tsv). The paper cites this [fixed revision of the proof and tests](https://github.com/chcaru/heat-kernel-monotonicity/tree/d88f91ad8838a7aa5eb24b8310699d0a93ff367c).
 
+The [worked examples](verify/ReviewApplications.lean) show how to use the results with ordinary Riemannian volume. One compares different poles at the same time. The other starts from a full lattice and works directly on its metric quotient.
+
 ## Reading routes
 
 | Question | Paper | Lean |
