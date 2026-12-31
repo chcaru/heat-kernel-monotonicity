@@ -1144,3 +1144,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.involutive
 #print axioms PolarHeat.Riemann.TensorIsometry.iff_symmetric
 #print axioms PolarHeat.Riemann.TensorIsometry.metric
+#print axioms PolarHeat.Riemann.Reflections.radial_second
+#print axioms PolarHeat.NormalCurvature.triple
+#print axioms PolarHeat.Geometry.Tensor.curvature_change
+#print axioms PolarHeat.Riemann.Parameters.Regular.curvature
+#print axioms PolarHeat.Riemann.Reflections.curvature
+#print axioms PolarHeat.Riemann.Reflections.endpoint
+#print axioms PolarHeat.Riemann.Reflections.flat_iff
+#print axioms PolarHeat.Riemann.Reflections.joint_vectors
+#print axioms PolarHeat.SymmetricPair.frequency_bijection
+#print axioms PolarHeat.SymmetricPair.matched_joint
