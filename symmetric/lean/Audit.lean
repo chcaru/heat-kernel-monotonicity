@@ -1072,3 +1072,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.smooth_ray
 #print axioms PolarHeat.Riemann.Symmetric.fixed_test
 #print axioms PolarHeat.Riemann.Symmetric.fixed_test_at
+#print axioms PolarHeat.ThreePlane.Framed.scale
+#print axioms PolarHeat.ThreePlane.Framed.similarity
+#print axioms PolarHeat.ThreePlane.Flat.Occurs.angular
+#print axioms PolarHeat.ThreePlane.Flat.angular_slope
+#print axioms PolarHeat.Riemann.Homothety.exists_space
+#print axioms PolarHeat.Riemann.Homothety.split
+#print axioms PolarHeat.ThreePlane.Flat.any_scale
+#print axioms PolarHeat.ThreePlane.Flat.normalized_slope

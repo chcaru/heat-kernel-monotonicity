@@ -2561,6 +2561,40 @@ theorem fixed_derivatives (hn : ¬Listed X) (o : X) :
 
 end DerivativeTest
 
+section AngularMetric
+open RotationGroup NormedSpace Matrix Riemann ThreePlane ThreePlane.Flat Real Bundle Manifold MeasureTheory
+open scoped Matrix.Norms.Frobenius RealInnerProductSpace Topology ContDiff Manifold
+attribute [local instance] RotationGroup.euclidean
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+omit [FiniteDimensional ℝ V] in
+theorem all_scales [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Symmetric V X) {c : ℝ} (hc : 0 < c) :
+    ∃ (Y : Type) (_ : MetricSpace Y) (_ : ChartedSpace V Y)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,V) y)) (e : X ≃ₜ Y),
+      Symmetric V Y ∧ Walk.Rescales e c :=
+  Riemann.Homothety.exists_space s hc
+
+theorem oriented_scale {s : ℕ} (hs : 0 < s) {r : ℝ} (hr : 0 < r) :
+    ∃ (Y : Type) (_ : MetricSpace Y) (_ : ChartedSpace (odd s) Y)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,odd s) y)) (P : Ordered s → Y),
+      Symmetric (odd s) Y ∧ SimplyConnectedSpace Y ∧ Irreducible Y ∧ Framed r P ∧
+      ForHeat (odd s) Y (fun K => {t | Good K t}.Finite ∧ FixedRise K) :=
+  ThreePlane.Flat.any_scale hs hr
+
+theorem normalized_slope [CompactSpace X] {P : Ordered 2 → X} {H : ℝ → X → X → ℝ}
+    (a : Framed (π^2) P) (j : Canonical H) :
+    let x := ClassicalType.point (ThreePlane.Flat.axis 2) 1 2
+    let d := ClassicalType.direction (ThreePlane.Flat.axis 2) 1 2
+    let C := 405/4 - 27*√3/4*π - 6*π^2
+    0 < C ∧ Tendsto (fun t => deriv (fun u : ℝ =>
+      log (H t (P (angles 0)) (P (angles (x+u • d))))) 0 / t)
+        (𝓝[>] (0:ℝ)) (𝓝 C) :=
+  ThreePlane.Flat.normalized_slope a j
+
+end AngularMetric
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2645,6 +2679,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms all_scales
+#print axioms oriented_scale
+#print axioms normalized_slope
 #print axioms fixed_derivatives
 #print axioms oriented_spaces
 #print axioms oriented_profile

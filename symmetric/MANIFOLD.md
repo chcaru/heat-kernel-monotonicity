@@ -238,6 +238,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §12. The classification uses the individual obstructions above. As an independent consequence, [`fixed_derivatives`](lean/ClassificationStatement.lean) gives one linear combination of ordinary first derivatives vanishing at all good times and strictly negative throughout a small positive time interval, at each prescribed pole. [Symmetric.fixed_test](lean/PolarHeat/FiniteDerivativeTest.lean) works on *any* nonconstant minimizing segment of a complete geodesic. This argument uses [finite interpolation](lean/PolarHeat/DerivativeInterpolation.lean) after finiteness is proved. [The logarithmic gradient and heat separation](lean/PolarHeat/SegmentSampleSeparation.lean) ensure that an inner sample dominates the others.
 
+* §§2 and 12. Reader `all_scales` constructs the [rescaled symmetric manifold](lean/PolarHeat/HomotheticSpace.lean) by multiplying its [smooth tensor](lean/PolarHeat/HomotheticTensor.lean) by c². The [infimum of path lengths](lean/PolarHeat/HomotheticDistances.lean) scales by c. Reader `scaling` compares the normalized kernels and their good times. In the [frame model](lean/PolarHeat/GrassmannAllScales.lean), `oriented_scale` gives all positive squared angular speeds, including π² for the unit coordinate lengths of the paper. In this convention `normalized_slope` gives the [exact positive coefficient](lean/PolarHeat/GrassmannPaperLimit.lean) as the limit of the logarithmic derivative on the angular line divided by time.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
