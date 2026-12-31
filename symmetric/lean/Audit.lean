@@ -877,3 +877,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.SymmetricPair.DoubleAxes.sides
 #print axioms PolarHeat.SymmetricPair.SideCorrection.prod_assoc
 #print axioms PolarHeat.Riemann.Reflections.product_smooth
+#print axioms PolarHeat.RotationGroup.exists_model
+#print axioms PolarHeat.RotationGroup.Model.geodesic
+#print axioms PolarHeat.RotationGroup.Model.lie
+#print axioms PolarHeat.RotationGroup.Model.initial
+#print axioms PolarHeat.RotationGroup.Model.differential
+#print axioms PolarHeat.RotationGroup.Model.symmetric

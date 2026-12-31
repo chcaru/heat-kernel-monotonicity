@@ -507,3 +507,7 @@ run_cmd checkPath ``SymmetricPair.RotationSeed.opposite [``SymmetricPair.Rotatio
 run_cmd checkPath ``Riemann.Restricted.double_group [``Riemann.Reflections.double_basis, ``SymmetricPair.DoubleAxes.sides, ``Riemann.Reflections.group_law, ``Riemann.Reflections.product_smooth, ``SymmetricPair.SideCorrection.prod_assoc, ``SymmetricPair.SideCorrection.prod_inverse]
 run_cmd checkPath ``SymmetricPair.DoubleAxes.sides [``SymmetricPair.DoubleAxes.six_rotation, ``SymmetricPair.RotationSeed.opposite, ``SymmetricPair.RotationSeed.opposite_basis, ``SymmetricPair.RotationSeed.full_span, ``SymmetricPair.RotationSeed.blade_ortho]
 run_cmd checkPath ``Riemann.Reflections.product_smooth [``Riemann.Reflections.pole_logarithm, ``Riemann.isometry_smooth]
+run_cmd checkPath ``RotationGroup.exists_model [``RotationGroup.patch_exists, ``RotationGroup.log_skew, ``RotationGroup.rotations_connected, ``RotationGroup.joins_word, ``RotationGroup.pair_joined, ``RotationGroup.PatchData.induced, ``Riemann.ChordAtlas.agrees]
+run_cmd checkPath ``RotationGroup.Model.geodesic [``Riemann.ChordAtlas.homogeneous, ``Riemann.ChordAtlas.linear_distance, ``Riemann.ChordAtlas.ray_limit, ``RotationGroup.Model.symmetric, ``RotationGroup.Model.along]
+run_cmd checkPath ``RotationGroup.Model.symmetric [``Riemann.ChordAtlas.Induced.involution, ``RotationGroup.Model.at_point, ``RotationGroup.Model.tangent_neg]
+run_cmd checkPath ``RotationGroup.Model.lie [``RotationGroup.Model.mul_smooth, ``RotationGroup.Model.inv_smooth, ``RotationGroup.Model.left_dist, ``RotationGroup.Model.right_dist]

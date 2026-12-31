@@ -200,6 +200,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5. Reader `double_group` gives a [Lie group structure](lean/PolarHeat/DoubledBLieGroup.lean) on the manifold, with both translations isometries and identity at the specified pole, for every form with short and long multiplicities two. The six directions and the fifteen bivectors give an [orthogonal basis](lean/PolarHeat/BladeBasis.lean). [SideCorrection](lean/PolarHeat/SideCorrection.lean) extends commutation to the whole tangent space. [OrbitGroup](lean/PolarHeat/OrbitGroup.lean) constructs the group globally. [SmoothOrbitLaw](lean/PolarHeat/SmoothOrbitLaw.lean) checks joint smoothness in the original charts.
 
+* §§1 and 10, rotation groups. [ConnectedRotations](lean/PolarHeat/ConnectedRotations.lean) constructs an induced metric model of the real determinant-one orthogonal matrices. [RotationAtlas](lean/PolarHeat/RotationAtlas.lean) uses a smooth local logarithm. [ChordPathMetric](lean/PolarHeat/ChordPathMetric.lean) constructs intrinsic path distance from the Frobenius tensor. [RotationSymmetric](lean/PolarHeat/RotationSymmetric.lean) and [RotationLieGroup](lean/PolarHeat/RotationLieGroup.lean) prove global symmetry, smoothness and bi-invariance. [RotationGeodesic](lean/PolarHeat/RotationGeodesic.lean) gives the complete matrix exponential trajectories at their exact speed.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
