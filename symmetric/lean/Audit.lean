@@ -1260,3 +1260,17 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Components.cuts
 #print axioms PolarHeat.Riemann.Components.kernel
 #print axioms PolarHeat.Riemann.Components.tests
+#print axioms PolarHeat.Riemann.Symmetric.axis_endpoint
+#print axioms PolarHeat.Riemann.Symmetric.fit_axes
+#print axioms PolarHeat.Riemann.Symmetric.axes_source
+#print axioms PolarHeat.Riemann.Symmetric.axes_off
+#print axioms PolarHeat.Riemann.Symmetric.axes_face
+#print axioms PolarHeat.Riemann.TensorIsometry.face_order
+#print axioms PolarHeat.Riemann.Symmetric.axes_cancellation
+#print axioms PolarHeat.Riemann.TensorIsometry.cancellation_order
+#print axioms PolarHeat.Riemann.framed_symmetric
+#print axioms PolarHeat.Riemann.framed_slope
+#print axioms PolarHeat.Riemann.explicit_slope
+#print axioms PolarHeat.Riemann.TensorIsometry.grassmannian_slope
+#print axioms PolarHeat.Riemann.TensorIsometry.reconstruct
+#print axioms PolarHeat.Riemann.unit_turn_model

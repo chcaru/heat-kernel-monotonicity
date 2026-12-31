@@ -205,6 +205,120 @@ theorem compact_tests :
       Real.exp (dist a y^2/(4*t)) * K t a y) (𝓝[>] 0) atTop) :=
   TensorIsometry.compact_tests
 
+open Real Module Deck ClassicalType
+
+/-- Lemma 11.1. Give only the smooth Riemannian tensor and the point symmetries.
+The coordinates and roots exist, and the estimates hold for every such choice.
+Use compact_kernel for existence of the stated source at any pole. -/
+theorem from_face (r : Symmetries V Y) :
+    letI := intrinsic V Y
+    letI := borel Y
+    (∀ (x : Y) (z : TangentSpace 𝓘(ℝ,V) x),
+      ∃ F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x), z ∈ F ∧ FlatAxes V x F.subtypeₗᵢ) ∧
+    (∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+        (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x),
+      (∃! P : W → Y, ∀ v, Endpoint V x (A v) (P v)) ∧
+      (FlatAxes V x A → ∃ (ι : Type) (_ : Fintype ι) (Q : ι → Factor W) (Λ : Submodule ℤ W),
+        CurvatureData V x A Q Λ)) ∧
+    ∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+      (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x) {ι : Type} [Fintype ι]
+      {Q : ι → Factor W} {Λ : Submodule ℤ W} {P : W → Y},
+    CurvatureData V x A Q Λ → (∀ v, Endpoint V x (A v) (P v)) →
+    ∀ (D : Connection V Y) (μ : Measure Y) (u : ℝ → Y → ℝ),
+    IsLevi D → ProbabilityVolume V μ → PointHeat D μ x u →
+    let G := fun t y => u t (P y)
+    (∃ c : ℝ, 0 < c ∧
+    Tendsto (fun t => t^((finrank ℝ V : ℝ)/2) * u t x)
+      (𝓝[>] (0:ℝ)) (𝓝 c) ∧
+    ∀ S : Set W, IsCompact S → (∀ y ∈ S, InCell Λ y ∧ Single Λ y) →
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ y ∈ S,
+      G t y = c * t ^ (-(finrank ℝ V : ℝ)/2) * exp (-‖y‖^2 / (4*t)) * amp Q y *
+        (1 + t * correction Q G y + offError Q G t y) ∧
+      ContDiffAt ℝ ∞ (correction Q G) y ∧ ContDiffAt ℝ 2 (offError Q G t) y ∧
+      |offError Q G t y| + ‖fderiv ℝ (offError Q G t) y‖ +
+        ‖fderiv ℝ (fderiv ℝ (offError Q G t)) y‖ ≤ C * t^2) ∧
+    (SimplyConnectedSpace Y → ∀ (a d : W) (γ : ι → W),
+    (∀ i, γ i = (Q i).a ∨ γ i = -(Q i).a) → (∀ i, ⟪γ i,a⟫ ∈ Set.Icc (0:ℝ) 1) →
+    (∀ i, ⟪γ i,a⟫ = 0 ∨ ⟪γ i,a⟫ = 1 → ⟪γ i,d⟫ = 0) →
+    let S₁ := Finset.univ.filter (fun i => ⟪γ i,a⟫ = 1)
+    let M₁ := ∑ i ∈ S₁, (Q i).m
+    let g := fun z => log (∏ i ∈ Finset.univ.filter (fun i => ⟪γ i,a⟫ ≠ 0),
+        ⟪γ i,z⟫ ^ ((Q i).m/2))
+    let A₀ := fun z => ∏ i ∈ Finset.univ.filter (fun i => 0 < ⟪γ i,a⟫ ∧ ⟪γ i,a⟫ < 1),
+      (π * ⟪γ i,z⟫ / sin (π * ⟪γ i,z⟫)) ^ ((Q i).m/2)
+    ∃ (c C δ τ ℓ : ℝ) (b : ℝ → ℝ) (H : ℝ → ℝ → ℝ), 0 < c ∧ 0 < C ∧ 0 < δ ∧ 0 < τ ∧
+      (∀ u : ℝ, |u| < δ → ContDiffAt ℝ ∞ b u ∧ ∀ t ∈ Set.Ioo (0:ℝ) τ,
+        G t (a+u • d) = c * t^(-((finrank ℝ V : ℝ) + M₁)/2) * exp (-‖a+u • d‖^2/(4*t)) *
+          A₀ (a+u • d) * (1 + t*b u + H t u) ∧
+        ContDiffAt ℝ 1 (H t) u ∧ |H t u| ≤ C*t^2 ∧ |deriv (H t) u| ≤ C*t^2) ∧
+      (∀ᶠ ε in 𝓝[>] (0:ℝ), DifferentiableAt ℝ (fun u : ℝ => correction Q G
+        ((1-ε) • (a+u • d))) 0) ∧
+      Tendsto (fun ε : ℝ => deriv (fun u : ℝ => correction Q G ((1-ε) • (a+u • d))) 0)
+        (𝓝[>] 0) (𝓝 ℓ) ∧
+      deriv b 0 = ℓ - ∑ i ∈ S₁, (Q i).m * fderiv ℝ (fderiv ℝ g) a (γ i) d) :=
+  face_order r
+
+open Stratum
+
+/-- Section 12 in any B₃ frame with short multiplicity two, long
+multiplicity one and squared coordinate scale ρ. -/
+theorem from_cancellation (r : Symmetries V Y) :
+    letI := intrinsic V Y
+    letI := borel Y
+    SimplyConnectedSpace Y →
+    ∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+      (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x) {ι : Type} [Fintype ι]
+      {Q : ι → Factor W} {Λ : Submodule ℤ W} {P : W → Y},
+    CurvatureData V x A Q Λ → (∀ v, Endpoint V x (A v) (P v)) →
+    ∀ (D : Connection V Y) (μ : Measure Y) (u : ℝ → Y → ℝ),
+    IsLevi D → ProbabilityVolume V μ → PointHeat D μ x u →
+    let G := fun t y => u t (P y)
+    ∀ {ρ : ℝ} {f : Fin 3 → W}, Chart ρ f → Rows Q (rescale ρ ∘ f) 2 0 1 →
+    let x := point f 1 2
+    let d := direction f 1 2
+    (∀ y, ClassicalType.Star Q y → Riemann.correction Q G y =
+      14*π^2/ρ + transportSum Q y) ∧
+    Line Q x d ∧ ampSlope Q x d = 0 ∧ Stratum.shift Q x d = 0 ∧
+    (∃ (c : ℝ) (b : ℝ → ℝ), 0 < c ∧
+      Expansion (fun t s => scaledFace Q G x d t s / (c * amp Q (x+s • d))) (fun _ => 1) b ∧
+      deriv b 0 = (405/4 - 27*√3/4*π - 6*π^2) / ρ ∧ 0 < deriv b 0) ∧
+    Tendsto (fun t => (fderiv ℝ (G t) x d / G t x) / t)
+      (𝓝[>] (0:ℝ)) (𝓝 ((405/4 - 27*√3/4*π - 6*π^2) / ρ)) :=
+  cancellation_order r
+
+open ThreePlane
+open scoped Matrix.Norms.Frobenius
+attribute [local instance] RotationGroup.euclidean in
+/-- A Riemannian realization exists at the normalization in the paper. -/
+theorem oriented_unit :
+    ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E)
+      (_ : FiniteDimensional ℝ E) (X : Type) (_ : TopologicalSpace X) (_ : T2Space X)
+      (_ : CompactSpace X) (_ : ConnectedSpace X)
+      (_ : ChartedSpace E X) (_ : IsManifold 𝓘(ℝ,E) ∞ X)
+      (_ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x))
+      (_ : IsContMDiffRiemannianBundle 𝓘(ℝ,E) ∞ E
+        (fun x : X => TangentSpace 𝓘(ℝ,E) x)) (P : Ordered 2 → X),
+      letI := TensorIsometry.intrinsic E X
+      Framed (π^2) P :=
+  unit_turn_model
+
+attribute [local instance] RotationGroup.euclidean in
+/-- The actual frame curve on oriented three-planes in eight dimensions.
+The frame metric determines the calculation for any smooth realization. -/
+theorem oriented_limit :
+    letI := intrinsic V Y
+    letI := borel Y
+    ∀ (P : Ordered 2 → Y), Framed (π^2) P →
+    ∀ (D : Connection V Y) (μ : Measure Y) (u : ℝ → Y → ℝ),
+    IsLevi D → ProbabilityVolume V μ → PointHeat D μ (P (ordered 0)) u →
+    let A := fun v : ℝ => P (ordered (ThreePlane.axes 2
+      (fun i => π * if i = 0 then 2/3-v else 1/3+v)))
+    let c := 405/4 - 27*√3/4*π - 6*π^2
+    0 < c ∧
+      Tendsto (fun t => deriv (fun v : ℝ => log (u t (A v))) 0 / t) (𝓝[>] (0:ℝ)) (𝓝 c) ∧
+      ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < deriv (fun v : ℝ => log (u t (A v))) 0 :=
+  grassmannian_slope
+
 end Tensor
 
 section CompactWithComponents
@@ -3351,6 +3465,10 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms from_lattice
 #print axioms compact_kernel
 #print axioms compact_tests
+#print axioms from_face
+#print axioms from_cancellation
+#print axioms oriented_unit
+#print axioms oriented_limit
 #print axioms component_kernel
 #print axioms component_tests
 #print axioms levi_civita

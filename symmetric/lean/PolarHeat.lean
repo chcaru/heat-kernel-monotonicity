@@ -3926,3 +3926,17 @@ import PolarHeat.ComponentCutScale
 import PolarHeat.CompactCutTests
 import PolarHeat.CompactHeatExistence
 import PolarHeat.AllCompactTests
+import PolarHeat.IntrinsicAxisMap
+import PolarHeat.IntrinsicRadialSource
+import PolarHeat.GeometricOffCoefficient
+import PolarHeat.GeometricFaceCoefficient
+import PolarHeat.FaceOnTensor
+import PolarHeat.PointMassCancellation
+import PolarHeat.TensorCancellation
+import PolarHeat.FramedSymmetric
+import PolarHeat.FramedPointSource
+import PolarHeat.CancellationAngles
+import PolarHeat.ExplicitCancellation
+import PolarHeat.GrassmannianSourceLimit
+import PolarHeat.MetricIdentification
+import PolarHeat.UnitTurnGrassmannian
