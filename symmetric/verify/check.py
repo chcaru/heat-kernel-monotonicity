@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import redirect_stdout
 from hashlib import sha256
+from io import StringIO
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parents[1]
 LEAN = HERE / "lean"
@@ -43,17 +46,17 @@ def run(*args, wd=LEAN):
     return proc.stdout
 
 
-def source_lines(modules):
+def source_lines(modules, root=LEAN):
     """Fingerprint exactly the local source units visited, normalizing line endings."""
     for m in sorted(modules | {"ClassificationStatement", "StatementAudit"}):
         require(re.fullmatch(r"(?:PolarHeat\.\w+|ClassificationStatement|StatementAudit)", m),
                 f"Unexpected module {m}")
         rel = m.replace(".", "/") + ".lean"
-        src = (LEAN / rel).read_text(encoding="utf-8").encode("utf-8")
+        src = (root / rel).read_text(encoding="utf-8").encode("utf-8")
         yield f"{sha256(src).hexdigest()}  {rel}"
 
 
-def check_scope(text):
+def check_scope(text, root=LEAN):
     """Compare the statement types, including implicit terms, to the reviewed inventories."""
     outer = {
         "from_roots": 211, "from_lattice": 75,
@@ -61,6 +64,9 @@ def check_scope(text):
         "oriented_unit": 44, "oriented_limit": 98,
         "compact_kernel": 83, "compact_tests": 110,
         "component_kernel": 71, "component_tests": 64,
+        "from_volume": 210, "bad_time": 57, "ordinary_kernel": 56,
+        "component_log": 53, "component_growth": 93,
+        "component_distant": 93, "component_cover": 61,
     }
     controls = {"general": 139, "excluded": 138,
                 "general_conditional": 413, "excluded_conditional": 334}
@@ -83,7 +89,7 @@ def check_scope(text):
     require(["reader\tkind\tmodule\tname", *sorted(lines)] == expected,
             "Reader dependencies changed. Review the statements and statement-scope.tsv.")
     reviewed = (HERE / "verify" / "statement-sources.sha256").read_text(encoding="utf-8").splitlines()
-    require(list(source_lines(modules)) == reviewed,
+    require(list(source_lines(modules, root)) == reviewed,
             "A reader or defining source changed. Review it before updating statement-sources.sha256.")
     print(f"Reviewed statement sources match ({len(reviewed)} files).")
 
@@ -123,12 +129,12 @@ def path_to(parents, goal):
 def check_routes(text, reader_names):
     """Require reviewed dependency paths in compiled proofs, independently of type traversal."""
     graph, theorems = proof_graph(text)
-    require(text.splitlines().count("theorem entries\t19038\trepeated\t128") == 1 and
-            len(theorems) == 18910, "Unexpected number of distinct or generated theorem entries")
+    require(text.splitlines().count("theorem entries\t19166\trepeated\t131") == 1 and
+            len(theorems) == 19035, "Unexpected number of distinct or generated theorem entries")
     require(reader_names <= theorems, "A reader proof is absent from the expression graph")
     inventory = HERE / "verify" / "reader-routes.tsv"
     lines = inventory.read_text(encoding="utf-8").splitlines()
-    require(lines[0] == "reader\tgoal\tpath" and len(lines) == 508 + 1, "Route inventory changed")
+    require(lines[0] == "reader\tgoal\tpath" and len(lines) == 565 + 1, "Route inventory changed")
     by_reader = {}
     for row in lines[1:]:
         name, goal, steps = row.split("\t")
@@ -151,8 +157,60 @@ def check_routes(text, reader_names):
             require(target in parents, f"Missing proof path {source} -> {target}")
             path = path_to(parents, target)
             require(" -> ".join(path) == steps, f"Review the changed proof path {source} -> {target}")
-    require(direct == 407, "Unexpected direct reference count")
+    require(direct == 415, "Unexpected direct reference count")
     print(f"Verified {len(lines)-1} proof routes from {len(by_reader)} readers ({direct} direct).")
+
+
+def check_controls(report, reader_names):
+    """Confirm that four different kinds of drift would fail this audit."""
+    def reject(label, check, reason):
+        with redirect_stdout(StringIO()):
+            try:
+                check()
+            except SystemExit as failure:
+                if reason not in str(failure):
+                    raise
+            else:
+                raise SystemExit("Missed control: " + label)
+        print("Rejected control:", label)
+
+    # Retain all counts while substituting one name in a recorded signature.
+    term = ("term\tClassificationStatement.from_roots\tdefinition\t"
+            "PolarHeat.LeastLengthTests\tPolarHeat.Riemann.Affine.Good")
+    require(report.count(term + "\n") == 1, "Expected one Good definition in from_roots")
+    reject("substituted term", lambda: check_scope(report.replace(term, term + "Changed")),
+           "Reader dependencies changed")
+
+    # Leave the statement untouched and remove a direct proof reference.
+    row = next(s for s in report.splitlines()
+               if s.startswith("uses\tproof\tClassificationStatement.from_volume\t"))
+    cut = row.replace("\tPolarHeat.Riemann.TensorIsometry.volume_order", "")
+    require(len(cut) < len(row), "Missing reference for the control")
+    reject("omitted proof link", lambda: check_routes(report.replace(row, cut), reader_names),
+           "Review direct proof references")
+
+    # Change the repeated-entry count without touching the distinct names.
+    bad = re.sub(r"(\trepeated\t)\d+\n", r"\g<1>-1\n", report, count=1)
+    reject("incorrect repetition count", lambda: check_routes(bad, reader_names),
+           "Unexpected number")
+
+    # Change the meaning of Good in an isolated copy, preserving all names.
+    with TemporaryDirectory() as temp:
+        tree = Path(temp)
+        entries = (HERE / "verify" / "statement-sources.sha256").read_text(encoding="utf-8")
+        for row in entries.splitlines():
+            path = Path(row.split("  ", 1)[1])
+            require(not path.is_absolute() and ".." not in path.parts and not path.drive,
+                    "Invalid source path")
+            (tree / path).parent.mkdir(parents=True, exist_ok=True)
+            (tree / path).write_bytes((LEAN / path).read_bytes())
+        target = tree / "PolarHeat" / "LeastLengthTests.lean"
+        src = target.read_text(encoding="utf-8")
+        changed = src.replace("0 < t ∧ ∀ γ", "0 ≤ t ∧ ∀ γ", 1)
+        require(changed != src, "Missing positive-time predicate for the control")
+        target.write_text(changed, encoding="utf-8")
+        reject("changed time predicate", lambda: check_scope(report, tree),
+               "A reader or defining source changed")
 
 
 def check_lean():
@@ -160,7 +218,7 @@ def check_lean():
     modules = {p.relative_to(LEAN).with_suffix("").as_posix().replace("/", ".") for p in sources}
     umbrella = LEAN / "PolarHeat.lean"
     imports = re.findall(r"^import (PolarHeat\.\S+)$", umbrella.read_text(encoding="utf-8"), re.M)
-    require(len(imports) == len(modules) == 3942 and set(imports) == modules, "Import inventory changed")
+    require(len(imports) == len(modules) == 3997 and set(imports) == modules, "Import inventory changed")
     for src in [*sources, umbrella, LEAN / "ClassificationStatement.lean",
                 LEAN / "StatementAudit.lean"]:
         bad = re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b",
@@ -171,7 +229,7 @@ def check_lean():
     require("version 4.32.2," in version, "Lean toolchain mismatch")
     print(run("lake", "build").strip().splitlines()[-1])
     reader_names = set()
-    for script, n in [("Audit", 1272), ("ClassificationStatement", 189)]:
+    for script, n in [("Audit", 1320), ("ClassificationStatement", 196)]:
         args = [] if script == "Audit" else ["-o", ".lake/build/lib/lean/ClassificationStatement.olean"]
         out = run("lake", "env", "lean", *args, script + ".lean")
         found = re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", out)
@@ -185,15 +243,16 @@ def check_lean():
             require(set(re.split(r",\s*", axioms)) == expected, name)
         if script == "Audit":
             loaded = re.findall(r"^imported (\S+)$", out, re.M)
-            require(set(loaded) == modules | {"PolarHeat"} and len(loaded) == 3943, "Missing imports")
-            require("3943 modules, 24721 declarations, 18847 theorem entries" in out and
-                    "101521 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
+            require(set(loaded) == modules | {"PolarHeat"} and len(loaded) == 3998, "Missing imports")
+            require("3998 modules, 24865 declarations, 18968 theorem entries" in out and
+                    "101700 reachable constants, only propext, Classical.choice, Quot.sound" in out, out)
         print("\n".join(line for line in out.splitlines() if not line.startswith("imported ")))
     report = run("lake", "env", "lean", "StatementAudit.lean")
     check_scope(report)
     check_routes(report, reader_names)
+    check_controls(report, reader_names)
     result = run("lake", "env", "lean", "Dependencies.lean")
-    require(len(set(re.findall(r"^verified dependency .*", result, re.M))) == 3419, result)
+    require(len(set(re.findall(r"^verified dependency .*", result, re.M))) == 3470, result)
     print(result.strip())
 
 

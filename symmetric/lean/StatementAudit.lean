@@ -64,6 +64,9 @@ run_cmd do
   let excluded := [``PolarHeat.Riemann.Symmetric] ++ table ++ old
   let bare := ``PolarHeat.Riemann.TensorIsometry.Symmetries :: excluded
   let point := [``PolarHeat.Riemann.Levi.PointHeat, ``PolarHeat.Riemann.ProbabilityVolume]
+  let raw := [``PolarHeat.Riemann.Levi.PointHeat, ``PolarHeat.Riemann.Volume.Raw]
+  let tensor := ``PolarHeat.Riemann.Levi.tensor :: point
+  let cover := [``PolarHeat.Riemann.RiemannianCover, ``PolarHeat.Riemann.Sheets.count] ++ raw ++ point
   let jets := ``PolarHeat.Riemann.TestJet :: point
   let kernel := ``PolarHeat.Riemann.HeatKernel :: point
   let roots := [``PolarHeat.Riemann.TensorIsometry.Symmetries,
@@ -72,6 +75,9 @@ run_cmd do
   for (n, required, forbidden) in [
       (``ClassificationStatement.from_roots,
         ``PolarHeat.Riemann.ProductMetric.RootList :: point, excluded),
+      (``ClassificationStatement.from_volume,
+        ``PolarHeat.Riemann.ProductMetric.RootList :: raw,
+        ``PolarHeat.Riemann.ProbabilityVolume :: excluded),
       (``ClassificationStatement.from_lattice, [``PolarHeat.FlatBlocks.StandardSum], excluded),
       (``ClassificationStatement.from_face, ``PolarHeat.Riemann.offError :: roots, excluded),
       (``ClassificationStatement.from_cancellation, roots, excluded),
@@ -81,6 +87,14 @@ run_cmd do
       (``ClassificationStatement.compact_tests, jets, bare),
       (``ClassificationStatement.component_kernel, kernel, bare),
       (``ClassificationStatement.component_tests, jets, bare),
+      (``ClassificationStatement.bad_time,
+        [``PolarHeat.Riemann.Levi.PointHeat, ``PolarHeat.Riemann.Affine.Good,
+          ``PolarHeat.Riemann.Affine.Minimizing], bare),
+      (``ClassificationStatement.ordinary_kernel, raw ++ point, bare),
+      (``ClassificationStatement.component_log, point, bare),
+      (``ClassificationStatement.component_growth, tensor, bare),
+      (``ClassificationStatement.component_distant, tensor, bare),
+      (``ClassificationStatement.component_cover, cover, bare),
       (``ClassificationStatement.general, table, old),
       (``ClassificationStatement.excluded, table, old),
       (``ClassificationStatement.general_conditional, full, []),
@@ -92,7 +106,7 @@ run_cmd do
       if seen.contains k then throwError "{n} mentions {k} in its statement closure"
 
 /- Record references in the actual proof and definition bodies once per
-declaration. The verifier can then follow any of the 189 reader proofs,
+declaration. The verifier can then follow any of the 196 reader proofs,
 including paths that cross helper definitions or private declarations.
 Do not add edges for the declaration's type. -/
 run_cmd do

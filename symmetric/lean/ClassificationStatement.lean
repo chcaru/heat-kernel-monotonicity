@@ -99,6 +99,51 @@ theorem from_roots (r : ∀ x : Y, ∃ f : Diffeomorph 𝓘(ℝ,V) 𝓘(ℝ,V) Y
            (¬StandardSum L → Affine.Fixed V o u))) :=
   ⟨unique_source r,root_order r⟩
 
+/-- The same classification for the kernel density relative to the ordinary
+Riemannian volume. The initial value in this convention is still the unit
+mass at the pole. See ordinary_kernel for the change of normalization. -/
+theorem from_volume (r : ∀ x : Y, ∃ f : Diffeomorph 𝓘(ℝ,V) 𝓘(ℝ,V) Y Y ∞, f x = x ∧
+    (∀ y, ∀ v w : TangentSpace 𝓘(ℝ,V) y,
+      ⟪mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y v,mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y w⟫ = ⟪v,w⟫) ∧
+    ∀ v : TangentSpace 𝓘(ℝ,V) x, mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f x v = -v) :
+    letI := intrinsic V Y
+    letI := borel Y
+    ((∃ C : Levi.Connection V Y, Levi.IsLevi C) ∧
+     ∃ (μ : MeasureTheory.Measure Y) (K : ℝ → Y → Y → ℝ), Volume.Raw V μ ∧
+       (∀ t, 0 < t → ∀ x y, 0 < K t x y) ∧
+       (∀ C : Levi.Connection V Y, Levi.IsLevi C → ∀ o, Levi.PointHeat C μ o (fun t => K t o)) ∧
+       (∀ (C : Levi.Connection V Y) (ν : MeasureTheory.Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+         Levi.IsLevi C → Volume.Raw V ν → Levi.PointHeat C ν o u →
+           ν = μ ∧ ∀ t, 0 < t → u t = K t o)) ∧
+    (∀ x y : Y, edist x y = riemannianEDist 𝓘(ℝ,V) x y) ∧
+    (∀ (x : Y) (z : TangentSpace 𝓘(ℝ,V) x),
+      ∃ F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x), z ∈ F ∧ FlatAxes V x F.subtypeₗᵢ) ∧
+    (CoverCriterion.CompactIrreducible V Y →
+      (∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+          (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x), FlatAxes V x A →
+        Nonempty (Dynkin.Shape (restrictedRoots V x A)) ∧
+          ∃! L : Submodule ℤ W, ∀ v, v ∈ L ↔ Endpoint V x (A v) x) ∧
+      (∀ (x : Y) {Z : Type} [TopologicalSpace Z] [SimplyConnectedSpace Z] {p : Z → Y},
+        Function.Surjective p → IsCoveringMap p → ∀ z : Y, Finite {y // p y = z} ∧
+          Nat.card {y // p y = z} = Nat.card (FundamentalGroup Y x))) ∧
+    (∀ (C : Levi.Connection V Y) (μ : MeasureTheory.Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+       Levi.IsLevi C → Volume.Raw V μ → Levi.PointHeat C μ o u →
+       Affine.Classification V o u (RootList V Y) ∧
+       (∀ t, 0 < t → ¬Affine.Good V o u t → Affine.BadArc V o u t) ∧
+       (CoverCriterion.CompactIrreducible V Y → ¬RootList V Y → Affine.Fixed V o u) ∧
+       (CoverCriterion.CompactIrreducible V Y →
+         ∀ (x : Y) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+           (A : W →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x), FlatAxes V x A →
+         ∀ L : Submodule ℤ W, (∀ v, v ∈ L ↔ Endpoint V x (A v) x) →
+         ∀ k : Dynkin.Shape (restrictedRoots V x A),
+           let P := k.Listed L (Nat.card (FundamentalGroup Y x))
+           Affine.Classification V o u P ∧ (¬P → Affine.Fixed V o u)) ∧
+       (∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+         {L : Submodule ℤ W} [DiscreteTopology L] [IsZLattice ℝ L],
+         Y ≃ᵢ Flat L → Affine.Classification V o u (StandardSum L) ∧
+           (¬StandardSum L → Affine.Fixed V o u))) :=
+  ⟨ordinary_source r,volume_order r⟩
+
 /-- Theorems 1.1, 1.2 and 12.1. Use the Levi-Civita curvature to read off
 restricted roots, and returning geodesics to read off periods. In the irreducible
 compact case, every tangent vector at every pole belongs to a maximal flat.
@@ -374,6 +419,112 @@ theorem component_tests :
         Real.exp ((riemannianEDist 𝓘(ℝ,V) a b).toReal^2/(4*t)) * K t a b)
         (𝓝[>] 0) atTop) :=
   Components.tests
+
+/-- Agreement of the ordinary volume and probability volume conventions for
+the point-source kernel, with uniqueness and support on each component. -/
+theorem ordinary_kernel [Nonempty Y] :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    (∃ C : Connection V Y, IsLevi C) ∧
+    ∃ (α μ : Measure Y) (H K : ℝ → Y → Y → ℝ),
+      Volume.Raw V α ∧ 0 < α.real Set.univ ∧ ProbabilityVolume V μ ∧
+      μ = (α Set.univ)⁻¹ • α ∧
+      (∀ C : Connection V Y, IsLevi C → ∀ o,
+        PointHeat C α o (fun t => H t o) ∧ PointHeat C μ o (fun t => K t o)) ∧
+      (∀ t, 0 < t → ∀ x y, K t x y = α.real Set.univ * H t x y) ∧
+      (∀ (C : Connection V Y) (β : Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+        IsLevi C → Volume.Raw V β → PointHeat C β o u →
+          β = α ∧ ∀ t, 0 < t → u t = H t o) ∧
+      (∀ t, 0 < t → ∀ x y, (y ∈ connectedComponent x → 0 < H t x y) ∧
+        (y ∉ connectedComponent x → H t x y = 0)) :=
+  Components.ordinary
+
+/-- Section 1. A bad positive time is detected by an open interval of strictly
+positive derivative in the interior of one nonconstant minimizing segment. -/
+theorem bad_time [ConnectedSpace Y] (o : Y) :
+    letI := TensorIsometry.intrinsic V Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {u : ℝ → Y → ℝ},
+    PointHeat C μ o u → ∀ {t : ℝ}, 0 < t →
+    (¬ Affine.Good V o u t ↔
+      ∃ γ : ℝ → Y, γ 0 = o ∧ Affine.Minimizing V γ ∧ γ 1 ≠ o ∧
+        ∃ a b : ℝ, 0 < a ∧ a < b ∧ b < 1 ∧
+          ∀ v ∈ Set.Ioo a b, ∃ d, 0 < d ∧ HasDerivAt (u t ∘ γ) d v) :=
+  TensorIsometry.bad_time o
+
+/-- Uniform logarithmic estimate over all finite-distance pairs. -/
+theorem component_log (δ : ℝ) (hδ : 0 < δ) :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {K : ℝ → Y → Y → ℝ},
+    IsLevi C → ProbabilityVolume V μ →
+    (∀ o, PointHeat C μ o (fun t => K t o)) →
+    ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ x y : Y, riemannianEDist 𝓘(ℝ,V) x y < ⊤ →
+      |4*t * Real.log (K t x y) + (riemannianEDist 𝓘(ℝ,V) x y).toReal^2| < δ :=
+  Components.uniform_log δ hδ
+
+/-- Section 8. Polynomial growth, with no restriction on the evaluation frame. -/
+theorem component_growth (n : ℕ) :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {K : ℝ → Y → Y → ℝ},
+    IsLevi C → ProbabilityVolume V μ →
+    (∀ o, PointHeat C μ o (fun t => K t o)) →
+    ∃ m : ℕ, ∃ B : ℝ, 0 < B ∧ ∀ t ∈ Set.Ioc (0:ℝ) 1, ∀ y x : Y, ∀ {ι : Type} [Fintype ι]
+      (a : OrthonormalBasis ι ℝ (TangentSpace 𝓘(ℝ,V) y)),
+      Real.sqrt (∑ v : Fin n → ι, Levi.tensor (K t x) y (a ∘ v)^2) ≤ B / t^m :=
+  Components.polynomial n
+
+/-- Section 8. One time threshold for every pair of points and every orthonormal
+frame. The right hand side vanishes between different connected components. -/
+theorem component_distant (n : ℕ) (δ : ℝ) (hδ : 0 < δ) :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {K : ℝ → Y → Y → ℝ},
+    IsLevi C → ProbabilityVolume V μ →
+    (∀ o, PointHeat C μ o (fun t => K t o)) →
+    ∃ T : ℝ, 0 < T ∧ ∀ t, 0 < t → t < T → ∀ x y : Y, ∀ {ι : Type} [Fintype ι]
+      (a : OrthonormalBasis ι ℝ (TangentSpace 𝓘(ℝ,V) y)),
+      Real.sqrt (∑ v : Fin n → ι, Levi.tensor (K t x) y (a ∘ v)^2) ≤
+        if riemannianEDist 𝓘(ℝ,V) x y = ⊤ then 0
+        else Real.exp ((δ - (riemannianEDist 𝓘(ℝ,V) x y).toReal^2)/(4*t)) :=
+  Components.all_frames n δ hδ
+
+variable {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] {Z : Type} [TopologicalSpace Z] [T2Space Z] [CompactSpace Z]
+    [ChartedSpace W Z]
+    [RiemannianBundle (fun x : Z => TangentSpace 𝓘(ℝ,W) x)]
+    [IsManifold 𝓘(ℝ,W) ∞ Z]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,W) ∞ W (fun x : Z => TangentSpace 𝓘(ℝ,W) x)]
+
+/-- Section 8. Lift a probability-normalized heat kernel through a Riemannian
+cover. The volume ratio reduces to the arithmetic mean exactly for constant degree. -/
+theorem component_cover :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,W) Z
+    letI := TopologicalSpace.metrizableSpaceMetric Z
+    letI := borel Z
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    (∃ α : Measure Z, Volume.Raw W α) ∧ (∃ β : Measure Y, Volume.Raw V β) ∧
+    ∀ {C : Connection W Z} {D : Connection V Y} {μ : Measure Z} {ν : Measure Y}
+      {K : ℝ → Z → Z → ℝ} {L : ℝ → Y → Y → ℝ},
+    IsLevi C → IsLevi D → ProbabilityVolume W μ → ProbabilityVolume V ν →
+    (∀ o, PointHeat C μ o (fun t => K t o)) → (∀ o, PointHeat D ν o (fun t => L t o)) →
+    ∀ {p : Z → Y} (c : RiemannianCover V W p) {t : ℝ}, 0 < t →
+    (∀ (α : Measure Z) (β : Measure Y), Volume.Raw W α → Volume.Raw V β →
+      ∀ (y : Y) (x : Z), letI := Sheets.count c.2.1 y
+        L t y (p x) = (β.real Set.univ / α.real Set.univ) * ∑ i : p ⁻¹' {y}, K t i.val x) ∧
+    ((∀ (y : Y) (x : Z), letI := Sheets.count c.2.1 y
+        L t y (p x) = (Nat.card (p ⁻¹' {y}) : ℝ)⁻¹ * ∑ i : p ⁻¹' {y}, K t i.val x) ↔
+      ∀ y z : Y, Nat.card (p ⁻¹' {y}) = Nat.card (p ⁻¹' {z})) ∧
+    (PreconnectedSpace Y → ∀ (y : Y) (x : Z), letI := Sheets.count c.2.1 y
+      L t y (p x) = (Nat.card (p ⁻¹' {y}) : ℝ)⁻¹ * ∑ i : p ⁻¹' {y}, K t i.val x) :=
+  Components.covering
 
 end CompactWithComponents
 
@@ -3428,6 +3579,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
   ⟨(b.failure s nz a k hn).finite,(b.failure s nz a k hn).rise⟩
 
 #print axioms from_roots
+#print axioms from_volume
 #print axioms torus
 #print axioms period_sheets
 #print axioms torus_classical
@@ -3471,6 +3623,12 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms oriented_limit
 #print axioms component_kernel
 #print axioms component_tests
+#print axioms bad_time
+#print axioms ordinary_kernel
+#print axioms component_log
+#print axioms component_growth
+#print axioms component_distant
+#print axioms component_cover
 #print axioms levi_civita
 #print axioms heat_equation
 #print axioms curvature_operator

@@ -24,7 +24,8 @@ theorem covariant_germ (q : Args E n) (h₁ : g =ᶠ[𝓝 q.1] h)
       have ht : Tendsto Prod.fst (𝓝 (tail q)) (𝓝 q.1) := continuousAt_fst
       filter_upwards [ht.eventually h₁.eventually_nhds,ht.eventually h₂.eventually_nhds]
         with z hz hu using ih z hz hu
-    simp only [covariant]
+    change fderiv ℝ (covariant g f n) (tail q) (horizontal g q) =
+      c * fderiv ℝ (covariant h u n) (tail q) (horizontal h q)
     rw [hh,hd.fderiv_eq,fderiv_const_smul_field]
     rfl
 
