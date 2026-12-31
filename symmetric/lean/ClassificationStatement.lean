@@ -2483,6 +2483,57 @@ theorem positive_face (hs : SimplyConnectedSpace X)
 
 end PositiveRoots
 
+section GrassmannExistence
+
+open Riemann ThreePlane ThreePlane.Flat ClassicalType Real Stratum
+open scoped Matrix.Norms.Frobenius
+attribute [local instance] RotationGroup.euclidean
+
+/-- The oriented real three-plane Grassmannians in dimension s+6, s positive. -/
+theorem oriented_spaces {s : ℕ} (hs : 0 < s) : ∃ G, Occurs s G :=
+  ThreePlane.Flat.occurs hs
+
+/-- Transfer to any realization by orthonormal frames modulo SO(3). -/
+theorem oriented_profile {s : ℕ} {G : ℝ → plane s → ℝ} (h : Occurs s G)
+    [CompactSpace X] {P : Ordered s → X} (a : Framed (1/8) P)
+    {K : ℝ → X → X → ℝ} (k : Canonical K) :
+    (∀ t, 0 < t → ∀ x, K t (P (angles 0)) (P (angles x)) = G t x) ∧
+    {t | Good K t}.Finite ∧ FixedRise K :=
+  h.profile a k
+
+theorem cancellation_example : ∃ G, Occurs 2 G ∧
+    let f := axis 2
+    let Q := factors 2
+    let r := size
+    let x := ClassicalType.point f 1 2
+    let d := direction f 1 2
+    (∀ y, ClassicalType.Star Q y → Riemann.correction Q G y =
+      14*π^2/r + transportSum Q y) ∧
+    Line Q x d ∧ ampSlope Q x d = 0 ∧ Stratum.shift Q x d = 0 ∧
+    (∃ (c : ℝ) (b : ℝ → ℝ), 0 < c ∧
+      Expansion (fun t s => scaledFace Q G x d t s / (c * amp Q (x+s • d))) (fun _ => 1) b ∧
+      deriv b 0 = (405/4 - 27*√3/4*π - 6*π^2) / r ∧ 0 < deriv b 0) ∧
+    Tendsto (fun t => (fderiv ℝ (G t) x d / G t x) / t)
+      (𝓝[>] (0:ℝ)) (𝓝 ((405/4 - 27*√3/4*π - 6*π^2) / r)) :=
+  ThreePlane.Flat.cancellation_example
+
+open ClassicalType.Band Harmonic
+
+theorem tie_example : ∃ G, Occurs 3 G ∧
+    let f := axis 3
+    let r := size
+    ∃ (τ : Type) (D : Spectrum (plane 3) τ),
+      (∀ t, 0 < t → ∀ v, G t v = D.profile t v) ∧
+      D.First (Harmonic.rate (ClassicalType.minimum 2 r 1 3)) ∧
+      D.layer (Harmonic.rate (ClassicalType.minimum 2 r 1 3)) =
+        (84:ℝ) • Band.product (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) +
+        (44:ℝ) • unitVector (rescale r (f 0)) (rescale r (f 1)) (rescale r (f 2)) ∧
+      HasDerivAt (fun v => D.layer (Harmonic.rate (ClassicalType.minimum 2 r 1 3))
+        (track f 1 2 v)) ((63-66)*Real.pi*√3/2) (1/3) :=
+  ThreePlane.Flat.tie_example
+
+end GrassmannExistence
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2567,6 +2618,10 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms oriented_spaces
+#print axioms oriented_profile
+#print axioms cancellation_example
+#print axioms tie_example
 #print axioms given_source
 #print axioms given_rise
 #print axioms given_torus

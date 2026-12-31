@@ -1054,3 +1054,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.RotationGroup.Twist.Parts.formula
 #print axioms PolarHeat.RotationGroup.Twist.Mirror.exponential
 #print axioms PolarHeat.RotationGroup.Twist.realization
+#print axioms PolarHeat.ThreePlane.Flat.realization
+#print axioms PolarHeat.ThreePlane.Flat.double_cover
+#print axioms PolarHeat.ThreePlane.Flat.exists_oriented
+#print axioms PolarHeat.ThreePlane.Flat.ordinary
+#print axioms PolarHeat.ThreePlane.Flat.occurs
+#print axioms PolarHeat.ThreePlane.Same.action
+#print axioms PolarHeat.ThreePlane.Describes.framed
+#print axioms PolarHeat.ThreePlane.Framed.equivalent
+#print axioms PolarHeat.ThreePlane.Flat.Occurs.profile
+#print axioms PolarHeat.ThreePlane.Flat.cancellation_example
+#print axioms PolarHeat.ThreePlane.Flat.tie_example
