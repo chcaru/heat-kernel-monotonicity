@@ -1089,3 +1089,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.ProductMetric.tensors
 #print axioms PolarHeat.Riemann.ProductMetric.Splits.velocity
 #print axioms PolarHeat.Riemann.ProductMetric.criterion
+#print axioms PolarHeat.FlatBlocks.Family.products
+#print axioms PolarHeat.FlatBlocks.factors
+#print axioms PolarHeat.FlatBlocks.refine_list
+#print axioms PolarHeat.FlatBlocks.standard
+#print axioms PolarHeat.FlatBlocks.sum
+#print axioms PolarHeat.FlatBlocks.single_iff
+#print axioms PolarHeat.Riemann.ProductMetric.realize
+#print axioms PolarHeat.Riemann.ProductMetric.list
+#print axioms PolarHeat.Riemann.ProductMetric.classification
+#print axioms PolarHeat.Riemann.ProductMetric.torus

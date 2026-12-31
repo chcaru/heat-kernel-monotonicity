@@ -2648,6 +2648,37 @@ theorem product_criterion (s : Symmetric E X) (u : ∀ i, Symmetric (F i) (Y i))
 
 end TensorCriterion
 
+section SmoothList
+open Bundle Manifold Riemann FlatBlocks
+open scoped Manifold ContDiff RealInnerProductSpace
+
+omit [FiniteDimensional ℝ V] in
+theorem orthogonal_sum (L : Submodule ℤ V) :
+    FlatList L ↔ ∃ (κ : Type) (_ : Fintype κ) (T : κ → Submodule ℤ V),
+      (∀ i, Standard (T i)) ∧
+      (∀ i j, i ≠ j → ∀ u ∈ T i, ∀ v ∈ T j, ⟪u,v⟫ = 0) ∧ L = ⨆ i, T i :=
+  FlatBlocks.sum
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+
+theorem smooth_products (s : Symmetric E X) :
+    ForHeat E X (fun K => Riemann.Equivalent K (SmoothListed E X) ∧
+      (¬SmoothListed E X → {t | Good K t}.Finite) ∧
+      ∀ o : X, PoleClaim K o (SmoothListed E X) ∧
+        (Irreducible X → ¬SmoothListed E X → LateRiseAt K o)) :=
+  ProductMetric.classification s
+
+theorem coordinate_torus (s : Symmetric E X)
+    {L : Submodule ℤ V} [DiscreteTopology L] [IsZLattice ℝ L] (e : X ≃ᵢ Flat L) :
+    ForHeat E X (fun K => Riemann.Equivalent K (StandardSum L) ∧
+      (¬StandardSum L → {t | Good K t}.Finite ∧ FixedRise K) ∧
+      ∀ o : X, PoleClaim K o (StandardSum L) ∧ (¬StandardSum L → LateRiseAt K o)) :=
+  ProductMetric.torus s e
+
+end SmoothList
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2732,6 +2763,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms orthogonal_sum
+#print axioms smooth_products
+#print axioms coordinate_torus
 #print axioms product_criterion
 #print axioms transport_ratios
 #print axioms all_scales
