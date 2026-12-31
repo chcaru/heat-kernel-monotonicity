@@ -1080,3 +1080,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Homothety.split
 #print axioms PolarHeat.ThreePlane.Flat.any_scale
 #print axioms PolarHeat.ThreePlane.Flat.normalized_slope
+#print axioms PolarHeat.ClassicalType.Jacobian.division
+#print axioms PolarHeat.ClassicalType.Jacobian.triple
+#print axioms PolarHeat.Riemann.Restricted.transport_ratios
+#print axioms PolarHeat.Riemann.ProductMetric.project
+#print axioms PolarHeat.Riemann.ProductMetric.assemble_charted
+#print axioms PolarHeat.Riemann.ProductMetric.diffeo
+#print axioms PolarHeat.Riemann.ProductMetric.tensors
+#print axioms PolarHeat.Riemann.ProductMetric.Splits.velocity
+#print axioms PolarHeat.Riemann.ProductMetric.criterion

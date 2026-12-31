@@ -2595,6 +2595,59 @@ theorem normalized_slope [CompactSpace X] {P : Ordered 2 → X} {H : ℝ → X �
 
 end AngularMetric
 
+section JacobianRatios
+open Bundle Manifold Riemann ClassicalType Triple Jacobian Real InnerProductSpace
+open scoped Laplacian Manifold
+
+theorem transport_ratios {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X) {r : ℝ} {f : Fin 3 → V}
+    (hf : Chart r f) (hr : Rows Q (rescale r ∘ f) 2 0 1) :
+    ∃ n, Harmonic.Natural Q n ∧ ∀ x, Inside r f x →
+      let v := entry r f x
+      let D := algebraic Q
+      let G := geometric Q n
+      amp Q x = D x / G x ∧
+      radialOp Q (amp Q) x / amp Q x = Δ D x / D x - Δ G x / G x ∧
+      Δ D x / D x = -longs (fun y => (1/y)^2) (v 0) (v 1) (v 2) / 2 / r ∧
+      Δ G x / G x =
+        (-17*π^2 - longs (fun y => (π*cot (π*y))^2) (v 0) (v 1) (v 2) / 2) / r ∧
+      radialOp Q (amp Q) x / amp Q x =
+        (14*π^2 - longs (fun y => Triple.g y + y*gp y) (v 0) (v 1) (v 2) / 2)/r :=
+  q.transport_ratios s hf hr
+
+end JacobianRatios
+
+section TensorCriterion
+open Bundle Manifold Riemann ProductMetric
+open scoped Manifold ContDiff RealInnerProductSpace
+
+variable {ι : Type} [Fintype ι]
+    {Y : ι → Type} [∀ i, MetricSpace (Y i)]
+    (e : X ≃ (∀ i, Y i))
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {F : ι → Type} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
+    [∀ i, FiniteDimensional ℝ (F i)] [∀ i, ChartedSpace (F i) (Y i)]
+    [∀ i, RiemannianBundle (fun y : Y i => TangentSpace 𝓘(ℝ,F i) y)]
+
+theorem product_criterion (s : Symmetric E X) (u : ∀ i, Symmetric (F i) (Y i)) :
+    (ContMDiff 𝓘(ℝ,E) (ModelWithCorners.pi fun i => 𝓘(ℝ,F i)) ∞ e ∧
+     ContMDiff (ModelWithCorners.pi fun i => 𝓘(ℝ,F i)) 𝓘(ℝ,E) ∞ e.symm ∧
+     ∀ (x : X) (v w : TangentSpace 𝓘(ℝ,E) x),
+       ⟪v,w⟫ = ∑ i, ⟪mfderiv 𝓘(ℝ,E) 𝓘(ℝ,F i) (fun y => e y i) x v,
+         mfderiv 𝓘(ℝ,E) 𝓘(ℝ,F i) (fun y => e y i) x w⟫) ↔
+    ∀ x y : X, dist x y^2 = ∑ i, dist (e x i) (e y i)^2 :=
+  (show _ ↔ Splits (E:=E) (F:=F) e from
+    ⟨fun h => ⟨h.1,h.2.1,h.2.2⟩,fun h => ⟨h.forward,h.backward,h.tensor⟩⟩).trans
+    (criterion e s u)
+
+end TensorCriterion
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2679,6 +2732,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms product_criterion
+#print axioms transport_ratios
 #print axioms all_scales
 #print axioms oriented_scale
 #print axioms normalized_slope

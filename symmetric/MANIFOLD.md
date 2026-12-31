@@ -240,6 +240,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§2 and 12. Reader `all_scales` constructs the [rescaled symmetric manifold](lean/PolarHeat/HomotheticSpace.lean) by multiplying its [smooth tensor](lean/PolarHeat/HomotheticTensor.lean) by c². The [infimum of path lengths](lean/PolarHeat/HomotheticDistances.lean) scales by c. Reader `scaling` compares the normalized kernels and their good times. In the [frame model](lean/PolarHeat/GrassmannAllScales.lean), `oriented_scale` gives all positive squared angular speeds, including π² for the unit coordinate lengths of the paper. In this convention `normalized_slope` gives the [exact positive coefficient](lean/PolarHeat/GrassmannPaperLimit.lean) as the limit of the logarithmic derivative on the angular line divided by time.
 
+* §§1, 8 and 12. Reader `product_criterion` checks that a bijection to a finite product of compact symmetric manifolds preserves squared distances by summation exactly when it is smooth both ways in the product atlas and pulls back the sum of the metric tensors. The proof uses [local distance coordinates](lean/PolarHeat/SmoothByDifferences.lean), [polarization](lean/PolarHeat/ProductTensors.lean) and [both geodesic inequalities](lean/PolarHeat/TensorDistanceEquivalence.lean). Reader `transport_ratios` differentiates both square roots of the chamber Jacobians, identifies their ordinary [Euclidean Laplacians](lean/PolarHeat/JacobianTraceFormula.lean) and evaluates both quotients and their difference for the [rank-three cancellation](lean/PolarHeat/ManifoldTransportRatios.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
