@@ -1,5 +1,5 @@
 /-
-Reader statements for paper 03. Start with from_tensor and from_lattice.
+Reader statements for paper 03. Start with from_curvature and from_lattice.
 The conditional reductions are kept separately
 for readers following the stages of the proof.
 -/
@@ -50,6 +50,35 @@ variable {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [Connected
     [ChartedSpace V Y] [IsManifold 𝓘(ℝ,V) ∞ Y]
     [RiemannianBundle (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- Theorems 1.1, 1.2 and 12.1. Use the Levi-Civita curvature to read off
+restricted roots, and returning geodesics to read off periods. In the irreducible
+compact case, every tangent vector at every pole belongs to a maximal flat.
+Every isometric parametrization of such a flat has roots and a Cartan entry, and every such entry works. -/
+theorem from_curvature (r : ∀ x : Y, ∃ f : Diffeomorph 𝓘(ℝ,V) 𝓘(ℝ,V) Y Y ∞, f x = x ∧
+    (∀ y, ∀ v w : TangentSpace 𝓘(ℝ,V) y,
+      ⟪mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y v,mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f y w⟫ = ⟪v,w⟫) ∧
+    ∀ v : TangentSpace 𝓘(ℝ,V) x, mfderiv 𝓘(ℝ,V) 𝓘(ℝ,V) f x v = -v)
+    (o : Y) :
+    letI := intrinsic V Y
+    (∀ x y : Y, edist x y = riemannianEDist 𝓘(ℝ,V) x y) ∧
+    ForSource V o (fun u => Affine.Classification V o u (CurvatureList V Y) ∧
+      (CoverCriterion.CompactIrreducible V Y → ¬CurvatureList V Y → Affine.Fixed V o u)) ∧
+    (CoverCriterion.CompactIrreducible V Y →
+    (∀ (x : Y) (z : TangentSpace 𝓘(ℝ,V) x),
+      ∃ F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x), z ∈ F ∧ FlatAxes V x F.subtypeₗᵢ) ∧
+    (∀ (x : Y) {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+        (A : F →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x), FlatAxes V x A →
+      ∃ (ι : Type) (_ : Fintype ι) (Q : ι → PDE.Factor F) (L : Submodule ℤ F),
+        CurvatureData V x A Q L ∧ Nonempty (Cartan Q)) ∧
+    ForSource V o (fun u =>
+      ∀ (x : Y) {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+        (A : F →ₗᵢ[ℝ] TangentSpace 𝓘(ℝ,V) x)
+        {ι : Type} [Fintype ι] {Q : ι → PDE.Factor F} {L : Submodule ℤ F},
+        CurvatureData V x A Q L → Nonempty (Cartan Q) ∧
+          ∀ c : Cartan Q, Affine.Classification V o u (c.Listed L) ∧
+            (¬c.Listed L → Affine.Fixed V o u))) :=
+  TensorIsometry.curvature_order r o
 
 /-- Theorems 1.1, 1.2 and 12.1. Only a smooth metric tensor and the point
 symmetries are supplied. The distance and heat evolution are constructed. -/
@@ -3023,6 +3052,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms from_curvature
 #print axioms from_tensor
 #print axioms from_lattice
 #print axioms geodesic_equation

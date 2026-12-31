@@ -3664,3 +3664,15 @@ import PolarHeat.PullJacobiFrame
 import PolarHeat.PullJacobiForm
 import PolarHeat.ReindexRestricted
 import PolarHeat.MatchedJointSpectrum
+import PolarHeat.ReadCurvatureData
+import PolarHeat.ReconstructCurvatureData
+import PolarHeat.CurvatureRestricted
+import PolarHeat.RestrictedCurvature
+import PolarHeat.CurvatureCriterion
+import PolarHeat.EveryFlatAxes
+import PolarHeat.ThroughTangent
+import PolarHeat.CurvatureEntry
+import PolarHeat.CurvatureOrder
+import PolarHeat.CurvatureProductList
+import PolarHeat.CurvatureProducts
+import PolarHeat.TensorCurvatureOrder
