@@ -206,6 +206,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §§1 and 10. Readers `spin_examples`, `even_forms`, `projective`. [SpinGroup](lean/PolarHeat/SpinGroup.lean) constructs the simply connected two-sheeted Lie group over SO, with a bi-invariant Riemannian distance. [SpinForms](lean/PolarHeat/SpinForms.lean) proves positivity on every form of Spin(8) and uniqueness of the positive marked form in higher even ranks. [ProjectiveRotations](lean/PolarHeat/ProjectiveRotations.lean) constructs the actual quotient identifying opposite matrices, and [ProjectiveHeat](lean/PolarHeat/ProjectiveHeat.lean) tests its heat. [SpinPair](lean/PolarHeat/SpinPair.lean) constructs Spin(8) and Spin(9) at matching scales. Their maximal flats are all isometric to the same checkerboard torus with strictly decreasing intrinsic heat. Spin(8) has strict decrease, whereas Spin(9) has finitely many good times and a fixed rising segment.
 
+* §§1 and 6. [SevenDiagram](lean/PolarHeat/SevenDiagram.lean) constructs the simple axes and [SevenNodes](lean/PolarHeat/SevenNodes.lean) gives all 56 weights. [SevenBrackets](lean/PolarHeat/SevenBrackets.lean) and [SevenOpposites](lean/PolarHeat/SevenOpposites.lean) evaluate the signed root shifts. The compact real generators are [closed under all commutators](lean/PolarHeat/SevenClosedBracket.lean). [SevenNormalizer](lean/PolarHeat/SevenNormalizer.lean) proves that the infinitesimal normalizer, constrained by the complex structure and signed weight reversal, is exactly this skew matrix algebra.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

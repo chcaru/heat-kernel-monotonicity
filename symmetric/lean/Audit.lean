@@ -900,3 +900,10 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.RotationGroup.Model.projective_heat
 #print axioms PolarHeat.RotationGroup.Spin.flats
 #print axioms PolarHeat.RotationGroup.spin_pair
+#print axioms PolarHeat.Seven.diagram
+#print axioms PolarHeat.Seven.node_card
+#print axioms PolarHeat.Seven.has_edge
+#print axioms PolarHeat.Seven.jump_bracket
+#print axioms PolarHeat.Seven.closed_bracket
+#print axioms PolarHeat.Seven.centralizer
+#print axioms PolarHeat.Seven.exact_normalizer
