@@ -1182,3 +1182,9 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Levi.IsLevi.tensor_rule
 #print axioms PolarHeat.Riemann.Levi.IsLevi.tensor_two
 #print axioms PolarHeat.Riemann.HeatKernel.tensor_bound
+#print axioms PolarHeat.Riemann.Symmetric.immersion
+#print axioms PolarHeat.Riemann.Symmetric.max_immersed
+#print axioms PolarHeat.Riemann.Symmetric.flat_at
+#print axioms PolarHeat.Riemann.Symmetric.axis_flat
+#print axioms PolarHeat.Riemann.Symmetric.exponential_torus
+#print axioms PolarHeat.Riemann.Symmetric.embedded_order

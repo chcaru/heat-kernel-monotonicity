@@ -264,6 +264,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §8. Reader `higher_derivatives` identifies the horizontal construction with the unsymmetrized iterated covariant derivative. [CovariantSlots](lean/PolarHeat/CovariantSlots.lean) proves multilinearity and [ConnectionTensorRule](lean/PolarHeat/ConnectionTensorRule.lean) gives the tensor differentiation rule on arbitrary differentiable fields. [SecondTensor](lean/PolarHeat/SecondTensor.lean) recovers the Hessian. By [TensorFrameIndependence](lean/PolarHeat/TensorFrameIndependence.lean) the Hilbert norm is independent of the orthonormal frame. Reader `distant_frame` gives the [uniform estimate](lean/PolarHeat/HeatTensorBound.lean) with the same time threshold in every frame.
 
+* §§2 and 10. Reader `flat_immersion` proves the equivalence of the metric and smooth totally geodesic definitions on the entire Euclidean domain, using [LinearPlaneImage](lean/PolarHeat/LinearPlaneImage.lean), [AllShortRays](lean/PolarHeat/AllShortRays.lean) and [ImmersedFlats](lean/PolarHeat/ImmersedFlats.lean). Reader `maximal_images` gives the [unique maximal curvature-flat tangent subspace](lean/PolarHeat/UniqueFlatAxes.lean) at every point of the image. [EmbeddedFlatTorus](lean/PolarHeat/EmbeddedFlatTorus.lean) identifies its exponential image with the smooth torus by geodesic return periods and proves that both distance and tensor are preserved. Reader `embedded_order` supplies the orthogonal lattice list and classical intrinsic heat order for every such flat.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

@@ -30,7 +30,13 @@ REVISIONS = {
     "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
 }
 ROOT = "HeatStatements"
-TARGET = "ClassificationStatement.torus"
+CONTROLS = (
+    "ClassificationStatement.torus",
+    "ClassificationStatement.from_lattice",
+    "ClassificationStatement.from_curvature",
+    "ClassificationStatement.face_expansion",
+    "ClassificationStatement.cancellation",
+)
 ALLOWED = set(AXIOMS.split(", "))
 EXE = ".exe" if os.name == "nt" else ""
 EXPORTER = Path(__file__).resolve().with_name("ExportProject.lean")
@@ -40,11 +46,13 @@ EXPORTER = Path(__file__).resolve().with_name("ExportProject.lean")
 # These names must be definitions. Every other requested name must be a theorem.
 DEFINITIONS = {
     "PolarHeat.Riemann.Coordinates.restricted",
+    "PolarHeat.Riemann.ProductMetric.diffeo",
     "PolarHeat.Riemann.Pullback.liftedMetric",
     "PolarHeat.Riemann.Reflections.metricRoots",
     "PolarHeat.Riemann.Reflections.pair",
     "PolarHeat.Riemann.Reflections.radialMetric",
     "PolarHeat.Riemann.Reflections.restricted",
+    "PolarHeat.RotationGroup.Subrotation.Model.restricted",
     "PolarHeat.Round.Frames.restricted",
     "PolarHeat.SymmetricPair.Orbit.Leaf.restricted",
     "PolarHeat.SymmetricPair.Orbit.Panel.deck",
@@ -119,7 +127,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
             require({x.strip() for x in deps.split(",")} <= ALLOWED, f"Unexpected axiom in {n}")
         names.update(expected)
         print(f"{file.name}: {len(expected)} statements")
-    require(modules == ["ClassificationStatement"] and len(names) == 176, "Unexpected reader statement counts")
+    require(modules == ["ClassificationStatement"] and len(names) == 179, "Unexpected reader statement counts")
     imports = ["PolarHeat", *modules]
     root = folder / (ROOT + ".lean")
     root.write_text("".join(f"import {m}\n" for m in imports), encoding="utf-8")
@@ -127,7 +135,7 @@ def build_readers(out: Path, env: dict[str, str]) -> tuple[list[str], set[str]]:
     print(f"Compiled {len(modules)} readers with {len(names)} statements and {ROOT}")
     audit = (LEAN / "Audit.lean").read_text(encoding="utf-8")
     names.update(re.findall(r"^#print axioms (\S+)$", audit, re.M))
-    require(len(names) == 1356 and TARGET in names, "Unexpected cross-check set")
+    require(len(names) == 1365 and set(CONTROLS) <= names, "Unexpected cross-check set")
     return modules, names
 
 
@@ -145,11 +153,11 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     (out / "export.log").write_text(log + "\n", encoding="utf-8")
     lines = log.splitlines()
     require(p.returncode == 0 and len(lines) == 4 and lines[0] ==
-            "Selected 3749 project modules, 24075 declarations", "Export failed or module census changed")
+            "Selected 3769 project modules, 24112 declarations", "Export failed or module census changed")
     readers = re.fullmatch(r"Selected 1 reader modules, (\d+) declarations", lines[1])
     counts = re.fullmatch(r"Exporting (\d+) safe declarations, excluding (\d+) runtime companions", lines[2])
     require(readers and counts and int(readers[1]) >= 4 and
-            sum(map(int, counts.groups())) == 24075 + int(readers[1]), "Export count mismatch")
+            sum(map(int, counts.groups())) == 24112 + int(readers[1]), "Export count mismatch")
     final = re.fullmatch(r"Exported (\d+) constants including dependencies", log.splitlines()[-1])
     require(final is not None and int(final[1]) >= int(counts[1]), "Missing export total")
     with data.open("rb") as src:
@@ -159,8 +167,8 @@ def export(tools: Path, out: Path, env: dict[str, str], modules: list[str]) -> t
     return data, int(final[1])
 
 
-def invalid_copy(data: Path, bad: Path) -> None:
-    """Change only the proof term of ClassificationStatement.torus in a copy."""
+def invalid_copy(data: Path, bad: Path, target: str) -> None:
+    """Change only the proof term of the target theorem in a copy."""
     # In the pinned format, 'in' numbers interned names and 'thm' records
     # terms by expression index. Replace the proof by its proposition.
     names, changed = {0: ""}, 0
@@ -171,11 +179,11 @@ def invalid_copy(data: Path, bad: Path) -> None:
                 pre, atom = row["str"]["pre"], row["str"]["str"]
                 if pre in names:
                     key = (names[pre] + "." if pre else "") + atom
-                    if key == TARGET or TARGET.startswith(key + "."):
+                    if key == target or target.startswith(key + "."):
                         names[row["in"]] = key
             elif line.startswith(b'{"thm":'):
                 thm = json.loads(line)["thm"]
-                if names.get(thm["name"]) == TARGET:
+                if names.get(thm["name"]) == target:
                     changed += 1
                     before = b'"value":' + str(thm["value"]).encode()
                     after = b'"value":' + str(thm["type"]).encode()
@@ -217,15 +225,18 @@ def nanoda(tools: Path, out: Path, data: Path, total: int, names: set[str], jobs
     require(axioms == ALLOWED, f"Nanoda axiom list: {sorted(axioms)}")
     print(f"Nanoda printed only [{AXIOMS}] as axioms.")
 
-    bad = out / "invalid.ndjson"
-    invalid_copy(data, bad)
-    config.update(export_file_path=str(bad), pp_declars=[])
+    config.update(pp_declars=[])
     config.pop("pp_output_path")
-    code, message = invoke("negative")
-    require(code != 0 and "assertion failed: self.def_eq(u, v)" in message,
-            "The negative control did not give the expected type mismatch\n" + message)
-    bad.unlink()
-    print(f"Nanoda rejected the copy with an invalid proof of {TARGET}.")
+    for target in CONTROLS:
+        stem = "negative-" + target.split(".")[-1]
+        bad = out / (stem + ".ndjson")
+        invalid_copy(data, bad, target)
+        config.update(export_file_path=str(bad))
+        code, message = invoke(stem)
+        require(code != 0 and "assertion failed: self.def_eq(u, v)" in message,
+                f"Expected a type mismatch for the control {target}\n" + message)
+        bad.unlink()
+        print(f"Nanoda rejected the copy with an invalid proof of {target}.")
 
 
 def replay(tools: Path, out: Path, env: dict[str, str], names: set[str]) -> None:

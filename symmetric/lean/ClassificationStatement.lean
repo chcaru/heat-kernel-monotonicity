@@ -358,6 +358,48 @@ theorem maximal_flats [MeasurableSpace X] [BorelSpace X] (s : Riemann.Symmetric 
       ∀ S : Set X, Riemann.MaximalFlat S → Riemann.IntrinsicFlatOrder S :=
   s.flat_corollary k h
 
+section FlatImages
+open Riemann Set
+open scoped ContDiff RealInnerProductSpace
+attribute [local instance] tangentFinite
+
+variable (s : Symmetric V X)
+include s
+
+/-- All flat maps, with no injectivity or compactness assumption on their images. -/
+theorem flat_immersion {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (f : W → X) : FlatMap f ↔
+    ContMDiff 𝓘(ℝ,W) 𝓘(ℝ,V) ∞ f ∧
+    (∀ a v w : W, ⟪mfderiv 𝓘(ℝ,W) 𝓘(ℝ,V) f a v,mfderiv 𝓘(ℝ,W) 𝓘(ℝ,V) f a w⟫ = ⟪v,w⟫) ∧
+    ∀ a v : W, Affine.GeodesicEquation V (fun t : ℝ => f (t • v + a)) :=
+  s.immersion
+
+theorem maximal_images (x : X) (S : Set X) :
+    (MaximalFlat S ↔ ImmersedFlat V S ∧ ∀ U, ImmersedFlat V U → S ⊆ U → U ⊆ S) ∧
+    (MaximalFlat S ∧ x ∈ S ↔
+      ∃! F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x), FlatAxes V x F.subtypeₗᵢ ∧
+        S = axisImage V x F) :=
+  ⟨s.max_immersed,s.flat_at x S⟩
+
+/-- Every maximal tangent flat exponentiates to a smooth torus with induced
+metric. Its intrinsic classical heat kernel strictly decreases. -/
+theorem embedded_order [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} {K : ℝ → X → X → ℝ} (k : HeatKernel V μ K) (hi : ∃ t : ℕ → ℝ, Function.Injective t ∧ ∀ n, t n ∈ goodTimes K)
+    (x : X)
+    (F : Submodule ℝ (TangentSpace 𝓘(ℝ,V) x)) (hf : FlatAxes V x F.subtypeₗᵢ) :
+    ∃ (L : Submodule ℤ F) (_ : DiscreteTopology L) (_ : IsZLattice ℝ L)
+      (_ : ChartedSpace F (Flat L))
+      (_ : RiemannianBundle (fun z : Flat L => TangentSpace 𝓘(ℝ,F) z))
+      (g : Flat L → X), Symmetric F (Flat L) ∧ FlatBlocks.StandardSum L ∧ ForHeat F (Flat L) Strict ∧
+      (∀ v : F, v ∈ L ↔ Endpoint V x v x) ∧
+      (∀ v : F, Endpoint V x v (g (proj L v))) ∧ range g = axisImage V x F ∧
+      Isometry g ∧ ContMDiff 𝓘(ℝ,F) 𝓘(ℝ,V) ∞ g ∧
+      ∀ z, ∀ u v : TangentSpace 𝓘(ℝ,F) z,
+        ⟪mfderiv 𝓘(ℝ,F) 𝓘(ℝ,V) g z u,mfderiv 𝓘(ℝ,F) 𝓘(ℝ,V) g z v⟫ = ⟪u,v⟫ :=
+  s.embedded_order k hi x F hf
+
+end FlatImages
+
 /-- The converse fails on a four-dimensional compact symmetric space. -/
 theorem flat_converse :
     ∃ (Y : Type) (_ : MetricSpace Y)
@@ -3118,6 +3160,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_derivative
 #print axioms cut_many
 #print axioms maximal_flats
+#print axioms flat_immersion
+#print axioms maximal_images
+#print axioms embedded_order
 #print axioms flat_converse
 #print axioms from_curvature
 #print axioms from_tensor
