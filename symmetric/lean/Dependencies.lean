@@ -547,3 +547,8 @@ run_cmd checkPath ``Riemann.Symmetric.interval_at [``Riemann.Symmetric.rising_in
 run_cmd checkPath ``Riemann.HeatKernel.walk_generator [``Riemann.HeatKernel.commute_laplacian, ``Riemann.ProbabilityVolume.green, ``Riemann.HeatKernel.walk_step, ``Riemann.HeatKernel.global_lower, ``Geometry.Normalized.principal_first]
 run_cmd checkPath ``Riemann.HeatKernel.walk_uniform [``Walk.Uniform.iter, ``Riemann.HeatKernel.homogeneous_control, ``Riemann.HeatKernel.invariant]
 run_cmd checkPath ``Riemann.HeatKernel.walk_recovery [``Walk.Uniform.heat, ``Riemann.Moving.Patch.pole_estimate, ``Riemann.HeatKernel.homogeneous_estimate]
+run_cmd checkPath ``Chamber.positive_time [``Chamber.vanishing, ``Chamber.total_wall, ``Chamber.reaction_sign, ``Chamber.energy_trace, ``Chamber.dissipation_finite, ``Chamber.energy_derivative, ``PDE.Flow.tangential]
+run_cmd checkPath ``Chamber.vanishing [``Chamber.mask_bound, ``Chamber.flux_integral, ``Stratum.lip_integral]
+run_cmd checkPath ``Chamber.root_integrable [``Chamber.individual, ``Chamber.estimate_both, ``Chamber.sine_lower, ``Chamber.sine_upper]
+run_cmd checkPath ``Riemann.Restricted.energy [``Riemann.Restricted.presentation, ``Chamber.positive_time]
+run_cmd checkPath ``Riemann.Restricted.radial_energy [``Chamber.positive_time, ``Riemann.Restricted.radial_mirror, ``Riemann.Restricted.evolution, ``Riemann.HeatKernel.path_smooth, ``Riemann.HeatKernel.smooth_rows, ``Riemann.Restricted.extra]

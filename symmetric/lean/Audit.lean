@@ -936,3 +936,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.HeatKernel.walk_recovery
 #print axioms PolarHeat.Riemann.HeatKernel.walk_generator
 #print axioms PolarHeat.Riemann.HeatKernel.action_derivative
+#print axioms PolarHeat.Chamber.vanishing
+#print axioms PolarHeat.Chamber.positive_time
+#print axioms PolarHeat.Chamber.root_integrable
+#print axioms PolarHeat.Chamber.individual
+#print axioms PolarHeat.Riemann.HeatKernel.smooth_along
+#print axioms PolarHeat.Riemann.Restricted.evolution
+#print axioms PolarHeat.Riemann.Restricted.energy
+#print axioms PolarHeat.Riemann.Restricted.radial_energy

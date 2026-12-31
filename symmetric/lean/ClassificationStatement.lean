@@ -2062,6 +2062,61 @@ theorem Gaussian_normalization (h : ∀ x y : X, ∃ e : X ≃ᵢ X, e x = y) :
 
 end MetricConventions
 
+section Energy
+open Harmonic Bundle Manifold MeasureTheory
+open scoped Manifold ContDiff RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric V X) (h : Riemann.HeatKernel V μ K)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) {m : ℕ} (c : Ordered.Coordinates m W)
+
+/-- Individual walls in §3. The distance is to the entire affine family.
+The vector summands add up to the negative log-density Hessian applied
+to the gradient. No cancellation between distinct roots is required. -/
+theorem wall_terms {n : J → ℕ} (p : CentralForm Q Λ) (hn : Natural Q n)
+    {f : W → ℝ} (hf : SmoothFlat Q Λ f) {S : Set W} (hc : IsCompact S) :
+    (∀ x, PDE.Free Q x → ∀ v, second (Real.log ∘ jac Q n) x v (Stratum.gradV f x) =
+      -⟪v,∑ i, Chamber.rootTerm (Q i) f x⟫) ∧
+    ∀ i, IntegrableOn (fun x => jac Q n x • Chamber.rootTerm (Q i) f x) S ∧
+      ∃ C > 0, ∀ x ∈ S, |D (Q i).a f x| ≤ C * Chamber.separation (Q i) x ∧
+        (¬(Q i).Singular x → ‖Chamber.rootTerm (Q i) f x‖ ≤ C / Chamber.separation (Q i) x) ∧
+        jac Q n x * ‖Chamber.rootTerm (Q i) f x‖ ≤ C :=
+  ⟨fun _ hx => Chamber.root_sum hn hx _,fun i =>
+    ⟨Chamber.root_integrable hn p hf hc i,Chamber.individual hn p hf hc i⟩⟩
+
+include s h
+
+/-- The energy is the integral of half the squared norm of the componentwise
+positive part of the gradient. Its derivative is the reaction integral minus
+the Dirichlet integral. Both are finite, with the indicated signs. -/
+theorem energy_identity (p : PanelTests c.axes Λ Q) (a : ℝ → ℝ) (ha : Continuous a) :
+    let G := fun t => Riemann.action μ K (Riemann.radialAt (q.expo 0) a) t ∘
+      (q.expo ∘ q.J.axis)
+    let n := fun i => Module.finrank ℝ (q.J.root i)
+    (∀ t, 0 < t →
+      IntegrableOn (fun x => jac Q n x * Chamber.dissipation c (G t) x) (Chamber.cell c) ∧
+      IntegrableOn (fun x => jac Q n x * Chamber.reaction c Q n (G t) x) (Chamber.cell c) ∧
+      0 ≤ Chamber.loss c Q n (G t) ∧ Chamber.interactionTerm c Q n (G t) ≤ 0 ∧
+      HasDerivAt (fun s => Chamber.energy c Q n (G s))
+        (-Chamber.loss c Q n (G t) + Chamber.interactionTerm c Q n (G t)) t) ∧
+    AntitoneOn (fun t => Chamber.energy c Q n (G t)) (Set.Ioi (0:ℝ)) :=
+  q.radial_energy s h c p ha
+
+theorem pole_energy (hc : Ordered.Conditions c Λ (jac Q (fun i => Module.finrank ℝ (q.J.root i)))
+    (fun t x => K t (q.expo 0) (q.expo (q.J.axis x)))) :
+    let n := fun i => Module.finrank ℝ (q.J.root i)
+    let G := fun t x => K t (q.expo 0) (q.expo (q.J.axis x))
+    (∀ t, 0 < t → Chamber.Law c Q n G t) ∧
+    AntitoneOn (fun t => Chamber.energy c Q n (G t)) (Set.Ioi (0:ℝ)) :=
+  q.energy s h c hc
+
+end Energy
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2146,6 +2201,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms energy_identity
+#print axioms pole_energy
+#print axioms wall_terms
 #print axioms scaling
 #print axioms prescribed_pole
 #print axioms Gaussian_normalization
