@@ -2117,6 +2117,51 @@ theorem pole_energy (hc : Ordered.Conditions c Λ (jac Q (fun i => Module.finran
 
 end Energy
 
+section PositiveParts
+open Harmonic Bundle Manifold MeasureTheory
+open scoped Manifold ContDiff RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric V X) (h : Riemann.HeatKernel V μ K)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    [MeasurableSpace W] [BorelSpace W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) {m : ℕ} (c : Ordered.Coordinates m W)
+
+include s h
+
+/-- Smooth decreasing data have coordinate inequalities on the closed
+simplex. The proof uses the energy identity through time zero. -/
+theorem decreasing_data (p : PanelTests c.axes Λ Q) (a : ℝ → ℝ)
+    (ha : Continuous a) (hm : AntitoneOn a (Set.Ici 0))
+    (hf : ContMDiff 𝓘(ℝ,V) 𝓘(ℝ,ℝ) ∞ (Riemann.radialAt (q.expo 0) a)) :
+    Ordered.Compared c.axes (fun t => Riemann.action μ K (Riemann.radialAt (q.expo 0) a) t ∘
+      (q.expo ∘ q.J.axis)) :=
+  q.bump_order s h c p ha hm hf
+
+omit [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W] in
+/-- Value and first derivative of the positive-time evolution of the
+normalized point-source approximants, in any smooth parametrization. -/
+theorem point_limit (x : X) {φ : W → X} (hφ : ContMDiff 𝓘(ℝ,W) 𝓘(ℝ,V) ∞ φ)
+    {t : ℝ} (ht : 0 < t) (z v : W) :
+    let U := fun r => Riemann.action μ K (Riemann.Seed.data μ x r) t ∘ φ
+    Tendsto (fun r => U r z) (𝓝[>] 0) (𝓝 (K t x (φ z))) ∧
+    Tendsto (fun r => fderiv ℝ (U r) z v) (𝓝[>] 0) (𝓝 (fderiv ℝ (K t x ∘ φ) z v)) :=
+  s.seed_limit h x hφ ht z v
+
+omit [MeasurableSpace W] [BorelSpace W] in
+/-- A second derivation of the positive cases via the integrated
+positive gradient, smooth point-source approximations and radial folding. -/
+theorem by_energy (p : PositiveForm Q Λ) :
+    ∃ (r : ℕ) (b : Ordered.Coordinates r W), (∀ x, b.simplex x → InCell Λ x) ∧
+      Ordered.Compared b.axes (fun t x => K t (q.expo 0) (q.expo (q.J.axis x))) ∧
+      ∀ t, 0 < t → StrictlyDecreases (K t) :=
+  q.positive_energy s h p
+
+end PositiveParts
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2201,6 +2246,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms decreasing_data
+#print axioms point_limit
+#print axioms by_energy
 #print axioms energy_identity
 #print axioms pole_energy
 #print axioms wall_terms

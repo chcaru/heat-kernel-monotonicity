@@ -944,3 +944,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Restricted.evolution
 #print axioms PolarHeat.Riemann.Restricted.energy
 #print axioms PolarHeat.Riemann.Restricted.radial_energy
+#print axioms PolarHeat.Chamber.simplex_nearest
+#print axioms PolarHeat.Chamber.Components.vanish
+#print axioms PolarHeat.Riemann.Restricted.flat_derivative
+#print axioms PolarHeat.Riemann.Restricted.bump_order
+#print axioms PolarHeat.Riemann.Seed.smooth
+#print axioms PolarHeat.Riemann.Seed.support
+#print axioms PolarHeat.Riemann.Seed.unit
+#print axioms PolarHeat.Riemann.Symmetric.seed_limit
+#print axioms PolarHeat.Riemann.Restricted.energy_strict
+#print axioms PolarHeat.Riemann.Restricted.positive_energy
+#print axioms PolarHeat.Riemann.Restricted.listed_energy

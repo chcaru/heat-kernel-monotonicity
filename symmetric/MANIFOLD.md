@@ -218,6 +218,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §3. [Chamber divergence](lean/PolarHeat/ChamberDivergence.lean) uses shrinking panel cutoffs for a Lipschitz current tangent to all facets. [Positive parts](lean/PolarHeat/TruncatedGradient.lean) give the almost everywhere derivative even on a zero plateau. [Heat trajectories](lean/PolarHeat/SmoothedTrajectories.lean) and [radial initial data](lean/PolarHeat/RadialEnergyLaw.lean) yield the energy identity at every positive time on the ordered simplex. [Individual wall terms](lean/PolarHeat/WeightedWallIntegral.lean) are absolutely integrable, including at intersections. Reader statements `energy_identity`, `pole_energy`, `wall_terms`.
 
+* §3. [Translating the initial data](lean/PolarHeat/MovingInitialData.lean) by two point symmetries and [differentiating through the continuous heat action](lean/PolarHeat/ActionFlatDerivative.lean) give continuity to time zero. [Interior nearest points](lean/PolarHeat/InteriorNearest.lean) and [the initial signs](lean/PolarHeat/InitialSlope.lean) start the [energy comparison](lean/PolarHeat/EnergyComparison.lean). Normalized [smooth approximations](lean/PolarHeat/SmoothPointSource.lean) pass [values and derivatives](lean/PolarHeat/SourceJetLimit.lean) to the point source. Folding the entire radius gives [strict decrease by energy](lean/PolarHeat/PositiveByEnergy.lean) for all positive Cartan rows. Readers `decreasing_data`, `point_limit` and `by_energy`.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
