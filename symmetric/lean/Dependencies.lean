@@ -504,3 +504,6 @@ run_cmd checkPath ``ThreePlane.word_turn [``ThreePlane.word_mixed, ``ThreePlane.
 run_cmd checkPath ``Riemann.Reflections.double_basis [``SymmetricPair.B_double]
 run_cmd checkPath ``SymmetricPair.DoubleAxes.six_rotation [``SymmetricPair.ShortSix.rotation, ``SymmetricPair.ShortSix.generator_comm, ``SymmetricPair.ShortSix.central_zero, ``SymmetricPair.ShortSix.across_mate]
 run_cmd checkPath ``SymmetricPair.RotationSeed.opposite [``SymmetricPair.RotationSeed.wing_bracket, ``SymmetricPair.RotationSeed.alternating, ``SymmetricPair.RotationSeed.mixed]
+run_cmd checkPath ``Riemann.Restricted.double_group [``Riemann.Reflections.double_basis, ``SymmetricPair.DoubleAxes.sides, ``Riemann.Reflections.group_law, ``Riemann.Reflections.product_smooth, ``SymmetricPair.SideCorrection.prod_assoc, ``SymmetricPair.SideCorrection.prod_inverse]
+run_cmd checkPath ``SymmetricPair.DoubleAxes.sides [``SymmetricPair.DoubleAxes.six_rotation, ``SymmetricPair.RotationSeed.opposite, ``SymmetricPair.RotationSeed.opposite_basis, ``SymmetricPair.RotationSeed.full_span, ``SymmetricPair.RotationSeed.blade_ortho]
+run_cmd checkPath ``Riemann.Reflections.product_smooth [``Riemann.Reflections.pole_logarithm, ``Riemann.isometry_smooth]

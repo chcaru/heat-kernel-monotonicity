@@ -1900,6 +1900,33 @@ theorem oriented_grassmann {ρ : ℝ} {n : ℕ} {c : Fin (2+1) → V}
 
 end RealThreePlanes
 
+section BiInvariant
+open Real Bundle Manifold MeasureTheory Riemann Deck
+open scoped ContDiff Manifold RealInnerProductSpace
+
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [ChartedSpace E X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {z v : V}
+include q s k
+
+
+omit k [MeasurableSpace X] [BorelSpace X]
+
+
+theorem double_group {ρ : ℝ} {c : Fin (2+1) → V}
+    (a : ClassicalType.Family ρ 2 0 2 c Q) :
+    ∃ _ : Group X, LieGroup 𝓘(ℝ,E) ∞ X ∧ (1:X) = q.expo 0 ∧
+      (∀ x : X, Isometry (fun z => x * z)) ∧ (∀ x : X, Isometry (fun z => z * x)) :=
+  q.double_group s a
+
+end BiInvariant
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -1984,6 +2011,7 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms double_group
 #print axioms oriented_grassmann
 #print axioms B_choices
 #print axioms central_minimum
