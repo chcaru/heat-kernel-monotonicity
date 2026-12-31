@@ -1129,3 +1129,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Symmetric.decomposition
 #print axioms PolarHeat.Riemann.Symmetric.irreducible_cover
 #print axioms PolarHeat.Riemann.Symmetric.proper_universal
+#print axioms PolarHeat.Riemann.Affine.small_segment
+#print axioms PolarHeat.Riemann.Affine.spray_at
+#print axioms PolarHeat.Riemann.Affine.spray_geodesic
+#print axioms PolarHeat.Riemann.Affine.geodesic_iff
+#print axioms PolarHeat.Riemann.Affine.velocity
+#print axioms PolarHeat.Riemann.Affine.shortest
+#print axioms PolarHeat.Riemann.Affine.classification
+#print axioms PolarHeat.Riemann.Affine.global_order
+#print axioms PolarHeat.Riemann.Affine.table_order
+#print axioms PolarHeat.Riemann.Affine.torus_order

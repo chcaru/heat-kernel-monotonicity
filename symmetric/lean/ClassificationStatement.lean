@@ -2843,6 +2843,61 @@ theorem given_universal {Y : Type} [MetricSpace Y] [SimplyConnectedSpace Y]
 
 end UniversalRiemannianCover
 
+section LeastLength
+open Bundle Manifold Riemann
+open scoped Manifold ContDiff unitInterval
+
+variable [ChartedSpace V X]
+    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+section
+variable [IsManifold 𝓘(ℝ,V) ∞ X] [IsRiemannianManifold 𝓘(ℝ,V) X]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- The Christoffel equation in the chart at each point of the curve holds on
+a neighborhood of that parameter. This test requires no symmetry or compactness. -/
+theorem geodesic_equation (γ : ℝ → X) :
+    (Continuous γ ∧ ∀ c, let z := chartAt V (γ c) ∘ γ
+      ∀ᶠ t in 𝓝 c, HasDerivAt z (deriv z t) t ∧ HasDerivAt (deriv z)
+        (-Geometry.Tensor.symbols (chartForm (γ c)) (z t) (deriv z t) (deriv z t)) t) ↔
+      ∃ d, Geodesic d γ := Affine.geodesic_iff (E:=V)
+
+/-- Smooth geodesics minimizing against every C¹ competitor. -/
+theorem minimizing (γ : ℝ → X) :
+    (ContMDiff 𝓘(ℝ,ℝ) 𝓘(ℝ,V) ∞ γ ∧
+      (∀ c, Affine.equation (chartForm (γ c)) (chartAt V (γ c) ∘ γ) c) ∧
+      ∀ η : ℝ → X, η 0 = γ 0 → η 1 = γ 1 → ContMDiffOn 𝓘(ℝ,ℝ) 𝓘(ℝ,V) 1 η I →
+        pathELength 𝓘(ℝ,V) γ 0 1 ≤ pathELength 𝓘(ℝ,V) η 0 1) ↔
+      Geodesic (dist (γ 0) (γ 1)) γ ∧ Segment γ :=
+  (Affine.least_length (E:=V)).trans Affine.shortest
+
+theorem least_torus {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] {L : Submodule ℤ F} [DiscreteTopology L] [IsZLattice ℝ L]
+    (e : X ≃ᵢ Flat L) (o : X) :
+    ForSource V o (fun u => Affine.Classification V o u (FlatBlocks.StandardSum L) ∧
+      (¬FlatBlocks.StandardSum L → Affine.Fixed V o u)) :=
+  Affine.torus_order e o
+end
+
+variable (s : Riemann.Symmetric V X)
+include s
+
+theorem least_classification (o : X) :
+    ForSource V o (fun u => Affine.Classification V o u (ProductMetric.ProductList V X) ∧
+      (CoverCriterion.CompactIrreducible V X → ¬ProductMetric.ProductList V X →
+        Affine.Fixed V o u)) := Affine.global_order s o
+
+theorem least_irreducible (i : CoverCriterion.CompactIrreducible V X) (o : X) :
+    HasCoordinates V X ∧
+    ForSource V o (fun u =>
+      ∀ {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+        {ι : Type} [Fintype ι] {Q : ι → Factor F} {L : Submodule ℤ F},
+        Restricted V X Q L → ∀ c : Cartan Q, Affine.Classification V o u (c.Listed L) ∧
+          (¬c.Listed L → Affine.Fixed V o u)) :=
+  Affine.table_order s i o
+
+end LeastLength
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2927,6 +2982,11 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms geodesic_equation
+#print axioms minimizing
+#print axioms least_classification
+#print axioms least_irreducible
+#print axioms least_torus
 #print axioms de_rham
 #print axioms given_universal
 #print axioms point_classification
