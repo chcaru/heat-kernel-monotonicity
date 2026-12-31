@@ -2402,6 +2402,87 @@ theorem addition_formula {m : ℕ} (hd : finrank ℝ V = m+1) (hm : 2 ≤ m) :
 
 end RoundAddition
 
+section GivenSource
+
+open Bundle Manifold Riemann MeasureTheory
+open scoped Manifold
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Symmetric V X) (k : HeatKernel V μ K) (o : X)
+include s k
+
+/-- Theorems 1.1 and 12.1 with a fixed source. The same time set controls every ray. -/
+theorem given_source :
+    let B := {t | 0 < t ∧ ∀ γ : ℝ → X, γ 0 = o → Segment γ →
+      AntitoneOn (fun u => K t o (γ u)) (Set.Icc (0:ℝ) 1)}
+    List.TFAE [∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ ∀ n, t n ∈ B,
+      ∀ t : ℝ, 0 < t → ∀ γ : ℝ → X, γ 0 = o → Segment γ → 0 < dist o (γ 1) →
+        StrictAntiOn (fun u => K t o (γ u)) (Set.Icc (0:ℝ) 1),
+      Listed X, ∃ t : ℕ → ℝ, Function.Injective t ∧ ∀ n, t n ∈ B] ∧
+    (¬Listed X → B.Finite) ∧
+    ∀ t : ℝ, 0 < t → t ∉ B → ∃ γ : ℝ → X, γ 0 = o ∧
+      Geodesic (dist o (γ 1)) γ ∧ Segment γ ∧ 0 < dist o (γ 1) ∧
+      ∃ l r : ℝ, 0 < l ∧ l < r ∧ r < 1 ∧ ∀ u ∈ Set.Ioo l r,
+        ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun a => K t o (γ a)) d u :=
+  ⟨(s.global_at k o).1,(s.global_at k o).2,fun _ ht hn => s.bad_at k ht hn⟩
+
+/-- The geodesic is fixed before choosing a large time. Its open rise interval may vary. -/
+theorem given_rise (h : ¬Listed X) (i : Irreducible X) :
+    ∃ γ : ℝ → X, γ 0 = o ∧ Geodesic (dist o (γ 1)) γ ∧ Segment γ ∧ 0 < dist o (γ 1) ∧
+      ∃ T > (0:ℝ), ∀ t ≥ T, ∀ᶠ u in 𝓝 (1:ℝ),
+        ∃ d : ℝ, 0 < d ∧ HasDerivAt (fun a => K t o (γ a)) d u :=
+  (s.irreducible_at k o i h).2
+
+variable {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {L : Submodule ℤ W} {ι : Type} [Fintype ι] {Q : ι → Factor W}
+
+theorem given_torus [DiscreteTopology L] [IsZLattice ℝ L] (e : X ≃ᵢ Flat L) :
+    PoleClaim K o (FlatList L) ∧ (¬FlatList L → LateRiseAt K o) :=
+  s.torus_at k o e
+
+theorem given_table (q : Restricted V X Q L) (c : Cartan Q) :
+    PoleClaim K o (c.Listed L) ∧ (¬c.Listed L → LateRiseAt K o) :=
+  q.pole s k o c
+
+end GivenSource
+
+section PositiveRoots
+
+open Bundle Manifold Riemann Real MeasureTheory Module
+open scoped Manifold ContDiff RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [ChartedSpace E X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,E) x)]
+    {ι : Type} [Fintype ι] {Q : ι → Factor V} {Λ : Submodule ℤ V}
+    (q : Restricted E X Q Λ) (s : Symmetric E X)
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (k : HeatKernel E μ K) {γ : ι → V} {a d : V}
+include q s k
+
+/-- Lemma 11.1 with the positive roots of the specified chamber and ordinary logarithmic Hessian. -/
+theorem positive_face (hs : SimplyConnectedSpace X)
+    (ho : ∀ i, γ i = (Q i).a ∨ γ i = -(Q i).a) (h : ∀ i, ⟪γ i,a⟫ ∈ Set.Icc (0:ℝ) 1)
+    (ht : ∀ i, ⟪γ i,a⟫ = 0 ∨ ⟪γ i,a⟫ = 1 → ⟪γ i,d⟫ = 0) :
+    let G := fun t (y : V) => K t (q.expo 0) (q.expo (q.J.axis y))
+    let S₁ := Finset.univ.filter (fun i => ⟪γ i,a⟫ = 1)
+    let M₁ := ∑ i ∈ S₁, (Q i).m
+    let g := fun x => log (Stratum.Chamber.F Q γ a x)
+    ∃ (c C δ τ ℓ : ℝ) (b : ℝ → ℝ) (H : ℝ → ℝ → ℝ), 0 < c ∧ 0 < C ∧ 0 < δ ∧ 0 < τ ∧
+      (∀ u : ℝ, |u| < δ → ContDiffAt ℝ ∞ b u ∧ ∀ t ∈ Set.Ioo (0:ℝ) τ,
+        G t (a+u • d) = c * t^(-((finrank ℝ E : ℝ) + M₁)/2) * exp (-‖a+u • d‖^2/(4*t)) *
+          Stratum.Chamber.A Q γ a (a+u • d) * (1 + t*b u + H t u) ∧
+        ContDiffAt ℝ 1 (H t) u ∧ |H t u| ≤ C*t^2 ∧ |deriv (H t) u| ≤ C*t^2) ∧
+      (∀ᶠ ε in 𝓝[>] (0:ℝ), DifferentiableAt ℝ (fun u : ℝ => correction Q G
+        ((1-ε) • (a+u • d))) 0) ∧
+      Tendsto (fun ε : ℝ => deriv (fun u : ℝ => correction Q G ((1-ε) • (a+u • d))) 0)
+        (𝓝[>] 0) (𝓝 ℓ) ∧
+      deriv b 0 = ℓ - ∑ i ∈ S₁, (Q i).m * fderiv ℝ (fderiv ℝ g) a (γ i) d :=
+  q.positive_expansion s k hs ho h ht
+
+end PositiveRoots
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2486,6 +2567,11 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms given_source
+#print axioms given_rise
+#print axioms given_torus
+#print axioms given_table
+#print axioms positive_face
 #print axioms spherical_harmonics
 #print axioms addition_formula
 #print axioms root_rotations

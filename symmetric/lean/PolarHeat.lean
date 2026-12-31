@@ -3358,3 +3358,17 @@ import PolarHeat.RoundQuadraticHomogeneity
 import PolarHeat.RoundQuadraticCharacter
 import PolarHeat.RoundOrthonormalSum
 import PolarHeat.RoundIntegralProjection
+import PolarHeat.ParityRelativeIndex
+import PolarHeat.DiscreteHalfGrid
+import PolarHeat.ParityCovolumes
+import PolarHeat.FourCovolumes
+import PolarHeat.OrientedAlcove
+import PolarHeat.OrientedWalls
+import PolarHeat.OrientedFaceProducts
+import PolarHeat.OrientedMixedDerivative
+import PolarHeat.OrientedLogHessian
+import PolarHeat.OrientedHessianSum
+import PolarHeat.PositiveFaceExpansion
+import PolarHeat.PoleTimes
+import PolarHeat.PoleFailures
+import PolarHeat.PoleAlternatives

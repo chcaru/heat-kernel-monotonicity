@@ -230,6 +230,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §10. Readers `spherical_harmonics` and `addition_formula` use the ordinary Euclidean Laplacian and [normalized surface measure](lean/PolarHeat/RoundHaarLaw.lean). [Homogeneity](lean/PolarHeat/RoundQuadraticCharacter.lean), [trace subtraction](lean/PolarHeat/RoundTraceEquivalence.lean), and [fourth moments](lean/PolarHeat/RoundFourthMoment.lean) give the full spaces and [their kernels and dimensions](lean/PolarHeat/RoundAddition.lean). [Projection](lean/PolarHeat/RoundIntegralProjection.lean) is orthogonal for all continuous data, with [the sum formula](lean/PolarHeat/RoundOrthonormalSum.lean) for every orthonormal basis.
 
+* §§1, 10–12. `given_source`, `given_rise`, `given_torus` and `given_table` give [the four time quantifiers](lean/PolarHeat/PoleTimes.lean), [rising intervals](lean/PolarHeat/PoleFailures.lean) and [the fixed-pole alternatives](lean/PolarHeat/PoleAlternatives.lean). `positive_face` is [Lemma 11.1 in the positive chamber](lean/PolarHeat/PositiveFaceExpansion.lean), including the [Hessian of the logarithm of the product](lean/PolarHeat/OrientedLogHessian.lean). The two index calculations give [the D₄ covolume identity](lean/PolarHeat/FourCovolumes.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
