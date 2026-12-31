@@ -158,6 +158,53 @@ theorem from_lattice (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ 
           (¬StandardSum L → Affine.Fixed V o u)) :=
   TensorIsometry.lattice_order L
 
+open MeasureTheory Riemann.Levi
+
+/-- Existence and uniqueness used in the two general compact manifold tests.
+Here no assumption on the isometry group is needed. -/
+theorem compact_kernel :
+    letI := intrinsic V Y
+    letI := borel Y
+    (∃ C : Connection V Y, IsLevi C) ∧
+    ∃ (μ : Measure Y) (K : ℝ → Y → Y → ℝ), HeatKernel V μ K ∧
+      (∀ t, 0 < t → ∀ x y, 0 < K t x y) ∧
+      (∀ C : Connection V Y, IsLevi C → ∀ o, PointHeat C μ o (fun t => K t o)) ∧
+      (∀ (C : Connection V Y) (ν : Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+        IsLevi C → ProbabilityVolume V ν → PointHeat C ν o u →
+          ν = μ ∧ ∀ t, 0 < t → u t = K t o) :=
+  compact_source
+
+/-- Sections 2 and 9 in the point-source formulation. The last limit is
+given both for metric segments and for smooth geodesics of least length. -/
+theorem compact_tests :
+    letI := intrinsic V Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {K : ℝ → Y → Y → ℝ},
+    IsLevi C → ProbabilityVolume V μ →
+    (∀ o, PointHeat C μ o (fun t => K t o)) →
+    (∀ {J : Type} [Fintype J] (c : J → ℝ) (p q : J → TestJet V Y),
+    let f := fun t => ∑ i, c i * (p i).mixed (q i) (K t)
+    AnalyticOnNhd ℝ f (Set.Ioi 0) ∧
+    (((∃ᶠ t in atTop, f t = 0) ∨ ∃ b : ℝ, 0 < b ∧ ∃ᶠ t in 𝓝[≠] b, f t = 0) →
+      ∀ t, 0 < t → f t = 0) ∧
+    ((¬ ∀ t, 0 < t → f t = 0) → (∀ᶠ t in atTop, f t < 0) ∨ ∀ᶠ t in atTop, 0 < f t)) ∧
+    (∀ (a : Y) (c : ℝ → Y) (B : ℝ)
+    (_ : MDifferentiableAt 𝓘(ℝ,ℝ) 𝓘(ℝ,V) c 0)
+    (_ : HasDerivAt (fun u => dist a (c u)^2/2) B 0),
+    Tendsto (fun t : ℝ => 2*t*deriv (fun u => Real.log (K t a (c u))) 0)
+      (𝓝[>] 0) (𝓝 (-B))) ∧
+    (∀ (a y : Y)
+    (_ : {f : Set.Icc (0:ℝ) 1 → Y | ∃ γ : ℝ → Y,
+      Segment γ ∧ γ 0 = a ∧ γ 1 = y ∧ f = fun t : Set.Icc (0:ℝ) 1 => γ t}.Infinite),
+    Tendsto (fun t : ℝ => t^((Module.finrank ℝ V:ℝ)/2) *
+      Real.exp (dist a y^2/(4*t)) * K t a y) (𝓝[>] 0) atTop) ∧
+    (∀ (a y : Y)
+    (_ : {f : Set.Icc (0:ℝ) 1 → Y | ∃ γ : ℝ → Y,
+      Affine.Minimizing V γ ∧ γ 0 = a ∧ γ 1 = y ∧ f = fun t : Set.Icc (0:ℝ) 1 => γ t}.Infinite),
+    Tendsto (fun t : ℝ => t^((Module.finrank ℝ V:ℝ)/2) *
+      Real.exp (dist a y^2/(4*t)) * K t a y) (𝓝[>] 0) atTop) :=
+  TensorIsometry.compact_tests
+
 end Tensor
 
 section Periods
@@ -3246,6 +3293,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms from_curvature
 #print axioms from_tensor
 #print axioms from_lattice
+#print axioms compact_kernel
+#print axioms compact_tests
 #print axioms levi_civita
 #print axioms heat_equation
 #print axioms curvature_operator

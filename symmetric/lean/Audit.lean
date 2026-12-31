@@ -1239,3 +1239,12 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Diffusion.PointFlow.joint
 #print axioms PolarHeat.Riemann.Diffusion.PointFlow.classical
 #print axioms PolarHeat.Riemann.Diffusion.PointFlow.exists_classical
+#print axioms PolarHeat.Riemann.compact_heat
+#print axioms PolarHeat.Riemann.compact_delta_iff
+#print axioms PolarHeat.Riemann.TensorIsometry.compact_source
+#print axioms PolarHeat.Riemann.TensorIsometry.compact_tests
+#print axioms PolarHeat.Riemann.Components.volume_exists
+#print axioms PolarHeat.Riemann.Components.open_part
+#print axioms PolarHeat.Riemann.Components.Part.laplace
+#print axioms PolarHeat.Riemann.Components.Part.volume
+#print axioms PolarHeat.Riemann.Components.Part.identify
