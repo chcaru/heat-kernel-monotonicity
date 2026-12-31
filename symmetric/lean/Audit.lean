@@ -1248,3 +1248,15 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.Components.Part.laplace
 #print axioms PolarHeat.Riemann.Components.Part.volume
 #print axioms PolarHeat.Riemann.Components.Part.identify
+#print axioms PolarHeat.Riemann.Components.sources
+#print axioms PolarHeat.Riemann.Components.source_unique
+#print axioms PolarHeat.Riemann.Components.balance
+#print axioms PolarHeat.Riemann.Components.regular
+#print axioms PolarHeat.Riemann.Components.classical
+#print axioms PolarHeat.Riemann.Components.equivalence
+#print axioms PolarHeat.Riemann.Components.all_rigidity
+#print axioms PolarHeat.Riemann.Components.Part.extended
+#print axioms PolarHeat.Riemann.Components.Part.distinct
+#print axioms PolarHeat.Riemann.Components.cuts
+#print axioms PolarHeat.Riemann.Components.kernel
+#print axioms PolarHeat.Riemann.Components.tests

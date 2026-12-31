@@ -207,6 +207,62 @@ theorem compact_tests :
 
 end Tensor
 
+section CompactWithComponents
+open Bundle Manifold MeasureTheory Riemann Riemann.Levi Riemann.Components
+open scoped Manifold ContDiff RealInnerProductSpace
+
+variable {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y]
+    [ChartedSpace V Y]
+    [RiemannianBundle (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+    [IsManifold 𝓘(ℝ,V) ∞ Y]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun x : Y => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- No connectedness assumption. The auxiliary compatible metric is for topology only.
+The source law uses the trace of the covariant Hessian. -/
+theorem component_kernel [Nonempty Y] :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    (∃ C : Connection V Y, IsLevi C) ∧
+    ∃ (μ : Measure Y) (K : ℝ → Y → Y → ℝ), HeatKernel V μ K ∧
+      (∀ C : Connection V Y, IsLevi C → ∀ o, PointHeat C μ o (fun t => K t o)) ∧
+      (∀ (C : Connection V Y) (ν : Measure Y) (o : Y) (u : ℝ → Y → ℝ),
+        IsLevi C → ProbabilityVolume V ν → PointHeat C ν o u →
+          ν = μ ∧ ∀ t, 0 < t → u t = K t o) ∧
+      (∀ t, 0 < t → ∀ x y, (y ∈ connectedComponent x → 0 < K t x y) ∧
+        (y ∉ connectedComponent x → K t x y = 0)) :=
+  Components.kernel
+
+/-- Sections 2 and 9 with arbitrary components. The distance is the Riemannian
+path infimum. Paths are counted on the closed interval and finite combinations
+of jets may involve points of several components. -/
+theorem component_tests :
+    letI := Manifold.metrizableSpace 𝓘(ℝ,V) Y
+    letI := TopologicalSpace.metrizableSpaceMetric Y
+    letI := borel Y
+    ∀ {C : Connection V Y} {μ : Measure Y} {K : ℝ → Y → Y → ℝ},
+    IsLevi C → ProbabilityVolume V μ →
+    (∀ o, PointHeat C μ o (fun t => K t o)) →
+    (∀ {J : Type} [Fintype J] (c : J → ℝ) (p q : J → TestJet V Y),
+      let f := fun t => ∑ i, c i * (p i).mixed (q i) (K t)
+      AnalyticOnNhd ℝ f (Set.Ioi 0) ∧
+      (((∃ᶠ t in atTop, f t = 0) ∨ ∃ b : ℝ, 0 < b ∧ ∃ᶠ t in 𝓝[≠] b, f t = 0) →
+        ∀ t, 0 < t → f t = 0) ∧
+      ((¬ ∀ t, 0 < t → f t = 0) → (∀ᶠ t in atTop, f t < 0) ∨ ∀ᶠ t in atTop, 0 < f t)) ∧
+    (∀ (a : Y) (c : ℝ → Y) (B : ℝ),
+      MDifferentiableAt 𝓘(ℝ,ℝ) 𝓘(ℝ,V) c 0 →
+      riemannianEDist 𝓘(ℝ,V) a (c 0) < ⊤ →
+      HasDerivAt (fun u => (riemannianEDist 𝓘(ℝ,V) a (c u)).toReal^2/2) B 0 →
+      Tendsto (fun t : ℝ => 2*t*deriv (fun u => Real.log (K t a (c u))) 0)
+        (𝓝[>] 0) (𝓝 (-B))) ∧
+    (∀ a b : Y, (Part.paths V a b).Infinite →
+      Tendsto (fun t : ℝ => t^((Module.finrank ℝ V:ℝ)/2) *
+        Real.exp ((riemannianEDist 𝓘(ℝ,V) a b).toReal^2/(4*t)) * K t a b)
+        (𝓝[>] 0) atTop) :=
+  Components.tests
+
+end CompactWithComponents
+
 section Periods
 open Bundle Manifold Riemann
 open scoped Manifold
@@ -3295,6 +3351,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms from_lattice
 #print axioms compact_kernel
 #print axioms compact_tests
+#print axioms component_kernel
+#print axioms component_tests
 #print axioms levi_civita
 #print axioms heat_equation
 #print axioms curvature_operator
