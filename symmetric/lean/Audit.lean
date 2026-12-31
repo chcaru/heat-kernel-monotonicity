@@ -1119,3 +1119,13 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.source_table
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.source_torus
 #print axioms PolarHeat.Riemann.IsolatedSymmetry.source_classification
+#print axioms PolarHeat.Riemann.LocalCover.intrinsic_over
+#print axioms PolarHeat.Riemann.LocalCover.smooth_model
+#print axioms PolarHeat.Riemann.CompactModel.piece_metric
+#print axioms PolarHeat.Riemann.CompactModel.decomposes
+#print axioms PolarHeat.Riemann.Symmetric.de_rham
+#print axioms PolarHeat.Riemann.RiemannianCover.localCover
+#print axioms PolarHeat.Riemann.Symmetric.all_universal
+#print axioms PolarHeat.Riemann.Symmetric.decomposition
+#print axioms PolarHeat.Riemann.Symmetric.irreducible_cover
+#print axioms PolarHeat.Riemann.Symmetric.proper_universal

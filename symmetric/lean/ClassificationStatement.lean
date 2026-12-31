@@ -2808,6 +2808,41 @@ theorem coordinate_torus (s : Symmetric E X)
 
 end SmoothList
 
+section UniversalRiemannianCover
+open Bundle Manifold Riemann
+open scoped Manifold ContDiff
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    (s : Riemann.Symmetric V X)
+include s
+
+/-- Section 8. The cover is a smooth, simply connected Riemannian manifold
+with a product diffeomorphism identifying its tensor and global distances. -/
+theorem de_rham :
+    ∃ (Y : Type) (_ : MetricSpace Y) (_ : SimplyConnectedSpace Y)
+      (_ : ChartedSpace V Y) (_ : IsManifold 𝓘(ℝ,V) ∞ Y)
+      (_ : RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,V) y))
+      (_ : IsRiemannianManifold 𝓘(ℝ,V) Y)
+      (_ : IsContMDiffRiemannianBundle 𝓘(ℝ,V) ∞ V (fun y : Y => TangentSpace 𝓘(ℝ,V) y))
+      (p : Y → X), RiemannianCover V V p ∧ PolarHeat.Joined Y ∧ DeRham.Product V Y :=
+  s.decomposition
+
+/-- The same decomposition holds on any given universal cover. Compact type
+and irreducibility can be tested on this cover, regardless of its model space. -/
+theorem given_universal {Y : Type} [MetricSpace Y] [SimplyConnectedSpace Y]
+    {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [ChartedSpace F Y] [IsManifold 𝓘(ℝ,F) ∞ Y]
+    [RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ,F) y)]
+    [IsRiemannianManifold 𝓘(ℝ,F) Y]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ,F) ∞ F (fun y : Y => TangentSpace 𝓘(ℝ,F) y)]
+    {p : Y → X} (h : RiemannianCover V F p) :
+    (ProperSpace Y ∧ CompleteSpace Y ∧ PolarHeat.Joined Y) ∧ DeRham.Product F Y ∧
+      (CoverCriterion.CompactIrreducible V X ↔
+        CompactSpace Y ∧ Nontrivial Y ∧ ¬ ProductMetric.SmoothSplit F Y) :=
+  ⟨s.proper_universal h,(s.all_universal h).2,s.irreducible_cover h⟩
+
+end UniversalRiemannianCover
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2892,6 +2927,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms de_rham
+#print axioms given_universal
 #print axioms point_classification
 #print axioms point_irreducible
 #print axioms point_torus
