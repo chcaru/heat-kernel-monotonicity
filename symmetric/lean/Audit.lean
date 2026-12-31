@@ -870,3 +870,6 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.ThreePlane.word_turn
 #print axioms PolarHeat.ThreePlane.periods
 #print axioms PolarHeat.ThreePlane.axes_point
+#print axioms PolarHeat.Riemann.Reflections.double_basis
+#print axioms PolarHeat.SymmetricPair.DoubleAxes.six_rotation
+#print axioms PolarHeat.SymmetricPair.RotationSeed.opposite

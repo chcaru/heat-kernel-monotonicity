@@ -501,3 +501,6 @@ run_cmd checkPath ``SymmetricPair.ShortBasis.matched [``SymmetricPair.ShortBasis
 run_cmd checkPath ``SymmetricPair.MatchedPeriods.grassmann [``SymmetricPair.MatchedPeriods.exponential, ``SymmetricPair.MatchedPeriods.onto, ``SymmetricPair.MatchedPeriods.distance, ``ThreePlane.frame_word, ``ThreePlane.same_frame]
 run_cmd checkPath ``ThreePlane.frame_word [``ThreePlane.word_turn, ``ThreePlane.reduce_frame, ``ThreePlane.fix_column, ``ThreePlane.eliminate]
 run_cmd checkPath ``ThreePlane.word_turn [``ThreePlane.word_mixed, ``ThreePlane.givens_three, ``CartanMatrix.System.word_triangle]
+run_cmd checkPath ``Riemann.Reflections.double_basis [``SymmetricPair.B_double]
+run_cmd checkPath ``SymmetricPair.DoubleAxes.six_rotation [``SymmetricPair.ShortSix.rotation, ``SymmetricPair.ShortSix.generator_comm, ``SymmetricPair.ShortSix.central_zero, ``SymmetricPair.ShortSix.across_mate]
+run_cmd checkPath ``SymmetricPair.RotationSeed.opposite [``SymmetricPair.RotationSeed.wing_bracket, ``SymmetricPair.RotationSeed.alternating, ``SymmetricPair.RotationSeed.mixed]

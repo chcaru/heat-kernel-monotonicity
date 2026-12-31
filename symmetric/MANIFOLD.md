@@ -196,6 +196,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §5 and §12. Reader [`oriented_grassmann`](lean/PolarHeat/ManifoldGrassmannIdentification.lean) identifies every real B₃ presentation with even periods with the oriented three-planes in ℝ^(6+s), including s = 2 and s = 3. [Describes](lean/PolarHeat/OrientedGrassmannModel.lean) specifies surjectivity, the angular metric scale, equivalence of all exponential representatives, coverage of every [ordered orthonormal frame](lean/PolarHeat/StiefelWordImage.lean) up to orientation, and the intrinsic minimum-length formula. The [calibration](lean/PolarHeat/RealGrassmannPeriods.lean) fixes all three angles on the given maximal flat. [Givens reduction](lean/PolarHeat/GivensFrame.lean) uses a spare coordinate to keep the orientation.
 
+* §5, the double multiplicities. [IntrinsicDoubleB](lean/PolarHeat/IntrinsicDoubleB.lean) gives dimension 21 and the root planes. [SixRotation](lean/PolarHeat/SixRotation.lean) derives the ordinary rotation action by separating long roots and using half turns. [DoubleRootRotation](lean/PolarHeat/DoubleRootRotation.lean) produces six directions with a distinguished stabilizer generator. [CommutingSides](lean/PolarHeat/CommutingSides.lean) proves the opposite signs of the transported correction commute on those directions.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
