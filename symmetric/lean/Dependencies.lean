@@ -553,3 +553,8 @@ run_cmd checkPath ``Chamber.root_integrable [``Chamber.individual, ``Chamber.est
 run_cmd checkPath ``Riemann.Restricted.energy [``Riemann.Restricted.presentation, ``Chamber.positive_time]
 run_cmd checkPath ``Riemann.Restricted.radial_energy [``Chamber.positive_time, ``Riemann.Restricted.radial_mirror, ``Riemann.Restricted.evolution, ``Riemann.HeatKernel.path_smooth, ``Riemann.HeatKernel.smooth_rows, ``Riemann.Restricted.extra]
 run_cmd checkPath ``Riemann.Restricted.listed_energy [``Cartan.positive, ``Riemann.Restricted.positive_energy, ``Chamber.normalize_frame, ``Riemann.Restricted.bump_order, ``Riemann.Restricted.radial_energy, ``Chamber.Components.compare, ``Chamber.Components.vanish, ``Chamber.Components.start, ``Chamber.simplex_nearest, ``Chamber.near_panel, ``Chamber.initial_sign, ``Riemann.Restricted.shift_data, ``Riemann.HeatKernel.functional, ``Riemann.Symmetric.seed_limit, ``Riemann.Seed.smooth, ``Riemann.Seed.tends, ``Riemann.Seed.unit, ``Chamber.rays, ``PDE.fold_ray, ``SpectralSpace.strict]
+run_cmd checkPath ``Riemann.Restricted.enlargement [``Enlarged.finite_symmetries, ``Enlarged.weyl_le, ``Enlarged.generated, ``Enlarged.exact_fold, ``Enlarged.fold, ``Chamber.simplex_nearest, ``Riemann.Restricted.extra]
+run_cmd checkPath ``Enlarged.hex_short [``Enlarged.triple_card, ``Enlarged.coweight, ``Enlarged.period_set]
+run_cmd checkPath ``Enlarged.four_long [``Enlarged.rotated_rows, ``Enlarged.four_short_upper, ``Enlarged.four_short_lower]
+run_cmd checkPath ``Enlarged.two_le [``Enlarged.hex_all]
+run_cmd checkPath ``Enlarged.four_le [``Enlarged.four_group, ``Enlarged.basic.long, ``Enlarged.basic.short]

@@ -220,6 +220,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §3. [Translating the initial data](lean/PolarHeat/MovingInitialData.lean) by two point symmetries and [differentiating through the continuous heat action](lean/PolarHeat/ActionFlatDerivative.lean) give continuity to time zero. [Interior nearest points](lean/PolarHeat/InteriorNearest.lean) and [the initial signs](lean/PolarHeat/InitialSlope.lean) start the [energy comparison](lean/PolarHeat/EnergyComparison.lean). Normalized [smooth approximations](lean/PolarHeat/SmoothPointSource.lean) pass [values and derivatives](lean/PolarHeat/SourceJetLimit.lean) to the point source. Folding the entire radius gives [strict decrease by energy](lean/PolarHeat/PositiveByEnergy.lean) for all positive Cartan rows. Readers `decreasing_data`, `point_limit` and `by_energy`.
 
+* §3. Readers `hex_forms`, `four_forms`, `four_ordered` and `enlarged`. The [G₂ triples](lean/PolarHeat/HexLengthSystems.lean) and [index calculation](lean/PolarHeat/ThirdPeriod.lean) distinguish both A₂ period lattices. The [rotated D₄ systems](lean/PolarHeat/FourLengthSystems.lean) are tested by all coroot and coweight inclusions. [Four ordered coordinates](lean/PolarHeat/FourOrderedCoordinates.lean) recovers the displayed orthonormal chart. The finite group [preserves the separate lengths](lean/PolarHeat/LengthSubgroups.lean), contains the active Weyl group, [folds the full nearest cell](lean/PolarHeat/ExactFold.lean) and [preserves the heat action](lean/PolarHeat/IntrinsicEnlargement.lean).
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.

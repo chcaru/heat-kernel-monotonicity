@@ -2162,6 +2162,80 @@ theorem by_energy (p : PositiveForm Q Λ) :
 
 end PositiveParts
 
+section LengthSystems
+open Enlarged
+open scoped RealInnerProductSpace
+variable {r : ℝ} {u v : V} {b : Fin 4 → V}
+
+omit [FiniteDimensional ℝ V] in
+/-- Each of the triples in the G₂ display gives A₂. The long triple
+generates the given lattice by coroots. The short triple has this
+lattice as its full coweight lattice, with index three over its coroots. -/
+theorem hex_forms (h : HexFrame r u v) (hs : space ![u,v] = ⊤) :
+    let A := rescale r u
+    let B := rescale (3*r) v
+    triangle A ((3:ℝ) • B) (4/r) ∧ periods A ((3:ℝ) • B) = hex u v ∧
+    (∀ L, coweightTest L A ((3:ℝ) • B) ↔ L ≤ hex (thirdAxis v) u) ∧
+    triangle B A (4/(3*r)) ∧ periods B A = hex v ((3:ℝ) • u) ∧
+    (∀ L, coweightTest L B A ↔ L ≤ hex u v) ∧
+    periods B A ≤ hex u v ∧
+    Nat.card (hex u v ⧸ (periods B A).comap (hex u v).subtype) = 3 := by
+  obtain ⟨ha,hb,hc,-⟩ := hex_long h hs
+  exact ⟨ha,hb,hc,hex_short h hs⟩
+
+open ClassicalType in
+omit [FiniteDimensional ℝ V] in
+theorem four_forms (h : Chart r b) (L : Submodule ℤ V) :
+    let a := rescale r ∘ b
+    (shortTest a (fun x => corootOf x ∈ L) ↔ even b ≤ L) ∧
+    (shortTest a (integerOn L) ↔ L ≤ half b) ∧
+    (longTest a (fun x => corootOf x ∈ L) ↔ half b ≤ L) ∧
+    (longTest a (integerOn L) ↔ L ≤ half (halfBlocks b)) :=
+  ⟨four_short_lower h,four_short_upper h,four_long h⟩
+
+omit [FiniteDimensional ℝ V] in
+theorem four_ordered (h : ClassicalType.Chart 1 b) :
+    ∃ c : Harmonic.Ordered.Coordinates 3 V, c.axes = ordered b ∧
+      (∀ i, c.length i = 1/(2*sizes i)) ∧
+      ∀ x, let a := fun i => ⟪b i,x⟫
+           (∀ i, ⟪c.axis i,x⟫ = turn (a 0) (a 1) (a 2) (a 3) i) ∧
+           (c.simplex x ↔ Enlarged.alcove (a 0) (a 1) (a 2) (a 3)) :=
+  four_coordinates h
+
+end LengthSystems
+
+section Fold
+open Harmonic Bundle Manifold MeasureTheory
+open scoped Manifold ContDiff RealInnerProductSpace
+attribute [local instance] JacobiFrame.normed JacobiFrame.inner JacobiFrame.finite
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} {K : ℝ → X → X → ℝ}
+    (s : Riemann.Symmetric V X) (h : Riemann.HeatKernel V μ K)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {J : Type} [Fintype J] {Q : J → Factor W} {Λ : Submodule ℤ W}
+    (q : Riemann.Restricted V X Q Λ) {m : ℕ} (c : Ordered.Coordinates m W)
+
+open Enlarged
+include s h
+
+/-- The finite orthogonal group on the flat preserves the pole kernel
+and the heat action on distance profiles. The same element folds
+the entire minimizing radius into the ordered simplex. -/
+theorem enlarged (p : PanelTests c.axes Λ Q) :
+    let G := symmetries Q Λ (fun i => Module.finrank ℝ (q.J.root i))
+    Finite G ∧ group Q ≤ G ∧ reflections c.axes ≤ G ∧
+    (∀ x, InCell Λ x ↔ ∃ T ∈ reflections c.axes,
+      ∀ t ∈ Set.Icc (0:ℝ) 1, T (t • x) ∈ region (panels c.axes)) ∧
+    ∀ T ∈ G, (∀ t, 0 < t → ∀ v, K t (q.expo 0) (q.expo (q.J.axis (T v))) =
+      K t (q.expo 0) (q.expo (q.J.axis v))) ∧
+    (∀ a : ℝ → ℝ, Continuous a → ∀ t, 0 ≤ t → ∀ v,
+      Riemann.action μ K (Riemann.radialAt (q.expo 0) a) t (q.expo (q.J.axis (T v))) =
+      Riemann.action μ K (Riemann.radialAt (q.expo 0) a) t (q.expo (q.J.axis v))) :=
+  q.enlargement s h p
+
+end Fold
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2246,6 +2320,10 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms hex_forms
+#print axioms four_forms
+#print axioms four_ordered
+#print axioms enlarged
 #print axioms decreasing_data
 #print axioms point_limit
 #print axioms by_energy
