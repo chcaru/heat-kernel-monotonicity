@@ -979,3 +979,14 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Enlarged.two_cubes
 #print axioms PolarHeat.Enlarged.two_charts
 #print axioms PolarHeat.Enlarged.oriented_roots
+#print axioms PolarHeat.Riemann.PointReflections.connected
+#print axioms PolarHeat.Riemann.PointReflections.normalizes
+#print axioms PolarHeat.Riemann.PointReflections.centralizes
+#print axioms PolarHeat.Riemann.LocalCover.discrete
+#print axioms PolarHeat.Riemann.Hadamard.Shift.splitting
+#print axioms PolarHeat.Riemann.Hadamard.trivial
+#print axioms PolarHeat.Riemann.LocalCover.same_at
+#print axioms PolarHeat.Riemann.PointReflections.factor
+#print axioms PolarHeat.Riemann.LocalCover.base_cover
+#print axioms PolarHeat.Riemann.PointReflections.action
+#print axioms PolarHeat.Riemann.Symmetric.deck_actions

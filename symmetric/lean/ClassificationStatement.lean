@@ -2290,6 +2290,47 @@ theorem triality (h : Chart r e) :
 
 end Turns
 
+section DeckAction
+
+open Bundle Manifold Riemann
+open scoped Manifold
+
+/-- The CAT(0) center argument in §8. A translation of positive constant
+displacement produces a genuine metric product with a real line. -/
+theorem clifford {A : Type} [MetricSpace A] (h : Hadamard.Comparison A)
+    (f : A ≃ᵢ A) {D : ℝ} (hd : 0 < D) (e : ∀ x, dist x (f x) = D) (o : A) :
+    ∃ (Y : Type) (_ : MetricSpace Y) (u : A ≃ ℝ × Y),
+      (∀ x y, dist x y^2 = dist (u x).1 (u y).1 ^ 2 + dist (u x).2 (u y).2 ^ 2) ∧
+      ∀ x, u (f x) = ((u x).1 + D, (u x).2) := by
+  obtain ⟨u,a,b⟩ := (show Hadamard.Shift f D from ⟨hd,e⟩).splitting h o
+  exact ⟨_,inferInstance,u,a,b⟩
+
+variable [ChartedSpace V X] [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ,V) x)]
+
+/-- For any intrinsic universal product over the given compact symmetric
+space, symmetries descend and deck maps act separately. No nontrivial
+CAT(0) factor without a Euclidean line factor can occur. -/
+theorem deck_actions (s : Symmetric V X)
+    {ι : Type} [Fintype ι] {B : ι → Type} [∀ i, MetricSpace (B i)]
+    {T : ∀ i, B i → B i ≃ᵢ B i} [SimplyConnectedSpace (PiLp 2 B)]
+    {p : PiLp 2 B → X} (h : ∀ i, PointReflections (T i))
+    (j : ∀ i, PolarHeat.Joined (B i)) (c : LocalCover p) :
+    let U := PointReflections.product T
+    IsConnected (PointReflections.transformations U) ∧
+    IsDiscrete {g : PiLp 2 B → PiLp 2 B | Continuous g ∧ ∀ x, p (g x) = p x} ∧
+    (∃ u : Symmetries X, ∀ a b, p (U a b) = u.flip (p a) (p b)) ∧
+    (∀ i, ∀ x y : B i, ∃ e ∈ transvections U, (∀ z, z i = x → e z i = y) ∧
+      ∀ k, k ≠ i → ∀ z, e z k = z k) ∧
+    (∀ g : PiLp 2 B → PiLp 2 B, Continuous g → (∀ x, p (g x) = p x) →
+      Isometry g ∧ Function.Surjective g ∧
+      (∀ w ∈ transvections U, ∀ x, w (g x) = g (w x)) ∧
+      ∀ i, ∃ u : B i ≃ᵢ B i, (∀ x, g x i = u (x i)) ∧
+        ∀ w ∈ transvections (T i), ∀ z, w (u z) = u (w z)) ∧
+    ∀ i, Hadamard.Comparison (B i) → Subsingleton (B i) ∨ Hadamard.HasLineFactor (B i) :=
+  s.deck_actions h j c
+
+end DeckAction
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2374,6 +2415,8 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms clifford
+#print axioms deck_actions
 #print axioms eighth_turn
 #print axioms half_signs
 #print axioms triality
