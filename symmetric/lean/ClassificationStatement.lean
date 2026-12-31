@@ -2236,6 +2236,60 @@ theorem enlarged (p : PanelTests c.axes Λ Q) :
 
 end Fold
 
+section Turns
+open Harmonic Four Enlarged ClassicalType Real
+open scoped RealInnerProductSpace
+variable {r : ℝ} {a : Fin 2 → V} {b e : Fin 4 → V} {L : Submodule ℤ V}
+
+omit [FiniteDimensional ℝ V] in
+/-- The rotation and the two length scales in B₂ = C₂, with both root orbits. -/
+theorem eighth_turn (h : Chart r a) :
+    (∀ i, Enlarged.diagonal a i = √2 • rotate a (π/4) i ∧
+      halfDiagonal a i = (√2/2) • rotate a (π/4) i) ∧
+    (even a = cube (Enlarged.diagonal a) ∧ half a = cube (halfDiagonal a)) ∧
+    (Chart (2*r) (Enlarged.diagonal a) ∧ Chart (r/2) (halfDiagonal a)) ∧
+    ∀ g : V → ℝ, Function.Even g →
+    let b := rescale r ∘ a
+    let c := rescale (2*r) ∘ Enlarged.diagonal a
+    let d := rescale (r/2) ∘ halfDiagonal a
+    g (b 0) + g (b 1) = pair g (c 0) (c 1) ∧
+    pair g (b 0) (b 1) = g ((2:ℝ) • c 0) + g ((2:ℝ) • c 1) ∧
+    g ((2:ℝ) • b 0) + g ((2:ℝ) • b 1) = pair g (d 0) (d 1) ∧
+    pair g (b 0) (b 1) = g (d 0) + g (d 1) :=
+  ⟨diagonal_scales a,two_cubes a,two_charts h,oriented_roots a r⟩
+
+omit [FiniteDimensional ℝ V] in
+/-- The three half-sign columns give orthonormal coordinates on the sum-zero
+plane. Their integer image is exactly the degree-two extension. -/
+theorem half_signs (h : TypeA.Frame r b) (lo : TypeA.coroots b ≤ L)
+    (hi : L ≤ TypeA.weights b) (hd : TypeA.index b L = 2) :
+    Set.range tetraIsometry = {y | ∑ i, y i = 0} ∧
+    (∀ x, tetraIsometry (tripleCoords r b x) = fourCoords r b x) ∧
+    fourCoords r b '' (L : Set V) = tetraIsometry '' integralGrid 3 ∧
+    L = cube (TypeA.axes b) ∧
+    ∀ g : V → ℝ, Function.Even g →
+      ∑ i, ∑ j, (if i = j then 0 else g (TypeA.root r b i j)) =
+        ∑ i, ∑ j, if i = j then 0 else
+          pair g (rescale r (TypeA.axes b i)) (rescale r (TypeA.axes b j)) :=
+  ⟨range_tetra,tetra_coordinates h,tetra_lattice h lo hi hd,(degree_two h lo hi).mp hd,
+    fun _ => TypeA.axis_mass h⟩
+
+omit [FiniteDimensional ℝ V] in
+/-- D₄ triality exchanges the three intermediate lattices by elements of
+the enlarged group preserving the extra short orbit as well. -/
+theorem triality (h : Chart r e) :
+    let T := reflect (halfSum e)
+    let U := reflect (e 0)
+    let d := rescale r ∘ e
+    let F := Four.short (d 0) (d 1) (d 2) (d 3)
+    (∀ g : V → ℝ, Function.Even g → F (g ∘ T) = F g ∧ F (g ∘ U) = F g) ∧
+    (∀ x, x ∈ even e ↔ T x ∈ even e) ∧ (∀ x, x ∈ even e ↔ U x ∈ even e) ∧
+    (∀ x, x ∈ cube e ↔ T x ∈ companion e) ∧
+    (∀ x, x ∈ extension e ↔ U x ∈ companion e) :=
+  Enlarged.triality h
+
+end Turns
+
 section CompactManifold
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
@@ -2320,6 +2374,9 @@ theorem excluded_conditional {c : Cartan R} (b : BlockInputs g c) (s : PDE.Simpl
 #print axioms cut_many
 #print axioms maximal_flats
 #print axioms flat_converse
+#print axioms eighth_turn
+#print axioms half_signs
+#print axioms triality
 #print axioms hex_forms
 #print axioms four_forms
 #print axioms four_ordered

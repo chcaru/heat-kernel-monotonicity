@@ -558,3 +558,5 @@ run_cmd checkPath ``Enlarged.hex_short [``Enlarged.triple_card, ``Enlarged.cowei
 run_cmd checkPath ``Enlarged.four_long [``Enlarged.rotated_rows, ``Enlarged.four_short_upper, ``Enlarged.four_short_lower]
 run_cmd checkPath ``Enlarged.two_le [``Enlarged.hex_all]
 run_cmd checkPath ``Enlarged.four_le [``Enlarged.four_group, ``Enlarged.basic.long, ``Enlarged.basic.short]
+run_cmd checkPath ``Enlarged.triality [``Enlarged.four_group, ``Enlarged.triality_even, ``Enlarged.half_action, ``Enlarged.signed_sum, ``Enlarged.reflect_over]
+run_cmd checkPath ``Enlarged.tetra_lattice [``Enlarged.degree_two, ``Enlarged.tetra_coordinates, ``Enlarged.recovers, ``TypeA.Frame.pair_cube, ``TypeA.Frame.realize]

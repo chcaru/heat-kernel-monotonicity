@@ -3280,3 +3280,13 @@ import PolarHeat.GTwoSymmetries
 import PolarHeat.FFourSymmetries
 import PolarHeat.LengthSubgroups
 import PolarHeat.IntrinsicEnlargement
+import PolarHeat.TetrahedronMap
+import PolarHeat.TetrahedronPeriods
+import PolarHeat.TetrahedronImage
+import PolarHeat.TrialityMirrors
+import PolarHeat.TrialityPeriods
+import PolarHeat.MirrorCoset
+import PolarHeat.TrialityClasses
+import PolarHeat.EighthTurn
+import PolarHeat.DiagonalLattices
+import PolarHeat.OrientedRoots

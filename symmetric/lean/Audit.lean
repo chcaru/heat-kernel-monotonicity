@@ -971,3 +971,11 @@ run_cmd auditProject [`PolarHeat]
 #print axioms PolarHeat.Enlarged.four_le
 #print axioms PolarHeat.Enlarged.exact_fold
 #print axioms PolarHeat.Riemann.Restricted.enlargement
+#print axioms PolarHeat.Enlarged.range_tetra
+#print axioms PolarHeat.Enlarged.degree_two
+#print axioms PolarHeat.Enlarged.tetra_lattice
+#print axioms PolarHeat.Enlarged.triality
+#print axioms PolarHeat.Enlarged.diagonal_scales
+#print axioms PolarHeat.Enlarged.two_cubes
+#print axioms PolarHeat.Enlarged.two_charts
+#print axioms PolarHeat.Enlarged.oriented_roots

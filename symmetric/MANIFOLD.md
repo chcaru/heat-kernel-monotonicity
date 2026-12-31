@@ -222,6 +222,8 @@ The period sectors [resolve all tangent directions](lean/PolarHeat/SectorProduct
 
 * §3. Readers `hex_forms`, `four_forms`, `four_ordered` and `enlarged`. The [G₂ triples](lean/PolarHeat/HexLengthSystems.lean) and [index calculation](lean/PolarHeat/ThirdPeriod.lean) distinguish both A₂ period lattices. The [rotated D₄ systems](lean/PolarHeat/FourLengthSystems.lean) are tested by all coroot and coweight inclusions. [Four ordered coordinates](lean/PolarHeat/FourOrderedCoordinates.lean) recovers the displayed orthonormal chart. The finite group [preserves the separate lengths](lean/PolarHeat/LengthSubgroups.lean), contains the active Weyl group, [folds the full nearest cell](lean/PolarHeat/ExactFold.lean) and [preserves the heat action](lean/PolarHeat/IntrinsicEnlargement.lean).
 
+* §3. Readers `half_signs`, `triality` and `eighth_turn` give the exceptional changes of coordinates. [TetrahedronMap](lean/PolarHeat/TetrahedronMap.lean) through [TetrahedronImage](lean/PolarHeat/TetrahedronImage.lean) identify the whole degree-two lattice with the integer grid in a trace-zero plane. [TrialityClasses](lean/PolarHeat/TrialityClasses.lean) connects all three intermediate D₄ lattices by mirrors that preserve both length orbits. [EighthTurn](lean/PolarHeat/EighthTurn.lean), [DiagonalLattices](lean/PolarHeat/DiagonalLattices.lean) and [OrientedRoots](lean/PolarHeat/OrientedRoots.lean) give the rotation by π/4, both rescalings and the interchange of rank-two root orbits.
+
 ## Additional claims in the manuscript
 
 The following items need separate attention even where a weaker conclusion already suffices for classification.
